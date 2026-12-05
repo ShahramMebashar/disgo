@@ -1,10 +1,11 @@
-.PHONY: test lint cover ci ci-oracle ci-e2e oracle-up oracle-snapshot oracle-routes spike-cook e2e bench
+.PHONY: test lint cover ci ci-oracle ci-e2e oracle-up oracle-snapshot oracle-routes oracle-volume-small spike-cook e2e bench
 
 test:
 	go test ./...
 
 lint:
 	golangci-lint run
+	golangci-lint run --build-tags disgotest
 
 cover:
 	bash -o pipefail -c 'go test -count=1 -coverpkg=./... -coverprofile=cover.out ./... | grep -v "no test files"'
@@ -12,7 +13,9 @@ cover:
 
 ci:
 	go vet ./...
+	go vet -tags disgotest ./...
 	golangci-lint run
+	golangci-lint run --build-tags disgotest
 	bash -o pipefail -c 'go test -race -json ./... > test.json'
 	go test -tags disgotest ./...
 	go run ./cmd/parity check -test-json test.json -oracle-json oracle-results.json $$([ -f bench-results.json ] && echo -bench-json bench-results.json)
