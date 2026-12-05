@@ -71,8 +71,33 @@ func TestBaselineRecordsDiscourseMigrationVersions(t *testing.T) {
 
 func TestBaselineIsNoOpOnExistingDiscourseDatabase(t *testing.T) {
 	client := tests.New(t)
+	before := publicTables(t, client.Context())
 	if err := migrations.DiscourseBaselineForTest(client.Context()); err != nil {
 		t.Fatal(err)
+	}
+	if after := publicTables(t, client.Context()); len(after) != len(before) {
+		t.Fatalf("public tables %d -> %d", len(before), len(after))
+	}
+}
+
+func TestBaselineRefusesPartialDatabase(t *testing.T) {
+	client := tests.New(t)
+	ctx := client.Context()
+	if _, err := db.Exec(ctx, "delete from public.schema_migrations"); err != nil {
+		t.Fatal(err)
+	}
+	if err := migrations.DiscourseBaselineForTest(ctx); err == nil {
+		t.Fatal("expected error on partial database")
+	}
+	n, err := db.SelectOne[int64](ctx, `select count(*) from pg_attribute a join pg_type ty on ty.oid = a.atttypid where ty.typname in ('ai_moderation_setting_type','hotlinked_media_status') and a.attnum > 0 and not a.attisdropped`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if n == 0 {
+		t.Fatal("enum-typed columns were dropped")
+	}
+	if got := publicTables(t, ctx); len(got) < 408 {
+		t.Fatalf("tables dropped: %d left", len(got))
 	}
 }
 
