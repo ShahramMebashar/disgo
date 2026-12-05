@@ -6,10 +6,12 @@
 package testapi
 
 import (
+	"cmp"
 	"net/http"
 
 	"go.laravel.com/cache"
 	"go.laravel.com/config"
+	"go.laravel.com/db"
 	"go.laravel.com/queue"
 	"go.laravel.com/web"
 )
@@ -46,8 +48,14 @@ func Drain(r *web.Request) *web.Response {
 	}
 }
 
-// Reset flushes the application cache store.
+// Reset flushes the application cache store and discards idle pooled database
+// connections, so a test that recreated the database never reuses a dead one.
 func Reset(r *web.Request) *web.Response {
+	ctx := r.Context()
+	if pool := db.From(ctx).Pool(); pool != nil {
+		pool.SetMaxIdleConns(0)
+		pool.SetMaxIdleConns(cmp.Or(config.From(ctx).Database.MaxConnections, 10))
+	}
 	if err := cache.Flush(r.Context()); err != nil {
 		return web.JSON(map[string]string{"error": err.Error()}).WithStatus(http.StatusInternalServerError)
 	}

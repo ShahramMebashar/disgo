@@ -15,3 +15,10 @@ func TestDrainReturnsZeroOnSyncQueue(t *testing.T) {
 func TestResetReturnsOK(t *testing.T) {
 	tests.New(t).Post("/__test/reset", nil).AssertOK().AssertSee(`"reset":true`)
 }
+
+func TestResetKeepsDatabaseUsable(t *testing.T) {
+	app := tests.New(t)
+	app.Get("/srv/status").AssertOK()
+	app.Post("/__test/reset", nil).AssertOK()
+	app.Get("/srv/status").AssertOK().AssertSee("ok")
+}

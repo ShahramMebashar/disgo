@@ -27,10 +27,10 @@ export const test = base.extend<Options & { resetFixture: void }>({
       if (!side) {
         throw new Error(`unknown project ${testInfo.project.name}`);
       }
-      execFileSync('go', ['run', './cmd/fixture', 'reset', '-fixture', name, '-db', side.db], {
-        cwd: path.resolve(__dirname, '..'),
-        stdio: 'inherit',
-      });
+      const args = ['reset', '-fixture', name, '-db', side.db];
+      const bin = process.env.DISGO_FIXTURE_BIN;
+      const [cmd, argv] = bin ? [bin, args] : ['go', ['run', './cmd/fixture', ...args]];
+      execFileSync(cmd, argv, { cwd: path.resolve(__dirname, '..'), stdio: 'inherit' });
       const res = await request.post(side.resetPath);
       expect(res.ok(), `${side.resetPath} -> ${res.status()}`).toBeTruthy();
       await use();

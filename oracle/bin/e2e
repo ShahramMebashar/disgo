@@ -10,30 +10,45 @@ fi
 
 oracle/bin/up
 
-has_fx=$(cd oracle && docker compose exec -T postgres psql -U postgres -tAc "SELECT 1 FROM pg_database WHERE datname='disgo_fx_basic'" | tr -d '[:space:]')
-[ "$has_fx" = "1" ] || oracle/bin/fixture basic
+psql() { (cd oracle && docker compose exec -T postgres psql -U postgres -v ON_ERROR_STOP=1 "$@"); }
+has_db() { [ -n "$(psql -tAc "select 1 from pg_database where datname='$1'" | tr -d '[:space:]')" ]; }
+# A fresh volume has no snapshot or fixture template yet.
+has_db disgo_snapshot || oracle/bin/snapshot
+has_db disgo_fx_basic || oracle/bin/fixture basic
 
-bin="$(mktemp -d)/disgo"
-log="$(dirname "$bin")/disgo.log"
-go build -tags disgotest -o "$bin" .
+work="$(mktemp -d)"
+go build -tags disgotest -o "$work/disgo" .
+go build -o "$work/fixture" ./cmd/fixture
+export DISGO_FIXTURE_BIN="$work/fixture"
 
 (cd e2e && npm ci && npx playwright install chromium)
 
-# disgo_app must exist before Disgo boots.
-go run ./cmd/fixture reset -fixture snapshot -db disgo_app
+export DATABASE_URL="postgres://postgres:disgo@127.0.0.1:55432/disgo_app"
+export QUEUE_CONNECTION=sync
+"$work/fixture" reset -fixture snapshot -db disgo_app
+"$work/disgo" migrate --force
 
-DATABASE_URL=postgres://postgres:disgo@127.0.0.1:55432/disgo_app QUEUE_CONNECTION=sync "$bin" >"$log" 2>&1 &
+"$work/disgo" >"$work/disgo.log" 2>&1 &
 pid=$!
-trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; rm -rf "$work"' EXIT
 
+ready=
 for _ in $(seq 1 60); do
-  curl -fsS http://127.0.0.1:8000/srv/status >/dev/null 2>&1 && break
-  kill -0 "$pid" 2>/dev/null || { echo "e2e: disgo exited:" >&2; cat "$log" >&2; exit 1; }
+  if [ "$(curl -fsS --max-time 2 http://127.0.0.1:8000/srv/status 2>/dev/null || true)" = "ok" ]; then
+    ready=1
+    break
+  fi
+  kill -0 "$pid" 2>/dev/null || break
   sleep 1
 done
+if [ -z "$ready" ]; then
+  echo "e2e: Disgo did not answer ok on /srv/status" >&2
+  cat "$work/disgo.log" >&2
+  exit 1
+fi
 
 set +e
 (cd e2e && npx playwright test)
 rc=$?
-[ "$rc" -eq 0 ] || { echo "--- disgo log tail ---" >&2; tail -20 "$log" >&2; }
+[ "$rc" -eq 0 ] || { echo "--- disgo log tail ---" >&2; tail -20 "$work/disgo.log" >&2; }
 exit "$rc"
