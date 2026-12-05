@@ -5,6 +5,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -14,7 +15,7 @@ var errTest = errors.New("boom")
 func TestLoadCountsRequests(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte("ok")) }))
 	defer srv.Close()
-	s := Load(context.Background(), srv.URL, 4, 200*time.Millisecond)
+	s := Load(context.Background(), srv.URL, 4, 200*time.Millisecond, time.Second)
 	if len(s) == 0 {
 		t.Fatal("no samples")
 	}
@@ -34,11 +35,71 @@ func TestLoadDoesNotFollowRedirects(t *testing.T) {
 		_, _ = w.Write([]byte("ok"))
 	}))
 	defer srv.Close()
-	s := Load(context.Background(), srv.URL, 2, 100*time.Millisecond)
+	s := Load(context.Background(), srv.URL, 2, 100*time.Millisecond, time.Second)
 	if len(s) == 0 || s[0].Status != http.StatusFound {
 		t.Fatalf("want 302 samples, got %+v", s)
 	}
 	if _, err := P95(s); err == nil {
 		t.Fatal("3xx must fail the endpoint")
+	}
+}
+
+// A server that hangs on some requests must fail the endpoint: requests that
+// exceed the per-request timeout well before the deadline are errors, not cut.
+func TestLoadHangingRequestsAreErrors(t *testing.T) {
+	var n atomic.Int64
+	release := make(chan struct{})
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if n.Add(1)%3 == 0 {
+			select {
+			case <-release:
+			case <-r.Context().Done():
+			}
+			return
+		}
+		_, _ = w.Write([]byte("ok"))
+	}))
+	defer srv.Close()
+	defer close(release)
+	s := Load(context.Background(), srv.URL, 2, 600*time.Millisecond, 100*time.Millisecond)
+	errs := 0
+	for _, x := range s {
+		if x.Err != nil {
+			errs++
+		}
+	}
+	if errs == 0 {
+		t.Fatalf("want timed-out requests recorded as errors, got %d samples, none failed", len(s))
+	}
+	if _, err := P95(s); err == nil {
+		t.Fatal("timed-out requests must fail the endpoint")
+	}
+}
+
+// Only requests started inside the last request-timeout window may be cut.
+func TestLoadCutsOnlyRequestsStartedNearDeadline(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		time.Sleep(30 * time.Millisecond)
+		_, _ = w.Write([]byte("ok"))
+	}))
+	defer srv.Close()
+	s := Load(context.Background(), srv.URL, 2, 300*time.Millisecond, 100*time.Millisecond)
+	if len(s) == 0 {
+		t.Fatal("no samples")
+	}
+	for _, x := range s {
+		if x.Err != nil {
+			t.Fatalf("slow-but-in-time requests must not fail: %+v", x)
+		}
+	}
+}
+
+func TestLoadNeverOutlivesDeadlinePlusTimeout(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { <-r.Context().Done() }))
+	defer srv.Close()
+	start := time.Now()
+	_ = Load(context.Background(), srv.URL, 2, 200*time.Millisecond, 100*time.Millisecond)
+	if el := time.Since(start); el > 2*time.Second {
+		t.Fatalf("Load took %v", el)
 	}
 }

@@ -32,7 +32,7 @@ type endpoint struct {
 type config struct {
 	ref, disgo, adminPG, refContainer, refDB, disgoDB, tmp string
 	runs, concurrency                                      int
-	duration, warmup                                       time.Duration
+	duration, warmup, reqTimeout                           time.Duration
 }
 
 func main() {
@@ -44,6 +44,7 @@ func main() {
 	flag.IntVar(&c.concurrency, "concurrency", 16, "concurrent clients")
 	flag.DurationVar(&c.duration, "duration", 20*time.Second, "load duration per run")
 	flag.DurationVar(&c.warmup, "warmup", 10*time.Second, "discarded warm-up per side per endpoint")
+	flag.DurationVar(&c.reqTimeout, "request-timeout", 5*time.Second, "per-request timeout; a timed-out request fails the endpoint (must be well below -duration)")
 	flag.StringVar(&c.adminPG, "admin-pg", "postgres://postgres:disgo@127.0.0.1:55432/postgres", "admin Postgres URL")
 	flag.StringVar(&c.refContainer, "ref-container", "disgo-oracle-discourse-bench-1", "reference container name")
 	flag.StringVar(&c.refDB, "ref-db", "disgo_bench", "reference database")
@@ -58,6 +59,9 @@ func main() {
 }
 
 func run(c *config, epsFile, out, report string) error {
+	if c.reqTimeout <= 0 || 2*c.reqTimeout > c.duration {
+		return fmt.Errorf("-request-timeout %v must be positive and at most half of -duration %v", c.reqTimeout, c.duration)
+	}
 	b, err := os.ReadFile(epsFile)
 	if err != nil {
 		return err
@@ -149,18 +153,18 @@ func measureInto(ctx context.Context, c *config, e endpoint, r *bench.EndpointRe
 	if err := waitOK(ctx, disgoURL, 5*time.Minute, exited); err != nil {
 		return err
 	}
-	bench.Load(ctx, refURL, c.concurrency, c.warmup)
-	bench.Load(ctx, disgoURL, c.concurrency, c.warmup)
+	bench.Load(ctx, refURL, c.concurrency, c.warmup, c.reqTimeout)
+	bench.Load(ctx, disgoURL, c.concurrency, c.warmup, c.reqTimeout)
 	var refs, dgs []time.Duration
 	for i := range c.runs {
-		rp, err := bench.P95(bench.Load(ctx, refURL, c.concurrency, c.duration))
+		rp, err := bench.P95(bench.Load(ctx, refURL, c.concurrency, c.duration, c.reqTimeout))
 		if err != nil {
 			return fmt.Errorf("reference run %d: %w", i+1, err)
 		}
 		if r.RefRSSBytes, err = bench.ContainerRSS(c.refContainer); err != nil {
 			return err
 		}
-		dp, err := bench.P95(bench.Load(ctx, disgoURL, c.concurrency, c.duration))
+		dp, err := bench.P95(bench.Load(ctx, disgoURL, c.concurrency, c.duration, c.reqTimeout))
 		if err != nil {
 			return fmt.Errorf("disgo run %d: %w", i+1, err)
 		}
