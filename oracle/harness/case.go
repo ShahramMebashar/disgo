@@ -1,0 +1,86 @@
+// Package harness is the differential test harness comparing the reference
+// Discourse with Disgo. Test tooling only.
+package harness
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+
+	"gopkg.in/yaml.v3"
+)
+
+type Request struct {
+	Method  string            `yaml:"method"`
+	Path    string            `yaml:"path"`
+	Body    string            `yaml:"body"`
+	Headers map[string]string `yaml:"headers"`
+}
+
+type Compare struct {
+	Status  bool     `yaml:"status"`
+	Headers []string `yaml:"headers"`
+	Body    string   `yaml:"body"` // json | text | none
+	DB      bool     `yaml:"db"`
+}
+
+type Case struct {
+	ID      string   `yaml:"id"`
+	Units   []string `yaml:"units"`
+	Expect  string   `yaml:"expect"` // match (default) | mismatch
+	Request Request  `yaml:"request"`
+	Compare Compare  `yaml:"compare"`
+}
+
+// LoadCorpus reads every *.yaml/*.yml under dir (one case per file).
+func LoadCorpus(dir string) ([]Case, error) {
+	var files []string
+	err := filepath.WalkDir(dir, func(p string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if !d.IsDir() && (strings.HasSuffix(p, ".yaml") || strings.HasSuffix(p, ".yml")) {
+			files = append(files, p)
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	sort.Strings(files)
+	seen := map[string]string{}
+	var cases []Case
+	for _, f := range files {
+		raw, err := os.ReadFile(f)
+		if err != nil {
+			return nil, err
+		}
+		var c Case
+		if err := yaml.Unmarshal(raw, &c); err != nil {
+			return nil, fmt.Errorf("%s: %w", f, err)
+		}
+		if c.ID == "" {
+			return nil, fmt.Errorf("%s: missing id", f)
+		}
+		if len(c.Units) == 0 {
+			return nil, fmt.Errorf("%s: case %q has empty units", f, c.ID)
+		}
+		if prev, ok := seen[c.ID]; ok {
+			return nil, fmt.Errorf("duplicate case id %q in %s and %s", c.ID, prev, f)
+		}
+		seen[c.ID] = f
+		if c.Expect == "" {
+			c.Expect = "match"
+		}
+		if c.Expect != "match" && c.Expect != "mismatch" {
+			return nil, fmt.Errorf("%s: invalid expect %q", f, c.Expect)
+		}
+		if c.Request.Method == "" {
+			c.Request.Method = "GET"
+		}
+		cases = append(cases, c)
+	}
+	return cases, nil
+}

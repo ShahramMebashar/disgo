@@ -1,0 +1,2 @@
+users: [last_seen_at, updated_at]
+"*": [updated_at]

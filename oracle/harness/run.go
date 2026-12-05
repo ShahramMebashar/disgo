@@ -1,0 +1,230 @@
+package harness
+
+import (
+	"context"
+	"fmt"
+	"io"
+	"net/http"
+	"sort"
+	"strings"
+	"time"
+
+	"github.com/jackc/pgx/v5"
+)
+
+type Config struct {
+	RefURL, DisgoURL, AdminPG string
+	Volatile                  map[string][]string
+	IDKeys                    map[string]string
+}
+
+type Result struct {
+	Case        string       `json:"case"`
+	Units       []string     `json:"units"`
+	Expect      string       `json:"expect"`
+	Pass        bool         `json:"pass"`
+	Differences []Difference `json:"differences"`
+}
+
+const (
+	refDB    = "disgo_ref"
+	appDB    = "disgo_app"
+	template = "disgo_snapshot"
+)
+
+// judge turns differences into a pass/fail verdict honoring Expect.
+func judge(c Case, diffs []Difference) Result {
+	r := Result{Case: c.ID, Units: c.Units, Expect: c.Expect, Differences: diffs}
+	if r.Expect == "" {
+		r.Expect = "match"
+	}
+	if r.Expect == "mismatch" {
+		r.Pass = len(diffs) > 0
+	} else {
+		r.Pass = len(diffs) == 0
+	}
+	if r.Differences == nil {
+		r.Differences = []Difference{}
+	}
+	return r
+}
+
+func resetDB(ctx context.Context, admin *pgx.Conn, db string) error {
+	q := quoteIdent(db)
+	if _, err := admin.Exec(ctx, "DROP DATABASE IF EXISTS "+q+" WITH (FORCE)"); err != nil {
+		return err
+	}
+	_, err := admin.Exec(ctx, "CREATE DATABASE "+q+" TEMPLATE "+quoteIdent(template))
+	return err
+}
+
+type response struct {
+	status  int
+	headers http.Header
+	body    []byte
+}
+
+func send(ctx context.Context, client *http.Client, base string, r Request) (*response, error) {
+	var body io.Reader
+	if r.Body != "" {
+		body = strings.NewReader(r.Body)
+	}
+	req, err := http.NewRequestWithContext(ctx, r.Method, strings.TrimRight(base, "/")+r.Path, body)
+	if err != nil {
+		return nil, err
+	}
+	for k, v := range r.Headers {
+		req.Header.Set(k, v)
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	b, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, err
+	}
+	return &response{resp.StatusCode, resp.Header, b}, nil
+}
+
+type side struct {
+	name   string
+	db     string
+	url    string
+	conn   *pgx.Conn
+	before dbSnap
+	after  dbSnap
+	ids    IDMap
+	resp   *response
+}
+
+// Run replays each case against both apps with freshly reset databases.
+func Run(ctx context.Context, cfg Config, cases []Case) ([]Result, error) {
+	admin, err := pgx.Connect(ctx, cfg.AdminPG)
+	if err != nil {
+		return nil, fmt.Errorf("admin pg: %w", err)
+	}
+	defer admin.Close(ctx)
+	client := &http.Client{
+		Timeout:       60 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}
+	var results []Result
+	for _, c := range cases {
+		diffs, err := runCase(ctx, cfg, admin, client, c)
+		if err != nil {
+			return results, fmt.Errorf("case %s: %w", c.ID, err)
+		}
+		results = append(results, judge(c, diffs))
+	}
+	return results, nil
+}
+
+func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Client, c Case) ([]Difference, error) {
+	sides := []*side{
+		{name: "ref", db: refDB, url: cfg.RefURL},
+		{name: "disgo", db: appDB, url: cfg.DisgoURL},
+	}
+	for _, s := range sides {
+		if err := resetDB(ctx, admin, s.db); err != nil {
+			return nil, fmt.Errorf("reset %s: %w", s.db, err)
+		}
+	}
+	if c.Compare.DB {
+		for _, s := range sides {
+			u, err := dbURL(cfg.AdminPG, s.db)
+			if err != nil {
+				return nil, err
+			}
+			if s.conn, err = pgx.Connect(ctx, u); err != nil {
+				return nil, err
+			}
+			defer s.conn.Close(ctx)
+			if s.before, err = snapshot(ctx, s.conn, cfg.Volatile); err != nil {
+				return nil, err
+			}
+		}
+	}
+	for _, s := range sides {
+		resp, err := send(ctx, client, s.url, c.Request)
+		if err != nil {
+			return nil, fmt.Errorf("%s request: %w", s.name, err)
+		}
+		s.resp = resp
+	}
+	var diffs []Difference
+	if c.Compare.DB {
+		changes := map[string]any{}
+		for _, s := range sides {
+			var err error
+			if s.after, err = snapshot(ctx, s.conn, cfg.Volatile); err != nil {
+				return nil, err
+			}
+			for t, ids := range newIDs(s.before, s.after) {
+				s.ids.Learn(t, ids)
+			}
+			changes[s.name] = normalizeChanges(changeSet(s.before, s.after), &s.ids, cfg.IDKeys)
+		}
+		refC, _ := changes["ref"].(map[string]any)
+		disC, _ := changes["disgo"].(map[string]any)
+		tables := map[string]bool{}
+		for t := range refC {
+			tables[t] = true
+		}
+		for t := range disC {
+			tables[t] = true
+		}
+		names := make([]string, 0, len(tables))
+		for t := range tables {
+			names = append(names, t)
+		}
+		sort.Strings(names)
+		for _, t := range names {
+			diffs = append(diffs, prefixDiffs("db:"+t, DiffValues(valueOrEmpty(refC[t]), valueOrEmpty(disC[t])))...)
+		}
+	}
+	ref, dis := sides[0].resp, sides[1].resp
+	if c.Compare.Status && ref.status != dis.status {
+		diffs = append(diffs, Difference{"status", fmt.Sprint(ref.status), fmt.Sprint(dis.status)})
+	}
+	for _, h := range c.Compare.Headers {
+		a := strings.Join(ref.headers.Values(h), ", ")
+		b := strings.Join(dis.headers.Values(h), ", ")
+		if a != b {
+			diffs = append(diffs, Difference{"header:" + h, a, b})
+		}
+	}
+	switch c.Compare.Body {
+	case "json":
+		a, errA := NormalizeJSON(ref.body, &sides[0].ids, cfg.IDKeys)
+		b, errB := NormalizeJSON(dis.body, &sides[1].ids, cfg.IDKeys)
+		switch {
+		case errA != nil || errB != nil:
+			if string(ref.body) != string(dis.body) {
+				diffs = append(diffs, Difference{"body", errOrOK(errA, ref.body), errOrOK(errB, dis.body)})
+			}
+		default:
+			diffs = append(diffs, prefixDiffs("body", DiffValues(a, b))...)
+		}
+	case "text":
+		if string(ref.body) != string(dis.body) {
+			diffs = append(diffs, Difference{"body", string(ref.body), string(dis.body)})
+		}
+	}
+	return diffs, nil
+}
+
+func valueOrEmpty(v any) any {
+	if v == nil {
+		return []any{}
+	}
+	return v
+}
+
+func errOrOK(err error, body []byte) string {
+	if err != nil {
+		return "invalid json: " + err.Error()
+	}
+	return string(body)
+}
