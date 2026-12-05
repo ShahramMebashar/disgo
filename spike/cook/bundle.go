@@ -1,3 +1,5 @@
+// Derived from Discourse lib/pretty_text.rb (create_es6_context, markdown) (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-05.
+
 package cook
 
 import (

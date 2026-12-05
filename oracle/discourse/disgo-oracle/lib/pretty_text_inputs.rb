@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Derived from Discourse lib/pretty_text.rb lines 176-211 (create_es6_context and markdown) (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Copied for the Disgo oracle; modified 2026-12-05.
+
 module ::DisgoOracle
   # The inputs PrettyText feeds its JS context, exported so another JS engine
   # can be set up the same way (see lib/pretty_text.rb create_es6_context and

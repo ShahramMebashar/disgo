@@ -1,0 +1,17 @@
+The corpus files in this directory contain data derived from Discourse
+(https://github.com/discourse/discourse), © Civilized Discourse Construction
+Kit, Inc. and contributors, licensed under the GNU General Public License
+version 2 (see LICENSE at the repository root). Disgo is not affiliated with
+or endorsed by Discourse.
+
+- inputs-spec.json, spec.jsonl: raw strings and options are string literals
+  extracted from the Discourse spec suite (spec/**/*_spec.rb,
+  plugins/*/spec/**/*_spec.rb) by `go run ./cmd/cookcorpus extract`.
+- spec.jsonl, generated.jsonl, probes.jsonl: the `cooked`, `error` and
+  `helper_calls` fields are output of Discourse's PrettyText.cook, recorded
+  from the pinned reference (commit b69b9c02e63f78d44c1598919081d0e6406abf4f,
+  docs/adr/0003) through the disgo-oracle helper (POST /disgo-oracle/cook).
+- inputs-probes.json and the generated inputs are written for Disgo
+  (cmd/cookcorpus generate / probes).
+
+Corresponding source: the Discourse repository at the commit above.
