@@ -35,10 +35,13 @@ type Report struct {
 	RSSBytes uint64                 `json:"rss_bytes,omitempty"`
 	Corpora  map[string]cook.Result `json:"corpora,omitempty"`
 	Note     string                 `json:"note,omitempty"`
+	Stats    map[string]any         `json:"stats,omitempty"`
+	Soak     *Soak                  `json:"soak,omitempty"`
 }
 
 // Results is the results.json document.
 type Results struct {
+	Command     string   `json:"command"`
 	GeneratedAt string   `json:"generated_at"`
 	GoVersion   string   `json:"go_version"`
 	Platform    string   `json:"platform"`
@@ -48,8 +51,8 @@ type Results struct {
 
 type config struct {
 	engines, corpus, out, bundle, ref, pg, child string
-	sampleEngines, note                          string
-	sample                                       int
+	sampleEngines                                string
+	sample, recycle, soak, soakEvery             int
 	seed                                         uint64
 	resetOnly, noReset                           bool
 }
@@ -66,7 +69,9 @@ func main() {
 	flag.IntVar(&c.sample, "sample", 0, "run only N entries of generated.jsonl (0 = all) for -sample-engines")
 	flag.StringVar(&c.sampleEngines, "sample-engines", "", "comma-separated engines -sample applies to (empty = all)")
 	flag.Uint64Var(&c.seed, "seed", 1, "seed for -sample (same sample for every engine)")
-	flag.StringVar(&c.note, "note", "", "internal: note recorded in the child's report")
+	flag.IntVar(&c.recycle, "recycle", 0, "v8go: re-create the isolate and context every N cooks (0 = never)")
+	flag.IntVar(&c.soak, "soak", 0, "instead of scoring, cook generated.jsonl in a loop N times and sample RSS")
+	flag.IntVar(&c.soakEvery, "soak-every", 5000, "soak: RSS sample interval in cooks")
 	flag.BoolVar(&c.resetOnly, "reset-only", false, "reset the reference to the basic fixture and exit")
 	flag.BoolVar(&c.noReset, "no-reset", false, "skip the reference reset")
 	flag.Parse()
@@ -90,6 +95,7 @@ func run(c config) error {
 		return nil
 	}
 	res := Results{
+		Command:     "cookspike " + strings.Join(os.Args[1:], " "),
 		GeneratedAt: time.Now().UTC().Format(time.RFC3339),
 		GoVersion:   runtime.Version(),
 		Platform:    runtime.GOOS + "/" + runtime.GOARCH,
@@ -116,9 +122,7 @@ func spawn(c config, name string) Report {
 	if c.sample > 0 && (c.sampleEngines == "" || slices.Contains(strings.Split(c.sampleEngines, ","), name)) {
 		args = append(args, "-sample", strconv.Itoa(c.sample), "-seed", strconv.FormatUint(c.seed, 10))
 	}
-	if c.note != "" {
-		args = append(args, "-note", c.note)
-	}
+	args = append(args, "-recycle", strconv.Itoa(c.recycle), "-soak", strconv.Itoa(c.soak), "-soak-every", strconv.Itoa(c.soakEvery))
 	cmd := exec.Command(self, args...)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
@@ -133,14 +137,18 @@ func spawn(c config, name string) Report {
 }
 
 func runChild(c config) Report {
-	rep := Report{Engine: c.child, Variant: cook.EngineVariant(c.child), Note: c.note}
+	rep := Report{Engine: c.child, Variant: cook.EngineVariant(c.child)}
 	b, err := cook.LoadBundle(c.bundle)
 	if err != nil {
 		rep.Error = "load bundle: " + err.Error()
 		return rep
 	}
+	if c.soak > 0 {
+		runSoak(c, b, &rep)
+		return rep
+	}
 	start := time.Now()
-	e, err := cook.NewEngine(c.child, b)
+	e, err := cook.NewEngine(c.child, b, cook.Config{Recycle: c.recycle})
 	if err != nil {
 		rep.Error = "init: " + err.Error()
 		return rep
@@ -159,6 +167,7 @@ func runChild(c config) Report {
 			n := len(entries)
 			entries = cook.Sample(entries, c.sample, c.seed)
 			sampled = fmt.Sprintf("sampled %d/%d (seed %d)", len(entries), n, c.seed)
+			rep.Note = "generated.jsonl " + sampled + " via -sample; engines outside -sample-engines ran it in full"
 		}
 		r, err := cook.RunCorpusWith(e, entries, opts)
 		if err != nil {
@@ -168,6 +177,9 @@ func runChild(c config) Report {
 		r.Sample = sampled
 		rep.Corpora[strings.TrimSuffix(filepath.Base(path), ".jsonl")] = r
 		fmt.Fprintf(os.Stderr, "%s %s: %d/%d normalized-equal, p95 %s\n", c.child, path, r.NormalizedEqual, r.Total, r.P95)
+	}
+	if sr, ok := e.(cook.StatsReporter); ok {
+		rep.Stats = sr.Stats()
 	}
 	if err := e.Close(); err != nil && rep.Error == "" {
 		rep.Error = "close: " + err.Error()

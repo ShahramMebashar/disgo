@@ -28,9 +28,7 @@ func NewGoja(b *Bundle) (*Goja, error) {
 	if err := g.vm.Set("__disgo_helper", g.helper); err != nil {
 		return nil, err
 	}
-	scripts := append([]Script{{"prelude.js", b.PreludeJS()}, {"pretty-text.js", b.Core}}, b.Extras...)
-	scripts = append(scripts, Script{"setup.js", b.SetupJS()})
-	for _, s := range scripts {
+	for _, s := range b.Scripts() {
 		if _, err := g.vm.RunScript(s.Name, s.Source); err != nil {
 			return nil, fmt.Errorf("goja eval %s: %w", s.Name, err)
 		}

@@ -1,0 +1,137 @@
+{
+  "command": "cookspike -no-reset -engines v8go -recycle 250 -soak 100000 -corpus cook/corpus/generated.jsonl -out spike/cook/soak-v8go-recycle250.json",
+  "generated_at": "2026-12-05T19:02:42Z",
+  "go_version": "go1.27.4",
+  "platform": "darwin/arm64",
+  "corpora": [
+    "cook/corpus/generated.jsonl"
+  ],
+  "engines": [
+    {
+      "engine": "v8go",
+      "variant": "rogchap.com/v8go v0.9.0 (V8 11.1)",
+      "soak": {
+        "corpus": "cook/corpus/generated.jsonl",
+        "cooks": 100000,
+        "sample_every": 5000,
+        "errors": 0,
+        "rss_before_init_bytes": 56770560,
+        "rss_after_init_bytes": 82804736,
+        "series": [
+          {
+            "cooks": 5000,
+            "rss_bytes": 189644800,
+            "elapsed_s": 6.899749083
+          },
+          {
+            "cooks": 10000,
+            "rss_bytes": 184369152,
+            "elapsed_s": 13.947226166
+          },
+          {
+            "cooks": 15000,
+            "rss_bytes": 186499072,
+            "elapsed_s": 20.932529625
+          },
+          {
+            "cooks": 20000,
+            "rss_bytes": 184942592,
+            "elapsed_s": 28.050494666
+          },
+          {
+            "cooks": 25000,
+            "rss_bytes": 187006976,
+            "elapsed_s": 35.0774575
+          },
+          {
+            "cooks": 30000,
+            "rss_bytes": 185401344,
+            "elapsed_s": 42.179206583
+          },
+          {
+            "cooks": 35000,
+            "rss_bytes": 186302464,
+            "elapsed_s": 49.227685875
+          },
+          {
+            "cooks": 40000,
+            "rss_bytes": 187629568,
+            "elapsed_s": 56.29253125
+          },
+          {
+            "cooks": 45000,
+            "rss_bytes": 185843712,
+            "elapsed_s": 63.345876416
+          },
+          {
+            "cooks": 50000,
+            "rss_bytes": 185434112,
+            "elapsed_s": 70.456496083
+          },
+          {
+            "cooks": 55000,
+            "rss_bytes": 186531840,
+            "elapsed_s": 77.507352916
+          },
+          {
+            "cooks": 60000,
+            "rss_bytes": 186400768,
+            "elapsed_s": 84.500232541
+          },
+          {
+            "cooks": 65000,
+            "rss_bytes": 187514880,
+            "elapsed_s": 91.500622
+          },
+          {
+            "cooks": 70000,
+            "rss_bytes": 186056704,
+            "elapsed_s": 98.661843458
+          },
+          {
+            "cooks": 75000,
+            "rss_bytes": 187482112,
+            "elapsed_s": 105.743033958
+          },
+          {
+            "cooks": 80000,
+            "rss_bytes": 189317120,
+            "elapsed_s": 113.469202291
+          },
+          {
+            "cooks": 85000,
+            "rss_bytes": 182599680,
+            "elapsed_s": 121.047475416
+          },
+          {
+            "cooks": 90000,
+            "rss_bytes": 184451072,
+            "elapsed_s": 128.918750625
+          },
+          {
+            "cooks": 95000,
+            "rss_bytes": 183861248,
+            "elapsed_s": 136.315571166
+          },
+          {
+            "cooks": 100000,
+            "rss_bytes": 184238080,
+            "elapsed_s": 143.570491125
+          }
+        ],
+        "steady_state_rss_bytes": 189317120,
+        "peak_rss_bytes": 196771840,
+        "p50_ns": 1004333,
+        "p95_ns": 2247791,
+        "p99_ns": 7900083,
+        "max_ns": 81798250,
+        "stats": {
+          "recycle_every": 250,
+          "recycles": 399,
+          "reinit_max_ms": 54.072,
+          "reinit_p50_ms": 38.669
+        }
+      }
+    }
+  ]
+}

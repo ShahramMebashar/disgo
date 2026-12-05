@@ -1,4 +1,4 @@
-.PHONY: test lint cover ci ci-oracle oracle-up oracle-snapshot oracle-routes
+.PHONY: test lint cover ci ci-oracle oracle-up oracle-snapshot oracle-routes spike-cook
 
 test:
 	go test ./...
@@ -27,3 +27,10 @@ oracle-snapshot:
 
 oracle-routes:
 	oracle/bin/dump-routes
+
+# JS-runtime spike (ADR 0005); v8go needs cgo and -tags v8go. Needs the oracle up.
+spike-cook:
+	go build -tags v8go -o /tmp/cookspike ./spike/cook/cmd/cookspike
+	/tmp/cookspike -engines goja,v8go,node -corpus cook/corpus/spec.jsonl,cook/corpus/generated.jsonl,cook/corpus/probes.jsonl -sample 1000 -sample-engines goja -seed 1 -recycle 1000 -out spike/cook/results.json
+	/tmp/cookspike -no-reset -engines v8go -recycle 1000 -soak 100000 -corpus cook/corpus/generated.jsonl -out spike/cook/soak-v8go-recycle1000.json
+	/tmp/cookspike -no-reset -engines v8go -recycle 250 -soak 100000 -corpus cook/corpus/generated.jsonl -out spike/cook/soak-v8go-recycle250.json

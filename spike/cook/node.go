@@ -60,9 +60,7 @@ func NewNode(b *Bundle) (*Node, error) {
 		return nil, fmt.Errorf("start node: %w", err)
 	}
 	n.w, n.r = bufio.NewWriterSize(n.in, 1<<20), bufio.NewReaderSize(out, 1<<20)
-	scripts := append([]Script{{"prelude.js", b.PreludeJS()}, {"pretty-text.js", b.Core}}, b.Extras...)
-	scripts = append(scripts, Script{"setup.js", b.SetupJS()})
-	resp, err := n.roundTrip(map[string]any{"init": scripts})
+	resp, err := n.roundTrip(map[string]any{"init": b.Scripts()})
 	if err == nil && !resp.OK {
 		err = errors.New(resp.Error)
 	}

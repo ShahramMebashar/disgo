@@ -79,11 +79,19 @@ __Ruby = {};
 `
 }
 
-// SetupJS runs after the bundle and extras: setUnicode, and the cook entry
-// __disgo_cook(text, optJSON) used by every engine.
-func (b *Bundle) SetupJS() string {
-	return "__PrettyText.setUnicode(" + b.EmojiJSON + ");\n" +
-		"__disgo_cook = function (text, o) { return __PrettyText.cook(text, JSON.parse(o)); };\n"
+// Scripts is everything create_es6_context evaluates, in reference order:
+// prelude, core bundle, __PrettyText.setUnicode (pretty_text.rb:102-103),
+// plugin and vendored scripts, then the __disgo_cook(text, optJSON) entry
+// every engine calls.
+func (b *Bundle) Scripts() []Script {
+	out := []Script{
+		{"prelude.js", b.PreludeJS()},
+		{"pretty-text.js", b.Core},
+		{"set-unicode.js", "__PrettyText.setUnicode(" + b.EmojiJSON + ");\n"},
+	}
+	out = append(out, b.Extras...)
+	return append(out, Script{"cook-entry.js",
+		"__disgo_cook = function (text, o) { return __PrettyText.cook(text, JSON.parse(o)); };\n"})
 }
 
 // OptionsJSON builds the second __PrettyText.cook argument the way

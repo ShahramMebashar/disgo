@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-12-05T18:46:33Z",
+  "command": "cookspike -engines goja,v8go,node -corpus cook/corpus/spec.jsonl,cook/corpus/generated.jsonl,cook/corpus/probes.jsonl -sample 1000 -sample-engines goja -seed 1 -recycle 1000 -out spike/cook/results.json",
+  "generated_at": "2026-12-05T19:05:27Z",
   "go_version": "go1.27.4",
   "platform": "darwin/arm64",
   "corpora": [
@@ -11,8 +12,8 @@
     {
       "engine": "goja",
       "variant": "github.com/dop251/goja",
-      "init_ms": 134,
-      "rss_bytes": 92798976,
+      "init_ms": 131,
+      "rss_bytes": 94453760,
       "corpora": {
         "generated": {
           "engine": "goja",
@@ -20,9 +21,9 @@
           "exact": 1000,
           "normalized_equal": 1000,
           "errors": 0,
-          "p50_ns": 463026334,
-          "p95_ns": 482205000,
-          "rss_bytes": 92798976,
+          "p50_ns": 459096958,
+          "p95_ns": 484342375,
+          "rss_bytes": 94453760,
           "helper_misses": 0,
           "sample": "sampled 1000/10000 (seed 1)"
         },
@@ -32,9 +33,9 @@
           "exact": 5,
           "normalized_equal": 5,
           "errors": 1,
-          "p50_ns": 233740500,
-          "p95_ns": 259012667,
-          "rss_bytes": 92798976,
+          "p50_ns": 225049250,
+          "p95_ns": 250348583,
+          "rss_bytes": 94453760,
           "helper_misses": 0
         },
         "spec": {
@@ -43,16 +44,16 @@
           "exact": 185,
           "normalized_equal": 185,
           "errors": 0,
-          "p50_ns": 230689542,
-          "p95_ns": 461511125,
-          "rss_bytes": 92798976,
+          "p50_ns": 228002708,
+          "p95_ns": 450450625,
+          "rss_bytes": 94453760,
           "helper_misses": 0,
           "mismatches": [
             {
               "id": "831a127e940327e9",
               "raw": "hello 👱🏿‍♀️",
-              "ref": "<p>hello <img src=\"/images/emoji/twitter/blonde_woman/6.png?v=16\" title=\":blonde_woman:t6:\" class=\"emoji\" alt=\":blonde_woman:t6:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
-              "got": "<p>hello <img src=\"/images/emoji/twitter/person_blond_hair.png?v=16\" title=\":person_blond_hair:\" class=\"emoji\" alt=\":person_blond_hair:\" loading=\"lazy\" width=\"20\" height=\"20\">🏿‍:female_sign:</p>",
+              "ref": "\u003cp\u003ehello \u003cimg src=\"/images/emoji/twitter/blonde_woman/6.png?v=16\" title=\":blonde_woman:t6:\" class=\"emoji\" alt=\":blonde_woman:t6:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e\u003c/p\u003e",
+              "got": "\u003cp\u003ehello \u003cimg src=\"/images/emoji/twitter/person_blond_hair.png?v=16\" title=\":person_blond_hair:\" class=\"emoji\" alt=\":person_blond_hair:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e🏿‍:female_sign:\u003c/p\u003e",
               "differences": [
                 {
                   "Path": "$.p[0].img[0]@alt",
@@ -71,7 +72,7 @@
                 },
                 {
                   "Path": "$.p[0]#text[1]",
-                  "Ref": "<absent>",
+                  "Ref": "\u003cabsent\u003e",
                   "Disgo": "🏿‍:female_sign:"
                 }
               ]
@@ -79,8 +80,8 @@
             {
               "id": "ca87b107aafcfec6",
               "raw": "hello 👩‍🎤",
-              "ref": "<p>hello <img src=\"/images/emoji/twitter/woman_singer.png?v=16\" title=\":woman_singer:\" class=\"emoji\" alt=\":woman_singer:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
-              "got": "<p>hello 👩‍🎤</p>",
+              "ref": "\u003cp\u003ehello \u003cimg src=\"/images/emoji/twitter/woman_singer.png?v=16\" title=\":woman_singer:\" class=\"emoji\" alt=\":woman_singer:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e\u003c/p\u003e",
+              "got": "\u003cp\u003ehello 👩‍🎤\u003c/p\u003e",
               "differences": [
                 {
                   "Path": "$.p[0]#text",
@@ -89,16 +90,16 @@
                 },
                 {
                   "Path": "$.p[0].img[0]",
-                  "Ref": "<img>",
-                  "Disgo": "<absent>"
+                  "Ref": "\u003cimg\u003e",
+                  "Disgo": "\u003cabsent\u003e"
                 }
               ]
             },
             {
               "id": "ba015603bdb472fa",
               "raw": "hello 👩🏾‍🎓",
-              "ref": "<p>hello <img src=\"/images/emoji/twitter/woman_student/5.png?v=16\" title=\":woman_student:t5:\" class=\"emoji\" alt=\":woman_student:t5:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
-              "got": "<p>hello 👩🏾‍🎓</p>",
+              "ref": "\u003cp\u003ehello \u003cimg src=\"/images/emoji/twitter/woman_student/5.png?v=16\" title=\":woman_student:t5:\" class=\"emoji\" alt=\":woman_student:t5:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e\u003c/p\u003e",
+              "got": "\u003cp\u003ehello 👩🏾‍🎓\u003c/p\u003e",
               "differences": [
                 {
                   "Path": "$.p[0]#text",
@@ -107,16 +108,16 @@
                 },
                 {
                   "Path": "$.p[0].img[0]",
-                  "Ref": "<img>",
-                  "Disgo": "<absent>"
+                  "Ref": "\u003cimg\u003e",
+                  "Disgo": "\u003cabsent\u003e"
                 }
               ]
             },
             {
               "id": "be1c67de558890d1",
               "raw": "hello 🤷‍♀️",
-              "ref": "<p>hello <img src=\"/images/emoji/twitter/woman_shrugging.png?v=16\" title=\":woman_shrugging:\" class=\"emoji\" alt=\":woman_shrugging:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
-              "got": "<p>hello 🤷‍♀️</p>",
+              "ref": "\u003cp\u003ehello \u003cimg src=\"/images/emoji/twitter/woman_shrugging.png?v=16\" title=\":woman_shrugging:\" class=\"emoji\" alt=\":woman_shrugging:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e\u003c/p\u003e",
+              "got": "\u003cp\u003ehello 🤷‍♀️\u003c/p\u003e",
               "differences": [
                 {
                   "Path": "$.p[0]#text",
@@ -125,16 +126,16 @@
                 },
                 {
                   "Path": "$.p[0].img[0]",
-                  "Ref": "<img>",
-                  "Disgo": "<absent>"
+                  "Ref": "\u003cimg\u003e",
+                  "Disgo": "\u003cabsent\u003e"
                 }
               ]
             },
             {
               "id": "371d7da38eb8b89d",
               "raw": "❤️‍🔥",
-              "ref": "<p><img src=\"/images/emoji/twitter/heart_on_fire.png?v=16\" title=\":heart_on_fire:\" class=\"emoji only-emoji\" alt=\":heart_on_fire:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
-              "got": "<p><img src=\"/images/emoji/twitter/heart.png?v=16\" title=\":heart:\" class=\"emoji\" alt=\":heart:\" loading=\"lazy\" width=\"20\" height=\"20\">‍:fire:</p>",
+              "ref": "\u003cp\u003e\u003cimg src=\"/images/emoji/twitter/heart_on_fire.png?v=16\" title=\":heart_on_fire:\" class=\"emoji only-emoji\" alt=\":heart_on_fire:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e\u003c/p\u003e",
+              "got": "\u003cp\u003e\u003cimg src=\"/images/emoji/twitter/heart.png?v=16\" title=\":heart:\" class=\"emoji\" alt=\":heart:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e‍:fire:\u003c/p\u003e",
               "differences": [
                 {
                   "Path": "$.p[0].img[0]@alt",
@@ -158,7 +159,7 @@
                 },
                 {
                   "Path": "$.p[0]#text",
-                  "Ref": "<absent>",
+                  "Ref": "\u003cabsent\u003e",
                   "Disgo": "‍:fire:"
                 }
               ]
@@ -166,12 +167,12 @@
             {
               "id": "9f1abc7dfbd7b8fa",
               "raw": "🐦‍🔥",
-              "ref": "<p><img src=\"/images/emoji/twitter/phoenix.png?v=16\" title=\":phoenix:\" class=\"emoji only-emoji\" alt=\":phoenix:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
-              "got": "<p>🐦‍🔥</p>",
+              "ref": "\u003cp\u003e\u003cimg src=\"/images/emoji/twitter/phoenix.png?v=16\" title=\":phoenix:\" class=\"emoji only-emoji\" alt=\":phoenix:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e\u003c/p\u003e",
+              "got": "\u003cp\u003e🐦‍🔥\u003c/p\u003e",
               "differences": [
                 {
                   "Path": "$.p[0].img[0]",
-                  "Ref": "<img>",
+                  "Ref": "\u003cimg\u003e",
                   "Disgo": "🐦‍🔥"
                 }
               ]
@@ -179,13 +180,13 @@
           ]
         }
       },
-      "note": "generated.jsonl sampled 1000/10000 (seed 1): goja was cut short at the user request because of its speed (p95 ~450ms per cook). Its spec result (185/191) already decides its exclusion under the ADR 0005 rules unless the misses are shim differences; they are not (goja regexp mis-evaluates emojiReplacementRegex on ZWJ emoji sequences)."
+      "note": "generated.jsonl sampled 1000/10000 (seed 1) via -sample; engines outside -sample-engines ran it in full"
     },
     {
       "engine": "v8go",
-      "variant": "rogchap.com/v8go v0.9.0",
-      "init_ms": 43,
-      "rss_bytes": 1243398144,
+      "variant": "rogchap.com/v8go v0.9.0 (V8 11.1)",
+      "init_ms": 38,
+      "rss_bytes": 284934144,
       "corpora": {
         "generated": {
           "engine": "v8go",
@@ -193,9 +194,9 @@
           "exact": 10000,
           "normalized_equal": 10000,
           "errors": 0,
-          "p50_ns": 775917,
-          "p95_ns": 1523208,
-          "rss_bytes": 1243398144,
+          "p50_ns": 854708,
+          "p95_ns": 1646375,
+          "rss_bytes": 284934144,
           "helper_misses": 0
         },
         "probes": {
@@ -204,9 +205,9 @@
           "exact": 5,
           "normalized_equal": 5,
           "errors": 1,
-          "p50_ns": 715500,
-          "p95_ns": 2993375,
-          "rss_bytes": 1243398144,
+          "p50_ns": 1026042,
+          "p95_ns": 2906792,
+          "rss_bytes": 284934144,
           "helper_misses": 0
         },
         "spec": {
@@ -215,18 +216,24 @@
           "exact": 191,
           "normalized_equal": 191,
           "errors": 0,
-          "p50_ns": 710167,
-          "p95_ns": 2978750,
-          "rss_bytes": 1243398144,
+          "p50_ns": 721792,
+          "p95_ns": 2679291,
+          "rss_bytes": 284934144,
           "helper_misses": 0
         }
+      },
+      "stats": {
+        "recycle_every": 1000,
+        "recycles": 10,
+        "reinit_max_ms": 41.016,
+        "reinit_p50_ms": 39.475
       }
     },
     {
       "engine": "node",
       "variant": "node sidecar (node-host.mjs)",
       "init_ms": 62,
-      "rss_bytes": 403472384,
+      "rss_bytes": 396328960,
       "corpora": {
         "generated": {
           "engine": "node",
@@ -234,9 +241,9 @@
           "exact": 10000,
           "normalized_equal": 10000,
           "errors": 0,
-          "p50_ns": 929375,
-          "p95_ns": 1383917,
-          "rss_bytes": 403472384,
+          "p50_ns": 907416,
+          "p95_ns": 1329125,
+          "rss_bytes": 396328960,
           "helper_misses": 0
         },
         "probes": {
@@ -245,9 +252,9 @@
           "exact": 5,
           "normalized_equal": 5,
           "errors": 1,
-          "p50_ns": 1746125,
-          "p95_ns": 4460041,
-          "rss_bytes": 403472384,
+          "p50_ns": 1692500,
+          "p95_ns": 4295166,
+          "rss_bytes": 396328960,
           "helper_misses": 0
         },
         "spec": {
@@ -256,13 +263,12 @@
           "exact": 191,
           "normalized_equal": 191,
           "errors": 0,
-          "p50_ns": 788000,
-          "p95_ns": 1879042,
-          "rss_bytes": 403472384,
+          "p50_ns": 791167,
+          "p95_ns": 1978250,
+          "rss_bytes": 396328960,
           "helper_misses": 0
         }
       }
     }
-  ],
-  "command": "cookspike -engines goja,v8go,node -corpus cook/corpus/spec.jsonl,cook/corpus/generated.jsonl,cook/corpus/probes.jsonl -sample 1000 -sample-engines goja -seed 1 -out spike/cook/results.json"
+  ]
 }
