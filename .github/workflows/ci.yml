@@ -1,8 +1,9 @@
 name: ci
 
-# The M0b performance benchmark is NOT a blocking job: shared CI runners make
-# timing too noisy to gate on. Run it manually (workflow_dispatch, or `make bench`
-# locally); the parity job picks up bench-results.json only when it is present.
+# The performance benchmark (`bench` job) runs only on workflow_dispatch: shared
+# CI runners make timing too noisy to gate on every push. The parity job picks up
+# its bench-results.json artifact only when that job ran. `parity gate` itself
+# (local, at release) requires fresh bench evidence from `make bench`.
 on:
   push:
   pull_request:
@@ -37,6 +38,11 @@ jobs:
       - uses: golangci/golangci-lint-action@v8
         with:
           version: v2.15.0
+      - name: Lint (-tags disgotest)
+        uses: golangci/golangci-lint-action@v8
+        with:
+          version: v2.15.0
+          args: --build-tags disgotest
       - name: Test (default build, race, JSON for parity)
         run: |
           set -o pipefail
@@ -106,14 +112,38 @@ jobs:
         with:
           go-version-file: go.mod
       - uses: ./.github/actions/oracle
-      - name: Re-record a 200-entry sample and compare
+      - name: Re-record spec and probes in full, a 200-entry generated sample, and compare
         run: |
+          go run ./cmd/cookcorpus record -in cook/corpus/inputs-spec.json -out cook/corpus/spec.jsonl -verify
+          go run ./cmd/cookcorpus record -in cook/corpus/inputs-probes.json -out cook/corpus/probes.jsonl -verify
           go run ./cmd/cookcorpus generate -n 10000 -seed 1
           go run ./cmd/cookcorpus record -in cook/corpus/inputs-generated.json -out cook/corpus/generated.jsonl -sample 200 -verify
-          git diff --exit-code -- 'cook/corpus/*.jsonl'
+
+  bench:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: ./.github/actions/oracle
+      - name: Benchmark (Spec §9)
+        run: make bench
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-results
+          path: bench-results.json
+          if-no-files-found: ignore
 
   parity:
-    needs: [test, oracle, e2e]
+    needs: [test, oracle, e2e, bench]
+    # bench is skipped outside workflow_dispatch; parity still runs then.
+    if: >-
+      !cancelled() && needs.test.result == 'success' && needs.oracle.result == 'success'
+      && needs.e2e.result == 'success'
+      && (needs.bench.result == 'success' || needs.bench.result == 'skipped')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -126,6 +156,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: oracle-results
+      - uses: actions/download-artifact@v4
+        if: needs.bench.result == 'success'
+        with:
+          name: bench-results
       - name: Parity check (bench JSON only if present)
         run: |
           args=(-test-json test.json -oracle-json oracle-results.json)
