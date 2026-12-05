@@ -37,16 +37,17 @@ The cookspike binary is built with `-tags v8go`; see `make spike-cook`. `-recycl
 
 | Engine | spec.jsonl (191) | generated.jsonl | probes (5) | p50 / p95 per cook (spec) | p50 / p95 per cook (generated) | Peak RSS | Init |
 |---|---|---|---|---|---|---|---|
-| goja (`github.com/dop251/goja`) | 185/191 = **96.86%** | 1000/1000 = 100%, **sampled 1000/10000 (seed 1)** | 5/5 | 228.0 / 450.5 ms | 459.1 / 484.3 ms | 90 MiB | 131 ms |
-| v8go (`rogchap.com/v8go` v0.9.0, V8 11.1), recycle 1000 | 191/191 = **100%** | 10000/10000 = **100%** | 5/5 | 0.72 / 2.67 ms | 0.85 / 1.64 ms | 271 MiB | 38 ms |
-| Node sidecar (`node-host.mjs`) | 191/191 = 100% | 10000/10000 = 100% | 5/5 | 0.79 / 1.97 ms | 0.90 / 1.32 ms | 377 MiB (Go + node) | 62 ms |
+| goja (`github.com/dop251/goja`) | 185/191 = **96.86%** | 855/1000 = **85.5%**, **sampled 1000/10000 (seed 1)** | 5/5 | 225.9 / 451.5 ms | 454.8 / 479.7 ms | 87 MiB | 126 ms |
+| v8go (`rogchap.com/v8go` v0.9.0, V8 11.1), recycle 1000 | 191/191 = **100%** | 10000/10000 = **100%** | 5/5 | 0.72 / 2.57 ms | 0.87 / 1.83 ms | 273 MiB | 42 ms |
+| Node sidecar (`node-host.mjs`) | 191/191 = 100% | 10000/10000 = 100% | 5/5 | 0.80 / 1.98 ms | 0.92 / 1.41 ms | 384 MiB (Go + node) | 83 ms |
 
 How to read the table:
 
 - Equality is normalized, and every normalized-equal output was also **byte-exact after the reference cleanup**.
 - No engine made an unrecorded helper call.
 - The one expected probe error (`markdown_it_rules: ["nonexistent"]`) was raised by every engine.
-- v8go's p95 includes its 10 recycles (re-init p50 39.5 ms).
+- v8go's p95 includes its 10 recycles (re-init p50 39.2 ms).
+- Re-run on 2026-12-05 in the M0b final fix, after `generated.jsonl` was re-recorded with a non-ASCII generator branch (ZWJ emoji, CJK, RTL; 3676 of 10000 entries). v8go and Node stay at 100%. Goja's generated sample fell from 100% to 85.5%: every recorded miss contains a ZWJ sequence, the same regexp cause as its spec misses below. The memory soak below predates the re-record.
 
 The user stopped goja's full run over `generated.jsonl` partway, because of its speed: at a p95 of about 450 ms per cook, 10,000 entries take over an hour. Its generated figures therefore come from a fixed 1000-entry sample (seed 1). results.json marks the sample on that result and in goja's note. Goja's spec result (185/191) already excludes it under the rules below, unless its misses are shim differences, and they are not. v8go and Node ran every corpus in full.
 

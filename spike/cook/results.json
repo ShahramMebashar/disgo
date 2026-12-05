@@ -1,6 +1,6 @@
 {
   "command": "cookspike -engines goja,v8go,node -corpus cook/corpus/spec.jsonl,cook/corpus/generated.jsonl,cook/corpus/probes.jsonl -sample 1000 -sample-engines goja -seed 1 -recycle 1000 -out spike/cook/results.json",
-  "generated_at": "2026-12-05T19:05:27Z",
+  "generated_at": "2026-12-05T20:40:15Z",
   "go_version": "go1.27.4",
   "platform": "darwin/arm64",
   "corpora": [
@@ -12,19 +12,696 @@
     {
       "engine": "goja",
       "variant": "github.com/dop251/goja",
-      "init_ms": 131,
-      "rss_bytes": 94453760,
+      "init_ms": 126,
+      "rss_bytes": 90767360,
       "corpora": {
         "generated": {
           "engine": "goja",
           "total": 1000,
-          "exact": 1000,
-          "normalized_equal": 1000,
+          "exact": 855,
+          "normalized_equal": 855,
           "errors": 0,
-          "p50_ns": 459096958,
-          "p95_ns": 484342375,
-          "rss_bytes": 94453760,
+          "p50_ns": 454752333,
+          "p95_ns": 479657667,
+          "rss_bytes": 90767360,
           "helper_misses": 0,
+          "mismatches": [
+            {
+              "id": "1ab16f515c41202b",
+              "raw": "<img src=\"x\" onerror=\"y\"> 👩‍👩‍👧‍👦 sed ~~tempor lorem aliqua~~\n\n[lorem sit](http://example.org/path#frag) <b>bold</b> <!-- c -->\n\namet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna \n\n    1. @alice [sed](www.example.net) café naïve Ünïcödé aliqua\n    2. *forum topic sit* **eiusmod amet**",
+              "ref": "<p><img src=\"\"> <img src=\"/images/emoji/twitter/family_woman_woman_girl_boy.png?v=16\" title=\":family_woman_woman_girl_boy:\" class=\"emoji\" alt=\":family_woman_woman_girl_boy:\" loading=\"lazy\" width=\"20\" height=\"20\"> sed <s>tempor lorem aliqua</s></p>\n<p><a href=\"http://example.org/path#frag\" rel=\"noopener nofollow ugc\">lorem sit</a> <b>bold</b> </p>\n<p>amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna</p>\n<pre><code>1. @alice [sed](www.example.net) café naïve Ünïcödé aliqua\n2. *forum topic sit* **eiusmod amet**\n</code></pre>",
+              "got": "<p><img src=\"\"> 👩‍👩‍👧‍👦 sed <s>tempor lorem aliqua</s></p>\n<p><a href=\"http://example.org/path#frag\" rel=\"noopener nofollow ugc\">lorem sit</a> <b>bold</b> </p>\n<p>amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna amet dolore sit magna</p>\n<pre><code>1. @alice [sed](www.example.net) café naïve Ünïcödé aliqua\n2. *forum topic sit* **eiusmod amet**\n</code></pre>",
+              "differences": [
+                {
+                  "Path": "$.p[0]#text",
+                  "Ref": " ",
+                  "Disgo": " 👩‍👩‍👧‍👦 sed "
+                },
+                {
+                  "Path": "$.p[0].img[1]",
+                  "Ref": "<img>",
+                  "Disgo": "<s>"
+                },
+                {
+                  "Path": "$.p[0]#text[1]",
+                  "Ref": " sed ",
+                  "Disgo": "<absent>"
+                },
+                {
+                  "Path": "$.p[0].s[0]",
+                  "Ref": "<s>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "aa09c340d17ce654",
+              "raw": "<details><summary>s</summary>body</details>\n\n<details><summary>s</summary>body</details>\n\n    1. `sit()`\n  2. 🏳️‍🌈 consectetur https://example.com\n  3. :tada: `consectetur()`\n    4. **do thread** ~~dolore reply ut~~ <details><summary>s</summary>body</details> ~~dolor~~\n5. <http://example.org/path#frag>",
+              "ref": "<details><summary>s</summary>body</details>\n<details><summary>s</summary>body</details>\n<pre><code>1. `sit()`\n</code></pre>\n<ol start=\"2\">\n<li><img src=\"/images/emoji/twitter/rainbow_flag.png?v=16\" title=\":rainbow_flag:\" class=\"emoji\" alt=\":rainbow_flag:\" loading=\"lazy\" width=\"20\" height=\"20\"> consectetur <a href=\"https://example.com\" rel=\"noopener nofollow ugc\">https://example.com</a></li>\n<li><img src=\"/images/emoji/twitter/tada.png?v=16\" title=\":tada:\" class=\"emoji\" alt=\":tada:\" loading=\"lazy\" width=\"20\" height=\"20\"> <code>consectetur()</code><br>\n4. <strong>do thread</strong> <s>dolore reply ut</s> <details><summary>s</summary>body</details> <s>dolor</s></li>\n<li><a href=\"http://example.org/path#frag\" rel=\"noopener nofollow ugc\">http://example.org/path#frag</a></li>\n</ol>",
+              "got": "<details><summary>s</summary>body</details>\n<details><summary>s</summary>body</details>\n<pre><code>1. `sit()`\n</code></pre>\n<ol start=\"2\">\n<li>🏳️‍🌈 consectetur <a href=\"https://example.com\" rel=\"noopener nofollow ugc\">https://example.com</a></li>\n<li><img src=\"/images/emoji/twitter/tada.png?v=16\" title=\":tada:\" class=\"emoji\" alt=\":tada:\" loading=\"lazy\" width=\"20\" height=\"20\"> <code>consectetur()</code><br>\n4. <strong>do thread</strong> <s>dolore reply ut</s> <details><summary>s</summary>body</details> <s>dolor</s></li>\n<li><a href=\"http://example.org/path#frag\" rel=\"noopener nofollow ugc\">http://example.org/path#frag</a></li>\n</ol>",
+              "differences": [
+                {
+                  "Path": "$.ol[0].li[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "🏳️‍🌈 consectetur "
+                },
+                {
+                  "Path": "$.ol[0].li[0]#text",
+                  "Ref": " consectetur ",
+                  "Disgo": "<a>"
+                },
+                {
+                  "Path": "$.ol[0].li[0].a[0]",
+                  "Ref": "<a>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "a8471f24168f14d3",
+              "raw": ":heart: :not_an_emoji: <https://example.com/a/b?c=d&e=f>\n\n[quote=\"Alice, post:1, topic:1\"]\n`dolore()` @alice\n\n[quote=\"Alice, post:1, topic:1\"]\n_reply_ and __sed__ @Alice\n\n[quote=\"Alice, post:1, topic:1\"]\n🏳️‍🌈 topic **dolor tempor eiusmod**\n[/quote]\n[/quote]\n[/quote]\n\n```rust\nipsum magna forum reply aliqua\n```\n\n[quote=\"Alice, post:1, topic:1\"]\n[elit](www.example.net) ![magna](http://example.org/path#frag/img.png)\n\n[quote=\"nobody, post:1, topic:1\"]\n#general **amet** thread reply @nobody\n\n> et consectetur aliqua post dolor ipsum **ut incididunt sit** ![labore](www.example.net/img.png)\n[/quote]\n[/quote]\n\n```ruby\nlabore thread\n```",
+              "ref": "<p><img src=\"/images/emoji/twitter/heart.png?v=16\" title=\":heart:\" class=\"emoji\" alt=\":heart:\" loading=\"lazy\" width=\"20\" height=\"20\"> :not_an_emoji: <a href=\"https://example.com/a/b?c=d&amp;e=f\" rel=\"noopener nofollow ugc\">https://example.com/a/b?c=d&amp;e=f</a></p>\n<aside class=\"quote no-group\" data-username=\"Alice\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"//localhost/letter_avatar_proxy/v4/letter/a/779978/48.png\" class=\"avatar\"> Alice:</div>\n<blockquote>\n<p><code>dolore()</code> <a class=\"mention\" href=\"/u/alice\">@alice</a></p>\n<aside class=\"quote no-group\" data-username=\"Alice\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"//localhost/letter_avatar_proxy/v4/letter/a/779978/48.png\" class=\"avatar\"> Alice:</div>\n<blockquote>\n<p><em>reply</em> and <strong>sed</strong> <a class=\"mention\" href=\"/u/alice\">@Alice</a></p>\n<aside class=\"quote no-group\" data-username=\"Alice\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"//localhost/letter_avatar_proxy/v4/letter/a/779978/48.png\" class=\"avatar\"> Alice:</div>\n<blockquote>\n<p><img src=\"/images/emoji/twitter/rainbow_flag.png?v=16\" title=\":rainbow_flag:\" class=\"emoji\" alt=\":rainbow_flag:\" loading=\"lazy\" width=\"20\" height=\"20\"> topic <strong>dolor tempor eiusmod</strong></p>\n</blockquote>\n</aside>\n</blockquote>\n</aside>\n</blockquote>\n</aside>\n<pre data-code-wrap=\"rust\"><code class=\"lang-rust\">ipsum magna forum reply aliqua\n</code></pre>\n<aside class=\"quote no-group\" data-username=\"Alice\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"//localhost/letter_avatar_proxy/v4/letter/a/779978/48.png\" class=\"avatar\"> Alice:</div>\n<blockquote>\n<p><a>elit</a> <img src=\"http://example.org/path#frag/img.png\" alt=\"magna\"></p>\n<aside class=\"quote no-group\" data-username=\"nobody\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n nobody:</div>\n<blockquote>\n<p><a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> <strong>amet</strong> thread reply <span class=\"mention\">@nobody</span></p>\n<blockquote>\n<p>et consectetur aliqua post dolor ipsum <strong>ut incididunt sit</strong> <img src=\"\" alt=\"labore\"></p>\n</blockquote>\n</blockquote>\n</aside>\n</blockquote>\n</aside>\n<pre data-code-wrap=\"ruby\"><code class=\"lang-ruby\">labore thread\n</code></pre>",
+              "got": "<p><img src=\"/images/emoji/twitter/heart.png?v=16\" title=\":heart:\" class=\"emoji\" alt=\":heart:\" loading=\"lazy\" width=\"20\" height=\"20\"> :not_an_emoji: <a href=\"https://example.com/a/b?c=d&amp;e=f\" rel=\"noopener nofollow ugc\">https://example.com/a/b?c=d&amp;e=f</a></p>\n<aside class=\"quote no-group\" data-username=\"Alice\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"//localhost/letter_avatar_proxy/v4/letter/a/779978/48.png\" class=\"avatar\"> Alice:</div>\n<blockquote>\n<p><code>dolore()</code> <a class=\"mention\" href=\"/u/alice\">@alice</a></p>\n<aside class=\"quote no-group\" data-username=\"Alice\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"//localhost/letter_avatar_proxy/v4/letter/a/779978/48.png\" class=\"avatar\"> Alice:</div>\n<blockquote>\n<p><em>reply</em> and <strong>sed</strong> <a class=\"mention\" href=\"/u/alice\">@Alice</a></p>\n<aside class=\"quote no-group\" data-username=\"Alice\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"//localhost/letter_avatar_proxy/v4/letter/a/779978/48.png\" class=\"avatar\"> Alice:</div>\n<blockquote>\n<p>🏳️‍🌈 topic <strong>dolor tempor eiusmod</strong></p>\n</blockquote>\n</aside>\n</blockquote>\n</aside>\n</blockquote>\n</aside>\n<pre data-code-wrap=\"rust\"><code class=\"lang-rust\">ipsum magna forum reply aliqua\n</code></pre>\n<aside class=\"quote no-group\" data-username=\"Alice\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"//localhost/letter_avatar_proxy/v4/letter/a/779978/48.png\" class=\"avatar\"> Alice:</div>\n<blockquote>\n<p><a>elit</a> <img src=\"http://example.org/path#frag/img.png\" alt=\"magna\"></p>\n<aside class=\"quote no-group\" data-username=\"nobody\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n nobody:</div>\n<blockquote>\n<p><a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> <strong>amet</strong> thread reply <span class=\"mention\">@nobody</span></p>\n<blockquote>\n<p>et consectetur aliqua post dolor ipsum <strong>ut incididunt sit</strong> <img src=\"\" alt=\"labore\"></p>\n</blockquote>\n</blockquote>\n</aside>\n</blockquote>\n</aside>\n<pre data-code-wrap=\"ruby\"><code class=\"lang-ruby\">labore thread\n</code></pre>",
+              "differences": [
+                {
+                  "Path": "$.aside[0].blockquote[0].aside[0].blockquote[0].aside[0].blockquote[0].p[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "🏳️‍🌈 topic "
+                },
+                {
+                  "Path": "$.aside[0].blockquote[0].aside[0].blockquote[0].aside[0].blockquote[0].p[0]#text",
+                  "Ref": " topic ",
+                  "Disgo": "<strong>"
+                },
+                {
+                  "Path": "$.aside[0].blockquote[0].aside[0].blockquote[0].aside[0].blockquote[0].p[0].strong[0]",
+                  "Ref": "<strong>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "3d69aba5f9c23768",
+              "raw": "---\n\n👨🏽‍💻 thread @admin1 `topic()` www.example.net\n\n    adipiscing topic topic\n    incididunt ipsum magna",
+              "ref": "<hr>\n<p><img src=\"/images/emoji/twitter/man_technologist/4.png?v=16\" title=\":man_technologist:t4:\" class=\"emoji\" alt=\":man_technologist:t4:\" loading=\"lazy\" width=\"20\" height=\"20\"> thread <a class=\"mention\" href=\"/u/admin1\">@admin1</a> <code>topic()</code> <a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a></p>\n<pre><code>adipiscing topic topic\nincididunt ipsum magna\n</code></pre>",
+              "got": "<hr>\n<p>👨🏽‍💻 thread <a class=\"mention\" href=\"/u/admin1\">@admin1</a> <code>topic()</code> <a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a></p>\n<pre><code>adipiscing topic topic\nincididunt ipsum magna\n</code></pre>",
+              "differences": [
+                {
+                  "Path": "$.p[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "👨🏽‍💻 thread "
+                },
+                {
+                  "Path": "$.p[0]#text",
+                  "Ref": " thread ",
+                  "Disgo": "<a>"
+                },
+                {
+                  "Path": "$.p[0].a[0]",
+                  "Ref": "<a>",
+                  "Disgo": " "
+                },
+                {
+                  "Path": "$.p[0]#text[1]",
+                  "Ref": " ",
+                  "Disgo": "<code>"
+                },
+                {
+                  "Path": "$.p[0].code[0]",
+                  "Ref": "<code>",
+                  "Disgo": " "
+                },
+                {
+                  "Path": "$.p[0]#text[2]",
+                  "Ref": " ",
+                  "Disgo": "<a>"
+                },
+                {
+                  "Path": "$.p[0].a[1]",
+                  "Ref": "<a>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "20998704f8ab7a68",
+              "raw": "![sed](http://example.org/path#frag/img.png) `do()` ~~ipsum eiusmod~~\n\n| dolor | et | magna |\n| ---: | --- | :---: |\n| 🏳️‍🌈 eiusmod | <b>bold</b> | ~~tempor elit ut~~ |",
+              "ref": "<p><img src=\"http://example.org/path#frag/img.png\" alt=\"sed\"> <code>do()</code> <s>ipsum eiusmod</s></p>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:right\">dolor</th>\n<th>et</th>\n<th style=\"text-align:center\">magna</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:right\"><img src=\"/images/emoji/twitter/rainbow_flag.png?v=16\" title=\":rainbow_flag:\" class=\"emoji\" alt=\":rainbow_flag:\" loading=\"lazy\" width=\"20\" height=\"20\"> eiusmod</td>\n<td><b>bold</b></td>\n<td style=\"text-align:center\"><s>tempor elit ut</s></td>\n</tr>\n</tbody>\n</table>\n</div>",
+              "got": "<p><img src=\"http://example.org/path#frag/img.png\" alt=\"sed\"> <code>do()</code> <s>ipsum eiusmod</s></p>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:right\">dolor</th>\n<th>et</th>\n<th style=\"text-align:center\">magna</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:right\">🏳️‍🌈 eiusmod</td>\n<td><b>bold</b></td>\n<td style=\"text-align:center\"><s>tempor elit ut</s></td>\n</tr>\n</tbody>\n</table>\n</div>",
+              "differences": [
+                {
+                  "Path": "$.div[0].table[0].tbody[0].tr[0].td[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "🏳️‍🌈 eiusmod"
+                },
+                {
+                  "Path": "$.div[0].table[0].tbody[0].tr[0].td[0]#text",
+                  "Ref": " eiusmod",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "4a80497d4204bf35",
+              "raw": "| labore | elit | sed |\n| ---: | --- | --- |\n| :tada: | *sed* | [labore](http://example.org/path#frag) |\n| [dolore](ftp://files.example.com/x) | 👩‍👩‍👧‍👦 magna | :tada: |\n\nipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit \n\n**do post**\n\n    et aliqua\n    magna post magna",
+              "ref": "<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:right\">labore</th>\n<th>elit</th>\n<th>sed</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:right\"><img src=\"/images/emoji/twitter/tada.png?v=16\" title=\":tada:\" class=\"emoji only-emoji\" alt=\":tada:\" loading=\"lazy\" width=\"20\" height=\"20\"></td>\n<td><em>sed</em></td>\n<td><a href=\"http://example.org/path#frag\" rel=\"noopener nofollow ugc\">labore</a></td>\n</tr>\n<tr>\n<td style=\"text-align:right\"><a>dolore</a></td>\n<td><img src=\"/images/emoji/twitter/family_woman_woman_girl_boy.png?v=16\" title=\":family_woman_woman_girl_boy:\" class=\"emoji\" alt=\":family_woman_woman_girl_boy:\" loading=\"lazy\" width=\"20\" height=\"20\"> magna</td>\n<td><img src=\"/images/emoji/twitter/tada.png?v=16\" title=\":tada:\" class=\"emoji only-emoji\" alt=\":tada:\" loading=\"lazy\" width=\"20\" height=\"20\"></td>\n</tr>\n</tbody>\n</table>\n</div><p>ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit</p>\n<p><strong>do post</strong></p>\n<pre><code>et aliqua\nmagna post magna\n</code></pre>",
+              "got": "<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:right\">labore</th>\n<th>elit</th>\n<th>sed</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:right\"><img src=\"/images/emoji/twitter/tada.png?v=16\" title=\":tada:\" class=\"emoji only-emoji\" alt=\":tada:\" loading=\"lazy\" width=\"20\" height=\"20\"></td>\n<td><em>sed</em></td>\n<td><a href=\"http://example.org/path#frag\" rel=\"noopener nofollow ugc\">labore</a></td>\n</tr>\n<tr>\n<td style=\"text-align:right\"><a>dolore</a></td>\n<td>👩‍👩‍👧‍👦 magna</td>\n<td><img src=\"/images/emoji/twitter/tada.png?v=16\" title=\":tada:\" class=\"emoji only-emoji\" alt=\":tada:\" loading=\"lazy\" width=\"20\" height=\"20\"></td>\n</tr>\n</tbody>\n</table>\n</div><p>ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit ipsum post elit</p>\n<p><strong>do post</strong></p>\n<pre><code>et aliqua\nmagna post magna\n</code></pre>",
+              "differences": [
+                {
+                  "Path": "$.div[0].table[0].tbody[0].tr[1].td[1].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "👩‍👩‍👧‍👦 magna"
+                },
+                {
+                  "Path": "$.div[0].table[0].tbody[0].tr[1].td[1]#text",
+                  "Ref": " magna",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "80f47b47fbc35b58",
+              "raw": "_labore_ and __eiusmod__ ![magna](https://example.com/a/b?c=d&e=f/img.png) `incididunt()` <www.example.net>\n\n[quote=\"admin1, post:1, topic:1\"]\n👩‍👩‍👧‍👦 thread <div class=\"x\">div</div> #missing\n\n> @Alice @alice\n[/quote]\n\n    adipiscing consectetur eiusmod\n    lorem sed labore sed\n\n- https://example.com/a_b_c\n  - <script>alert(1)</script>\n  - #missing ![forum](www.example.net/img.png) ~~post~~ :+1:\n  - _aliqua_ and __adipiscing__ café naïve Ünïcödé tempor\n  * <http://example.org/path#frag> <www.example.net>",
+              "ref": "<p><em>labore</em> and <strong>eiusmod</strong> <img src=\"https://example.com/a/b?c=d&amp;e=f/img.png\" alt=\"magna\"> <code>incididunt()</code> &lt;<a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a>&gt;</p>\n<aside class=\"quote no-group\" data-username=\"admin1\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"//localhost/letter_avatar_proxy/v4/letter/a/bbce88/48.png\" class=\"avatar\"> admin1:</div>\n<blockquote>\n<p><img src=\"/images/emoji/twitter/family_woman_woman_girl_boy.png?v=16\" title=\":family_woman_woman_girl_boy:\" class=\"emoji\" alt=\":family_woman_woman_girl_boy:\" loading=\"lazy\" width=\"20\" height=\"20\"> thread </p><div>div</div> <span class=\"hashtag-raw\">#missing</span><p></p>\n<blockquote>\n<p><a class=\"mention\" href=\"/u/alice\">@Alice</a> <a class=\"mention\" href=\"/u/alice\">@alice</a></p>\n</blockquote>\n</blockquote>\n</aside>\n<pre><code>adipiscing consectetur eiusmod\nlorem sed labore sed\n</code></pre>\n<ul>\n<li><a href=\"https://example.com/a_b_c\" class=\"inline-onebox-loading\" rel=\"noopener nofollow ugc\">https://example.com/a_b_c</a>\n<ul>\n<li>\n\n</li>\n<li><span class=\"hashtag-raw\">#missing</span> <img src=\"\" alt=\"forum\"> <s>post</s> <img src=\"/images/emoji/twitter/+1.png?v=16\" title=\":+1:\" class=\"emoji\" alt=\":+1:\" loading=\"lazy\" width=\"20\" height=\"20\"></li>\n<li><em>aliqua</em> and <strong>adipiscing</strong> café naïve Ünïcödé tempor</li>\n</ul>\n<ul>\n<li><a href=\"http://example.org/path#frag\" rel=\"noopener nofollow ugc\">http://example.org/path#frag</a> &lt;<a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a>&gt;</li>\n</ul>\n</li>\n</ul>",
+              "got": "<p><em>labore</em> and <strong>eiusmod</strong> <img src=\"https://example.com/a/b?c=d&amp;e=f/img.png\" alt=\"magna\"> <code>incididunt()</code> &lt;<a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a>&gt;</p>\n<aside class=\"quote no-group\" data-username=\"admin1\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"//localhost/letter_avatar_proxy/v4/letter/a/bbce88/48.png\" class=\"avatar\"> admin1:</div>\n<blockquote>\n<p>👩‍👩‍👧‍👦 thread </p><div>div</div> <span class=\"hashtag-raw\">#missing</span><p></p>\n<blockquote>\n<p><a class=\"mention\" href=\"/u/alice\">@Alice</a> <a class=\"mention\" href=\"/u/alice\">@alice</a></p>\n</blockquote>\n</blockquote>\n</aside>\n<pre><code>adipiscing consectetur eiusmod\nlorem sed labore sed\n</code></pre>\n<ul>\n<li><a href=\"https://example.com/a_b_c\" class=\"inline-onebox-loading\" rel=\"noopener nofollow ugc\">https://example.com/a_b_c</a>\n<ul>\n<li>\n\n</li>\n<li><span class=\"hashtag-raw\">#missing</span> <img src=\"\" alt=\"forum\"> <s>post</s> <img src=\"/images/emoji/twitter/+1.png?v=16\" title=\":+1:\" class=\"emoji\" alt=\":+1:\" loading=\"lazy\" width=\"20\" height=\"20\"></li>\n<li><em>aliqua</em> and <strong>adipiscing</strong> café naïve Ünïcödé tempor</li>\n</ul>\n<ul>\n<li><a href=\"http://example.org/path#frag\" rel=\"noopener nofollow ugc\">http://example.org/path#frag</a> &lt;<a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a>&gt;</li>\n</ul>\n</li>\n</ul>",
+              "differences": [
+                {
+                  "Path": "$.aside[0].blockquote[0].p[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "👩‍👩‍👧‍👦 thread"
+                },
+                {
+                  "Path": "$.aside[0].blockquote[0].p[0]#text",
+                  "Ref": " thread",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "b92077edd27cf806",
+              "raw": "  - @nobody [eiusmod](https://example.com/a_b_c) **tempor amet** 👨🏽‍💻 tempor\n* #general مرحبا بالعالم magna ![labore](https://example.com/a_b_c/img.png)\n- **dolore consectetur labore** :thinking:\n\n```bash\neiusmod forum magna do amet\nadipiscing ut adipiscing dolor\nut post\npost thread ut thread tempor\n```",
+              "ref": "<ul>\n<li><span class=\"mention\">@nobody</span> <a href=\"https://example.com/a_b_c\" rel=\"noopener nofollow ugc\">eiusmod</a> <strong>tempor amet</strong> <img src=\"/images/emoji/twitter/man_technologist/4.png?v=16\" title=\":man_technologist:t4:\" class=\"emoji\" alt=\":man_technologist:t4:\" loading=\"lazy\" width=\"20\" height=\"20\"> tempor</li>\n</ul>\n<ul>\n<li><a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> مرحبا بالعالم magna <img src=\"https://example.com/a_b_c/img.png\" alt=\"labore\"></li>\n</ul>\n<ul>\n<li><strong>dolore consectetur labore</strong> <img src=\"/images/emoji/twitter/thinking.png?v=16\" title=\":thinking:\" class=\"emoji\" alt=\":thinking:\" loading=\"lazy\" width=\"20\" height=\"20\"></li>\n</ul>\n<pre data-code-wrap=\"bash\"><code class=\"lang-bash\">eiusmod forum magna do amet\nadipiscing ut adipiscing dolor\nut post\npost thread ut thread tempor\n</code></pre>",
+              "got": "<ul>\n<li><span class=\"mention\">@nobody</span> <a href=\"https://example.com/a_b_c\" rel=\"noopener nofollow ugc\">eiusmod</a> <strong>tempor amet</strong> 👨🏽‍💻 tempor</li>\n</ul>\n<ul>\n<li><a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> مرحبا بالعالم magna <img src=\"https://example.com/a_b_c/img.png\" alt=\"labore\"></li>\n</ul>\n<ul>\n<li><strong>dolore consectetur labore</strong> <img src=\"/images/emoji/twitter/thinking.png?v=16\" title=\":thinking:\" class=\"emoji\" alt=\":thinking:\" loading=\"lazy\" width=\"20\" height=\"20\"></li>\n</ul>\n<pre data-code-wrap=\"bash\"><code class=\"lang-bash\">eiusmod forum magna do amet\nadipiscing ut adipiscing dolor\nut post\npost thread ut thread tempor\n</code></pre>",
+              "differences": [
+                {
+                  "Path": "$.ul[0].li[0]#text[2]",
+                  "Ref": " ",
+                  "Disgo": " 👨🏽‍💻 tempor"
+                },
+                {
+                  "Path": "$.ul[0].li[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "<absent>"
+                },
+                {
+                  "Path": "$.ul[0].li[0]#text[3]",
+                  "Ref": " tempor",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "bea698a1362b8781",
+              "raw": "<script>alert(1)</script>\n\n# ipsum ipsum eiusmod adipiscing magna\n\n  1. ~~consectetur post dolore~~ <https://example.com>\n2. #general-2\n  3. `sed()` שלום עולם sed :rocket: 🏳️‍🌈 ipsum",
+              "ref": "<h1><a name=\"ipsum-ipsum-eiusmod-adipiscing-magna-1\" class=\"anchor\" href=\"#ipsum-ipsum-eiusmod-adipiscing-magna-1\" aria-label=\"Heading link\"></a>ipsum ipsum eiusmod adipiscing magna</h1>\n<ol>\n<li><s>consectetur post dolore</s> <a href=\"https://example.com\" rel=\"noopener nofollow ugc\">https://example.com</a></li>\n<li><span class=\"hashtag-raw\">#general-2</span></li>\n<li><code>sed()</code> שלום עולם sed <img src=\"/images/emoji/twitter/rocket.png?v=16\" title=\":rocket:\" class=\"emoji\" alt=\":rocket:\" loading=\"lazy\" width=\"20\" height=\"20\"> <img src=\"/images/emoji/twitter/rainbow_flag.png?v=16\" title=\":rainbow_flag:\" class=\"emoji\" alt=\":rainbow_flag:\" loading=\"lazy\" width=\"20\" height=\"20\"> ipsum</li>\n</ol>",
+              "got": "<h1><a name=\"ipsum-ipsum-eiusmod-adipiscing-magna-1\" class=\"anchor\" href=\"#ipsum-ipsum-eiusmod-adipiscing-magna-1\" aria-label=\"Heading link\"></a>ipsum ipsum eiusmod adipiscing magna</h1>\n<ol>\n<li><s>consectetur post dolore</s> <a href=\"https://example.com\" rel=\"noopener nofollow ugc\">https://example.com</a></li>\n<li><span class=\"hashtag-raw\">#general-2</span></li>\n<li><code>sed()</code> שלום עולם sed <img src=\"/images/emoji/twitter/rocket.png?v=16\" title=\":rocket:\" class=\"emoji\" alt=\":rocket:\" loading=\"lazy\" width=\"20\" height=\"20\"> 🏳‍:rainbow: ipsum</li>\n</ol>",
+              "differences": [
+                {
+                  "Path": "$.ol[0].li[2]#text[1]",
+                  "Ref": " ",
+                  "Disgo": " 🏳‍:rainbow: ipsum"
+                },
+                {
+                  "Path": "$.ol[0].li[2].img[1]",
+                  "Ref": "<img>",
+                  "Disgo": "<absent>"
+                },
+                {
+                  "Path": "$.ol[0].li[2]#text[2]",
+                  "Ref": " ipsum",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "caeae082694417c7",
+              "raw": "```text\nsed\n```\n\n<www.example.net> مرحبا بالعالم lorem\n\n1. ~~dolore~~ `et()`\n    2. *topic* 🏳️‍🌈 adipiscing **thread dolor tempor** [incididunt dolore](ftp://files.example.com/x)\n3. #general *do* **topic tempor** magna aliqua do ipsum\n\n*sit magna post* www.example.net `dolore()` @alice\n\n<!-- c -->",
+              "ref": "<pre><code class=\"lang-plaintext\">sed\n</code></pre>\n<p>&lt;<a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a>&gt; مرحبا بالعالم lorem</p>\n<ol>\n<li><s>dolore</s> <code>et()</code><br>\n2. <em>topic</em> <img src=\"/images/emoji/twitter/rainbow_flag.png?v=16\" title=\":rainbow_flag:\" class=\"emoji\" alt=\":rainbow_flag:\" loading=\"lazy\" width=\"20\" height=\"20\"> adipiscing <strong>thread dolor tempor</strong> <a>incididunt dolore</a></li>\n<li><a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> <em>do</em> <strong>topic tempor</strong> magna aliqua do ipsum</li>\n</ol>\n<p><em>sit magna post</em> <a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a> <code>dolore()</code> <a class=\"mention\" href=\"/u/alice\">@alice</a></p>",
+              "got": "<pre><code class=\"lang-plaintext\">sed\n</code></pre>\n<p>&lt;<a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a>&gt; مرحبا بالعالم lorem</p>\n<ol>\n<li><s>dolore</s> <code>et()</code><br>\n2. <em>topic</em> 🏳️‍🌈 adipiscing <strong>thread dolor tempor</strong> <a>incididunt dolore</a></li>\n<li><a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> <em>do</em> <strong>topic tempor</strong> magna aliqua do ipsum</li>\n</ol>\n<p><em>sit magna post</em> <a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a> <code>dolore()</code> <a class=\"mention\" href=\"/u/alice\">@alice</a></p>",
+              "differences": [
+                {
+                  "Path": "$.ol[0].li[0]#text[2]",
+                  "Ref": " ",
+                  "Disgo": " 🏳️‍🌈 adipiscing "
+                },
+                {
+                  "Path": "$.ol[0].li[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "<strong>"
+                },
+                {
+                  "Path": "$.ol[0].li[0]#text[3]",
+                  "Ref": " adipiscing ",
+                  "Disgo": " "
+                },
+                {
+                  "Path": "$.ol[0].li[0].strong[0]",
+                  "Ref": "<strong>",
+                  "Disgo": "<a>"
+                },
+                {
+                  "Path": "$.ol[0].li[0]#text[4]",
+                  "Ref": " ",
+                  "Disgo": "<absent>"
+                },
+                {
+                  "Path": "$.ol[0].li[0].a[0]",
+                  "Ref": "<a>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "7c8084ce1db3903a",
+              "raw": "    ipsum incididunt aliqua\n    dolor forum labore\n\n> <a href=\"javascript:x\">j</a> incididunt eiusmod aliqua aliqua dolor ![labore](www.example.net/img.png) ftp://files.example.com/x\n> \n> [quote=\"alice, post:1, topic:1\"]\n> <a href=\"javascript:x\">j</a> 👨🏽‍💻 post <b>bold</b>\n> [/quote]",
+              "ref": "<pre><code>ipsum incididunt aliqua\ndolor forum labore\n</code></pre>\n<blockquote>\n<p><a>j</a> incididunt eiusmod aliqua aliqua dolor <img src=\"\" alt=\"labore\"> <a>ftp://files.example.com/x</a></p>\n<aside class=\"quote no-group\" data-username=\"alice\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"//localhost/letter_avatar_proxy/v4/letter/a/779978/48.png\" class=\"avatar\"> alice:</div>\n<blockquote>\n<p><a>j</a> <img src=\"/images/emoji/twitter/man_technologist/4.png?v=16\" title=\":man_technologist:t4:\" class=\"emoji\" alt=\":man_technologist:t4:\" loading=\"lazy\" width=\"20\" height=\"20\"> post <b>bold</b></p>\n</blockquote>\n</aside>\n</blockquote>",
+              "got": "<pre><code>ipsum incididunt aliqua\ndolor forum labore\n</code></pre>\n<blockquote>\n<p><a>j</a> incididunt eiusmod aliqua aliqua dolor <img src=\"\" alt=\"labore\"> <a>ftp://files.example.com/x</a></p>\n<aside class=\"quote no-group\" data-username=\"alice\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"//localhost/letter_avatar_proxy/v4/letter/a/779978/48.png\" class=\"avatar\"> alice:</div>\n<blockquote>\n<p><a>j</a> 👨🏽‍💻 post <b>bold</b></p>\n</blockquote>\n</aside>\n</blockquote>",
+              "differences": [
+                {
+                  "Path": "$.blockquote[0].aside[0].blockquote[0].p[0]#text",
+                  "Ref": " ",
+                  "Disgo": " 👨🏽‍💻 post "
+                },
+                {
+                  "Path": "$.blockquote[0].aside[0].blockquote[0].p[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "<b>"
+                },
+                {
+                  "Path": "$.blockquote[0].aside[0].blockquote[0].p[0]#text[1]",
+                  "Ref": " post ",
+                  "Disgo": "<absent>"
+                },
+                {
+                  "Path": "$.blockquote[0].aside[0].blockquote[0].p[0].b[0]",
+                  "Ref": "<b>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "5a776be89d2851b9",
+              "raw": "    sit eiusmod ut\n    topic sed\n\n  - @admin1 *dolor* :+1:\n* ![ipsum](https://example.com/img.png) **sit** #missing #missing\n- <span style=\"color:red\">s</span> **ipsum sed** #general 👨🏽‍💻 sit\n    - `aliqua()` ![magna](ftp://files.example.com/x/img.png) 👩‍👩‍👧‍👦 topic",
+              "ref": "<pre><code>sit eiusmod ut\ntopic sed\n</code></pre>\n<ul>\n<li><a class=\"mention\" href=\"/u/admin1\">@admin1</a> <em>dolor</em> <img src=\"/images/emoji/twitter/+1.png?v=16\" title=\":+1:\" class=\"emoji\" alt=\":+1:\" loading=\"lazy\" width=\"20\" height=\"20\"></li>\n</ul>\n<ul>\n<li><img src=\"https://example.com/img.png\" alt=\"ipsum\"> <strong>sit</strong> <span class=\"hashtag-raw\">#missing</span> <span class=\"hashtag-raw\">#missing</span></li>\n</ul>\n<ul>\n<li><span>s</span> <strong>ipsum sed</strong> <a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> <img src=\"/images/emoji/twitter/man_technologist/4.png?v=16\" title=\":man_technologist:t4:\" class=\"emoji\" alt=\":man_technologist:t4:\" loading=\"lazy\" width=\"20\" height=\"20\"> sit\n<ul>\n<li><code>aliqua()</code> <img src=\"\" alt=\"magna\"> <img src=\"/images/emoji/twitter/family_woman_woman_girl_boy.png?v=16\" title=\":family_woman_woman_girl_boy:\" class=\"emoji\" alt=\":family_woman_woman_girl_boy:\" loading=\"lazy\" width=\"20\" height=\"20\"> topic</li>\n</ul>\n</li>\n</ul>",
+              "got": "<pre><code>sit eiusmod ut\ntopic sed\n</code></pre>\n<ul>\n<li><a class=\"mention\" href=\"/u/admin1\">@admin1</a> <em>dolor</em> <img src=\"/images/emoji/twitter/+1.png?v=16\" title=\":+1:\" class=\"emoji\" alt=\":+1:\" loading=\"lazy\" width=\"20\" height=\"20\"></li>\n</ul>\n<ul>\n<li><img src=\"https://example.com/img.png\" alt=\"ipsum\"> <strong>sit</strong> <span class=\"hashtag-raw\">#missing</span> <span class=\"hashtag-raw\">#missing</span></li>\n</ul>\n<ul>\n<li><span>s</span> <strong>ipsum sed</strong> <a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> 👨🏽‍💻 sit\n<ul>\n<li><code>aliqua()</code> <img src=\"\" alt=\"magna\"> 👩‍👩‍👧‍👦 topic</li>\n</ul>\n</li>\n</ul>",
+              "differences": [
+                {
+                  "Path": "$.ul[2].li[0]#text[2]",
+                  "Ref": " ",
+                  "Disgo": " 👨🏽‍💻 sit"
+                },
+                {
+                  "Path": "$.ul[2].li[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "<ul>"
+                },
+                {
+                  "Path": "$.ul[2].li[0]#text[3]",
+                  "Ref": " sit",
+                  "Disgo": "<absent>"
+                },
+                {
+                  "Path": "$.ul[2].li[0].ul[0]",
+                  "Ref": "<ul>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "777f58e4dd9d0285",
+              "raw": "---\n\n- 🏳️‍🌈 reply ~~sit labore~~ `dolore()`\n    - **ipsum**\n- #uncategorized :smile:\n    * [magna dolore](https://example.com/a/b?c=d&e=f) ftp://files.example.com/x\n\n**ipsum dolore elit** [reply sit](https://example.com/a/b?c=d&e=f)\n\n| incididunt | dolore | tempor | dolor |\n| :---: | :--- | :---: | :---: |\n| 日本語のテキスト consectetur | مرحبا بالعالم eiusmod | *thread lorem* | שלום עולם dolor |\n| _tempor_ and __labore__ | @Alice | <https://example.com> | `tempor()` |\n\n    - *sit dolore labore* <https://example.com/a/b?c=d&e=f>\n  - www.example.net\n    - _magna_ and __sit__ @nobody :smile:",
+              "ref": "<hr>\n<ul>\n<li><img src=\"/images/emoji/twitter/rainbow_flag.png?v=16\" title=\":rainbow_flag:\" class=\"emoji\" alt=\":rainbow_flag:\" loading=\"lazy\" width=\"20\" height=\"20\"> reply <s>sit labore</s> <code>dolore()</code>\n<ul>\n<li><strong>ipsum</strong></li>\n</ul>\n</li>\n<li><a class=\"hashtag-cooked\" href=\"/c/uncategorized/1\" data-type=\"category\" data-slug=\"uncategorized\" data-id=\"1\" data-style-type=\"emoji\" data-emoji=\"card_file_box\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>Uncategorized</span></a> <img src=\"/images/emoji/twitter/smile.png?v=16\" title=\":smile:\" class=\"emoji\" alt=\":smile:\" loading=\"lazy\" width=\"20\" height=\"20\">\n<ul>\n<li><a href=\"https://example.com/a/b?c=d&amp;e=f\" rel=\"noopener nofollow ugc\">magna dolore</a> <a>ftp://files.example.com/x</a></li>\n</ul>\n</li>\n</ul>\n<p><strong>ipsum dolore elit</strong> <a href=\"https://example.com/a/b?c=d&amp;e=f\" rel=\"noopener nofollow ugc\">reply sit</a></p>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">incididunt</th>\n<th style=\"text-align:left\">dolore</th>\n<th style=\"text-align:center\">tempor</th>\n<th style=\"text-align:center\">dolor</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\">日本語のテキスト consectetur</td>\n<td style=\"text-align:left\">مرحبا بالعالم eiusmod</td>\n<td style=\"text-align:center\"><em>thread lorem</em></td>\n<td style=\"text-align:center\">שלום עולם dolor</td>\n</tr>\n<tr>\n<td style=\"text-align:center\"><em>tempor</em> and <strong>labore</strong></td>\n<td style=\"text-align:left\"><a class=\"mention\" href=\"/u/alice\">@Alice</a></td>\n<td style=\"text-align:center\"><a href=\"https://example.com\" rel=\"noopener nofollow ugc\">https://example.com</a></td>\n<td style=\"text-align:center\"><code>tempor()</code></td>\n</tr>\n</tbody>\n</table>\n</div><pre><code>- *sit dolore labore* &lt;https://example.com/a/b?c=d&amp;e=f&gt;\n</code></pre>\n<ul>\n<li><a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a>\n<ul>\n<li><em>magna</em> and <strong>sit</strong> <span class=\"mention\">@nobody</span> <img src=\"/images/emoji/twitter/smile.png?v=16\" title=\":smile:\" class=\"emoji\" alt=\":smile:\" loading=\"lazy\" width=\"20\" height=\"20\"></li>\n</ul>\n</li>\n</ul>",
+              "got": "<hr>\n<ul>\n<li>🏳️‍🌈 reply <s>sit labore</s> <code>dolore()</code>\n<ul>\n<li><strong>ipsum</strong></li>\n</ul>\n</li>\n<li><a class=\"hashtag-cooked\" href=\"/c/uncategorized/1\" data-type=\"category\" data-slug=\"uncategorized\" data-id=\"1\" data-style-type=\"emoji\" data-emoji=\"card_file_box\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>Uncategorized</span></a> <img src=\"/images/emoji/twitter/smile.png?v=16\" title=\":smile:\" class=\"emoji\" alt=\":smile:\" loading=\"lazy\" width=\"20\" height=\"20\">\n<ul>\n<li><a href=\"https://example.com/a/b?c=d&amp;e=f\" rel=\"noopener nofollow ugc\">magna dolore</a> <a>ftp://files.example.com/x</a></li>\n</ul>\n</li>\n</ul>\n<p><strong>ipsum dolore elit</strong> <a href=\"https://example.com/a/b?c=d&amp;e=f\" rel=\"noopener nofollow ugc\">reply sit</a></p>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">incididunt</th>\n<th style=\"text-align:left\">dolore</th>\n<th style=\"text-align:center\">tempor</th>\n<th style=\"text-align:center\">dolor</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\">日本語のテキスト consectetur</td>\n<td style=\"text-align:left\">مرحبا بالعالم eiusmod</td>\n<td style=\"text-align:center\"><em>thread lorem</em></td>\n<td style=\"text-align:center\">שלום עולם dolor</td>\n</tr>\n<tr>\n<td style=\"text-align:center\"><em>tempor</em> and <strong>labore</strong></td>\n<td style=\"text-align:left\"><a class=\"mention\" href=\"/u/alice\">@Alice</a></td>\n<td style=\"text-align:center\"><a href=\"https://example.com\" rel=\"noopener nofollow ugc\">https://example.com</a></td>\n<td style=\"text-align:center\"><code>tempor()</code></td>\n</tr>\n</tbody>\n</table>\n</div><pre><code>- *sit dolore labore* &lt;https://example.com/a/b?c=d&amp;e=f&gt;\n</code></pre>\n<ul>\n<li><a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a>\n<ul>\n<li><em>magna</em> and <strong>sit</strong> <span class=\"mention\">@nobody</span> <img src=\"/images/emoji/twitter/smile.png?v=16\" title=\":smile:\" class=\"emoji\" alt=\":smile:\" loading=\"lazy\" width=\"20\" height=\"20\"></li>\n</ul>\n</li>\n</ul>",
+              "differences": [
+                {
+                  "Path": "$.ul[0].li[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "🏳️‍🌈 reply "
+                },
+                {
+                  "Path": "$.ul[0].li[0]#text",
+                  "Ref": " reply ",
+                  "Disgo": "<s>"
+                },
+                {
+                  "Path": "$.ul[0].li[0].s[0]",
+                  "Ref": "<s>",
+                  "Disgo": " "
+                },
+                {
+                  "Path": "$.ul[0].li[0]#text[1]",
+                  "Ref": " ",
+                  "Disgo": "<code>"
+                },
+                {
+                  "Path": "$.ul[0].li[0].code[0]",
+                  "Ref": "<code>",
+                  "Disgo": "<ul>"
+                },
+                {
+                  "Path": "$.ul[0].li[0].ul[0]",
+                  "Ref": "<ul>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "6c36165317c0f9b8",
+              "raw": "@Alice 👨🏽‍💻 consectetur **post** ~~magna~~\n\n| et | amet |\n| --- | ---: |\n| ![magna](https://example.com/a_b_c/img.png) | ![eiusmod](www.example.net/img.png) |",
+              "ref": "<p><a class=\"mention\" href=\"/u/alice\">@Alice</a> <img src=\"/images/emoji/twitter/man_technologist/4.png?v=16\" title=\":man_technologist:t4:\" class=\"emoji\" alt=\":man_technologist:t4:\" loading=\"lazy\" width=\"20\" height=\"20\"> consectetur <strong>post</strong> <s>magna</s></p>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th>et</th>\n<th style=\"text-align:right\">amet</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><img src=\"https://example.com/a_b_c/img.png\" alt=\"magna\"></td>\n<td style=\"text-align:right\"><img src=\"\" alt=\"eiusmod\"></td>\n</tr>\n</tbody>\n</table>\n</div>",
+              "got": "<p><a class=\"mention\" href=\"/u/alice\">@Alice</a> 👨🏽‍💻 consectetur <strong>post</strong> <s>magna</s></p>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th>et</th>\n<th style=\"text-align:right\">amet</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><img src=\"https://example.com/a_b_c/img.png\" alt=\"magna\"></td>\n<td style=\"text-align:right\"><img src=\"\" alt=\"eiusmod\"></td>\n</tr>\n</tbody>\n</table>\n</div>",
+              "differences": [
+                {
+                  "Path": "$.p[0]#text",
+                  "Ref": " ",
+                  "Disgo": " 👨🏽‍💻 consectetur "
+                },
+                {
+                  "Path": "$.p[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "<strong>"
+                },
+                {
+                  "Path": "$.p[0]#text[1]",
+                  "Ref": " consectetur ",
+                  "Disgo": " "
+                },
+                {
+                  "Path": "$.p[0].strong[0]",
+                  "Ref": "<strong>",
+                  "Disgo": "<s>"
+                },
+                {
+                  "Path": "$.p[0]#text[2]",
+                  "Ref": " ",
+                  "Disgo": "<absent>"
+                },
+                {
+                  "Path": "$.p[0].s[0]",
+                  "Ref": "<s>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "2d9e66fc4e003d6a",
+              "raw": "![elit](ftp://files.example.com/x/img.png)\n\n## elit ut\n\n    * [post](https://example.com) labore ut <div class=\"x\">div</div>\n    - :wave: <script>alert(1)</script> @nobody\n* 👩‍👩‍👧‍👦 dolore [lorem](https://example.com/a_b_c)\n\n*lorem reply*\n\n<div class=\"x\">div</div>",
+              "ref": "<p><img src=\"\" alt=\"elit\"></p>\n<h2><a name=\"elit-ut-1\" class=\"anchor\" href=\"#elit-ut-1\" aria-label=\"Heading link\"></a>elit ut</h2>\n<pre><code>* [post](https://example.com) labore ut &lt;div class=\"x\"&gt;div&lt;/div&gt;\n- :wave: &lt;script&gt;alert(1)&lt;/script&gt; @nobody\n</code></pre>\n<ul>\n<li><img src=\"/images/emoji/twitter/family_woman_woman_girl_boy.png?v=16\" title=\":family_woman_woman_girl_boy:\" class=\"emoji\" alt=\":family_woman_woman_girl_boy:\" loading=\"lazy\" width=\"20\" height=\"20\"> dolore <a href=\"https://example.com/a_b_c\" rel=\"noopener nofollow ugc\">lorem</a></li>\n</ul>\n<p><em>lorem reply</em></p>\n<div>div</div>",
+              "got": "<p><img src=\"\" alt=\"elit\"></p>\n<h2><a name=\"elit-ut-1\" class=\"anchor\" href=\"#elit-ut-1\" aria-label=\"Heading link\"></a>elit ut</h2>\n<pre><code>* [post](https://example.com) labore ut &lt;div class=\"x\"&gt;div&lt;/div&gt;\n- :wave: &lt;script&gt;alert(1)&lt;/script&gt; @nobody\n</code></pre>\n<ul>\n<li>👩‍👩‍👧‍👦 dolore <a href=\"https://example.com/a_b_c\" rel=\"noopener nofollow ugc\">lorem</a></li>\n</ul>\n<p><em>lorem reply</em></p>\n<div>div</div>",
+              "differences": [
+                {
+                  "Path": "$.ul[0].li[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "👩‍👩‍👧‍👦 dolore "
+                },
+                {
+                  "Path": "$.ul[0].li[0]#text",
+                  "Ref": " dolore ",
+                  "Disgo": "<a>"
+                },
+                {
+                  "Path": "$.ul[0].li[0].a[0]",
+                  "Ref": "<a>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "d02490a14530ad62",
+              "raw": "[quote=\"Alice, post:1, topic:1\"]\n`ut()` 👩‍👩‍👧‍👦 magna **adipiscing**\n\n> **sed post forum** <https://example.com/a/b?c=d&e=f>\n[/quote]\n\n| thread | incididunt | sed | amet |\n| :---: | :--- | :---: | --- |\n| *sed* | _ut_ and __consectetur__ | [eiusmod](https://example.com/a/b?c=d&e=f) | lorem |\n| *adipiscing* | elit topic dolore reply consectetur labore | :wave: | `do()` |\n\n👩‍👩‍👧‍👦 eiusmod ![ut](https://example.com/a_b_c/img.png)\n\n```python\namet\nthread incididunt forum labore do\nsed topic do do\ndo amet ipsum\n```\n\n---",
+              "ref": "<aside class=\"quote no-group\" data-username=\"Alice\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"//localhost/letter_avatar_proxy/v4/letter/a/779978/48.png\" class=\"avatar\"> Alice:</div>\n<blockquote>\n<p><code>ut()</code> <img src=\"/images/emoji/twitter/family_woman_woman_girl_boy.png?v=16\" title=\":family_woman_woman_girl_boy:\" class=\"emoji\" alt=\":family_woman_woman_girl_boy:\" loading=\"lazy\" width=\"20\" height=\"20\"> magna <strong>adipiscing</strong></p>\n<blockquote>\n<p><strong>sed post forum</strong> <a href=\"https://example.com/a/b?c=d&amp;e=f\" rel=\"noopener nofollow ugc\">https://example.com/a/b?c=d&amp;e=f</a></p>\n</blockquote>\n</blockquote>\n</aside>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">thread</th>\n<th style=\"text-align:left\">incididunt</th>\n<th style=\"text-align:center\">sed</th>\n<th>amet</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\"><em>sed</em></td>\n<td style=\"text-align:left\"><em>ut</em> and <strong>consectetur</strong></td>\n<td style=\"text-align:center\"><a href=\"https://example.com/a/b?c=d&amp;e=f\" rel=\"noopener nofollow ugc\">eiusmod</a></td>\n<td>lorem</td>\n</tr>\n<tr>\n<td style=\"text-align:center\"><em>adipiscing</em></td>\n<td style=\"text-align:left\">elit topic dolore reply consectetur labore</td>\n<td style=\"text-align:center\"><img src=\"/images/emoji/twitter/wave.png?v=16\" title=\":wave:\" class=\"emoji only-emoji\" alt=\":wave:\" loading=\"lazy\" width=\"20\" height=\"20\"></td>\n<td><code>do()</code></td>\n</tr>\n</tbody>\n</table>\n</div><p><img src=\"/images/emoji/twitter/family_woman_woman_girl_boy.png?v=16\" title=\":family_woman_woman_girl_boy:\" class=\"emoji\" alt=\":family_woman_woman_girl_boy:\" loading=\"lazy\" width=\"20\" height=\"20\"> eiusmod <img src=\"https://example.com/a_b_c/img.png\" alt=\"ut\"></p>\n<pre data-code-wrap=\"python\"><code class=\"lang-python\">amet\nthread incididunt forum labore do\nsed topic do do\ndo amet ipsum\n</code></pre>\n<hr>",
+              "got": "<aside class=\"quote no-group\" data-username=\"Alice\" data-post=\"1\" data-topic=\"1\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"//localhost/letter_avatar_proxy/v4/letter/a/779978/48.png\" class=\"avatar\"> Alice:</div>\n<blockquote>\n<p><code>ut()</code> 👩‍👩‍👧‍👦 magna <strong>adipiscing</strong></p>\n<blockquote>\n<p><strong>sed post forum</strong> <a href=\"https://example.com/a/b?c=d&amp;e=f\" rel=\"noopener nofollow ugc\">https://example.com/a/b?c=d&amp;e=f</a></p>\n</blockquote>\n</blockquote>\n</aside>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">thread</th>\n<th style=\"text-align:left\">incididunt</th>\n<th style=\"text-align:center\">sed</th>\n<th>amet</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\"><em>sed</em></td>\n<td style=\"text-align:left\"><em>ut</em> and <strong>consectetur</strong></td>\n<td style=\"text-align:center\"><a href=\"https://example.com/a/b?c=d&amp;e=f\" rel=\"noopener nofollow ugc\">eiusmod</a></td>\n<td>lorem</td>\n</tr>\n<tr>\n<td style=\"text-align:center\"><em>adipiscing</em></td>\n<td style=\"text-align:left\">elit topic dolore reply consectetur labore</td>\n<td style=\"text-align:center\"><img src=\"/images/emoji/twitter/wave.png?v=16\" title=\":wave:\" class=\"emoji only-emoji\" alt=\":wave:\" loading=\"lazy\" width=\"20\" height=\"20\"></td>\n<td><code>do()</code></td>\n</tr>\n</tbody>\n</table>\n</div><p>👩‍👩‍👧‍👦 eiusmod <img src=\"https://example.com/a_b_c/img.png\" alt=\"ut\"></p>\n<pre data-code-wrap=\"python\"><code class=\"lang-python\">amet\nthread incididunt forum labore do\nsed topic do do\ndo amet ipsum\n</code></pre>\n<hr>",
+              "differences": [
+                {
+                  "Path": "$.aside[0].blockquote[0].p[0]#text",
+                  "Ref": " ",
+                  "Disgo": " 👩‍👩‍👧‍👦 magna "
+                },
+                {
+                  "Path": "$.aside[0].blockquote[0].p[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "<strong>"
+                },
+                {
+                  "Path": "$.aside[0].blockquote[0].p[0]#text[1]",
+                  "Ref": " magna ",
+                  "Disgo": "<absent>"
+                },
+                {
+                  "Path": "$.aside[0].blockquote[0].p[0].strong[0]",
+                  "Ref": "<strong>",
+                  "Disgo": "<absent>"
+                },
+                {
+                  "Path": "$.p[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "👩‍👩‍👧‍👦 eiusmod "
+                },
+                {
+                  "Path": "$.p[0]#text",
+                  "Ref": " eiusmod ",
+                  "Disgo": "<img>"
+                },
+                {
+                  "Path": "$.p[0].img[1]",
+                  "Ref": "<img>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "58984eebf5670465",
+              "raw": "```js\nlabore dolore aliqua eiusmod\naliqua elit adipiscing reply\n```\n\n| et | post |\n| :---: | :--- |\n| dolor incididunt | [et](https://example.com/a_b_c) |\n| ![forum](https://example.com/img.png) | **dolore** |\n| *ipsum aliqua tempor* | 👩‍👩‍👧‍👦 post |\n\n| lorem | labore | do | lorem |\n| :---: | --- | ---: | --- |\n| @admin1 | @alice | elit lorem ipsum lorem reply do | *topic aliqua labore* |\n| :thinking: | @alice | :rocket: | :smile: |\n| 👩‍👩‍👧‍👦 incididunt | http://example.org/path#frag | `dolore()` | 🏳️‍🌈 ipsum |\n\n```go\nmagna magna post sit\n```\n\n[consectetur](http://example.org/path#frag) *reply eiusmod* 論壇討論 ipsum <www.example.net>",
+              "ref": "<pre data-code-wrap=\"js\"><code class=\"lang-js\">labore dolore aliqua eiusmod\naliqua elit adipiscing reply\n</code></pre>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">et</th>\n<th style=\"text-align:left\">post</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\">dolor incididunt</td>\n<td style=\"text-align:left\"><a href=\"https://example.com/a_b_c\" rel=\"noopener nofollow ugc\">et</a></td>\n</tr>\n<tr>\n<td style=\"text-align:center\"><img src=\"https://example.com/img.png\" alt=\"forum\"></td>\n<td style=\"text-align:left\"><strong>dolore</strong></td>\n</tr>\n<tr>\n<td style=\"text-align:center\"><em>ipsum aliqua tempor</em></td>\n<td style=\"text-align:left\"><img src=\"/images/emoji/twitter/family_woman_woman_girl_boy.png?v=16\" title=\":family_woman_woman_girl_boy:\" class=\"emoji\" alt=\":family_woman_woman_girl_boy:\" loading=\"lazy\" width=\"20\" height=\"20\"> post</td>\n</tr>\n</tbody>\n</table>\n</div><div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">lorem</th>\n<th>labore</th>\n<th style=\"text-align:right\">do</th>\n<th>lorem</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\"><a class=\"mention\" href=\"/u/admin1\">@admin1</a></td>\n<td><a class=\"mention\" href=\"/u/alice\">@alice</a></td>\n<td style=\"text-align:right\">elit lorem ipsum lorem reply do</td>\n<td><em>topic aliqua labore</em></td>\n</tr>\n<tr>\n<td style=\"text-align:center\"><img src=\"/images/emoji/twitter/thinking.png?v=16\" title=\":thinking:\" class=\"emoji only-emoji\" alt=\":thinking:\" loading=\"lazy\" width=\"20\" height=\"20\"></td>\n<td><a class=\"mention\" href=\"/u/alice\">@alice</a></td>\n<td style=\"text-align:right\"><img src=\"/images/emoji/twitter/rocket.png?v=16\" title=\":rocket:\" class=\"emoji only-emoji\" alt=\":rocket:\" loading=\"lazy\" width=\"20\" height=\"20\"></td>\n<td><img src=\"/images/emoji/twitter/smile.png?v=16\" title=\":smile:\" class=\"emoji only-emoji\" alt=\":smile:\" loading=\"lazy\" width=\"20\" height=\"20\"></td>\n</tr>\n<tr>\n<td style=\"text-align:center\"><img src=\"/images/emoji/twitter/family_woman_woman_girl_boy.png?v=16\" title=\":family_woman_woman_girl_boy:\" class=\"emoji\" alt=\":family_woman_woman_girl_boy:\" loading=\"lazy\" width=\"20\" height=\"20\"> incididunt</td>\n<td><a href=\"http://example.org/path#frag\" class=\"inline-onebox-loading\" rel=\"noopener nofollow ugc\">http://example.org/path#frag</a></td>\n<td style=\"text-align:right\"><code>dolore()</code></td>\n<td><img src=\"/images/emoji/twitter/rainbow_flag.png?v=16\" title=\":rainbow_flag:\" class=\"emoji\" alt=\":rainbow_flag:\" loading=\"lazy\" width=\"20\" height=\"20\"> ipsum</td>\n</tr>\n</tbody>\n</table>\n</div><pre data-code-wrap=\"go\"><code class=\"lang-go\">magna magna post sit\n</code></pre>\n<p><a href=\"http://example.org/path#frag\" rel=\"noopener nofollow ugc\">consectetur</a> <em>reply eiusmod</em> 論壇討論 ipsum &lt;<a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a>&gt;</p>",
+              "got": "<pre data-code-wrap=\"js\"><code class=\"lang-js\">labore dolore aliqua eiusmod\naliqua elit adipiscing reply\n</code></pre>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">et</th>\n<th style=\"text-align:left\">post</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\">dolor incididunt</td>\n<td style=\"text-align:left\"><a href=\"https://example.com/a_b_c\" rel=\"noopener nofollow ugc\">et</a></td>\n</tr>\n<tr>\n<td style=\"text-align:center\"><img src=\"https://example.com/img.png\" alt=\"forum\"></td>\n<td style=\"text-align:left\"><strong>dolore</strong></td>\n</tr>\n<tr>\n<td style=\"text-align:center\"><em>ipsum aliqua tempor</em></td>\n<td style=\"text-align:left\">👩‍👩‍👧‍👦 post</td>\n</tr>\n</tbody>\n</table>\n</div><div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">lorem</th>\n<th>labore</th>\n<th style=\"text-align:right\">do</th>\n<th>lorem</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\"><a class=\"mention\" href=\"/u/admin1\">@admin1</a></td>\n<td><a class=\"mention\" href=\"/u/alice\">@alice</a></td>\n<td style=\"text-align:right\">elit lorem ipsum lorem reply do</td>\n<td><em>topic aliqua labore</em></td>\n</tr>\n<tr>\n<td style=\"text-align:center\"><img src=\"/images/emoji/twitter/thinking.png?v=16\" title=\":thinking:\" class=\"emoji only-emoji\" alt=\":thinking:\" loading=\"lazy\" width=\"20\" height=\"20\"></td>\n<td><a class=\"mention\" href=\"/u/alice\">@alice</a></td>\n<td style=\"text-align:right\"><img src=\"/images/emoji/twitter/rocket.png?v=16\" title=\":rocket:\" class=\"emoji only-emoji\" alt=\":rocket:\" loading=\"lazy\" width=\"20\" height=\"20\"></td>\n<td><img src=\"/images/emoji/twitter/smile.png?v=16\" title=\":smile:\" class=\"emoji only-emoji\" alt=\":smile:\" loading=\"lazy\" width=\"20\" height=\"20\"></td>\n</tr>\n<tr>\n<td style=\"text-align:center\">👩‍👩‍👧‍👦 incididunt</td>\n<td><a href=\"http://example.org/path#frag\" class=\"inline-onebox-loading\" rel=\"noopener nofollow ugc\">http://example.org/path#frag</a></td>\n<td style=\"text-align:right\"><code>dolore()</code></td>\n<td>🏳️‍🌈 ipsum</td>\n</tr>\n</tbody>\n</table>\n</div><pre data-code-wrap=\"go\"><code class=\"lang-go\">magna magna post sit\n</code></pre>\n<p><a href=\"http://example.org/path#frag\" rel=\"noopener nofollow ugc\">consectetur</a> <em>reply eiusmod</em> 論壇討論 ipsum &lt;<a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a>&gt;</p>",
+              "differences": [
+                {
+                  "Path": "$.div[0].table[0].tbody[0].tr[2].td[1].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "👩‍👩‍👧‍👦 post"
+                },
+                {
+                  "Path": "$.div[0].table[0].tbody[0].tr[2].td[1]#text",
+                  "Ref": " post",
+                  "Disgo": "<absent>"
+                },
+                {
+                  "Path": "$.div[1].table[0].tbody[0].tr[2].td[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "👩‍👩‍👧‍👦 incididunt"
+                },
+                {
+                  "Path": "$.div[1].table[0].tbody[0].tr[2].td[0]#text",
+                  "Ref": " incididunt",
+                  "Disgo": "<absent>"
+                },
+                {
+                  "Path": "$.div[1].table[0].tbody[0].tr[2].td[3].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "🏳️‍🌈 ipsum"
+                },
+                {
+                  "Path": "$.div[1].table[0].tbody[0].tr[2].td[3]#text",
+                  "Ref": " ipsum",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "a5da82ddc9228eeb",
+              "raw": "#general-2 ftp://files.example.com/x 論壇討論 labore\n\n1. ut sit incididunt @Alice `sit()` aliqua labore\n    2. ftp://files.example.com/x et ut ut lorem ut dolor\n  3. #general ~~amet dolor labore~~ `et()`\n\n| magna | consectetur | sed | ipsum |\n| :--- | ---: | :--- | --- |\n| `elit()` | _elit_ and __ipsum__ | **thread topic thread** | _do_ and __forum__ |\n| 🏳️‍🌈 labore | ~~amet~~ | *thread* | http://example.org/path#frag |\n| @Alice | @Alice | <div class=\"x\">div</div> | @Alice |\n\ndolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit ",
+              "ref": "<p><span class=\"hashtag-raw\">#general-2</span> <a>ftp://files.example.com/x</a> 論壇討論 labore</p>\n<ol>\n<li>ut sit incididunt <a class=\"mention\" href=\"/u/alice\">@Alice</a> <code>sit()</code> aliqua labore<br>\n2. <a>ftp://files.example.com/x</a> et ut ut lorem ut dolor</li>\n<li><a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> <s>amet dolor labore</s> <code>et()</code></li>\n</ol>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:left\">magna</th>\n<th style=\"text-align:right\">consectetur</th>\n<th style=\"text-align:left\">sed</th>\n<th>ipsum</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:left\"><code>elit()</code></td>\n<td style=\"text-align:right\"><em>elit</em> and <strong>ipsum</strong></td>\n<td style=\"text-align:left\"><strong>thread topic thread</strong></td>\n<td><em>do</em> and <strong>forum</strong></td>\n</tr>\n<tr>\n<td style=\"text-align:left\"><img src=\"/images/emoji/twitter/rainbow_flag.png?v=16\" title=\":rainbow_flag:\" class=\"emoji\" alt=\":rainbow_flag:\" loading=\"lazy\" width=\"20\" height=\"20\"> labore</td>\n<td style=\"text-align:right\"><s>amet</s></td>\n<td style=\"text-align:left\"><em>thread</em></td>\n<td><a href=\"http://example.org/path#frag\" class=\"inline-onebox-loading\" rel=\"noopener nofollow ugc\">http://example.org/path#frag</a></td>\n</tr>\n<tr>\n<td style=\"text-align:left\"><a class=\"mention\" href=\"/u/alice\">@Alice</a></td>\n<td style=\"text-align:right\"><a class=\"mention\" href=\"/u/alice\">@Alice</a></td>\n<td style=\"text-align:left\"><div>div</div></td>\n<td><a class=\"mention\" href=\"/u/alice\">@Alice</a></td>\n</tr>\n</tbody>\n</table>\n</div><p>dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit</p>",
+              "got": "<p><span class=\"hashtag-raw\">#general-2</span> <a>ftp://files.example.com/x</a> 論壇討論 labore</p>\n<ol>\n<li>ut sit incididunt <a class=\"mention\" href=\"/u/alice\">@Alice</a> <code>sit()</code> aliqua labore<br>\n2. <a>ftp://files.example.com/x</a> et ut ut lorem ut dolor</li>\n<li><a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> <s>amet dolor labore</s> <code>et()</code></li>\n</ol>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:left\">magna</th>\n<th style=\"text-align:right\">consectetur</th>\n<th style=\"text-align:left\">sed</th>\n<th>ipsum</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:left\"><code>elit()</code></td>\n<td style=\"text-align:right\"><em>elit</em> and <strong>ipsum</strong></td>\n<td style=\"text-align:left\"><strong>thread topic thread</strong></td>\n<td><em>do</em> and <strong>forum</strong></td>\n</tr>\n<tr>\n<td style=\"text-align:left\">🏳️‍🌈 labore</td>\n<td style=\"text-align:right\"><s>amet</s></td>\n<td style=\"text-align:left\"><em>thread</em></td>\n<td><a href=\"http://example.org/path#frag\" class=\"inline-onebox-loading\" rel=\"noopener nofollow ugc\">http://example.org/path#frag</a></td>\n</tr>\n<tr>\n<td style=\"text-align:left\"><a class=\"mention\" href=\"/u/alice\">@Alice</a></td>\n<td style=\"text-align:right\"><a class=\"mention\" href=\"/u/alice\">@Alice</a></td>\n<td style=\"text-align:left\"><div>div</div></td>\n<td><a class=\"mention\" href=\"/u/alice\">@Alice</a></td>\n</tr>\n</tbody>\n</table>\n</div><p>dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit dolor elit</p>",
+              "differences": [
+                {
+                  "Path": "$.div[0].table[0].tbody[0].tr[1].td[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "🏳️‍🌈 labore"
+                },
+                {
+                  "Path": "$.div[0].table[0].tbody[0].tr[1].td[0]#text",
+                  "Ref": " labore",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "5def1999d6bb5c84",
+              "raw": "```js\ntopic adipiscing sed adipiscing\n```\n\n:thinking: ~~dolor tempor~~ ![dolore](https://example.com/a_b_c/img.png) `et()`\n\n*tempor magna*\n\n### do forum do sed elit\n\n| thread | dolore | forum | post |\n| :---: | :---: | ---: | --- |\n| <ftp://files.example.com/x> | #general-2 | forum | ~~lorem aliqua~~ |\n| 👨🏽‍💻 aliqua | <b>bold</b> | ![eiusmod](https://example.com/img.png) | ![post](https://example.com/a_b_c/img.png) |\n| [sed](https://example.com) | **dolore et sed** | ![ut](http://example.org/path#frag/img.png) | *dolore reply reply* |",
+              "ref": "<pre data-code-wrap=\"js\"><code class=\"lang-js\">topic adipiscing sed adipiscing\n</code></pre>\n<p><img src=\"/images/emoji/twitter/thinking.png?v=16\" title=\":thinking:\" class=\"emoji\" alt=\":thinking:\" loading=\"lazy\" width=\"20\" height=\"20\"> <s>dolor tempor</s> <img src=\"https://example.com/a_b_c/img.png\" alt=\"dolore\"> <code>et()</code></p>\n<p><em>tempor magna</em></p>\n<h3><a name=\"do-forum-do-sed-elit-1\" class=\"anchor\" href=\"#do-forum-do-sed-elit-1\" aria-label=\"Heading link\"></a>do forum do sed elit</h3>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">thread</th>\n<th style=\"text-align:center\">dolore</th>\n<th style=\"text-align:right\">forum</th>\n<th>post</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\"><a>ftp://files.example.com/x</a></td>\n<td style=\"text-align:center\"><span class=\"hashtag-raw\">#general-2</span></td>\n<td style=\"text-align:right\">forum</td>\n<td><s>lorem aliqua</s></td>\n</tr>\n<tr>\n<td style=\"text-align:center\"><img src=\"/images/emoji/twitter/man_technologist/4.png?v=16\" title=\":man_technologist:t4:\" class=\"emoji\" alt=\":man_technologist:t4:\" loading=\"lazy\" width=\"20\" height=\"20\"> aliqua</td>\n<td style=\"text-align:center\"><b>bold</b></td>\n<td style=\"text-align:right\"><img src=\"https://example.com/img.png\" alt=\"eiusmod\"></td>\n<td><img src=\"https://example.com/a_b_c/img.png\" alt=\"post\"></td>\n</tr>\n<tr>\n<td style=\"text-align:center\"><a href=\"https://example.com\" rel=\"noopener nofollow ugc\">sed</a></td>\n<td style=\"text-align:center\"><strong>dolore et sed</strong></td>\n<td style=\"text-align:right\"><img src=\"http://example.org/path#frag/img.png\" alt=\"ut\"></td>\n<td><em>dolore reply reply</em></td>\n</tr>\n</tbody>\n</table>\n</div>",
+              "got": "<pre data-code-wrap=\"js\"><code class=\"lang-js\">topic adipiscing sed adipiscing\n</code></pre>\n<p><img src=\"/images/emoji/twitter/thinking.png?v=16\" title=\":thinking:\" class=\"emoji\" alt=\":thinking:\" loading=\"lazy\" width=\"20\" height=\"20\"> <s>dolor tempor</s> <img src=\"https://example.com/a_b_c/img.png\" alt=\"dolore\"> <code>et()</code></p>\n<p><em>tempor magna</em></p>\n<h3><a name=\"do-forum-do-sed-elit-1\" class=\"anchor\" href=\"#do-forum-do-sed-elit-1\" aria-label=\"Heading link\"></a>do forum do sed elit</h3>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">thread</th>\n<th style=\"text-align:center\">dolore</th>\n<th style=\"text-align:right\">forum</th>\n<th>post</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\"><a>ftp://files.example.com/x</a></td>\n<td style=\"text-align:center\"><span class=\"hashtag-raw\">#general-2</span></td>\n<td style=\"text-align:right\">forum</td>\n<td><s>lorem aliqua</s></td>\n</tr>\n<tr>\n<td style=\"text-align:center\">👨🏽‍💻 aliqua</td>\n<td style=\"text-align:center\"><b>bold</b></td>\n<td style=\"text-align:right\"><img src=\"https://example.com/img.png\" alt=\"eiusmod\"></td>\n<td><img src=\"https://example.com/a_b_c/img.png\" alt=\"post\"></td>\n</tr>\n<tr>\n<td style=\"text-align:center\"><a href=\"https://example.com\" rel=\"noopener nofollow ugc\">sed</a></td>\n<td style=\"text-align:center\"><strong>dolore et sed</strong></td>\n<td style=\"text-align:right\"><img src=\"http://example.org/path#frag/img.png\" alt=\"ut\"></td>\n<td><em>dolore reply reply</em></td>\n</tr>\n</tbody>\n</table>\n</div>",
+              "differences": [
+                {
+                  "Path": "$.div[0].table[0].tbody[0].tr[1].td[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "👨🏽‍💻 aliqua"
+                },
+                {
+                  "Path": "$.div[0].table[0].tbody[0].tr[1].td[0]#text",
+                  "Ref": " aliqua",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "34f94b834acccc42",
+              "raw": "thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore \n\n_consectetur_ and __ut__ *elit consectetur sed* `post()` ![lorem](ftp://files.example.com/x/img.png)\n\n- 👩‍👩‍👧‍👦 labore :+1:\n  - _incididunt_ and __dolore__\n* *labore aliqua* <!-- c --> #missing\n- 日本語のテキスト forum <https://example.com/a_b_c> magna incididunt topic post labore\n  * _dolore_ and __amet__",
+              "ref": "<p>thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore</p>\n<p><em>consectetur</em> and <strong>ut</strong> <em>elit consectetur sed</em> <code>post()</code> <img src=\"\" alt=\"lorem\"></p>\n<ul>\n<li><img src=\"/images/emoji/twitter/family_woman_woman_girl_boy.png?v=16\" title=\":family_woman_woman_girl_boy:\" class=\"emoji\" alt=\":family_woman_woman_girl_boy:\" loading=\"lazy\" width=\"20\" height=\"20\"> labore <img src=\"/images/emoji/twitter/+1.png?v=16\" title=\":+1:\" class=\"emoji\" alt=\":+1:\" loading=\"lazy\" width=\"20\" height=\"20\">\n<ul>\n<li><em>incididunt</em> and <strong>dolore</strong></li>\n</ul>\n</li>\n</ul>\n<ul>\n<li><em>labore aliqua</em>  <span class=\"hashtag-raw\">#missing</span></li>\n</ul>\n<ul>\n<li>日本語のテキスト forum <a href=\"https://example.com/a_b_c\" rel=\"noopener nofollow ugc\">https://example.com/a_b_c</a> magna incididunt topic post labore\n<ul>\n<li><em>dolore</em> and <strong>amet</strong></li>\n</ul>\n</li>\n</ul>",
+              "got": "<p>thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore thread adipiscing adipiscing elit labore</p>\n<p><em>consectetur</em> and <strong>ut</strong> <em>elit consectetur sed</em> <code>post()</code> <img src=\"\" alt=\"lorem\"></p>\n<ul>\n<li>👩‍👩‍:girl:‍:boy: labore <img src=\"/images/emoji/twitter/+1.png?v=16\" title=\":+1:\" class=\"emoji\" alt=\":+1:\" loading=\"lazy\" width=\"20\" height=\"20\">\n<ul>\n<li><em>incididunt</em> and <strong>dolore</strong></li>\n</ul>\n</li>\n</ul>\n<ul>\n<li><em>labore aliqua</em>  <span class=\"hashtag-raw\">#missing</span></li>\n</ul>\n<ul>\n<li>日本語のテキスト forum <a href=\"https://example.com/a_b_c\" rel=\"noopener nofollow ugc\">https://example.com/a_b_c</a> magna incididunt topic post labore\n<ul>\n<li><em>dolore</em> and <strong>amet</strong></li>\n</ul>\n</li>\n</ul>",
+              "differences": [
+                {
+                  "Path": "$.ul[0].li[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "👩‍👩‍:girl:‍:boy: labore "
+                },
+                {
+                  "Path": "$.ul[0].li[0]#text",
+                  "Ref": " labore ",
+                  "Disgo": "<img>"
+                },
+                {
+                  "Path": "$.ul[0].li[0].img[1]",
+                  "Ref": "<img>",
+                  "Disgo": "<ul>"
+                },
+                {
+                  "Path": "$.ul[0].li[0].ul[0]",
+                  "Ref": "<ul>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "1f64678bb140e69a",
+              "raw": "> ![et](https://example.com/img.png)\n> \n> > 👩‍👩‍👧‍👦 aliqua `reply()`\n\nwww.example.net #general @Alice\n\n#general-2 **elit topic** #general [aliqua](www.example.net)\n\n* [dolore](https://example.com/a_b_c) `sed()` שלום עולם adipiscing ![topic](ftp://files.example.com/x/img.png)\n    * <img src=\"x\" onerror=\"y\">",
+              "ref": "<blockquote>\n<p><img src=\"https://example.com/img.png\" alt=\"et\"></p>\n<blockquote>\n<p><img src=\"/images/emoji/twitter/family_woman_woman_girl_boy.png?v=16\" title=\":family_woman_woman_girl_boy:\" class=\"emoji\" alt=\":family_woman_woman_girl_boy:\" loading=\"lazy\" width=\"20\" height=\"20\"> aliqua <code>reply()</code></p>\n</blockquote>\n</blockquote>\n<p><a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a> <a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> <a class=\"mention\" href=\"/u/alice\">@Alice</a></p>\n<p><span class=\"hashtag-raw\">#general-2</span> <strong>elit topic</strong> <a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> <a>aliqua</a></p>\n<ul>\n<li><a href=\"https://example.com/a_b_c\" rel=\"noopener nofollow ugc\">dolore</a> <code>sed()</code> שלום עולם adipiscing <img src=\"\" alt=\"topic\">\n<ul>\n<li><img src=\"\"></li>\n</ul>\n</li>\n</ul>",
+              "got": "<blockquote>\n<p><img src=\"https://example.com/img.png\" alt=\"et\"></p>\n<blockquote>\n<p>👩‍👩‍👧‍👦 aliqua <code>reply()</code></p>\n</blockquote>\n</blockquote>\n<p><a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a> <a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> <a class=\"mention\" href=\"/u/alice\">@Alice</a></p>\n<p><span class=\"hashtag-raw\">#general-2</span> <strong>elit topic</strong> <a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> <a>aliqua</a></p>\n<ul>\n<li><a href=\"https://example.com/a_b_c\" rel=\"noopener nofollow ugc\">dolore</a> <code>sed()</code> שלום עולם adipiscing <img src=\"\" alt=\"topic\">\n<ul>\n<li><img src=\"\"></li>\n</ul>\n</li>\n</ul>",
+              "differences": [
+                {
+                  "Path": "$.blockquote[0].blockquote[0].p[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "👩‍👩‍👧‍👦 aliqua "
+                },
+                {
+                  "Path": "$.blockquote[0].blockquote[0].p[0]#text",
+                  "Ref": " aliqua ",
+                  "Disgo": "<code>"
+                },
+                {
+                  "Path": "$.blockquote[0].blockquote[0].p[0].code[0]",
+                  "Ref": "<code>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "a8cbedfbcb59ea25",
+              "raw": "---\n\nforum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum \n\n<a href=\"javascript:x\">j</a>\n\n| reply | reply |\n| --- | :--- |\n| 👩‍👩‍👧‍👦 incididunt | _adipiscing_ and __incididunt__ |\n\n    - ipsum eiusmod ipsum <https://example.com>\n- <www.example.net>\n  * <span style=\"color:red\">s</span>",
+              "ref": "<hr>\n<p>forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum</p>\n<p><a>j</a></p>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th>reply</th>\n<th style=\"text-align:left\">reply</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><img src=\"/images/emoji/twitter/family_woman_woman_girl_boy.png?v=16\" title=\":family_woman_woman_girl_boy:\" class=\"emoji\" alt=\":family_woman_woman_girl_boy:\" loading=\"lazy\" width=\"20\" height=\"20\"> incididunt</td>\n<td style=\"text-align:left\"><em>adipiscing</em> and <strong>incididunt</strong></td>\n</tr>\n</tbody>\n</table>\n</div><pre><code>- ipsum eiusmod ipsum &lt;https://example.com&gt;\n</code></pre>\n<ul>\n<li>&lt;<a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a>&gt;\n<ul>\n<li><span>s</span></li>\n</ul>\n</li>\n</ul>",
+              "got": "<hr>\n<p>forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum forum thread forum</p>\n<p><a>j</a></p>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th>reply</th>\n<th style=\"text-align:left\">reply</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>👩‍👩‍👧‍👦 incididunt</td>\n<td style=\"text-align:left\"><em>adipiscing</em> and <strong>incididunt</strong></td>\n</tr>\n</tbody>\n</table>\n</div><pre><code>- ipsum eiusmod ipsum &lt;https://example.com&gt;\n</code></pre>\n<ul>\n<li>&lt;<a href=\"http://www.example.net\" rel=\"noopener nofollow ugc\">www.example.net</a>&gt;\n<ul>\n<li><span>s</span></li>\n</ul>\n</li>\n</ul>",
+              "differences": [
+                {
+                  "Path": "$.div[0].table[0].tbody[0].tr[0].td[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "👩‍👩‍👧‍👦 incididunt"
+                },
+                {
+                  "Path": "$.div[0].table[0].tbody[0].tr[0].td[0]#text",
+                  "Ref": " incididunt",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "2cbebcc0a95661e5",
+              "raw": "👨🏽‍💻 amet [labore](ftp://files.example.com/x) https://example.com/a/b?c=d&e=f\n\n    tempor lorem post tempor\n    topic",
+              "ref": "<p><img src=\"/images/emoji/twitter/man_technologist/4.png?v=16\" title=\":man_technologist:t4:\" class=\"emoji\" alt=\":man_technologist:t4:\" loading=\"lazy\" width=\"20\" height=\"20\"> amet <a>labore</a> <a href=\"https://example.com/a/b?c=d&amp;e=f\" class=\"inline-onebox-loading\" rel=\"noopener nofollow ugc\">https://example.com/a/b?c=d&amp;e=f</a></p>\n<pre><code>tempor lorem post tempor\ntopic\n</code></pre>",
+              "got": "<p>👨🏽‍💻 amet <a>labore</a> <a href=\"https://example.com/a/b?c=d&amp;e=f\" class=\"inline-onebox-loading\" rel=\"noopener nofollow ugc\">https://example.com/a/b?c=d&amp;e=f</a></p>\n<pre><code>tempor lorem post tempor\ntopic\n</code></pre>",
+              "differences": [
+                {
+                  "Path": "$.p[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "👨🏽‍💻 amet "
+                },
+                {
+                  "Path": "$.p[0]#text",
+                  "Ref": " amet ",
+                  "Disgo": "<a>"
+                },
+                {
+                  "Path": "$.p[0].a[0]",
+                  "Ref": "<a>",
+                  "Disgo": " "
+                },
+                {
+                  "Path": "$.p[0]#text[1]",
+                  "Ref": " ",
+                  "Disgo": "<a>"
+                },
+                {
+                  "Path": "$.p[0].a[1]",
+                  "Ref": "<a>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "6414955434b7b889",
+              "raw": "| et | dolor | et | consectetur |\n| :---: | --- | --- | --- |\n| [post ipsum](https://example.com) | _tempor_ and __post__ | ~~amet tempor~~ | <a href=\"javascript:x\">j</a> |\n\n    - :rocket: _do_ and __forum__ [incididunt eiusmod](https://example.com/a_b_c)\n  - [ipsum](https://example.com) 👨🏽‍💻 labore **forum**\n  - ftp://files.example.com/x ~~magna forum elit~~ @nobody\n- *post*\n\namet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread ",
+              "ref": "<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">et</th>\n<th>dolor</th>\n<th>et</th>\n<th>consectetur</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\"><a href=\"https://example.com\" rel=\"noopener nofollow ugc\">post ipsum</a></td>\n<td><em>tempor</em> and <strong>post</strong></td>\n<td><s>amet tempor</s></td>\n<td><a>j</a></td>\n</tr>\n</tbody>\n</table>\n</div><pre><code>- :rocket: _do_ and __forum__ [incididunt eiusmod](https://example.com/a_b_c)\n</code></pre>\n<ul>\n<li><a href=\"https://example.com\" rel=\"noopener nofollow ugc\">ipsum</a> <img src=\"/images/emoji/twitter/man_technologist/4.png?v=16\" title=\":man_technologist:t4:\" class=\"emoji\" alt=\":man_technologist:t4:\" loading=\"lazy\" width=\"20\" height=\"20\"> labore <strong>forum</strong></li>\n<li><a>ftp://files.example.com/x</a> <s>magna forum elit</s> <span class=\"mention\">@nobody</span></li>\n<li><em>post</em></li>\n</ul>\n<p>amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread</p>",
+              "got": "<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th style=\"text-align:center\">et</th>\n<th>dolor</th>\n<th>et</th>\n<th>consectetur</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:center\"><a href=\"https://example.com\" rel=\"noopener nofollow ugc\">post ipsum</a></td>\n<td><em>tempor</em> and <strong>post</strong></td>\n<td><s>amet tempor</s></td>\n<td><a>j</a></td>\n</tr>\n</tbody>\n</table>\n</div><pre><code>- :rocket: _do_ and __forum__ [incididunt eiusmod](https://example.com/a_b_c)\n</code></pre>\n<ul>\n<li><a href=\"https://example.com\" rel=\"noopener nofollow ugc\">ipsum</a> 👨🏽‍💻 labore <strong>forum</strong></li>\n<li><a>ftp://files.example.com/x</a> <s>magna forum elit</s> <span class=\"mention\">@nobody</span></li>\n<li><em>post</em></li>\n</ul>\n<p>amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread amet dolore incididunt aliqua consectetur sit thread</p>",
+              "differences": [
+                {
+                  "Path": "$.ul[0].li[0]#text",
+                  "Ref": " ",
+                  "Disgo": " 👨🏽‍💻 labore "
+                },
+                {
+                  "Path": "$.ul[0].li[0].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "<strong>"
+                },
+                {
+                  "Path": "$.ul[0].li[0]#text[1]",
+                  "Ref": " labore ",
+                  "Disgo": "<absent>"
+                },
+                {
+                  "Path": "$.ul[0].li[0].strong[0]",
+                  "Ref": "<strong>",
+                  "Disgo": "<absent>"
+                }
+              ]
+            },
+            {
+              "id": "bb0f98d5811bb158",
+              "raw": "  1. [sed](www.example.net) ![lorem](https://example.com/a_b_c/img.png) @nobody *incididunt*\n2. #general @nobody #uncategorized `adipiscing()`\n  3. 🏳️‍🌈 thread\n  4. :heart:\n\n| do | dolore |\n| --- | :--- |\n| *elit magna elit* | שלום עולם consectetur |",
+              "ref": "<ol>\n<li><a>sed</a> <img src=\"https://example.com/a_b_c/img.png\" alt=\"lorem\"> <span class=\"mention\">@nobody</span> <em>incididunt</em></li>\n<li><a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> <span class=\"mention\">@nobody</span> <a class=\"hashtag-cooked\" href=\"/c/uncategorized/1\" data-type=\"category\" data-slug=\"uncategorized\" data-id=\"1\" data-style-type=\"emoji\" data-emoji=\"card_file_box\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>Uncategorized</span></a> <code>adipiscing()</code></li>\n<li><img src=\"/images/emoji/twitter/rainbow_flag.png?v=16\" title=\":rainbow_flag:\" class=\"emoji\" alt=\":rainbow_flag:\" loading=\"lazy\" width=\"20\" height=\"20\"> thread</li>\n<li><img src=\"/images/emoji/twitter/heart.png?v=16\" title=\":heart:\" class=\"emoji only-emoji\" alt=\":heart:\" loading=\"lazy\" width=\"20\" height=\"20\"></li>\n</ol>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th>do</th>\n<th style=\"text-align:left\">dolore</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><em>elit magna elit</em></td>\n<td style=\"text-align:left\">שלום עולם consectetur</td>\n</tr>\n</tbody>\n</table>\n</div>",
+              "got": "<ol>\n<li><a>sed</a> <img src=\"https://example.com/a_b_c/img.png\" alt=\"lorem\"> <span class=\"mention\">@nobody</span> <em>incididunt</em></li>\n<li><a class=\"hashtag-cooked\" href=\"/c/general/4\" data-type=\"category\" data-slug=\"general\" data-id=\"4\" data-style-type=\"emoji\" data-emoji=\"blue_book\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>General</span></a> <span class=\"mention\">@nobody</span> <a class=\"hashtag-cooked\" href=\"/c/uncategorized/1\" data-type=\"category\" data-slug=\"uncategorized\" data-id=\"1\" data-style-type=\"emoji\" data-emoji=\"card_file_box\"><span class=\"hashtag-icon-placeholder\"><svg class=\"fa d-icon d-icon-square-full svg-icon svg-node\"><use href=\"#square-full\"></use></svg></span><span>Uncategorized</span></a> <code>adipiscing()</code></li>\n<li>🏳️‍🌈 thread</li>\n<li><img src=\"/images/emoji/twitter/heart.png?v=16\" title=\":heart:\" class=\"emoji only-emoji\" alt=\":heart:\" loading=\"lazy\" width=\"20\" height=\"20\"></li>\n</ol>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th>do</th>\n<th style=\"text-align:left\">dolore</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><em>elit magna elit</em></td>\n<td style=\"text-align:left\">שלום עולם consectetur</td>\n</tr>\n</tbody>\n</table>\n</div>",
+              "differences": [
+                {
+                  "Path": "$.ol[0].li[2].img[0]",
+                  "Ref": "<img>",
+                  "Disgo": "🏳️‍🌈 thread"
+                },
+                {
+                  "Path": "$.ol[0].li[2]#text",
+                  "Ref": " thread",
+                  "Disgo": "<absent>"
+                }
+              ]
+            }
+          ],
           "sample": "sampled 1000/10000 (seed 1)"
         },
         "probes": {
@@ -33,9 +710,9 @@
           "exact": 5,
           "normalized_equal": 5,
           "errors": 1,
-          "p50_ns": 225049250,
-          "p95_ns": 250348583,
-          "rss_bytes": 94453760,
+          "p50_ns": 228318959,
+          "p95_ns": 250467042,
+          "rss_bytes": 90767360,
           "helper_misses": 0
         },
         "spec": {
@@ -44,16 +721,16 @@
           "exact": 185,
           "normalized_equal": 185,
           "errors": 0,
-          "p50_ns": 228002708,
-          "p95_ns": 450450625,
-          "rss_bytes": 94453760,
+          "p50_ns": 225882250,
+          "p95_ns": 451463833,
+          "rss_bytes": 90767360,
           "helper_misses": 0,
           "mismatches": [
             {
               "id": "831a127e940327e9",
               "raw": "hello 👱🏿‍♀️",
-              "ref": "\u003cp\u003ehello \u003cimg src=\"/images/emoji/twitter/blonde_woman/6.png?v=16\" title=\":blonde_woman:t6:\" class=\"emoji\" alt=\":blonde_woman:t6:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e\u003c/p\u003e",
-              "got": "\u003cp\u003ehello \u003cimg src=\"/images/emoji/twitter/person_blond_hair.png?v=16\" title=\":person_blond_hair:\" class=\"emoji\" alt=\":person_blond_hair:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e🏿‍:female_sign:\u003c/p\u003e",
+              "ref": "<p>hello <img src=\"/images/emoji/twitter/blonde_woman/6.png?v=16\" title=\":blonde_woman:t6:\" class=\"emoji\" alt=\":blonde_woman:t6:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
+              "got": "<p>hello <img src=\"/images/emoji/twitter/person_blond_hair.png?v=16\" title=\":person_blond_hair:\" class=\"emoji\" alt=\":person_blond_hair:\" loading=\"lazy\" width=\"20\" height=\"20\">🏿‍:female_sign:</p>",
               "differences": [
                 {
                   "Path": "$.p[0].img[0]@alt",
@@ -72,7 +749,7 @@
                 },
                 {
                   "Path": "$.p[0]#text[1]",
-                  "Ref": "\u003cabsent\u003e",
+                  "Ref": "<absent>",
                   "Disgo": "🏿‍:female_sign:"
                 }
               ]
@@ -80,8 +757,8 @@
             {
               "id": "ca87b107aafcfec6",
               "raw": "hello 👩‍🎤",
-              "ref": "\u003cp\u003ehello \u003cimg src=\"/images/emoji/twitter/woman_singer.png?v=16\" title=\":woman_singer:\" class=\"emoji\" alt=\":woman_singer:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e\u003c/p\u003e",
-              "got": "\u003cp\u003ehello 👩‍🎤\u003c/p\u003e",
+              "ref": "<p>hello <img src=\"/images/emoji/twitter/woman_singer.png?v=16\" title=\":woman_singer:\" class=\"emoji\" alt=\":woman_singer:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
+              "got": "<p>hello 👩‍🎤</p>",
               "differences": [
                 {
                   "Path": "$.p[0]#text",
@@ -90,16 +767,16 @@
                 },
                 {
                   "Path": "$.p[0].img[0]",
-                  "Ref": "\u003cimg\u003e",
-                  "Disgo": "\u003cabsent\u003e"
+                  "Ref": "<img>",
+                  "Disgo": "<absent>"
                 }
               ]
             },
             {
               "id": "ba015603bdb472fa",
               "raw": "hello 👩🏾‍🎓",
-              "ref": "\u003cp\u003ehello \u003cimg src=\"/images/emoji/twitter/woman_student/5.png?v=16\" title=\":woman_student:t5:\" class=\"emoji\" alt=\":woman_student:t5:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e\u003c/p\u003e",
-              "got": "\u003cp\u003ehello 👩🏾‍🎓\u003c/p\u003e",
+              "ref": "<p>hello <img src=\"/images/emoji/twitter/woman_student/5.png?v=16\" title=\":woman_student:t5:\" class=\"emoji\" alt=\":woman_student:t5:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
+              "got": "<p>hello 👩🏾‍🎓</p>",
               "differences": [
                 {
                   "Path": "$.p[0]#text",
@@ -108,16 +785,16 @@
                 },
                 {
                   "Path": "$.p[0].img[0]",
-                  "Ref": "\u003cimg\u003e",
-                  "Disgo": "\u003cabsent\u003e"
+                  "Ref": "<img>",
+                  "Disgo": "<absent>"
                 }
               ]
             },
             {
               "id": "be1c67de558890d1",
               "raw": "hello 🤷‍♀️",
-              "ref": "\u003cp\u003ehello \u003cimg src=\"/images/emoji/twitter/woman_shrugging.png?v=16\" title=\":woman_shrugging:\" class=\"emoji\" alt=\":woman_shrugging:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e\u003c/p\u003e",
-              "got": "\u003cp\u003ehello 🤷‍♀️\u003c/p\u003e",
+              "ref": "<p>hello <img src=\"/images/emoji/twitter/woman_shrugging.png?v=16\" title=\":woman_shrugging:\" class=\"emoji\" alt=\":woman_shrugging:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
+              "got": "<p>hello 🤷‍♀️</p>",
               "differences": [
                 {
                   "Path": "$.p[0]#text",
@@ -126,16 +803,16 @@
                 },
                 {
                   "Path": "$.p[0].img[0]",
-                  "Ref": "\u003cimg\u003e",
-                  "Disgo": "\u003cabsent\u003e"
+                  "Ref": "<img>",
+                  "Disgo": "<absent>"
                 }
               ]
             },
             {
               "id": "371d7da38eb8b89d",
               "raw": "❤️‍🔥",
-              "ref": "\u003cp\u003e\u003cimg src=\"/images/emoji/twitter/heart_on_fire.png?v=16\" title=\":heart_on_fire:\" class=\"emoji only-emoji\" alt=\":heart_on_fire:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e\u003c/p\u003e",
-              "got": "\u003cp\u003e\u003cimg src=\"/images/emoji/twitter/heart.png?v=16\" title=\":heart:\" class=\"emoji\" alt=\":heart:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e‍:fire:\u003c/p\u003e",
+              "ref": "<p><img src=\"/images/emoji/twitter/heart_on_fire.png?v=16\" title=\":heart_on_fire:\" class=\"emoji only-emoji\" alt=\":heart_on_fire:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
+              "got": "<p><img src=\"/images/emoji/twitter/heart.png?v=16\" title=\":heart:\" class=\"emoji\" alt=\":heart:\" loading=\"lazy\" width=\"20\" height=\"20\">‍:fire:</p>",
               "differences": [
                 {
                   "Path": "$.p[0].img[0]@alt",
@@ -159,7 +836,7 @@
                 },
                 {
                   "Path": "$.p[0]#text",
-                  "Ref": "\u003cabsent\u003e",
+                  "Ref": "<absent>",
                   "Disgo": "‍:fire:"
                 }
               ]
@@ -167,12 +844,12 @@
             {
               "id": "9f1abc7dfbd7b8fa",
               "raw": "🐦‍🔥",
-              "ref": "\u003cp\u003e\u003cimg src=\"/images/emoji/twitter/phoenix.png?v=16\" title=\":phoenix:\" class=\"emoji only-emoji\" alt=\":phoenix:\" loading=\"lazy\" width=\"20\" height=\"20\"\u003e\u003c/p\u003e",
-              "got": "\u003cp\u003e🐦‍🔥\u003c/p\u003e",
+              "ref": "<p><img src=\"/images/emoji/twitter/phoenix.png?v=16\" title=\":phoenix:\" class=\"emoji only-emoji\" alt=\":phoenix:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
+              "got": "<p>🐦‍🔥</p>",
               "differences": [
                 {
                   "Path": "$.p[0].img[0]",
-                  "Ref": "\u003cimg\u003e",
+                  "Ref": "<img>",
                   "Disgo": "🐦‍🔥"
                 }
               ]
@@ -185,8 +862,8 @@
     {
       "engine": "v8go",
       "variant": "rogchap.com/v8go v0.9.0 (V8 11.1)",
-      "init_ms": 38,
-      "rss_bytes": 284934144,
+      "init_ms": 42,
+      "rss_bytes": 286343168,
       "corpora": {
         "generated": {
           "engine": "v8go",
@@ -194,9 +871,9 @@
           "exact": 10000,
           "normalized_equal": 10000,
           "errors": 0,
-          "p50_ns": 854708,
-          "p95_ns": 1646375,
-          "rss_bytes": 284934144,
+          "p50_ns": 868917,
+          "p95_ns": 1827584,
+          "rss_bytes": 286343168,
           "helper_misses": 0
         },
         "probes": {
@@ -205,9 +882,9 @@
           "exact": 5,
           "normalized_equal": 5,
           "errors": 1,
-          "p50_ns": 1026042,
-          "p95_ns": 2906792,
-          "rss_bytes": 284934144,
+          "p50_ns": 944375,
+          "p95_ns": 2861875,
+          "rss_bytes": 286343168,
           "helper_misses": 0
         },
         "spec": {
@@ -216,24 +893,24 @@
           "exact": 191,
           "normalized_equal": 191,
           "errors": 0,
-          "p50_ns": 721792,
-          "p95_ns": 2679291,
-          "rss_bytes": 284934144,
+          "p50_ns": 722000,
+          "p95_ns": 2569750,
+          "rss_bytes": 286343168,
           "helper_misses": 0
         }
       },
       "stats": {
         "recycle_every": 1000,
         "recycles": 10,
-        "reinit_max_ms": 41.016,
-        "reinit_p50_ms": 39.475
+        "reinit_max_ms": 41.834,
+        "reinit_p50_ms": 39.205
       }
     },
     {
       "engine": "node",
       "variant": "node sidecar (node-host.mjs)",
-      "init_ms": 62,
-      "rss_bytes": 396328960,
+      "init_ms": 83,
+      "rss_bytes": 402276352,
       "corpora": {
         "generated": {
           "engine": "node",
@@ -241,9 +918,9 @@
           "exact": 10000,
           "normalized_equal": 10000,
           "errors": 0,
-          "p50_ns": 907416,
-          "p95_ns": 1329125,
-          "rss_bytes": 396328960,
+          "p50_ns": 922875,
+          "p95_ns": 1409916,
+          "rss_bytes": 402276352,
           "helper_misses": 0
         },
         "probes": {
@@ -252,9 +929,9 @@
           "exact": 5,
           "normalized_equal": 5,
           "errors": 1,
-          "p50_ns": 1692500,
-          "p95_ns": 4295166,
-          "rss_bytes": 396328960,
+          "p50_ns": 1940541,
+          "p95_ns": 4969250,
+          "rss_bytes": 402276352,
           "helper_misses": 0
         },
         "spec": {
@@ -263,9 +940,9 @@
           "exact": 191,
           "normalized_equal": 191,
           "errors": 0,
-          "p50_ns": 791167,
-          "p95_ns": 1978250,
-          "rss_bytes": 396328960,
+          "p50_ns": 800083,
+          "p95_ns": 1983584,
+          "rss_bytes": 402276352,
           "helper_misses": 0
         }
       }
