@@ -11,7 +11,7 @@ final whole-branch review.
 - Task 3: an empty `cfg.Migrations` skips the template staleness check silently; a missing template (SQLSTATE 3D000) error has no rebuild hint. Target: M1.
 - Cook corpus: spec cases whose opts carry `user_id`/`topic_id` (7) are skipped; spec §8 asks for "all cases". Record them against fixture-mapped ids. Target: M3.
 - ADR 0005: v8go memory (247 MiB steady at recycle 1000) was measured on darwin/arm64 only; re-verify on linux/amd64. Target: M3.
-- ADR 0005: generated.jsonl gained non-ASCII entries after the spike (see the ADR note); re-run the v8go full corpus. Target: M3.
+- ADR 0005: the v8go memory soak predates the non-ASCII re-record of generated.jsonl (the corpus comparison was re-run: v8go 100%); re-run the soak. Target: M3.
 - Coverage: the migrations package coverage flakes between runs (53.8% / 80.8%). Make it deterministic. Target: M1.
 
 ## Minor
