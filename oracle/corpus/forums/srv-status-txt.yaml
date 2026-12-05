@@ -1,0 +1,8 @@
+id: srv-status-txt
+units: ["route:GET /srv/status", "action:forums#status"]
+request:
+  method: GET
+  path: /srv/status.txt
+compare:
+  status: true
+  body: none

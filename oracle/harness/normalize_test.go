@@ -59,3 +59,15 @@ func TestNestedIDNotRewrittenWithParentTable(t *testing.T) {
 		t.Fatalf("%v", got)
 	}
 }
+
+func TestNormalizeJSONReplacesDateOnly(t *testing.T) {
+	a, _ := NormalizeJSON([]byte(`{"d":"2026-12-05","x":"2026-12-05x","n":["2020-01-01"]}`), &IDMap{}, nil)
+	b, _ := NormalizeJSON([]byte(`{"d":"2027-01-01","x":"2026-12-05x","n":["1999-02-03"]}`), &IDMap{}, nil)
+	if d := DiffValues(a, b); len(d) != 0 {
+		t.Fatalf("expected equal, got %v", d)
+	}
+	m := a.(map[string]any)
+	if m["d"] != "<date>" || m["x"] != "2026-12-05x" {
+		t.Fatalf("got %v", m)
+	}
+}

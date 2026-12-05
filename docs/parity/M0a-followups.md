@@ -2,20 +2,25 @@
 
 Carried into the M0b plan. Source: M0a execution reviews.
 
-- Task 3: minor (deferred): no-op test asserts only no-error; assertSubset message for extras; non-transactional load partial failure; search_path set_config session-scoped on pooled conn.
-- Task 3: complete (commits 4ce469d..057d78c, review clean). minor (deferred): refusal test deletes schema_migrations rows relying on per-test DB isolation.
-- Task 4: minor (deferred): FROM moving tag (pin digest via ARG); snapshot lacks trap restart; curl no --max-time; db:create errors hidden.
-- Task 4: complete (commits 057d78c..267cc7b, review clean). minor (deferred): primary's own requirements not recorded; 24 groups heuristic fallback; snapshot trap untested; / primary is finish_installation#index (state-dependent).
-- Task 5: minor (deferred): date-only/epoch normalization; changed-row list-index noise; snapshot cost for GET-only cases.
-- Task 5: complete (commits 267cc7b..0b85992, review clean). minor (deferred): numStr 1.0 vs 1 differ; Drain not wired in diffcheck (nil ok per ruling).
-- Task 6: minor (deferred): removed_upstream reappearing resets to todo; deferred/wontport SHA refresh silent; fs.Parse error ignored; YAML anchors unresolved in setting hash.
-- Task 6: complete (commits 0b85992..fe0ca56, review clean). minor (deferred): purge test asserts generically not by seeded id.
-- Task 7: minor (deferred): subtests all-skipped count as pass; checkbox regex narrow/fenced code; empty tag print; PlansIndex cell churn; ported w/o disgo field.
-- Task 7: complete (commits fe0ca56..de5a11a, review clean). minor (deferred): RED evidence prose-only in fix round.
-- Task 8: complete (commits de5a11a..be2c578, review clean). minor (deferred): cluster[]=a and repeated cluster param differ from Rails; no success-path (matching cluster) test/corpus; ReadOnlyMixin not ported.
-- Task 9: minor (deferred): duplicate-id error masked by other validation; CI image name for ORACLE_NO_BUILD unverified; golangci-lint version unpinned in action.
-- Task 9: complete (commits be2c578..8c7d3f6, review clean). minor (deferred): make cover lacks pipefail; ADR 0004 app-code list omits commands/events/listeners/database/main.go; coverage baseline captured at fix time.
-- Framework tables (sessions/cache/jobs) missing after harness snapshot reset — fix before first DB/session-backed endpoint.
-- Disgo-side drain endpoint needed before first mutating corpus case (M1).
-- Harness DB reset under running apps; Redis not flushed — add helper-plugin reset before DB-backed match cases.
-- /srv/status: bare ?cluster (no =) and /srv/status.txt differ from Rails.
+## Resolved in M0b
+
+- [x] Framework tables (sessions/cache/jobs) missing after snapshot reset: e15818a (Task 3).
+- [x] Disgo-side drain endpoint: 7af4eca (Task 4, disgotest-only drain/reset).
+- [x] Harness DB reset under running apps and Redis flush: 39a3cbd, 97e3691, 7af4eca (Tasks 2/4, helper reset).
+- [x] Date-only normalization; /srv/status bare `?cluster`, repeated and `cluster[]` params: 293c0e0 (Task 10). `/srv/status.txt` is a 404 on the reference, so Disgo keeps no `.txt` route.
+- [x] Ported units without a disgo path rejected: 0494bb8.
+- [x] `make cover` pipefail: 6aff4bd.
+- [x] FROM moving tag (base image and Discourse commit pinned): 4a056db.
+- [x] golangci-lint version unpinned in action: 5713bfa (Task 1).
+- [x] ADR 0004 app-code list omits commands/listeners/database: 5713bfa (Task 1).
+- [x] Subtests all-skipped counted as pass: 5713bfa (Task 1).
+
+## Still open
+
+- Task 3: minor: no-op test asserts only no-error; assertSubset message for extras; non-transactional load partial failure; search_path set_config session-scoped on pooled conn; refusal test deletes schema_migrations rows relying on per-test DB isolation. Target: M1.
+- Task 4: minor: snapshot lacks trap restart; curl no --max-time; db:create errors hidden; primary requirements not recorded; 24 groups heuristic fallback; snapshot trap untested; `/` primary is finish_installation#index (state-dependent). Target: M1.
+- Task 5: minor: epoch normalization; changed-row list-index noise; snapshot cost for GET-only cases; numStr 1.0 vs 1 differ; Drain not wired in diffcheck. Target: M1.
+- Task 6: minor: removed_upstream reappearing resets to todo; deferred/wontport SHA refresh silent; fs.Parse error ignored; YAML anchors unresolved in setting hash; purge test asserts generically. Target: M2.
+- Task 7: minor: checkbox regex narrow/fenced code; empty tag print; PlansIndex cell churn; RED evidence prose-only in fix round. Target: M2.
+- Task 8: minor: no success-path (matching cluster) corpus case (needs a cluster-configured reference); ReadOnlyMixin not ported. Target: M1 (ReadOnlyMixin with first mixin-using controller).
+- Task 9: minor: duplicate-id error masked by other validation; CI image name for ORACLE_NO_BUILD unverified; coverage baseline captured at fix time. Target: M1.

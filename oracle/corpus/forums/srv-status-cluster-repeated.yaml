@@ -1,0 +1,9 @@
+id: srv-status-cluster-repeated
+units: ["route:GET /srv/status", "action:forums#status"]
+request:
+  method: GET
+  path: /srv/status?cluster=a&cluster=b
+compare:
+  status: true
+  headers: [Content-Type]
+  body: text
