@@ -16,6 +16,7 @@ after_initialize do
 
   require_relative "lib/seeder"
   require_relative "lib/cook_recorder"
+  require_relative "lib/pretty_text_inputs"
 
   module ::DisgoOracle
     COMMIT = "b69b9c02"
@@ -64,6 +65,45 @@ after_initialize do
         render json: { error: "#{e.class}: #{e.message}" }, status: 422
       end
 
+      # Emoji.unicode_replacements_json, raw: the argument of
+      # __PrettyText.setUnicode in PrettyText.create_es6_context.
+      def emoji_unicode
+        render plain: Emoji.unicode_replacements_json, content_type: "application/json"
+      end
+
+      # What create_es6_context evaluates after the core bundle, in order:
+      # plugin discourse-markdown files (transpiled exactly as apply_es6_file
+      # does), then vendored core and plugin pretty-text files.
+      def pretty_text_extras
+        render json: {
+                 helpers: ::PrettyText::Helpers.instance_methods.map(&:to_s),
+                 scripts: PrettyTextInputs.extras,
+               }
+      end
+
+      # The second argument PrettyText.markdown passes to __PrettyText.cook
+      # for empty opts (the per-cook opts are mapped by the caller).
+      def cook_options
+        render json: PrettyTextInputs.base_options
+      end
+
+      # PrettyText.cleanup (the Ruby half of PrettyText.cook) for markdown
+      # HTML produced elsewhere: {items: [{html, opts}]} -> {cooked: [...]}.
+      def cleanup
+        items = json_body["items"]
+        if !items.is_a?(Array)
+          return render json: { error: "items must be an array" }, status: 422
+        end
+        cooked =
+          items.map do |item|
+            opts = item["opts"].is_a?(Hash) ? item["opts"].deep_symbolize_keys : {}
+            ::PrettyText.cleanup(item["html"].to_s, opts)
+          end
+        render json: { cooked: cooked }
+      rescue JSON::ParserError => e
+        render json: { error: "#{e.class}: #{e.message}" }, status: 422
+      end
+
       private
 
       def json_body
@@ -79,5 +119,9 @@ after_initialize do
     post "/disgo-oracle/reset" => "disgo_oracle/helpers#reset"
     post "/disgo-oracle/seed" => "disgo_oracle/helpers#seed"
     post "/disgo-oracle/cook" => "disgo_oracle/helpers#cook"
+    get "/disgo-oracle/emoji-unicode" => "disgo_oracle/helpers#emoji_unicode"
+    get "/disgo-oracle/pretty-text-extras" => "disgo_oracle/helpers#pretty_text_extras"
+    get "/disgo-oracle/cook-options" => "disgo_oracle/helpers#cook_options"
+    post "/disgo-oracle/cleanup" => "disgo_oracle/helpers#cleanup"
   end
 end

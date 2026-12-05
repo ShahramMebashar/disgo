@@ -1,0 +1,23 @@
+The files in this directory are unmodified build output and data of Discourse
+(https://github.com/discourse/discourse), © Civilized Discourse Construction
+Kit, Inc. and contributors, licensed under the GNU General Public License
+version 2 (see LICENSE at the repository root). Disgo is not affiliated with
+or endorsed by Discourse.
+
+They were copied from the pinned reference (commit
+b69b9c02e63f78d44c1598919081d0e6406abf4f, docs/adr/0003) by
+spike/cook/fetch-bundle.sh, for the JS-runtime spike (docs/adr/0005) only:
+
+- pretty-text.js: tmp/pretty-text-processor/<SOURCE>, the precompiled
+  PrettyText core bundle (built from frontend/pretty-text-processor,
+  frontend/discourse/pretty-text, frontend/discourse-markdown-it and the
+  modules in lib/pretty_text/core_bundle.rb).
+- extras.json: PrettyText::Helpers method names, then the scripts
+  PrettyText.create_es6_context evaluates after the bundle, in order: each
+  plugin's discourse-markdown file transpiled by AssetProcessor, then the
+  vendored pretty-text files (moment.js and moment-timezone, MIT; markdown-it-footnote, MIT).
+- emoji-unicode.json: Emoji.unicode_replacements_json.
+- cook-options.json: the opt_input PrettyText.markdown passes to
+  __PrettyText.cook for empty opts, with the basic fixture's site settings.
+
+Corresponding source: the Discourse repository at the commit above.
