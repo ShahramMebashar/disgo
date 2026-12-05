@@ -54,7 +54,7 @@ func TestCheckPassesWhenClean(t *testing.T) {
 	d := t.TempDir()
 	write(t, filepath.Join(d, "p.md"), "- [ ] x\n")
 	ms := []Milestone{{ID: "M0a", State: "open", Plan: "p.md"}}
-	us := []Unit{{ID: "a", Milestone: "M0a", Status: Ported}}
+	us := []Unit{{ID: "a", Milestone: "M0a", Status: Ported, Disgo: "app/x"}}
 	if ps := Check(us, ms, Evidence{Markers: map[string][]string{"a": {"app/x.T"}}}, d); len(ps) != 0 {
 		t.Fatal(ps)
 	}
@@ -68,4 +68,15 @@ func TestCheckFailsWhenOpenMilestoneHasNoPlan(t *testing.T) {
 func TestCheckReportsOrphanMarkers(t *testing.T) {
 	ps := Check(nil, oneOpen("M0a"), Evidence{Orphans: []string{"x/a_test.go:4"}}, t.TempDir())
 	assertProblem(t, ps, "", "x/a_test.go:4")
+}
+
+func TestCheckFailsPortedWithoutDisgoPath(t *testing.T) {
+	us := []Unit{{ID: "a", Kind: Route, Milestone: "M0a", Status: Ported}}
+	assertProblem(t, Check(us, oneOpen("M0a"), Evidence{}, t.TempDir()), "a", "ported requires disgo")
+	us[0].Disgo = "app/compat/x"
+	for _, p := range Check(us, oneOpen("M0a"), Evidence{}, t.TempDir()) {
+		if strings.Contains(p.Msg, "disgo") {
+			t.Fatal(p)
+		}
+	}
 }

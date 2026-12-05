@@ -65,6 +65,7 @@ func load(name string, args []string) (*state, error) {
 	msf := fs.String("milestones", "parity/milestones.yaml", "milestones file (relative to root)")
 	tj := fs.String("test-json", "", "go test -json output")
 	oj := fs.String("oracle-json", "", "oracle results JSON")
+	corpus := fs.String("corpus", "oracle/corpus", "oracle corpus directory (relative to root)")
 	w := fs.Bool("write", false, "write PROGRESS.md")
 	_ = fs.Parse(args) // ExitOnError
 	if *tj == "" || *oj == "" {
@@ -79,7 +80,7 @@ func load(name string, args []string) (*state, error) {
 		return nil, err
 	}
 	s.us = parity.Assign(s.us, s.ms)
-	s.ev, err = parity.LoadEvidence(*root, *tj, *oj)
+	s.ev, err = parity.LoadEvidence(*root, *tj, *oj, filepath.Join(*root, *corpus))
 	return s, err
 }
 
@@ -149,7 +150,8 @@ func gate(args []string) error {
 		return err
 	}
 	idx := filepath.Join(s.root, "docs", "superpowers", "plans", "README.md")
-	for _, p := range [][2]string{{docs, rep}, {idx, parity.PlansIndex(next)}, {s.msFile, string(b)}} {
+	progress := parity.Report(s.us, next, s.ev)
+	for _, p := range [][2]string{{docs, rep}, {idx, parity.PlansIndex(next)}, {s.progress(), progress}, {s.msFile, string(b)}} {
 		if err := os.WriteFile(p[0], []byte(p[1]), 0o644); err != nil {
 			return err
 		}

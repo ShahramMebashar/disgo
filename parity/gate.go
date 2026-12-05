@@ -32,18 +32,14 @@ func Gate(id string, us []Unit, ms []Milestone, ev Evidence, repoRoot string) (n
 	}
 	var errs []error
 	c := counts{}
-	state := map[string]string{}
-	for _, m := range ms {
-		state[m.ID] = m.State
+	for _, p := range Check(us, ms, ev, repoRoot) {
+		errs = append(errs, fmt.Errorf("parity check: %s", p))
 	}
 	for _, u := range us {
 		if u.Milestone != id {
 			continue
 		}
 		c.add(u, ev)
-		for _, p := range checkUnit(u, state) {
-			errs = append(errs, errors.New(p.String()))
-		}
 		switch e := Effective(u, ev); e {
 		case "proven", "deferred", "wontport":
 		default:

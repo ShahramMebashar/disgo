@@ -9,6 +9,8 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+
+	"app/oracle/harness"
 )
 
 // Evidence is what CI observed: it caps what a unit's status may claim.
@@ -155,7 +157,10 @@ type oracleCase struct {
 }
 
 // LoadEvidence combines markers, `go test -json` output and oracle results.
-func LoadEvidence(repoRoot, testJSON, oracleJSON string) (Evidence, error) {
+// The oracle results must cover exactly the cases of the corpus in corpusDir,
+// with the same units; otherwise no oracle evidence is accepted and a
+// failure is recorded.
+func LoadEvidence(repoRoot, testJSON, oracleJSON, corpusDir string) (Evidence, error) {
 	ev := Evidence{Tested: map[string]bool{}, Proven: map[string]bool{}, CaseUnits: map[string][]string{}}
 	var err error
 	if ev.Markers, err = ScanMarkers(repoRoot); err != nil {
@@ -187,8 +192,50 @@ func LoadEvidence(repoRoot, testJSON, oracleJSON string) (Evidence, error) {
 	if err := json.Unmarshal(b, &cases); err != nil {
 		return ev, err
 	}
+	corpus, err := harness.LoadCorpus(corpusDir)
+	if err != nil {
+		return ev, err
+	}
+	if diffs := corpusMismatch(cases, corpus); len(diffs) > 0 {
+		ev.Failures = append(ev.Failures, "oracle results do not match corpus: "+strings.Join(diffs, "; "))
+		return ev, nil
+	}
 	applyOracle(&ev, cases)
 	return ev, nil
+}
+
+// corpusMismatch lists every way results differ from the corpus cases.
+func corpusMismatch(results []oracleCase, corpus []harness.Case) []string {
+	want := map[string][]string{}
+	for _, c := range corpus {
+		want[c.ID] = c.Units
+	}
+	var out []string
+	got := map[string]bool{}
+	for _, r := range results {
+		got[r.Case] = true
+		w, ok := want[r.Case]
+		switch {
+		case !ok:
+			out = append(out, "unknown case "+r.Case)
+		case !sameSet(w, r.Units):
+			out = append(out, fmt.Sprintf("case %s units %v, corpus has %v", r.Case, r.Units, w))
+		}
+	}
+	for id := range want {
+		if !got[id] {
+			out = append(out, "missing case "+id)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
+func sameSet(a, b []string) bool {
+	x, y := append([]string(nil), a...), append([]string(nil), b...)
+	sort.Strings(x)
+	sort.Strings(y)
+	return strings.Join(x, "\x00") == strings.Join(y, "\x00")
 }
 
 // applyOracle records oracle failures and which units are proven by passing match cases.

@@ -43,8 +43,43 @@ func TestScanMarkersStackedAndSpaces(t *testing.T) {
 	}
 }
 
+func writeCase(t *testing.T, d, id, units, expect string) {
+	t.Helper()
+	write(t, filepath.Join(d, "corpus", id+".yaml"), "id: "+id+"\nunits: ["+units+"]\nexpect: "+expect+"\nrequest: {method: GET, path: /x}\ncompare: {status: true}\n")
+}
+
+func TestLoadEvidenceRejectsResultsNotMatchingCorpus(t *testing.T) {
+	cases := map[string]struct{ results, want string }{
+		"extra case":   {`[{"case":"c1","units":["u1"],"expect":"match","pass":true},{"case":"stale","units":["u1"],"expect":"match","pass":true}]`, "unknown case stale"},
+		"missing case": {`[{"case":"c1","units":["u1"],"expect":"match","pass":true}]`, "missing case c2"},
+		"units differ": {`[{"case":"c1","units":["u1","u9"],"expect":"match","pass":true},{"case":"c2","units":["u1"],"expect":"match","pass":true}]`, "case c1 units"},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			d := t.TempDir()
+			write(t, filepath.Join(d, "x/a_test.go"), "package x\n// parity:u1\nfunc TestA(t *testing.T) {}\n")
+			write(t, filepath.Join(d, "t.json"), `{"Action":"pass","Package":"app/x","Test":"TestA"}
+{"Action":"pass","Package":"app/x"}
+`)
+			write(t, filepath.Join(d, "o.json"), tc.results)
+			writeCase(t, d, "c1", "u1", "match")
+			writeCase(t, d, "c2", "u1", "match")
+			ev, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json"), filepath.Join(d, "corpus"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if ev.Proven["u1"] || len(ev.Failures) != 1 || !strings.Contains(ev.Failures[0], "oracle results do not match corpus") || !strings.Contains(ev.Failures[0], tc.want) {
+				t.Fatalf("proven %v failures %v", ev.Proven, ev.Failures)
+			}
+		})
+	}
+}
+
 func TestLoadEvidenceNegativeControlsNeverProve(t *testing.T) {
 	d := t.TempDir()
+	for _, c := range [][3]string{{"c1", "u1", "match"}, {"c2", "u2", "match"}, {"c3", "u2", "match"}, {"c4", "u3", "match"}, {"neg", "u4", "mismatch"}} {
+		writeCase(t, d, c[0], c[1], c[2])
+	}
 	write(t, filepath.Join(d, "x/a_test.go"), "package x\n// parity:u1\nfunc TestA(t *testing.T) {}\n// parity:u2\nfunc TestB(t *testing.T) {}\n// parity:u3\nfunc TestC(t *testing.T) {}\n")
 	write(t, filepath.Join(d, "t.json"), `{"Action":"pass","Package":"app/x","Test":"TestA"}
 {"Action":"pass","Package":"app/x","Test":"TestB"}
@@ -58,7 +93,7 @@ not json
 {"case":"c3","units":["u2"],"expect":"match","pass":false},
 {"case":"c4","units":["u3"],"expect":"match","pass":true},
 {"case":"neg","units":["u4"],"expect":"mismatch","pass":true}]`)
-	ev, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json"))
+	ev, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json"), filepath.Join(d, "corpus"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -92,13 +127,22 @@ func TestEffectiveCapsClaimByEvidence(t *testing.T) {
 	}
 }
 
+func emptyCorpus(t *testing.T, d string) string {
+	t.Helper()
+	c := filepath.Join(d, "corpus")
+	if err := os.MkdirAll(c, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	return c
+}
+
 func loadFix(t *testing.T, testJSON, oracle string) Evidence {
 	t.Helper()
 	d := t.TempDir()
 	write(t, filepath.Join(d, "x/a_test.go"), "package x\n// parity:u1\nfunc TestA(t *testing.T) {}\n")
 	write(t, filepath.Join(d, "t.json"), testJSON)
 	write(t, filepath.Join(d, "o.json"), oracle)
-	ev, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json"))
+	ev, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json"), emptyCorpus(t, d))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -118,7 +162,7 @@ func TestTestJSONWithoutPackagePassIsRejected(t *testing.T) {
 	d := t.TempDir()
 	write(t, filepath.Join(d, "t.json"), "")
 	write(t, filepath.Join(d, "o.json"), "[]")
-	if _, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json")); err == nil {
+	if _, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json"), emptyCorpus(t, d)); err == nil {
 		t.Fatal("want error")
 	}
 }

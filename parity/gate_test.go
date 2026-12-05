@@ -12,7 +12,7 @@ func gateFixture(t *testing.T) (string, []Unit, []Milestone, Evidence) {
 	write(t, filepath.Join(d, "plan.md"), "- [x] done\n")
 	write(t, filepath.Join(d, "parity/gates/M0a.md"), "- [x] ok\n\nSigned-off-by: Jane Doe\n")
 	ms := []Milestone{{ID: "M0a", State: "open", Plan: "plan.md"}, {ID: "M0b", State: "future"}}
-	us := []Unit{{ID: "a", Kind: Route, Milestone: "M0a", Status: Ported}}
+	us := []Unit{{ID: "a", Kind: Route, Milestone: "M0a", Status: Ported, Disgo: "app/x"}}
 	return d, us, ms, Evidence{Tested: set("a"), Proven: set("a")}
 }
 
@@ -82,6 +82,14 @@ func TestGateRefusesUncheckedGateChecklistItem(t *testing.T) {
 func TestGateRefusesMilestoneWithNoUnits(t *testing.T) {
 	d, _, ms, ev := gateFixture(t)
 	if _, _, err := Gate("M0a", nil, ms, ev, d); err == nil || !strings.Contains(err.Error(), "no units") {
+		t.Fatal(err)
+	}
+}
+
+func TestGateRefusesWhenCheckHasProblems(t *testing.T) {
+	d, us, ms, ev := gateFixture(t)
+	ev.CaseUnits = map[string][]string{"no-such-unit": {"c1"}}
+	if _, _, err := Gate("M0a", us, ms, ev, d); err == nil || !strings.Contains(err.Error(), "no-such-unit") {
 		t.Fatal(err)
 	}
 }

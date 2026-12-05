@@ -61,6 +61,9 @@ func checkUnit(u Unit, state map[string]string) []Problem {
 			add(fmt.Sprintf("milestone %s is not open (status %s)", u.Milestone, u.Status))
 		}
 	}
+	if u.Status == Ported && u.Disgo == "" {
+		add("ported requires disgo (path of the Go implementation)")
+	}
 	if u.Status == InProgress && u.Ticket == "" {
 		add("in_progress requires ticket")
 	}
