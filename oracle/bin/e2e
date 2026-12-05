@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Playwright end-to-end run: reference (oracle) on :9292 and Disgo (-tags disgotest) on :8000.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+
+if lsof -nP -iTCP:8000 -sTCP:LISTEN >/dev/null 2>&1; then
+  echo "e2e: port 8000 already in use" >&2
+  exit 1
+fi
+
+oracle/bin/up
+
+has_fx=$(cd oracle && docker compose exec -T postgres psql -U postgres -tAc "SELECT 1 FROM pg_database WHERE datname='disgo_fx_basic'" | tr -d '[:space:]')
+[ "$has_fx" = "1" ] || oracle/bin/fixture basic
+
+bin="$(mktemp -d)/disgo"
+log="$(dirname "$bin")/disgo.log"
+go build -tags disgotest -o "$bin" .
+
+(cd e2e && npm ci && npx playwright install chromium)
+
+# disgo_app must exist before Disgo boots.
+go run ./cmd/fixture reset -fixture snapshot -db disgo_app
+
+DATABASE_URL=postgres://postgres:disgo@127.0.0.1:55432/disgo_app QUEUE_CONNECTION=sync "$bin" >"$log" 2>&1 &
+pid=$!
+trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+
+for _ in $(seq 1 60); do
+  curl -fsS http://127.0.0.1:8000/srv/status >/dev/null 2>&1 && break
+  kill -0 "$pid" 2>/dev/null || { echo "e2e: disgo exited:" >&2; cat "$log" >&2; exit 1; }
+  sleep 1
+done
+
+set +e
+(cd e2e && npx playwright test)
+rc=$?
+[ "$rc" -eq 0 ] || { echo "--- disgo log tail ---" >&2; tail -20 "$log" >&2; }
+exit "$rc"

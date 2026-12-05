@@ -1,4 +1,4 @@
-.PHONY: test lint cover ci ci-oracle oracle-up oracle-snapshot oracle-routes spike-cook
+.PHONY: test lint cover ci ci-oracle oracle-up oracle-snapshot oracle-routes spike-cook e2e
 
 test:
 	go test ./...
@@ -34,3 +34,7 @@ spike-cook:
 	/tmp/cookspike -engines goja,v8go,node -corpus cook/corpus/spec.jsonl,cook/corpus/generated.jsonl,cook/corpus/probes.jsonl -sample 1000 -sample-engines goja -seed 1 -recycle 1000 -out spike/cook/results.json
 	/tmp/cookspike -no-reset -engines v8go -recycle 1000 -soak 100000 -corpus cook/corpus/generated.jsonl -out spike/cook/soak-v8go-recycle1000.json
 	/tmp/cookspike -no-reset -engines v8go -recycle 250 -soak 100000 -corpus cook/corpus/generated.jsonl -out spike/cook/soak-v8go-recycle250.json
+
+# Playwright end-to-end (reference + Disgo); needs Docker.
+e2e:
+	oracle/bin/e2e

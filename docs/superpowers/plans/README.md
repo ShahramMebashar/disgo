@@ -17,3 +17,5 @@
 | M11 |  | future |
 | M12 |  | future |
 | M13 |  | future |
+
+**E2E parity markers:** Playwright specs (`e2e/`, `make e2e`) do not yet carry parity markers; they are deferred until UI parity starts in M1.
