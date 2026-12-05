@@ -139,6 +139,8 @@ git add oracle docs/adr/0003-discourse-reference-pin.md && git commit -s -m "fea
 - Modify: `oracle/harness/case.go` (`Case.Fixture string`, yaml `fixture`; default `snapshot`), `oracle/harness/run.go` (reset from `TemplateFor(c.Fixture)`)
 - Test: `oracle/harness/fixture_test.go`
 
+> **Ruling:** `cmd/fixture` (the `tojson` helper) was created in this task, not Task 9; Task 9 added `reset`.
+
 **Interfaces:**
 - Fixture YAML (`fixtures/<name>.yaml`), also the `/disgo-oracle/seed` body:
 
@@ -260,6 +262,8 @@ git add routes compat/testapi cmd/diffcheck oracle/bin/ci tests && git commit -s
 - Create: `oracle/htmlnorm/htmlnorm.go`, `oracle/htmlnorm/htmlnorm_test.go`
 - Modify: `oracle/harness/case.go` (allow `body: html`), `oracle/harness/run.go` (compare with `htmlnorm.Diff`)
 
+> **Ruling:** `htmlnorm` defines its own `Difference` type instead of importing `harness.Difference` (harness imports htmlnorm, so the plan's direction would be an import cycle). The final fix added full-document parsing (doctype, `<html>`/`<body>` attributes, `<head>`).
+
 **Interfaces:**
 - `func Normalize(r io.Reader) (*html.Node, error)` parses a fragment with `html.ParseFragment` in a `<body>` context and then normalizes it:
   - attributes sorted by name;
@@ -370,6 +374,8 @@ git commit -s -m "feat: cooking corpus recorded from the reference with helper-c
 - Create: `spike/cook/engine.go` (interface and corpus runner), `spike/cook/goja.go`, `spike/cook/v8go.go` (`//go:build cgo`), `spike/cook/node.go` plus `spike/cook/node-host.mjs`, `spike/cook/cmd/cookspike/main.go`
 - Create: `docs/adr/0005-js-runtime.md`
 - Test: `spike/cook/engine_test.go`
+
+> **Ruling:** the v8go engine is behind the `v8go` build tag, not `cgo` (`cgo` is on by default on most hosts, so plain `go build ./...` would have needed V8).
 
 **Interfaces:**
 - `type Engine interface { Name() string; Cook(raw string, opts map[string]any, helpers HelperReplay) (string, error); Close() error }`
@@ -555,6 +561,8 @@ Run: `go test -count=1 ./tests/feature/ -run SrvStatus -v && go test -count=1 ./
 - [x] **Step 3: Implement the changes**
 
 For `.txt`, register `/srv/status.txt` as a second route to the same handler. A route-level format parameter is not needed.
+
+> **Ruling:** the live reference answers `/srv/status.txt` with 404, so Disgo registers no `.txt` route (checked with curl; recorded in the test comments).
 
 - [x] **Step 4: Run the tests, then the oracle comparison**
 
