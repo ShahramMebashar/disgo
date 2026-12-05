@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Run the oracle diff suite: oracle up, disgo_app from snapshot, Disgo up, diffcheck.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+
+oracle/bin/up
+
+psql() { (cd oracle && docker compose exec -T postgres psql -U postgres -v ON_ERROR_STOP=1 "$@"); }
+psql -c "DROP DATABASE IF EXISTS disgo_app WITH (FORCE)"
+psql -c "CREATE DATABASE disgo_app TEMPLATE disgo_snapshot"
+
+export DATABASE_URL="postgres://postgres:disgo@127.0.0.1:55432/disgo_app"
+export QUEUE_CONNECTION=sync
+go build -o "${TMPDIR:-/tmp}/disgo-ci" .
+go run . migrate --force
+
+"${TMPDIR:-/tmp}/disgo-ci" >"${TMPDIR:-/tmp}/disgo-ci.log" 2>&1 &
+pid=$!
+trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+
+for _ in $(seq 1 60); do
+  [ "$(curl -fsS --max-time 2 http://127.0.0.1:8000/srv/status 2>/dev/null || true)" = "ok" ] && break
+  kill -0 "$pid" 2>/dev/null || { cat "${TMPDIR:-/tmp}/disgo-ci.log" >&2; exit 1; }
+  sleep 1
+done
+
+set +e
+go run ./cmd/diffcheck -out oracle-results.json
+rc=$?
+set -e
+exit "$rc"

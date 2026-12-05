@@ -1,0 +1,85 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg18
+        env:
+          POSTGRES_PASSWORD: disgo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      DATABASE_URL: postgres://postgres:disgo@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - uses: golangci/golangci-lint-action@v8
+      - name: Test
+        run: |
+          set -o pipefail
+          go test -race -json ./... > test.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-json
+          path: test.json
+
+  oracle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: docker/setup-buildx-action@v3
+      - name: Build reference image (layer cache)
+        uses: docker/build-push-action@v6
+        with:
+          context: oracle/discourse
+          build-args: DISCOURSE_REF=b69b9c02
+          tags: disgo-oracle-discourse:latest
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Run oracle diff suite
+        run: oracle/bin/ci
+        env:
+          ORACLE_NO_BUILD: "1"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oracle-results
+          path: oracle-results.json
+
+  parity:
+    needs: [test, oracle]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/download-artifact@v4
+        with:
+          name: test-json
+      - uses: actions/download-artifact@v4
+        with:
+          name: oracle-results
+      - run: go run ./cmd/parity check -test-json test.json -oracle-json oracle-results.json

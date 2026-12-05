@@ -53,43 +53,52 @@ func LoadCorpus(dir string) ([]Case, error) {
 	seen := map[string]string{}
 	var cases []Case
 	for _, f := range files {
-		raw, err := os.ReadFile(f)
+		c, err := loadCase(f)
 		if err != nil {
 			return nil, err
-		}
-		var c Case
-		if err := yaml.Unmarshal(raw, &c); err != nil {
-			return nil, fmt.Errorf("%s: %w", f, err)
-		}
-		if c.ID == "" {
-			return nil, fmt.Errorf("%s: missing id", f)
-		}
-		if len(c.Units) == 0 {
-			return nil, fmt.Errorf("%s: case %q has empty units", f, c.ID)
 		}
 		if prev, ok := seen[c.ID]; ok {
 			return nil, fmt.Errorf("duplicate case id %q in %s and %s", c.ID, prev, f)
 		}
 		seen[c.ID] = f
-		if c.Expect == "" {
-			c.Expect = "match"
-		}
-		if c.Expect != "match" && c.Expect != "mismatch" {
-			return nil, fmt.Errorf("%s: invalid expect %q", f, c.Expect)
-		}
-		switch c.Compare.Body {
-		case "", "json", "text", "none":
-		default:
-			return nil, fmt.Errorf("%s: invalid compare.body %q", f, c.Compare.Body)
-		}
-		cmp := c.Compare
-		if !cmp.Status && len(cmp.Headers) == 0 && (cmp.Body == "" || cmp.Body == "none") && !cmp.DB {
-			return nil, fmt.Errorf("%s: case %q compares nothing", f, c.ID)
-		}
-		if c.Request.Method == "" {
-			c.Request.Method = "GET"
-		}
 		cases = append(cases, c)
 	}
 	return cases, nil
+}
+
+// loadCase parses and validates one case file, applying defaults.
+func loadCase(f string) (Case, error) {
+	var c Case
+	raw, err := os.ReadFile(f)
+	if err != nil {
+		return c, err
+	}
+	if err := yaml.Unmarshal(raw, &c); err != nil {
+		return c, fmt.Errorf("%s: %w", f, err)
+	}
+	if c.ID == "" {
+		return c, fmt.Errorf("%s: missing id", f)
+	}
+	if len(c.Units) == 0 {
+		return c, fmt.Errorf("%s: case %q has empty units", f, c.ID)
+	}
+	if c.Expect == "" {
+		c.Expect = "match"
+	}
+	if c.Expect != "match" && c.Expect != "mismatch" {
+		return c, fmt.Errorf("%s: invalid expect %q", f, c.Expect)
+	}
+	switch c.Compare.Body {
+	case "", "json", "text", "none":
+	default:
+		return c, fmt.Errorf("%s: invalid compare.body %q", f, c.Compare.Body)
+	}
+	cmp := c.Compare
+	if !cmp.Status && len(cmp.Headers) == 0 && (cmp.Body == "" || cmp.Body == "none") && !cmp.DB {
+		return c, fmt.Errorf("%s: case %q compares nothing", f, c.ID)
+	}
+	if c.Request.Method == "" {
+		c.Request.Method = "GET"
+	}
+	return c, nil
 }

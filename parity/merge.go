@@ -59,7 +59,7 @@ func RunInventory(ref, routesPath, unitsDir, milestonesPath string) error {
 	if err != nil {
 		return err
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	fresh, err := Extract(ref, f)
 	if err != nil {
 		return err

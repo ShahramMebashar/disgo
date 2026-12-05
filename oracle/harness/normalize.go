@@ -110,47 +110,12 @@ func diffAt(path string, a, b any, out *[]Difference) {
 	switch x := a.(type) {
 	case map[string]any:
 		if y, ok := b.(map[string]any); ok {
-			keys := map[string]bool{}
-			for k := range x {
-				keys[k] = true
-			}
-			for k := range y {
-				keys[k] = true
-			}
-			sorted := make([]string, 0, len(keys))
-			for k := range keys {
-				sorted = append(sorted, k)
-			}
-			sort.Strings(sorted)
-			for _, k := range sorted {
-				xv, xo := x[k]
-				yv, yo := y[k]
-				p := path + "." + k
-				switch {
-				case !xo:
-					*out = append(*out, Difference{p, absent, show(yv)})
-				case !yo:
-					*out = append(*out, Difference{p, show(xv), absent})
-				default:
-					diffAt(p, xv, yv, out)
-				}
-			}
+			diffMaps(path, x, y, out)
 			return
 		}
 	case []any:
 		if y, ok := b.([]any); ok {
-			n := max(len(x), len(y))
-			for i := 0; i < n; i++ {
-				p := fmt.Sprintf("%s[%d]", path, i)
-				switch {
-				case i >= len(x):
-					*out = append(*out, Difference{p, absent, show(y[i])})
-				case i >= len(y):
-					*out = append(*out, Difference{p, show(x[i]), absent})
-				default:
-					diffAt(p, x[i], y[i], out)
-				}
-			}
+			diffSlices(path, x, y, out)
 			return
 		}
 	}
@@ -161,8 +126,49 @@ func diffAt(path string, a, b any, out *[]Difference) {
 	} else if reflect.DeepEqual(a, b) {
 		return
 	}
-	{
-		*out = append(*out, Difference{path, show(a), show(b)})
+	*out = append(*out, Difference{path, show(a), show(b)})
+}
+
+func diffMaps(path string, x, y map[string]any, out *[]Difference) {
+	keys := map[string]bool{}
+	for k := range x {
+		keys[k] = true
+	}
+	for k := range y {
+		keys[k] = true
+	}
+	sorted := make([]string, 0, len(keys))
+	for k := range keys {
+		sorted = append(sorted, k)
+	}
+	sort.Strings(sorted)
+	for _, k := range sorted {
+		xv, xo := x[k]
+		yv, yo := y[k]
+		p := path + "." + k
+		switch {
+		case !xo:
+			*out = append(*out, Difference{p, absent, show(yv)})
+		case !yo:
+			*out = append(*out, Difference{p, show(xv), absent})
+		default:
+			diffAt(p, xv, yv, out)
+		}
+	}
+}
+
+func diffSlices(path string, x, y []any, out *[]Difference) {
+	n := max(len(x), len(y))
+	for i := 0; i < n; i++ {
+		p := fmt.Sprintf("%s[%d]", path, i)
+		switch {
+		case i >= len(x):
+			*out = append(*out, Difference{p, absent, show(y[i])})
+		case i >= len(y):
+			*out = append(*out, Difference{p, show(x[i]), absent})
+		default:
+			diffAt(p, x[i], y[i], out)
+		}
 	}
 }
 

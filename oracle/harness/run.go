@@ -85,7 +85,7 @@ func send(ctx context.Context, client *http.Client, base string, r Request) (*re
 	if err != nil {
 		return nil, err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	b, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return nil, err
@@ -110,7 +110,7 @@ func Run(ctx context.Context, cfg Config, cases []Case) ([]Result, error) {
 	if err != nil {
 		return nil, fmt.Errorf("admin pg: %w", err)
 	}
-	defer admin.Close(ctx)
+	defer func() { _ = admin.Close(ctx) }()
 	client := &http.Client{
 		Timeout:       60 * time.Second,
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
@@ -137,18 +137,15 @@ func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Clie
 		}
 	}
 	if c.Compare.DB {
-		for _, s := range sides {
-			u, err := dbURL(cfg.AdminPG, s.db)
-			if err != nil {
-				return nil, err
+		defer func() {
+			for _, s := range sides {
+				if s.conn != nil {
+					_ = s.conn.Close(ctx)
+				}
 			}
-			if s.conn, err = pgx.Connect(ctx, u); err != nil {
-				return nil, err
-			}
-			defer s.conn.Close(ctx)
-			if s.before, err = snapshot(ctx, s.conn, cfg.Volatile); err != nil {
-				return nil, err
-			}
+		}()
+		if err := snapshotBefore(ctx, cfg, sides); err != nil {
+			return nil, err
 		}
 	}
 	for _, s := range sides {
@@ -167,35 +164,69 @@ func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Clie
 	}
 	var diffs []Difference
 	if c.Compare.DB {
-		changes := map[string]any{}
-		for _, s := range sides {
-			var err error
-			if s.after, err = snapshot(ctx, s.conn, cfg.Volatile); err != nil {
-				return nil, err
-			}
-			for t, ids := range newIDs(s.before, s.after) {
-				s.ids.Learn(t, ids)
-			}
-			changes[s.name] = normalizeChanges(changeSet(s.before, s.after), &s.ids, cfg.IDKeys)
+		d, err := dbDiffs(ctx, cfg, sides)
+		if err != nil {
+			return nil, err
 		}
-		refC, _ := changes["ref"].(map[string]any)
-		disC, _ := changes["disgo"].(map[string]any)
-		tables := map[string]bool{}
-		for t := range refC {
-			tables[t] = true
+		diffs = append(diffs, d...)
+	}
+	return append(diffs, responseDiffs(cfg, c, sides)...), nil
+}
+
+// snapshotBefore connects to each side's database and records its pre-request state.
+func snapshotBefore(ctx context.Context, cfg Config, sides []*side) error {
+	for _, s := range sides {
+		u, err := dbURL(cfg.AdminPG, s.db)
+		if err != nil {
+			return err
 		}
-		for t := range disC {
-			tables[t] = true
+		if s.conn, err = pgx.Connect(ctx, u); err != nil {
+			return err
 		}
-		names := make([]string, 0, len(tables))
-		for t := range tables {
-			names = append(names, t)
-		}
-		sort.Strings(names)
-		for _, t := range names {
-			diffs = append(diffs, prefixDiffs("db:"+t, DiffValues(valueOrEmpty(refC[t]), valueOrEmpty(disC[t])))...)
+		if s.before, err = snapshot(ctx, s.conn, cfg.Volatile); err != nil {
+			return err
 		}
 	}
+	return nil
+}
+
+// dbDiffs snapshots each database after the request and diffs the normalized changes per table.
+func dbDiffs(ctx context.Context, cfg Config, sides []*side) ([]Difference, error) {
+	changes := map[string]any{}
+	for _, s := range sides {
+		var err error
+		if s.after, err = snapshot(ctx, s.conn, cfg.Volatile); err != nil {
+			return nil, err
+		}
+		for t, ids := range newIDs(s.before, s.after) {
+			s.ids.Learn(t, ids)
+		}
+		changes[s.name] = normalizeChanges(changeSet(s.before, s.after), &s.ids, cfg.IDKeys)
+	}
+	refC, _ := changes["ref"].(map[string]any)
+	disC, _ := changes["disgo"].(map[string]any)
+	tables := map[string]bool{}
+	for t := range refC {
+		tables[t] = true
+	}
+	for t := range disC {
+		tables[t] = true
+	}
+	names := make([]string, 0, len(tables))
+	for t := range tables {
+		names = append(names, t)
+	}
+	sort.Strings(names)
+	var diffs []Difference
+	for _, t := range names {
+		diffs = append(diffs, prefixDiffs("db:"+t, DiffValues(valueOrEmpty(refC[t]), valueOrEmpty(disC[t])))...)
+	}
+	return diffs, nil
+}
+
+// responseDiffs compares status, headers and body of the two responses.
+func responseDiffs(cfg Config, c Case, sides []*side) []Difference {
+	var diffs []Difference
 	ref, dis := sides[0].resp, sides[1].resp
 	if c.Compare.Status && ref.status != dis.status {
 		diffs = append(diffs, Difference{"status", fmt.Sprint(ref.status), fmt.Sprint(dis.status)})
@@ -211,10 +242,9 @@ func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Clie
 	case "json":
 		a, errA := NormalizeJSON(ref.body, &sides[0].ids, cfg.IDKeys)
 		b, errB := NormalizeJSON(dis.body, &sides[1].ids, cfg.IDKeys)
-		switch {
-		case errA != nil || errB != nil:
+		if errA != nil || errB != nil {
 			diffs = append(diffs, Difference{"body", errOrOK(errA, ref.body), errOrOK(errB, dis.body)})
-		default:
+		} else {
 			diffs = append(diffs, prefixDiffs("body", DiffValues(a, b))...)
 		}
 	case "text":
@@ -222,7 +252,7 @@ func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Clie
 			diffs = append(diffs, Difference{"body", string(ref.body), string(dis.body)})
 		}
 	}
-	return diffs, nil
+	return diffs
 }
 
 func valueOrEmpty(v any) any {

@@ -123,7 +123,7 @@ func readTestResults(path string) (testResults, error) {
 	if err != nil {
 		return r, err
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	sc := bufio.NewScanner(f)
 	sc.Buffer(make([]byte, 1<<20), 64<<20)
 	for sc.Scan() {
@@ -187,6 +187,12 @@ func LoadEvidence(repoRoot, testJSON, oracleJSON string) (Evidence, error) {
 	if err := json.Unmarshal(b, &cases); err != nil {
 		return ev, err
 	}
+	applyOracle(&ev, cases)
+	return ev, nil
+}
+
+// applyOracle records oracle failures and which units are proven by passing match cases.
+func applyOracle(ev *Evidence, cases []oracleCase) {
 	matchTotal, matchPassed := map[string]int{}, map[string]int{}
 	negFailed := false
 	for _, c := range cases {
@@ -209,14 +215,13 @@ func LoadEvidence(repoRoot, testJSON, oracleJSON string) (Evidence, error) {
 		}
 	}
 	if negFailed {
-		return ev, nil
+		return
 	}
 	for id, n := range matchTotal {
 		if n > 0 && n == matchPassed[id] && ev.Tested[id] {
 			ev.Proven[id] = true
 		}
 	}
-	return ev, nil
 }
 
 // Effective caps a unit's claimed status by the evidence.

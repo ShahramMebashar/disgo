@@ -46,7 +46,7 @@ func inventory(args []string) error {
 	routes := fs.String("routes", "parity/sources/routes.json", "routes.json")
 	units := fs.String("units", "parity/units", "units directory")
 	ms := fs.String("milestones", "parity/milestones.yaml", "milestones file")
-	fs.Parse(args)
+	_ = fs.Parse(args) // ExitOnError
 	return parity.RunInventory(*ref, *routes, *units, *ms)
 }
 
@@ -66,7 +66,7 @@ func load(name string, args []string) (*state, error) {
 	tj := fs.String("test-json", "", "go test -json output")
 	oj := fs.String("oracle-json", "", "oracle results JSON")
 	w := fs.Bool("write", false, "write PROGRESS.md")
-	fs.Parse(args)
+	_ = fs.Parse(args) // ExitOnError
 	if *tj == "" || *oj == "" {
 		return nil, fmt.Errorf("-test-json and -oracle-json are required")
 	}

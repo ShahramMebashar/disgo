@@ -3,7 +3,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-docker compose up -d --build
+# ORACLE_NO_BUILD=1 reuses a prebuilt image (CI loads one from the layer cache).
+if [ -n "${ORACLE_NO_BUILD:-}" ]; then
+  docker compose up -d
+else
+  docker compose up -d --build
+fi
 
 deadline=$((SECONDS + 900))
 until [ "$(curl -fsS --max-time 5 http://127.0.0.1:9292/srv/status 2>/dev/null || true)" = "ok" ]; do

@@ -179,56 +179,65 @@ func repeat(row map[string]any, n int, dst *[]map[string]any) {
 // without a primary key, differences in row multiplicity are reported.
 func changeSet(before, after dbSnap) map[string]*tableChange {
 	out := map[string]*tableChange{}
-	get := func(t string) *tableChange {
-		if out[t] == nil {
-			out[t] = &tableChange{}
-		}
-		return out[t]
-	}
 	for t, a := range after {
-		b := before[t]
-		for _, k := range a.keys {
-			e := a.rows[k]
-			var old *snapEntry
-			if b != nil {
-				old = b.rows[k]
-			}
-			if a.hasPK {
-				if old == nil || show(old.row) != show(e.row) {
-					c := get(t)
-					c.Upserts = append(c.Upserts, e.row)
-				}
-				continue
-			}
-			oc := 0
-			if old != nil {
-				oc = old.count
-			}
-			switch {
-			case e.count > oc:
-				repeat(e.row, e.count-oc, &get(t).Upserts)
-			case e.count < oc:
-				repeat(e.row, oc-e.count, &get(t).Deletes)
-			}
-		}
+		addedRows(a, before[t], func() *tableChange { return changeFor(out, t) })
 	}
 	for t, b := range before {
-		a := after[t]
-		for _, k := range b.keys {
-			if a != nil {
-				if _, ok := a.rows[k]; ok {
-					continue
-				}
-			}
-			e := b.rows[k]
-			n := 1
-			if !b.hasPK {
-				n = e.count
-			}
-			repeat(e.row, n, &get(t).Deletes)
-		}
+		removedRows(b, after[t], func() *tableChange { return changeFor(out, t) })
 	}
 	return out
+}
+
+func changeFor(out map[string]*tableChange, t string) *tableChange {
+	if out[t] == nil {
+		out[t] = &tableChange{}
+	}
+	return out[t]
+}
+
+// addedRows records rows of a that are new or changed relative to b (b may be nil).
+func addedRows(a, b *tableSnap, get func() *tableChange) {
+	for _, k := range a.keys {
+		e := a.rows[k]
+		var old *snapEntry
+		if b != nil {
+			old = b.rows[k]
+		}
+		if a.hasPK {
+			if old == nil || show(old.row) != show(e.row) {
+				c := get()
+				c.Upserts = append(c.Upserts, e.row)
+			}
+			continue
+		}
+		oc := 0
+		if old != nil {
+			oc = old.count
+		}
+		switch {
+		case e.count > oc:
+			repeat(e.row, e.count-oc, &get().Upserts)
+		case e.count < oc:
+			repeat(e.row, oc-e.count, &get().Deletes)
+		}
+	}
+}
+
+// removedRows records rows of b that no longer exist in a (a may be nil).
+func removedRows(b, a *tableSnap, get func() *tableChange) {
+	for _, k := range b.keys {
+		if a != nil {
+			if _, ok := a.rows[k]; ok {
+				continue
+			}
+		}
+		e := b.rows[k]
+		n := 1
+		if !b.hasPK {
+			n = e.count
+		}
+		repeat(e.row, n, &get().Deletes)
+	}
 }
 
 // newIDs returns the numeric "id" values of rows of PK tables that did not exist before.

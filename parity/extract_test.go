@@ -13,7 +13,7 @@ func mustExtract(t *testing.T, ref, routes string) []Unit {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	us, err := Extract(ref, f)
 	if err != nil {
 		t.Fatal(err)

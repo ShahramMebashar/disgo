@@ -62,7 +62,9 @@ func TestAssignFirstRuleWinsElseUnassigned(t *testing.T) {
 
 func TestLoadMilestonesNeedsOneOpen(t *testing.T) {
 	p := filepath.Join(t.TempDir(), "m.yaml")
-	os.WriteFile(p, []byte("- id: A\n  state: future\n"), 0o644)
+	if err := os.WriteFile(p, []byte("- id: A\n  state: future\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
 	if _, err := LoadMilestones(p); err == nil {
 		t.Fatal("want error")
 	}
