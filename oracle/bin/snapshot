@@ -5,13 +5,17 @@ cd "$(dirname "$0")/.."
 
 psql() { docker compose exec -T postgres psql -U postgres -v ON_ERROR_STOP=1 "$@"; }
 
+# Always bring discourse back, even if a psql step fails.
+trap 'docker compose start discourse >/dev/null' EXIT
+
 docker compose stop discourse
 psql -c "DROP DATABASE IF EXISTS disgo_snapshot WITH (FORCE)"
 psql -c "CREATE DATABASE disgo_snapshot TEMPLATE disgo_ref"
 docker compose start discourse
+trap - EXIT
 
 deadline=$((SECONDS + 900))
-until [ "$(curl -fsS http://127.0.0.1:9292/srv/status 2>/dev/null || true)" = "ok" ]; do
+until [ "$(curl -fsS --max-time 5 http://127.0.0.1:9292/srv/status 2>/dev/null || true)" = "ok" ]; do
   if [ "$SECONDS" -ge "$deadline" ]; then
     echo "oracle: /srv/status not ok after restart" >&2
     exit 1
