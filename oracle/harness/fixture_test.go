@@ -8,13 +8,13 @@ import (
 )
 
 func TestTemplateForMapsNames(t *testing.T) {
-	for in, want := range map[string]string{"": "disgo_snapshot", "snapshot": "disgo_snapshot", "basic": "disgo_fx_basic", "a_1": "disgo_fx_a_1"} {
+	for in, want := range map[string]string{"": "disgo_snapshot", "snapshot": "disgo_snapshot", "basic": "disgo_fx_basic", "a_1": "disgo_fx_a_1", "vol_small": "disgo_vol_small", "vol_1m": "disgo_vol_1m"} {
 		got, err := TemplateFor(in)
 		if err != nil || got != want {
 			t.Fatalf("TemplateFor(%q) = %q, %v; want %q", in, got, err, want)
 		}
 	}
-	for _, bad := range []string{"Bad-Name", "a b", "x;drop", "../x"} {
+	for _, bad := range []string{"Bad-Name", "a b", "x;drop", "../x", "vol_", "vol_Bad", "vol_snapshot"} {
 		if _, err := TemplateFor(bad); err == nil {
 			t.Fatalf("TemplateFor(%q) should fail", bad)
 		}
@@ -44,6 +44,9 @@ func TestCheckTemplateCurrentReportsMissingMigrations(t *testing.T) {
 		t.Fatal("expected none missing")
 	}
 	err := staleError("disgo_fx_basic", []string{"a", "c"})
+	if e := staleError("disgo_vol_small", nil); !strings.Contains(e.Error(), "oracle/bin/volume small") {
+		t.Fatalf("volume hint missing: %v", e)
+	}
 	for _, s := range []string{"template disgo_fx_basic is stale: missing migrations [a c]", "oracle/bin/fixture basic"} {
 		if !strings.Contains(err.Error(), s) {
 			t.Fatalf("%q missing %q", err, s)

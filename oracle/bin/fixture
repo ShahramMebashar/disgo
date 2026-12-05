@@ -5,6 +5,7 @@ cd "$(dirname "$0")/../.."
 
 name="${1:?usage: oracle/bin/fixture <name>}"
 [[ "$name" =~ ^[a-z0-9_]+$ ]] || { echo "fixture: invalid name $name" >&2; exit 1; }
+[[ "$name" != vol_* ]] || { echo "fixture: vol_* names are volume templates (oracle/bin/volume)" >&2; exit 1; }
 file="fixtures/$name.yaml"
 [ -f "$file" ] || { echo "fixture: $file not found" >&2; exit 1; }
 
