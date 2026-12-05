@@ -24,6 +24,9 @@ type Config struct {
 	// section 9). The reference drains itself (Jobs.run_immediately!) and Disgo
 	// uses QUEUE_CONNECTION=sync for now; nil is a no-op.
 	Drain func(ctx context.Context, side string) error
+	// Reset, when non-nil, is called for each side right after its database is
+	// reset and before the request, so per-process state (caches) starts clean.
+	Reset func(ctx context.Context, side string) error
 }
 
 // Result is the verdict for one case.
@@ -143,6 +146,28 @@ func Run(ctx context.Context, cfg Config, cases []Case) ([]Result, error) {
 	return results, nil
 }
 
+func resetHook(ctx context.Context, cfg Config, side string) error {
+	if cfg.Reset == nil {
+		return nil
+	}
+	if err := cfg.Reset(ctx, side); err != nil {
+		return fmt.Errorf("reset hook %s: %w", side, err)
+	}
+	return nil
+}
+
+func drainSides(ctx context.Context, cfg Config, sides []*side) error {
+	if cfg.Drain == nil {
+		return nil
+	}
+	for _, s := range sides {
+		if err := cfg.Drain(ctx, s.name); err != nil {
+			return fmt.Errorf("drain %s: %w", s.name, err)
+		}
+	}
+	return nil
+}
+
 func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Client, c Case) ([]Difference, error) {
 	tpl, err := TemplateFor(c.Fixture)
 	if err != nil {
@@ -155,6 +180,9 @@ func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Clie
 	for _, s := range sides {
 		if err := resetDB(ctx, admin, s.db, tpl); err != nil {
 			return nil, fmt.Errorf("reset %s: %w", s.db, err)
+		}
+		if err := resetHook(ctx, cfg, s.name); err != nil {
+			return nil, err
 		}
 	}
 	if c.Compare.DB {
@@ -176,12 +204,8 @@ func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Clie
 		}
 		s.resp = resp
 	}
-	if cfg.Drain != nil {
-		for _, s := range sides {
-			if err := cfg.Drain(ctx, s.name); err != nil {
-				return nil, fmt.Errorf("drain %s: %w", s.name, err)
-			}
-		}
+	if err := drainSides(ctx, cfg, sides); err != nil {
+		return nil, err
 	}
 	var diffs []Difference
 	if c.Compare.DB {

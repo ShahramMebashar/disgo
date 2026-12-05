@@ -73,6 +73,10 @@ func TestCompatFilesCarryDerivedNotice(t *testing.T) {
 		if !strings.HasSuffix(name, ".go") || strings.HasSuffix(name, "_test.go") || name == "doc.go" {
 			return nil
 		}
+		// compat/testapi is the disgotest-only harness API, not Discourse-derived.
+		if strings.HasPrefix(filepath.ToSlash(p), filepath.ToSlash(filepath.Join(root, "compat", "testapi"))+"/") {
+			return nil
+		}
 		n++
 		b, err := os.ReadFile(p)
 		if err != nil {

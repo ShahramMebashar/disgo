@@ -16,7 +16,7 @@ psql -c "CREATE DATABASE disgo_app TEMPLATE disgo_snapshot"
 
 export DATABASE_URL="postgres://postgres:disgo@127.0.0.1:55432/disgo_app"
 export QUEUE_CONNECTION=sync
-go build -o "${TMPDIR:-/tmp}/disgo-ci" .
+go build -tags disgotest -o "${TMPDIR:-/tmp}/disgo-ci" .
 go run . migrate --force
 
 "${TMPDIR:-/tmp}/disgo-ci" >"${TMPDIR:-/tmp}/disgo-ci.log" 2>&1 &

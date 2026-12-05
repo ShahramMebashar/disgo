@@ -52,8 +52,25 @@ func run(corpus, ref, disgo, pg, out, volatile, idkeys string) error {
 	if err != nil {
 		return err
 	}
-	results, runErr := harness.Run(context.Background(), harness.Config{
+	ctx := context.Background()
+	if err := probeTestAPI(ctx, disgo); err != nil {
+		return err
+	}
+	results, runErr := harness.Run(ctx, harness.Config{
 		RefURL: ref, DisgoURL: disgo, AdminPG: pg, Volatile: vol, IDKeys: keys, Migrations: migrationNames(),
+		Drain: func(ctx context.Context, side string) error {
+			// The reference drains itself (Jobs.run_immediately!).
+			if side != "disgo" {
+				return nil
+			}
+			return postOK(ctx, disgo+"/__test/drain")
+		},
+		Reset: func(ctx context.Context, side string) error {
+			if side == "ref" {
+				return postOK(ctx, ref+"/disgo-oracle/reset")
+			}
+			return postOK(ctx, disgo+"/__test/reset")
+		},
 	}, cases)
 	if results == nil {
 		results = []harness.Result{}

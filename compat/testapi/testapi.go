@@ -1,0 +1,55 @@
+//go:build disgotest
+
+// Package testapi holds the test-build-only control endpoints used by the oracle
+// harness. It is not derived from Discourse, so it carries no GPLv2 derived-file
+// notice and is exempt from the compat notice check.
+package testapi
+
+import (
+	"net/http"
+
+	"go.laravel.com/cache"
+	"go.laravel.com/config"
+	"go.laravel.com/queue"
+	"go.laravel.com/web"
+)
+
+// Drain works the Disgo queue until empty and reports the number of jobs processed.
+func Drain(r *web.Request) *web.Response {
+	ctx := r.Context()
+	name := config.From(ctx).Queue.Default
+	if name == "" || name == "sync" {
+		return web.JSON(map[string]int{"drained": 0})
+	}
+	conn := config.From(ctx).Queue.Connections[name]
+	qname := conn.Queue
+	if qname == "" {
+		qname = "default"
+	}
+	worker, err := queue.From(ctx).Worker(name)
+	if err != nil {
+		return web.JSON(map[string]string{"error": err.Error()}).WithStatus(http.StatusInternalServerError)
+	}
+	n := 0
+	for {
+		job, err := worker.Reserve(ctx, []string{qname})
+		if err != nil {
+			return web.JSON(map[string]string{"error": err.Error()}).WithStatus(http.StatusInternalServerError)
+		}
+		if job == nil {
+			return web.JSON(map[string]int{"drained": n})
+		}
+		if _, err := worker.Process(ctx, job); err != nil {
+			return web.JSON(map[string]string{"error": err.Error()}).WithStatus(http.StatusInternalServerError)
+		}
+		n++
+	}
+}
+
+// Reset flushes the application cache store.
+func Reset(r *web.Request) *web.Response {
+	if err := cache.Flush(r.Context()); err != nil {
+		return web.JSON(map[string]string{"error": err.Error()}).WithStatus(http.StatusInternalServerError)
+	}
+	return web.JSON(map[string]bool{"reset": true})
+}
