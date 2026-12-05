@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Copy the migrated reference database disgo_ref into template disgo_snapshot.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+psql() { docker compose exec -T postgres psql -U postgres -v ON_ERROR_STOP=1 "$@"; }
+
+docker compose stop discourse
+psql -c "DROP DATABASE IF EXISTS disgo_snapshot WITH (FORCE)"
+psql -c "CREATE DATABASE disgo_snapshot TEMPLATE disgo_ref"
+docker compose start discourse
+
+deadline=$((SECONDS + 900))
+until [ "$(curl -fsS http://127.0.0.1:9292/srv/status 2>/dev/null || true)" = "ok" ]; do
+  if [ "$SECONDS" -ge "$deadline" ]; then
+    echo "oracle: /srv/status not ok after restart" >&2
+    exit 1
+  fi
+  sleep 5
+done
+echo "oracle: snapshot disgo_snapshot created"

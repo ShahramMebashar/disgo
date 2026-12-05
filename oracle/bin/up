@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Build and start the reference Discourse oracle, then wait for /srv/status.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+docker compose up -d --build
+
+deadline=$((SECONDS + 900))
+until [ "$(curl -fsS http://127.0.0.1:9292/srv/status 2>/dev/null || true)" = "ok" ]; do
+  if [ "$SECONDS" -ge "$deadline" ]; then
+    echo "oracle: /srv/status not ok after 15 minutes" >&2
+    docker compose logs --tail 100 discourse >&2
+    exit 1
+  fi
+  sleep 5
+done
+echo "oracle: up on http://127.0.0.1:9292"

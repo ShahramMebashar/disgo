@@ -1,0 +1,55 @@
+# Pinned reference Discourse ("oracle") for Disgo parity diffs. Test-only.
+name: disgo-oracle
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_PASSWORD: disgo
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  redis:
+    image: redis:7
+    ports:
+      - "127.0.0.1:56379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  discourse:
+    build:
+      context: ./discourse
+      args:
+        DISCOURSE_REF: b69b9c02
+    ports:
+      - "127.0.0.1:9292:3000"
+    environment:
+      RAILS_ENV: production
+      DISCOURSE_HOSTNAME: localhost
+      DISCOURSE_DB_HOST: postgres
+      DISCOURSE_DB_NAME: disgo_ref
+      DISCOURSE_DB_USERNAME: postgres
+      DISCOURSE_DB_PASSWORD: disgo
+      DISCOURSE_REDIS_HOST: redis
+      DISCOURSE_DEVELOPER_EMAILS: admin@disgo.test
+      # Fixed, test-only secret: the oracle never holds real data.
+      SECRET_KEY_BASE: disgo-oracle-0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      DISGO_ORACLE: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata:

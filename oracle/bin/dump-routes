@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Dump the reference Discourse route table to parity/sources/routes.json.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+out=../parity/sources/routes.json
+mkdir -p "$(dirname "$out")"
+docker compose exec -T -w /var/www/discourse discourse \
+  bin/rails runner /disgo/dump_routes.rb /tmp/routes.json
+docker compose exec -T discourse cat /tmp/routes.json > "$out.tmp"
+mv "$out.tmp" "$out"
+echo "oracle: wrote $(cd "$(dirname "$out")" && pwd)/$(basename "$out")"
