@@ -149,8 +149,8 @@ func gate(args []string) error {
 		return err
 	}
 	idx := filepath.Join(s.root, "docs", "superpowers", "plans", "README.md")
-	for p, c := range map[string]string{s.msFile: string(b), docs: rep, idx: parity.PlansIndex(next)} {
-		if err := os.WriteFile(p, []byte(c), 0o644); err != nil {
+	for _, p := range [][2]string{{docs, rep}, {idx, parity.PlansIndex(next)}, {s.msFile, string(b)}} {
+		if err := os.WriteFile(p[0], []byte(p[1]), 0o644); err != nil {
 			return err
 		}
 	}

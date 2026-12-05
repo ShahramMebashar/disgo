@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -48,6 +49,7 @@ func TestLoadEvidenceNegativeControlsNeverProve(t *testing.T) {
 	write(t, filepath.Join(d, "t.json"), `{"Action":"pass","Package":"app/x","Test":"TestA"}
 {"Action":"pass","Package":"app/x","Test":"TestB"}
 {"Action":"fail","Package":"app/x","Test":"TestC"}
+{"Action":"pass","Package":"app/x"}
 not json
 `)
 	write(t, filepath.Join(d, "o.json"), `[
@@ -66,7 +68,7 @@ not json
 	if !ev.Proven["u1"] || ev.Proven["u2"] || ev.Proven["u3"] || ev.Proven["u4"] {
 		t.Fatalf("proven %v", ev.Proven)
 	}
-	if len(ev.Failures) != 1 || len(ev.CaseUnits["u4"]) != 1 {
+	if len(ev.Failures) != 2 || len(ev.CaseUnits["u4"]) != 1 {
 		t.Fatalf("%+v", ev)
 	}
 }
@@ -87,5 +89,68 @@ func TestEffectiveCapsClaimByEvidence(t *testing.T) {
 	}
 	if got := Effective(Unit{ID: "a", Status: Todo}, Evidence{Tested: set("a")}); got != "todo" {
 		t.Fatal(got)
+	}
+}
+
+func loadFix(t *testing.T, testJSON, oracle string) Evidence {
+	t.Helper()
+	d := t.TempDir()
+	write(t, filepath.Join(d, "x/a_test.go"), "package x\n// parity:u1\nfunc TestA(t *testing.T) {}\n")
+	write(t, filepath.Join(d, "t.json"), testJSON)
+	write(t, filepath.Join(d, "o.json"), oracle)
+	ev, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return ev
+}
+
+const passA = `{"Action":"pass","Package":"app/x","Test":"TestA"}` + "\n"
+
+func TestPackageLevelFailureIsRecordedAndDropsTested(t *testing.T) {
+	ev := loadFix(t, passA+`{"Action":"fail","Package":"app/x"}`+"\n"+`{"Action":"pass","Package":"app/y"}`+"\n", `[]`)
+	if len(ev.Failures) == 0 || ev.Tested["u1"] {
+		t.Fatalf("%+v", ev)
+	}
+}
+
+func TestTestJSONWithoutPackagePassIsRejected(t *testing.T) {
+	d := t.TempDir()
+	write(t, filepath.Join(d, "t.json"), "")
+	write(t, filepath.Join(d, "o.json"), "[]")
+	if _, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json")); err == nil {
+		t.Fatal("want error")
+	}
+}
+
+func TestFailingNegativeControlWithholdsAllProven(t *testing.T) {
+	ev := loadFix(t, passA+`{"Action":"pass","Package":"app/x"}`+"\n",
+		`[{"case":"c1","units":["u1"],"expect":"match","pass":true},{"case":"neg","units":["u9"],"expect":"mismatch","pass":false}]`)
+	if len(ev.Proven) != 0 || len(ev.Failures) == 0 || !strings.Contains(strings.Join(ev.Failures, ","), "neg") {
+		t.Fatalf("%+v", ev)
+	}
+}
+
+func TestFailingMatchCaseIsAFailure(t *testing.T) {
+	ev := loadFix(t, passA+`{"Action":"pass","Package":"app/x"}`+"\n",
+		`[{"case":"bad","units":["u1"],"expect":"match","pass":false}]`)
+	if !strings.Contains(strings.Join(ev.Failures, ","), "bad") {
+		t.Fatalf("%+v", ev)
+	}
+}
+
+func TestScanMarkersTrimsSkipsDirsAndReportsOrphans(t *testing.T) {
+	d := t.TempDir()
+	write(t, filepath.Join(d, "x/a_test.go"), "package x\n//parity:  u1\nfunc TestA(t *testing.T) {}\n// parity:lonely\n\nvar z = 1\n")
+	write(t, filepath.Join(d, "x/testdata/b_test.go"), "// parity:td\nfunc TestB(t *testing.T) {}\n")
+	write(t, filepath.Join(d, ".hidden/c_test.go"), "// parity:h\nfunc TestC(t *testing.T) {}\n")
+	write(t, filepath.Join(d, "_x/c_test.go"), "// parity:h\nfunc TestC(t *testing.T) {}\n")
+	m, err := ScanMarkers(d)
+	if err != nil || len(m) != 1 || m["u1"] == nil {
+		t.Fatalf("%v %v", m, err)
+	}
+	o, err := ScanOrphans(d)
+	if err != nil || len(o) != 1 || !strings.Contains(o[0], "x/a_test.go:4") {
+		t.Fatalf("%v %v", o, err)
 	}
 }

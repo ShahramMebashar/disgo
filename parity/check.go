@@ -34,11 +34,14 @@ func Check(us []Unit, ms []Milestone, ev Evidence, repoRoot string) []Problem {
 			ps = append(ps, Problem{id, "unknown unit id in oracle case " + joinNames(ev.CaseUnits[id])})
 		}
 	}
+	for _, o := range ev.Orphans {
+		ps = append(ps, Problem{"", "orphan parity marker (not directly above a Test func) at " + o})
+	}
 	state := map[string]string{}
 	for _, m := range ms {
 		state[m.ID] = m.State
-		if m.State == "open" && m.Plan != "" {
-			if _, err := os.Stat(filepath.Join(repoRoot, m.Plan)); err != nil {
+		if m.State == "open" {
+			if _, err := os.Stat(filepath.Join(repoRoot, m.Plan)); m.Plan == "" || err != nil {
 				ps = append(ps, Problem{"", fmt.Sprintf("milestone %s: plan file missing: %s", m.ID, m.Plan)})
 			}
 		}

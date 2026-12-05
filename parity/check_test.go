@@ -59,3 +59,13 @@ func TestCheckPassesWhenClean(t *testing.T) {
 		t.Fatal(ps)
 	}
 }
+
+func TestCheckFailsWhenOpenMilestoneHasNoPlan(t *testing.T) {
+	ps := Check(nil, oneOpen("M0a"), Evidence{}, t.TempDir())
+	assertProblem(t, ps, "", "plan file missing")
+}
+
+func TestCheckReportsOrphanMarkers(t *testing.T) {
+	ps := Check(nil, oneOpen("M0a"), Evidence{Orphans: []string{"x/a_test.go:4"}}, t.TempDir())
+	assertProblem(t, ps, "", "x/a_test.go:4")
+}

@@ -62,3 +62,26 @@ func TestGateOpensNextMilestone(t *testing.T) {
 		t.Fatal(rep)
 	}
 }
+
+func TestGateRefusesDeferredWithoutReasonOrADR(t *testing.T) {
+	d, us, ms, ev := gateFixture(t)
+	us = append(us, Unit{ID: "b", Kind: Route, Milestone: "M0a", Status: Deferred})
+	if _, _, err := Gate("M0a", us, ms, ev, d); err == nil || !strings.Contains(err.Error(), "reason and adr") {
+		t.Fatal(err)
+	}
+}
+
+func TestGateRefusesUncheckedGateChecklistItem(t *testing.T) {
+	d, us, ms, ev := gateFixture(t)
+	write(t, filepath.Join(d, "parity/gates/M0a.md"), "- [ ] x\n\nSigned-off-by: Jane\n")
+	if _, _, err := Gate("M0a", us, ms, ev, d); err == nil || !strings.Contains(err.Error(), "unchecked") {
+		t.Fatal(err)
+	}
+}
+
+func TestGateRefusesMilestoneWithNoUnits(t *testing.T) {
+	d, _, ms, ev := gateFixture(t)
+	if _, _, err := Gate("M0a", nil, ms, ev, d); err == nil || !strings.Contains(err.Error(), "no units") {
+		t.Fatal(err)
+	}
+}

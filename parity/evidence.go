@@ -3,6 +3,7 @@ package parity
 import (
 	"bufio"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -16,10 +17,11 @@ type Evidence struct {
 	Markers        map[string][]string // unit id -> test identities (<import path>.<TestName>)
 	CaseUnits      map[string][]string // unit id -> oracle case ids
 	Failures       []string            // tests that failed in the go test run
+	Orphans        []string            // file:line of parity markers not attached to a Test func
 }
 
 var (
-	markerRe = regexp.MustCompile(`^\s*//\s*parity:(.+?)\s*$`)
+	markerRe = regexp.MustCompile(`^\s*//\s*parity:\s*(.+?)\s*$`)
 	testRe   = regexp.MustCompile(`^func (Test\w*)\(`)
 	skipDirs = map[string]bool{"_reference": true, "node_modules": true, ".superpowers": true, ".git": true}
 )
@@ -27,13 +29,29 @@ var (
 // ScanMarkers finds `// parity:<unit id>` comment lines (any number,
 // consecutive) directly above `func TestXxx(` in *_test.go files.
 func ScanMarkers(repoRoot string) (map[string][]string, error) {
+	m, _, err := scan(repoRoot)
+	return m, err
+}
+
+// ScanOrphans lists file:line of parity markers not attached to a Test func.
+func ScanOrphans(repoRoot string) ([]string, error) {
+	_, o, err := scan(repoRoot)
+	return o, err
+}
+
+func skipDir(name string) bool {
+	return skipDirs[name] || name == "testdata" || strings.HasPrefix(name, "_") || strings.HasPrefix(name, ".")
+}
+
+func scan(repoRoot string) (map[string][]string, []string, error) {
 	out := map[string][]string{}
+	var orphans []string
 	err := filepath.WalkDir(repoRoot, func(p string, d os.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
 		if d.IsDir() {
-			if skipDirs[d.Name()] && p != repoRoot {
+			if p != repoRoot && skipDir(d.Name()) {
 				return filepath.SkipDir
 			}
 			return nil
@@ -53,55 +71,80 @@ func ScanMarkers(repoRoot string) (map[string][]string, error) {
 		if rel != "." {
 			pkg = "app/" + filepath.ToSlash(rel)
 		}
+		file, _ := filepath.Rel(repoRoot, p)
 		var pending []string
-		for _, line := range strings.Split(string(b), "\n") {
+		var pendingAt []int
+		flush := func() {
+			for _, n := range pendingAt {
+				orphans = append(orphans, fmt.Sprintf("%s:%d", filepath.ToSlash(file), n))
+			}
+			pending, pendingAt = nil, nil
+		}
+		for i, line := range strings.Split(string(b), "\n") {
 			line = strings.TrimRight(line, "\r")
 			if m := markerRe.FindStringSubmatch(line); m != nil {
 				pending = append(pending, m[1])
+				pendingAt = append(pendingAt, i+1)
 				continue
 			}
 			if m := testRe.FindStringSubmatch(line); m != nil {
 				for _, id := range pending {
 					out[id] = append(out[id], pkg+"."+m[1])
 				}
+				pending, pendingAt = nil, nil
+				continue
 			}
-			pending = nil
+			flush()
 		}
+		flush()
 		return nil
 	})
 	for _, v := range out {
 		sort.Strings(v)
 	}
-	return out, err
+	sort.Strings(orphans)
+	return out, orphans, err
 }
 
 type testEvent struct {
 	Action, Package, Test string
 }
 
-func readTestResults(path string) (passed map[string]bool, failed []string, err error) {
+type testResults struct {
+	passed  map[string]bool
+	failed  []string
+	badPkgs map[string]bool
+	pkgPass int
+}
+
+func readTestResults(path string) (testResults, error) {
+	r := testResults{passed: map[string]bool{}, badPkgs: map[string]bool{}}
 	f, err := os.Open(path)
 	if err != nil {
-		return nil, nil, err
+		return r, err
 	}
 	defer f.Close()
-	passed = map[string]bool{}
 	sc := bufio.NewScanner(f)
 	sc.Buffer(make([]byte, 1<<20), 64<<20)
 	for sc.Scan() {
 		var e testEvent
-		if json.Unmarshal(sc.Bytes(), &e) != nil || e.Test == "" {
+		if json.Unmarshal(sc.Bytes(), &e) != nil {
 			continue
 		}
-		switch e.Action {
-		case "pass":
-			passed[e.Package+"."+e.Test] = true
-		case "fail":
-			failed = append(failed, e.Package+"."+e.Test)
+		switch {
+		case e.Test == "" && e.Action == "pass" && e.Package != "":
+			r.pkgPass++
+		case e.Test == "" && e.Action == "fail" && e.Package != "":
+			r.badPkgs[e.Package] = true
+			r.failed = append(r.failed, e.Package+" (package failed)")
+		case e.Action == "pass":
+			r.passed[e.Package+"."+e.Test] = true
+		case e.Action == "fail":
+			r.failed = append(r.failed, e.Package+"."+e.Test)
 		}
 	}
-	sort.Strings(failed)
-	return passed, failed, sc.Err()
+	sort.Strings(r.failed)
+	return r, sc.Err()
 }
 
 type oracleCase struct {
@@ -118,14 +161,20 @@ func LoadEvidence(repoRoot, testJSON, oracleJSON string) (Evidence, error) {
 	if ev.Markers, err = ScanMarkers(repoRoot); err != nil {
 		return ev, err
 	}
-	passed, failed, err := readTestResults(testJSON)
+	if ev.Orphans, err = ScanOrphans(repoRoot); err != nil {
+		return ev, err
+	}
+	tr, err := readTestResults(testJSON)
 	if err != nil {
 		return ev, err
 	}
-	ev.Failures = failed
+	if tr.pkgPass == 0 {
+		return ev, fmt.Errorf("%s: no passing package events; empty or wrong go test -json file", testJSON)
+	}
+	ev.Failures = tr.failed
 	for id, tests := range ev.Markers {
 		for _, t := range tests {
-			if passed[t] {
+			if tr.passed[t] && !tr.badPkgs[strings.TrimSuffix(t, t[strings.LastIndex(t, "."):])] {
 				ev.Tested[id] = true
 			}
 		}
@@ -139,7 +188,15 @@ func LoadEvidence(repoRoot, testJSON, oracleJSON string) (Evidence, error) {
 		return ev, err
 	}
 	matchTotal, matchPassed := map[string]int{}, map[string]int{}
+	negFailed := false
 	for _, c := range cases {
+		if c.Expect != "match" && !c.Pass {
+			negFailed = true
+			ev.Failures = append(ev.Failures, "oracle negative control "+c.Case+" failed")
+		}
+		if c.Expect == "match" && !c.Pass {
+			ev.Failures = append(ev.Failures, "oracle case "+c.Case+" failed")
+		}
 		for _, id := range c.Units {
 			ev.CaseUnits[id] = append(ev.CaseUnits[id], c.Case)
 			if c.Expect != "match" {
@@ -150,6 +207,9 @@ func LoadEvidence(repoRoot, testJSON, oracleJSON string) (Evidence, error) {
 				matchPassed[id]++
 			}
 		}
+	}
+	if negFailed {
+		return ev, nil
 	}
 	for id, n := range matchTotal {
 		if n > 0 && n == matchPassed[id] && ev.Tested[id] {
