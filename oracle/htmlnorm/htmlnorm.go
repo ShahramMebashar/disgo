@@ -269,20 +269,24 @@ func diffChildren(path string, a, b *html.Node, out *[]Difference) {
 
 func diffPair(p string, x, y *html.Node, out *[]Difference) {
 	switch {
-	case x != nil && y != nil && x.Type == html.TextNode && y.Type == html.TextNode:
+	case sameType(x, y, html.TextNode):
 		if x.Data != y.Data {
 			*out = append(*out, Difference{p, x.Data, y.Data})
 		}
-	case x != nil && y != nil && x.Type == html.DoctypeNode && y.Type == html.DoctypeNode:
+	case sameType(x, y, html.DoctypeNode):
 		if doctype(x) != doctype(y) {
 			*out = append(*out, Difference{p, describe(x), describe(y)})
 		}
-	case x != nil && y != nil && x.Type == html.ElementNode && y.Type == html.ElementNode && x.Data == y.Data:
+	case sameType(x, y, html.ElementNode) && x.Data == y.Data:
 		diffAttrs(p, x, y, out)
 		diffChildren(p, x, y, out)
 	default:
 		*out = append(*out, Difference{p, describe(x), describe(y)})
 	}
+}
+
+func sameType(x, y *html.Node, t html.NodeType) bool {
+	return x != nil && y != nil && x.Type == t && y.Type == t
 }
 
 func diffAttrs(path string, x, y *html.Node, out *[]Difference) {
