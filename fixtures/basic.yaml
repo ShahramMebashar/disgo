@@ -1,0 +1,13 @@
+name: basic
+site_settings: { title: "Disgo Test Forum" }
+users:
+  - { username: admin1, email: admin1@disgo.test, admin: true, trust_level: 4 }
+  - { username: alice,  email: alice@disgo.test,  trust_level: 1 }
+categories:
+  - { name: General, slug: general, color: "0088CC" }
+topics:
+  - title: "Welcome to the test forum"
+    category: general
+    user: alice
+    raw: "First post with **bold** and a link https://example.com"
+    replies: [ { user: admin1, raw: "A reply from the admin." } ]

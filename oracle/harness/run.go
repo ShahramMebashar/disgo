@@ -17,6 +17,8 @@ type Config struct {
 	RefURL, DisgoURL, AdminPG string
 	Volatile                  map[string][]string
 	IDKeys                    map[string]string
+	// Migrations lists the framework migration names every template must have run.
+	Migrations []string
 	// Drain, when non-nil, is called for each side ("ref", "disgo") after the
 	// request and before the after-snapshot, so queued jobs are flushed (spec
 	// section 9). The reference drains itself (Jobs.run_immediately!) and Disgo
@@ -34,9 +36,8 @@ type Result struct {
 }
 
 const (
-	refDB    = "disgo_ref"
-	appDB    = "disgo_app"
-	template = "disgo_snapshot"
+	refDB = "disgo_ref"
+	appDB = "disgo_app"
 )
 
 // judge turns differences into a pass/fail verdict honoring Expect.
@@ -56,7 +57,7 @@ func judge(c Case, diffs []Difference) Result {
 	return r
 }
 
-func resetDB(ctx context.Context, admin *pgx.Conn, db string) error {
+func resetDB(ctx context.Context, admin *pgx.Conn, db, template string) error {
 	q := quoteIdent(db)
 	if _, err := admin.Exec(ctx, "DROP DATABASE IF EXISTS "+q+" WITH (FORCE)"); err != nil {
 		return err
@@ -117,6 +118,20 @@ func Run(ctx context.Context, cfg Config, cases []Case) ([]Result, error) {
 		Timeout:       60 * time.Second,
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 	}
+	checked := map[string]bool{}
+	for _, c := range cases {
+		tpl, err := TemplateFor(c.Fixture)
+		if err != nil {
+			return nil, fmt.Errorf("case %s: %w", c.ID, err)
+		}
+		if checked[tpl] {
+			continue
+		}
+		checked[tpl] = true
+		if err := CheckTemplateCurrent(ctx, cfg.AdminPG, tpl, cfg.Migrations); err != nil {
+			return nil, err
+		}
+	}
 	var results []Result
 	for _, c := range cases {
 		diffs, err := runCase(ctx, cfg, admin, client, c)
@@ -129,12 +144,16 @@ func Run(ctx context.Context, cfg Config, cases []Case) ([]Result, error) {
 }
 
 func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Client, c Case) ([]Difference, error) {
+	tpl, err := TemplateFor(c.Fixture)
+	if err != nil {
+		return nil, err
+	}
 	sides := []*side{
 		{name: "ref", db: refDB, url: cfg.RefURL},
 		{name: "disgo", db: appDB, url: cfg.DisgoURL},
 	}
 	for _, s := range sides {
-		if err := resetDB(ctx, admin, s.db); err != nil {
+		if err := resetDB(ctx, admin, s.db, tpl); err != nil {
 			return nil, fmt.Errorf("reset %s: %w", s.db, err)
 		}
 	}

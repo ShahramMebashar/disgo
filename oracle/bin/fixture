@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Build template database disgo_fx_<name> from fixtures/<name>.yaml.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+
+name="${1:?usage: oracle/bin/fixture <name>}"
+[[ "$name" =~ ^[a-z0-9_]+$ ]] || { echo "fixture: invalid name $name" >&2; exit 1; }
+file="fixtures/$name.yaml"
+[ -f "$file" ] || { echo "fixture: $file not found" >&2; exit 1; }
+
+ref=http://127.0.0.1:9292
+psql() { (cd oracle && docker compose exec -T postgres psql -U postgres -v ON_ERROR_STOP=1 "$@"); }
+
+body="$(go run ./cmd/fixture tojson "$file")"
+
+# Always bring discourse back, even on failure.
+trap '(cd oracle && docker compose start discourse >/dev/null) || true' EXIT
+
+# 1. disgo_ref from disgo_snapshot so earlier probe data never leaks.
+(cd oracle && docker compose stop discourse)
+psql -c "DROP DATABASE IF EXISTS disgo_ref WITH (FORCE)"
+psql -c "CREATE DATABASE disgo_ref TEMPLATE disgo_snapshot"
+(cd oracle && docker compose start discourse >/dev/null)
+
+wait_ok() {
+  local deadline=$((SECONDS + 900))
+  until [ "$(curl -fsS --max-time 5 $ref/srv/status 2>/dev/null || true)" = "ok" ]; do
+    if [ "$SECONDS" -ge "$deadline" ]; then echo "fixture: /srv/status not ok" >&2; exit 1; fi
+    sleep 5
+  done
+}
+wait_ok
+
+# 2-3. reset, then seed.
+curl -fsS --max-time 120 -X POST $ref/disgo-oracle/reset
+echo
+resp="$(curl -sS --max-time 300 -X POST -H 'Content-Type: application/json' --data "$body" \
+  -w '\n%{http_code}' $ref/disgo-oracle/seed)"
+code="${resp##*$'\n'}"
+echo "${resp%$'\n'*}"
+[ "$code" = 200 ] || { echo "fixture: seed failed (HTTP $code)" >&2; exit 1; }
+
+# 4. copy the seeded ref into the template.
+(cd oracle && docker compose stop discourse)
+psql -c "DROP DATABASE IF EXISTS disgo_fx_$name WITH (FORCE)"
+psql -c "CREATE DATABASE disgo_fx_$name TEMPLATE disgo_ref"
+(cd oracle && docker compose start discourse >/dev/null)
+trap - EXIT
+
+# 5. framework tables.
+DATABASE_URL="postgres://postgres:disgo@127.0.0.1:55432/disgo_fx_$name" go run . migrate --force
+wait_ok
+echo "oracle: fixture disgo_fx_$name created"

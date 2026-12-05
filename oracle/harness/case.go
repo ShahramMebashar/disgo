@@ -32,7 +32,8 @@ type Compare struct {
 type Case struct {
 	ID      string   `yaml:"id"`
 	Units   []string `yaml:"units"`
-	Expect  string   `yaml:"expect"` // match (default) | mismatch
+	Expect  string   `yaml:"expect"`  // match (default) | mismatch
+	Fixture string   `yaml:"fixture"` // template name; default snapshot
 	Request Request  `yaml:"request"`
 	Compare Compare  `yaml:"compare"`
 }
@@ -84,6 +85,12 @@ func loadCase(f string) (Case, error) {
 	}
 	if len(c.Units) == 0 {
 		return c, fmt.Errorf("%s: case %q has empty units", f, c.ID)
+	}
+	if c.Fixture == "" {
+		c.Fixture = "snapshot"
+	}
+	if _, err := TemplateFor(c.Fixture); err != nil {
+		return c, fmt.Errorf("%s: %w", f, err)
 	}
 	if c.Expect == "" {
 		c.Expect = "match"

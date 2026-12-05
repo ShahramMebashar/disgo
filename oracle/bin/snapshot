@@ -14,6 +14,9 @@ psql -c "CREATE DATABASE disgo_snapshot TEMPLATE disgo_ref"
 docker compose start discourse
 trap - EXIT
 
+# Framework tables (migrations, sessions, ...) live in the template; the baseline no-ops on the Discourse schema.
+(cd .. && DATABASE_URL="postgres://postgres:disgo@127.0.0.1:55432/disgo_snapshot" go run . migrate --force)
+
 deadline=$((SECONDS + 900))
 until [ "$(curl -fsS --max-time 5 http://127.0.0.1:9292/srv/status 2>/dev/null || true)" = "ok" ]; do
   if [ "$SECONDS" -ge "$deadline" ]; then

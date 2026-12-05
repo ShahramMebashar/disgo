@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 
+	"app/database/migrations"
 	"app/oracle/harness"
 
 	"gopkg.in/yaml.v3"
@@ -52,7 +53,7 @@ func run(corpus, ref, disgo, pg, out, volatile, idkeys string) error {
 		return err
 	}
 	results, runErr := harness.Run(context.Background(), harness.Config{
-		RefURL: ref, DisgoURL: disgo, AdminPG: pg, Volatile: vol, IDKeys: keys,
+		RefURL: ref, DisgoURL: disgo, AdminPG: pg, Volatile: vol, IDKeys: keys, Migrations: migrationNames(),
 	}, cases)
 	if results == nil {
 		results = []harness.Result{}
@@ -79,4 +80,12 @@ func run(corpus, ref, disgo, pg, out, volatile, idkeys string) error {
 		os.Exit(1)
 	}
 	return nil
+}
+
+func migrationNames() []string {
+	names := make([]string, 0, len(migrations.All))
+	for _, m := range migrations.All {
+		names = append(names, m.Name)
+	}
+	return names
 }
