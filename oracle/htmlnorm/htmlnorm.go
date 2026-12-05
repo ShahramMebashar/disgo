@@ -17,14 +17,24 @@ type Difference struct {
 	Path, Ref, Disgo string
 }
 
-var blockTags = map[string]bool{
-	"address": true, "article": true, "aside": true, "blockquote": true, "details": true,
-	"div": true, "dl": true, "dd": true, "dt": true, "fieldset": true, "figure": true,
-	"figcaption": true, "footer": true, "form": true, "h1": true, "h2": true, "h3": true,
-	"h4": true, "h5": true, "h6": true, "header": true, "hr": true, "li": true, "main": true,
-	"nav": true, "ol": true, "p": true, "pre": true, "section": true, "summary": true,
-	"table": true, "tbody": true, "thead": true, "tfoot": true, "tr": true, "td": true,
-	"th": true, "ul": true,
+// blockTags is the single list of block-level elements; whitespace at their
+// edges and between them does not render.
+var blockTags = setOf("address", "article", "aside", "audio", "blockquote", "caption", "center",
+	"col", "colgroup", "dd", "details", "dialog", "div", "dl", "dt", "fieldset", "figcaption",
+	"figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr",
+	"iframe", "legend", "li", "main", "menu", "nav", "noscript", "ol", "p", "pre", "search",
+	"section", "summary", "table", "tbody", "td", "template", "tfoot", "th", "thead", "tr",
+	"ul", "video")
+
+// preTags hold preformatted text, compared exactly.
+var preTags = setOf("pre", "textarea", "listing", "plaintext", "script", "style")
+
+func setOf(names ...string) map[string]bool {
+	m := make(map[string]bool, len(names))
+	for _, n := range names {
+		m[n] = true
+	}
+	return m
 }
 
 // Normalize parses r as a fragment in a <body> context and returns a
@@ -40,11 +50,11 @@ func Normalize(r io.Reader) (*html.Node, error) {
 		n.Parent, n.PrevSibling, n.NextSibling = nil, nil, nil
 		root.AppendChild(n)
 	}
-	normalizeNode(root)
+	normalizeNode(root, false)
 	return root, nil
 }
 
-func normalizeNode(n *html.Node) {
+func normalizeNode(n *html.Node, pre bool) {
 	var kids []*html.Node
 	for c := n.FirstChild; c != nil; c = c.NextSibling {
 		kids = append(kids, c)
@@ -53,20 +63,42 @@ func normalizeNode(n *html.Node) {
 		n.RemoveChild(c)
 	}
 	merged := mergeText(kids)
-	pre := n.Type == html.ElementNode && (n.Data == "pre" || n.Data == "textarea")
+	if n.Type == html.ElementNode && preTags[n.Data] {
+		pre = true
+	}
+	edge := n.Type == html.DocumentNode || isBlock(n)
 	for i, c := range merged {
-		switch {
-		case c.Type == html.TextNode && !pre:
-			if droppable(merged, i) {
-				continue
+		switch c.Type {
+		case html.TextNode:
+			if !pre {
+				c.Data = normalizeText(c.Data, merged, i, edge)
+				if c.Data == "" {
+					continue
+				}
 			}
-			c.Data = collapse(c.Data)
-		case c.Type == html.ElementNode:
+		case html.ElementNode:
 			normalizeAttrs(c)
-			normalizeNode(c)
+			normalizeNode(c, pre)
 		}
 		n.AppendChild(c)
 	}
+}
+
+// normalizeText collapses whitespace runs and trims the sides that do not
+// render: block parent edges, and sides next to a block element or <br>.
+func normalizeText(s string, sibs []*html.Node, i int, edge bool) string {
+	s = collapse(s)
+	if (i == 0 && edge) || (i > 0 && breaks(sibs[i-1])) {
+		s = strings.TrimLeftFunc(s, isSpace)
+	}
+	if (i == len(sibs)-1 && edge) || (i < len(sibs)-1 && breaks(sibs[i+1])) {
+		s = strings.TrimRightFunc(s, isSpace)
+	}
+	return s
+}
+
+func breaks(n *html.Node) bool {
+	return n.Type == html.ElementNode && (n.Data == "br" || blockTags[n.Data])
 }
 
 // mergeText drops comments and merges adjacent text nodes.
@@ -85,26 +117,20 @@ func mergeText(kids []*html.Node) []*html.Node {
 	return merged
 }
 
-// droppable reports whether merged[i] is whitespace-only text next to a
-// block element or at the edge of its parent.
-func droppable(merged []*html.Node, i int) bool {
-	if strings.TrimSpace(merged[i].Data) != "" {
-		return false
-	}
-	return i == 0 || i == len(merged)-1 || isBlock(merged[i-1]) || isBlock(merged[i+1])
-}
-
 func isBlock(n *html.Node) bool { return n.Type == html.ElementNode && blockTags[n.Data] }
 
 func collapse(s string) string {
-	f := strings.Join(strings.Fields(s), " ")
+	f := strings.Join(strings.FieldsFunc(s, isSpace), " ")
 	if f == "" {
+		if s == "" {
+			return ""
+		}
 		return " "
 	}
-	if strings.IndexFunc(s[:1], isSpace) == 0 {
+	if isSpace(rune(s[0])) {
 		f = " " + f
 	}
-	if strings.IndexFunc(s[len(s)-1:], isSpace) == 0 {
+	if isSpace(rune(s[len(s)-1])) {
 		f += " "
 	}
 	return f
@@ -114,8 +140,8 @@ func isSpace(r rune) bool { return r == ' ' || r == '\t' || r == '\n' || r == '\
 
 func normalizeAttrs(n *html.Node) {
 	for i := range n.Attr {
-		if n.Attr[i].Key == "class" {
-			toks := strings.Fields(n.Attr[i].Val)
+		if n.Attr[i].Namespace == "" && n.Attr[i].Key == "class" {
+			toks := strings.FieldsFunc(n.Attr[i].Val, isSpace)
 			sort.Strings(toks)
 			out := toks[:0]
 			for j, t := range toks {
@@ -126,7 +152,7 @@ func normalizeAttrs(n *html.Node) {
 			n.Attr[i].Val = strings.Join(out, " ")
 		}
 	}
-	sort.SliceStable(n.Attr, func(i, j int) bool { return n.Attr[i].Key < n.Attr[j].Key })
+	sort.SliceStable(n.Attr, func(i, j int) bool { return attrKey(n.Attr[i]) < attrKey(n.Attr[j]) })
 }
 
 // Diff normalizes both fragments and reports their differences.
@@ -256,7 +282,14 @@ func diffAttrs(path string, x, y *html.Node, out *[]Difference) {
 func attrMap(n *html.Node) map[string]string {
 	m := map[string]string{}
 	for _, a := range n.Attr {
-		m[a.Key] = a.Val
+		m[attrKey(a)] = a.Val
 	}
 	return m
+}
+
+func attrKey(a html.Attribute) string {
+	if a.Namespace != "" {
+		return a.Namespace + ":" + a.Key
+	}
+	return a.Key
 }

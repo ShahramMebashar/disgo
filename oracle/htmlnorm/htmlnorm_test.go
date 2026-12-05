@@ -58,3 +58,36 @@ func TestPathFormats(t *testing.T) {
 	d = mustDiff(t, `<p><em>a</em></p>`, `<p><em>b</em></p>`)
 	want1(t, d, "$.p[0].em[0]#text")
 }
+
+func requireDiff(t *testing.T, a, b string) {
+	t.Helper()
+	if len(mustDiff(t, a, b)) == 0 {
+		t.Fatalf("expected a difference between %q and %q", a, b)
+	}
+}
+
+func TestPreCodeExact(t *testing.T) {
+	requireDiff(t, "<pre><code>a\n    b</code></pre>", "<pre><code>a b</code></pre>")
+	requireDiff(t, "<pre><code> a</code></pre>", "<pre><code>a</code></pre>")
+	requireEqual(t, "<pre><code>a\n  b</code></pre>", "<pre><code>a\n  b</code></pre>")
+}
+func TestNBSPIsNotWhitespace(t *testing.T) {
+	requireDiff(t, "<p>a&nbsp;b</p>", "<p>a b</p>")
+	requireDiff(t, "<p><em>&nbsp;</em></p>", "<p><em></em></p>")
+}
+func TestInlineEdgeWhitespaceKept(t *testing.T) {
+	requireDiff(t, "<p>a<span> </span>b</p>", "<p>a<span></span>b</p>")
+}
+func TestNonRenderingWhitespaceIgnored(t *testing.T) {
+	requireEqual(t, "<p>a<br>\nb</p>", "<p>a<br>b</p>")
+	requireEqual(t, "<p> a </p>", "<p>a</p>")
+}
+func TestAttributeNamespaceAndMissingVsEmpty(t *testing.T) {
+	requireDiff(t, `<svg><use xlink:href="#a"></use></svg>`, `<svg><use href="#a"></use></svg>`)
+	d := mustDiff(t, `<input disabled="">`, `<input>`)
+	want1(t, d, "$.input[0]@disabled")
+}
+func TestBlockListCovers(t *testing.T) {
+	requireEqual(t, "<table><caption>c</caption> <tr><td>x</td></tr></table>", "<table><caption>c</caption><tr><td>x</td></tr></table>")
+	requireEqual(t, "<details>a</details> <hgroup>b</hgroup>", "<details>a</details><hgroup>b</hgroup>")
+}
