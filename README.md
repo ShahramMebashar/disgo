@@ -6,7 +6,7 @@ Derived from Discourse (© Civilized Discourse Construction Kit, Inc.); not affi
 
 ## Status
 
-Pre-alpha. Work is at milestone M0a. See [PROGRESS.md](PROGRESS.md) for what is ported, in progress or remaining.
+Pre-alpha. Work is at milestone M0b. See [PROGRESS.md](PROGRESS.md) for what is ported, in progress or remaining.
 
 ## Reference pin
 
@@ -36,23 +36,43 @@ M0a to M13 are 14 milestones. Each finishes (gate passed, tagged) before the nex
 
 ## Development
 
-Requires Go 1.27+, PostgreSQL and Docker (for the oracle). Redis is not required for tests in M0a.
+Requires Go 1.27+, PostgreSQL and Docker (for the oracle). Redis is not required for tests. The browser suite also needs
+Node.js 22+ and Playwright's Chromium (`cd e2e && npm ci && npx playwright install chromium`).
 
 ```bash
 cp .env.example .env   # then set DATABASE_URL
 createdb laravel
 make test              # go test ./...
-make lint              # golangci-lint
-make ci                # vet, lint, race tests, parity check (needs oracle-results.json)
+make lint              # golangci-lint, default build and -tags disgotest
+make ci                # vet + lint (both builds), race tests (test.json), -tags disgotest tests, parity check
 make cover             # per-package coverage, including tests/feature
 ```
+
+`make ci` needs `oracle-results.json` from `make ci-oracle`; it passes `bench-results.json` to the parity check when present.
 
 Oracle (reference Discourse in Docker, test-only):
 
 ```bash
 make oracle-up         # build and start the reference Discourse
 make oracle-snapshot   # snapshot its migrated database as template disgo_snapshot
+oracle/bin/fixture basic   # template disgo_fx_basic from fixtures/basic.yaml
 make ci-oracle         # run the diff suite; writes oracle-results.json
+make ci-e2e            # Playwright against reference and Disgo (alias: make e2e)
+make bench             # Spec §9 p95 gate; writes bench-results.json and docs/parity/bench-M0b.md
+```
+
+Bulk volume data (Spec §8; `docs/parity/volume.md`), selected as fixture `vol_<name>`:
+
+```bash
+oracle/bin/volume small --seed 1 --users 200 --topics 1000 --posts 10000   # template disgo_vol_small
+oracle/bin/volume --verify small --seed 1 --users 200 --topics 1000 --posts 10000   # also prove determinism
+```
+
+Cooking corpus and JS-runtime spike (`cook/corpus/README.md`, ADR 0005):
+
+```bash
+go run ./cmd/cookcorpus extract|generate|probes|record   # record/verify against the oracle
+make spike-cook        # goja/v8go/node comparison; needs cgo for -tags v8go
 ```
 
 `PROGRESS.md` needs local oracle results to regenerate:

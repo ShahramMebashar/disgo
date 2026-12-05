@@ -47,6 +47,15 @@ Nothing serves `public/` in front of Pitchfork, so compose sets `DISCOURSE_SERVE
 
 The template database `disgo_snapshot`, copied from the migrated `disgo_ref`, has 408 public base tables. This matches the baseline schema, so there is nothing to explain.
 
+### Bulk volume data (M0b)
+
+Spec §8 volume data is built with the reference's own bulk importer (`script/bulk_import/base.rb`) by
+`oracle/bin/volume`, followed by `rake import:ensure_consistency`, into template `disgo_vol_<name>`.
+The image adds a layer after the asset precompile that enables the `generic_import` gem group
+(`redcarpet`, `sqlite3`, from the pinned `Gemfile.lock`), and copies `oracle/discourse/bulk/` to
+`/disgo/bulk/`. Posts are cooked with `PrettyText.cook`, not base.rb's Redcarpet pre-cook. Design,
+determinism check and timings: `docs/parity/volume.md`.
+
 ## routes.json format
 
 `make oracle-routes` writes `parity/sources/routes.json`: a JSON array sorted by `path`, then `verb`, with exactly one entry per verb+path:
