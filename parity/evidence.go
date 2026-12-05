@@ -10,6 +10,7 @@ import (
 	"sort"
 	"strings"
 
+	"app/oracle/bench"
 	"app/oracle/harness"
 )
 
@@ -20,6 +21,30 @@ type Evidence struct {
 	CaseUnits      map[string][]string // unit id -> oracle case ids
 	Failures       []string            // tests that failed in the go test run
 	Orphans        []string            // file:line of parity markers not attached to a Test func
+	BenchUnits     []string            // unit ids of benchmarked endpoints (empty without -bench-json)
+}
+
+// BenchResult is one endpoint's benchmark outcome.
+type BenchResult = bench.EndpointResult
+
+// AddBench records benchmarked units and turns each failed endpoint into a failure.
+func (ev *Evidence) AddBench(rs []BenchResult) {
+	for _, r := range rs {
+		ev.BenchUnits = append(ev.BenchUnits, r.Unit)
+		if !r.Pass {
+			ev.Failures = append(ev.Failures, fmt.Sprintf("bench %s: disgo p95 %v > ref p95 %v", r.Unit, r.DisgoP95, r.RefP95))
+		}
+	}
+}
+
+// AddBenchFile reads a bench results file and applies AddBench.
+func (ev *Evidence) AddBenchFile(path string) error {
+	r, err := bench.LoadResults(path)
+	if err != nil {
+		return err
+	}
+	ev.AddBench(r.Endpoints)
+	return nil
 }
 
 var (

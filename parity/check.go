@@ -35,6 +35,11 @@ func Check(us []Unit, ms []Milestone, ev Evidence, repoRoot string) []Problem {
 			ps = append(ps, Problem{id, "unknown unit id in oracle case " + joinNames(ev.CaseUnits[id])})
 		}
 	}
+	for _, id := range ev.BenchUnits {
+		if !known[id] {
+			ps = append(ps, Problem{id, "unknown unit id in bench results"})
+		}
+	}
 	for _, o := range ev.Orphans {
 		ps = append(ps, Problem{"", "orphan parity marker (not directly above a Test func) at " + o})
 	}

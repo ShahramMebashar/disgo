@@ -218,3 +218,21 @@ func TestParentWithPassingSubtestCountsAsTested(t *testing.T) {
 		t.Fatalf("%+v", ev)
 	}
 }
+
+func TestBenchFailureBlocksGate(t *testing.T) {
+	ev := Evidence{}
+	ev.AddBench([]BenchResult{
+		{Unit: "route:GET /srv/status", RefP95: 10e6, DisgoP95: 20e6, Pass: false},
+		{Unit: "route:GET /ok", RefP95: 10e6, DisgoP95: 5e6, Pass: true},
+	})
+	if len(ev.Failures) != 1 || !strings.Contains(ev.Failures[0], "bench route:GET /srv/status: disgo p95 20ms > ref p95 10ms") {
+		t.Fatalf("failures: %v", ev.Failures)
+	}
+}
+
+func TestBenchUnknownUnitIsCheckProblem(t *testing.T) {
+	ev := Evidence{}
+	ev.AddBench([]BenchResult{{Unit: "route:GET /nope", Pass: true}})
+	ps := Check(nil, oneOpen("M0a"), ev, t.TempDir())
+	assertProblem(t, ps, "route:GET /nope", "unknown unit id")
+}

@@ -15,3 +15,4 @@ test.json
 oracle-results.json
 cover.out
 cook/corpus/inputs-generated.json
+bench-results.json

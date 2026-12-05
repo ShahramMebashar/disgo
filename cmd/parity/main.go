@@ -66,6 +66,7 @@ func load(name string, args []string) (*state, error) {
 	tj := fs.String("test-json", "", "go test -json output")
 	oj := fs.String("oracle-json", "", "oracle results JSON")
 	corpus := fs.String("corpus", "oracle/corpus", "oracle corpus directory (relative to root)")
+	bj := fs.String("bench-json", "", "bench results JSON (optional)")
 	w := fs.Bool("write", false, "write PROGRESS.md")
 	_ = fs.Parse(args) // ExitOnError
 	if *tj == "" || *oj == "" {
@@ -81,6 +82,9 @@ func load(name string, args []string) (*state, error) {
 	}
 	s.us = parity.Assign(s.us, s.ms)
 	s.ev, err = parity.LoadEvidence(*root, *tj, *oj, filepath.Join(*root, *corpus))
+	if err == nil && *bj != "" {
+		err = s.ev.AddBenchFile(*bj)
+	}
 	return s, err
 }
 

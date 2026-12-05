@@ -57,5 +57,34 @@ services:
       redis:
         condition: service_healthy
 
+  # Reference in its official configuration for the Spec §9 performance gate:
+  # Sidekiq on, default worker count, no oracle helper plugin. Opt-in profile.
+  discourse-bench:
+    profiles: ["bench"]
+    image: disgo-oracle-discourse:latest
+    ports:
+      - "127.0.0.1:9393:3000"
+    environment:
+      RAILS_ENV: production
+      DISCOURSE_HOSTNAME: localhost
+      DISCOURSE_DB_HOST: postgres
+      DISCOURSE_DB_NAME: disgo_bench
+      DISCOURSE_DB_USERNAME: postgres
+      DISCOURSE_DB_PASSWORD: disgo
+      DISCOURSE_REDIS_HOST: redis
+      # Own Redis DB so it shares no state with the oracle.
+      DISCOURSE_REDIS_DB: "2"
+      DISCOURSE_DEVELOPER_EMAILS: admin@disgo.test
+      SECRET_KEY_BASE: disgo-oracle-0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      DISGO_ORACLE: "0"
+      DISCOURSE_SERVE_STATIC_ASSETS: "true"
+      # Sidekiq on; UNICORN_WORKERS left at the image default.
+      UNICORN_SIDEKIQS: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
 volumes:
   pgdata:

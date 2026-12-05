@@ -1,0 +1,1 @@
+- {unit: "route:GET /srv/status", method: GET, path: /srv/status, fixture: snapshot}
