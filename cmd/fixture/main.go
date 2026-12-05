@@ -7,6 +7,7 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 
@@ -22,7 +23,7 @@ func main() {
 
 func run(args []string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("usage: fixture <tojson> ...")
+		return errors.New("usage: fixture tojson <file.yaml>")
 	}
 	switch args[0] {
 	case "tojson":

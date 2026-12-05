@@ -134,17 +134,7 @@ func readTestResults(path string) (testResults, error) {
 		if json.Unmarshal(sc.Bytes(), &e) != nil {
 			continue
 		}
-		// A parent counts only if it has no subtests or one of them passed.
-		for i, c := range e.Test {
-			if c != '/' {
-				continue
-			}
-			anc := e.Package + "." + e.Test[:i]
-			hasSub[anc] = true
-			if e.Action == "pass" {
-				subPassed[anc] = true
-			}
-		}
+		noteSubtest(e, hasSub, subPassed)
 		switch {
 		case e.Test == "" && e.Action == "pass" && e.Package != "":
 			r.pkgPass++
@@ -303,4 +293,19 @@ func Effective(u Unit, ev Evidence) string {
 		return "ported (untested)"
 	}
 	return string(u.Status)
+}
+
+// noteSubtest records, for each ancestor of a subtest event, that it has
+// subtests and whether one of them passed.
+func noteSubtest(e testEvent, hasSub, subPassed map[string]bool) {
+	for i, c := range e.Test {
+		if c != '/' {
+			continue
+		}
+		anc := e.Package + "." + e.Test[:i]
+		hasSub[anc] = true
+		if e.Action == "pass" {
+			subPassed[anc] = true
+		}
+	}
 }

@@ -92,23 +92,31 @@ func loadCase(f string) (Case, error) {
 	if _, err := TemplateFor(c.Fixture); err != nil {
 		return c, fmt.Errorf("%s: %w", f, err)
 	}
-	if c.Expect == "" {
-		c.Expect = "match"
-	}
-	if c.Expect != "match" && c.Expect != "mismatch" {
-		return c, fmt.Errorf("%s: invalid expect %q", f, c.Expect)
-	}
-	switch c.Compare.Body {
-	case "", "json", "text", "none":
-	default:
-		return c, fmt.Errorf("%s: invalid compare.body %q", f, c.Compare.Body)
-	}
-	cmp := c.Compare
-	if !cmp.Status && len(cmp.Headers) == 0 && (cmp.Body == "" || cmp.Body == "none") && !cmp.DB {
-		return c, fmt.Errorf("%s: case %q compares nothing", f, c.ID)
+	if err := validateCase(f, &c); err != nil {
+		return c, err
 	}
 	if c.Request.Method == "" {
 		c.Request.Method = "GET"
 	}
 	return c, nil
+}
+
+// validateCase applies the expect default and checks expect and compare.
+func validateCase(f string, c *Case) error {
+	if c.Expect == "" {
+		c.Expect = "match"
+	}
+	if c.Expect != "match" && c.Expect != "mismatch" {
+		return fmt.Errorf("%s: invalid expect %q", f, c.Expect)
+	}
+	switch c.Compare.Body {
+	case "", "json", "text", "none":
+	default:
+		return fmt.Errorf("%s: invalid compare.body %q", f, c.Compare.Body)
+	}
+	cmp := c.Compare
+	if !cmp.Status && len(cmp.Headers) == 0 && (cmp.Body == "" || cmp.Body == "none") && !cmp.DB {
+		return fmt.Errorf("%s: case %q compares nothing", f, c.ID)
+	}
+	return nil
 }
