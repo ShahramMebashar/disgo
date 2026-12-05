@@ -1,5 +1,5 @@
-// Package htmlnorm normalizes and compares HTML fragments for the oracle
-// harness. Test tooling only.
+// Package htmlnorm normalizes and compares HTML fragments and documents for
+// the oracle harness. Test tooling only.
 package htmlnorm
 
 import (
@@ -37,11 +37,36 @@ func setOf(names ...string) map[string]bool {
 	return m
 }
 
-// Normalize parses r as a fragment in a <body> context and returns a
-// document node whose children are the normalized fragment nodes.
+// docTags are the document skeleton; like blocks, whitespace at their edges
+// does not render.
+var docTags = setOf("html", "head", "body")
+
+// isDocument reports whether s is a full document: after leading whitespace it
+// starts with a doctype or an <html> tag (case-insensitive).
+func isDocument(s string) bool {
+	s = strings.ToLower(strings.TrimLeftFunc(strings.TrimPrefix(s, "\uFEFF"), isSpace))
+	return strings.HasPrefix(s, "<!doctype") || strings.HasPrefix(s, "<html")
+}
+
+// Normalize returns a normalized document node. A full document (see
+// isDocument) is parsed whole, so the doctype, <html>/<body> attributes and
+// <head> are compared; anything else is parsed as a fragment in a <body>
+// context and the document node's children are the fragment nodes.
 func Normalize(r io.Reader) (*html.Node, error) {
+	b, err := io.ReadAll(r)
+	if err != nil {
+		return nil, err
+	}
+	if isDocument(string(b)) {
+		root, err := html.Parse(strings.NewReader(string(b)))
+		if err != nil {
+			return nil, err
+		}
+		normalizeNode(root, false)
+		return root, nil
+	}
 	ctx := &html.Node{Type: html.ElementNode, Data: "body", DataAtom: atom.Body}
-	nodes, err := html.ParseFragment(r, ctx)
+	nodes, err := html.ParseFragment(strings.NewReader(string(b)), ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -66,7 +91,7 @@ func normalizeNode(n *html.Node, pre bool) {
 	if n.Type == html.ElementNode && preTags[n.Data] {
 		pre = true
 	}
-	edge := n.Type == html.DocumentNode || isBlock(n)
+	edge := n.Type == html.DocumentNode || isBlock(n) || (n.Type == html.ElementNode && docTags[n.Data])
 	for i, c := range merged {
 		switch c.Type {
 		case html.TextNode:
@@ -98,7 +123,7 @@ func normalizeText(s string, sibs []*html.Node, i int, edge bool) string {
 }
 
 func breaks(n *html.Node) bool {
-	return n.Type == html.ElementNode && (n.Data == "br" || blockTags[n.Data])
+	return n.Type == html.ElementNode && (n.Data == "br" || blockTags[n.Data] || docTags[n.Data])
 }
 
 // mergeText drops comments and merges adjacent text nodes.
@@ -177,6 +202,10 @@ func labels(kids []*html.Node) []string {
 	texts := 0
 	out := make([]string, len(kids))
 	for i, k := range kids {
+		if k.Type == html.DoctypeNode {
+			out[i] = "#doctype"
+			continue
+		}
 		if k.Type == html.TextNode {
 			out[i] = "#text"
 			if texts > 0 {
@@ -210,8 +239,11 @@ func describe(n *html.Node) string {
 	if n == nil {
 		return "<absent>"
 	}
-	if n.Type == html.TextNode {
+	switch n.Type {
+	case html.TextNode:
 		return n.Data
+	case html.DoctypeNode:
+		return "<!DOCTYPE " + doctype(n) + ">"
 	}
 	return "<" + n.Data + ">"
 }
@@ -240,6 +272,10 @@ func diffPair(p string, x, y *html.Node, out *[]Difference) {
 	case x != nil && y != nil && x.Type == html.TextNode && y.Type == html.TextNode:
 		if x.Data != y.Data {
 			*out = append(*out, Difference{p, x.Data, y.Data})
+		}
+	case x != nil && y != nil && x.Type == html.DoctypeNode && y.Type == html.DoctypeNode:
+		if doctype(x) != doctype(y) {
+			*out = append(*out, Difference{p, describe(x), describe(y)})
 		}
 	case x != nil && y != nil && x.Type == html.ElementNode && y.Type == html.ElementNode && x.Data == y.Data:
 		diffAttrs(p, x, y, out)
@@ -277,6 +313,15 @@ func diffAttrs(path string, x, y *html.Node, out *[]Difference) {
 		}
 		*out = append(*out, Difference{path + "@" + k, va, vb})
 	}
+}
+
+// doctype renders a doctype node's name and public/system identifiers.
+func doctype(n *html.Node) string {
+	s := strings.ToLower(n.Data)
+	for _, a := range n.Attr {
+		s += " " + a.Key + "=" + a.Val
+	}
+	return s
 }
 
 func attrMap(n *html.Node) map[string]string {

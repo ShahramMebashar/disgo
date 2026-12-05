@@ -97,3 +97,33 @@ func TestInlineMediaWhitespaceKept(t *testing.T) {
 	requireDiff(t, "<p>a <iframe></iframe>b</p>", "<p>a<iframe></iframe>b</p>")
 	requireDiff(t, "<p>a <audio controls></audio>b</p>", "<p>a<audio controls></audio>b</p>")
 }
+
+func TestDocumentHTMLAttributesCompared(t *testing.T) {
+	d := mustDiff(t, `<!DOCTYPE html><html lang="en"><head></head><body>x</body></html>`,
+		`<!DOCTYPE html><html lang="fr"><head></head><body>x</body></html>`)
+	want1(t, d, "$.html[0]@lang")
+}
+
+func TestDocumentBodyAttributesCompared(t *testing.T) {
+	d := mustDiff(t, `<!doctype html><html><body class="a">x</body></html>`, `<!doctype html><html><body class="b">x</body></html>`)
+	want1(t, d, "$.html[0].body[0]@class")
+}
+
+func TestDocumentDoctypeCompared(t *testing.T) {
+	requireDiff(t, `<!DOCTYPE html><html><body>x</body></html>`, `<html><body>x</body></html>`)
+	requireEqual(t, "  \n<!DOCTYPE html>\n<html>\n<head><title>t</title></head>\n<body>\n<p>x</p>\n</body>\n</html>\n",
+		`<!doctype html><html><head><title>t</title></head><body><p>x</p></body></html>`)
+}
+
+func TestDocumentHeadCompared(t *testing.T) {
+	d := mustDiff(t, `<html><head><title>a</title></head><body></body></html>`, `<html><head><title>b</title></head><body></body></html>`)
+	want1(t, d, "$.html[0].head[0].title[0]#text")
+}
+
+func TestFragmentStillParsedAsFragment(t *testing.T) {
+	requireEqual(t, `<p>x</p>`, ` <p>x</p> `)
+	d := mustDiff(t, `<body class="a"><p>x</p></body>`, `<body class="b"><p>x</p></body>`)
+	if len(d) != 0 {
+		t.Fatalf("fragment body tag is ignored by the body-context parse: %+v", d)
+	}
+}
