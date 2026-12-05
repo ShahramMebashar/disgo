@@ -7,7 +7,7 @@ Carried into the M0b plan. Source: M0a execution reviews.
 - [x] Framework tables (sessions/cache/jobs) missing after snapshot reset: e15818a (Task 3).
 - [x] Disgo-side drain endpoint: 7af4eca (Task 4, disgotest-only drain/reset).
 - [x] Harness DB reset under running apps and Redis flush: 39a3cbd, 97e3691, 7af4eca (Tasks 2/4, helper reset).
-- [x] Date-only normalization; /srv/status bare `?cluster`, repeated and `cluster[]` params: 293c0e0 (Task 10). `/srv/status.txt` is a 404 on the reference, so Disgo keeps no `.txt` route.
+- [x] Date-only normalization; /srv/status bare `?cluster`, repeated and `cluster[]` params: 7ea3e16 (Task 10). `/srv/status.txt` is a 404 on the reference, so Disgo keeps no `.txt` route.
 - [x] Ported units without a disgo path rejected: 0494bb8.
 - [x] `make cover` pipefail: 6aff4bd.
 - [x] FROM moving tag (base image and Discourse commit pinned): 4a056db.
@@ -24,3 +24,4 @@ Carried into the M0b plan. Source: M0a execution reviews.
 - Task 7: minor: checkbox regex narrow/fenced code; empty tag print; PlansIndex cell churn; RED evidence prose-only in fix round. Target: M2.
 - Task 8: minor: no success-path (matching cluster) corpus case (needs a cluster-configured reference); ReadOnlyMixin not ported. Target: M1 (ReadOnlyMixin with first mixin-using controller).
 - Task 9: minor: duplicate-id error masked by other validation; CI image name for ORACLE_NO_BUILD unverified; coverage baseline captured at fix time. Target: M1.
+- /srv/status: `cluster=a&cluster[]=b` returns 400 on the reference (Rack ParameterTypeError) but Disgo treats it as present; a malformed percent-escape (`%zz`) is skipped by Disgo while Rails likely returns 400. Target: M1.
