@@ -34,6 +34,7 @@ RUN SKIP_DB_AND_REDIS=1 bin/rake assets:precompile
 
 COPY --chown=discourse:discourse disgo-oracle/ /var/www/discourse/plugins/disgo-oracle/
 COPY --chown=discourse:discourse dump_routes.rb /disgo/dump_routes.rb
+COPY --chown=discourse:discourse extract_cook_inputs.rb /disgo/extract_cook_inputs.rb
 COPY --chown=discourse:discourse entrypoint.sh /disgo/entrypoint.sh
 
 EXPOSE 3000

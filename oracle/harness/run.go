@@ -331,3 +331,13 @@ func htmlDiffs(ref, dis []byte) []Difference {
 	}
 	return out
 }
+
+// ResetDatabase recreates db from template using a fresh admin connection.
+func ResetDatabase(ctx context.Context, adminPG, db, template string) error {
+	admin, err := pgx.Connect(ctx, adminPG)
+	if err != nil {
+		return fmt.Errorf("admin pg: %w", err)
+	}
+	defer func() { _ = admin.Close(ctx) }()
+	return resetDB(ctx, admin, db, template)
+}
