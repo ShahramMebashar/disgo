@@ -1,0 +1,987 @@
+- id: job:base
+  kind: job
+  source:
+    path: app/jobs/base.rb
+    sha256: a8ca0a2f4d6438c73c85390b05b2b1a69959020da5f6af1c12a864adf5520e3b
+  milestone: unassigned
+  status: todo
+- id: job:concerns/skippable
+  kind: job
+  source:
+    path: app/jobs/concerns/skippable.rb
+    sha256: e8d740bb47d5e5db870d136b566cec1384ddabbd9d79d40deedf9769b0e2dbe9
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/backfill_category_upload_security
+  kind: job
+  source:
+    path: app/jobs/onceoff/backfill_category_upload_security.rb
+    sha256: d3b2ab26aa456a9ed1f503970f3a8fc71b0b3e449fc1ab8e275ac286324ad89e
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/clean_up_post_timings
+  kind: job
+  source:
+    path: app/jobs/onceoff/clean_up_post_timings.rb
+    sha256: 51b2197472ff298c3afc82e5c5422824011adc6842b43232bb61e11493c40eb6
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/clean_up_sidekiq_statistic
+  kind: job
+  source:
+    path: app/jobs/onceoff/clean_up_sidekiq_statistic.rb
+    sha256: 2f38bcb32d08f3bb8a177ce55fcf303e207f3c1cbb6c36bdcb3edc6b6035b1fe
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/clean_up_user_export_topics
+  kind: job
+  source:
+    path: app/jobs/onceoff/clean_up_user_export_topics.rb
+    sha256: bb03aa4518cbbc5c601ffcc7213889881a5bc57fe9909e1c1171f6c0c9c8fa12
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/clear_width_and_height
+  kind: job
+  source:
+    path: app/jobs/onceoff/clear_width_and_height.rb
+    sha256: db7b4fdf3094e1d538fcc73ed2a4b85deec353a753ff939ed5a84399634f192f
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/correct_missing_dualstack_urls
+  kind: job
+  source:
+    path: app/jobs/onceoff/correct_missing_dualstack_urls.rb
+    sha256: adf463e69bb5836b123de912804c08e35fb00624258925e8bb5097b292b4467e
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/create_tags_search_index
+  kind: job
+  source:
+    path: app/jobs/onceoff/create_tags_search_index.rb
+    sha256: 294b014ccbc05086ff86e312c3ec28c8851e793eb003118108cc32b59a70ddf4
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/fix_encoded_category_slugs
+  kind: job
+  source:
+    path: app/jobs/onceoff/fix_encoded_category_slugs.rb
+    sha256: b2a8c07de83d6c6e5a7e9d2eae78238a3811b679d15351dd8ddbe044da4ed912
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/fix_encoded_topic_slugs
+  kind: job
+  source:
+    path: app/jobs/onceoff/fix_encoded_topic_slugs.rb
+    sha256: 665cb1fe355df462958f213f425628b3708d7661f371c066304caabd6acbe74f
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/fix_featured_link_for_topics
+  kind: job
+  source:
+    path: app/jobs/onceoff/fix_featured_link_for_topics.rb
+    sha256: f6ef7bebbaabc544d988c8b71365ebfb990845f118ff84d2e0e5799b164a8661
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/fix_invalid_gravatar_uploads
+  kind: job
+  source:
+    path: app/jobs/onceoff/fix_invalid_gravatar_uploads.rb
+    sha256: 5f5402eba7dd928b10a7c7a586afd174b764bf66a7150f855531561c8e581a0a
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/fix_out_of_sync_user_uploaded_avatar
+  kind: job
+  source:
+    path: app/jobs/onceoff/fix_out_of_sync_user_uploaded_avatar.rb
+    sha256: eeeffc1982e3b64a7339d9c814098ed42d67c2f0a31e71cd51c8cfd1333d2491
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/fix_post_search_data_after_default_locale_rename
+  kind: job
+  source:
+    path: app/jobs/onceoff/fix_post_search_data_after_default_locale_rename.rb
+    sha256: 472c1a7790894d2957c72e84a0b5e3dbe1af93d016a46a6ea855a7868be7f3da
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/fix_posts_read
+  kind: job
+  source:
+    path: app/jobs/onceoff/fix_posts_read.rb
+    sha256: 8e9729b54fa37263e6261ba77753cbba16308cea4581b0e08cac46ed27edd2c0
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/fix_primary_emails_for_staged_users
+  kind: job
+  source:
+    path: app/jobs/onceoff/fix_primary_emails_for_staged_users.rb
+    sha256: f6640a269a13a0247e750fd78627db432ec93e9c0d805917c9e88696c4f8587c
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/fix_retro_anniversary
+  kind: job
+  source:
+    path: app/jobs/onceoff/fix_retro_anniversary.rb
+    sha256: ce3dc0c150e22ab44ffa3b7f7f1da46f81f5a4a9b68e85bebdbacf7b79aaffa3
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/fix_s3_etags
+  kind: job
+  source:
+    path: app/jobs/onceoff/fix_s3_etags.rb
+    sha256: 8b85d20e38c70a464357864ae73ef97e4fdecd90d0715d5c8b326f04ea0c6d59
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/grant_emoji
+  kind: job
+  source:
+    path: app/jobs/onceoff/grant_emoji.rb
+    sha256: 77f6a5f97831439fef9afe5026c6c8431e8d8da8532f2c5eaa9126d4f6949228
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/grant_first_reply_by_email
+  kind: job
+  source:
+    path: app/jobs/onceoff/grant_first_reply_by_email.rb
+    sha256: fb36ab3f0b5d26164a8e1c3c05b354abbc655a765c31639df9ee00e32b27b1c4
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/grant_onebox
+  kind: job
+  source:
+    path: app/jobs/onceoff/grant_onebox.rb
+    sha256: 632d18e4202c6a90b59e312985186e8f7dfc8d02b8932a050ce03151f8d7bdf6
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/init_category_tag_stats
+  kind: job
+  source:
+    path: app/jobs/onceoff/init_category_tag_stats.rb
+    sha256: f41af3af7c7ab71fa6ca9550a4a4f1d1687068a6cb2c07a06bcf16cb4311484e
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/migrate_censored_words
+  kind: job
+  source:
+    path: app/jobs/onceoff/migrate_censored_words.rb
+    sha256: 2aee5c35a5ca2a1fe6afb43a24cbe8f3c3bfa8bb3c8cb45bf2e5f2a4e6dc21e9
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/migrate_custom_emojis
+  kind: job
+  source:
+    path: app/jobs/onceoff/migrate_custom_emojis.rb
+    sha256: e57a217ee4836fe48edf9a172512b2e4c3b51dc200178344eba5e04f9f966b0b
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/migrate_featured_links
+  kind: job
+  source:
+    path: app/jobs/onceoff/migrate_featured_links.rb
+    sha256: 139a24448edc40494b897b2870d2770f0bc7f75ecb6ded6e73236cdf89c2e7bf
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/migrate_tagging_plugin
+  kind: job
+  source:
+    path: app/jobs/onceoff/migrate_tagging_plugin.rb
+    sha256: cb32e98d57f8af02c84540955151b80ac04d40ba1da60df3b20e50f48dcdf320
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/migrate_upload_extensions
+  kind: job
+  source:
+    path: app/jobs/onceoff/migrate_upload_extensions.rb
+    sha256: 46a5ddbd2ffc9b57a6b1d6f3d3ffa0c2c7905d1d425e1b8a9705e244077f6988
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/onceoff
+  kind: job
+  source:
+    path: app/jobs/onceoff/onceoff.rb
+    sha256: 4d83ed6dfc664ce3b0f9430e1b1328c4a789e1f072a8b9ff6eda692339c8797a
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/post_uploads_recovery
+  kind: job
+  source:
+    path: app/jobs/onceoff/post_uploads_recovery.rb
+    sha256: 6bf73e066d7a2b9f04bee27a6c82536c5017f3570c8f292f5e8c006f3ec36851
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/remove_old_auto_close_jobs
+  kind: job
+  source:
+    path: app/jobs/onceoff/remove_old_auto_close_jobs.rb
+    sha256: 9d525f189460b4b55bbf45fe373216f9c334d665dfac3fc2c77a6cbe812e173d
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/remove_unused_uncategorized_category
+  kind: job
+  source:
+    path: app/jobs/onceoff/remove_unused_uncategorized_category.rb
+    sha256: 3a8fbcbb650d2f9c7aa4dbd7a78c10e8620c67c64a97a2df81ec708940483eba
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/retro_grant_anniversary
+  kind: job
+  source:
+    path: app/jobs/onceoff/retro_grant_anniversary.rb
+    sha256: edba91211ffb8a8de3a30504360a785b86d1c15566e1a58d64d08124aa0c903c
+  milestone: unassigned
+  status: todo
+- id: job:onceoff/retro_recent_time_read
+  kind: job
+  source:
+    path: app/jobs/onceoff/retro_recent_time_read.rb
+    sha256: 865c9d82fd95c79d2cf26491aaa5533e8703087421be5fa32df4405982731e1d
+  milestone: unassigned
+  status: todo
+- id: job:regular/admin_confirmation_email
+  kind: job
+  source:
+    path: app/jobs/regular/admin_confirmation_email.rb
+    sha256: 8bf8aeee85b1fa04aed817a8ea8ea8c06148947b2efe628bc95d58613c9b2acf
+  milestone: unassigned
+  status: todo
+- id: job:regular/anonymize_user
+  kind: job
+  source:
+    path: app/jobs/regular/anonymize_user.rb
+    sha256: a37486f0b30d7f6f6ba02b814d364a624670bb30582c9860983a8dd101240d3e
+  milestone: unassigned
+  status: todo
+- id: job:regular/automatic_group_membership
+  kind: job
+  source:
+    path: app/jobs/regular/automatic_group_membership.rb
+    sha256: dbbae4801a13aa251a6f46decb30feea4a516352fd8c89e0a8ac8c10875c64e6
+  milestone: unassigned
+  status: todo
+- id: job:regular/backfill_badge
+  kind: job
+  source:
+    path: app/jobs/regular/backfill_badge.rb
+    sha256: 932e4b8c4d3ad5425169cd2f749e2da5615f5f4ffdd6eba5cee11d9c5cbbf9db
+  milestone: unassigned
+  status: todo
+- id: job:regular/backfill_sidebar_site_settings
+  kind: job
+  source:
+    path: app/jobs/regular/backfill_sidebar_site_settings.rb
+    sha256: 04f9f443ff178d1d506df69da0f4b8807d6dbf4a0fa79158ab07dc589447c1a9
+  milestone: unassigned
+  status: todo
+- id: job:regular/backup_chunks_merger
+  kind: job
+  source:
+    path: app/jobs/regular/backup_chunks_merger.rb
+    sha256: 98490594a838a0330086c772d42411185841cc2eb47701b935f25ac4f4d5eddd
+  milestone: unassigned
+  status: todo
+- id: job:regular/bulk_grant_trust_level
+  kind: job
+  source:
+    path: app/jobs/regular/bulk_grant_trust_level.rb
+    sha256: 8224d106357317fc87bb89b7df5c3b816234350b30418e6ce52484068609791b
+  milestone: unassigned
+  status: todo
+- id: job:regular/bulk_invite
+  kind: job
+  source:
+    path: app/jobs/regular/bulk_invite.rb
+    sha256: 9bafb1bbf75c389ba1b9ae902e2eda4c0e40d7efb8b249ae4138e64fde345410
+  milestone: unassigned
+  status: todo
+- id: job:regular/bulk_user_title_update
+  kind: job
+  source:
+    path: app/jobs/regular/bulk_user_title_update.rb
+    sha256: 3c4eccf67cc0a3f92014edc63561ac144281808329b80ac8c08a7259c424fdd3
+  milestone: unassigned
+  status: todo
+- id: job:regular/bump_topic
+  kind: job
+  source:
+    path: app/jobs/regular/bump_topic.rb
+    sha256: 031e077e48dbd855bacefc43e8aaf3311dde24993458c4eb8c58bc03efdca750
+  milestone: unassigned
+  status: todo
+- id: job:regular/change_display_name
+  kind: job
+  source:
+    path: app/jobs/regular/change_display_name.rb
+    sha256: 0474267d4a7c4b500a9d859af26440b7cb08fd1823ca162faa206f6c1275695d
+  milestone: unassigned
+  status: todo
+- id: job:regular/check_video_conversion_status
+  kind: job
+  source:
+    path: app/jobs/regular/check_video_conversion_status.rb
+    sha256: 32c13b9a56e2999239910b48722b4efeb37c7a626fc657c9236754e540677657
+  milestone: unassigned
+  status: todo
+- id: job:regular/cleanup_acls_for_deleted
+  kind: job
+  source:
+    path: app/jobs/regular/cleanup_acls_for_deleted.rb
+    sha256: 238c9e136e76e8900c321b515747f7baae9c03c067525959c9e1630e7405e805
+  milestone: unassigned
+  status: todo
+- id: job:regular/clear_slow_mode
+  kind: job
+  source:
+    path: app/jobs/regular/clear_slow_mode.rb
+    sha256: 0fa4fcba349a89debdf3f4b7b020d8ca5ceda42149237bb9c0056e0da309deb4
+  milestone: unassigned
+  status: todo
+- id: job:regular/close_topic
+  kind: job
+  source:
+    path: app/jobs/regular/close_topic.rb
+    sha256: c3a39d4861eefa169a8bde3ee22103624ab3102b94966d82ec93b92f97939930
+  milestone: unassigned
+  status: todo
+- id: job:regular/confirm_sns_subscription
+  kind: job
+  source:
+    path: app/jobs/regular/confirm_sns_subscription.rb
+    sha256: 536c0b3516c84412e8a6babecc285af9659d3ff1f5dca2a8705e0239e304c9da
+  milestone: unassigned
+  status: todo
+- id: job:regular/convert_video
+  kind: job
+  source:
+    path: app/jobs/regular/convert_video.rb
+    sha256: 8ae6baab6c88bbf9d220ce56aeefc0872a6875a64cad846643dcb849f8aaafee
+  milestone: unassigned
+  status: todo
+- id: job:regular/crawl_topic_link
+  kind: job
+  source:
+    path: app/jobs/regular/crawl_topic_link.rb
+    sha256: c765da178d7826e2dcd22c9acfdd03629ca7c1eb361ba2708a4af7632de4febe
+  milestone: unassigned
+  status: todo
+- id: job:regular/create_avatar_thumbnails
+  kind: job
+  source:
+    path: app/jobs/regular/create_avatar_thumbnails.rb
+    sha256: b1919605f8868eba8f2dbd452f82ac2a971fd0e67a78ff74a96f9e91eca783e3
+  milestone: unassigned
+  status: todo
+- id: job:regular/create_backup
+  kind: job
+  source:
+    path: app/jobs/regular/create_backup.rb
+    sha256: 691cc9d4138ea29e934e5439d33a22e8c6127863d37ab478b2120c1437850daf
+  milestone: unassigned
+  status: todo
+- id: job:regular/create_linked_topic
+  kind: job
+  source:
+    path: app/jobs/regular/create_linked_topic.rb
+    sha256: d972828d1c055fdfb1b2a663e100a97c2a3561d5041b753c478cab6c4d3c75da
+  milestone: unassigned
+  status: todo
+- id: job:regular/create_user_reviewable
+  kind: job
+  source:
+    path: app/jobs/regular/create_user_reviewable.rb
+    sha256: 76d016b7d4e1b659e0c80881de77a4ec9da436f98f0914dcb41dc066b1c94806
+  milestone: unassigned
+  status: todo
+- id: job:regular/critical_user_email
+  kind: job
+  source:
+    path: app/jobs/regular/critical_user_email.rb
+    sha256: 1dc8497c730ad9912edf32c822963d8c3c317de9a1c802199989ff796fd316d4
+  milestone: unassigned
+  status: todo
+- id: job:regular/delete_inaccessible_notifications
+  kind: job
+  source:
+    path: app/jobs/regular/delete_inaccessible_notifications.rb
+    sha256: 40a25bb23988f12a2010fb9541182792a933f99836157b50969f9a76bee844bd
+  milestone: unassigned
+  status: todo
+- id: job:regular/delete_replies
+  kind: job
+  source:
+    path: app/jobs/regular/delete_replies.rb
+    sha256: 5b72059e91b3f6d0133d7d62e5684d2162bd1e886cdf036988045ee20dadb75c
+  milestone: unassigned
+  status: todo
+- id: job:regular/delete_topic
+  kind: job
+  source:
+    path: app/jobs/regular/delete_topic.rb
+    sha256: d99001e701fb76bc19eae082c579ec55438044c0d296f0496dda78297d7895ac
+  milestone: unassigned
+  status: todo
+- id: job:regular/delete_user_posts
+  kind: job
+  source:
+    path: app/jobs/regular/delete_user_posts.rb
+    sha256: 40b73d99b7f1739f2e1e356324e61869f9f976618d15bad987851816815e30c4
+  milestone: unassigned
+  status: todo
+- id: job:regular/deliver_push_notification
+  kind: job
+  source:
+    path: app/jobs/regular/deliver_push_notification.rb
+    sha256: fe76e7e623aa1e7a5c689ce6799a2e7930cd8ca4099aa550cf7b89c73bd6595d
+  milestone: unassigned
+  status: todo
+- id: job:regular/deliver_untrusted_push_notifications
+  kind: job
+  source:
+    path: app/jobs/regular/deliver_untrusted_push_notifications.rb
+    sha256: 8e744af71b1c4205ea0a816b831f37306d5265cc601176c1b76b2bf1db4b9377
+  milestone: unassigned
+  status: todo
+- id: job:regular/download_avatar_from_url
+  kind: job
+  source:
+    path: app/jobs/regular/download_avatar_from_url.rb
+    sha256: 07a08c2e5b1c4c0d738e31bf0a1e3ff54a7a5d966614cb0abf4cf197299d5034
+  milestone: unassigned
+  status: todo
+- id: job:regular/download_backup_email
+  kind: job
+  source:
+    path: app/jobs/regular/download_backup_email.rb
+    sha256: ea7526115794b10d8a084cc6f67d1bc47780dff2e616b3953fcdff19b2328c74
+  milestone: unassigned
+  status: todo
+- id: job:regular/download_profile_background_from_url
+  kind: job
+  source:
+    path: app/jobs/regular/download_profile_background_from_url.rb
+    sha256: 27cbb6540f29589ada0e7d1af6ad4a0723d33a97d137fc463ea182261cc14928
+  milestone: unassigned
+  status: todo
+- id: job:regular/dsa_notice_receipt
+  kind: job
+  source:
+    path: app/jobs/regular/dsa_notice_receipt.rb
+    sha256: 8bd5f2d30a4349022d0c52670fe360943f973bbe97e4466a2673733cbcc20c48
+  milestone: unassigned
+  status: todo
+- id: job:regular/dsa_notice_verification
+  kind: job
+  source:
+    path: app/jobs/regular/dsa_notice_verification.rb
+    sha256: 054f96d52581e851398825ca0ed33197fe394fb6bd2fa9059388f9204c6be338
+  milestone: unassigned
+  status: todo
+- id: job:regular/emit_web_hook_event
+  kind: job
+  source:
+    path: app/jobs/regular/emit_web_hook_event.rb
+    sha256: 77d93c1e0b45cac8acd50654be18ad29113769cf9aab795111af9e1e14171f03
+  milestone: unassigned
+  status: todo
+- id: job:regular/export_csv_file
+  kind: job
+  source:
+    path: app/jobs/regular/export_csv_file.rb
+    sha256: a8c6447c639c240c46273e97d7d69db37d642e29f64ee38d1a188e2d599bb12e
+  milestone: unassigned
+  status: todo
+- id: job:regular/export_user_archive
+  kind: job
+  source:
+    path: app/jobs/regular/export_user_archive.rb
+    sha256: 96b603c4b852643c85c4e1171140a32d1587a2c91be0d0e575fa55755d3e322b
+  milestone: unassigned
+  status: todo
+- id: job:regular/feature_topic_users
+  kind: job
+  source:
+    path: app/jobs/regular/feature_topic_users.rb
+    sha256: 908d035105045e9894c79d0070eb9bbb656b6997f8c1be81aad0dfc3c8b06c5a
+  milestone: unassigned
+  status: todo
+- id: job:regular/generate_theme_screenshot_thumbnails
+  kind: job
+  source:
+    path: app/jobs/regular/generate_theme_screenshot_thumbnails.rb
+    sha256: 82b36caee732dc649afb5cfc33f3455380edce63537eb27451addb1227a2c2c8
+  milestone: unassigned
+  status: todo
+- id: job:regular/generate_topic_og_image
+  kind: job
+  source:
+    path: app/jobs/regular/generate_topic_og_image.rb
+    sha256: cd6eaa69a1ba919164fa7c28fadcd2fa6a6d949456e35e4b53c4666196375726
+  milestone: unassigned
+  status: todo
+- id: job:regular/generate_topic_thumbnails
+  kind: job
+  source:
+    path: app/jobs/regular/generate_topic_thumbnails.rb
+    sha256: 75244e088c3398fdb0faaa9681c63f8eaecea100d4073664eb6abdc8b3e65a08
+  milestone: unassigned
+  status: todo
+- id: job:regular/group_pm_alert
+  kind: job
+  source:
+    path: app/jobs/regular/group_pm_alert.rb
+    sha256: 5f78edf49e710b046ca9fa340d69d8434a748295ccb40f7a227198dc74274156
+  milestone: unassigned
+  status: todo
+- id: job:regular/group_pm_update_summary
+  kind: job
+  source:
+    path: app/jobs/regular/group_pm_update_summary.rb
+    sha256: 303ec42d48f101f54d9fcd0b737405f58f716c1da7e6c4da36158d97502c8091
+  milestone: unassigned
+  status: todo
+- id: job:regular/group_smtp_email
+  kind: job
+  source:
+    path: app/jobs/regular/group_smtp_email.rb
+    sha256: 7d9537d266d3775a2801ae9b188583f240cbbdfb04c340ae772d17c96b10f571
+  milestone: unassigned
+  status: todo
+- id: job:regular/index_category_for_search
+  kind: job
+  source:
+    path: app/jobs/regular/index_category_for_search.rb
+    sha256: 108ddf49db4a0595dc4bf6c37e135f62f48e6932c4739cd522f90de7b8c470da
+  milestone: unassigned
+  status: todo
+- id: job:regular/index_user_fields_for_search
+  kind: job
+  source:
+    path: app/jobs/regular/index_user_fields_for_search.rb
+    sha256: ffebf4e954cf3bf14b4cece8301577c834faf3210c832801fab82d7f6caff219
+  milestone: unassigned
+  status: todo
+- id: job:regular/invite_email
+  kind: job
+  source:
+    path: app/jobs/regular/invite_email.rb
+    sha256: 09018c355bd60f031d7f6484d0f265f73ff3c198ccbea1092a25631d6a4d5636
+  milestone: unassigned
+  status: todo
+- id: job:regular/invite_password_instructions_email
+  kind: job
+  source:
+    path: app/jobs/regular/invite_password_instructions_email.rb
+    sha256: 0dc0e3ee645efc7217a7f02b03fed38f1430e2161d2e30db6e65509422f25753
+  milestone: unassigned
+  status: todo
+- id: job:regular/make_embedded_topic_visible
+  kind: job
+  source:
+    path: app/jobs/regular/make_embedded_topic_visible.rb
+    sha256: 17df9fee9568f2c010d81b76fa5bec2d64bfb1bebdce7a7f4713c1a6f6bbabc4
+  milestone: unassigned
+  status: todo
+- id: job:regular/mass_award_badge
+  kind: job
+  source:
+    path: app/jobs/regular/mass_award_badge.rb
+    sha256: 97a6768c933eeba36e229d74818901d021ffdb8444f314f2f2c7641b62a951ff
+  milestone: unassigned
+  status: todo
+- id: job:regular/merge_user
+  kind: job
+  source:
+    path: app/jobs/regular/merge_user.rb
+    sha256: 07a4110c6b87895cf685b22e0cd827c4c1d169abca0abda32d23f428d5f531b3
+  milestone: unassigned
+  status: todo
+- id: job:regular/notify_category_change
+  kind: job
+  source:
+    path: app/jobs/regular/notify_category_change.rb
+    sha256: c3ae8a8c1321ca4ddc0cb373cd9e45b877602eae9b4a538be48cd92777747ebb
+  milestone: unassigned
+  status: todo
+- id: job:regular/notify_mailing_list_subscribers
+  kind: job
+  source:
+    path: app/jobs/regular/notify_mailing_list_subscribers.rb
+    sha256: 284360b020ddae00b768baa5021b48a8acec4b7ab755aece1a7c7051220bac5e
+  milestone: unassigned
+  status: todo
+- id: job:regular/notify_moved_posts
+  kind: job
+  source:
+    path: app/jobs/regular/notify_moved_posts.rb
+    sha256: 339ce33fade23437770659cf3bd31689e570ad5988f32a2709f5831934ecb9f2
+  milestone: unassigned
+  status: todo
+- id: job:regular/notify_post_revision
+  kind: job
+  source:
+    path: app/jobs/regular/notify_post_revision.rb
+    sha256: 4e5110240a6c499cfb8b98fee6d60728532263095ddc5fbd71c27de44d63304c
+  milestone: unassigned
+  status: todo
+- id: job:regular/notify_reviewable
+  kind: job
+  source:
+    path: app/jobs/regular/notify_reviewable.rb
+    sha256: 55cfc2a9d3cf553c62ddba5c29c041f5992fdaf4a62070569b9619b76e2a274b
+  milestone: unassigned
+  status: todo
+- id: job:regular/notify_tag_change
+  kind: job
+  source:
+    path: app/jobs/regular/notify_tag_change.rb
+    sha256: 4965d69b4ea307744ffd56457eda9976fe1ea99bd269f6632ef81647c2f17821
+  milestone: unassigned
+  status: todo
+- id: job:regular/notify_users_added_to_group
+  kind: job
+  source:
+    path: app/jobs/regular/notify_users_added_to_group.rb
+    sha256: 220fb7323e08ac766c54aa2cc960c033304c7dc3a52edefa5de367924e6c6814
+  milestone: unassigned
+  status: todo
+- id: job:regular/open_topic
+  kind: job
+  source:
+    path: app/jobs/regular/open_topic.rb
+    sha256: 187aa0dcd9c532c7735a3e10179a1621c2c4d947b076d6ec51634bf4a4ccb890
+  milestone: unassigned
+  status: todo
+- id: job:regular/post_alert
+  kind: job
+  source:
+    path: app/jobs/regular/post_alert.rb
+    sha256: 50e1f698f238b672a12312f979db9e926341e4a39ee6b664439a8af66f8d303b
+  milestone: unassigned
+  status: todo
+- id: job:regular/post_update_topic_tracking_state
+  kind: job
+  source:
+    path: app/jobs/regular/post_update_topic_tracking_state.rb
+    sha256: b00ccf01aa48f2d18c41199aceae129097629e728b72fab14c6f21aed5ff1db1
+  milestone: unassigned
+  status: todo
+- id: job:regular/prepare_nested_reply_stats
+  kind: job
+  source:
+    path: app/jobs/regular/prepare_nested_reply_stats.rb
+    sha256: 171d4ddbb4e6c24bf48d7f9dcbc6cba238391d89f4f108d40c1709cabdf9abdc
+  milestone: unassigned
+  status: todo
+- id: job:regular/process_bulk_invite_emails
+  kind: job
+  source:
+    path: app/jobs/regular/process_bulk_invite_emails.rb
+    sha256: e74c13a679d814b0f83b083a18d81d7ed66236f502ef313b159eefc1f9a69a6b
+  milestone: unassigned
+  status: todo
+- id: job:regular/process_email
+  kind: job
+  source:
+    path: app/jobs/regular/process_email.rb
+    sha256: 5adafe3790e9358b1d15198db6c72c6e2375adaa96b78e7f043a329fb5e4d3a6
+  milestone: unassigned
+  status: todo
+- id: job:regular/process_localized_cooked
+  kind: job
+  source:
+    path: app/jobs/regular/process_localized_cooked.rb
+    sha256: 46b94063d46eb787d83b28d6984ab5a42e58fab32171707312e6a8bccf239a90
+  milestone: unassigned
+  status: todo
+- id: job:regular/process_post
+  kind: job
+  source:
+    path: app/jobs/regular/process_post.rb
+    sha256: 497773b42572f97577570a95fbc629c1cdfd039300c08d364335e0d768958054
+  milestone: unassigned
+  status: todo
+- id: job:regular/process_sns_notification
+  kind: job
+  source:
+    path: app/jobs/regular/process_sns_notification.rb
+    sha256: 227f8d7e279e5d11924afb00983ec50a047c9e719932776ab9d3197dd5bacbcb
+  milestone: unassigned
+  status: todo
+- id: job:regular/publish_group_membership_updates
+  kind: job
+  source:
+    path: app/jobs/regular/publish_group_membership_updates.rb
+    sha256: 4b0beaadf29eb31b0b78fce9a6aa10f59da72e78d28855a5a5ff454bf8eeffb0
+  milestone: unassigned
+  status: todo
+- id: job:regular/publish_topic_to_category
+  kind: job
+  source:
+    path: app/jobs/regular/publish_topic_to_category.rb
+    sha256: 9d3981a4a66f25f2dbcacff0c4a7e55ef8b8f1baaec63a31ddfb5e19b405df63
+  milestone: unassigned
+  status: todo
+- id: job:regular/pull_hotlinked_images
+  kind: job
+  source:
+    path: app/jobs/regular/pull_hotlinked_images.rb
+    sha256: 7b6d297a9a7bc029c5468531b1cb5e6c9fce170a4467e28382785e5585a8e70e
+  milestone: unassigned
+  status: todo
+- id: job:regular/pull_user_profile_hotlinked_images
+  kind: job
+  source:
+    path: app/jobs/regular/pull_user_profile_hotlinked_images.rb
+    sha256: c414e4fb06e91a255936fa05c5d8ea3a678121fb9bd2039f8e7db42a97041dd8
+  milestone: unassigned
+  status: todo
+- id: job:regular/push_notification
+  kind: job
+  source:
+    path: app/jobs/regular/push_notification.rb
+    sha256: 60f4a1dfd9dae2dfcd13ffb41f00e7233b5e253a52945176fa91dc99cc2d94d3
+  milestone: unassigned
+  status: todo
+- id: job:regular/rebake_custom_emoji_posts
+  kind: job
+  source:
+    path: app/jobs/regular/rebake_custom_emoji_posts.rb
+    sha256: c89f97ac6ee017e26ad4dca8b498d8748559ac7324558292f2b2394b17d4ed6d
+  milestone: unassigned
+  status: todo
+- id: job:regular/rebake_posts_for_upload
+  kind: job
+  source:
+    path: app/jobs/regular/rebake_posts_for_upload.rb
+    sha256: 07968722082471eed89d00ccbf020b3eccdb395b8f6dea4b75ca874ecba1e522
+  milestone: unassigned
+  status: todo
+- id: job:regular/rebake_quoted_posts_for_user
+  kind: job
+  source:
+    path: app/jobs/regular/rebake_quoted_posts_for_user.rb
+    sha256: 287f1f4a783a7e16c6af56e2b0ade43e4683562143b980564f6d7ae55f122824
+  milestone: unassigned
+  status: todo
+- id: job:regular/refresh_latest_new_feature
+  kind: job
+  source:
+    path: app/jobs/regular/refresh_latest_new_feature.rb
+    sha256: bf19dbc0ec4974d013ac0a80a6905d87f38b72af958188f5ea233cc42220c9dc
+  milestone: unassigned
+  status: todo
+- id: job:regular/refresh_users_reviewable_counts
+  kind: job
+  source:
+    path: app/jobs/regular/refresh_users_reviewable_counts.rb
+    sha256: d8e3ef0db6cfee73d916ad9c1b7f9072c190bd4c10ccb38f585562994532f290
+  milestone: unassigned
+  status: todo
+- id: job:regular/remap_category_hashtag
+  kind: job
+  source:
+    path: app/jobs/regular/remap_category_hashtag.rb
+    sha256: 26cdae0113d5375e080f16c79623d7ffb4a6a3ccf1c61da96a1ad191e8f6a0ec
+  milestone: unassigned
+  status: todo
+- id: job:regular/remap_hashtag
+  kind: job
+  source:
+    path: app/jobs/regular/remap_hashtag.rb
+    sha256: f389e7147c393cab93101fd51640b5ba1e8505acf3c2ea13104cf0331554178b
+  milestone: unassigned
+  status: todo
+- id: job:regular/remove_banner
+  kind: job
+  source:
+    path: app/jobs/regular/remove_banner.rb
+    sha256: 079b2400f7446955742873175f9eafac3f78016d6193c61d2db54be5204d7c96
+  milestone: unassigned
+  status: todo
+- id: job:regular/retrieve_topic
+  kind: job
+  source:
+    path: app/jobs/regular/retrieve_topic.rb
+    sha256: 817e0e06619fbc49484e88b593635ecb341d621a76a0bca0bbc0f604204a902f
+  milestone: unassigned
+  status: todo
+- id: job:regular/run_heartbeat
+  kind: job
+  source:
+    path: app/jobs/regular/run_heartbeat.rb
+    sha256: 7f99558e9c9d4fea8dc202a9e3e09459ecbb9fc22317992e8dc05229d48f607e
+  milestone: unassigned
+  status: todo
+- id: job:regular/run_problem_check
+  kind: job
+  source:
+    path: app/jobs/regular/run_problem_check.rb
+    sha256: 0a4a2b9664fc2b321c7f365d506684e4d992d550b14776311c94f7690063b87b
+  milestone: unassigned
+  status: todo
+- id: job:regular/send_email_login_code
+  kind: job
+  source:
+    path: app/jobs/regular/send_email_login_code.rb
+    sha256: c44b87b3eb76d14f42f0ca76c79631a41250189669d66d2246621237ed023401
+  milestone: unassigned
+  status: todo
+- id: job:regular/send_push_notification
+  kind: job
+  source:
+    path: app/jobs/regular/send_push_notification.rb
+    sha256: 81d7981fa18edeee72355a84d2f942b793f10b8abadc6bb861108fa1f790e891
+  milestone: unassigned
+  status: todo
+- id: job:regular/send_session_confirmation_code
+  kind: job
+  source:
+    path: app/jobs/regular/send_session_confirmation_code.rb
+    sha256: f1043c7ce1ccb54f0c08a53a7a145a88a733e98bbfcfc2c080142d2c869fa085
+  milestone: unassigned
+  status: todo
+- id: job:regular/send_system_message
+  kind: job
+  source:
+    path: app/jobs/regular/send_system_message.rb
+    sha256: 83c95649f62c06b1c98c4ec8b8c1526f354a44f5d2d903eabe3ac516b1f307f4
+  milestone: unassigned
+  status: todo
+- id: job:regular/site_setting_update_default_categories
+  kind: job
+  source:
+    path: app/jobs/regular/site_setting_update_default_categories.rb
+    sha256: 7e2c364b8462ae521af884e682af55348e47aa348d76f76c720282dd71ec358c
+  milestone: unassigned
+  status: todo
+- id: job:regular/site_setting_update_default_tags
+  kind: job
+  source:
+    path: app/jobs/regular/site_setting_update_default_tags.rb
+    sha256: 7ccedd9f5412e843b9df33628db9fa6e77bb2cbd93e85d31c52eca79185c52af
+  milestone: unassigned
+  status: todo
+- id: job:regular/suspicious_login
+  kind: job
+  source:
+    path: app/jobs/regular/suspicious_login.rb
+    sha256: 7b72d8e1e9621a2870370ee615a28883a5792b70ab37d481e967bdea3ab35635
+  milestone: unassigned
+  status: todo
+- id: job:regular/sync_access_control_for_uploads
+  kind: job
+  source:
+    path: app/jobs/regular/sync_access_control_for_uploads.rb
+    sha256: 1c3ed388cfca61dc1b107f581e2016c83dc48c6045f2900aa813a227c0bc8d1a
+  milestone: unassigned
+  status: todo
+- id: job:regular/sync_topic_user_bookmarked
+  kind: job
+  source:
+    path: app/jobs/regular/sync_topic_user_bookmarked.rb
+    sha256: 235488666fbc3fdd407b394b6b021063d3435b3b11e192a7665cc7a7aea34514
+  milestone: unassigned
+  status: todo
+- id: job:regular/toggle_topic_closed
+  kind: job
+  source:
+    path: app/jobs/regular/toggle_topic_closed.rb
+    sha256: f70da376a092a18e69540546143e49a759eb074702d806639a57869e1960ede5
+  milestone: unassigned
+  status: todo
+- id: job:regular/topic_action_converter
+  kind: job
+  source:
+    path: app/jobs/regular/topic_action_converter.rb
+    sha256: ea9713bd047bb3c7fe8b675cdf9c63b024da76543048d42eb105fb13ac9a98eb
+  milestone: unassigned
+  status: todo
+- id: job:regular/topic_timer_base
+  kind: job
+  source:
+    path: app/jobs/regular/topic_timer_base.rb
+    sha256: 7e38fd0e43833c55fc4aa787eec33667bcd31fb1dcd2b419ab821028bfe3b3da
+  milestone: unassigned
+  status: todo
+- id: job:regular/truncate_user_flag_stats
+  kind: job
+  source:
+    path: app/jobs/regular/truncate_user_flag_stats.rb
+    sha256: 6d851ba58feb182d6152463e594f65787e1a66af7615cf9f04ef1ce40960b648
+  milestone: unassigned
+  status: todo
+- id: job:regular/unpin_topic
+  kind: job
+  source:
+    path: app/jobs/regular/unpin_topic.rb
+    sha256: 24b23b96317d5f682c5a31945f0b566c90b7f7e807eb217fa9bc6ab4782fa487
+  milestone: unassigned
+  status: todo
+- id: job:regular/update_category_upload_security
+  kind: job
+  source:
+    path: app/jobs/regular/update_category_upload_security.rb
+    sha256: 6aba3294c590c1e4e3c0d8e74d6ab0bbc0c3e8e81f488305065c675ed1464613
+  milestone: unassigned
+  status: todo
+- id: job:regular/update_gravatar
+  kind: job
+  source:
+    path: app/jobs/regular/update_gravatar.rb
+    sha256: b5a0e3d0334addf5e93dea8eb120c2c3d81790b2664d6f82fdcbd808e03a0b8b
+  milestone: unassigned
+  status: todo
+- id: job:regular/update_group_mentions
+  kind: job
+  source:
+    path: app/jobs/regular/update_group_mentions.rb
+    sha256: a80f15e77d98196062f61a3b82390ed5aa32ae2ceba1c8e1dbea60da8549d9e2
+  milestone: unassigned
+  status: todo
+- id: job:regular/update_hotlinked_raw
+  kind: job
+  source:
+    path: app/jobs/regular/update_hotlinked_raw.rb
+    sha256: fe51fb46f34f12fed071c830895c23c2a5e9b1826c39f287956bf1b34089aa2c
+  milestone: unassigned
+  status: todo
+- id: job:regular/update_post_uploads_secure_status
+  kind: job
+  source:
+    path: app/jobs/regular/update_post_uploads_secure_status.rb
+    sha256: d6a84e089a4971fc4198db40a04dcf7f7dd8f267152b2f472928d3f8f396634f
+  milestone: unassigned
+  status: todo
+- id: job:regular/update_top_redirection
+  kind: job
+  source:
+    path: app/jobs/regular/update_top_redirection.rb
+    sha256: 90e5c1a888616d9af30d664c4550c105b07b671f9e11874235ffd8040927fcc5
+  milestone: unassigned
+  status: todo
+- id: job:regular/update_topic_upload_security
+  kind: job
+  source:
+    path: app/jobs/regular/update_topic_upload_security.rb
+    sha256: 50cfca3639ee4391e94e6cd0b0acaaa94e4c65f763afaae71670eefd1d3991bf
+  milestone: unassigned
+  status: todo
+- id: job:regular/update_username
+  kind: job
+  source:
+    path: app/jobs/regular/update_username.rb
+    sha256: b86efc95af2d4eea3d0582f01f77e1ebd6d58180875c2cb3599798837ea470b7
+  milestone: unassigned
+  status: todo
+- id: job:regular/user_email
+  kind: job
+  source:
+    path: app/jobs/regular/user_email.rb
+    sha256: 01c807892466c6cdb2e53eea5d01992a7fc42ad5fe4ee12ce77bbb29de383ca2
+  milestone: unassigned
+  status: todo
+- id: job:regular/user_suspension_expired
+  kind: job
+  source:
+    path: app/jobs/regular/user_suspension_expired.rb
+    sha256: 90b2f3410319bac511a5c77a771d4462faa1bb2c8fc86f0c88dbf1b5a3da6d18
+  milestone: unassigned
+  status: todo

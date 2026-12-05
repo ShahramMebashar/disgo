@@ -1,0 +1,8 @@
+required:
+  title:
+    default: "Discourse"
+    client: true
+  site_description:
+    default: ""
+basic:
+  login_required: false

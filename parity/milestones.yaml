@@ -1,0 +1,66 @@
+- id: M0a
+  title: Skeleton and oracle
+  state: open
+  plan: docs/superpowers/plans/2026-12-05-m0a-skeleton-oracle.md
+  tag: v0.1
+  rules:
+    - kind: route
+      match: GET /srv/status
+    - kind: action
+      match: forums#status
+- id: M0b
+  title: Data, browser and runtime
+  state: future
+  tag: v0.2
+- id: M1
+  title: Anonymous read-only forum
+  state: future
+  tag: v0.3
+- id: M2
+  title: Accounts and sessions
+  state: future
+  tag: v0.4
+- id: M3
+  title: Posting
+  state: future
+  tag: v0.5
+- id: M4
+  title: Real-time and notifications
+  state: future
+  tag: v0.6
+- id: M5
+  title: Trust and moderation
+  state: future
+  tag: v0.7
+- id: M6
+  title: Discovery and social
+  state: future
+  tag: v0.8
+- id: M7
+  title: Admin
+  state: future
+  tag: v0.9
+- id: M8
+  title: Themes
+  state: future
+  tag: v0.10
+- id: M9
+  title: Default-on plugins I
+  state: future
+  tag: v0.11
+- id: M10
+  title: Chat
+  state: future
+  tag: v0.12
+- id: M11
+  title: Disgo 1.0
+  state: future
+  tag: v1.0.0
+- id: M12
+  title: Remaining bundled plugins
+  state: future
+  tag: v1.1
+- id: M13
+  title: Own frontend
+  state: future
+  tag: v1.2

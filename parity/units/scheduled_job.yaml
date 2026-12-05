@@ -1,0 +1,763 @@
+- id: scheduled_job:scheduled/about_stats
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/about_stats.rb
+    sha256: a1a6c78fea8f3458d5650480a5bcfda0febd41851e9a10a5f658f7a59b2cd6b9
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/activation_reminder_emails
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/activation_reminder_emails.rb
+    sha256: 67661566a180997d2ca82902c3dacfce78932c162c88d8d98d48bf349d7d56f5
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/aggregate_web_hooks_events
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/aggregate_web_hooks_events.rb
+    sha256: a562521d1e0784c8abc262b103c7a7311ad61c35de22771e02e9877ae139125b
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/auto_queue_handler
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/auto_queue_handler.rb
+    sha256: c483862829c8b133fc7f04e96889360cbef6cdd6966066fdb2422ae35ea024d8
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/backfill_dominant_colors
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/backfill_dominant_colors.rb
+    sha256: 895aa85fb332f507094fe072c166e4244d69d43a3473dc0a6f1ca8cb2b832482
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/backfill_nested_reply_stats
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/backfill_nested_reply_stats.rb
+    sha256: 1c6a4ccff5a5d53043c2420a3fa96407d216bb19d852aeb2dd9faea9a1a6b90e
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/badge_grant
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/badge_grant.rb
+    sha256: 1b9c329735d59376873e13c6c9156695662cd697212e5813ef62a6b3779e5632
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/bookmark_reminder_notifications
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/bookmark_reminder_notifications.rb
+    sha256: dc7116bbea8b2db873f5d3243aa5c8161cf91e6012f4f959e9641193f0d34835
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/calculate_scores
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/calculate_scores.rb
+    sha256: bee35a7b13cad51ff657d646089ad2e687f6e9a5fb623faf12a7c9af8575296a
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/call_discourse_hub
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/call_discourse_hub.rb
+    sha256: 2a3af745df4ecbb537a8b6d0396296668e701fa0279c20512aa0e66ebd705683
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/category_stats
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/category_stats.rb
+    sha256: f1736f7306c872ea81077930f7f69b47d66e8def5ae1aa3fca71308510064df0
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/check_new_features
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/check_new_features.rb
+    sha256: b40d89cafafd6017c501b30bcc0561d97ef9d2e5d55b4877ed39dba90e77208c
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/check_out_of_date_themes
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/check_out_of_date_themes.rb
+    sha256: 055c75968ddfc9c3d546f41e74198c3227fac9efa2ea0109e8ee29185b7d056d
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/check_translation_overrides
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/check_translation_overrides.rb
+    sha256: 2421109678bb3f37bbf90f972ed7295a5b7846ddf61f366be20d204fb1f868ae
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/check_upcoming_changes
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/check_upcoming_changes.rb
+    sha256: 048bcb8b2e6693d99f9c9df82958dbe072cf9bbe65b5fd9b3c0b434cc383d903
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_dismissed_topic_users
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_dismissed_topic_users.rb
+    sha256: 16b2fc0e1ff782058d002eb214fca63344ce922dd0176ed5f5056c8006639463
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_api_keys_max_life
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_api_keys_max_life.rb
+    sha256: 168339373cc27372f55172083eb62bb4488b6656fed2ac337c7a696a24f50592
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_appearance_change_drafts
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_appearance_change_drafts.rb
+    sha256: 2ff3faae348e3c3a060b7d39c02b47b7fc26160892191bbe2df34906e8995dc3
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_associated_accounts
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_associated_accounts.rb
+    sha256: eb4fe9a5c5c68baf324036223317af026ab68e12d4ca30431f5d5afadb06d0e8
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_associated_groups
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_associated_groups.rb
+    sha256: 4ec40657a0f41b12d212911976ad39caec3e2358290e5786740ab7e6a1b73c21
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_bookmarks
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_bookmarks.rb
+    sha256: 0f84193bb62cef2cac8b9532bfbf35c045e491ea87cdda24b136c738d75482bb
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_browser_pageview_events
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_browser_pageview_events.rb
+    sha256: 4ee69bbfdd53f265e53608f7b2b2942baac99d20233195a566eb8711176c8059
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_crawler_stats
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_crawler_stats.rb
+    sha256: 85594aa4e72c0cf35f4ed86f6f85b5a577af1be702fa1bda6f2d5a314d92454f
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_drafts
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_drafts.rb
+    sha256: e8c5bd4f2e41bc0aa0e0de81cdccc2146ae25641bc2a54b1dafc8655167940d7
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_email_change_requests
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_email_change_requests.rb
+    sha256: f7a941e78195453fab54f842de66f77342d2e2ad2f5c4927dc7fc936ff7476f6
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_email_login_codes
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_email_login_codes.rb
+    sha256: b3d40766a25eb88efe4b74355a61890d772587f7b313bfc3f8f6d76f908e804d
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_email_logs
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_email_logs.rb
+    sha256: 4fcec956940dfc596b3e716d0a334eda31afd3cf50de549e6b874bac83ba3af3
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_email_tokens
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_email_tokens.rb
+    sha256: ae989f9a79db3016935f1ce4a5ccc3cae3c5a2721d476389c11529cfec0298fd
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_exports
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_exports.rb
+    sha256: 4de3929da2228485b24a2de830f6d15f00e48f553a341ecbe2c35ebf360e0df7
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_inactive_users
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_inactive_users.rb
+    sha256: bf29234d03d0397922beea840f55e4b123936bb3698e53483c52be30e8b5b44f
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_mcp_records
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_mcp_records.rb
+    sha256: fc3aedc7b2aec69f6f2ddb6bb335d5f73d6682517b2ee1e414edeedac91d1ebe
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_post_reply_keys
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_post_reply_keys.rb
+    sha256: 75ba3cc9f60944308147fd9c355cb916d93711142cd89c68c0b27392f6b417c5
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_search_logs
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_search_logs.rb
+    sha256: 6afcb38b5a14ceb207c529eb97b4df1b62b77372e841b005f605ab17ac801d7b
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_stylesheet_cache
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_stylesheet_cache.rb
+    sha256: 82fa199fb38a288b11203187d4bfd49d4af8be346e453ee26039b4b7478e3c48
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_tags
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_tags.rb
+    sha256: 9d7821998725fb78a911f15fe7b08569fedaa6826ef2ad584a8d854e064a94df
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_unmatched_emails
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_unmatched_emails.rb
+    sha256: bbbac57648dcbeb02a3d2c2322f10db87d8340c6a2bd709c78e0b0e2f609710f
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_unmatched_ips
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_unmatched_ips.rb
+    sha256: f5df258abb51bc64ec03a4a8791cff85c137b6fc1077f486c123947e68566c16
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_unsubscribe_keys
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_unsubscribe_keys.rb
+    sha256: 6ad54deeda2af875d2e0b125f620d972738415a1a18d4901a1e01e925d1e8f10
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_unused_api_keys
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_unused_api_keys.rb
+    sha256: a3ee6bf1e7ca2c42c99f303c286528b33703ad927d297eddc466a4580a4c4923
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_unused_registered_user_api_key_clients
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_unused_registered_user_api_key_clients.rb
+    sha256: 0e5b8f7d2a235c5383a8c3cd02781206da1c76c95c34e64b94964480b4a76d73
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_unused_staged_users
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_unused_staged_users.rb
+    sha256: dbcbf5f0442aec5ee74eb7aa8de282b2359ef2113d3b2b6930d8215106472480
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_unused_user_api_keys
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_unused_user_api_keys.rb
+    sha256: b625bad27699cbc3436621fa8fd1dc3e2017ead60178950f27c9c05bf4f74726
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_uploads
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_uploads.rb
+    sha256: 746bf441a1e44db4f16289eb3a95ead2b2837a6486a226b5b48142e527d37e48
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_user_api_keys_max_life
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_user_api_keys_max_life.rb
+    sha256: 246aeb4f5835d1872df7296eff2d8963e2ac692e1abdeaf3fe5d6b75eb5dd03c
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clean_up_user_auth_tokens
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clean_up_user_auth_tokens.rb
+    sha256: a16b9717308ce3d871f8671afe0b3297205e6087a648698a3ac50ebca0228d12
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/cleanup_problem_check_trackers
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/cleanup_problem_check_trackers.rb
+    sha256: ce9c9bd0eead8d337415e206077ec1c7fcbdbebeb16cb9b0a36d5d56360c69eb
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/cleanup_redelivering_web_hook_events
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/cleanup_redelivering_web_hook_events.rb
+    sha256: 15c9da58ecba746146a9242a5d8e292a1e387e0124892e489f4d658766be9c57
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/clear_expired_impersonations
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/clear_expired_impersonations.rb
+    sha256: a5ffdb9089537e23a437415ddf797bd920b4be2b341c18af91db26fd2256120e
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/create_missing_avatars
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/create_missing_avatars.rb
+    sha256: e46dafffbb37859ce8c96cbd7a3c3956ee66795a2114531642f20ea8695c36ac
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/create_recent_post_search_indexes
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/create_recent_post_search_indexes.rb
+    sha256: 1df48d48d3f644327330beceb2b592fe2a28da091462d046fdebf3253b79cb1f
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/delete_rejected_emails
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/delete_rejected_emails.rb
+    sha256: 75e213b88a6021e2dfb23004ae32eacadcb7d00eb8ab92ee09c725c5c680101b
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/destroy_old_deletion_stubs
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/destroy_old_deletion_stubs.rb
+    sha256: 35f23bae4abd5896e437927ae5635e3fa5d1aef5fb623a05eb004d09918893cf
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/destroy_old_hidden_posts
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/destroy_old_hidden_posts.rb
+    sha256: a0977bb27560b18eca3ca2387185c9b65c86ac3c61f95d4e00f4883387fed49d
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/detect_crawler_pageviews
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/detect_crawler_pageviews.rb
+    sha256: 2ebbdf9fad4c473cdd432b5bcc90768681419e18e0fabf1f567b118834134fa3
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/directory_refresh
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/directory_refresh.rb
+    sha256: 3bfb7dd4aa81d2744c4d8f07f3cd3c1b71dcdabb5e14084a8df44eaae33d163e
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/drop_backup_schema
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/drop_backup_schema.rb
+    sha256: 040113e9b25ae67f9886b24fc85935834cec90c5fd976e1c7ba5433b5e900e02
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/enqueue_digest_emails
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/enqueue_digest_emails.rb
+    sha256: 54f41c7096201715cffaa0291d13f15befe0cd270f4452ec3065a3334577b116
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/enqueue_onceoffs
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/enqueue_onceoffs.rb
+    sha256: 6c6e3cffc83ae058d2d204da7fe7c3184438f68ff3d84edbb8c8dca493cc657e
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/enqueue_suspect_users
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/enqueue_suspect_users.rb
+    sha256: 0b328acb34ea8a645265935fdf0dea88dd3328693c9e561b5462611b69d132de
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/ensure_badges_consistency
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/ensure_badges_consistency.rb
+    sha256: fbfa628c5fcbc48b15b365d86b45be64930b9fc3be1ce137da2a20760af91693
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/ensure_db_consistency
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/ensure_db_consistency.rb
+    sha256: 239c53c9b64f5dcd6c0d2161bda6a7e1dd72782fd6021510b74ebcb0a328b84b
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/ensure_s3_uploads_existence
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/ensure_s3_uploads_existence.rb
+    sha256: 4d5805bb42ab739e9cacc32e549cc54411f1e6be5100d535809eabf6ad7de4eb
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/fix_user_usernames_and_groups_names_clash
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/fix_user_usernames_and_groups_names_clash.rb
+    sha256: 89f1c99f374321fed1cd194a36ddaf36192a036d883a2e1f77b0ac331854b010
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/flush_browser_pageview_events
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/flush_browser_pageview_events.rb
+    sha256: c80d569c6b1194be7b07c4ea36a5f2a5eca8fb1fa617e76744e1f5e83b813499
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/grant_anniversary_badges
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/grant_anniversary_badges.rb
+    sha256: ffc6320feaefe419a10eaf5c8d05a676bbcffeb4b6bb740c7de8059d16c385f0
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/grant_new_user_of_the_month_badges
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/grant_new_user_of_the_month_badges.rb
+    sha256: c10ebb1bde951d490edfc7e3944dd7c22bfd1ea74f4a921adce3f1e02ab63054
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/heartbeat
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/heartbeat.rb
+    sha256: 766ccd3a436ee4ea9286af944057da84fe4a40c231654b4f165077856fd8d9ba
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/ignored_users_summary
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/ignored_users_summary.rb
+    sha256: 14a8ec133af7c0435e869587e9d5d05b034db6d90185ce6390ca0a16adac7e3d
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/invalidate_inactive_admins
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/invalidate_inactive_admins.rb
+    sha256: 78dd99e8a800f2adb5da7d04c656fc08ffa90bdbbfe99a7bc06c35da4535f9b4
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/maintain_browser_pageview_rollups
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/maintain_browser_pageview_rollups.rb
+    sha256: 570102d95c74b951e5754645a4ab9736c1f4dd3a50938a349e2ab8a4a48d3e69
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/maintain_category_activity_daily_rollups
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/maintain_category_activity_daily_rollups.rb
+    sha256: f1cb86e1ece3c486ff0d54008772e3ca322c4a015368d6f9a96dd6e3e7407119
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/maintain_user_visit_daily_rollups
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/maintain_user_visit_daily_rollups.rb
+    sha256: a7c75f8cf1f758a8eb653a55b04c223d09f81e329f89c2c2b9c70f52db0b0bc1
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/migrate_upload_scheme
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/migrate_upload_scheme.rb
+    sha256: 869929b2b98dc97a28e320859c2375e1c2e2bd011217f48eda692889c50ce135
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/notify_admins_of_available_upcoming_changes
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/notify_admins_of_available_upcoming_changes.rb
+    sha256: e0615ad1573fde4f15ae82ebdec3122e0cffaaf2a72664642c7a0e3a2f8fc29e
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/notify_admins_of_problems
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/notify_admins_of_problems.rb
+    sha256: af60e926c4881cd0bf914eef85525de21050e6ccee4de87afc6c6f8fc961b0db
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/old_keys_reminder
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/old_keys_reminder.rb
+    sha256: 9e894e53584b1e9f2a8e3561e7ca902eb0b5819c872d49c5e6f30286fc3aa201
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/pending_queued_posts_reminder
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/pending_queued_posts_reminder.rb
+    sha256: 358469a684e20fb697f5a88903239ca183d658facc2fbd27d92086f2ad3a09b5
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/pending_reviewables_reminder
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/pending_reviewables_reminder.rb
+    sha256: 9b26d2f361a3d508dcc7bf9e308b199b12d2bf860be4d7faee84eb7ffdddbb00
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/pending_users_reminder
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/pending_users_reminder.rb
+    sha256: 18d42f645483fe891eca000a8e1367ed7f61f4344398ee443a2da7de519bd2f4
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/periodical_updates
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/periodical_updates.rb
+    sha256: ab65ab4514d1e884580c0778cf1f7d9be807ca1f450b832d227174dcdeed01fc
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/poll_mailbox
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/poll_mailbox.rb
+    sha256: 7d91aea09bf366fa786607accb9c7821087048ae48b395e3f1298f8f9550aa23
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/presence_channel_auto_leave
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/presence_channel_auto_leave.rb
+    sha256: 8b214f6b3dbbb2d93871a61a4d42a23d65ab6f1da06648b1f5adb001126f4fb6
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/process_badge_backlog
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/process_badge_backlog.rb
+    sha256: 23a3aef4bffe056047211f866a55498b57a66a9e8a4b4c941705ba94e0b3d389
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/process_shelved_notifications
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/process_shelved_notifications.rb
+    sha256: e8a3d11e821a0d9d7c5f33ff62e1f386bbeca50160551f8e484e59977e5826ad
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/process_user_notification_schedules
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/process_user_notification_schedules.rb
+    sha256: da93fd63e5e46629dabb4aace1aee580188246d3c0fcfd6a8e67b76e20fa1f53
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/purge_deleted_uploads
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/purge_deleted_uploads.rb
+    sha256: 9bd9c7b862c04c8b6ae1fa3ff983e3b38eab4cc32ae244f8ebd77db12d5b2799
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/purge_expired_ignored_users
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/purge_expired_ignored_users.rb
+    sha256: 66ff089a7f9541f34388033cacdefd3e1e38a7f90ec9c3bfe3dfd6bf44ad2f0f
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/purge_old_mini_scheduler_stat
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/purge_old_mini_scheduler_stat.rb
+    sha256: 56d7cfe2e5b7128d753cdbb2f2e61a7c426961e185adf4fc8be4934a8912def5
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/purge_old_notifications
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/purge_old_notifications.rb
+    sha256: 54c6680073d66de3bdb060bfd371ded2c95cb7ba6913dc4a5a80431a64c53021
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/purge_old_web_hook_events
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/purge_old_web_hook_events.rb
+    sha256: 0beda6b040810cf0a8e0c19fba784f083bb184995bf3259991149b53f3f963c9
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/purge_old_web_hook_events_daily_aggregate
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/purge_old_web_hook_events_daily_aggregate.rb
+    sha256: 927567d6a90ab2fa3e36daedb502ac0672c68aab4bec582653e6ba3239888a56
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/purge_unactivated
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/purge_unactivated.rb
+    sha256: 7cd21788f2b6ffdb08ae4dd35aa09f3fd0ae76da05b9d7b0f04be978fb387ae1
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/rebuild_category_activity_daily_rollups
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/rebuild_category_activity_daily_rollups.rb
+    sha256: e36b42dea1813fe7370de3591ca9ace640cfa2fcbe22a60e4799a0a41a5c5cec
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/recalculate_nested_hot_scores
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/recalculate_nested_hot_scores.rb
+    sha256: 12a8663e55c0e9d8428204af558944980d5ead91da6b6e3eda0e70dd65c4ac87
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/redeliver_web_hook_events
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/redeliver_web_hook_events.rb
+    sha256: e7f4f74aa29063d90fe80cb708771524472f71dc3165c0bd91948b17d26dfc7d
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/regenerate_sitemaps
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/regenerate_sitemaps.rb
+    sha256: 19b6af897a957e5a75859b4b9582fd588347b97ab1f72daacc88e07854ed78ac
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/reindex_search
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/reindex_search.rb
+    sha256: 32236759c15a8c14be0f6dea1a8318a8beacc3fac70861a5225a06c88ef89011
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/reviewable_priorities
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/reviewable_priorities.rb
+    sha256: d1e3a14b67825403537c441f283c34dfe95da90e59f253531111c560510e1a9a
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/run_problem_checks
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/run_problem_checks.rb
+    sha256: 30ddc381d8cdbb2c7728673fba38188b4f6031ae7ded0927cc90fc34098e5de4
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/schedule_backup
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/schedule_backup.rb
+    sha256: 456ffda9aef156b961b15491748f009511d094180786f102f6d23e806452afa3
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/tl3_promotions
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/tl3_promotions.rb
+    sha256: 9d3a7b380bce811c722b6e3091369ef0394a4d265f560b700c9664a95b7aad53
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/top_refresh_older
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/top_refresh_older.rb
+    sha256: fa15b6dff4549ad5ce7b1520d8827707fc9777aabc713a7010640cc5c392f36e
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/top_refresh_today
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/top_refresh_today.rb
+    sha256: bf0edeb067cdd358551eae8f8daf5e16576f77258b5636838abf85996ffe82b5
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/topic_timer_enqueuer
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/topic_timer_enqueuer.rb
+    sha256: 59863f148aed48a7b602035ccffb0d2cd7e21c66cb0e5383b96eb75fa700ea8f
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/unsilence_users
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/unsilence_users.rb
+    sha256: a8756a423b7a3412a9f17ac085c730f3fc3855ae65916e427a0f9ed55457ed76
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/update_animated_uploads
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/update_animated_uploads.rb
+    sha256: 41922d6afcec90c6c07ffa28c7f3f8d20cd6949286c5bc5a6940fe5424583cda
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/update_heat_settings
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/update_heat_settings.rb
+    sha256: e8be3d54abefbf0da7926b145aa0620f788572581abe55debfeea4ee5716717f
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/update_topic_hot_scores
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/update_topic_hot_scores.rb
+    sha256: 2099d1b873bd18dbefb11e72f6e39076742e8d96a1488b1275b7a75407eb2050
+  milestone: unassigned
+  status: todo
+- id: scheduled_job:scheduled/warm_dashboard_reports
+  kind: scheduled_job
+  source:
+    path: app/jobs/scheduled/warm_dashboard_reports.rb
+    sha256: f810d3cdd43fcf88a06ac11a0f37619c292effb4dfa2f23bf8e402c6e7cc1bb9
+  milestone: unassigned
+  status: todo

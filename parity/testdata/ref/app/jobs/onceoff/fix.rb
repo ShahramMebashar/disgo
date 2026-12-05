@@ -1,0 +1,2 @@
+class Fix
+end

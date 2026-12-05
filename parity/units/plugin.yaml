@@ -1,0 +1,329 @@
+- id: plugin:automation
+  kind: plugin
+  source:
+    path: plugins/automation/plugin.rb
+    sha256: d90201f7a2fefd39dbb8fd3a0994f1be7bbe674734f08415f4e700c86df5582a
+  milestone: unassigned
+  status: todo
+- id: plugin:blog
+  kind: plugin
+  source:
+    path: plugins/blog/plugin.rb
+    sha256: 4b1248205828b86a79d93c07d08d7c66e229ede23c57bc6389a6c330aa5e1f86
+  milestone: unassigned
+  status: todo
+- id: plugin:boards
+  kind: plugin
+  source:
+    path: plugins/boards/plugin.rb
+    sha256: e03aeb178ac879bd47a335e2554705cbd6311399fa381156c2bd276b39ff94eb
+  milestone: unassigned
+  status: todo
+- id: plugin:chat
+  kind: plugin
+  source:
+    path: plugins/chat/plugin.rb
+    sha256: 9df6596ffa96b218a023854745d47cb21ab46c8408b72cdf8f03aebc00e14cfc
+  milestone: unassigned
+  status: todo
+- id: plugin:checklist
+  kind: plugin
+  source:
+    path: plugins/checklist/plugin.rb
+    sha256: 03254be4bfbb819c3f3a7eec240bbbda8a5f64abdd09052bb215f1e21800e1ef
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-adplugin
+  kind: plugin
+  source:
+    path: plugins/discourse-adplugin/plugin.rb
+    sha256: ac1b91e84c7ef4a1756b397a60034bc72fe0dde184883175df25467c7ae602e1
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-affiliate
+  kind: plugin
+  source:
+    path: plugins/discourse-affiliate/plugin.rb
+    sha256: 6d301b8400cc6d8ea335052be61dd1ecba3c0aa3b5fb38b649f826cc35e5509c
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-ai
+  kind: plugin
+  source:
+    path: plugins/discourse-ai/plugin.rb
+    sha256: 0dd135f993ec4c874b5b2ea46e4b92d4a902e5b0fa72ae8c291daf65a96b8e25
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-apple-auth
+  kind: plugin
+  source:
+    path: plugins/discourse-apple-auth/plugin.rb
+    sha256: 16263842f831c31c407a2e5582f98201ab305177d29f1b72506308b013ff841a
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-assign
+  kind: plugin
+  source:
+    path: plugins/discourse-assign/plugin.rb
+    sha256: f17777e1d1dca10f45f414beae8dfef0a6f3b85869aad59ef576da79baf8bd4f
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-cakeday
+  kind: plugin
+  source:
+    path: plugins/discourse-cakeday/plugin.rb
+    sha256: ea30080c61198ebfe735935ae0067f43fad918be18b093bde44d3daf8deefe94
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-captcha
+  kind: plugin
+  source:
+    path: plugins/discourse-captcha/plugin.rb
+    sha256: b804b8fa88e453b3da187157b2a971904f84202c3051a62d6c76d0ace3fbd1e6
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-chat-integration
+  kind: plugin
+  source:
+    path: plugins/discourse-chat-integration/plugin.rb
+    sha256: 3e8f1d657e21e4f1756e233ce693c9fdeb41e7a26e1411b8b73b43e331887369
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-data-explorer
+  kind: plugin
+  source:
+    path: plugins/discourse-data-explorer/plugin.rb
+    sha256: 919ba6c357686b227ad25df7f0a1542e17321944413cb306275ffa921bb88fa7
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-details
+  kind: plugin
+  source:
+    path: plugins/discourse-details/plugin.rb
+    sha256: bf41d9933d7774d5ec0d736e9d8568a96bd49674a487fec76c48d76c4fe30f8a
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-events
+  kind: plugin
+  source:
+    path: plugins/discourse-events/plugin.rb
+    sha256: 31f242d7386a0159e933e895062e590f1a243ab00c9d90279bef6330605b8337
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-gamification
+  kind: plugin
+  source:
+    path: plugins/discourse-gamification/plugin.rb
+    sha256: d2e73f8f2f60144e957a4f3f6409d28b4d97afbf3039db28c0dbc2418bd344de
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-github
+  kind: plugin
+  source:
+    path: plugins/discourse-github/plugin.rb
+    sha256: 8e02f342690a9d7e5d123907cce922ef6dd8e0164cd7ed3fb0981f79d884c0f5
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-graphviz
+  kind: plugin
+  source:
+    path: plugins/discourse-graphviz/plugin.rb
+    sha256: 816bc70e2ef00ef7fd6e2c7182aca210c33a88970d75b8dd7c70623c09bc6afc
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-lazy-videos
+  kind: plugin
+  source:
+    path: plugins/discourse-lazy-videos/plugin.rb
+    sha256: b78906cf5e0fc02871bc150fe0a3c107c12c2b0c47405f8f64bfb2ff999643b0
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-local-dates
+  kind: plugin
+  source:
+    path: plugins/discourse-local-dates/plugin.rb
+    sha256: 4c7968b63d7b2089d21926aa7b18895410966c73c65fd0aad0beefc68459abb7
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-login-with-amazon
+  kind: plugin
+  source:
+    path: plugins/discourse-login-with-amazon/plugin.rb
+    sha256: 01778925d5590fcce9631f86db48d70578aee258f62c5b29bacdcdf1e50bf7db
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-lti
+  kind: plugin
+  source:
+    path: plugins/discourse-lti/plugin.rb
+    sha256: 4b193614789147a085b0bdc14332327140740ca8f02f4d5714b2618436acdcdf
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-math
+  kind: plugin
+  source:
+    path: plugins/discourse-math/plugin.rb
+    sha256: e6c432d2d8a2a743502659adb41f20f0d1be1098c40f8ec8e18b6b311a4847f6
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-microsoft-auth
+  kind: plugin
+  source:
+    path: plugins/discourse-microsoft-auth/plugin.rb
+    sha256: 6cea32828eb08626223a2a1c8b0fadd206a1ed6ceb919221ac360ee32540eeb8
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-narrative-bot
+  kind: plugin
+  source:
+    path: plugins/discourse-narrative-bot/plugin.rb
+    sha256: 3750757e3d31511b537ea7a481893425bd7c157a9eed2eabfbfb18771d00dae7
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-oauth2-basic
+  kind: plugin
+  source:
+    path: plugins/discourse-oauth2-basic/plugin.rb
+    sha256: ebc2cb6b9141ec451a597586dd928ebcc634561ab96f97c0127f0eff8ed6c5a0
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-openid-connect
+  kind: plugin
+  source:
+    path: plugins/discourse-openid-connect/plugin.rb
+    sha256: 60cb3580db185927d7c6d207a56b2a656633146c9d10be7a989cea508255c723
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-patreon
+  kind: plugin
+  source:
+    path: plugins/discourse-patreon/plugin.rb
+    sha256: 1e1365728c36b30f4b1916ef2a1f5a65e236021dc5dc72fa8272297456b35ad7
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-policy
+  kind: plugin
+  source:
+    path: plugins/discourse-policy/plugin.rb
+    sha256: e5c6b2f9d9082b339ae2088d9ec25bef371c94abf24f4ac3c7ba3eb217a21449
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-post-voting
+  kind: plugin
+  source:
+    path: plugins/discourse-post-voting/plugin.rb
+    sha256: aaf6762ac140ba3304be833957fe4262d59d429503dd01b1071d7582da1b8744
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-presence
+  kind: plugin
+  source:
+    path: plugins/discourse-presence/plugin.rb
+    sha256: 6b14364452b8156cf0f457164e2e6d8067949e1238083b49a6bcf82d17b41ae4
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-reactions
+  kind: plugin
+  source:
+    path: plugins/discourse-reactions/plugin.rb
+    sha256: b70f501d3f7b6a1bac92668267aaf506599f4256600ba99823c7ea2288f9593b
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-rewind
+  kind: plugin
+  source:
+    path: plugins/discourse-rewind/plugin.rb
+    sha256: 159ace614f803067d369bf60da29359a7dc85b1548e6a65c7c8f4d5adda31364
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-rss-polling
+  kind: plugin
+  source:
+    path: plugins/discourse-rss-polling/plugin.rb
+    sha256: a7c30354fde4de556b38eb5fd1b83619def9e3f217776c5a54a7f228c12b6c22
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-solved
+  kind: plugin
+  source:
+    path: plugins/discourse-solved/plugin.rb
+    sha256: 8e7bf8572c35c0ce97fcf1cc320cacd3c2e921e9797baf32d2dc7d38f4502a83
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-subscriptions
+  kind: plugin
+  source:
+    path: plugins/discourse-subscriptions/plugin.rb
+    sha256: 648c1c32b45c4ca8f8ea43fe8a8af717e9b45758214b31035b3a50e2bfb4a3e0
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-templates
+  kind: plugin
+  source:
+    path: plugins/discourse-templates/plugin.rb
+    sha256: fcdba6e2b02eba9665b0f4d2c62fa7c2c7b03d1a5144d0044476264930c2d145
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-topic-voting
+  kind: plugin
+  source:
+    path: plugins/discourse-topic-voting/plugin.rb
+    sha256: 91e8365672ae433e528366638c53afd0c7940c6cfe9c384e067891fba8983116
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-user-notes
+  kind: plugin
+  source:
+    path: plugins/discourse-user-notes/plugin.rb
+    sha256: cbdd1e1cfc3afc3367958dc1d09e2cb1eeaf3ec57a0f88eab77185a43058a75d
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-workflows
+  kind: plugin
+  source:
+    path: plugins/discourse-workflows/plugin.rb
+    sha256: c95ee27cc856d2fdca27745cd649b220b350c505c09a14f5d3f4005541a61672
+  milestone: unassigned
+  status: todo
+- id: plugin:discourse-zendesk-plugin
+  kind: plugin
+  source:
+    path: plugins/discourse-zendesk-plugin/plugin.rb
+    sha256: abeb7c1717a6bf56e6506253fbd0d7994c9c270a43400c7cd090e4db742821e5
+  milestone: unassigned
+  status: todo
+- id: plugin:footnote
+  kind: plugin
+  source:
+    path: plugins/footnote/plugin.rb
+    sha256: d1b7b6002d2e8781d56c588ef5358971b56323fbf801d3b7fbe80b7f6c29405e
+  milestone: unassigned
+  status: todo
+- id: plugin:live
+  kind: plugin
+  source:
+    path: plugins/live/plugin.rb
+    sha256: 265751063798b4e61ab57ebe14c828231fc2a853abd9917d0b6cf955ffc7386d
+  milestone: unassigned
+  status: todo
+- id: plugin:poll
+  kind: plugin
+  source:
+    path: plugins/poll/plugin.rb
+    sha256: 0b9f5148b830239e4bf2c7569a18a80b74a0a65c8d020464444efdfd1caa98d4
+  milestone: unassigned
+  status: todo
+- id: plugin:spoiler-alert
+  kind: plugin
+  source:
+    path: plugins/spoiler-alert/plugin.rb
+    sha256: 72ba6c6f808a441b77dbe253f824c6f69fd456fef11df132a39b50898cc1094b
+  milestone: unassigned
+  status: todo
+- id: plugin:styleguide
+  kind: plugin
+  source:
+    path: plugins/styleguide/plugin.rb
+    sha256: 4c7261e7cd8848cb71ef26a6993a94efc1aaa64e50da65e938e63a33cf6e5c97
+  milestone: unassigned
+  status: todo

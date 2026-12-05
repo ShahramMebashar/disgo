@@ -1,0 +1,2786 @@
+- id: model:about
+  kind: model
+  source:
+    path: app/models/about.rb
+    sha256: 5178c9fee4221e1313691b515a53b26e24562aac63e159addabe866922629de2
+  milestone: unassigned
+  status: todo
+- id: model:access_control_list
+  kind: model
+  source:
+    path: app/models/access_control_list.rb
+    sha256: e365ec98eb46f8eb8276005884492d7a49c0ef38943bc0e1ed95ca355a09a44c
+  milestone: unassigned
+  status: todo
+- id: model:admin_dashboard_report
+  kind: model
+  source:
+    path: app/models/admin_dashboard_report.rb
+    sha256: 22255fae21a2e5f9708be2aa8ba30aebd6ed1698dc34eab746602b0f5ca94c02
+  milestone: unassigned
+  status: todo
+- id: model:admin_dashboard_section
+  kind: model
+  source:
+    path: app/models/admin_dashboard_section.rb
+    sha256: b5e2812629907351e28c47eea5dd460d65a8d72626abbd09280ce8a81e7386e6
+  milestone: unassigned
+  status: todo
+- id: model:admin_notice
+  kind: model
+  source:
+    path: app/models/admin_notice.rb
+    sha256: bb8b457d2621a303fc752f363ad07e9bb2946822e50228ac27d05846e09bd3c1
+  milestone: unassigned
+  status: todo
+- id: model:allowed_pm_user
+  kind: model
+  source:
+    path: app/models/allowed_pm_user.rb
+    sha256: 80d4aefcaaf385ed9ea9e167d20a346b081733d577cead7f586f201b4a9a717e
+  milestone: unassigned
+  status: todo
+- id: model:allowed_user_locale_site_setting
+  kind: model
+  source:
+    path: app/models/allowed_user_locale_site_setting.rb
+    sha256: 4171df4fbb41d4e5ec1e0783d6ebbc495e2a1aff5f95f4b535e4c96354a03982
+  milestone: unassigned
+  status: todo
+- id: model:anonymous_mode_session
+  kind: model
+  source:
+    path: app/models/anonymous_mode_session.rb
+    sha256: 73d7a549c712f05036bf5cd25b1c11083be4dd808e354684bbb7032d1dabaf92
+  milestone: unassigned
+  status: todo
+- id: model:anonymous_user
+  kind: model
+  source:
+    path: app/models/anonymous_user.rb
+    sha256: e72cf824e0eca305e233fa26592d16245a87ce3917bc46ba3a8f0aeef37d860b
+  milestone: unassigned
+  status: todo
+- id: model:api_key
+  kind: model
+  source:
+    path: app/models/api_key.rb
+    sha256: fd4b395fc8cb6df65853cced8df298087348e33b6853b097b38aee72ebede53b
+  milestone: unassigned
+  status: todo
+- id: model:api_key_scope
+  kind: model
+  source:
+    path: app/models/api_key_scope.rb
+    sha256: bb4ebe9f77d8f91b72328e18ef46736fdd873e0aeda84641987b3096ab5be6c2
+  milestone: unassigned
+  status: todo
+- id: model:appearance_change
+  kind: model
+  source:
+    path: app/models/appearance_change.rb
+    sha256: 30c0f61fc2e717a4393a862fe79b353857f3bc777387b2151ca43e8ba7c33add
+  milestone: unassigned
+  status: todo
+- id: model:application_request
+  kind: model
+  source:
+    path: app/models/application_request.rb
+    sha256: 4442696f1240fa25b51bc123b747298759b983b02eef33bdb77c28bb6d0ffeca
+  milestone: unassigned
+  status: todo
+- id: model:associated_group
+  kind: model
+  source:
+    path: app/models/associated_group.rb
+    sha256: 2a8bc23f98d2833aaf5cfbc13b77d17bcd862b9be6061953bb2e36f6f9d3d14c
+  milestone: unassigned
+  status: todo
+- id: model:auto_track_duration_site_setting
+  kind: model
+  source:
+    path: app/models/auto_track_duration_site_setting.rb
+    sha256: f23dda6820c25ff6b9d53ebfc69ab0342248ba250689f5bf475b8d743b57fdf6
+  milestone: unassigned
+  status: todo
+- id: model:backup_draft_post
+  kind: model
+  source:
+    path: app/models/backup_draft_post.rb
+    sha256: 47f3c2fa36d1b41ac899ed1dd3bbb8690a0e79744780aa884cc015e382eecebb
+  milestone: unassigned
+  status: todo
+- id: model:backup_draft_topic
+  kind: model
+  source:
+    path: app/models/backup_draft_topic.rb
+    sha256: 53551f84075fda008145cf1e95dd335ea5172936e8aaf0b0507af0c32d6220e8
+  milestone: unassigned
+  status: todo
+- id: model:backup_file
+  kind: model
+  source:
+    path: app/models/backup_file.rb
+    sha256: e81b12dc65c8cb7b0ef2a0d35b857c5df2fc8a7112269246932fafb43418b4e2
+  milestone: unassigned
+  status: todo
+- id: model:backup_location_site_setting
+  kind: model
+  source:
+    path: app/models/backup_location_site_setting.rb
+    sha256: a7ebc70ec9f595f0dcbb45837b08584b95e4cd07e55550689618794cdbaf7a8d
+  milestone: unassigned
+  status: todo
+- id: model:backup_metadata
+  kind: model
+  source:
+    path: app/models/backup_metadata.rb
+    sha256: 8842d78b2ae0a6a00153a686d9347f5ae4056a4c0f29a4a1527f4a5190183cb9
+  milestone: unassigned
+  status: todo
+- id: model:badge
+  kind: model
+  source:
+    path: app/models/badge.rb
+    sha256: f4515d6fe8ede5378dd260314ef2f11da17bc2dd04eaf0de30ff315c55acb2de
+  milestone: unassigned
+  status: todo
+- id: model:badge_grouping
+  kind: model
+  source:
+    path: app/models/badge_grouping.rb
+    sha256: cc3024105db82184b10cd18654a95b80770026323ed6e3adb9cfe7ed8ccb01b0
+  milestone: unassigned
+  status: todo
+- id: model:badge_type
+  kind: model
+  source:
+    path: app/models/badge_type.rb
+    sha256: fc7ee43681f1d599547c6d2cd98888cb59ed2860c7cc1a6adbbc2a05777f0a87
+  milestone: unassigned
+  status: todo
+- id: model:base_font_setting
+  kind: model
+  source:
+    path: app/models/base_font_setting.rb
+    sha256: 2ecdbb8533fba2f1ccc75fc022961466ab3f91ba108036ff2f95eaee35e4d8f4
+  milestone: unassigned
+  status: todo
+- id: model:base_timer
+  kind: model
+  source:
+    path: app/models/base_timer.rb
+    sha256: 1bfba93fb3c91a0e72f9d4e59d8109bf4cd9b6cfbf5a980c9ce6ea60be13c1b6
+  milestone: unassigned
+  status: todo
+- id: model:bookmark
+  kind: model
+  source:
+    path: app/models/bookmark.rb
+    sha256: ef41c095312d09a91880a11599ecf756b5b8905f0e1ac6a559d6a33c98cf0f05
+  milestone: unassigned
+  status: todo
+- id: model:browser_pageview_country_daily_rollup
+  kind: model
+  source:
+    path: app/models/browser_pageview_country_daily_rollup.rb
+    sha256: 47c958b3c77ea97479f4e67ddc3574584fe388e226901c5d20baf51e662b5123
+  milestone: unassigned
+  status: todo
+- id: model:browser_pageview_crawler_daily_rollup
+  kind: model
+  source:
+    path: app/models/browser_pageview_crawler_daily_rollup.rb
+    sha256: f18737559ac84e707049501b70f741b30eb22e248bd87f291f6caed2aeb44143
+  milestone: unassigned
+  status: todo
+- id: model:browser_pageview_entry_url_daily_rollup
+  kind: model
+  source:
+    path: app/models/browser_pageview_entry_url_daily_rollup.rb
+    sha256: 95678d977ca24548173ae5d201dfca13b88239a791c45391aed125735ec1bfde
+  milestone: unassigned
+  status: todo
+- id: model:browser_pageview_event
+  kind: model
+  source:
+    path: app/models/browser_pageview_event.rb
+    sha256: c4de995e8fc76191dbd67cf6cbb636bb96f64c8825a1d5795b9a711b97095b2d
+  milestone: unassigned
+  status: todo
+- id: model:browser_pageview_event_score
+  kind: model
+  source:
+    path: app/models/browser_pageview_event_score.rb
+    sha256: fe88194becf4cab2acac000168d5aebe783e3324244a5649259504c71e537c98
+  milestone: unassigned
+  status: todo
+- id: model:browser_pageview_referrer_daily_rollup
+  kind: model
+  source:
+    path: app/models/browser_pageview_referrer_daily_rollup.rb
+    sha256: 33ac02db41df81d32d37b543fafa43e5c7fed17acbaa41cd43cf59d36ab9078f
+  milestone: unassigned
+  status: todo
+- id: model:browser_pageview_session_engagement
+  kind: model
+  source:
+    path: app/models/browser_pageview_session_engagement.rb
+    sha256: 959ef86b97b90aef1c2bf2988875ba46dff7735d6b29adbc89bc0a3ac4998379
+  milestone: unassigned
+  status: todo
+- id: model:browser_pageview_session_engagement_daily_rollup
+  kind: model
+  source:
+    path: app/models/browser_pageview_session_engagement_daily_rollup.rb
+    sha256: f9d7ffac7d3881c40a4a88e63441b8e2b19e556d9ac295b9b63402cc1b912b74
+  milestone: unassigned
+  status: todo
+- id: model:category
+  kind: model
+  source:
+    path: app/models/category.rb
+    sha256: ef4c0d02cce20655138fcd4ff28e5dbadda75832b67868e7562a5f49e096e04b
+  milestone: unassigned
+  status: todo
+- id: model:category_activity_daily_rollup
+  kind: model
+  source:
+    path: app/models/category_activity_daily_rollup.rb
+    sha256: 54177196d5d9a77b025ce364b56fdd274dd8477b73dd289fde1ecb5d4dc2b7ac
+  milestone: unassigned
+  status: todo
+- id: model:category_and_topic_lists
+  kind: model
+  source:
+    path: app/models/category_and_topic_lists.rb
+    sha256: e2a0423c1dec43219c0012a63e0e47cb5ddefdbc0d12154a85dc778e16d45bec
+  milestone: unassigned
+  status: todo
+- id: model:category_custom_field
+  kind: model
+  source:
+    path: app/models/category_custom_field.rb
+    sha256: 353acd4a34584dc3d8ea0d11e4dde70d9e8f230af69f2a8988f1bc03fd29892a
+  milestone: unassigned
+  status: todo
+- id: model:category_featured_topic
+  kind: model
+  source:
+    path: app/models/category_featured_topic.rb
+    sha256: 331f6d12e529f528938900e6ea5f8a3604a92eef8a0b4f1d5c00901395b21beb
+  milestone: unassigned
+  status: todo
+- id: model:category_form_template
+  kind: model
+  source:
+    path: app/models/category_form_template.rb
+    sha256: dc11e68acc796d17c830ffbe806f24392756146b8c8300d9cedef710c3201487
+  milestone: unassigned
+  status: todo
+- id: model:category_group
+  kind: model
+  source:
+    path: app/models/category_group.rb
+    sha256: 0e45f4045627a8f14710111007b09da35a7bd2ff27b4fc4fc4108705929d821a
+  milestone: unassigned
+  status: todo
+- id: model:category_list
+  kind: model
+  source:
+    path: app/models/category_list.rb
+    sha256: ddfa8dddecef26facdad289102e0182d259e3479b3da16c19ba53d77c55603cc
+  milestone: unassigned
+  status: todo
+- id: model:category_localization
+  kind: model
+  source:
+    path: app/models/category_localization.rb
+    sha256: f25d7deffa610671c90441ca34ba2b5123599a0d21fcf64e5614dbdaf2bf348a
+  milestone: unassigned
+  status: todo
+- id: model:category_moderation_group
+  kind: model
+  source:
+    path: app/models/category_moderation_group.rb
+    sha256: de8dc931ae7f248e42bdb081861c45f756871db3ca2d6a2c953225be3b9c4fd0
+  milestone: unassigned
+  status: todo
+- id: model:category_page_style
+  kind: model
+  source:
+    path: app/models/category_page_style.rb
+    sha256: 47284df2079cfa85565def7aba75196caa973ed97d8f5921fc417871d89c588a
+  milestone: unassigned
+  status: todo
+- id: model:category_posting_review_group
+  kind: model
+  source:
+    path: app/models/category_posting_review_group.rb
+    sha256: 970b7cd712e56803c0f9a4f4380eab0d89ca63fd5f3460d09d2858fa3f145ddc
+  milestone: unassigned
+  status: todo
+- id: model:category_required_tag_group
+  kind: model
+  source:
+    path: app/models/category_required_tag_group.rb
+    sha256: 6dffae83489936d133a5dfe989363cfebe99284c6019674270b037c2e12afb41
+  milestone: unassigned
+  status: todo
+- id: model:category_scope_site_setting
+  kind: model
+  source:
+    path: app/models/category_scope_site_setting.rb
+    sha256: 063d1b2a646ce467f3ae5f8cee6849d77a96babaa2a7392a1bcb2d70b291918b
+  milestone: unassigned
+  status: todo
+- id: model:category_search_data
+  kind: model
+  source:
+    path: app/models/category_search_data.rb
+    sha256: 17fd098fb3014b1507d0fe114e3f6c9732772e9b15feede6bea64fa4ad0426e2
+  milestone: unassigned
+  status: todo
+- id: model:category_setting
+  kind: model
+  source:
+    path: app/models/category_setting.rb
+    sha256: 450a81cd5157524c399c234b047f19862be78bb640a74b2ac4cceaab23c19953
+  milestone: unassigned
+  status: todo
+- id: model:category_tag
+  kind: model
+  source:
+    path: app/models/category_tag.rb
+    sha256: fc2e4f00d9086002bc7bbb796c3579f2d9d57e37efbcb87f62aca138b2904f13
+  milestone: unassigned
+  status: todo
+- id: model:category_tag_group
+  kind: model
+  source:
+    path: app/models/category_tag_group.rb
+    sha256: 9313d4d561c0ca2a21c1e44c15a284a88e99cb1bded41c2f8b5bd01c9376b16f
+  milestone: unassigned
+  status: todo
+- id: model:category_tag_stat
+  kind: model
+  source:
+    path: app/models/category_tag_stat.rb
+    sha256: da9d0e8b41203ae8b8f9405bdbf52662b34946192429a9eb2a1d2ab1e1632cf8
+  milestone: unassigned
+  status: todo
+- id: model:category_user
+  kind: model
+  source:
+    path: app/models/category_user.rb
+    sha256: 04da18c18c042c439f23a9a8e8f057b967cf034de6873f31a0b0f57b2a82c59b
+  milestone: unassigned
+  status: todo
+- id: model:child_theme
+  kind: model
+  source:
+    path: app/models/child_theme.rb
+    sha256: 7c57cbb7d4dbdd26ccbbf2186d1abc904d36a6498a404710a6786dab604e18b8
+  milestone: unassigned
+  status: todo
+- id: model:color_scheme
+  kind: model
+  source:
+    path: app/models/color_scheme.rb
+    sha256: c61e11a29e37d6e5f15c19ffae1967d1585bbf66fd10a2d1224fa96088d84648
+  milestone: unassigned
+  status: todo
+- id: model:color_scheme_color
+  kind: model
+  source:
+    path: app/models/color_scheme_color.rb
+    sha256: f7ffc95b5df484f6bf07f699cc5c7dfc3c14e55631f1e647ee5a6127a29aaba0
+  milestone: unassigned
+  status: todo
+- id: model:color_scheme_setting
+  kind: model
+  source:
+    path: app/models/color_scheme_setting.rb
+    sha256: 7bdd107852f0c7e81c6726a65e889504773d63071f740fc4a1bea00a81756483
+  milestone: unassigned
+  status: todo
+- id: model:composition_mode_site_setting
+  kind: model
+  source:
+    path: app/models/composition_mode_site_setting.rb
+    sha256: e546ee9d7a865138fd76b788d0f2a7f1d2532d307b150af6c118dbb5cfa52153
+  milestone: unassigned
+  status: todo
+- id: model:concerns/acl_target
+  kind: model
+  source:
+    path: app/models/concerns/acl_target.rb
+    sha256: be4423f8203466f2c4547e3a4cc63e3d5aa66e459216af740334bf531b545f2a
+  milestone: unassigned
+  status: todo
+- id: model:concerns/anon_cache_invalidator
+  kind: model
+  source:
+    path: app/models/concerns/anon_cache_invalidator.rb
+    sha256: 4be9d71baf8d3324a5a65a35c0c3368efdedfdd54f776fe3d172233d04bc1c97
+  milestone: unassigned
+  status: todo
+- id: model:concerns/cached_counting
+  kind: model
+  source:
+    path: app/models/concerns/cached_counting.rb
+    sha256: 81a61eeef32ff9c761c8263042eb1793c57ebc110553bf9249c6a352749ba5e9
+  milestone: unassigned
+  status: todo
+- id: model:concerns/category_hashtag
+  kind: model
+  source:
+    path: app/models/concerns/category_hashtag.rb
+    sha256: 503980d9b5897ecb89224aeb388347f32166c9fd4e776da5b5a1acdc9916e1f2
+  milestone: unassigned
+  status: todo
+- id: model:concerns/custom_field
+  kind: model
+  source:
+    path: app/models/concerns/custom_field.rb
+    sha256: c49d51455a4f17ad32f6efda048539f9aba6d4a943ab7bd37d95149a0dcb125f
+  milestone: unassigned
+  status: todo
+- id: model:concerns/has_cooked_tag_description
+  kind: model
+  source:
+    path: app/models/concerns/has_cooked_tag_description.rb
+    sha256: 7ccee4f1bda30e30250d8cb996023251df4a289be5db91a2b339ddbdfdf0f525
+  milestone: unassigned
+  status: todo
+- id: model:concerns/has_custom_fields
+  kind: model
+  source:
+    path: app/models/concerns/has_custom_fields.rb
+    sha256: f8971a2d398a3f079a0a1c3418035381c35ffe4ec5982cf5f36de176bbee0347
+  milestone: unassigned
+  status: todo
+- id: model:concerns/has_deprecated_columns
+  kind: model
+  source:
+    path: app/models/concerns/has_deprecated_columns.rb
+    sha256: 80a5a1616f2a641cca28c6ed0cbe6a2d0371aa71cb5e2671c4156b578b92c342
+  milestone: unassigned
+  status: todo
+- id: model:concerns/has_destroyed_web_hook
+  kind: model
+  source:
+    path: app/models/concerns/has_destroyed_web_hook.rb
+    sha256: 0b77e50d0dd24691243e7f42a233463f83edf79c9df643edee144bfe70ec2600
+  milestone: unassigned
+  status: todo
+- id: model:concerns/has_nested_reply_stats
+  kind: model
+  source:
+    path: app/models/concerns/has_nested_reply_stats.rb
+    sha256: 3d3661d4d7c08ea62e9773f473b8e2f943fe1e7ac655eec30e4fd192d56f740d
+  milestone: unassigned
+  status: todo
+- id: model:concerns/has_post_upload_references
+  kind: model
+  source:
+    path: app/models/concerns/has_post_upload_references.rb
+    sha256: ed2eeb7a84e8e19382afa57b05662fe171868b389c771aa704dc0060866708a8
+  milestone: unassigned
+  status: todo
+- id: model:concerns/has_sanitizable_fields
+  kind: model
+  source:
+    path: app/models/concerns/has_sanitizable_fields.rb
+    sha256: 91b3cf55c2790795755c81417cb99aa21b9f36bd82a05c841cc6544da1ab3246
+  milestone: unassigned
+  status: todo
+- id: model:concerns/has_search_data
+  kind: model
+  source:
+    path: app/models/concerns/has_search_data.rb
+    sha256: 2f4794d130845ed857cb86e055b90badcf0d457e37dea12aa7fa8f15b0dd9c5e
+  milestone: unassigned
+  status: todo
+- id: model:concerns/has_url
+  kind: model
+  source:
+    path: app/models/concerns/has_url.rb
+    sha256: cdca72287e5e1302db4ed8dcc89ea2665fbeea1ca1d8147a2b214dd89a0c7d0a
+  milestone: unassigned
+  status: todo
+- id: model:concerns/limited_edit
+  kind: model
+  source:
+    path: app/models/concerns/limited_edit.rb
+    sha256: c0018dc503855fdae3fb7cd0a081262d27602f3cf917753910530170f9775e47
+  milestone: unassigned
+  status: todo
+- id: model:concerns/locale_matchable
+  kind: model
+  source:
+    path: app/models/concerns/locale_matchable.rb
+    sha256: 000faad6de659777a2a2adc16b78df6a2c373fedd6418f42ca9bc8f09e055b2e
+  milestone: unassigned
+  status: todo
+- id: model:concerns/localizable
+  kind: model
+  source:
+    path: app/models/concerns/localizable.rb
+    sha256: c999f97ce255bb902ccbb032a598e37e6fece3b6a96144d99bb64651d3da0314
+  milestone: unassigned
+  status: todo
+- id: model:concerns/positionable
+  kind: model
+  source:
+    path: app/models/concerns/positionable.rb
+    sha256: 081758c57bb6855ffb611513c600b9c486a775d0d93fbfdcdc3c188f451456fc
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/activity_by_category
+  kind: model
+  source:
+    path: app/models/concerns/reports/activity_by_category.rb
+    sha256: fad62adc49f8f0129910e3ca622411dc1a60da43235351d3192e3702d31cccfb
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/admin_logins
+  kind: model
+  source:
+    path: app/models/concerns/reports/admin_logins.rb
+    sha256: 67b00bf806c5513e2e2bc8cc6d1de99265d7e61423a0a4812b51a6f2f4e6e93b
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/associated_accounts_by_provider
+  kind: model
+  source:
+    path: app/models/concerns/reports/associated_accounts_by_provider.rb
+    sha256: e1a3559b03da4c90d02ec9eb19418f795bf6b3fd92a084fb78f91d1bee79b506
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/bookmarks
+  kind: model
+  source:
+    path: app/models/concerns/reports/bookmarks.rb
+    sha256: 116a8480845f64de72605866d31128aa9a13ab2052d639573604a2e638e8fbe0
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/consolidated_api_requests
+  kind: model
+  source:
+    path: app/models/concerns/reports/consolidated_api_requests.rb
+    sha256: bffc42349ee3bb4b5fe9a615862883b5993d0bd44c52b00a29a81f9919613eb6
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/consolidated_page_views
+  kind: model
+  source:
+    path: app/models/concerns/reports/consolidated_page_views.rb
+    sha256: 214e24487fdabdffbb076fa7dcacbc382fde15ea618beadbf92acef5c2f3bebb
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/consolidated_page_views_browser_detection
+  kind: model
+  source:
+    path: app/models/concerns/reports/consolidated_page_views_browser_detection.rb
+    sha256: 0a86c33f332c4888895f1936b9241ba22c6be61bc422be5056a350ee9a2c46cc
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/daily_engaged_users
+  kind: model
+  source:
+    path: app/models/concerns/reports/daily_engaged_users.rb
+    sha256: 7bf8e5c956d91adcb524a1e6ee94746a296249affa8aea1a98f30a855469ebc0
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/dau_by_mau
+  kind: model
+  source:
+    path: app/models/concerns/reports/dau_by_mau.rb
+    sha256: ad235f303793c7b9a717bc8760ce7d550af70ad68547a03b55959c1bbe68ddd9
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/emails
+  kind: model
+  source:
+    path: app/models/concerns/reports/emails.rb
+    sha256: 88aaaa89209da2a0597dfb40031c1ca75bfd7eaadc1ffa9a3db9b0afb250feb9
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/flags
+  kind: model
+  source:
+    path: app/models/concerns/reports/flags.rb
+    sha256: 127c8bba0cc590411d70172a62361fb22f1aa0714efd1ac6b18227f52dc22ac0
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/flags_status
+  kind: model
+  source:
+    path: app/models/concerns/reports/flags_status.rb
+    sha256: b550da3c8f0b2f1f7fbe228ea4a7739bc4b7d3507b8af8472d42da2068dc080e
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/likes
+  kind: model
+  source:
+    path: app/models/concerns/reports/likes.rb
+    sha256: 1ef921edaac8c976f378030b327bfb293dc62d80996c37405abae0e5051c3e42
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/mobile_visits
+  kind: model
+  source:
+    path: app/models/concerns/reports/mobile_visits.rb
+    sha256: 0d9f5e594f1b75e35aa8202afbe6bbd83c3101250a955a05fc519813308296aa
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/moderator_warning_private_messages
+  kind: model
+  source:
+    path: app/models/concerns/reports/moderator_warning_private_messages.rb
+    sha256: 17ce3fc2b1f7dd57ff714fba4e8bd57a3d98bdb00410bd3e5737b79f11442b2d
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/moderators_activity
+  kind: model
+  source:
+    path: app/models/concerns/reports/moderators_activity.rb
+    sha256: a8c628e0e5583dff844d1c4ccdd9738e1c1dd625b02d7a6d2d71e6149208ff08
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/new_contributors
+  kind: model
+  source:
+    path: app/models/concerns/reports/new_contributors.rb
+    sha256: fe4253399bf63dfb50bd9348796f0b1a15e66d895d823f5e687102ca86ce97e3
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/notify_moderators_private_messages
+  kind: model
+  source:
+    path: app/models/concerns/reports/notify_moderators_private_messages.rb
+    sha256: 25384fc14087e6d4220c1b0ec58715d8cc104096b5af3ae40c7546d728e2ca89
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/notify_user_private_messages
+  kind: model
+  source:
+    path: app/models/concerns/reports/notify_user_private_messages.rb
+    sha256: cc533b17d293dacfcd2eecb807b76552fec2a1c68b51e128c425aab770b3ee00
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/post_edits
+  kind: model
+  source:
+    path: app/models/concerns/reports/post_edits.rb
+    sha256: 80b54b0685261360a6573c3e31d14b7af9421d4f7597cebbce9b89deea4de1db
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/posters_by_member_type
+  kind: model
+  source:
+    path: app/models/concerns/reports/posters_by_member_type.rb
+    sha256: 552773ce5522002bc361b14d9aba84727fe9b48fc6e97968d0c7f64e298bca44
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/posts
+  kind: model
+  source:
+    path: app/models/concerns/reports/posts.rb
+    sha256: 823125384b2cbddbcccdec5e56d35c75c0de0964dd0204c080abc37fbd0c5e85
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/profile_views
+  kind: model
+  source:
+    path: app/models/concerns/reports/profile_views.rb
+    sha256: d54f8b4d65fab61838a9d45f339c8c4774732945e9347fc8c282dcfb90575adf
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/signups
+  kind: model
+  source:
+    path: app/models/concerns/reports/signups.rb
+    sha256: 1689321fb6bdcb7c65292b2a5f5c3c1ee9328f04db6f45b8d1af557156020a74
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/site_traffic
+  kind: model
+  source:
+    path: app/models/concerns/reports/site_traffic.rb
+    sha256: cb037d71f18ca261a255a1e507a22540d9383f244523e488d23c0124a2596aac
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/storage_stats
+  kind: model
+  source:
+    path: app/models/concerns/reports/storage_stats.rb
+    sha256: b124d2bad25f800c5cb9531e14c466161603b82a79f11eeeb4b203e760312008
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/suspicious_logins
+  kind: model
+  source:
+    path: app/models/concerns/reports/suspicious_logins.rb
+    sha256: 3423714a4d07f2ae5339f08db816bac372a740e6bd58622c502df488d4b798e2
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/system_private_messages
+  kind: model
+  source:
+    path: app/models/concerns/reports/system_private_messages.rb
+    sha256: 0950771221f1e3bd92a45fadc8ca2d4b333c3237643a6a80716cfff5bf089b71
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/time_to_first_response
+  kind: model
+  source:
+    path: app/models/concerns/reports/time_to_first_response.rb
+    sha256: 25ae8cedf5065b780c3f0b96e552eb88c466f8b713534d2929ca962a8c6829dc
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/top_countries_by_browser_pageviews
+  kind: model
+  source:
+    path: app/models/concerns/reports/top_countries_by_browser_pageviews.rb
+    sha256: 9cc9f5fa58421f2c7501b03752e59bd7f943a5e2566ad1741cc10d715c88c5a8
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/top_entry_urls
+  kind: model
+  source:
+    path: app/models/concerns/reports/top_entry_urls.rb
+    sha256: 34e892f68aed3e8d602acd3a50b4fea02fcf9e227712f740dbcc5867e75f6c2f
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/top_ignored_users
+  kind: model
+  source:
+    path: app/models/concerns/reports/top_ignored_users.rb
+    sha256: 7a3164e0823c08fc48e487038bfd4d73516a72ed108b8c39ec626976dfc331a7
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/top_referred_topics
+  kind: model
+  source:
+    path: app/models/concerns/reports/top_referred_topics.rb
+    sha256: c620727242e27895621adf7ca2721b02d90095369bcb7d6483e324294e7db6ed
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/top_referrers
+  kind: model
+  source:
+    path: app/models/concerns/reports/top_referrers.rb
+    sha256: 55fd6148088c92c76db4addbbd7a9f264dc11d42f8e5cfea7ed8385a060ff743
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/top_referrers_by_browser_pageviews
+  kind: model
+  source:
+    path: app/models/concerns/reports/top_referrers_by_browser_pageviews.rb
+    sha256: 1f7c8db94479f3abd12e2496ccee01b4485ca220a59e0e3c869916c02de880d9
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/top_traffic_sources
+  kind: model
+  source:
+    path: app/models/concerns/reports/top_traffic_sources.rb
+    sha256: 7cfad87c12a040eca9a1a0bb8be8dfe7a0f8d46f2561b1d549f0c6c670a4ad7e
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/top_uploads
+  kind: model
+  source:
+    path: app/models/concerns/reports/top_uploads.rb
+    sha256: 4393052519a27ae0bf21af576d8ba6fb5981a3fd27d1a5fac41878e055063fe9
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/top_users_by_likes_received
+  kind: model
+  source:
+    path: app/models/concerns/reports/top_users_by_likes_received.rb
+    sha256: b76b976b3c72cbebf6e9a433001a76e03e221c74e07c1e0888a2db16ed3e31b7
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/top_users_by_likes_received_from_a_variety_of_people
+  kind: model
+  source:
+    path: app/models/concerns/reports/top_users_by_likes_received_from_a_variety_of_people.rb
+    sha256: 78369cb891ff837bbb6c8fe9e50c2ae4e5451200cea58c321f847e40cbda5b7e
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/top_users_by_likes_received_from_inferior_trust_level
+  kind: model
+  source:
+    path: app/models/concerns/reports/top_users_by_likes_received_from_inferior_trust_level.rb
+    sha256: f144a0e4ab9a67b9b94de7269706a652f175a232250f947ee5c0e17cba363ea3
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/topic_view_stats
+  kind: model
+  source:
+    path: app/models/concerns/reports/topic_view_stats.rb
+    sha256: 8951a5891546047851f4f896c626ad32410f24770deb0ca342b3c97eb0c9fbdd
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/topics
+  kind: model
+  source:
+    path: app/models/concerns/reports/topics.rb
+    sha256: 45881f7bc6eaad63c99a30ca39e40a4ce2d43e11b0519e8553ae590e6f774293
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/topics_with_no_response
+  kind: model
+  source:
+    path: app/models/concerns/reports/topics_with_no_response.rb
+    sha256: e9dd1afa77b07ad571cf1bdbe9f028f1ff8306c44eab78d220a787d691017122
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/trending_search
+  kind: model
+  source:
+    path: app/models/concerns/reports/trending_search.rb
+    sha256: 2a0ed93b838ec2c57ce1ed645e05be2c4c9640654061c30f78b0dd2ebbd2da19
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/trust_level_growth
+  kind: model
+  source:
+    path: app/models/concerns/reports/trust_level_growth.rb
+    sha256: 565ed7825b91ab65ff046a6f2152dbbca1b3ed74b52eb431abf354c718b390e8
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/trust_level_pipeline
+  kind: model
+  source:
+    path: app/models/concerns/reports/trust_level_pipeline.rb
+    sha256: 396c54e31d36707082ff1b56c9f3f0f867fca8e8b83207436a143493f4dc744f
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/user_flagging_ratio
+  kind: model
+  source:
+    path: app/models/concerns/reports/user_flagging_ratio.rb
+    sha256: 49b53b1c59b86aa831b42e911a6a80d723cd6f48e7d4b13bfa877b514e5fa85f
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/user_to_user_private_messages
+  kind: model
+  source:
+    path: app/models/concerns/reports/user_to_user_private_messages.rb
+    sha256: 82f62b031cde6cad58199cce3e7a12d0813e1622dcefd8b3584932b213b182c6
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/user_to_user_private_messages_with_replies
+  kind: model
+  source:
+    path: app/models/concerns/reports/user_to_user_private_messages_with_replies.rb
+    sha256: f3b809158e463ac0f45b14b4d67ec4c1348481bff299a27cee85bccadc723251
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/users_by_trust_level
+  kind: model
+  source:
+    path: app/models/concerns/reports/users_by_trust_level.rb
+    sha256: 89e40ced7843123b10b806b376ef090e4be10a04919e1e4e6254e5b80bf1176b
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/users_by_type
+  kind: model
+  source:
+    path: app/models/concerns/reports/users_by_type.rb
+    sha256: b510c3661eab76e10c16b7b17dfbd75f567b446691601383e35836f8f53d62ce
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/visits
+  kind: model
+  source:
+    path: app/models/concerns/reports/visits.rb
+    sha256: e89da3cd0f98a77364502779c4ff595125420300903f3818bf5bf9766d259135
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/web_crawlers
+  kind: model
+  source:
+    path: app/models/concerns/reports/web_crawlers.rb
+    sha256: 0680d5a454f3c9a5542360bf71899129fe8e626e44376ce4c9546c8c8f244f46
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reports/web_hook_events_daily_aggregate
+  kind: model
+  source:
+    path: app/models/concerns/reports/web_hook_events_daily_aggregate.rb
+    sha256: f20c33cab5516cb8a226fe27834613def35e038443ed33bde253611024cd3099
+  milestone: unassigned
+  status: todo
+- id: model:concerns/reviewable_action_builder
+  kind: model
+  source:
+    path: app/models/concerns/reviewable_action_builder.rb
+    sha256: 927df8678e8d876247eac66a0522a17ca15d27da936847723fff57e3b3b9ef91
+  milestone: unassigned
+  status: todo
+- id: model:concerns/roleable
+  kind: model
+  source:
+    path: app/models/concerns/roleable.rb
+    sha256: b4e0b3c982edd6c467d5c8bf496047dbd422d68013e1b2a468671d10e4377bce
+  milestone: unassigned
+  status: todo
+- id: model:concerns/searchable
+  kind: model
+  source:
+    path: app/models/concerns/searchable.rb
+    sha256: e251f8fcceedccbaaea227c3782e48aaee87b4ff2c46bdfae541ad4dfb46f827
+  milestone: unassigned
+  status: todo
+- id: model:concerns/second_factor_manager
+  kind: model
+  source:
+    path: app/models/concerns/second_factor_manager.rb
+    sha256: c491e90df1f2f707b00d8ab2a3715b0744325c1833da0a514dabdc807225db68
+  milestone: unassigned
+  status: todo
+- id: model:concerns/stats_cacheable
+  kind: model
+  source:
+    path: app/models/concerns/stats_cacheable.rb
+    sha256: a79cbfb617dce9ab24671e2ea9267458bc92220a03addcbbf8f432ca35ebbef8
+  milestone: unassigned
+  status: todo
+- id: model:concerns/topic_tracking_state_publishable
+  kind: model
+  source:
+    path: app/models/concerns/topic_tracking_state_publishable.rb
+    sha256: 126b8e3de6255f7b61a85c74449a52695cf17b75cd8859ca57e5044945014e7a
+  milestone: unassigned
+  status: todo
+- id: model:concerns/trashable
+  kind: model
+  source:
+    path: app/models/concerns/trashable.rb
+    sha256: 14363cac2b95190f6f143ef943eb4a6564883851aade706f469b020388b1c347
+  milestone: unassigned
+  status: todo
+- id: model:custom_emoji
+  kind: model
+  source:
+    path: app/models/custom_emoji.rb
+    sha256: dc361b0c4647fc12b6d74e841a478915e2dd95086e852d22d8e1ad48e45a68c9
+  milestone: unassigned
+  status: todo
+- id: model:default_text_size_setting
+  kind: model
+  source:
+    path: app/models/default_text_size_setting.rb
+    sha256: 2d3baca65cad980343da7c167625867f926c6a1ac8e81246e3f75cc08740dd9f
+  milestone: unassigned
+  status: todo
+- id: model:developer
+  kind: model
+  source:
+    path: app/models/developer.rb
+    sha256: d59889cbdb72534de0582203841b3057f71339fcd38fc5790bc47e6f147fc653
+  milestone: unassigned
+  status: todo
+- id: model:digest_email_site_setting
+  kind: model
+  source:
+    path: app/models/digest_email_site_setting.rb
+    sha256: 0f20a27ea149c6f03430dad7020b145885d30d3e8c3929d2cf077952129b7d59
+  milestone: unassigned
+  status: todo
+- id: model:directory_column
+  kind: model
+  source:
+    path: app/models/directory_column.rb
+    sha256: 4cdf2f54c97e777984e3ed4c21fbb0fefb48ddedf2a04abd8c0cd59e2b9a8f84
+  milestone: unassigned
+  status: todo
+- id: model:directory_item
+  kind: model
+  source:
+    path: app/models/directory_item.rb
+    sha256: 9ec4efb319bef57ef150861d1dd7ede4bb587f3e2b8f656bf3b4c5f40c109a89
+  milestone: unassigned
+  status: todo
+- id: model:discourse_connect
+  kind: model
+  source:
+    path: app/models/discourse_connect.rb
+    sha256: b0ba15389761d03d26fe8bf6b783aee9840c0d489b794e2be13174cbe3fd833f
+  milestone: unassigned
+  status: todo
+- id: model:discourse_version_check
+  kind: model
+  source:
+    path: app/models/discourse_version_check.rb
+    sha256: e5f6663d033c36dae3d0f827a7357bbae3e98a07d73462a807ae9228bc8cefba
+  milestone: unassigned
+  status: todo
+- id: model:dismissed_topic_user
+  kind: model
+  source:
+    path: app/models/dismissed_topic_user.rb
+    sha256: 7a83f5d3638d78bc88eaa041a8d24873d538b9d5721009f93b6d4b8a60ef7001
+  milestone: unassigned
+  status: todo
+- id: model:do_not_disturb_timing
+  kind: model
+  source:
+    path: app/models/do_not_disturb_timing.rb
+    sha256: 04307637587789aecdf7ebb4eda5dc42ef870e666cd72c0d3f3b69aac616ae60
+  milestone: unassigned
+  status: todo
+- id: model:draft
+  kind: model
+  source:
+    path: app/models/draft.rb
+    sha256: d21afa6e5ea2b5f37557c9676613c062478f85fc112f729c17cecabb5c098ca7
+  milestone: unassigned
+  status: todo
+- id: model:draft_sequence
+  kind: model
+  source:
+    path: app/models/draft_sequence.rb
+    sha256: 304caf5f9a5beb1f29373e2a233d229417509008e6ecef8bdc5ceb8dfb5d190f
+  milestone: unassigned
+  status: todo
+- id: model:dsa/notice
+  kind: model
+  source:
+    path: app/models/dsa/notice.rb
+    sha256: 0c00d64e9880ecbe8fe661faad162cc1b65aa9f0f3d438dbe4a12a588579c348
+  milestone: unassigned
+  status: todo
+- id: model:dsa/notice_verification
+  kind: model
+  source:
+    path: app/models/dsa/notice_verification.rb
+    sha256: f61da460c073625c82d7a7102d443241c432004d80142daa57e1029d5c7f611b
+  milestone: unassigned
+  status: todo
+- id: model:dsa_statement_of_record
+  kind: model
+  source:
+    path: app/models/dsa_statement_of_record.rb
+    sha256: d380ce46ee1ad86ee080b4f4c8a04e15c66cdf0755efd363e88ec113daff7dc4
+  milestone: unassigned
+  status: todo
+- id: model:duplicate_topic_titles_site_setting
+  kind: model
+  source:
+    path: app/models/duplicate_topic_titles_site_setting.rb
+    sha256: d0e5f918bcc62aa20be74f2e6a6271c39b3e7dcd94ea94b8af83933b2a6e60d2
+  milestone: unassigned
+  status: todo
+- id: model:email_change_request
+  kind: model
+  source:
+    path: app/models/email_change_request.rb
+    sha256: 01a6b90e99c542f853a9c7ab9b1af6af062ba1ef321fe3b447a8cfdcaa06449b
+  milestone: unassigned
+  status: todo
+- id: model:email_level_site_setting
+  kind: model
+  source:
+    path: app/models/email_level_site_setting.rb
+    sha256: c23416272214a00239aeb1c9fa3c0b331195817872ccf0a34b340cbd3f8d2709
+  milestone: unassigned
+  status: todo
+- id: model:email_log
+  kind: model
+  source:
+    path: app/models/email_log.rb
+    sha256: 80217d8248db4f7b79a65ac458421fcd9c5ff6554a88fa21e973605408accdc8
+  milestone: unassigned
+  status: todo
+- id: model:email_login_code
+  kind: model
+  source:
+    path: app/models/email_login_code.rb
+    sha256: 177ccbf22003f022c25e37e8b4df4b42d0dc0391c2374435c324fe49f4bcf9ac
+  milestone: unassigned
+  status: todo
+- id: model:email_style
+  kind: model
+  source:
+    path: app/models/email_style.rb
+    sha256: 1177ddebd87c39e6f22a7f2669eae8499ca304ef3d741d66b8ae47a518acd976
+  milestone: unassigned
+  status: todo
+- id: model:email_token
+  kind: model
+  source:
+    path: app/models/email_token.rb
+    sha256: 1d098966aa7ffd35386e3c912edaf3cf159703f79ebee96a39adfd145556cadb
+  milestone: unassigned
+  status: todo
+- id: model:embeddable_host
+  kind: model
+  source:
+    path: app/models/embeddable_host.rb
+    sha256: 43542f17f99e2479d48fea3d946b506e352542b351091d6a8323e7b3eae9a1ce
+  milestone: unassigned
+  status: todo
+- id: model:embeddable_host_tag
+  kind: model
+  source:
+    path: app/models/embeddable_host_tag.rb
+    sha256: 732088f545b6b570e0831cf632340c45b00f14e55a2863b704ffecfda83c898b
+  milestone: unassigned
+  status: todo
+- id: model:embedding
+  kind: model
+  source:
+    path: app/models/embedding.rb
+    sha256: 1b8ac1494fbf6f3ab7aa1c87dd12f7507970f76a78ed676036afe9bb56c0d1d2
+  milestone: unassigned
+  status: todo
+- id: model:emoji
+  kind: model
+  source:
+    path: app/models/emoji.rb
+    sha256: 33697ae7f093998e1ccf7613c97218869ffd9be88f29953e0f04dc825d3651ee
+  milestone: unassigned
+  status: todo
+- id: model:emoji_set_site_setting
+  kind: model
+  source:
+    path: app/models/emoji_set_site_setting.rb
+    sha256: 8997d510b28bc54a532d5bb7ee9423ffb1acb4a1e29507e73a3113ab11557204
+  milestone: unassigned
+  status: todo
+- id: model:external_upload_stub
+  kind: model
+  source:
+    path: app/models/external_upload_stub.rb
+    sha256: 90e46851fe6348ef787a028b65ac9daf1136af8370a5358a477b6164ac2aafeb
+  milestone: unassigned
+  status: todo
+- id: model:flag
+  kind: model
+  source:
+    path: app/models/flag.rb
+    sha256: cce05d61b04371202c1d09b5b89b3fac1ebbd295cf95cc16391261435edb552b
+  milestone: unassigned
+  status: todo
+- id: model:form_template
+  kind: model
+  source:
+    path: app/models/form_template.rb
+    sha256: fd5815f665b4f2416253e9f62c40328ad0059b2cf5fa730f22806a4b2f951227
+  milestone: unassigned
+  status: todo
+- id: model:full_name_requirement
+  kind: model
+  source:
+    path: app/models/full_name_requirement.rb
+    sha256: eb62d3ce5865ae23f64df0ef086dfd8ffc6a7df07773fd58ae23ee20ee0ae4c4
+  milestone: unassigned
+  status: todo
+- id: model:given_daily_like
+  kind: model
+  source:
+    path: app/models/given_daily_like.rb
+    sha256: f5c06e4d6371a615a33373e53dca4fb206d808954bde192f787888dd187198e3
+  milestone: unassigned
+  status: todo
+- id: model:global_setting
+  kind: model
+  source:
+    path: app/models/global_setting.rb
+    sha256: 580b3da6ce648d565a10efde8a4b51110b104930bc22b76ac9d117a7923b51b2
+  milestone: unassigned
+  status: todo
+- id: model:group
+  kind: model
+  source:
+    path: app/models/group.rb
+    sha256: 3078af9bb51fe8b496a7011e114038307bca2b962dfc41ea7d00febd8880348b
+  milestone: unassigned
+  status: todo
+- id: model:group_archived_message
+  kind: model
+  source:
+    path: app/models/group_archived_message.rb
+    sha256: 9b4f8abb104c48df20b3691fa8e3fd786023dba459b8a9a0ae2492bb1d7076a8
+  milestone: unassigned
+  status: todo
+- id: model:group_associated_group
+  kind: model
+  source:
+    path: app/models/group_associated_group.rb
+    sha256: 0d0a071343a40d8af8129616ede09b4f3c8398f46c49bd016337cd9258be39d2
+  milestone: unassigned
+  status: todo
+- id: model:group_category_notification_default
+  kind: model
+  source:
+    path: app/models/group_category_notification_default.rb
+    sha256: 877dbbe8a806d21bcf967d801c59fd19fd7be5fe8ccf9d610f8a91dd2ef1f250
+  milestone: unassigned
+  status: todo
+- id: model:group_custom_field
+  kind: model
+  source:
+    path: app/models/group_custom_field.rb
+    sha256: 0cac08c6cfaaa715c6470a7c990a62c005d0559bdb01dab8c1637326acde4690
+  milestone: unassigned
+  status: todo
+- id: model:group_history
+  kind: model
+  source:
+    path: app/models/group_history.rb
+    sha256: dc946b3c3a2223af8b3e3d43016ceb38a3a8377a7be7f5afd98bb0a766ec2b9b
+  milestone: unassigned
+  status: todo
+- id: model:group_mention
+  kind: model
+  source:
+    path: app/models/group_mention.rb
+    sha256: cf0420469315d94436a6c24ab9fd2ec7fef960ba9989cd5e9dff322caa2d7405
+  milestone: unassigned
+  status: todo
+- id: model:group_request
+  kind: model
+  source:
+    path: app/models/group_request.rb
+    sha256: 85b058372007ac6e8e284e0180db3dd3f37cb0d3af1b153c1a7543eda84359ab
+  milestone: unassigned
+  status: todo
+- id: model:group_tag_notification_default
+  kind: model
+  source:
+    path: app/models/group_tag_notification_default.rb
+    sha256: 61c003c48730fe63864799974a05aa0315ae1e3078ed2413893f614bb1e948bd
+  milestone: unassigned
+  status: todo
+- id: model:group_user
+  kind: model
+  source:
+    path: app/models/group_user.rb
+    sha256: a59b20e0ee29831fdc71ca5cbbb97f8a97ae01985a2649e09aa93e862775f8f7
+  milestone: unassigned
+  status: todo
+- id: model:homepage_site_setting
+  kind: model
+  source:
+    path: app/models/homepage_site_setting.rb
+    sha256: b54d5d1179b1b1db477bffa51a676cf6035d58738191cda53cfc84d9d250471c
+  milestone: unassigned
+  status: todo
+- id: model:ignored_user
+  kind: model
+  source:
+    path: app/models/ignored_user.rb
+    sha256: b2af99e251ee8aa5190902e607b8c8ae4662f11e02645cba08e8a0c79dcf6184
+  milestone: unassigned
+  status: todo
+- id: model:image_quality_setting
+  kind: model
+  source:
+    path: app/models/image_quality_setting.rb
+    sha256: 34340ec9127eeecc88b45f7b014c5e0df109fea4850c38ae040a71ee07e63ac1
+  milestone: unassigned
+  status: todo
+- id: model:incoming_domain
+  kind: model
+  source:
+    path: app/models/incoming_domain.rb
+    sha256: 500c26658a8d25587637f1cfc5249492c2193e9b49b6f42b8b17fc9d08fa3519
+  milestone: unassigned
+  status: todo
+- id: model:incoming_email
+  kind: model
+  source:
+    path: app/models/incoming_email.rb
+    sha256: 9ce59f58736ff1a5d4a02ec6d17a9bbcdec8c6f04471a4f1a96af50df2ed72a4
+  milestone: unassigned
+  status: todo
+- id: model:incoming_link
+  kind: model
+  source:
+    path: app/models/incoming_link.rb
+    sha256: 2f1bcba4d622bab504d3ddadb660a25667a5e25602740e1200c09e1aa6ced8b2
+  milestone: unassigned
+  status: todo
+- id: model:incoming_links_report
+  kind: model
+  source:
+    path: app/models/incoming_links_report.rb
+    sha256: c71e6bc197863fff925e6039236c259c74875c8c3fae9b8998bad3dda69cf3de
+  milestone: unassigned
+  status: todo
+- id: model:incoming_referer
+  kind: model
+  source:
+    path: app/models/incoming_referer.rb
+    sha256: d150fb6f50173b620431640056de9c18157ee0109778c2a661897bf1153d4297
+  milestone: unassigned
+  status: todo
+- id: model:interface_color_selector_setting
+  kind: model
+  source:
+    path: app/models/interface_color_selector_setting.rb
+    sha256: 923efcc23b9c16cf0cb3f8a6e8a373e4e314c0b3cbd56ab30904670cf74408de
+  milestone: unassigned
+  status: todo
+- id: model:invite
+  kind: model
+  source:
+    path: app/models/invite.rb
+    sha256: 53b38943cb953069d140e7b1b502eea94c7cc769035af742000afc9f4283b7e0
+  milestone: unassigned
+  status: todo
+- id: model:invite_redeemer
+  kind: model
+  source:
+    path: app/models/invite_redeemer.rb
+    sha256: 8acdf9ed35c5767aaa310480dbb496ac0439d28dc3edea69ab1174d3ed39d621
+  milestone: unassigned
+  status: todo
+- id: model:invited_group
+  kind: model
+  source:
+    path: app/models/invited_group.rb
+    sha256: 7b1e1afe229fc6cab83349dd015c830778a295db466918160920bc6c27039658
+  milestone: unassigned
+  status: todo
+- id: model:invited_user
+  kind: model
+  source:
+    path: app/models/invited_user.rb
+    sha256: 086ec3e9ead389043e0fec68b06dea1b530d9c4312c97a8950c0a648326906cc
+  milestone: unassigned
+  status: todo
+- id: model:javascript_cache
+  kind: model
+  source:
+    path: app/models/javascript_cache.rb
+    sha256: 00d6c6041337c44194ea848c33b525e11d36a12e0baebd7a0ec415a981fd53ec
+  milestone: unassigned
+  status: todo
+- id: model:like_notification_frequency_site_setting
+  kind: model
+  source:
+    path: app/models/like_notification_frequency_site_setting.rb
+    sha256: b7021e21ab87b6fabf975ce637d08a66110e81e6ba64a8b70c25a4903838b8ab
+  milestone: unassigned
+  status: todo
+- id: model:linked_topic
+  kind: model
+  source:
+    path: app/models/linked_topic.rb
+    sha256: 336576a36b41571184c1d32407073a68cad192ae92d30249b507876e92881ea9
+  milestone: unassigned
+  status: todo
+- id: model:locale_site_setting
+  kind: model
+  source:
+    path: app/models/locale_site_setting.rb
+    sha256: ac2b5f9b96056e1232f55a504f248429271eab39feaf2066062a36d01aabbcc7
+  milestone: unassigned
+  status: todo
+- id: model:mailing_list_mode_site_setting
+  kind: model
+  source:
+    path: app/models/mailing_list_mode_site_setting.rb
+    sha256: f8439cd949b976e1c24efe593c2ee85b1fccd299acca3c96643e48075220970f
+  milestone: unassigned
+  status: todo
+- id: model:mcp_audit_log
+  kind: model
+  source:
+    path: app/models/mcp_audit_log.rb
+    sha256: 7a0aa4774f774e05b2071965d4ba114fca54a198fbe9f728a38fff15a1780ff1
+  milestone: unassigned
+  status: todo
+- id: model:mcp_group_scope
+  kind: model
+  source:
+    path: app/models/mcp_group_scope.rb
+    sha256: 2ecd095f6d990169e722641136823cfb342c5d4dfbb6e4b95341993a17be05b2
+  milestone: unassigned
+  status: todo
+- id: model:mcp_oauth_access_token
+  kind: model
+  source:
+    path: app/models/mcp_oauth_access_token.rb
+    sha256: 0f5939b33b3506ca043ad65ba8f53e59c5d25ed0d7cade5e1b87b713ef0d78d1
+  milestone: unassigned
+  status: todo
+- id: model:mcp_oauth_authorization
+  kind: model
+  source:
+    path: app/models/mcp_oauth_authorization.rb
+    sha256: bd2857f2ff71044138d61444532a46a4eee106d642632cd21ed1e27c8d0fa140
+  milestone: unassigned
+  status: todo
+- id: model:mcp_oauth_authorization_code
+  kind: model
+  source:
+    path: app/models/mcp_oauth_authorization_code.rb
+    sha256: e813912d822ac7cf05a6efe624a3fd2c6b2835565778e3ab20b01c2d50331837
+  milestone: unassigned
+  status: todo
+- id: model:mcp_oauth_authorization_scope
+  kind: model
+  source:
+    path: app/models/mcp_oauth_authorization_scope.rb
+    sha256: dc3d5dca42729ebfad2d2ee30e0e39e2dabb6a6351baa0a203cb28c279c61e9c
+  milestone: unassigned
+  status: todo
+- id: model:mcp_oauth_client
+  kind: model
+  source:
+    path: app/models/mcp_oauth_client.rb
+    sha256: 270040288dca686cd3b77c9d874a63ad98abf6d0808cc911455cdb8ae11f5192
+  milestone: unassigned
+  status: todo
+- id: model:mcp_oauth_client_id_metadata_policy
+  kind: model
+  source:
+    path: app/models/mcp_oauth_client_id_metadata_policy.rb
+    sha256: 0427c14487c5201815f722cad07925046a7d15a4bd24feac8505fa82e433d125
+  milestone: unassigned
+  status: todo
+- id: model:mcp_oauth_refresh_token
+  kind: model
+  source:
+    path: app/models/mcp_oauth_refresh_token.rb
+    sha256: 4c5e70537d95c444c7969e693dc4e0e4addab39b783419a27eedd0a2f95f040b
+  milestone: unassigned
+  status: todo
+- id: model:mcp_primitive
+  kind: model
+  source:
+    path: app/models/mcp_primitive.rb
+    sha256: d918c2693a85bebcf8b329de080d9b9ec11e0ae29d593d6cab7c8dd11a3bf147
+  milestone: unassigned
+  status: todo
+- id: model:mobile_category_page_style
+  kind: model
+  source:
+    path: app/models/mobile_category_page_style.rb
+    sha256: 0491b692a7cb0e739ecb906d82f18a5b1cf7a783d08b4b6c606583f4c6e3d94d
+  milestone: unassigned
+  status: todo
+- id: model:moved_post
+  kind: model
+  source:
+    path: app/models/moved_post.rb
+    sha256: e15433c7ac2a21aeba18c8461eea7cfbe9038325220885b5c618b3fe52b35336
+  milestone: unassigned
+  status: todo
+- id: model:muted_user
+  kind: model
+  source:
+    path: app/models/muted_user.rb
+    sha256: ac3461d7c3afb791dab59ff34f0ecf473dce8cdb668f17e3a25f0e98cfadeae2
+  milestone: unassigned
+  status: todo
+- id: model:navigation_menu_site_setting
+  kind: model
+  source:
+    path: app/models/navigation_menu_site_setting.rb
+    sha256: f97b6e4442e9590a7cd494b28c24415e9881b7c7dc584a41e049c29e7f12fee6
+  milestone: unassigned
+  status: todo
+- id: model:nested_topic
+  kind: model
+  source:
+    path: app/models/nested_topic.rb
+    sha256: 5b67b1b7c6167fe9bf2904e68b27c15fddffb8678544ae80be56fb8443471a2a
+  milestone: unassigned
+  status: todo
+- id: model:nested_view_post_stat
+  kind: model
+  source:
+    path: app/models/nested_view_post_stat.rb
+    sha256: 6da1b92b9bbd8ba8c1f469ef040ef40bbb9d6fde0ee221f552ab34270f6f058e
+  milestone: unassigned
+  status: todo
+- id: model:new_topic_duration_site_setting
+  kind: model
+  source:
+    path: app/models/new_topic_duration_site_setting.rb
+    sha256: 431e3c413700257a2a262b079b65cee35781e022bee50080036de4dbb8472d25
+  milestone: unassigned
+  status: todo
+- id: model:notification
+  kind: model
+  source:
+    path: app/models/notification.rb
+    sha256: 928f7697cf761551a85fe9cc4e8cfb0f4adb8d7bc7e1ffec2ab23f3d944619be
+  milestone: unassigned
+  status: todo
+- id: model:notification_level_when_replying_site_setting
+  kind: model
+  source:
+    path: app/models/notification_level_when_replying_site_setting.rb
+    sha256: 05e7d5f17583738a65fd26d5e315c91a9b723344b9995b2b154952fe6b1064ba
+  milestone: unassigned
+  status: todo
+- id: model:oauth2_user_info
+  kind: model
+  source:
+    path: app/models/oauth2_user_info.rb
+    sha256: 432fc0b18d7c5db34f3fdf465384a5558eb1ad6a070adce6531df457fbd30eee
+  milestone: unassigned
+  status: todo
+- id: model:onceoff_log
+  kind: model
+  source:
+    path: app/models/onceoff_log.rb
+    sha256: 3079fae44a49edbb9ddfb3afb7d057ec0fffab9a34d5b82d14c506165ce82c3c
+  milestone: unassigned
+  status: todo
+- id: model:onebox_locale_site_setting
+  kind: model
+  source:
+    path: app/models/onebox_locale_site_setting.rb
+    sha256: 415abb7c2100f6d5c8475e8d80722a5a1b0defb62f025a63cbf38708b1f392a5
+  milestone: unassigned
+  status: todo
+- id: model:optimized_image
+  kind: model
+  source:
+    path: app/models/optimized_image.rb
+    sha256: 5af3de603af6371f505fd0cf01826b7bf5db04c55ecbfd408882188389804400
+  milestone: unassigned
+  status: todo
+- id: model:optimized_video
+  kind: model
+  source:
+    path: app/models/optimized_video.rb
+    sha256: 6135c6a508c7c0ae00f86bf226b30d9fa022ac2d2c70a14ade09630e911011d4
+  milestone: unassigned
+  status: todo
+- id: model:permalink
+  kind: model
+  source:
+    path: app/models/permalink.rb
+    sha256: 8760d6048a2ea1c1554850857a6cc783d61585764f05a1a3bddbd76a8081bb9a
+  milestone: unassigned
+  status: todo
+- id: model:plugin_store
+  kind: model
+  source:
+    path: app/models/plugin_store.rb
+    sha256: 0ba777727967a18e681fadfe9968403a797275813989c6827f73412ddf5d37a0
+  milestone: unassigned
+  status: todo
+- id: model:plugin_store_row
+  kind: model
+  source:
+    path: app/models/plugin_store_row.rb
+    sha256: 2393ad391400c3482bdc8d2977845ebc24d16d4080e570451ca6761a94da498d
+  milestone: unassigned
+  status: todo
+- id: model:post
+  kind: model
+  source:
+    path: app/models/post.rb
+    sha256: 66a02146d1284c2773acef5bc8b5f26393ddf40d4d7dc289ef49d4eae95ef347
+  milestone: unassigned
+  status: todo
+- id: model:post_action
+  kind: model
+  source:
+    path: app/models/post_action.rb
+    sha256: 3d073da9d8516c65cd0d65417a967c9cacc1d8d8fee699c497c88d501ba037e4
+  milestone: unassigned
+  status: todo
+- id: model:post_action_type
+  kind: model
+  source:
+    path: app/models/post_action_type.rb
+    sha256: d1640ebe0f6e5f3aa42f40b37eee615db0a852914048d808df0368b34a32368b
+  milestone: unassigned
+  status: todo
+- id: model:post_analyzer
+  kind: model
+  source:
+    path: app/models/post_analyzer.rb
+    sha256: 555bbe7c853b52e9aa1dffb97930b5ab8029b5187654cccac0429779c6984c53
+  milestone: unassigned
+  status: todo
+- id: model:post_custom_field
+  kind: model
+  source:
+    path: app/models/post_custom_field.rb
+    sha256: d884bbecd0ab731268e0de76d69ab35b5283e98d878db0f89aa6147b9e8881d6
+  milestone: unassigned
+  status: todo
+- id: model:post_detail
+  kind: model
+  source:
+    path: app/models/post_detail.rb
+    sha256: d3baf787b67d9259ef2c0f57c3854842d9ef02e1d5adb24d34501f520621004c
+  milestone: unassigned
+  status: todo
+- id: model:post_hotlinked_media
+  kind: model
+  source:
+    path: app/models/post_hotlinked_media.rb
+    sha256: 0084cb19170c10683c8ac296fdc3f1ee715233da8a664012471b4c8180300ad2
+  milestone: unassigned
+  status: todo
+- id: model:post_localization
+  kind: model
+  source:
+    path: app/models/post_localization.rb
+    sha256: 61ccbf0c7f6b7813d3502a083eaf66edb6179997fcd6c77ba3b41f4df01cf820
+  milestone: unassigned
+  status: todo
+- id: model:post_mover
+  kind: model
+  source:
+    path: app/models/post_mover.rb
+    sha256: 2d9122f0909a8fd0c9262e83cb3f26f7a7ee409f925ce4e1a6010e50d3d2b272
+  milestone: unassigned
+  status: todo
+- id: model:post_reply
+  kind: model
+  source:
+    path: app/models/post_reply.rb
+    sha256: ad0440346ad3d6a85569d869e583e5d1276b44c706cc60fd975f2efc46052f71
+  milestone: unassigned
+  status: todo
+- id: model:post_reply_key
+  kind: model
+  source:
+    path: app/models/post_reply_key.rb
+    sha256: 49ad8caeca9a974653d74f45c0fcb39693119576aa5f3bb2c52cc4841be69aeb
+  milestone: unassigned
+  status: todo
+- id: model:post_revision
+  kind: model
+  source:
+    path: app/models/post_revision.rb
+    sha256: 0403bc96ba7727bf22f107e18477b478b2fb80e7bb0142ed8b50bef28b859995
+  milestone: unassigned
+  status: todo
+- id: model:post_search_data
+  kind: model
+  source:
+    path: app/models/post_search_data.rb
+    sha256: 93ed405c9ad3205377cdad340d229ba9609533284344f97e8918a50bdef5ffbe
+  milestone: unassigned
+  status: todo
+- id: model:post_stat
+  kind: model
+  source:
+    path: app/models/post_stat.rb
+    sha256: 9389240bf4746dd863f65a79a53bd4603b1eb3e28029c4143e16bd4cf1cf77b8
+  milestone: unassigned
+  status: todo
+- id: model:post_stripper
+  kind: model
+  source:
+    path: app/models/post_stripper.rb
+    sha256: ddbb9c9a78542816163e7532c88e269b79104cb9a1db19839389605943097624
+  milestone: unassigned
+  status: todo
+- id: model:post_timing
+  kind: model
+  source:
+    path: app/models/post_timing.rb
+    sha256: 6037e9f4be941157015ff94853defc95ee90bda8238603d49d251abc8f3be12c
+  milestone: unassigned
+  status: todo
+- id: model:previous_replies_site_setting
+  kind: model
+  source:
+    path: app/models/previous_replies_site_setting.rb
+    sha256: 5d0849b4852793a213cfb4ca074e3c51c5901c9b9e26d20ce088f9f4eabaf92c
+  milestone: unassigned
+  status: todo
+- id: model:private_message_topic_tracking_state
+  kind: model
+  source:
+    path: app/models/private_message_topic_tracking_state.rb
+    sha256: 6d68fd4306fac5040e4430549f7baae0fdce2d5b3e41d7a65dc85a6a835fdba9
+  milestone: unassigned
+  status: todo
+- id: model:problem_check
+  kind: model
+  source:
+    path: app/models/problem_check.rb
+    sha256: 932f6beb65f03ab877da0aac9bc695492f2d0408c431e4994cb3135af9d57e2d
+  milestone: unassigned
+  status: todo
+- id: model:problem_check_tracker
+  kind: model
+  source:
+    path: app/models/problem_check_tracker.rb
+    sha256: c2d83bdd01e42ce86429342e2bc2f1cdb69e888fdd2cef4edacf5487fcf11784
+  milestone: unassigned
+  status: todo
+- id: model:published_page
+  kind: model
+  source:
+    path: app/models/published_page.rb
+    sha256: 89a6d4066f5f706caa068f4f9a7f3130da1b92071549b5bf7bbb5dda4c3b19e1
+  milestone: unassigned
+  status: todo
+- id: model:push_subscription
+  kind: model
+  source:
+    path: app/models/push_subscription.rb
+    sha256: a5654d01fe334858546c1f9f520a72862ae0aa8dc19413a187192673f50551b5
+  milestone: unassigned
+  status: todo
+- id: model:quoted_post
+  kind: model
+  source:
+    path: app/models/quoted_post.rb
+    sha256: 1689248dc896043c8c70041d92c91fc7f864e98486b2dc60365c7422f4dac21f
+  milestone: unassigned
+  status: todo
+- id: model:redelivering_webhook_event
+  kind: model
+  source:
+    path: app/models/redelivering_webhook_event.rb
+    sha256: 035cd72d2749d46686eed4863ba323695e7dcc9943fde7e2b0cadc56b742eb6c
+  milestone: unassigned
+  status: todo
+- id: model:remote_theme
+  kind: model
+  source:
+    path: app/models/remote_theme.rb
+    sha256: 67ff3fd35051c8de40d6af95235fe50740716f9ff0eaaac96b46e874b9ca1788
+  milestone: unassigned
+  status: todo
+- id: model:remove_muted_tags_from_latest_site_setting
+  kind: model
+  source:
+    path: app/models/remove_muted_tags_from_latest_site_setting.rb
+    sha256: 21189234cad70622ad9a0061994cdcef2d0aa8fa4edf6cd739f4d3a9a1bc4e2e
+  milestone: unassigned
+  status: todo
+- id: model:report
+  kind: model
+  source:
+    path: app/models/report.rb
+    sha256: 1dbe5b0d1f62802d79b8dc846e9d106d30ea23652e8573e2be46bcc59ff4fde5
+  milestone: unassigned
+  status: todo
+- id: model:retired_user_auth_token
+  kind: model
+  source:
+    path: app/models/retired_user_auth_token.rb
+    sha256: c61521fd9312529c1dc3faa8647d22f67b6d008fdba49fbcbdf7800efa10a298
+  milestone: unassigned
+  status: todo
+- id: model:reviewable
+  kind: model
+  source:
+    path: app/models/reviewable.rb
+    sha256: 22e9c125bd5a66311575312fdd6f3ac74980e4179e7ca20a5262eee06cca3bf2
+  milestone: unassigned
+  status: todo
+- id: model:reviewable/unknown_type
+  kind: model
+  source:
+    path: app/models/reviewable/unknown_type.rb
+    sha256: c12e49341cf0c678c694fc91e746f325a2fe1390da00c33ffd9d1ca59e17e9c7
+  milestone: unassigned
+  status: todo
+- id: model:reviewable_claimed_topic
+  kind: model
+  source:
+    path: app/models/reviewable_claimed_topic.rb
+    sha256: ea6c554de30f19e97ec2b046cd834786af75539f557d2a526af6b627afdb5c5b
+  milestone: unassigned
+  status: todo
+- id: model:reviewable_flagged_post
+  kind: model
+  source:
+    path: app/models/reviewable_flagged_post.rb
+    sha256: 1e50d1684431ae72b311a35da2b256d2ab213042aa16d6af4a5e9f9a916e4406
+  milestone: unassigned
+  status: todo
+- id: model:reviewable_flagged_profile
+  kind: model
+  source:
+    path: app/models/reviewable_flagged_profile.rb
+    sha256: 8ca4a8b5e39e392d14e63d9d11eb60a4403a772e8cdff87c1579c9580324f2e0
+  milestone: unassigned
+  status: todo
+- id: model:reviewable_history
+  kind: model
+  source:
+    path: app/models/reviewable_history.rb
+    sha256: b16bb14cb1d0d4682e18d610698ceed91ef6e80b89e42c8275c4963b838f72b9
+  milestone: unassigned
+  status: todo
+- id: model:reviewable_note
+  kind: model
+  source:
+    path: app/models/reviewable_note.rb
+    sha256: e95fc60af3a196a828094f9ce63d37d752a9edff67cd9fdff45b8d9afb0876d9
+  milestone: unassigned
+  status: todo
+- id: model:reviewable_post
+  kind: model
+  source:
+    path: app/models/reviewable_post.rb
+    sha256: 404b4bc47ad5280134c881bdce3a569286d569c93c3c938f4c6736eae9d8493b
+  milestone: unassigned
+  status: todo
+- id: model:reviewable_priority_setting
+  kind: model
+  source:
+    path: app/models/reviewable_priority_setting.rb
+    sha256: e13b42c3e7692f83867be87b0ffc75a8d07651cc7a89edbcf2a6e08f4f1f3693
+  milestone: unassigned
+  status: todo
+- id: model:reviewable_queued_post
+  kind: model
+  source:
+    path: app/models/reviewable_queued_post.rb
+    sha256: a024729f1020d53184965450eeff750121a63b79d8d11f7f738a91108bb8dd2b
+  milestone: unassigned
+  status: todo
+- id: model:reviewable_score
+  kind: model
+  source:
+    path: app/models/reviewable_score.rb
+    sha256: d7dd88c39b524d3ead693294a138958abf1a6d0135f72c6aee56e461cbb73cc3
+  milestone: unassigned
+  status: todo
+- id: model:reviewable_sensitivity_setting
+  kind: model
+  source:
+    path: app/models/reviewable_sensitivity_setting.rb
+    sha256: 0492f5a62665144d83c8539eab78976e6da5d1cc5ff881a5754968299a202817
+  milestone: unassigned
+  status: todo
+- id: model:reviewable_user
+  kind: model
+  source:
+    path: app/models/reviewable_user.rb
+    sha256: 877b7a9e7f7ecc5f2ef178954e8f592b84061f2e70a333fb7318919bfee4c97d
+  milestone: unassigned
+  status: todo
+- id: model:s3_region_site_setting
+  kind: model
+  source:
+    path: app/models/s3_region_site_setting.rb
+    sha256: d62ea0eafea398bfa376283d33b17ea9da050370f107e40b682e521f51fc63de
+  milestone: unassigned
+  status: todo
+- id: model:screened_email
+  kind: model
+  source:
+    path: app/models/screened_email.rb
+    sha256: fce811f4f8c1c2b8667440a82fdd31172bcb32662f0cca3297109143814d9a45
+  milestone: unassigned
+  status: todo
+- id: model:screened_ip_address
+  kind: model
+  source:
+    path: app/models/screened_ip_address.rb
+    sha256: a4887474307180a7a8adfce11f57d4eb874b69fd2f40e4d4b52d140d4cf91cab
+  milestone: unassigned
+  status: todo
+- id: model:screened_url
+  kind: model
+  source:
+    path: app/models/screened_url.rb
+    sha256: 2deb602350f17e2908b50b7cca75570f424f4fbed4025d6b12898513cd85e71f
+  milestone: unassigned
+  status: todo
+- id: model:search_experience_site_setting
+  kind: model
+  source:
+    path: app/models/search_experience_site_setting.rb
+    sha256: 33b45c1b9262bb6fbfc1617783b21f4a1c0cd32c0bd22d9a295d5d82d53eed51
+  milestone: unassigned
+  status: todo
+- id: model:search_log
+  kind: model
+  source:
+    path: app/models/search_log.rb
+    sha256: a4d679cddd9c4c8ab8c72924d1c6746d8e1c0a0db9f250f1de2a449588553777
+  milestone: unassigned
+  status: todo
+- id: model:search_sort_order_site_setting
+  kind: model
+  source:
+    path: app/models/search_sort_order_site_setting.rb
+    sha256: ca9ecd9aa23cb116d8e58731d102a3d23c311e8f4f3ee2ab6440ad255f4359f6
+  milestone: unassigned
+  status: todo
+- id: model:shared_draft
+  kind: model
+  source:
+    path: app/models/shared_draft.rb
+    sha256: b6be22773216c0367b3fd719040948fdd52be8fef0eb79e7f39decd281bcc9e1
+  milestone: unassigned
+  status: todo
+- id: model:shelved_notification
+  kind: model
+  source:
+    path: app/models/shelved_notification.rb
+    sha256: cf06be5c9ed795350560cfe081d0f732cf7d12882c68668e298b966519d98a69
+  milestone: unassigned
+  status: todo
+- id: model:sidebar_section
+  kind: model
+  source:
+    path: app/models/sidebar_section.rb
+    sha256: 084da3aa65af4fdeb086f3cdd4be69feb9ae5875403dc35a61b282c7643ca71c
+  milestone: unassigned
+  status: todo
+- id: model:sidebar_section_link
+  kind: model
+  source:
+    path: app/models/sidebar_section_link.rb
+    sha256: 2ee08423e8d9af03388f9c32ca44217bf21ef8a5792cc691f0907ddf55ffb247
+  milestone: unassigned
+  status: todo
+- id: model:sidebar_section_localization
+  kind: model
+  source:
+    path: app/models/sidebar_section_localization.rb
+    sha256: 0163694797dac0f0d0b002e7345cfe962fcbced26e68679886244960f6b7307a
+  milestone: unassigned
+  status: todo
+- id: model:sidebar_url
+  kind: model
+  source:
+    path: app/models/sidebar_url.rb
+    sha256: 6c3783bcf61e17ba18ff3b6d3719f8e0b87c6d7d662e3317ca88c93d84232f9a
+  milestone: unassigned
+  status: todo
+- id: model:sidebar_url_localization
+  kind: model
+  source:
+    path: app/models/sidebar_url_localization.rb
+    sha256: 519d33f771ed7fce392016263a2731d5b82098c091327361985f4a12630a52f2
+  milestone: unassigned
+  status: todo
+- id: model:single_sign_on_record
+  kind: model
+  source:
+    path: app/models/single_sign_on_record.rb
+    sha256: 8e68d370a5f74ac6fb472c00ec04188d16afba25998af24892ba53914f6f82cc
+  milestone: unassigned
+  status: todo
+- id: model:site
+  kind: model
+  source:
+    path: app/models/site.rb
+    sha256: 4ea01b7bddc0c0f57915abebef94a013e95cf92a28f1ba9262b5aee21d499d45
+  milestone: unassigned
+  status: todo
+- id: model:site_setting
+  kind: model
+  source:
+    path: app/models/site_setting.rb
+    sha256: 523fc210ddad04cabfe53979d18e6a5f0b858031a5234e5e12d79faa2894b8a9
+  milestone: unassigned
+  status: todo
+- id: model:site_setting_group
+  kind: model
+  source:
+    path: app/models/site_setting_group.rb
+    sha256: bd12e928ed8999d687b0dc67aad1924ffddab0a8744a9b943ecb7865700f6dea
+  milestone: unassigned
+  status: todo
+- id: model:site_setting_localization
+  kind: model
+  source:
+    path: app/models/site_setting_localization.rb
+    sha256: 49a970c19d8203d7d5ee1021c441e7af9c17abca74e03beb742c6c67a1e5f433
+  milestone: unassigned
+  status: todo
+- id: model:sitemap
+  kind: model
+  source:
+    path: app/models/sitemap.rb
+    sha256: 4df0e9c5022c7acc044381407f8d49c1705dfc5b3cdbf6271f5301e2ac888e8e
+  milestone: unassigned
+  status: todo
+- id: model:skipped_email_log
+  kind: model
+  source:
+    path: app/models/skipped_email_log.rb
+    sha256: fbf8199b0537324860c386d62b5e46c6d8d860df3464f06f252a5173d50e2a4f
+  milestone: unassigned
+  status: todo
+- id: model:slug_setting
+  kind: model
+  source:
+    path: app/models/slug_setting.rb
+    sha256: dd26fbf146f516ee7690d858fc8000fb33846f2db6ee00b974eb1df40f48e471
+  milestone: unassigned
+  status: todo
+- id: model:stat
+  kind: model
+  source:
+    path: app/models/stat.rb
+    sha256: 8a0cc5c0aefa258c9114c499b33565422c62abbd60ef3477ad29a416f5040486
+  milestone: unassigned
+  status: todo
+- id: model:stylesheet_cache
+  kind: model
+  source:
+    path: app/models/stylesheet_cache.rb
+    sha256: a0a9d98927f7051ca282cde64ad0c9476d64921e8eaaab23b69d32943329b1d7
+  milestone: unassigned
+  status: todo
+- id: model:tag
+  kind: model
+  source:
+    path: app/models/tag.rb
+    sha256: 25921adce6b54575faa53085a16894d2cca36dfa7b3b0b44c08832454aca8187
+  milestone: unassigned
+  status: todo
+- id: model:tag_group
+  kind: model
+  source:
+    path: app/models/tag_group.rb
+    sha256: e0f92b49351b31fe9805ff6f265394cb5b7b49e720d155fc74194a27748ec758
+  milestone: unassigned
+  status: todo
+- id: model:tag_group_membership
+  kind: model
+  source:
+    path: app/models/tag_group_membership.rb
+    sha256: 7e45033c77dc5eb4f915ed9969b326fd2a41ec38af2c3534026edf8f32e430a7
+  milestone: unassigned
+  status: todo
+- id: model:tag_group_permission
+  kind: model
+  source:
+    path: app/models/tag_group_permission.rb
+    sha256: 317588ad512e33f5d8776b2fd606e60b8bcce6ae9d641be15b6d0a986ba4b831
+  milestone: unassigned
+  status: todo
+- id: model:tag_localization
+  kind: model
+  source:
+    path: app/models/tag_localization.rb
+    sha256: b2d750d1fe89c8601bd4a001def20441f8f2522b2109b3ac51801d263dbd4c71
+  milestone: unassigned
+  status: todo
+- id: model:tag_search_data
+  kind: model
+  source:
+    path: app/models/tag_search_data.rb
+    sha256: 995d27b670392be1d076fc650a9c5da19f32600262991ce2e4549d775016d491
+  milestone: unassigned
+  status: todo
+- id: model:tag_user
+  kind: model
+  source:
+    path: app/models/tag_user.rb
+    sha256: 91d77b4a0f8ab81cdfd07dec1d020bbb120e84f36f04e75d156943b0214d242e
+  milestone: unassigned
+  status: todo
+- id: model:theme
+  kind: model
+  source:
+    path: app/models/theme.rb
+    sha256: ca1762816f670880fac17f3d7842951a84a58f6a29b3c2a5bd1868d7eb134d4c
+  milestone: unassigned
+  status: todo
+- id: model:theme_field
+  kind: model
+  source:
+    path: app/models/theme_field.rb
+    sha256: a276c732d42cac0129a8ef54053794b9371e3e5c7880144391de3bd5247c16b4
+  milestone: unassigned
+  status: todo
+- id: model:theme_modifier_set
+  kind: model
+  source:
+    path: app/models/theme_modifier_set.rb
+    sha256: b04fb4f49b36945703d0fc83c08418bf1069f712a16a7084d444eb84fd5ff955
+  milestone: unassigned
+  status: todo
+- id: model:theme_setting
+  kind: model
+  source:
+    path: app/models/theme_setting.rb
+    sha256: ac70e95bec2bed491d2d85ea64446d0235afd0bf0ce095ac79be44da7b045089
+  milestone: unassigned
+  status: todo
+- id: model:theme_settings_migration
+  kind: model
+  source:
+    path: app/models/theme_settings_migration.rb
+    sha256: 9f1d65e348c7c0619d931b9450af7cf12cd6ff69264d708f2deb41706e29c52b
+  milestone: unassigned
+  status: todo
+- id: model:theme_site_setting
+  kind: model
+  source:
+    path: app/models/theme_site_setting.rb
+    sha256: a6a81a19afed775b3043cd75bb067c6d4277440891bcc1e695ad486c999abeef
+  milestone: unassigned
+  status: todo
+- id: model:theme_svg_sprite
+  kind: model
+  source:
+    path: app/models/theme_svg_sprite.rb
+    sha256: 4b361f078922954ab3ce34de5ec69f5c561effd0e5b130ef2da686e7c226b8d3
+  milestone: unassigned
+  status: todo
+- id: model:theme_translation_override
+  kind: model
+  source:
+    path: app/models/theme_translation_override.rb
+    sha256: 34ef5c4e4e5c152ee0afb49fa8be97204602fc7e420d6f343e6e9ccc6818b0dc
+  milestone: unassigned
+  status: todo
+- id: model:top_lists
+  kind: model
+  source:
+    path: app/models/top_lists.rb
+    sha256: f38fca81be5350afd23011233456ee53eda72d9a8be480312a82570595d8093a
+  milestone: unassigned
+  status: todo
+- id: model:top_menu_item
+  kind: model
+  source:
+    path: app/models/top_menu_item.rb
+    sha256: f6a9b57fce5de03add139593c6a217ca88f358b87eb8dd44dbe5d461b2d5c83b
+  milestone: unassigned
+  status: todo
+- id: model:top_topic
+  kind: model
+  source:
+    path: app/models/top_topic.rb
+    sha256: e4cf822014910da4f23497f5d737af7338734b84e5ca15332f5b40487d7667b4
+  milestone: unassigned
+  status: todo
+- id: model:topic
+  kind: model
+  source:
+    path: app/models/topic.rb
+    sha256: 07908bab986a65c4a0ee85af88624b86c4b6f875d097cb01ae59b97c46e7718d
+  milestone: unassigned
+  status: todo
+- id: model:topic/keyword_search
+  kind: model
+  source:
+    path: app/models/topic/keyword_search.rb
+    sha256: 0715babb7a9c96fe1bcc1a5259adb359de9b6ab194694c961f7e52a9d22d397a
+  milestone: unassigned
+  status: todo
+- id: model:topic_allowed_group
+  kind: model
+  source:
+    path: app/models/topic_allowed_group.rb
+    sha256: d67728a8700ea5404d6b676e4662e97dc91f2a7cce519d3fd34f515301afa2f7
+  milestone: unassigned
+  status: todo
+- id: model:topic_allowed_user
+  kind: model
+  source:
+    path: app/models/topic_allowed_user.rb
+    sha256: 397e7821ec069f6c7a3f07921ff73f1609acccb2861c278220f9e2c3ac10953e
+  milestone: unassigned
+  status: todo
+- id: model:topic_converter
+  kind: model
+  source:
+    path: app/models/topic_converter.rb
+    sha256: 47af9f44c05f692ee3e1b35e74423b68224a495192ed96cac564a113c376adcb
+  milestone: unassigned
+  status: todo
+- id: model:topic_custom_field
+  kind: model
+  source:
+    path: app/models/topic_custom_field.rb
+    sha256: 7fb71982f49ceef16de78aaf067beea5adc3f915e41a9b8bda607800d04cb1b3
+  milestone: unassigned
+  status: todo
+- id: model:topic_embed
+  kind: model
+  source:
+    path: app/models/topic_embed.rb
+    sha256: 8051e6ba04ffb3c6411ac74eda93b26ce1e74f4d1f74f4f467e4353419cf3e0f
+  milestone: unassigned
+  status: todo
+- id: model:topic_embed_alias
+  kind: model
+  source:
+    path: app/models/topic_embed_alias.rb
+    sha256: 00d302cf5ff076fb17836eb3eaac45a00b84372ae73f895750bd8f84386e85f1
+  milestone: unassigned
+  status: todo
+- id: model:topic_featured_users
+  kind: model
+  source:
+    path: app/models/topic_featured_users.rb
+    sha256: 59f26619198c8775cc8a8511b79ef0ff300eb4046628c859f7b74abae40c3956
+  milestone: unassigned
+  status: todo
+- id: model:topic_group
+  kind: model
+  source:
+    path: app/models/topic_group.rb
+    sha256: 461d0c3c24d3bce6faaf7698c56fc70504bd4fd51f6055411826d8e6f9bd8a35
+  milestone: unassigned
+  status: todo
+- id: model:topic_hot_score
+  kind: model
+  source:
+    path: app/models/topic_hot_score.rb
+    sha256: 8094cc3a17dec48b466697b40d58df7a248b6a2b209301c5bba49002f1d0f40b
+  milestone: unassigned
+  status: todo
+- id: model:topic_invite
+  kind: model
+  source:
+    path: app/models/topic_invite.rb
+    sha256: fbce525759aa44ffc52e28a0eab957fe720061cacf3ef1497038eb05b357d717
+  milestone: unassigned
+  status: todo
+- id: model:topic_link
+  kind: model
+  source:
+    path: app/models/topic_link.rb
+    sha256: 2aaf5f4f406449a641e5d16f332d35af9982e59db3b582d4c205fc8a854caafd
+  milestone: unassigned
+  status: todo
+- id: model:topic_link_click
+  kind: model
+  source:
+    path: app/models/topic_link_click.rb
+    sha256: 529c43764990e495dc164c4169989a391d4ff264cab102f212a35c7a2907bdbc
+  milestone: unassigned
+  status: todo
+- id: model:topic_list
+  kind: model
+  source:
+    path: app/models/topic_list.rb
+    sha256: 60e0f5eb82442fbc451f0686d404e3d8fa44a1d47d10f01b556a5b258131282c
+  milestone: unassigned
+  status: todo
+- id: model:topic_localization
+  kind: model
+  source:
+    path: app/models/topic_localization.rb
+    sha256: 37563b1c97d64ae4139945da14468ff3582a567ad960358f024008970898cd8c
+  milestone: unassigned
+  status: todo
+- id: model:topic_notifier
+  kind: model
+  source:
+    path: app/models/topic_notifier.rb
+    sha256: e55b9efc7da3c5f697e4d8312d2d23898000542f458b36dbd236eed949dfefeb
+  milestone: unassigned
+  status: todo
+- id: model:topic_participant_groups_summary
+  kind: model
+  source:
+    path: app/models/topic_participant_groups_summary.rb
+    sha256: 21bb4335d488df2a8690205ab139d0dcb39e8bae5a3d381dc21549cec6fe7757
+  milestone: unassigned
+  status: todo
+- id: model:topic_participants_summary
+  kind: model
+  source:
+    path: app/models/topic_participants_summary.rb
+    sha256: 9b9f4124ac82e94554f281f267df4537e5a67020c8bd67a43ecc7cfc0e0a4f5b
+  milestone: unassigned
+  status: todo
+- id: model:topic_poster
+  kind: model
+  source:
+    path: app/models/topic_poster.rb
+    sha256: c1d027245196c80f03fa36b4ce79bdbc2167826e1d50ee085174eafa304fec20
+  milestone: unassigned
+  status: todo
+- id: model:topic_posters_summary
+  kind: model
+  source:
+    path: app/models/topic_posters_summary.rb
+    sha256: d8b01c7aae4ab1031579f0606831581bdc4f089991790da5a6895a0163d734a0
+  milestone: unassigned
+  status: todo
+- id: model:topic_search_data
+  kind: model
+  source:
+    path: app/models/topic_search_data.rb
+    sha256: 068d057bc4bbc3333a91b0f0b63d7c4173b2ea397451a25a639355b676403acc
+  milestone: unassigned
+  status: todo
+- id: model:topic_tag
+  kind: model
+  source:
+    path: app/models/topic_tag.rb
+    sha256: 34efee4eef567e9c6019926a91b906ddd92fa3b68d67f52f3f42710aa9bbe642
+  milestone: unassigned
+  status: todo
+- id: model:topic_thumbnail
+  kind: model
+  source:
+    path: app/models/topic_thumbnail.rb
+    sha256: ca1cae048c5a1a6ce86173c30b6bfcd7bf4d90ed2d35e47581d5c53fa64ceeca
+  milestone: unassigned
+  status: todo
+- id: model:topic_timer
+  kind: model
+  source:
+    path: app/models/topic_timer.rb
+    sha256: ca26cd3aa8a2c06c81e288f2f96123eabe9095e37cf36d863b40e23542da3d67
+  milestone: unassigned
+  status: todo
+- id: model:topic_tracking_state
+  kind: model
+  source:
+    path: app/models/topic_tracking_state.rb
+    sha256: e0cd6632eddb34c8165280ede007d2a2db12601c37b64662c0f352d250298f9a
+  milestone: unassigned
+  status: todo
+- id: model:topic_user
+  kind: model
+  source:
+    path: app/models/topic_user.rb
+    sha256: 71b73ec5c9b2a82cd06c8b52e191e8fed0a305c9ec28aa4146128c9b4e9512be
+  milestone: unassigned
+  status: todo
+- id: model:topic_view_item
+  kind: model
+  source:
+    path: app/models/topic_view_item.rb
+    sha256: 262527c7b2b7b4f382f4b035a9761a7a38aa92cbb2989caa8e08a62fcc3c41a8
+  milestone: unassigned
+  status: todo
+- id: model:topic_view_stat
+  kind: model
+  source:
+    path: app/models/topic_view_stat.rb
+    sha256: b0418c2c8dd055e0c550277fdbe3df966a7c4f0d48373070b4550d8a1c1fb28f
+  milestone: unassigned
+  status: todo
+- id: model:translation_override
+  kind: model
+  source:
+    path: app/models/translation_override.rb
+    sha256: 63cbcd0fac1f33de5bcd15391adcee9d08c3624a45a3ba4dc139d4c51f7dc5c8
+  milestone: unassigned
+  status: todo
+- id: model:trust_level3_requirements
+  kind: model
+  source:
+    path: app/models/trust_level3_requirements.rb
+    sha256: 31c52a1344c11c5b1afafd344c2cbc1b534e1545be27e54022c18a4a3588b314
+  milestone: unassigned
+  status: todo
+- id: model:trust_level_and_staff_and_disabled_setting
+  kind: model
+  source:
+    path: app/models/trust_level_and_staff_and_disabled_setting.rb
+    sha256: 7f51d81f4618374d5e974c36082da7dd9a754c6a32d9ae7f68c96baf86e5b73a
+  milestone: unassigned
+  status: todo
+- id: model:trust_level_and_staff_setting
+  kind: model
+  source:
+    path: app/models/trust_level_and_staff_setting.rb
+    sha256: bb4046b990ee05b0a31c1d37961fffbddbba923560e6c58b006c3b2e73ca4638
+  milestone: unassigned
+  status: todo
+- id: model:trust_level_setting
+  kind: model
+  source:
+    path: app/models/trust_level_setting.rb
+    sha256: f8fbcebc45990584c22740774e84c43be9dfbb4fdbd9051269d4c67abaff506c
+  milestone: unassigned
+  status: todo
+- id: model:unsubscribe_key
+  kind: model
+  source:
+    path: app/models/unsubscribe_key.rb
+    sha256: 73c92cc0eeacd7f72d70f10cc50dd7b0173cc2a152e23759bbedad344d808441
+  milestone: unassigned
+  status: todo
+- id: model:upcoming_change_event
+  kind: model
+  source:
+    path: app/models/upcoming_change_event.rb
+    sha256: d5685c78d9af4fda22dedacd5923f7f154f2fe7d19ae39f1274b616f9289761b
+  milestone: unassigned
+  status: todo
+- id: model:upload
+  kind: model
+  source:
+    path: app/models/upload.rb
+    sha256: 0df8f8934238658290c7ef3eeb197f7c798c53d382e59ee5b7cf58d1cfb07a29
+  milestone: unassigned
+  status: todo
+- id: model:upload_reference
+  kind: model
+  source:
+    path: app/models/upload_reference.rb
+    sha256: c54d6f21ad9c31baecddd5a2b66742de896292b15717f2cde559740db08ce4d1
+  milestone: unassigned
+  status: todo
+- id: model:user
+  kind: model
+  source:
+    path: app/models/user.rb
+    sha256: e5c009bb324cad113073d1c9baa08c57d3789d407170de1bb712b0d3a4704806
+  milestone: unassigned
+  status: todo
+- id: model:user_action
+  kind: model
+  source:
+    path: app/models/user_action.rb
+    sha256: 7bf8839da2f457f12b9c91c350f585eea29d4e5d38d2bccf45fdd9c9b3a2de9c
+  milestone: unassigned
+  status: todo
+- id: model:user_api_key
+  kind: model
+  source:
+    path: app/models/user_api_key.rb
+    sha256: a8df107c8a6b20d34756da46ffe1f349133ef46954fa60d5ff2b925da2862ff9
+  milestone: unassigned
+  status: todo
+- id: model:user_api_key_client
+  kind: model
+  source:
+    path: app/models/user_api_key_client.rb
+    sha256: 633ce5490be4bb0039acce59d20403b6ede92768da7f340dbf51b93b470538dd
+  milestone: unassigned
+  status: todo
+- id: model:user_api_key_client_scope
+  kind: model
+  source:
+    path: app/models/user_api_key_client_scope.rb
+    sha256: 9e6f338119fccc79c69c58d70c922a08b92cbdfd5debb94ec7d5862b44f16681
+  milestone: unassigned
+  status: todo
+- id: model:user_api_key_scope
+  kind: model
+  source:
+    path: app/models/user_api_key_scope.rb
+    sha256: eb14d8c010820176f9bc347e4b9926fd2b9c72b4853b1f2b7138da19af1d5f9c
+  milestone: unassigned
+  status: todo
+- id: model:user_archived_message
+  kind: model
+  source:
+    path: app/models/user_archived_message.rb
+    sha256: 9c6b534e4600c3d4c34ddbc465d688222b7f103417a31c9f103fec3d82dd4ecc
+  milestone: unassigned
+  status: todo
+- id: model:user_associated_account
+  kind: model
+  source:
+    path: app/models/user_associated_account.rb
+    sha256: acf2f9bc17b51a22d6a4d06edc661fbab10c0abad5756a5e8fead49631dfd805
+  milestone: unassigned
+  status: todo
+- id: model:user_associated_group
+  kind: model
+  source:
+    path: app/models/user_associated_group.rb
+    sha256: cb6afb6ed95d3525ee24fad3455e1a26c0af80f78c92e1702be8054586ed0bf2
+  milestone: unassigned
+  status: todo
+- id: model:user_auth_token
+  kind: model
+  source:
+    path: app/models/user_auth_token.rb
+    sha256: 9335301056396fa3921af3973becb9557ea6d04c052138b0e91cc4aabe9e9f6d
+  milestone: unassigned
+  status: todo
+- id: model:user_auth_token_log
+  kind: model
+  source:
+    path: app/models/user_auth_token_log.rb
+    sha256: 83f2b9a6d736bb9cfbc42303eff4f05d5f6c098f9da92107a7df98e77eb28b15
+  milestone: unassigned
+  status: todo
+- id: model:user_avatar
+  kind: model
+  source:
+    path: app/models/user_avatar.rb
+    sha256: c6752e54850417b1e0dea38096eacda8df4c88b057e78cfa936abc4198575d76
+  milestone: unassigned
+  status: todo
+- id: model:user_badge
+  kind: model
+  source:
+    path: app/models/user_badge.rb
+    sha256: b36c07abb4607e65ef491700725b47c29f91f8ef7d6501694e9af35d96fef1dd
+  milestone: unassigned
+  status: todo
+- id: model:user_badges
+  kind: model
+  source:
+    path: app/models/user_badges.rb
+    sha256: e3e88af6bc9eb0942ff9c68a7a798d6bc8fadf55178ff63d81e6fd561c6013f3
+  milestone: unassigned
+  status: todo
+- id: model:user_bookmark_list
+  kind: model
+  source:
+    path: app/models/user_bookmark_list.rb
+    sha256: 48283ab8ee443a04964b00a664f0606e69648d3817cdbedc3759ac6bbfeb4384
+  milestone: unassigned
+  status: todo
+- id: model:user_custom_field
+  kind: model
+  source:
+    path: app/models/user_custom_field.rb
+    sha256: f7802971f4bca9c12e97c1f2469267725bb4cdd27b8139356b57c95de3dc8650
+  milestone: unassigned
+  status: todo
+- id: model:user_email
+  kind: model
+  source:
+    path: app/models/user_email.rb
+    sha256: 40ed17e75dcb9b7d253b299dac2c00d0468dc09c5acdc08eed0931c7f5cb3b2d
+  milestone: unassigned
+  status: todo
+- id: model:user_export
+  kind: model
+  source:
+    path: app/models/user_export.rb
+    sha256: efa13e0eb476f92bc2f69d22a8f9b1f839033807bdd6e91938c324a07dd0f107
+  milestone: unassigned
+  status: todo
+- id: model:user_field
+  kind: model
+  source:
+    path: app/models/user_field.rb
+    sha256: 2d0009d13356f85cf3aa54745540dcca29f3153295a5852eba8987e4498e1edf
+  milestone: unassigned
+  status: todo
+- id: model:user_field_option
+  kind: model
+  source:
+    path: app/models/user_field_option.rb
+    sha256: 8e20d7806cddd32772e304b9bc53b50252c3b05b98c77c51bf113bfc759a580d
+  milestone: unassigned
+  status: todo
+- id: model:user_history
+  kind: model
+  source:
+    path: app/models/user_history.rb
+    sha256: b81ea8d0556dc92869547b18c2bb4f30a52b47005753396a943a1210b432f3d8
+  milestone: unassigned
+  status: todo
+- id: model:user_ip_address_history
+  kind: model
+  source:
+    path: app/models/user_ip_address_history.rb
+    sha256: 60747630002777e2c3f6abf37c84ba10efc80f995cc387e4f01cf4a3401f24f2
+  milestone: unassigned
+  status: todo
+- id: model:user_notification_schedule
+  kind: model
+  source:
+    path: app/models/user_notification_schedule.rb
+    sha256: 5a8e3411bd25902976e55d50ebfd2a2806add4068d187173723fdd425063e9bb
+  milestone: unassigned
+  status: todo
+- id: model:user_open_id
+  kind: model
+  source:
+    path: app/models/user_open_id.rb
+    sha256: c0551801f95dbe34c5de6182990718525b3ee58b12d3758136eb7a2f00f29eca
+  milestone: unassigned
+  status: todo
+- id: model:user_option
+  kind: model
+  source:
+    path: app/models/user_option.rb
+    sha256: 8bf701346085d42c995bbc8e17dc73cfd127c0ce986491a44258ee0430586b9f
+  milestone: unassigned
+  status: todo
+- id: model:user_password
+  kind: model
+  source:
+    path: app/models/user_password.rb
+    sha256: bad49aaa320f9a27d3f67ccbbc31a3773e7276b95162b8ee090641d6f473e990
+  milestone: unassigned
+  status: todo
+- id: model:user_profile
+  kind: model
+  source:
+    path: app/models/user_profile.rb
+    sha256: 762e322fa3a34ae9d8ae65bf07f4854c1e11032c1dbe4e1bab733b3d473481b1
+  milestone: unassigned
+  status: todo
+- id: model:user_profile_view
+  kind: model
+  source:
+    path: app/models/user_profile_view.rb
+    sha256: dc179011fb55dac14b4beb78292a91dd538d59ecedfa522518802751d26b49db
+  milestone: unassigned
+  status: todo
+- id: model:user_required_fields_version
+  kind: model
+  source:
+    path: app/models/user_required_fields_version.rb
+    sha256: f512990d1f45dfa101d63b3d9be29994e5bd69d21f914de87ead8e73a3e0c1a6
+  milestone: unassigned
+  status: todo
+- id: model:user_search
+  kind: model
+  source:
+    path: app/models/user_search.rb
+    sha256: 8999d8fd5abcbec13aec98b9c58a85f7f7c141563ef63c7f419affc35fcee8c8
+  milestone: unassigned
+  status: todo
+- id: model:user_search_data
+  kind: model
+  source:
+    path: app/models/user_search_data.rb
+    sha256: b78e4ce6e23ab90a00591e29f677311d70f9ca41654215269a2282333cab7190
+  milestone: unassigned
+  status: todo
+- id: model:user_second_factor
+  kind: model
+  source:
+    path: app/models/user_second_factor.rb
+    sha256: 7be481f83d9e8e03ef49f8d75dfbaa81ae5e30d5bb93420b2dc0d0bbc39f17b3
+  milestone: unassigned
+  status: todo
+- id: model:user_security_key
+  kind: model
+  source:
+    path: app/models/user_security_key.rb
+    sha256: fb998c3108bc792f0e272f675ac5f30c7031ac689e5da476d582999e3621a046
+  milestone: unassigned
+  status: todo
+- id: model:user_stat
+  kind: model
+  source:
+    path: app/models/user_stat.rb
+    sha256: b1f0d688a8c7fec4660c37c63c7bb663d92b03f801d2e49a5742d63f617f860a
+  milestone: unassigned
+  status: todo
+- id: model:user_status
+  kind: model
+  source:
+    path: app/models/user_status.rb
+    sha256: 8d313f20ada7d6da1857604b5d4d9be2beab55383fc5f1e0fbe51fab39aba183
+  milestone: unassigned
+  status: todo
+- id: model:user_summary
+  kind: model
+  source:
+    path: app/models/user_summary.rb
+    sha256: b93174e79b2227713a77bfb9dd0a998487c37d89c26ee6c16a5190f13ea7a923
+  milestone: unassigned
+  status: todo
+- id: model:user_upload
+  kind: model
+  source:
+    path: app/models/user_upload.rb
+    sha256: 254d1453edd80361c4ad74ba65ba7a401835f29b5c3926e293f4d4ec7bee5e45
+  milestone: unassigned
+  status: todo
+- id: model:user_visit
+  kind: model
+  source:
+    path: app/models/user_visit.rb
+    sha256: e4fe3aaf15a4faa151641836d93954c6cb3ea7685a61768a1e716830e05a5d0a
+  milestone: unassigned
+  status: todo
+- id: model:user_visit_daily_rollup
+  kind: model
+  source:
+    path: app/models/user_visit_daily_rollup.rb
+    sha256: 89b5b544879e7811e3ef96f4d3d07f2bbf629bb6757f5ab49a02506ce028b4cd
+  milestone: unassigned
+  status: todo
+- id: model:user_warning
+  kind: model
+  source:
+    path: app/models/user_warning.rb
+    sha256: 0fad8e0d012c88e53bb8dc70243e9aca38faeabf4c8e8ed233b94aad959d1d82
+  milestone: unassigned
+  status: todo
+- id: model:username_validator
+  kind: model
+  source:
+    path: app/models/username_validator.rb
+    sha256: 9c666e05aa39d81c5cc3095fe3ed7a97824b93ff6a22666dc36a3c2f75a6f42a
+  milestone: unassigned
+  status: todo
+- id: model:watched_word
+  kind: model
+  source:
+    path: app/models/watched_word.rb
+    sha256: 17767ab24deb56203d70a82b45476b2f869ea674fdae19920d72dd1f5e6aa528
+  milestone: unassigned
+  status: todo
+- id: model:watched_word_group
+  kind: model
+  source:
+    path: app/models/watched_word_group.rb
+    sha256: 112136bd38e6b9e877e4c6544e9cc43d15aa8938a173e38d40116c0a64bdc76b
+  milestone: unassigned
+  status: todo
+- id: model:web_crawler_request
+  kind: model
+  source:
+    path: app/models/web_crawler_request.rb
+    sha256: 3cca6fe071b4064e50ca5da460b94b7e3e98691d6b3254a358ba9a6187b924a7
+  milestone: unassigned
+  status: todo
+- id: model:web_hook
+  kind: model
+  source:
+    path: app/models/web_hook.rb
+    sha256: d59846b98767c4ccc24044a3a16157faf1705fa17877275563a44e494ff820d7
+  milestone: unassigned
+  status: todo
+- id: model:web_hook_event
+  kind: model
+  source:
+    path: app/models/web_hook_event.rb
+    sha256: 98f76ae2e3a38f07083768fc93cd8c9085241abf5496bff720ef374c4050f3e1
+  milestone: unassigned
+  status: todo
+- id: model:web_hook_event_type
+  kind: model
+  source:
+    path: app/models/web_hook_event_type.rb
+    sha256: 360c49dfacd77fa3359cf0b2ccfcaa4d644ec05593e495c6c78d2eb598e6d323
+  milestone: unassigned
+  status: todo
+- id: model:web_hook_event_types_hook
+  kind: model
+  source:
+    path: app/models/web_hook_event_types_hook.rb
+    sha256: b9dee25e8691dd0ba652ee757175fd5c1c55359a82c78d75c787e2f7c651ebe9
+  milestone: unassigned
+  status: todo
+- id: model:web_hook_events_daily_aggregate
+  kind: model
+  source:
+    path: app/models/web_hook_events_daily_aggregate.rb
+    sha256: c7ea4955d7a51ad98dc486d0487b0843ef627365addd56a58bfa98c312037a60
+  milestone: unassigned
+  status: todo
+- id: model:welcome_banner_location
+  kind: model
+  source:
+    path: app/models/welcome_banner_location.rb
+    sha256: 4d8f8a5989f8a0839e63a7f5a9a1e2d4b0e59043b4eb0a0448e49ca8ee07662f
+  milestone: unassigned
+  status: todo
+- id: model:welcome_banner_page_visibility
+  kind: model
+  source:
+    path: app/models/welcome_banner_page_visibility.rb
+    sha256: e6a8a04217533748a1854652ba57e7b29df7eff5f92d2997bcfec29ec272e3a0
+  milestone: unassigned
+  status: todo

@@ -1,0 +1,1722 @@
+- id: serializer:about_serializer
+  kind: serializer
+  source:
+    path: app/serializers/about_serializer.rb
+    sha256: 1bfb253aa48d8e15cd21a0529ec30653ec4017a56632e71b5cb2e4c138ebc8cb
+  milestone: unassigned
+  status: todo
+- id: serializer:admin_badge_serializer
+  kind: serializer
+  source:
+    path: app/serializers/admin_badge_serializer.rb
+    sha256: 643e0db86154ecc56a6fc48f7a781636aad55c05df2f2d49ca28972bc84feea8
+  milestone: unassigned
+  status: todo
+- id: serializer:admin_badges_serializer
+  kind: serializer
+  source:
+    path: app/serializers/admin_badges_serializer.rb
+    sha256: cc1613cb88312428c10d40b621a6114c730ce40650e2c17f23bf3d9566daecc5
+  milestone: unassigned
+  status: todo
+- id: serializer:admin_category_badge_serializer
+  kind: serializer
+  source:
+    path: app/serializers/admin_category_badge_serializer.rb
+    sha256: fbbe8ab8e2d2320774394c2334acd754b3df269d7806746e1d1d2ac11c30dcf1
+  milestone: unassigned
+  status: todo
+- id: serializer:admin_category_serializer
+  kind: serializer
+  source:
+    path: app/serializers/admin_category_serializer.rb
+    sha256: 000c636681d82de12ccc58fc1e1e10e9a6bf3e6f445e80b7ce1c7aac9d22dc26
+  milestone: unassigned
+  status: todo
+- id: serializer:admin_detailed_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/admin_detailed_user_serializer.rb
+    sha256: 42d34dd03dfabfd39c854d3489577c6c58639765e6ecf7929fd991f78d2dddcd
+  milestone: unassigned
+  status: todo
+- id: serializer:admin_email_template_serializer
+  kind: serializer
+  source:
+    path: app/serializers/admin_email_template_serializer.rb
+    sha256: 9f69c704ea6673db754842571eea134135c317609871a0a2ed18d9704348ce84
+  milestone: unassigned
+  status: todo
+- id: serializer:admin_form_template_serializer
+  kind: serializer
+  source:
+    path: app/serializers/admin_form_template_serializer.rb
+    sha256: 5341955be2907f2e482a12587cc1c15f2bc077acb19690658806c5252d44db83
+  milestone: unassigned
+  status: todo
+- id: serializer:admin_notice_serializer
+  kind: serializer
+  source:
+    path: app/serializers/admin_notice_serializer.rb
+    sha256: 3ed903ff490e0d7ace784d6ec2a5de8906f003410df6891531c88e59ec1e3187
+  milestone: unassigned
+  status: todo
+- id: serializer:admin_plugin_serializer
+  kind: serializer
+  source:
+    path: app/serializers/admin_plugin_serializer.rb
+    sha256: 18a865a8996e09f9567e7b3e8bf7e87709461d54c8b1c2695eb94ece48f62193
+  milestone: unassigned
+  status: todo
+- id: serializer:admin_user_action_serializer
+  kind: serializer
+  source:
+    path: app/serializers/admin_user_action_serializer.rb
+    sha256: b7ca60319726b7d49d53e281ccdad1384c648baaa6bab9219d234d5ba8da638c
+  milestone: unassigned
+  status: todo
+- id: serializer:admin_user_list_serializer
+  kind: serializer
+  source:
+    path: app/serializers/admin_user_list_serializer.rb
+    sha256: be8d2eba6af32434889bde1535515d129ef3e34531a6760c92b4894aa98a7e36
+  milestone: unassigned
+  status: todo
+- id: serializer:admin_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/admin_user_serializer.rb
+    sha256: bc2775a1abb87d514ef03ed69a6c815ebbd2edaba1e656565f8ea9708bf9bb8a
+  milestone: unassigned
+  status: todo
+- id: serializer:admin_web_hook_event_serializer
+  kind: serializer
+  source:
+    path: app/serializers/admin_web_hook_event_serializer.rb
+    sha256: a55db542f85a0df13c74d7ce12c1153c678da5df53f903451650291a9b4667f1
+  milestone: unassigned
+  status: todo
+- id: serializer:admin_web_hook_serializer
+  kind: serializer
+  source:
+    path: app/serializers/admin_web_hook_serializer.rb
+    sha256: 54a2844baf3e50a07a3085ab99e6c48576e37774ea35588acb5e7832f9591cf9
+  milestone: unassigned
+  status: todo
+- id: serializer:api_key_scope_serializer
+  kind: serializer
+  source:
+    path: app/serializers/api_key_scope_serializer.rb
+    sha256: 46f8d8d8b69d76fba3655fb57358ee7e51c5eb3d6d4d92a0b34c7f06f329f02b
+  milestone: unassigned
+  status: todo
+- id: serializer:api_key_serializer
+  kind: serializer
+  source:
+    path: app/serializers/api_key_serializer.rb
+    sha256: fd377d007fd2459f5cbbced26315cef0d7cf498e1da6f585def0dfb01e7f088e
+  milestone: unassigned
+  status: todo
+- id: serializer:application_serializer
+  kind: serializer
+  source:
+    path: app/serializers/application_serializer.rb
+    sha256: 3229c8ff0e74557095907bf959a555238d0284263ad2b5b1cb491898159f593a
+  milestone: unassigned
+  status: todo
+- id: serializer:archetype_serializer
+  kind: serializer
+  source:
+    path: app/serializers/archetype_serializer.rb
+    sha256: 7bbe475f514882bb80c822b5a9207a1ad09a348b8be91678d545a184b6285d36
+  milestone: unassigned
+  status: todo
+- id: serializer:associated_group_serializer
+  kind: serializer
+  source:
+    path: app/serializers/associated_group_serializer.rb
+    sha256: 736a44c609789aeb6933050482543abfd9a42f4430c05ed2f6d724aab402a994
+  milestone: unassigned
+  status: todo
+- id: serializer:auth_provider_serializer
+  kind: serializer
+  source:
+    path: app/serializers/auth_provider_serializer.rb
+    sha256: 02f34a7194ba190088b14316d0abdee3a3d24d027092fec1552cd64f88234833
+  milestone: unassigned
+  status: todo
+- id: serializer:backup_file_serializer
+  kind: serializer
+  source:
+    path: app/serializers/backup_file_serializer.rb
+    sha256: 249d11f4e6ab52c41da40e28eb4218ed552ab2687bcee5acd958770b6b616260
+  milestone: unassigned
+  status: todo
+- id: serializer:badge_grouping_serializer
+  kind: serializer
+  source:
+    path: app/serializers/badge_grouping_serializer.rb
+    sha256: e90af8f42b7df01f3fdecc11a7874fcbe418d80188d0bc97e7ea3f3b48d108f5
+  milestone: unassigned
+  status: todo
+- id: serializer:badge_index_serializer
+  kind: serializer
+  source:
+    path: app/serializers/badge_index_serializer.rb
+    sha256: 919715b7da177fcc3814b4e22baba9e922a7a1e131542e1e425fd09043377fd9
+  milestone: unassigned
+  status: todo
+- id: serializer:badge_serializer
+  kind: serializer
+  source:
+    path: app/serializers/badge_serializer.rb
+    sha256: f0af532606106769fa66ce471b9a3b333fd8144187e6b3dcfcd17558f83612be
+  milestone: unassigned
+  status: todo
+- id: serializer:badge_type_serializer
+  kind: serializer
+  source:
+    path: app/serializers/badge_type_serializer.rb
+    sha256: 88394b6fa97768ee006010f094c428e8e702abe40fcd8b4936d0e369d12f61fd
+  milestone: unassigned
+  status: todo
+- id: serializer:basic_api_key_serializer
+  kind: serializer
+  source:
+    path: app/serializers/basic_api_key_serializer.rb
+    sha256: ab9144cf74108a20264c251f05b1bdb1863b4b28a8640faca7652b35aacdbc19
+  milestone: unassigned
+  status: todo
+- id: serializer:basic_category_serializer
+  kind: serializer
+  source:
+    path: app/serializers/basic_category_serializer.rb
+    sha256: 5319f27e1e245b34b600e22db6c9c883c3cd7c462293dfaf4e3b484ad0b47a0e
+  milestone: unassigned
+  status: todo
+- id: serializer:basic_group_history_serializer
+  kind: serializer
+  source:
+    path: app/serializers/basic_group_history_serializer.rb
+    sha256: 82d4f23df4a8a0a56424c5c290b76d146fe9a034eeb28769f116dcd3e3f0e880
+  milestone: unassigned
+  status: todo
+- id: serializer:basic_group_serializer
+  kind: serializer
+  source:
+    path: app/serializers/basic_group_serializer.rb
+    sha256: c8d53166550c5384f70d0a32693c86e4b2fa4a83ac1e02f73d74dfddb67cbfd5
+  milestone: unassigned
+  status: todo
+- id: serializer:basic_group_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/basic_group_user_serializer.rb
+    sha256: a7abe27cbb022c1fa8a09c89fa1117496f77530f27a216d94b7bc7ce01f0787a
+  milestone: unassigned
+  status: todo
+- id: serializer:basic_post_serializer
+  kind: serializer
+  source:
+    path: app/serializers/basic_post_serializer.rb
+    sha256: b571426b84b4cfee37d5597403469597f5127c7d82f30ae0b9bb49544e423206
+  milestone: unassigned
+  status: todo
+- id: serializer:basic_reviewable_flagged_post_serializer
+  kind: serializer
+  source:
+    path: app/serializers/basic_reviewable_flagged_post_serializer.rb
+    sha256: f5a930c70c45332a3317abdcc459238bebb05bf8259eb644629d63d5d71774fa
+  milestone: unassigned
+  status: todo
+- id: serializer:basic_reviewable_queued_post_serializer
+  kind: serializer
+  source:
+    path: app/serializers/basic_reviewable_queued_post_serializer.rb
+    sha256: 3a9bbc0d5c33a3c381ca8b1d2205f3acf19c030b8083b6bedb2b25c4d3caaa78
+  milestone: unassigned
+  status: todo
+- id: serializer:basic_reviewable_serializer
+  kind: serializer
+  source:
+    path: app/serializers/basic_reviewable_serializer.rb
+    sha256: be8df4079c09470293061146c78cf5f0dfea1f04a1c114a88857ac88811222f6
+  milestone: unassigned
+  status: todo
+- id: serializer:basic_reviewable_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/basic_reviewable_user_serializer.rb
+    sha256: f06771e71a72c651af470ba8f67ddfe0a4b5023107badf8c3fb8df6922b3048f
+  milestone: unassigned
+  status: todo
+- id: serializer:basic_theme_serializer
+  kind: serializer
+  source:
+    path: app/serializers/basic_theme_serializer.rb
+    sha256: 963946ca7ce07f3bcca2bca4c84060b4fbda811498c0ed437e8ab05ca2a8502b
+  milestone: unassigned
+  status: todo
+- id: serializer:basic_topic_serializer
+  kind: serializer
+  source:
+    path: app/serializers/basic_topic_serializer.rb
+    sha256: 42e4a354cf6c5c9da17aedeb45895170e0f55cca9e40190a29d4d13703b59f85
+  milestone: unassigned
+  status: todo
+- id: serializer:basic_user_badge_serializer
+  kind: serializer
+  source:
+    path: app/serializers/basic_user_badge_serializer.rb
+    sha256: 042044ef94431f6d16111178aaa140e847af54236839ce235fc53a50b8acc509
+  milestone: unassigned
+  status: todo
+- id: serializer:basic_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/basic_user_serializer.rb
+    sha256: e22b92f6de231ac3bd26ece1a3741cf002438e47554ebaa21757feda5b4ea3db
+  milestone: unassigned
+  status: todo
+- id: serializer:category_and_topic_lists_serializer
+  kind: serializer
+  source:
+    path: app/serializers/category_and_topic_lists_serializer.rb
+    sha256: e35fcc48d37284b2b2d9b74098fe0eea63b24528d98c61c58e99e3053308e8df
+  milestone: unassigned
+  status: todo
+- id: serializer:category_badge_serializer
+  kind: serializer
+  source:
+    path: app/serializers/category_badge_serializer.rb
+    sha256: 4cdde74352d0ba874c8ce91e79a48b74954def41462a8c18fff95c0a47fe15d9
+  milestone: unassigned
+  status: todo
+- id: serializer:category_detailed_serializer
+  kind: serializer
+  source:
+    path: app/serializers/category_detailed_serializer.rb
+    sha256: 8c604a45388c40e2809e7a498dd12a2d681a6da6263e58a55c7d8268ba116cd6
+  milestone: unassigned
+  status: todo
+- id: serializer:category_group_serializer
+  kind: serializer
+  source:
+    path: app/serializers/category_group_serializer.rb
+    sha256: e27f188cc8c51397f1855201e804161bbb454a75550598807787e781dc0ab104
+  milestone: unassigned
+  status: todo
+- id: serializer:category_list_serializer
+  kind: serializer
+  source:
+    path: app/serializers/category_list_serializer.rb
+    sha256: 292c1387fd498fc2ecc6a0c380785e2bff28359ee1e46fb08bfae14c770d0d69
+  milestone: unassigned
+  status: todo
+- id: serializer:category_required_tag_group_serializer
+  kind: serializer
+  source:
+    path: app/serializers/category_required_tag_group_serializer.rb
+    sha256: a4f18ab84cac423b5f7f348bda4087fc67cf49f3bf512572d6eb2bc779091ce2
+  milestone: unassigned
+  status: todo
+- id: serializer:category_serializer
+  kind: serializer
+  source:
+    path: app/serializers/category_serializer.rb
+    sha256: cb58082cac585ae94cdf70c23f3ba4c4fe173dfc282644adaf7be5b526c82399
+  milestone: unassigned
+  status: todo
+- id: serializer:category_upload_serializer
+  kind: serializer
+  source:
+    path: app/serializers/category_upload_serializer.rb
+    sha256: cf3cb78b6ae5f9c5c40adfcae65c589028f67b8b884dcbd80a2ae6507e4cd5dc
+  milestone: unassigned
+  status: todo
+- id: serializer:color_scheme_color_serializer
+  kind: serializer
+  source:
+    path: app/serializers/color_scheme_color_serializer.rb
+    sha256: 552c079c6a97e414b37b46964ae20649b0fce7595d0feb34b22696992eae2099
+  milestone: unassigned
+  status: todo
+- id: serializer:color_scheme_selectable_serializer
+  kind: serializer
+  source:
+    path: app/serializers/color_scheme_selectable_serializer.rb
+    sha256: e3e95f0d6835fdcd47da90437d277ad1f5bac8af614379d2259b91887bd029c4
+  milestone: unassigned
+  status: todo
+- id: serializer:color_scheme_serializer
+  kind: serializer
+  source:
+    path: app/serializers/color_scheme_serializer.rb
+    sha256: ad9c3504cad238495ac95b17d4a9c7dffaf5b6f941d6afefedea84420e536ca9
+  milestone: unassigned
+  status: todo
+- id: serializer:component_index_serializer
+  kind: serializer
+  source:
+    path: app/serializers/component_index_serializer.rb
+    sha256: 10e6dc285e7b4d437d8176d9a3b6682e322ac93d1e0247d423a48eec50bfdd06
+  milestone: unassigned
+  status: todo
+- id: serializer:concerns/basic_category_attributes
+  kind: serializer
+  source:
+    path: app/serializers/concerns/basic_category_attributes.rb
+    sha256: f7891214934d9b74c32fe5b6682fa936b87e5f605f0210e488a38f97dc91c716
+  milestone: unassigned
+  status: todo
+- id: serializer:concerns/email_logs_mixin
+  kind: serializer
+  source:
+    path: app/serializers/concerns/email_logs_mixin.rb
+    sha256: 71f6a6bf50830313aa028dff0326a8e8812e98f5edd9da3e9a3174b6f825767c
+  milestone: unassigned
+  status: todo
+- id: serializer:concerns/localized_fancy_topic_title_mixin
+  kind: serializer
+  source:
+    path: app/serializers/concerns/localized_fancy_topic_title_mixin.rb
+    sha256: 8898a57e137bb4bf0622e6380161308d3d86ad7648cfaab01d25bfa3a9f643e5
+  milestone: unassigned
+  status: todo
+- id: serializer:concerns/navigation_menu_tags_mixin
+  kind: serializer
+  source:
+    path: app/serializers/concerns/navigation_menu_tags_mixin.rb
+    sha256: e0646c2fdf1a76da351d70a3348b7da2ab8f4aa7d3bc7347927afc8f51a780f8
+  milestone: unassigned
+  status: todo
+- id: serializer:concerns/topic_tags_mixin
+  kind: serializer
+  source:
+    path: app/serializers/concerns/topic_tags_mixin.rb
+    sha256: 61990a216da86ad452a812f00eeb5bedecafef8255185d3abc4a6fbefeb07aa1
+  milestone: unassigned
+  status: todo
+- id: serializer:concerns/user_auth_tokens_mixin
+  kind: serializer
+  source:
+    path: app/serializers/concerns/user_auth_tokens_mixin.rb
+    sha256: 4fa0ed115ade8895c7b1f342424482a2bea843b103a7ae31f6fec26d6571f50a
+  milestone: unassigned
+  status: todo
+- id: serializer:concerns/user_badge_post_and_topic_attributes_mixin
+  kind: serializer
+  source:
+    path: app/serializers/concerns/user_badge_post_and_topic_attributes_mixin.rb
+    sha256: 73cbe54478597b6752d8dde2d08838a59a5b45b9527ed0e8b194ae4687049d91
+  milestone: unassigned
+  status: todo
+- id: serializer:concerns/user_flair_mixin
+  kind: serializer
+  source:
+    path: app/serializers/concerns/user_flair_mixin.rb
+    sha256: 45044ae147145079456dfafb5902175174c952e0c70ef8f826c6658800604bdd
+  milestone: unassigned
+  status: todo
+- id: serializer:concerns/user_primary_group_mixin
+  kind: serializer
+  source:
+    path: app/serializers/concerns/user_primary_group_mixin.rb
+    sha256: 21d43084e6935559dbc57d6940027e6f1380ecda308cd93441ad174b444369fa
+  milestone: unassigned
+  status: todo
+- id: serializer:concerns/user_sidebar_mixin
+  kind: serializer
+  source:
+    path: app/serializers/concerns/user_sidebar_mixin.rb
+    sha256: 5b36c395182fed6adcc46fda26aca257b0f31c50653a48643e6594dae7fc03f1
+  milestone: unassigned
+  status: todo
+- id: serializer:concerns/user_status_mixin
+  kind: serializer
+  source:
+    path: app/serializers/concerns/user_status_mixin.rb
+    sha256: bfdafeef213543c729a2c776cd80d792171506702066ca2a1ade272bae4e058d
+  milestone: unassigned
+  status: todo
+- id: serializer:concerns/user_tag_notifications_mixin
+  kind: serializer
+  source:
+    path: app/serializers/concerns/user_tag_notifications_mixin.rb
+    sha256: a7ccdd61d1893ef8f2ca25886ad594bac94f132c805ade662da3cd34d9e6e0db
+  milestone: unassigned
+  status: todo
+- id: serializer:current_user_option_serializer
+  kind: serializer
+  source:
+    path: app/serializers/current_user_option_serializer.rb
+    sha256: 6ddc5dd99fd121038ace001f6d8ce463c4b4f214a498ec4432e7b0b0d9d46ddf
+  milestone: unassigned
+  status: todo
+- id: serializer:current_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/current_user_serializer.rb
+    sha256: 93ff8e88da2fbb2635b99e8b83c4fbf8feaaae7ae8eff312a9f6aecbe6d57023
+  milestone: unassigned
+  status: todo
+- id: serializer:custom_emoji/import_row_serializer
+  kind: serializer
+  source:
+    path: app/serializers/custom_emoji/import_row_serializer.rb
+    sha256: cfdf352aba64f64e77e26db9c463c528712d8c5d3d611353d85d193d558af9a3
+  milestone: unassigned
+  status: todo
+- id: serializer:design_wizard_serializer
+  kind: serializer
+  source:
+    path: app/serializers/design_wizard_serializer.rb
+    sha256: d14bca0f225f5f48fce2500f770fd48c7340a4fe8e9a7a9c7ad0bfd282d3eb11
+  milestone: unassigned
+  status: todo
+- id: serializer:design_wizard_theme_serializer
+  kind: serializer
+  source:
+    path: app/serializers/design_wizard_theme_serializer.rb
+    sha256: bca61f32d06caf03d22d33071c1d14743d5a4d57d587443bf7ffb73a00f943a5
+  milestone: unassigned
+  status: todo
+- id: serializer:detailed_tag_serializer
+  kind: serializer
+  source:
+    path: app/serializers/detailed_tag_serializer.rb
+    sha256: a2e46071207a2d9bd7ecc930b8558af551b7f98607b0d37ba145f432f9b73846
+  milestone: unassigned
+  status: todo
+- id: serializer:detailed_user_badge_serializer
+  kind: serializer
+  source:
+    path: app/serializers/detailed_user_badge_serializer.rb
+    sha256: 5f21f63c43853f3111bca85790e13d76315f72ce96c05aacf3d87d61a8d274a2
+  milestone: unassigned
+  status: todo
+- id: serializer:directory_column_serializer
+  kind: serializer
+  source:
+    path: app/serializers/directory_column_serializer.rb
+    sha256: ef9c752e870fa25707cc2a110e7aa9238bfa90cdf2c13daf42d5256fde3ebce8
+  milestone: unassigned
+  status: todo
+- id: serializer:directory_item_serializer
+  kind: serializer
+  source:
+    path: app/serializers/directory_item_serializer.rb
+    sha256: 86f095711c9aca68f3be007e201d439388aa94e6970d5e8e0f5b7fd0787a445f
+  milestone: unassigned
+  status: todo
+- id: serializer:discourse_version_check_serializer
+  kind: serializer
+  source:
+    path: app/serializers/discourse_version_check_serializer.rb
+    sha256: f547bd0ae295c4ac2d4cc011cc46779c9b54e1790455e3938e7677f4d5c7b0f5
+  milestone: unassigned
+  status: todo
+- id: serializer:draft_serializer
+  kind: serializer
+  source:
+    path: app/serializers/draft_serializer.rb
+    sha256: 1dc1d0bf1be4fbeda75aab10e41dfbc04887252a807f07956a479c0ed422dc2a
+  milestone: unassigned
+  status: todo
+- id: serializer:dsa_classification_serializer
+  kind: serializer
+  source:
+    path: app/serializers/dsa_classification_serializer.rb
+    sha256: f1789437386da79a044fca1ffaa2de6b2714b2ddbf053f92870e20d384604214
+  milestone: unassigned
+  status: todo
+- id: serializer:edit_directory_column_serializer
+  kind: serializer
+  source:
+    path: app/serializers/edit_directory_column_serializer.rb
+    sha256: 9591ad97139f585c72670af743b47274cfdfac692f6094cae0f85124b69c5180
+  milestone: unassigned
+  status: todo
+- id: serializer:email_log_serializer
+  kind: serializer
+  source:
+    path: app/serializers/email_log_serializer.rb
+    sha256: 675cc726a5f1f35442416ff63cedda05035fcc0c26da3ae3e926ad39a77670eb
+  milestone: unassigned
+  status: todo
+- id: serializer:email_style_serializer
+  kind: serializer
+  source:
+    path: app/serializers/email_style_serializer.rb
+    sha256: d8e4df55928ea4402fc68e4a5714c23c3e0e4a8242bce54bfd4360a7fc1437dd
+  milestone: unassigned
+  status: todo
+- id: serializer:embeddable_host_serializer
+  kind: serializer
+  source:
+    path: app/serializers/embeddable_host_serializer.rb
+    sha256: 1cd2ed0adbae743a2c8675f01ea88cab1b617df4b9af4139ccdd395e989da8cf
+  milestone: unassigned
+  status: todo
+- id: serializer:embedding_serializer
+  kind: serializer
+  source:
+    path: app/serializers/embedding_serializer.rb
+    sha256: f49a0dd125bc2e2d009a5760a9269d7ed5e0a3d6149a1defd82aab6bf9e1eae4
+  milestone: unassigned
+  status: todo
+- id: serializer:emoji_serializer
+  kind: serializer
+  source:
+    path: app/serializers/emoji_serializer.rb
+    sha256: ca498dbe9a84c81df2b9f0e3408374cf1d82ae9fff0a790c84c0fd0227f58927
+  milestone: unassigned
+  status: todo
+- id: serializer:flag_serializer
+  kind: serializer
+  source:
+    path: app/serializers/flag_serializer.rb
+    sha256: 349240c9e2f0ee61d6cd1ddcb05deb104f6d14fa0fe8ac21c02227f785c88e73
+  milestone: unassigned
+  status: todo
+- id: serializer:flagged_topic_serializer
+  kind: serializer
+  source:
+    path: app/serializers/flagged_topic_serializer.rb
+    sha256: b678386c092720a52c745ef0950c710679abae18220e8fd768fb3c24702d1116
+  milestone: unassigned
+  status: todo
+- id: serializer:flagged_topic_summary_serializer
+  kind: serializer
+  source:
+    path: app/serializers/flagged_topic_summary_serializer.rb
+    sha256: 74a1d1df8658f3f17ac1b6df97348cd01bdaaef0ab3dbe5dd760bc9ec4f2e907
+  milestone: unassigned
+  status: todo
+- id: serializer:flagged_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/flagged_user_serializer.rb
+    sha256: a7e2301d782dc3acc74ff84edc67509d018d13d2faf98e98586d45c91fce5f2a
+  milestone: unassigned
+  status: todo
+- id: serializer:flair_group_serializer
+  kind: serializer
+  source:
+    path: app/serializers/flair_group_serializer.rb
+    sha256: 6285a64f23f812df15d885576927de726b4250960bf7f79dcb91d4e6c7a4bef4
+  milestone: unassigned
+  status: todo
+- id: serializer:form_template_serializer
+  kind: serializer
+  source:
+    path: app/serializers/form_template_serializer.rb
+    sha256: 4a54179c0bc48eb9ccc3526696b1bb0cf729c7bef65a47c41e7dcdb066590ffe
+  milestone: unassigned
+  status: todo
+- id: serializer:found_group_serializer
+  kind: serializer
+  source:
+    path: app/serializers/found_group_serializer.rb
+    sha256: 74c76d6c8cfb904587029da7b64331042a7545f1cf2cb2d7112e8c244ba16292
+  milestone: unassigned
+  status: todo
+- id: serializer:found_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/found_user_serializer.rb
+    sha256: bb59df56aee490173c99131707f96a5eacc512cd1fe5a771cf76569b3c292362
+  milestone: unassigned
+  status: todo
+- id: serializer:gap_serializer
+  kind: serializer
+  source:
+    path: app/serializers/gap_serializer.rb
+    sha256: a755fed7756524be2a9328b2289189a6a96b8ce69564d59465941561401fa43f
+  milestone: unassigned
+  status: todo
+- id: serializer:group_post_serializer
+  kind: serializer
+  source:
+    path: app/serializers/group_post_serializer.rb
+    sha256: 74efeaf4c36d0ffa80fde5bb40562cd0af593874aa5db168a1f3fd04a5de501c
+  milestone: unassigned
+  status: todo
+- id: serializer:group_post_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/group_post_user_serializer.rb
+    sha256: 749ec57213855b3980ccf20479d9194582f5873c177045067520bef8cc796113
+  milestone: unassigned
+  status: todo
+- id: serializer:group_requester_serializer
+  kind: serializer
+  source:
+    path: app/serializers/group_requester_serializer.rb
+    sha256: 1694f84544f5ee480c128ce4b73b03f11fc80058d3502da6048ca06bcf69ee1c
+  milestone: unassigned
+  status: todo
+- id: serializer:group_show_serializer
+  kind: serializer
+  source:
+    path: app/serializers/group_show_serializer.rb
+    sha256: 32a8f776eff586af8f1c7efc6253946c294ac1e3949688899189db97fb07170c
+  milestone: unassigned
+  status: todo
+- id: serializer:group_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/group_user_serializer.rb
+    sha256: ec85712e04cbe56c4627bcf7615de5b7cb174c231204368c64ff2e41a6fbad78
+  milestone: unassigned
+  status: todo
+- id: serializer:group_user_with_custom_fields_serializer
+  kind: serializer
+  source:
+    path: app/serializers/group_user_with_custom_fields_serializer.rb
+    sha256: 86dc024ce2df0ca87cf0b86e2ff8e34162734eb6645fccb230a89985fd0b931d
+  milestone: unassigned
+  status: todo
+- id: serializer:grouped_screened_url_serializer
+  kind: serializer
+  source:
+    path: app/serializers/grouped_screened_url_serializer.rb
+    sha256: bc9d20e56e447ecb0e19878292bcb7f40073721b4fc0d1fd7ce0f20e42542893
+  milestone: unassigned
+  status: todo
+- id: serializer:grouped_search_result_serializer
+  kind: serializer
+  source:
+    path: app/serializers/grouped_search_result_serializer.rb
+    sha256: 2b6501b884a1ed0cb56dfd96821cb206b0f1519ac95df4d1aea4a0c8c8690431
+  milestone: unassigned
+  status: todo
+- id: serializer:hidden_profile_serializer
+  kind: serializer
+  source:
+    path: app/serializers/hidden_profile_serializer.rb
+    sha256: a7f3eb1898b8449b9f77116f14f1bdd0ee63c1d004296b7349551080e49d6a8d
+  milestone: unassigned
+  status: todo
+- id: serializer:inactive_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/inactive_user_serializer.rb
+    sha256: 24ba861c3a3e6fc2ff0a867d84776aab860f0be5248848cefd6cd9d5e64f8697
+  milestone: unassigned
+  status: todo
+- id: serializer:incoming_email_details_serializer
+  kind: serializer
+  source:
+    path: app/serializers/incoming_email_details_serializer.rb
+    sha256: 59ebc05f116049492c2bec3e3be1e269335d838b779c8d4fdaab4811dcfc068d
+  milestone: unassigned
+  status: todo
+- id: serializer:incoming_email_serializer
+  kind: serializer
+  source:
+    path: app/serializers/incoming_email_serializer.rb
+    sha256: d959c956623dd46f5a1a596bb32e3d039f2249cc84087eb1cd8a5acc80722f09
+  milestone: unassigned
+  status: todo
+- id: serializer:invite_link_serializer
+  kind: serializer
+  source:
+    path: app/serializers/invite_link_serializer.rb
+    sha256: 4fb013c852c4104164169257edc0a27868a01aa866b68a07fe5925d4ed01a5b5
+  milestone: unassigned
+  status: todo
+- id: serializer:invite_serializer
+  kind: serializer
+  source:
+    path: app/serializers/invite_serializer.rb
+    sha256: f5c5013320ffe124bab85b901bc01ce5f0675c1a04ad6322a09bc953ff35f139
+  milestone: unassigned
+  status: todo
+- id: serializer:invited_serializer
+  kind: serializer
+  source:
+    path: app/serializers/invited_serializer.rb
+    sha256: 0f6c3ee48ed57307039a73adaa3ea98fd025a0588a8d523fb2de3de1c5456c97
+  milestone: unassigned
+  status: todo
+- id: serializer:invited_user_record_serializer
+  kind: serializer
+  source:
+    path: app/serializers/invited_user_record_serializer.rb
+    sha256: c7371083f5ba39f537f1a2494511c3a1a1c9223ff1cd0b5562667c679f2f6837
+  milestone: unassigned
+  status: todo
+- id: serializer:invited_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/invited_user_serializer.rb
+    sha256: d91bb288fc9c3219167b25daa1504d18fbfdf7ddd7f855846b87fb2256dbd73a
+  milestone: unassigned
+  status: todo
+- id: serializer:listable_topic_serializer
+  kind: serializer
+  source:
+    path: app/serializers/listable_topic_serializer.rb
+    sha256: f6b4933b4b8acfd0d002a0c2a66563fd8b23fb04e923c35afcd698049b5c5342
+  milestone: unassigned
+  status: todo
+- id: serializer:new_post_result_serializer
+  kind: serializer
+  source:
+    path: app/serializers/new_post_result_serializer.rb
+    sha256: 960ad928a1451caed647aa349b6dd31bf6085636d69a2b0ebacd35b94a38ca85
+  milestone: unassigned
+  status: todo
+- id: serializer:notification_serializer
+  kind: serializer
+  source:
+    path: app/serializers/notification_serializer.rb
+    sha256: 43079778f435693c9fc1c2c7d2a7680aabaf8d1bafeda2701c90034beb0c93c7
+  milestone: unassigned
+  status: todo
+- id: serializer:optimized_video_serializer
+  kind: serializer
+  source:
+    path: app/serializers/optimized_video_serializer.rb
+    sha256: 7f951ccd901020e078489b895da4406570dc9001f068780d206e28783a185fab
+  milestone: unassigned
+  status: todo
+- id: serializer:penalty_counts_serializer
+  kind: serializer
+  source:
+    path: app/serializers/penalty_counts_serializer.rb
+    sha256: b3a4c6bf8c741eb80ad8a1946d3d3a0e73b510d656733d2845dcd9f7bbbacb8c
+  milestone: unassigned
+  status: todo
+- id: serializer:pending_post_serializer
+  kind: serializer
+  source:
+    path: app/serializers/pending_post_serializer.rb
+    sha256: ea4d1ed2f79b0da9a1e808b74e122cfbe7c99022131ea86db2b4008d3d759648
+  milestone: unassigned
+  status: todo
+- id: serializer:permalink_serializer
+  kind: serializer
+  source:
+    path: app/serializers/permalink_serializer.rb
+    sha256: ef1de389ecf10e2da75a986d44cd913ffa0173e7976a359abb6f170fd8768ec0
+  milestone: unassigned
+  status: todo
+- id: serializer:post_accordion_item_serializer
+  kind: serializer
+  source:
+    path: app/serializers/post_accordion_item_serializer.rb
+    sha256: 93b9528d2ae136f8f1a83909fff18929f80963cb2326e28d7a0d60b4fc13d2f4
+  milestone: unassigned
+  status: todo
+- id: serializer:post_action_type_serializer
+  kind: serializer
+  source:
+    path: app/serializers/post_action_type_serializer.rb
+    sha256: 312f591aeb8917193095db8db6c4aeda4e7d1734c0d017297a85df2fa9e3aa1b
+  milestone: unassigned
+  status: todo
+- id: serializer:post_action_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/post_action_user_serializer.rb
+    sha256: 0b554278a60a39ecd9cc72f6deb1fc6c05937b5f2b26e99ca8dafa2e58204d6e
+  milestone: unassigned
+  status: todo
+- id: serializer:post_item_excerpt
+  kind: serializer
+  source:
+    path: app/serializers/post_item_excerpt.rb
+    sha256: 9e2e317e641d1e809fcb013bccc3f175fe2c562305662bb6292abb95bc8cb3a5
+  milestone: unassigned
+  status: todo
+- id: serializer:post_localization_serializer
+  kind: serializer
+  source:
+    path: app/serializers/post_localization_serializer.rb
+    sha256: 412e2a422e4abb86647fb9e81889a8d27354c7da814a905e2e020d77275eaca4
+  milestone: unassigned
+  status: todo
+- id: serializer:post_revision_serializer
+  kind: serializer
+  source:
+    path: app/serializers/post_revision_serializer.rb
+    sha256: b0f930558280313ae9f5303de3da6011613fb73c11f12c259fbc2f392b4472ec
+  milestone: unassigned
+  status: todo
+- id: serializer:post_serializer
+  kind: serializer
+  source:
+    path: app/serializers/post_serializer.rb
+    sha256: 19cdbf565d36fa9a80d21fa5f479d8b83fd7ad0cc6673222b047cc2ce897dc3c
+  milestone: unassigned
+  status: todo
+- id: serializer:post_stream_serializer_mixin
+  kind: serializer
+  source:
+    path: app/serializers/post_stream_serializer_mixin.rb
+    sha256: 0da660fbec6db8bd037c07835b1f9f288bc7c4bd9d0aa8ace6b3d8ac13daf01d
+  milestone: unassigned
+  status: todo
+- id: serializer:post_wordpress_serializer
+  kind: serializer
+  source:
+    path: app/serializers/post_wordpress_serializer.rb
+    sha256: af527cc8e8a9044ccafb06f6586f65b7244dae316dc897b6b6046a11247ea090
+  milestone: unassigned
+  status: todo
+- id: serializer:poster_serializer
+  kind: serializer
+  source:
+    path: app/serializers/poster_serializer.rb
+    sha256: 2aec379a95411f8bd2503d8bba17adf72260dbe196945876c18ef74cf3005cde
+  milestone: unassigned
+  status: todo
+- id: serializer:presence_channel_state_serializer
+  kind: serializer
+  source:
+    path: app/serializers/presence_channel_state_serializer.rb
+    sha256: c8f022dcedad160944280e36d484acba490b1a83fcc7e1770a38ad8f9af62169
+  milestone: unassigned
+  status: todo
+- id: serializer:primary_group_serializer
+  kind: serializer
+  source:
+    path: app/serializers/primary_group_serializer.rb
+    sha256: e1b2cc430e51ac33a0d9e81c3f82742c6f53bd38d87a35a678d1236e90417748
+  milestone: unassigned
+  status: todo
+- id: serializer:private_message_topic_tracking_state_serializer
+  kind: serializer
+  source:
+    path: app/serializers/private_message_topic_tracking_state_serializer.rb
+    sha256: 40da8d735f74241dd1c3f6c97fd387967c822a957e3d6e6a691467d4456edde4
+  milestone: unassigned
+  status: todo
+- id: serializer:problem_check_tracker_serializer
+  kind: serializer
+  source:
+    path: app/serializers/problem_check_tracker_serializer.rb
+    sha256: 80e7a9c354055b25bdfd9abba5bdcc84400d009917e6b2d56c743cd4a7cc7f11
+  milestone: unassigned
+  status: todo
+- id: serializer:published_page_serializer
+  kind: serializer
+  source:
+    path: app/serializers/published_page_serializer.rb
+    sha256: c3da6fb0a8bf10c68f9b9ada6e7ef04a55c78c7ab6eba44aa5e8e9fd37b78e7f
+  milestone: unassigned
+  status: todo
+- id: serializer:queued_post_serializer
+  kind: serializer
+  source:
+    path: app/serializers/queued_post_serializer.rb
+    sha256: b4d77894bc20f94fafb66fdb4494c75cd1f6f25c57f64380d6dee5077c5a0174
+  milestone: unassigned
+  status: todo
+- id: serializer:remote_theme_serializer
+  kind: serializer
+  source:
+    path: app/serializers/remote_theme_serializer.rb
+    sha256: 3abc0d63bfc321874c44afa0aa41a03e37e0a0673f534c749b4938ed21e8b6e8
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_action_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_action_serializer.rb
+    sha256: 286e29a4a99338229ebe0fd720b3f3275f8cf07577d6fdf29b26c444034f40b0
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_author_penalty_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_author_penalty_serializer.rb
+    sha256: 80a987ff649c2669addc152181e608ac3a854f1a6e32d4324de238c2cea2949c
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_bundled_action_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_bundled_action_serializer.rb
+    sha256: e9eaef1d212927a9ad1abd83b966ec8fd07b4227b381d4d943513ba64488420c
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_claimed_topic_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_claimed_topic_serializer.rb
+    sha256: 7dec529bea40ee2b9675caa11cdfb6ee3ce1ad82052b5e75c910418823b9b80f
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_conversation_post_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_conversation_post_serializer.rb
+    sha256: 75bd4916dd3ca6ae0a863082237252fc3e4193769732d5f7c5c605e8dbb27b59
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_conversation_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_conversation_serializer.rb
+    sha256: 0aac2790431db880d3c536e628fb51bf65da4fb284a424de26cbb61a8a3ef754
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_editable_field_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_editable_field_serializer.rb
+    sha256: a19d7a6f0b31f8b45ecac594bcb6843ea77598fc7714512320ccac95dc360417
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_explanation_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_explanation_serializer.rb
+    sha256: 51ecdd6383bcbba6e40f048e0e7ad68e49b3687325702f17ee72e7260a966a01
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_flagged_post_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_flagged_post_serializer.rb
+    sha256: fe32ea1df34f95cd0163a121e77e74772b524606a61460fe84294773be5c08c5
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_flagged_profile_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_flagged_profile_serializer.rb
+    sha256: 900b7dfedfb8a7b91b30b1c3db8fa7d7d8b8ab30ccb553281e847b081b7445b1
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_history_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_history_serializer.rb
+    sha256: f5417a1458a97ff5e4c85d94bfd576e595d8592a69698972b4c4a199c76b376e
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_note_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_note_serializer.rb
+    sha256: b8fef055a68ebf936207d0618d4e829559a12bd07b13e65d45ce60f9603633ff
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_perform_result_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_perform_result_serializer.rb
+    sha256: ab6e138dc5d69610090c35d5ad28268bc9934b8d77dffde503ab4e0a3b36531d
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_post_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_post_serializer.rb
+    sha256: bc8ca15a9afd2798c02c42c0a77b5bff1b1bece067f13b4c907f05bd84b0a530
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_queued_post_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_queued_post_serializer.rb
+    sha256: f6f876e9675daf0d63da5f9c27ee185e814ee392eb2d57bed4b4d95504ffd95a
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_score_explanation_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_score_explanation_serializer.rb
+    sha256: a026bd805ca726c322c35b52e367e260b7be84b434dc21e2bc8b8a68bc672e77
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_score_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_score_serializer.rb
+    sha256: 6134a01d19f7d306c9d359b9c4cec7b289d6ac31a6e9643712bc5b79f4ac0c5f
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_score_type_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_score_type_serializer.rb
+    sha256: 80bc492c19902ec1caed5876895abff4890019511d54f7cccb3e60e7e5ea7a35
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_serializer.rb
+    sha256: 0115a567749c2ad65d74a664f1434c83e8fbc02ab1f5cbc252081ac161b60bd5
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_settings_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_settings_serializer.rb
+    sha256: 5ff17e4170272f208b56d45db93b6307cad6d3b501828b6975f005b6585b31b9
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_topic_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_topic_serializer.rb
+    sha256: b58832c721386089a9ae7c78920acb24606e67b906f5c1cde18d4c15379b31a9
+  milestone: unassigned
+  status: todo
+- id: serializer:reviewable_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/reviewable_user_serializer.rb
+    sha256: 54f5f45761f6207a9b012107b6f154a82150ff588aeaff8f951e0acb43007689
+  milestone: unassigned
+  status: todo
+- id: serializer:screened_email_serializer
+  kind: serializer
+  source:
+    path: app/serializers/screened_email_serializer.rb
+    sha256: 7bda7db7d7ef68f556699ad550655452123850aecdc4be528bb9192c564020f9
+  milestone: unassigned
+  status: todo
+- id: serializer:screened_ip_address_serializer
+  kind: serializer
+  source:
+    path: app/serializers/screened_ip_address_serializer.rb
+    sha256: 46a96ba2d17fc50d83f05b28e7d8479c98ca7eb83f6e8e759e6577a9af6e69df
+  milestone: unassigned
+  status: todo
+- id: serializer:screened_url_serializer
+  kind: serializer
+  source:
+    path: app/serializers/screened_url_serializer.rb
+    sha256: 60718450a5908f7d1573bffb5af3bd7a8eba90b5123f02c7fe2d278507409999
+  milestone: unassigned
+  status: todo
+- id: serializer:search_logs_serializer
+  kind: serializer
+  source:
+    path: app/serializers/search_logs_serializer.rb
+    sha256: 91e034f082f175f5d44fbc1c312f63bd01caa0cfa88e2f1137bfdb40caf25146
+  milestone: unassigned
+  status: todo
+- id: serializer:search_post_serializer
+  kind: serializer
+  source:
+    path: app/serializers/search_post_serializer.rb
+    sha256: f0f5a548750ac415ed8e79f49c6bfb5c92ad5ea2e98244f80f09b662d84a9c92
+  milestone: unassigned
+  status: todo
+- id: serializer:search_result_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/search_result_user_serializer.rb
+    sha256: eebfda87045d8723305a2ffab7d7b70c1768b89ed8eab91b4dc9b3463876ecff
+  milestone: unassigned
+  status: todo
+- id: serializer:search_topic_list_item_serializer
+  kind: serializer
+  source:
+    path: app/serializers/search_topic_list_item_serializer.rb
+    sha256: 43d5a0b98585a769dac363368dfcc661d2080b04371365de5043d380caa760c1
+  milestone: unassigned
+  status: todo
+- id: serializer:sidebar_section_edit_serializer
+  kind: serializer
+  source:
+    path: app/serializers/sidebar_section_edit_serializer.rb
+    sha256: 03c9570b63b6e1621cca5c8d14f1440be48cf4e2bb34a5002b5b7ef58d5eb199
+  milestone: unassigned
+  status: todo
+- id: serializer:sidebar_section_localization_serializer
+  kind: serializer
+  source:
+    path: app/serializers/sidebar_section_localization_serializer.rb
+    sha256: a88d219761d3ed440f4dbf1b4b21e2f3963afcd1b18405533a907e06d6e5d2c7
+  milestone: unassigned
+  status: todo
+- id: serializer:sidebar_section_serializer
+  kind: serializer
+  source:
+    path: app/serializers/sidebar_section_serializer.rb
+    sha256: f558ae1af223f7a3eb6414f3c56d1f62316f617a610a71ffc45ecf2600dd8356
+  milestone: unassigned
+  status: todo
+- id: serializer:sidebar_tag_serializer
+  kind: serializer
+  source:
+    path: app/serializers/sidebar_tag_serializer.rb
+    sha256: 3ac45267c6dfb9f081cb1cc2239110cc1472bd8cdef3c218dddd4e7e1c09f344
+  milestone: unassigned
+  status: todo
+- id: serializer:sidebar_url_localization_serializer
+  kind: serializer
+  source:
+    path: app/serializers/sidebar_url_localization_serializer.rb
+    sha256: ff0b0c0ed38565d915ce039380e60acaa5eb330e4fb10281ebcf4f23940d847f
+  milestone: unassigned
+  status: todo
+- id: serializer:sidebar_url_serializer
+  kind: serializer
+  source:
+    path: app/serializers/sidebar_url_serializer.rb
+    sha256: 0c7295ef847df2c17ea2f14055181f6fa4c91e01a84a9c61355dd90cc2dd6aaf
+  milestone: unassigned
+  status: todo
+- id: serializer:similar_admin_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/similar_admin_user_serializer.rb
+    sha256: 01bf377153ef4d326a90576e45ce9de4a6034bd7620bc1cc3d7e49b5dd39ccee
+  milestone: unassigned
+  status: todo
+- id: serializer:similar_topic_serializer
+  kind: serializer
+  source:
+    path: app/serializers/similar_topic_serializer.rb
+    sha256: 3d0404880691b80ad6be2f362392d742d51ddd7effdbd6babbb49880789dcc08
+  milestone: unassigned
+  status: todo
+- id: serializer:single_sign_on_record_serializer
+  kind: serializer
+  source:
+    path: app/serializers/single_sign_on_record_serializer.rb
+    sha256: 7ad93bc6cc209996f4e57b8112d694cf5bf2c7a61d3b67aab389af63c71de42a
+  milestone: unassigned
+  status: todo
+- id: serializer:site_category_serializer
+  kind: serializer
+  source:
+    path: app/serializers/site_category_serializer.rb
+    sha256: f71a4329b2dfd2eadf944d59503b2989e1498ca7d4afabffec3a82a45317c084
+  milestone: unassigned
+  status: todo
+- id: serializer:site_serializer
+  kind: serializer
+  source:
+    path: app/serializers/site_serializer.rb
+    sha256: 1f72e76bb0886d431b3e72d4016fa0dff6e0a1320f398beff1d906c5746f9a70
+  milestone: unassigned
+  status: todo
+- id: serializer:site_text_serializer
+  kind: serializer
+  source:
+    path: app/serializers/site_text_serializer.rb
+    sha256: 9cb482b85058eb8012f9448cdf04a07d266c62c157f88f0d94f530da72ba8d39
+  milestone: unassigned
+  status: todo
+- id: serializer:skipped_email_log_serializer
+  kind: serializer
+  source:
+    path: app/serializers/skipped_email_log_serializer.rb
+    sha256: 8ad47652428e973ac834114a88a7f2f0d6bf87dfcd2a5ae572ad23613be4272a
+  milestone: unassigned
+  status: todo
+- id: serializer:suggested_topic_serializer
+  kind: serializer
+  source:
+    path: app/serializers/suggested_topic_serializer.rb
+    sha256: 2223f0160a9e0b3f3442f61d5b88f6beb0066f10ce772460ce952f64b3ac46c9
+  milestone: unassigned
+  status: todo
+- id: serializer:suggested_topics_mixin
+  kind: serializer
+  source:
+    path: app/serializers/suggested_topics_mixin.rb
+    sha256: d01a8c944794e5eb88a8c0f04fcbf56646aa3b0669a17e28bb1b3bbbe5a4bebd
+  milestone: unassigned
+  status: todo
+- id: serializer:tag_group_serializer
+  kind: serializer
+  source:
+    path: app/serializers/tag_group_serializer.rb
+    sha256: d364f74ace127473dbab7ab7d2cc11a1189b070fa93eeabe6822dac609d8f6e5
+  milestone: unassigned
+  status: todo
+- id: serializer:tag_localization_serializer
+  kind: serializer
+  source:
+    path: app/serializers/tag_localization_serializer.rb
+    sha256: 65eff629d7036838703c92d5a30511d8c7430d337fa366a040f770e99712ff87
+  milestone: unassigned
+  status: todo
+- id: serializer:tag_serializer
+  kind: serializer
+  source:
+    path: app/serializers/tag_serializer.rb
+    sha256: 22124371c2b0a013bd8149d4a73bb2de9280f228764767a6a18bc247b6a6068f
+  milestone: unassigned
+  status: todo
+- id: serializer:tag_settings_serializer
+  kind: serializer
+  source:
+    path: app/serializers/tag_settings_serializer.rb
+    sha256: fa2c310632d0631c40e51f1106ef25d4f40c2a611cc9033fcd785eb4d3997db8
+  milestone: unassigned
+  status: todo
+- id: serializer:theme_field_serializer
+  kind: serializer
+  source:
+    path: app/serializers/theme_field_serializer.rb
+    sha256: fb1e49f5f7e8bca7edb77b2b4b3c629b2497a038f27cf98fbd1915e5c16a13e3
+  milestone: unassigned
+  status: todo
+- id: serializer:theme_index_serializer
+  kind: serializer
+  source:
+    path: app/serializers/theme_index_serializer.rb
+    sha256: 2bd44eb7b6e53708148fe8bf73152e8219a5e712c1374010f6af17b8c6c5c79c
+  milestone: unassigned
+  status: todo
+- id: serializer:theme_objects_setting_metadata_serializer
+  kind: serializer
+  source:
+    path: app/serializers/theme_objects_setting_metadata_serializer.rb
+    sha256: 7915d4c8522753290195c638821ecd293cad980cf0004a4d815f732211cff979
+  milestone: unassigned
+  status: todo
+- id: serializer:theme_serializer
+  kind: serializer
+  source:
+    path: app/serializers/theme_serializer.rb
+    sha256: dac33ad30fc4df4fdfc6dd2578028291f592828e3efef5908e06bf3b9c2f5336
+  milestone: unassigned
+  status: todo
+- id: serializer:theme_settings_serializer
+  kind: serializer
+  source:
+    path: app/serializers/theme_settings_serializer.rb
+    sha256: b1440286338f988b03aefb00886efe1bb39baec771845637c03898a9b465739a
+  milestone: unassigned
+  status: todo
+- id: serializer:theme_translation_serializer
+  kind: serializer
+  source:
+    path: app/serializers/theme_translation_serializer.rb
+    sha256: dcdee49a17bbc090b383582da59ce77888a9a0755169f80da74139f49626e368
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_embed_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_embed_serializer.rb
+    sha256: 1014a183564c1d04dea71cef9053ac49c4c8c3c81b20171b46d1f773948d9c4e
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_flag_type_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_flag_type_serializer.rb
+    sha256: 4e7c385583b75d6a098fe7691d9e7c92d69a798bd6709ecf756ebede1b51d1c5
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_link_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_link_serializer.rb
+    sha256: 1cc9767d7f4d1b363a36c29f4dcc08f09a4c37d20408a2d392b46ad03eb30cee
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_list_item_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_list_item_serializer.rb
+    sha256: 33a5cbc233e0f4c4b0457f7d99f288f12dd7a97719f457ea5a90623eb4795812
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_list_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_list_serializer.rb
+    sha256: c3d062421d91095c0f378de047693de500192ca3dc4b3f94a4f8b6a764f4cbc4
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_localization_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_localization_serializer.rb
+    sha256: ac2ed32e942484f9842c4dba757253463d59f734c682253abd18fcdc86695703
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_pending_post_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_pending_post_serializer.rb
+    sha256: f21c5a2dcaeaace6828cc144a5dfafca5d24de845ae85509b2f25af8f5400a22
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_post_count_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_post_count_serializer.rb
+    sha256: 1fab70d76ac41cf53fa4f597e72c2ee74c9df1405ccdb4a4ef85b7bdb03bfad0
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_poster_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_poster_serializer.rb
+    sha256: 398602fab0f12109f0aa075a1f4a257f33696cc797b97c2f06a2a6ca8df88761
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_timer_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_timer_serializer.rb
+    sha256: 97a81b8719cdd13b1ab24c614ce4565badad78545f2a52986b3a156c4c83a68a
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_tracking_state_item_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_tracking_state_item_serializer.rb
+    sha256: 243883d769374abb9566f19fe065470cb2ef4540bf0fd15f78a5ddc648b1d6cb
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_tracking_state_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_tracking_state_serializer.rb
+    sha256: b9660eb3ad986d0ebf4a1000bc4395dc24ef5f8b8b4b4cd2ead58e8f0a551574
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_view_bookmark_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_view_bookmark_serializer.rb
+    sha256: 19b0a30ce1a20f96fc87b770131ff004f37e3a9f2fbba67b9da2d4fdef777e65
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_view_details_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_view_details_serializer.rb
+    sha256: 79e0f44296d1e7190ead44a3bccb0bdd9875faad78deda376c41c8f6f5da0fe3
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_view_posts_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_view_posts_serializer.rb
+    sha256: 2515a3e1ed57f11dbe2069181598517f2dadbf0654c32172710f8a0de5293ece
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_view_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_view_serializer.rb
+    sha256: b83ccb93e67e9f4b7a94d83ea5f2f8707d9ed593c6a916f5a1a970a6c0bc557e
+  milestone: unassigned
+  status: todo
+- id: serializer:topic_view_wordpress_serializer
+  kind: serializer
+  source:
+    path: app/serializers/topic_view_wordpress_serializer.rb
+    sha256: 412c60969d29984ed022238828cb263f2d3746cac7a5730751676b6d9f6cd91a
+  milestone: unassigned
+  status: todo
+- id: serializer:trust_level3_requirements_serializer
+  kind: serializer
+  source:
+    path: app/serializers/trust_level3_requirements_serializer.rb
+    sha256: 7a35d88ba58b535b2ab8eda2765ff0cb0eb450b13a3696dea6ba498cd0c99b21
+  milestone: unassigned
+  status: todo
+- id: serializer:upload_serializer
+  kind: serializer
+  source:
+    path: app/serializers/upload_serializer.rb
+    sha256: b21e912a950721a0ce9c4f35d155bbe5ce901367335c7145ec5a9ad44433cd20
+  milestone: unassigned
+  status: todo
+- id: serializer:upload_thumbnail_serializer
+  kind: serializer
+  source:
+    path: app/serializers/upload_thumbnail_serializer.rb
+    sha256: 970af795cc044edc679b8f11a46341b07df9618cf211f2ddffbc2d74b84504f4
+  milestone: unassigned
+  status: todo
+- id: serializer:user_action_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_action_serializer.rb
+    sha256: bd8e4464539394a43e183a1d37bdaf6e91901255de3d43d17922b959f53f10a3
+  milestone: unassigned
+  status: todo
+- id: serializer:user_auth_token_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_auth_token_serializer.rb
+    sha256: 1887a5ffd3a996455f44aacfa4a58698c4584458173f9d4b24811d770b37231b
+  milestone: unassigned
+  status: todo
+- id: serializer:user_badge_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_badge_serializer.rb
+    sha256: d3876886791eb3025e3ce004b556b0b4b4a20e0f8da3a20e3b4f6398bd825dbb
+  milestone: unassigned
+  status: todo
+- id: serializer:user_badges_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_badges_serializer.rb
+    sha256: c2bba2e78e3204d89ce22fc47828ff6e1e78430379060f64d63482f2acc8eb9f
+  milestone: unassigned
+  status: todo
+- id: serializer:user_bookmark_base_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_bookmark_base_serializer.rb
+    sha256: 85cc6e6eb864edd653876db8a6d6d3fe82544b9951c2112cbf3fb77518e75aed
+  milestone: unassigned
+  status: todo
+- id: serializer:user_bookmark_list_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_bookmark_list_serializer.rb
+    sha256: e9670acfe902c682ffc8fe25ce35cf8f7107f36c6a6a1c25456f3cc4b9c38db8
+  milestone: unassigned
+  status: todo
+- id: serializer:user_card_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_card_serializer.rb
+    sha256: 2d48c2b5b0e4fd97f45543767af1c18255b1fa2f50fe907fbd7d8e177c97ddee
+  milestone: unassigned
+  status: todo
+- id: serializer:user_export_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_export_serializer.rb
+    sha256: 0183a67ac63a555d356cf8777065f45ef5aafb82d9d068a34ce5c0f11de2c132
+  milestone: unassigned
+  status: todo
+- id: serializer:user_field_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_field_serializer.rb
+    sha256: 3c9eae32f590da9288c87bf7a412e19ff8340d72ff355294874a64d4ce28b530
+  milestone: unassigned
+  status: todo
+- id: serializer:user_history_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_history_serializer.rb
+    sha256: c47e4791d0cd5741fb764ed4af4f4f6325b92f82075fd432a30702529bfb94ca
+  milestone: unassigned
+  status: todo
+- id: serializer:user_menu_bookmark_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_menu_bookmark_serializer.rb
+    sha256: e2d4f995dcbff6040d10c15c8464e0e96ee2eb3f0f7b0fbd67c3f2ceda5c1724
+  milestone: unassigned
+  status: todo
+- id: serializer:user_menu_message_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_menu_message_serializer.rb
+    sha256: cc3789479def68a283d1a6b5492d3fb2709192fb3446e06525bb398776a42869
+  milestone: unassigned
+  status: todo
+- id: serializer:user_name_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_name_serializer.rb
+    sha256: 156ef2f8d4755d5f21eff7fcd2e4594b35f3317fedf69d477ea6d7e274706763
+  milestone: unassigned
+  status: todo
+- id: serializer:user_notification_schedule_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_notification_schedule_serializer.rb
+    sha256: 503296d43b5fbea0c15a70ad4f28ebb3e2eb0a7063a3f1eafc1fa9c1f2725668
+  milestone: unassigned
+  status: todo
+- id: serializer:user_notification_total_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_notification_total_serializer.rb
+    sha256: ff837b1834acbebafca5f1980cd949a42ff2a6e883047eb79b067b57ab9d3e53
+  milestone: unassigned
+  status: todo
+- id: serializer:user_option_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_option_serializer.rb
+    sha256: 1b0c0269aa6581cb22e73c030d1f6cf23f1c66eab110d434d60c9ae118e2f180
+  milestone: unassigned
+  status: todo
+- id: serializer:user_post_bookmark_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_post_bookmark_serializer.rb
+    sha256: c553b9cfa5fef1027355b60813c5e563c70e1cd8643348b73078da89e294e90c
+  milestone: unassigned
+  status: todo
+- id: serializer:user_post_topic_bookmark_base_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_post_topic_bookmark_base_serializer.rb
+    sha256: 63d24710573e0599cf34f0dbb909ec2698152085f21fe05abc1d6de143b0b276
+  milestone: unassigned
+  status: todo
+- id: serializer:user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_serializer.rb
+    sha256: 2cb25b31b30581e7875f86f2bfd6cd0b0da8ae3e8d0f26eb5f12e7bb1c9984c8
+  milestone: unassigned
+  status: todo
+- id: serializer:user_status_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_status_serializer.rb
+    sha256: 7105e771894f3d5ea4cb222a0816e546d661725abaa90f80f8b0c0d9a3f729a5
+  milestone: unassigned
+  status: todo
+- id: serializer:user_summary_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_summary_serializer.rb
+    sha256: 73c6b3744dc38e98d8ed8419ef296965a8de0d32440c27c4a376af1c3440526b
+  milestone: unassigned
+  status: todo
+- id: serializer:user_tag_notifications_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_tag_notifications_serializer.rb
+    sha256: 588f2a61c262be13282c2537291a090e13f8aa47c8bb93337606ef10fb5cfb6e
+  milestone: unassigned
+  status: todo
+- id: serializer:user_topic_bookmark_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_topic_bookmark_serializer.rb
+    sha256: fd3d9e95b4ae441a3c9c14377cbbdf1b1af2a297aa69b926e70016f666d78a4b
+  milestone: unassigned
+  status: todo
+- id: serializer:user_with_custom_fields_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_with_custom_fields_serializer.rb
+    sha256: 2174635d5a1031ba95f216baa8f1d23cea8f8971e3a2063c511b6f751c5c6ee2
+  milestone: unassigned
+  status: todo
+- id: serializer:user_wordpress_serializer
+  kind: serializer
+  source:
+    path: app/serializers/user_wordpress_serializer.rb
+    sha256: 056b2306eab8543dc3cbd32d6e76e7cf4716634d945db93ba6f0be59131d0491
+  milestone: unassigned
+  status: todo
+- id: serializer:watched_word_list_serializer
+  kind: serializer
+  source:
+    path: app/serializers/watched_word_list_serializer.rb
+    sha256: 1cbb9da551f2beaa2300b43f5d9518e5d87af0e77ae67c54e360c06c5fdcffe5
+  milestone: unassigned
+  status: todo
+- id: serializer:watched_word_serializer
+  kind: serializer
+  source:
+    path: app/serializers/watched_word_serializer.rb
+    sha256: f5984210567cbb6e1e5ed9d928a58526f9a41d62376b190ac6e346c7f9df436d
+  milestone: unassigned
+  status: todo
+- id: serializer:web_hook_category_serializer
+  kind: serializer
+  source:
+    path: app/serializers/web_hook_category_serializer.rb
+    sha256: 73610f237ea0d599f671d87b843d11fcf1bac2328628471eecab914cf1104d6e
+  milestone: unassigned
+  status: todo
+- id: serializer:web_hook_event_type_serializer
+  kind: serializer
+  source:
+    path: app/serializers/web_hook_event_type_serializer.rb
+    sha256: 7a1f8e473ec59c2e9dc5c955b4c4e1e4ccb01b596ce97208157f3b41c544ab56
+  milestone: unassigned
+  status: todo
+- id: serializer:web_hook_flag_serializer
+  kind: serializer
+  source:
+    path: app/serializers/web_hook_flag_serializer.rb
+    sha256: bcaf54975d258f6fcb8a7a147893f358145733078ced7b4a3e784adda94b0cbb
+  milestone: unassigned
+  status: todo
+- id: serializer:web_hook_group_serializer
+  kind: serializer
+  source:
+    path: app/serializers/web_hook_group_serializer.rb
+    sha256: b130191ce1db412cd72db01eb0c227349145dc73b3c1182724f62263c39069f1
+  milestone: unassigned
+  status: todo
+- id: serializer:web_hook_group_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/web_hook_group_user_serializer.rb
+    sha256: e5553e1a270803d674fdcf258035e4344a3402c54e160b81cd0f217589185212
+  milestone: unassigned
+  status: todo
+- id: serializer:web_hook_like_serializer
+  kind: serializer
+  source:
+    path: app/serializers/web_hook_like_serializer.rb
+    sha256: ebabd793c8f3a533df72c111c08b50bc5459ade9169819bf249227d003429cdb
+  milestone: unassigned
+  status: todo
+- id: serializer:web_hook_post_serializer
+  kind: serializer
+  source:
+    path: app/serializers/web_hook_post_serializer.rb
+    sha256: 767fadf44ca7495f0b9a258cdfddc44802a1a1f61bba4e41404015aeb01b1f8e
+  milestone: unassigned
+  status: todo
+- id: serializer:web_hook_topic_view_serializer
+  kind: serializer
+  source:
+    path: app/serializers/web_hook_topic_view_serializer.rb
+    sha256: e97dbd2e3b219c7df687010b99a00d2d0e1584fed311de520781fa95443bac28
+  milestone: unassigned
+  status: todo
+- id: serializer:web_hook_user_serializer
+  kind: serializer
+  source:
+    path: app/serializers/web_hook_user_serializer.rb
+    sha256: c2bb23e4b72ec4bc9258b19a0cba0d5da4d563ac27e88d4e1aa0a43b8b0c3751
+  milestone: unassigned
+  status: todo
+- id: serializer:wizard_field_choice_serializer
+  kind: serializer
+  source:
+    path: app/serializers/wizard_field_choice_serializer.rb
+    sha256: c560a9ff0c69415d61d334196654881923a0d24e7480cfee5a356e1d4331ed2e
+  milestone: unassigned
+  status: todo
+- id: serializer:wizard_field_serializer
+  kind: serializer
+  source:
+    path: app/serializers/wizard_field_serializer.rb
+    sha256: 1b4e35f116cffa72a9504dad440e1870725fc22c0de9b58921338d3365df801e
+  milestone: unassigned
+  status: todo
+- id: serializer:wizard_serializer
+  kind: serializer
+  source:
+    path: app/serializers/wizard_serializer.rb
+    sha256: 4eb1a170bc09c0af02e4a05e425c6779aba6b06cba2e9152e7ed167835fad4d9
+  milestone: unassigned
+  status: todo
+- id: serializer:wizard_step_serializer
+  kind: serializer
+  source:
+    path: app/serializers/wizard_step_serializer.rb
+    sha256: cf07ac3d1ec07e373e4b918d972d9f3e9449a1c570e15d4348d07ace9f1c0bd1
+  milestone: unassigned
+  status: todo
