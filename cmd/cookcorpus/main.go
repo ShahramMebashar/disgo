@@ -23,8 +23,9 @@ import (
 
 // Input is one raw post to cook.
 type Input struct {
-	Source string `json:"source"`
-	Raw    string `json:"raw"`
+	Source string         `json:"source"`
+	Raw    string         `json:"raw"`
+	Opts   map[string]any `json:"opts,omitempty"`
 }
 
 // HelperCall is one logged call the cooker made into the host application.
@@ -62,6 +63,8 @@ func main() {
 		err = cmdExtract()
 	case "generate":
 		err = cmdGenerate(os.Args[2:])
+	case "probes":
+		err = writeInputs(corpusDir+"/inputs-probes.json", probes())
 	case "record":
 		err = cmdRecord(os.Args[2:])
 	default:
@@ -86,7 +89,26 @@ func cmdExtract() error {
 	if err := json.Unmarshal(out.Bytes(), &ins); err != nil {
 		return fmt.Errorf("extractor output: %w", err)
 	}
+	ins, dups := dedupe(ins)
+	fmt.Fprintf(os.Stderr, "cookcorpus: kept=%d skipped_duplicate_raw_opts=%d\n", len(ins), dups)
 	return writeInputs(corpusDir+"/inputs-spec.json", ins)
+}
+
+// dedupe drops exact (raw, opts) repeats, keeping the first source.
+func dedupe(ins []Input) ([]Input, int) {
+	seen := map[string]bool{}
+	var out []Input
+	dups := 0
+	for _, in := range ins {
+		id := entryID(in.Raw, in.Opts)
+		if seen[id] {
+			dups++
+			continue
+		}
+		seen[id] = true
+		out = append(out, in)
+	}
+	return out, dups
 }
 
 func cmdGenerate(args []string) error {
@@ -198,15 +220,20 @@ func post(ctx context.Context, url string, body []byte) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	// 422 carries a recorded reference error; anything else non-2xx is an infrastructure fault.
-	if resp.StatusCode/100 != 2 && resp.StatusCode != http.StatusUnprocessableEntity {
+	// A cook exception is a 200 with "error"; any non-2xx is a request or infrastructure fault.
+	if resp.StatusCode/100 != 2 {
 		return nil, fmt.Errorf("%s: status %d: %.200s", url, resp.StatusCode, b)
 	}
 	return b, nil
 }
 
-func entryID(raw string) string {
-	sum := sha256.Sum256([]byte(raw))
+// entryID is sha256(raw + NUL + canonical opts JSON)[:16]; encoding/json sorts map keys.
+func entryID(raw string, opts map[string]any) string {
+	if opts == nil {
+		opts = map[string]any{}
+	}
+	canon, _ := json.Marshal(opts)
+	sum := sha256.Sum256([]byte(raw + "\x00" + string(canon)))
 	return hex.EncodeToString(sum[:])[:16]
 }
 
@@ -217,7 +244,10 @@ type cookResponse struct {
 }
 
 func recordOne(ctx context.Context, refURL string, in Input) (Entry, error) {
-	opts := map[string]any{}
+	opts := in.Opts
+	if opts == nil {
+		opts = map[string]any{}
+	}
 	body, err := json.Marshal(map[string]any{"raw": in.Raw, "opts": opts})
 	if err != nil {
 		return Entry{}, err
@@ -230,7 +260,7 @@ func recordOne(ctx context.Context, refURL string, in Input) (Entry, error) {
 	if err := json.Unmarshal(b, &r); err != nil {
 		return Entry{}, fmt.Errorf("cook response: %w", err)
 	}
-	e := Entry{ID: entryID(in.Raw), Source: in.Source, Raw: in.Raw, Opts: opts, Cooked: r.Cooked, HelperCalls: r.HelperCalls}
+	e := Entry{ID: entryID(in.Raw, opts), Source: in.Source, Raw: in.Raw, Opts: opts, Cooked: r.Cooked, HelperCalls: r.HelperCalls}
 	if r.Error != nil {
 		e.Error = *r.Error
 	}

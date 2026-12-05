@@ -154,16 +154,33 @@ func (g gen) block() string {
 	}
 }
 
-// generate returns n deterministic markdown posts for the given seed.
+// generate returns n deterministic, pairwise-distinct markdown posts for the given seed.
 func generate(n int, seed uint64) []Input {
 	g := gen{rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15))}
 	out := make([]Input, 0, n)
-	for i := 0; i < n; i++ {
+	seen := make(map[string]bool, n)
+	for len(out) < n {
 		blocks := make([]string, 1+g.r.IntN(5))
 		for j := range blocks {
 			blocks[j] = g.block()
 		}
-		out = append(out, Input{Source: fmt.Sprintf("generated:%d", i), Raw: strings.Join(blocks, "\n\n")})
+		raw := strings.Join(blocks, "\n\n")
+		if seen[raw] {
+			continue
+		}
+		seen[raw] = true
+		out = append(out, Input{Source: fmt.Sprintf("generated:%d", len(out)), Raw: raw})
 	}
 	return out
+}
+
+// probes are inputs aimed at making the reference cook raise.
+func probes() []Input {
+	return []Input{
+		{Source: "probe:nul-byte", Raw: "a\x00b"},
+		{Source: "probe:deep-quotes-1k", Raw: strings.Repeat("> ", 1000) + "x"},
+		{Source: "probe:deep-bbcode-quotes", Raw: strings.Repeat("[quote]", 500) + "x"},
+		{Source: "probe:unknown-markdown-it-rule", Raw: "x", Opts: map[string]any{"markdown_it_rules": []any{"nonexistent"}}},
+		{Source: "probe:unknown-feature", Raw: "x", Opts: map[string]any{"features_override": []any{"nonexistent"}}},
+	}
 }

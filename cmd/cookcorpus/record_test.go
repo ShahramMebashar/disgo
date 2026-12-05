@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
@@ -11,7 +12,6 @@ import (
 func TestRecordStoresReferenceErrorAsExpectedOutcome(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(http.StatusUnprocessableEntity)
 		_, _ = w.Write([]byte(`{"cooked":null,"error":"invalid byte sequence","helper_calls":[]}`))
 	}))
 	defer srv.Close()
@@ -39,5 +39,46 @@ func TestGenerateIsDeterministic(t *testing.T) {
 	a, b, c := generate(50, 1), generate(50, 1), generate(50, 2)
 	if len(a) != 50 || !reflect.DeepEqual(a, b) || reflect.DeepEqual(a, c) {
 		t.Fatal("generate not deterministic or seed-insensitive")
+	}
+}
+
+func TestRecordNon2xxIsHardError(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusUnprocessableEntity)
+		_, _ = w.Write([]byte(`{"error":"raw must be a string"}`))
+	}))
+	defer srv.Close()
+	if _, err := recordOne(context.Background(), srv.URL, Input{Raw: "a"}); err == nil {
+		t.Fatal("422 must abort")
+	}
+}
+
+func TestIDCoversOptsAndGenerateIsUnique(t *testing.T) {
+	a := entryID("x", nil)
+	b := entryID("x", map[string]any{"sanitize": false})
+	c := entryID("x", map[string]any{})
+	if a == b || a != c {
+		t.Fatalf("%s %s %s", a, b, c)
+	}
+	seen := map[string]bool{}
+	for _, in := range generate(2000, 1) {
+		if seen[in.Raw] {
+			t.Fatal("duplicate raw")
+		}
+		seen[in.Raw] = true
+	}
+}
+
+func TestRecordSendsOpts(t *testing.T) {
+	var got string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		b, _ := io.ReadAll(r.Body)
+		got = string(b)
+		_, _ = w.Write([]byte(`{"cooked":"x","error":null,"helper_calls":[]}`))
+	}))
+	defer srv.Close()
+	_, err := recordOne(context.Background(), srv.URL, Input{Raw: "a", Opts: map[string]any{"sanitize": false}})
+	if err != nil || got != `{"opts":{"sanitize":false},"raw":"a"}` {
+		t.Fatalf("%v %s", err, got)
 	}
 }

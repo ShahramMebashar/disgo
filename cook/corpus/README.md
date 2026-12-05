@@ -8,26 +8,38 @@ go run ./cmd/cookcorpus extract
 go run ./cmd/cookcorpus generate -n 10000 -seed 1
 go run ./cmd/cookcorpus record -in cook/corpus/inputs-spec.json -out cook/corpus/spec.jsonl
 go run ./cmd/cookcorpus record -in cook/corpus/inputs-generated.json -out cook/corpus/generated.jsonl
+go run ./cmd/cookcorpus probes
+go run ./cmd/cookcorpus record -in cook/corpus/inputs-probes.json -out cook/corpus/probes.jsonl
 ```
 
 ## Files
 
-- `inputs-spec.json`, `inputs-generated.json`: raw inputs (`{source, raw}`).
-- `spec.jsonl`, `generated.jsonl`: one entry per line:
-  `{id, source, raw, opts, cooked, error, helper_calls}`. `id` is `sha256(raw)[:16]`; `opts` is always `{}`.
-  A reference error is an expected outcome (`cooked` null, `error` set). `helper_calls` is the ordered
-  log of host callbacks (`hashtag_lookup`, `lookup_upload_urls`, `avatar_template`, ...) with results.
+- `inputs-spec.json`, `inputs-probes.json`: raw inputs (`{source, raw, opts}`). `inputs-generated.json` is derivable (`generate`) and gitignored.
+- `spec.jsonl`, `probes.jsonl`, `generated.jsonl`: one entry per line:
+  `{id, source, raw, opts, cooked, error, helper_calls}`.
+  `id = sha256(raw + "\x00" + canonical JSON of opts with sorted keys, {} when empty)[:16]`; ids are unique within each file.
+  A reference exception (HTTP 200 with non-null `error`) is an expected outcome (`cooked` null). Any non-2xx from the
+  helper aborts the run. `helper_calls` is the ordered log of host callbacks with results.
 
 ## Counts
 
-- `spec.jsonl`: 209 entries (literals from `spec/lib/pretty_text_spec.rb` and `spec/lib/pretty_text/**/*_spec.rb`); 59 interpolated or non-literal inputs skipped; 0 error entries; 21 with helper calls.
-- `generated.jsonl`: 10000 entries (seed 1); 0 error entries; 6502 with helper calls. 358 entries repeat an earlier `raw` (same `id`); they are kept so the count is exactly `-n`.
+- `spec.jsonl`: 191 entries (9 with opts). Extractor found 202 literal calls; 11 exact (raw, opts) repeats dropped (first source kept). 15 entries have helper calls, 0 errors.
+- Extractor skip histogram (66 skipped): `first_arg_non_literal` 44, `first_arg_interpolated` 14, `opts_requires_fixture_ids` 7 (opts with `user_id`/`topic_id`; permission scenarios deferred to M3), `first_arg_splat` 1, `opts_non_literal` 0.
+  `first_arg_non_literal` is mostly `cook(md)` with a variable. The 8 textual "cook" hits in `helpers_spec.rb` are mostly prose/`cooking user`; only one is a real `PrettyText.cook(literal)` call.
+- `generated.jsonl`: 10000 unique raws (seed 1), 0 errors, 6744 with helper calls. All opts `{}`.
+- `probes.jsonl`: 5 entries, 1 error entry (`markdown_it_rules: ["nonexistent"]` raises `MiniRacer::RuntimeError`).
 
-## Extractor
+## Opts
 
-`oracle/discourse/extract_cook_inputs.rb` uses Prism (Ruby's bundled parser, successor of Ripper) instead of
-Ripper because Prism returns unescaped literal values, including heredocs. Only calls named `cook` with no
-receiver or `PrettyText` as receiver are considered.
+The extractor captures a literal second argument (hash/keywords with symbol keys; string, symbol, number, bool, nil
+or array values). Symbols become strings. The recorder sends `opts` to the cook helper.
+
+## Error-path attempts
+
+Tried against the real reference: a NUL byte, 1000 nested `> `, 500 nested `[quote]`, unknown `features_override`
+(none raise: cooked normally). Unknown `markdown_it_rules` raises and is recorded. Bodies of roughly 50KB or
+more with deep nesting (10k `> `, 2MB line, 3000 `[quote]`) get an empty HTTP 400 from the stack before reaching
+the cooker, so they are infrastructure limits, not cook errors, and are not recorded. Invalid UTF-8 cannot travel in JSON.
 
 ## Determinism
 
