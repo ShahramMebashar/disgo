@@ -10,6 +10,8 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
+
+	"app/oracle/htmlnorm"
 )
 
 // Config holds the endpoints and settings for a harness run.
@@ -292,6 +294,8 @@ func responseDiffs(cfg Config, c Case, sides []*side) []Difference {
 		} else {
 			diffs = append(diffs, prefixDiffs("body", DiffValues(a, b))...)
 		}
+	case "html":
+		diffs = append(diffs, htmlDiffs(ref.body, dis.body)...)
 	case "text":
 		if string(ref.body) != string(dis.body) {
 			diffs = append(diffs, Difference{"body", string(ref.body), string(dis.body)})
@@ -312,4 +316,18 @@ func errOrOK(err error, body []byte) string {
 		return "<invalid json: " + err.Error() + ">"
 	}
 	return string(body)
+}
+
+// htmlDiffs compares two HTML bodies; a parse failure on either side yields
+// a single body difference, mirroring the JSON rule.
+func htmlDiffs(ref, dis []byte) []Difference {
+	d, err := htmlnorm.Diff(string(ref), string(dis))
+	if err != nil {
+		return []Difference{{"body", string(ref), string(dis)}}
+	}
+	out := make([]Difference, 0, len(d))
+	for _, x := range d {
+		out = append(out, Difference{"body" + strings.TrimPrefix(x.Path, "$"), x.Ref, x.Disgo})
+	}
+	return out
 }

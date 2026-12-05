@@ -69,3 +69,17 @@ func TestLoadCorpusRejectsBadOrVacuousCompare(t *testing.T) {
 		}
 	}
 }
+
+func TestHTMLBodyMode(t *testing.T) {
+	c := Case{Compare: Compare{Body: "html"}}
+	mk := func(a, b string) []*side {
+		return []*side{{resp: &response{body: []byte(a)}}, {resp: &response{body: []byte(b)}}}
+	}
+	if d := responseDiffs(Config{}, c, mk(`<a href="x" class="b a">t</a>`, `<a class="a b" href="x">t</a>`)); len(d) != 0 {
+		t.Fatalf("unexpected diffs: %+v", d)
+	}
+	d := responseDiffs(Config{}, c, mk(`<p>hello</p>`, `<p>hullo</p>`))
+	if len(d) != 1 || d[0].Path != "body.p[0]#text" {
+		t.Fatalf("diffs: %+v", d)
+	}
+}
