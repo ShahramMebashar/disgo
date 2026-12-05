@@ -1,0 +1,88 @@
+package feature_test
+
+import (
+	"context"
+	"slices"
+	"strings"
+	"testing"
+
+	"go.laravel.com/db"
+
+	"app/database/discourse"
+	"app/database/migrations"
+	"app/tests"
+)
+
+// frameworkTables are tables owned by the framework, not Discourse.
+var frameworkTables = []string{
+	"migrations", "sessions", "cache", "cache_locks", "jobs", "failed_jobs",
+	"job_batches", "job_batch_jobs", "laraveltest_build",
+}
+
+func publicTables(t *testing.T, ctx context.Context) []string {
+	t.Helper()
+	got, err := db.Select[string](ctx, "select table_name::text from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE'")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return got
+}
+
+func assertSubset(t *testing.T, sub, super []string) {
+	t.Helper()
+	for _, s := range sub {
+		if !slices.Contains(super, s) {
+			t.Errorf("missing %q", s)
+		}
+	}
+}
+
+func without(all, remove []string) []string {
+	var out []string
+	for _, s := range all {
+		if !slices.Contains(remove, s) {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
+func TestBaselineCreatesEveryDiscourseTable(t *testing.T) {
+	client := tests.New(t)
+	got := publicTables(t, client.Context())
+	want := discourse.TableNames()
+	if len(want) != 408 {
+		t.Fatalf("reference has %d tables, spec says 408", len(want))
+	}
+	assertSubset(t, want, got)
+	assertSubset(t, without(got, want), frameworkTables)
+}
+
+func TestBaselineRecordsDiscourseMigrationVersions(t *testing.T) {
+	client := tests.New(t)
+	n, err := db.SelectOne[int64](client.Context(), "select count(*) from public.schema_migrations")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if int(n) != len(discourse.MigrationVersions()) {
+		t.Fatalf("got %d versions", n)
+	}
+}
+
+func TestBaselineIsNoOpOnExistingDiscourseDatabase(t *testing.T) {
+	client := tests.New(t)
+	if err := migrations.DiscourseBaselineForTest(client.Context()); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestSearchPathRestoredAfterBaseline(t *testing.T) {
+	client := tests.New(t)
+	p, err := db.SelectOne[string](client.Context(), "show search_path")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(p, "public") {
+		t.Fatalf("search_path = %q", p)
+	}
+}
