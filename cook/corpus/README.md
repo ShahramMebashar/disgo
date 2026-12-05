@@ -26,7 +26,7 @@ go run ./cmd/cookcorpus record -in cook/corpus/inputs-probes.json -out cook/corp
 - `spec.jsonl`: 191 entries (9 with opts). Extractor found 202 literal calls; 11 exact (raw, opts) repeats dropped (first source kept). 15 entries have helper calls, 0 errors.
 - Extractor skip histogram (66 skipped): `first_arg_non_literal` 44, `first_arg_interpolated` 14, `opts_requires_fixture_ids` 7 (opts with `user_id`/`topic_id`; permission scenarios deferred to M3), `first_arg_splat` 1, `opts_non_literal` 0.
   `first_arg_non_literal` is mostly `cook(md)` with a variable. The 8 textual "cook" hits in `helpers_spec.rb` are mostly prose/`cooking user`; only one is a real `PrettyText.cook(literal)` call.
-- `generated.jsonl`: 10000 unique raws (seed 1), 0 errors, 6744 with helper calls. All opts `{}`.
+- `generated.jsonl`: 10000 unique raws (seed 1), 0 errors, 6539 with helper calls, 3676 with non-ASCII text (ZWJ emoji, CJK, RTL; added in the M0b final fix). All opts `{}`.
 - `probes.jsonl`: 5 entries, 1 error entry (`markdown_it_rules: ["nonexistent"]` raises `MiniRacer::RuntimeError`).
 
 ## Opts

@@ -15,6 +15,8 @@ var (
 	htmlBits  = []string{"<b>bold</b>", "<div class=\"x\">div</div>", "<script>alert(1)</script>", "<img src=\"x\" onerror=\"y\">", "<span style=\"color:red\">s</span>", "<!-- c -->", "<details><summary>s</summary>body</details>", "<a href=\"javascript:x\">j</a>"}
 	urls      = []string{"https://example.com", "https://example.com/a/b?c=d&e=f", "http://example.org/path#frag", "www.example.net", "https://example.com/a_b_c", "ftp://files.example.com/x"}
 	tableAlns = []string{"---", ":---", "---:", ":---:"}
+	// ZWJ emoji sequences, CJK, and right-to-left scripts.
+	nonASCII = []string{"👩‍👩‍👧‍👦", "🏳️‍🌈", "👨🏽‍💻", "論壇討論", "日本語のテキスト", "한국어 문장", "مرحبا بالعالم", "שלום עולם", "café naïve Ünïcödé"}
 )
 
 type gen struct{ r *rand.Rand }
@@ -30,7 +32,7 @@ func (g gen) sentence(n int) string {
 }
 
 func (g gen) inline() string {
-	switch g.r.IntN(14) {
+	switch g.r.IntN(15) {
 	case 0:
 		return "**" + g.sentence(3) + "**"
 	case 1:
@@ -57,6 +59,8 @@ func (g gen) inline() string {
 		return "<" + g.pick(urls) + ">"
 	case 12:
 		return "_" + g.pick(words) + "_ and __" + g.pick(words) + "__"
+	case 13:
+		return g.pick(nonASCII) + " " + g.pick(words)
 	default:
 		return g.sentence(6)
 	}

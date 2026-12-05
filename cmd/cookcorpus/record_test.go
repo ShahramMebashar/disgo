@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -113,5 +114,17 @@ func TestLoadEntriesAndSameEntryDetectDifference(t *testing.T) {
 	e.Cooked = &other
 	if sameEntry(want["abc"], e) {
 		t.Fatal("difference not detected")
+	}
+}
+
+func TestGenerateCoversNonASCII(t *testing.T) {
+	var zwj, cjk, rtl bool
+	for _, in := range generate(500, 1) {
+		zwj = zwj || strings.Contains(in.Raw, "‍")
+		cjk = cjk || strings.ContainsAny(in.Raw, "論日한")
+		rtl = rtl || strings.ContainsAny(in.Raw, "مש")
+	}
+	if !zwj || !cjk || !rtl {
+		t.Fatalf("zwj=%v cjk=%v rtl=%v", zwj, cjk, rtl)
 	}
 }
