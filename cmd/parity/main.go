@@ -52,6 +52,7 @@ func inventory(args []string) error {
 
 type state struct {
 	root, msFile string
+	benchJSON    string
 	us           []parity.Unit
 	ms           []parity.Milestone
 	ev           parity.Evidence
@@ -66,13 +67,13 @@ func load(name string, args []string) (*state, error) {
 	tj := fs.String("test-json", "", "go test -json output")
 	oj := fs.String("oracle-json", "", "oracle results JSON")
 	corpus := fs.String("corpus", "oracle/corpus", "oracle corpus directory (relative to root)")
-	bj := fs.String("bench-json", "", "bench results JSON (optional)")
+	bj := fs.String("bench-json", "", "bench results JSON (optional for report/check; required for gate)")
 	w := fs.Bool("write", false, "write PROGRESS.md")
 	_ = fs.Parse(args) // ExitOnError
 	if *tj == "" || *oj == "" {
 		return nil, fmt.Errorf("-test-json and -oracle-json are required")
 	}
-	s := &state{root: *root, msFile: filepath.Join(*root, *msf), write: *w}
+	s := &state{root: *root, msFile: filepath.Join(*root, *msf), benchJSON: *bj, write: *w}
 	var err error
 	if s.us, err = parity.LoadUnits(filepath.Join(*root, *units)); err != nil {
 		return nil, err
@@ -130,6 +131,13 @@ func gate(args []string) error {
 	id := args[0]
 	s, err := load("gate", args[1:])
 	if err != nil {
+		return err
+	}
+	// The gate needs bench evidence from this exact code: HEAD, clean tree, every endpoint.
+	if s.benchJSON == "" {
+		return fmt.Errorf("-bench-json is required for gate (run `make bench` at HEAD on a clean tree)")
+	}
+	if err := parity.BenchFresh(s.root, s.benchJSON, filepath.Join(s.root, "bench", "endpoints.yaml")); err != nil {
 		return err
 	}
 	next, rep, err := parity.Gate(id, s.us, s.ms, s.ev, s.root)

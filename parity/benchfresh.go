@@ -1,0 +1,138 @@
+package parity
+
+import (
+	"fmt"
+	"os"
+	"os/exec"
+	"path"
+	"regexp"
+	"strings"
+
+	"app/oracle/bench"
+
+	"gopkg.in/yaml.v3"
+)
+
+var (
+	shaRe      = regexp.MustCompile(`^[0-9a-f]{40}$`)
+	describeRe = regexp.MustCompile(`^.+-g([0-9a-f]{40})$`)
+)
+
+// evidenceOnly are paths a commit may touch after the bench run without
+// making the results stale: the bench report the run itself generated.
+var evidenceOnly = []string{"docs/parity/bench-*.md"}
+
+// BenchCommitSHA parses the bench commit, `git describe --always --dirty --abbrev=40`.
+func BenchCommitSHA(desc string) (sha string, dirty bool, err error) {
+	s, dirty := strings.CutSuffix(desc, "-dirty")
+	if shaRe.MatchString(s) {
+		return s, dirty, nil
+	}
+	if m := describeRe.FindStringSubmatch(s); m != nil {
+		return m[1], dirty, nil
+	}
+	return "", false, fmt.Errorf("bench commit %q is not `git describe --always --dirty --abbrev=40` output", desc)
+}
+
+// BenchStale lists why bench results cannot back a gate at head: dirty or
+// unparseable commit, a commit other than head (unless every file changed
+// since, listed in changed, is an evidence-only path), or a unit in want
+// (bench/endpoints.yaml) missing from got.
+func BenchStale(commit, head string, changed, got, want []string) []string {
+	var ps []string
+	sha, dirty, err := BenchCommitSHA(commit)
+	switch {
+	case err != nil:
+		ps = append(ps, err.Error())
+	case dirty:
+		ps = append(ps, fmt.Sprintf("bench results come from a dirty tree (%s): rerun `make bench` on a clean checkout", commit))
+	case sha != head:
+		for _, f := range changed {
+			if !isEvidenceOnly(f) {
+				ps = append(ps, fmt.Sprintf("bench results are for commit %s, HEAD is %s (%s changed since): rerun `make bench`", sha, head, f))
+				break
+			}
+		}
+	}
+	have := map[string]bool{}
+	for _, u := range got {
+		have[u] = true
+	}
+	for _, u := range want {
+		if !have[u] {
+			ps = append(ps, fmt.Sprintf("bench results miss endpoint %s from bench/endpoints.yaml", u))
+		}
+	}
+	return ps
+}
+
+func isEvidenceOnly(f string) bool {
+	for _, p := range evidenceOnly {
+		if ok, _ := path.Match(p, f); ok {
+			return true
+		}
+	}
+	return false
+}
+
+// LoadBenchUnits returns the unit ids of the benchmarked endpoints file.
+func LoadBenchUnits(file string) ([]string, error) {
+	b, err := os.ReadFile(file)
+	if err != nil {
+		return nil, err
+	}
+	var eps []struct {
+		Unit string `yaml:"unit"`
+	}
+	if err := yaml.Unmarshal(b, &eps); err != nil {
+		return nil, fmt.Errorf("%s: %w", file, err)
+	}
+	us := make([]string, 0, len(eps))
+	for _, e := range eps {
+		us = append(us, e.Unit)
+	}
+	return us, nil
+}
+
+// BenchFresh errors unless the bench results file backs a gate at the HEAD of
+// the git repository at root (see BenchStale); endpoints is bench/endpoints.yaml.
+func BenchFresh(root, resultsFile, endpoints string) error {
+	res, err := bench.LoadResults(resultsFile)
+	if err != nil {
+		return err
+	}
+	want, err := LoadBenchUnits(endpoints)
+	if err != nil {
+		return err
+	}
+	head, err := git(root, "rev-parse", "HEAD")
+	if err != nil {
+		return err
+	}
+	var changed []string
+	if sha, _, err := BenchCommitSHA(res.Commit); err == nil && sha != head {
+		out, err := git(root, "diff", "--name-only", sha, head)
+		if err != nil {
+			return fmt.Errorf("bench commit %s: %w", sha, err)
+		}
+		changed = strings.Fields(out)
+	}
+	got := make([]string, 0, len(res.Endpoints))
+	for _, e := range res.Endpoints {
+		got = append(got, e.Unit)
+	}
+	if ps := BenchStale(res.Commit, head, changed, got, want); len(ps) > 0 {
+		return fmt.Errorf("stale bench evidence %s:\n  %s", resultsFile, strings.Join(ps, "\n  "))
+	}
+	return nil
+}
+
+func git(dir string, args ...string) (string, error) {
+	cmd := exec.Command("git", args...)
+	cmd.Dir = dir
+	out, err := cmd.Output()
+	if err != nil {
+		return "", fmt.Errorf("git %s: %w", strings.Join(args, " "), err)
+	}
+	return strings.TrimSpace(string(out)), nil
+}

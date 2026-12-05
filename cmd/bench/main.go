@@ -81,7 +81,7 @@ func run(c *config, epsFile, out, report string) error {
 	}
 	ctx := context.Background()
 	res := bench.Results{GeneratedAt: time.Now().UTC().Format(time.RFC3339)}
-	if o, err := exec.Command("git", "rev-parse", "HEAD").Output(); err == nil {
+	if o, err := exec.Command("git", "describe", "--always", "--dirty", "--abbrev=40").Output(); err == nil {
 		res.Commit = strings.TrimSpace(string(o))
 	}
 	failed := 0
