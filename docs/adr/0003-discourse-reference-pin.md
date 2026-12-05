@@ -26,7 +26,18 @@ The runnable reference ("oracle", `oracle/`) builds `FROM discourse/base:release
 
 The Dockerfile clones upstream and checks out `b69b9c02` (build arg `DISCOURSE_REF`). The Dockerfile pins `FROM` to this digest (build arg `BASE_IMAGE`), and `DISCOURSE_REF` is the full 40-character commit `b69b9c02e63f78d44c1598919081d0e6406abf4f`.
 
-Production boot does not need precompiled assets for JSON endpoints or `/srv/status`, so the oracle skips `assets:precompile`. HTML pages return 200 but reference unbuilt JS/CSS.
+### Precompiled assets (M0b)
+
+The image runs `SKIP_DB_AND_REDIS=1 bin/rake assets:precompile` (with `RAILS_ENV=production`). This is required for two reasons:
+
+- In production, `PrettyText.core_bundle_source` raises unless the PrettyText core bundle (`tmp/pretty-text-processor/pretty-text-*.js`) is precompiled. Anything that cooks markdown, including `PostCreator` during fixture seeding and `/disgo-oracle/cook`, fails without it.
+- The Ember assets make the HTML UI work, so browser (Playwright) parity tests can drive it.
+
+`assemble_ember_build` downloads Discourse's official prebuilt Ember build for this exact commit (`get.discourse.org/discourse-assets/2026.12.0-latest-b69b9c02/production.tar.gz`). The asset-processor and PrettyText bundles and the plugin JS are built locally. Without DB and Redis at build time, CSS is not precompiled. Stylesheets compile on first request instead. The precompile layer comes before the plugin `COPY`, so plugin edits do not rebuild it. The plugin ships no frontend assets.
+
+The precompile step took 44 s on 2026-12-05, of which 33 s was the prebuilt download. A full image build from cached bundle/pnpm layers took 53 s. A cold build also pays for `bundle install` and `pnpm install`.
+
+Nothing serves `public/` in front of Pitchfork, so compose sets `DISCOURSE_SERVE_STATIC_ASSETS=true` (GlobalSetting `serve_static_assets`). Rails then serves `/assets/*` itself.
 
 The template database `disgo_snapshot`, copied from the migrated `disgo_ref`, has 408 public base tables. This matches the baseline schema, so there is nothing to explain.
 

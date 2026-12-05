@@ -46,6 +46,8 @@ services:
       # Fixed, test-only secret: the oracle never holds real data.
       SECRET_KEY_BASE: disgo-oracle-0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
       DISGO_ORACLE: "1"
+      # No nginx in front: let Rails serve the precompiled assets.
+      DISCOURSE_SERVE_STATIC_ASSETS: "true"
     depends_on:
       postgres:
         condition: service_healthy

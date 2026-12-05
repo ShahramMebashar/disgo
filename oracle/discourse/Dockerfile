@@ -25,6 +25,13 @@ USER discourse
 RUN bundle install --jobs "$BUILD_JOBS" \
  && pnpm install --frozen-lockfile
 
+# Production PrettyText refuses to build its core bundle at runtime, so cooking
+# (seeding posts, /disgo-oracle/cook) needs it precompiled; the Ember build also
+# makes the HTML UI usable for browser tests. No DB/Redis at build time, so CSS
+# compiles on first request instead. Runs before the plugin COPY so plugin edits
+# don't invalidate this layer (the plugin ships no frontend assets).
+RUN SKIP_DB_AND_REDIS=1 bin/rake assets:precompile
+
 COPY --chown=discourse:discourse disgo-oracle/ /var/www/discourse/plugins/disgo-oracle/
 COPY --chown=discourse:discourse dump_routes.rb /disgo/dump_routes.rb
 COPY --chown=discourse:discourse entrypoint.sh /disgo/entrypoint.sh
