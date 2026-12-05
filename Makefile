@@ -1,10 +1,13 @@
-.PHONY: test lint ci ci-oracle oracle-up oracle-snapshot oracle-routes
+.PHONY: test lint cover ci ci-oracle oracle-up oracle-snapshot oracle-routes
 
 test:
 	go test ./...
 
 lint:
 	golangci-lint run
+
+cover:
+	go test -cover ./... | grep -v "no test files"
 
 ci:
 	go vet ./...
