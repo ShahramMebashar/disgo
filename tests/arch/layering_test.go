@@ -61,3 +61,35 @@ func repoRoot(t *testing.T) string {
 		dir = parent
 	}
 }
+
+func TestCompatFilesCarryDerivedNotice(t *testing.T) {
+	root := repoRoot(t)
+	n := 0
+	err := filepath.WalkDir(filepath.Join(root, "compat"), func(p string, d os.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		name := d.Name()
+		if !strings.HasSuffix(name, ".go") || strings.HasSuffix(name, "_test.go") || name == "doc.go" {
+			return nil
+		}
+		n++
+		b, err := os.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		for _, want := range []string{"Derived from Discourse", "GPLv2"} {
+			if !strings.Contains(string(b), want) {
+				rel, _ := filepath.Rel(root, p)
+				t.Errorf("%s lacks %q derived-file notice", rel, want)
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if n == 0 {
+		t.Fatal("no compat files found")
+	}
+}

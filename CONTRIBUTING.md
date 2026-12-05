@@ -21,10 +21,27 @@ There is no CLA.
   5. Add oracle corpus cases for it.
 - `tested` and `proven` are computed from CI evidence, not claimed.
 - Keep Discourse's copyright notices in derived files and note changes in them.
+- Every non-test `.go` file under `compat/` (except `doc.go`) starts with this header (GPLv2 section 2(a)); `tests/arch` enforces it:
+
+  ```go
+  // Derived from Discourse <upstream path> (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified <YYYY-MM-DD>.
+  ```
 
 ## Checks
 
 ```bash
+cp .env.example .env   # set DATABASE_URL
 make test
 make lint
+make ci                # needs oracle-results.json and test.json from make ci-oracle
+make oracle-up         # reference Discourse (Docker)
+make oracle-snapshot
+make ci-oracle         # diff suite; writes oracle-results.json
+make cover
+```
+
+Regenerate `PROGRESS.md` (needs local oracle results and `test.json` from `go test -json ./... > test.json`):
+
+```bash
+go run ./cmd/parity report -test-json test.json -oracle-json oracle-results.json -write
 ```

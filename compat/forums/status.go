@@ -1,3 +1,5 @@
+// Derived from Discourse app/controllers/forums_controller.rb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-05.
+
 // Package forums ports Discourse's ForumsController.
 package forums
 

@@ -36,13 +36,32 @@ M0a to M13 are 14 milestones. Each finishes (gate passed, tagged) before the nex
 
 ## Development
 
+Requires Go 1.27+, PostgreSQL and Docker (for the oracle). Redis is not required for tests in M0a.
+
 ```bash
+cp .env.example .env   # then set DATABASE_URL
 createdb laravel
-make test
-make lint
+make test              # go test ./...
+make lint              # golangci-lint
+make ci                # vet, lint, race tests, parity check (needs oracle-results.json)
+make cover             # per-package coverage, including tests/feature
 ```
 
-Requires Go 1.27+, PostgreSQL with pgvector, and Redis.
+Oracle (reference Discourse in Docker, test-only):
+
+```bash
+make oracle-up         # build and start the reference Discourse
+make oracle-snapshot   # snapshot its migrated database as template disgo_snapshot
+make ci-oracle         # run the diff suite; writes oracle-results.json
+```
+
+`PROGRESS.md` needs local oracle results to regenerate:
+
+```bash
+go run ./cmd/parity report -test-json test.json -oracle-json oracle-results.json -write
+```
+
+See CONTRIBUTING.md for the workflow.
 
 ## License
 
