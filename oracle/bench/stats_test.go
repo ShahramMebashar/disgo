@@ -45,3 +45,35 @@ func TestParseMemUsage(t *testing.T) {
 		t.Fatal("junk must fail")
 	}
 }
+
+func TestPassesBoundary(t *testing.T) {
+	if !Passes(1000, 1030) {
+		t.Fatal("1.03x must pass")
+	}
+	if Passes(1000, 1031) {
+		t.Fatal("1.031x must fail")
+	}
+}
+
+func TestMedianEven(t *testing.T) {
+	if got := Median([]time.Duration{4, 1, 3, 2}); got != 2 {
+		t.Fatalf("got %v, want 2 (mean of 2 and 3, truncated)", got)
+	}
+}
+
+func TestParseMemUsageDecimalUnits(t *testing.T) {
+	for in, want := range map[string]uint64{"3kB / 1GiB": 3000, "2MB / 1GiB": 2000000} {
+		if got, err := parseMemUsage(in); err != nil || got != want {
+			t.Fatalf("%q: got %d, %v", in, got, err)
+		}
+	}
+}
+
+func TestGateRejectsUnmeasured(t *testing.T) {
+	if (EndpointResult{}).Gate() {
+		t.Fatal("zero p95 must not pass")
+	}
+	if !(EndpointResult{RefP95: 10, DisgoP95: 5}).Gate() {
+		t.Fatal("faster Disgo must pass")
+	}
+}

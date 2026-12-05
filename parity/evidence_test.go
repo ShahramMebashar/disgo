@@ -225,6 +225,11 @@ func TestBenchFailureBlocksGate(t *testing.T) {
 		{Unit: "route:GET /srv/status", RefP95: 10e6, DisgoP95: 20e6, Pass: false},
 		{Unit: "route:GET /ok", RefP95: 10e6, DisgoP95: 5e6, Pass: true},
 	})
+	ev2 := Evidence{}
+	ev2.AddBench([]BenchResult{{Unit: "route:GET /x", RefP95: 10e6, DisgoP95: 5e6, Pass: false}, {Unit: "route:GET /y", Note: "boom", Pass: true}})
+	if len(ev2.Failures) != 1 || !strings.Contains(ev2.Failures[0], "route:GET /y") {
+		t.Fatalf("pass must be recomputed from p95 (unmeasured fails, stored flag ignored): %v", ev2.Failures)
+	}
 	if len(ev.Failures) != 1 || !strings.Contains(ev.Failures[0], "bench route:GET /srv/status: disgo p95 20ms > ref p95 10ms") {
 		t.Fatalf("failures: %v", ev.Failures)
 	}

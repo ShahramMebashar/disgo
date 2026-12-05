@@ -24,3 +24,21 @@ func TestLoadCountsRequests(t *testing.T) {
 		}
 	}
 }
+
+func TestLoadDoesNotFollowRedirects(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/" {
+			http.Redirect(w, r, "/elsewhere", http.StatusFound)
+			return
+		}
+		_, _ = w.Write([]byte("ok"))
+	}))
+	defer srv.Close()
+	s := Load(context.Background(), srv.URL, 2, 100*time.Millisecond)
+	if len(s) == 0 || s[0].Status != http.StatusFound {
+		t.Fatalf("want 302 samples, got %+v", s)
+	}
+	if _, err := P95(s); err == nil {
+		t.Fatal("3xx must fail the endpoint")
+	}
+}

@@ -17,18 +17,29 @@ type EndpointResult struct {
 	DisgoP95 time.Duration `json:"disgo_p95_ns"`
 	Pass     bool          `json:"pass"`
 	Note     string        `json:"note"`
+	// RSS in bytes at the end of the endpoint's runs (0 when the endpoint failed).
+	RefRSSBytes   uint64 `json:"ref_rss_bytes"`
+	DisgoRSSBytes uint64 `json:"disgo_rss_bytes"`
+}
+
+// Gate is the pass verdict recomputed from the p95 values. A zero p95 means
+// the endpoint produced no valid measurement and never passes.
+func (r EndpointResult) Gate() bool {
+	return r.RefP95 > 0 && r.DisgoP95 > 0 && Passes(r.RefP95, r.DisgoP95)
 }
 
 // Results is the bench results file.
 type Results struct {
+	Commit        string           `json:"commit"`
+	GeneratedAt   string           `json:"generated_at"`
 	Endpoints     []EndpointResult `json:"endpoints"`
-	RefRSSBytes   uint64           `json:"ref_rss_bytes"`
-	DisgoRSSBytes uint64           `json:"disgo_rss_bytes"`
+	RefRSSBytes   uint64           `json:"ref_rss_bytes"`   // last endpoint with a measurement
+	DisgoRSSBytes uint64           `json:"disgo_rss_bytes"` // last endpoint with a measurement
 }
 
 // Passes applies the gate: Disgo p95 within 3% of (or below) the reference p95.
 func Passes(ref, disgo time.Duration) bool {
-	return float64(disgo) <= float64(ref)*1.03
+	return int64(disgo)*100 <= int64(ref)*103
 }
 
 // LoadResults reads a bench results file.
@@ -61,12 +72,15 @@ func P95(samples []Sample) (time.Duration, error) {
 	return lat[rank-1], nil
 }
 
-// Median returns the median (upper middle for even counts); 0 for no input.
+// Median returns the median (mean of the two middle values for even counts); 0 for no input.
 func Median(xs []time.Duration) time.Duration {
 	if len(xs) == 0 {
 		return 0
 	}
 	c := slices.Clone(xs)
 	slices.Sort(c)
+	if len(c)%2 == 0 {
+		return (c[len(c)/2-1] + c[len(c)/2]) / 2
+	}
 	return c[len(c)/2]
 }

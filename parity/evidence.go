@@ -31,8 +31,12 @@ type BenchResult = bench.EndpointResult
 func (ev *Evidence) AddBench(rs []BenchResult) {
 	for _, r := range rs {
 		ev.BenchUnits = append(ev.BenchUnits, r.Unit)
-		if !r.Pass {
-			ev.Failures = append(ev.Failures, fmt.Sprintf("bench %s: disgo p95 %v > ref p95 %v", r.Unit, r.DisgoP95, r.RefP95))
+		if !r.Gate() {
+			msg := fmt.Sprintf("bench %s: disgo p95 %v > ref p95 %v", r.Unit, r.DisgoP95, r.RefP95)
+			if r.Note != "" {
+				msg += " (" + r.Note + ")"
+			}
+			ev.Failures = append(ev.Failures, msg)
 		}
 	}
 }

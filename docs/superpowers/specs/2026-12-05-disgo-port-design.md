@@ -187,6 +187,7 @@ No production dump is needed.
 **Performance gate**
 - **Baseline:** reference Discourse in its official docker configuration (Pitchfork web server + Sidekiq, as the reference commit ships), on the same machine and volume dataset.
 - **Per endpoint:** Disgo p95 ≤ Discourse p95. Each endpoint is run 5 times and the median is taken; a noise band of ±3% counts as equal.
+- **Known bias (M0b):** the reference runs behind Docker port-forward (and a VM on macOS) while Disgo runs natively, which flatters Disgo; in-network measurement is planned for M1.
 - **Headline targets, published with each release:**
   - ≥ 2× throughput on read endpoints (topic view, lists, `site.json`);
   - ≤ 25% of Discourse's total RSS under the same load (Pitchfork + Sidekiq vs Disgo).

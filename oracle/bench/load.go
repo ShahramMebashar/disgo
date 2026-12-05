@@ -19,7 +19,7 @@ type Sample struct {
 func Load(ctx context.Context, url string, concurrency int, d time.Duration) []Sample {
 	ctx, cancel := context.WithTimeout(ctx, d)
 	defer cancel()
-	client := &http.Client{Transport: &http.Transport{MaxIdleConnsPerHost: concurrency}}
+	client := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }, Transport: &http.Transport{MaxIdleConnsPerHost: concurrency}}
 	defer client.CloseIdleConnections()
 	var (
 		mu  sync.Mutex
