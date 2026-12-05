@@ -2,6 +2,5 @@ package commands
 
 import laravel "go.laravel.com"
 
-var All = []laravel.Command{
-	&Inspire{},
-}
+// All lists the application's console commands.
+var All = []laravel.Command{}
