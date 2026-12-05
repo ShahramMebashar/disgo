@@ -1,0 +1,64 @@
+package parity
+
+import (
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+// gateFixture builds a repo dir where every gate condition holds.
+func gateFixture(t *testing.T) (string, []Unit, []Milestone, Evidence) {
+	d := t.TempDir()
+	write(t, filepath.Join(d, "plan.md"), "- [x] done\n")
+	write(t, filepath.Join(d, "parity/gates/M0a.md"), "- [x] ok\n\nSigned-off-by: Jane Doe\n")
+	ms := []Milestone{{ID: "M0a", State: "open", Plan: "plan.md"}, {ID: "M0b", State: "future"}}
+	us := []Unit{{ID: "a", Kind: Route, Milestone: "M0a", Status: Ported}}
+	return d, us, ms, Evidence{Tested: set("a"), Proven: set("a")}
+}
+
+func TestGateRefusesWithUncheckedPlanBox(t *testing.T) {
+	d, us, ms, ev := gateFixture(t)
+	write(t, filepath.Join(d, "plan.md"), "- [x] a\n  - [ ] b\n")
+	if _, _, err := Gate("M0a", us, ms, ev, d); err == nil || !strings.Contains(err.Error(), "unchecked") {
+		t.Fatal(err)
+	}
+}
+
+func TestGateRefusesUnprovenUnit(t *testing.T) {
+	d, us, ms, _ := gateFixture(t)
+	if _, _, err := Gate("M0a", us, ms, Evidence{Tested: set("a")}, d); err == nil || !strings.Contains(err.Error(), "unit a") {
+		t.Fatal(err)
+	}
+}
+
+func TestGateRefusesUnsignedRefactorChecklist(t *testing.T) {
+	d, us, ms, ev := gateFixture(t)
+	for _, body := range []string{"- [x] ok\n", "Signed-off-by:\n", "Signed-off-by:   \n"} {
+		write(t, filepath.Join(d, "parity/gates/M0a.md"), body)
+		if _, _, err := Gate("M0a", us, ms, ev, d); err == nil || !strings.Contains(err.Error(), "signed off") {
+			t.Fatalf("%q: %v", body, err)
+		}
+	}
+}
+
+func TestGateRefusesFailedCI(t *testing.T) {
+	d, us, ms, ev := gateFixture(t)
+	ev.Failures = []string{"app/x.TestA"}
+	if _, _, err := Gate("M0a", us, ms, ev, d); err == nil || !strings.Contains(err.Error(), "CI not green") {
+		t.Fatal(err)
+	}
+}
+
+func TestGateOpensNextMilestone(t *testing.T) {
+	d, us, ms, ev := gateFixture(t)
+	next, rep, err := Gate("M0a", us, ms, ev, d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if next[0].State != "gated" || next[1].State != "open" || ms[0].State != "open" {
+		t.Fatalf("%+v / %+v", next, ms)
+	}
+	if !strings.Contains(rep, "M0a") {
+		t.Fatal(rep)
+	}
+}

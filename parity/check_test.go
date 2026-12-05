@@ -1,0 +1,61 @@
+package parity
+
+import (
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func oneOpen(id string) []Milestone {
+	return []Milestone{{ID: id, State: "open"}}
+}
+
+func assertProblem(t *testing.T, ps []Problem, id, msg string) {
+	t.Helper()
+	for _, p := range ps {
+		if p.UnitID == id && strings.Contains(p.Msg, msg) {
+			return
+		}
+	}
+	t.Fatalf("want problem %q/%q in %v", id, msg, ps)
+}
+
+func TestCheckFailsOnUnknownMarkerAndCaseUnitIDs(t *testing.T) {
+	ev := Evidence{Markers: map[string][]string{"route:GET /nope": {"app/x.TestA"}},
+		CaseUnits: map[string][]string{"route:GET /typo": {"c1"}}}
+	ps := Check(nil, oneOpen("M0a"), ev, t.TempDir())
+	assertProblem(t, ps, "route:GET /nope", "unknown unit id")
+	assertProblem(t, ps, "route:GET /typo", "unknown unit id")
+}
+
+func TestCheckFailsWhenFutureMilestoneHasWork(t *testing.T) {
+	ms := []Milestone{{ID: "M0a", State: "open"}, {ID: "M1", State: "future"}}
+	ps := Check([]Unit{{ID: "a", Milestone: "M1", Status: InProgress, Ticket: "#1"}}, ms, Evidence{}, t.TempDir())
+	assertProblem(t, ps, "a", "milestone M1 is not open")
+}
+
+func TestCheckFailsInProgressWithoutTicket(t *testing.T) {
+	ps := Check([]Unit{{ID: "a", Milestone: "M0a", Status: InProgress}}, oneOpen("M0a"), Evidence{}, t.TempDir())
+	assertProblem(t, ps, "a", "in_progress requires ticket")
+}
+
+func TestCheckFailsDeferredWithoutReasonOrADR(t *testing.T) {
+	ps := Check([]Unit{{ID: "a", Milestone: "M0a", Status: Deferred}}, oneOpen("M0a"), Evidence{}, t.TempDir())
+	assertProblem(t, ps, "a", "deferred requires reason and adr")
+}
+
+func TestCheckFailsWhenOpenMilestonePlanMissing(t *testing.T) {
+	ms := []Milestone{{ID: "M0a", State: "open", Plan: "docs/none.md"}}
+	ps := Check(nil, ms, Evidence{}, t.TempDir())
+	assertProblem(t, ps, "", "plan file missing")
+}
+
+func TestCheckPassesWhenClean(t *testing.T) {
+	d := t.TempDir()
+	write(t, filepath.Join(d, "p.md"), "- [ ] x\n")
+	ms := []Milestone{{ID: "M0a", State: "open", Plan: "p.md"}}
+	us := []Unit{{ID: "a", Milestone: "M0a", Status: Ported}}
+	if ps := Check(us, ms, Evidence{Markers: map[string][]string{"a": {"app/x.T"}}}, d); len(ps) != 0 {
+		t.Fatal(ps)
+	}
+}

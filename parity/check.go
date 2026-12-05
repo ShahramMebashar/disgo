@@ -1,0 +1,87 @@
+package parity
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+)
+
+// Problem is one contradiction found by Check.
+type Problem struct{ UnitID, Msg string }
+
+func (p Problem) String() string {
+	if p.UnitID == "" {
+		return p.Msg
+	}
+	return p.UnitID + ": " + p.Msg
+}
+
+// Check reports every contradiction between claims, evidence and sequencing.
+func Check(us []Unit, ms []Milestone, ev Evidence, repoRoot string) []Problem {
+	var ps []Problem
+	known := map[string]bool{}
+	for _, u := range us {
+		known[u.ID] = true
+	}
+	for _, id := range sortedKeys(ev.Markers) {
+		if !known[id] {
+			ps = append(ps, Problem{id, "unknown unit id in parity marker of " + joinNames(ev.Markers[id])})
+		}
+	}
+	for _, id := range sortedKeys(ev.CaseUnits) {
+		if !known[id] {
+			ps = append(ps, Problem{id, "unknown unit id in oracle case " + joinNames(ev.CaseUnits[id])})
+		}
+	}
+	state := map[string]string{}
+	for _, m := range ms {
+		state[m.ID] = m.State
+		if m.State == "open" && m.Plan != "" {
+			if _, err := os.Stat(filepath.Join(repoRoot, m.Plan)); err != nil {
+				ps = append(ps, Problem{"", fmt.Sprintf("milestone %s: plan file missing: %s", m.ID, m.Plan)})
+			}
+		}
+	}
+	for _, u := range us {
+		ps = append(ps, checkUnit(u, state)...)
+	}
+	return ps
+}
+
+func checkUnit(u Unit, state map[string]string) []Problem {
+	var ps []Problem
+	add := func(msg string) { ps = append(ps, Problem{u.ID, msg}) }
+	if u.Status == InProgress || u.Status == Ported {
+		if state[u.Milestone] != "open" && state[u.Milestone] != "gated" {
+			add(fmt.Sprintf("milestone %s is not open (status %s)", u.Milestone, u.Status))
+		}
+	}
+	if u.Status == InProgress && u.Ticket == "" {
+		add("in_progress requires ticket")
+	}
+	if (u.Status == Deferred || u.Status == WontPort) && (u.Reason == "" || u.ADR == "") {
+		add(string(u.Status) + ": deferred requires reason and adr")
+	}
+	return ps
+}
+
+func sortedKeys(m map[string][]string) []string {
+	ks := make([]string, 0, len(m))
+	for k := range m {
+		ks = append(ks, k)
+	}
+	sort.Strings(ks)
+	return ks
+}
+
+func joinNames(v []string) string {
+	s := ""
+	for i, x := range v {
+		if i > 0 {
+			s += ", "
+		}
+		s += x
+	}
+	return s
+}
