@@ -24,7 +24,7 @@ The runnable reference ("oracle", `oracle/`) builds `FROM discourse/base:release
 
 `discourse/base@sha256:6c843e95f2ac6c97a48dc9683b36663b1d0c1a7eed382c0302cc40999fe2c39a`
 
-The Dockerfile clones upstream and checks out `b69b9c02` (build arg `DISCOURSE_REF`). Pin `FROM` to this digest if a later `release` tag breaks the build.
+The Dockerfile clones upstream and checks out `b69b9c02` (build arg `DISCOURSE_REF`). The Dockerfile pins `FROM` to this digest (build arg `BASE_IMAGE`), and `DISCOURSE_REF` is the full 40-character commit `b69b9c02e63f78d44c1598919081d0e6406abf4f`.
 
 Production boot does not need precompiled assets for JSON endpoints or `/srv/status`, so the oracle skips `assets:precompile`. HTML pages return 200 but reference unbuilt JS/CSS.
 

@@ -652,22 +652,23 @@ Expected: exit 0; `parity check` prints no problems.
 Run: `go run ./cmd/parity gate M0a -test-json test.json -oracle-json oracle-results.json`
 Expected: error listing the unchecked boxes in this plan (Task 9 boxes) and the unsigned `parity/gates/M0a.md`.
 
-- [x] **Step 4: Refactor pass, then sign off**
+- [x] **Step 4: Refactor pass and ticking**
 
-Run the spec §9 definition of done: lint clean, no `TODO` without an issue, `dupl` clean, exported identifiers documented, ADRs current. Fill `parity/gates/M0a.md` and add `Signed-off-by: <maintainer>`. Tick every box in this plan.
+Run the spec §9 definition of done: lint clean, no `TODO` without an issue, `dupl` clean, exported identifiers documented, ADRs current. Fill `parity/gates/M0a.md` (every item ticked, `Signed-off-by:` left blank) and tick every box in this plan.
 
-- [x] **Step 5: Run the gate**
+#### Maintainer follow-up (after sign-off)
 
-Run: `go run ./cmd/parity gate M0a -test-json test.json -oracle-json oracle-results.json && go run ./cmd/parity check -test-json test.json -oracle-json oracle-results.json`
-Expected:
-- The gate succeeds and writes `docs/parity/M0a.md`.
-- `milestones.yaml` shows M0a `gated` and M0b `open`.
-- It prints `git tag -s v0.1 -m "M0a"`.
-- The follow-up `check` **fails** with "plan file missing" for M0b. That is correct: the M0b plan must be written next.
+These steps need the maintainer and cannot happen before the gate runs.
 
-- [x] **Step 6: Commit and tag**
+1. Add `Signed-off-by: <maintainer>` to `parity/gates/M0a.md`.
+2. Run the gate: `go run ./cmd/parity gate M0a -test-json test.json -oracle-json oracle-results.json && go run ./cmd/parity check -test-json test.json -oracle-json oracle-results.json`. Expected:
+   - The gate succeeds and writes `docs/parity/M0a.md`, `PROGRESS.md`, `docs/superpowers/plans/README.md` and `milestones.yaml`.
+   - `milestones.yaml` shows M0a `gated` and M0b `open`.
+   - It prints `git tag -s v0.1 -m "M0a"`.
+   - The follow-up `check` fails with "plan file missing" for M0b. That is correct: the M0b plan must be written next.
+3. Commit and tag:
 
-```bash
-git add -A && git commit -s -m "chore: CI and M0a gate"
-git tag -s v0.1 -m "M0a"
-```
+   ```bash
+   git add -A && git commit -s -m "chore: CI and M0a gate"
+   git tag -s v0.1 -m "M0a"
+   ```

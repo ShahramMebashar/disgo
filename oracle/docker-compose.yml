@@ -27,10 +27,11 @@ services:
       retries: 60
 
   discourse:
+    image: disgo-oracle-discourse:latest
     build:
       context: ./discourse
       args:
-        DISCOURSE_REF: b69b9c02
+        DISCOURSE_REF: b69b9c02e63f78d44c1598919081d0e6406abf4f
     ports:
       - "127.0.0.1:9292:3000"
     environment:

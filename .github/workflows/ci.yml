@@ -53,7 +53,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: oracle/discourse
-          build-args: DISCOURSE_REF=b69b9c02
+          build-args: DISCOURSE_REF=b69b9c02e63f78d44c1598919081d0e6406abf4f
           tags: disgo-oracle-discourse:latest
           load: true
           cache-from: type=gha

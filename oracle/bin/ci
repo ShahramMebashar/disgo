@@ -6,6 +6,11 @@ cd "$(dirname "$0")/../.."
 oracle/bin/up
 
 psql() { (cd oracle && docker compose exec -T postgres psql -U postgres -v ON_ERROR_STOP=1 "$@"); }
+# A fresh volume has no snapshot yet; create it from the migrated reference db.
+if [ -z "$(psql -tAc "select 1 from pg_database where datname='disgo_snapshot'" | tr -d '[:space:]')" ]; then
+  oracle/bin/snapshot
+fi
+
 psql -c "DROP DATABASE IF EXISTS disgo_app WITH (FORCE)"
 psql -c "CREATE DATABASE disgo_app TEMPLATE disgo_snapshot"
 
@@ -18,11 +23,20 @@ go run . migrate --force
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
 
+ready=
 for _ in $(seq 1 60); do
-  [ "$(curl -fsS --max-time 2 http://127.0.0.1:8000/srv/status 2>/dev/null || true)" = "ok" ] && break
-  kill -0 "$pid" 2>/dev/null || { cat "${TMPDIR:-/tmp}/disgo-ci.log" >&2; exit 1; }
+  if [ "$(curl -fsS --max-time 2 http://127.0.0.1:8000/srv/status 2>/dev/null || true)" = "ok" ]; then
+    ready=1
+    break
+  fi
+  kill -0 "$pid" 2>/dev/null || break
   sleep 1
 done
+if [ -z "$ready" ]; then
+  echo "ci: Disgo did not answer ok on /srv/status" >&2
+  cat "${TMPDIR:-/tmp}/disgo-ci.log" >&2
+  exit 1
+fi
 
 set +e
 go run ./cmd/diffcheck -out oracle-results.json

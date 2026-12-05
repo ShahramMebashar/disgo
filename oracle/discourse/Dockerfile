@@ -1,8 +1,9 @@
 # Pinned reference Discourse for Disgo parity diffs. Test-only, never deployed.
-# Resolved digest of discourse/base:release is recorded in docs/adr/0003.
-FROM discourse/base:release
+# Base image pinned by digest (discourse/base:release at pin time); see docs/adr/0003.
+ARG BASE_IMAGE=discourse/base@sha256:6c843e95f2ac6c97a48dc9683b36663b1d0c1a7eed382c0302cc40999fe2c39a
+FROM ${BASE_IMAGE}
 
-ARG DISCOURSE_REF=b69b9c02
+ARG DISCOURSE_REF=b69b9c02e63f78d44c1598919081d0e6406abf4f
 ARG BUILD_JOBS=4
 ENV RAILS_ENV=production
 
