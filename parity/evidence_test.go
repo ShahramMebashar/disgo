@@ -198,3 +198,23 @@ func TestScanMarkersTrimsSkipsDirsAndReportsOrphans(t *testing.T) {
 		t.Fatalf("%v %v", o, err)
 	}
 }
+
+func TestAllSkippedSubtestsDoNotCountAsTested(t *testing.T) {
+	ev := loadFix(t, `{"Action":"skip","Package":"app/x","Test":"TestA/a"}`+"\n"+
+		`{"Action":"skip","Package":"app/x","Test":"TestA/b"}`+"\n"+
+		`{"Action":"pass","Package":"app/x","Test":"TestA"}`+"\n"+
+		`{"Action":"pass","Package":"app/x"}`+"\n", `[]`)
+	if ev.Tested["u1"] {
+		t.Fatalf("%+v", ev)
+	}
+}
+
+func TestParentWithPassingSubtestCountsAsTested(t *testing.T) {
+	ev := loadFix(t, `{"Action":"pass","Package":"app/x","Test":"TestA/a"}`+"\n"+
+		`{"Action":"skip","Package":"app/x","Test":"TestA/b"}`+"\n"+
+		`{"Action":"pass","Package":"app/x","Test":"TestA"}`+"\n"+
+		`{"Action":"pass","Package":"app/x"}`+"\n", `[]`)
+	if !ev.Tested["u1"] {
+		t.Fatalf("%+v", ev)
+	}
+}

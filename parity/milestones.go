@@ -17,12 +17,13 @@ type Rule struct {
 
 // Milestone is one entry of parity/milestones.yaml.
 type Milestone struct {
-	ID    string `yaml:"id"`
-	Title string `yaml:"title"`
-	State string `yaml:"state"` // open|gated|future
-	Plan  string `yaml:"plan,omitempty"`
-	Tag   string `yaml:"tag,omitempty"`
-	Rules []Rule `yaml:"rules,omitempty"`
+	ID      string `yaml:"id"`
+	Title   string `yaml:"title"`
+	State   string `yaml:"state"` // open|gated|future
+	Plan    string `yaml:"plan,omitempty"`
+	Tag     string `yaml:"tag,omitempty"`
+	Rules   []Rule `yaml:"rules,omitempty"`
+	Tooling bool   `yaml:"tooling,omitempty"` // tooling milestone: zero units allowed
 }
 
 // Unassigned is the milestone of units not yet scheduled.

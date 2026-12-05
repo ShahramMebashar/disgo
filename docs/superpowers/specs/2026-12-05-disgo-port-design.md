@@ -174,10 +174,11 @@ No production dump is needed.
   - At the plugin's milestone, the override is removed on both sides.
   - Disgo 1.0 matches a stock Discourse with no overrides.
 
-**3. End-to-end UI tests.** Discourse's system specs for each area are ported to **Playwright** against the real (rebranded) Ember UI on Disgo. Data is seeded through a Go fixture API that is enabled only in test builds. Ruby is needed only inside the reference-Discourse image.
+**3. End-to-end UI tests.** Discourse's system specs for each area are ported to **Playwright** against the real (rebranded) Ember UI on Disgo. Data is seeded into named template databases through the reference's helper plugin; both backends reset from the same template. A Go test-build API (`/__test/*`) provides drain and cache reset. Ruby is needed only inside the reference-Discourse image.
 
 **Cooking parity**
 - Disgo's output is compared with the pinned reference's `PrettyText.cook` plus `CookedPostProcessor` output.
+- M0b records and compares `PrettyText.cook`; `CookedPostProcessor` parity is added in M3, where posts exist.
 - The comparison is on **normalized HTML**: both sides are parsed into a DOM, attributes sorted, entities and whitespace canonicalized and void elements unified, then compared as trees.
 - Text content and structure must match exactly.
 - Onebox uses recorded HTTP fixtures.
@@ -327,6 +328,7 @@ The repo is the single source of truth for what is ported, in progress, or remai
 
 **Sequencing is enforced, not promised**
 - `parity/milestones.yaml` lists the milestones in order. Each has a state: `open`, `gated` (finished), or `future`. Exactly one milestone is `open`.
+- A milestone marked `tooling: true` may have zero units; every other gate condition applies.
 - `go run ./cmd/parity check` runs in CI and fails if:
   - a `future` milestone has a unit `in_progress` or `ported`;
   - the open milestone's plan is missing;

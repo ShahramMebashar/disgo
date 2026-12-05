@@ -46,7 +46,7 @@ func Gate(id string, us []Unit, ms []Milestone, ev Evidence, repoRoot string) (n
 			errs = append(errs, fmt.Errorf("unit %s is %s, want proven, deferred or wontport", u.ID, e))
 		}
 	}
-	if c.total == 0 {
+	if c.total == 0 && !ms[idx].Tooling {
 		errs = append(errs, fmt.Errorf("milestone %s has no units", id))
 	}
 	errs = append(errs, checkPlanBoxes(ms[idx], repoRoot)...)

@@ -12,7 +12,7 @@ ADR 0002 requires an ADR for each bypass of Laravel Go (plain `net/http`, direct
 
 ## Decision
 
-Test and oracle tooling (`cmd/diffcheck`, `oracle/harness`, `cmd/parity`, `parity/`, `tests/`) may use pgx, `net/http` and `os` directly. The bypass-ADR rule applies to app code: `compat/`, `domain/`, `store/`, `jobs/`, `routes/`, `services/`, `bootstrap/`.
+Test and oracle tooling (`cmd/diffcheck`, `oracle/harness`, `cmd/parity`, `parity/`, `tests/`) may use pgx, `net/http` and `os` directly. The bypass-ADR rule applies to every directory except the tooling ones listed above, including `compat/`, `domain/`, `store/`, `jobs/`, `routes/`, `services/`, `bootstrap/`, `commands/`, `listeners/` and `database/`.
 
 ## Consequences
 

@@ -128,10 +128,22 @@ func readTestResults(path string) (testResults, error) {
 	defer func() { _ = f.Close() }()
 	sc := bufio.NewScanner(f)
 	sc.Buffer(make([]byte, 1<<20), 64<<20)
+	hasSub, subPassed := map[string]bool{}, map[string]bool{}
 	for sc.Scan() {
 		var e testEvent
 		if json.Unmarshal(sc.Bytes(), &e) != nil {
 			continue
+		}
+		// A parent counts only if it has no subtests or one of them passed.
+		for i, c := range e.Test {
+			if c != '/' {
+				continue
+			}
+			anc := e.Package + "." + e.Test[:i]
+			hasSub[anc] = true
+			if e.Action == "pass" {
+				subPassed[anc] = true
+			}
 		}
 		switch {
 		case e.Test == "" && e.Action == "pass" && e.Package != "":
@@ -143,6 +155,11 @@ func readTestResults(path string) (testResults, error) {
 			r.passed[e.Package+"."+e.Test] = true
 		case e.Action == "fail":
 			r.failed = append(r.failed, e.Package+"."+e.Test)
+		}
+	}
+	for id := range r.passed {
+		if hasSub[id] && !subPassed[id] {
+			delete(r.passed, id)
 		}
 	}
 	sort.Strings(r.failed)

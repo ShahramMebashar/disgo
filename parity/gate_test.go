@@ -93,3 +93,23 @@ func TestGateRefusesWhenCheckHasProblems(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestGateAllowsZeroUnitToolingMilestone(t *testing.T) {
+	d := t.TempDir()
+	write(t, filepath.Join(d, "plan.md"), "- [x] done\n")
+	write(t, filepath.Join(d, "parity/gates/M0b.md"), "- [x] ok\n\nSigned-off-by: Jane Doe\n")
+	ms := []Milestone{{ID: "M0b", State: "open", Plan: "plan.md", Tooling: true}, {ID: "M1", State: "future"}}
+	if _, _, err := Gate("M0b", nil, ms, Evidence{}, d); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestGateStillRefusesZeroUnitNonToolingMilestone(t *testing.T) {
+	d := t.TempDir()
+	write(t, filepath.Join(d, "plan.md"), "- [x] done\n")
+	write(t, filepath.Join(d, "parity/gates/M0b.md"), "- [x] ok\n\nSigned-off-by: Jane Doe\n")
+	ms := []Milestone{{ID: "M0b", State: "open", Plan: "plan.md"}, {ID: "M1", State: "future"}}
+	if _, _, err := Gate("M0b", nil, ms, Evidence{}, d); err == nil || !strings.Contains(err.Error(), "no units") {
+		t.Fatal(err)
+	}
+}
