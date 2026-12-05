@@ -48,6 +48,9 @@ services:
       DISGO_ORACLE: "1"
       # No nginx in front: let Rails serve the precompiled assets.
       DISCOURSE_SERVE_STATIC_ASSETS: "true"
+      # One worker: /disgo-oracle/reset refreshes in-process state (SiteSetting,
+      # DB pool) only in the worker serving it. See docs/adr/0003.
+      UNICORN_WORKERS: "1"
     depends_on:
       postgres:
         condition: service_healthy

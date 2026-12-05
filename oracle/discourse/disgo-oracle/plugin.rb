@@ -44,7 +44,11 @@ after_initialize do
         counts = Seeder.new(json_body).seed!
         render json: { seeded: counts }
       rescue StandardError => e
-        render json: { error: "#{e.class}: #{e.message}" }, status: 422
+        render json: {
+                 error: "#{e.class}: #{e.message}",
+                 hint: "reset the database from its template before retrying",
+               },
+               status: 422
       end
 
       def cook

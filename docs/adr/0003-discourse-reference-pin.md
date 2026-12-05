@@ -37,6 +37,12 @@ The image runs `SKIP_DB_AND_REDIS=1 bin/rake assets:precompile` (with `RAILS_ENV
 
 The precompile step took 44 s on 2026-12-05, of which 33 s was the prebuilt download. A full image build from cached bundle/pnpm layers took 53 s. A cold build also pays for `bundle install` and `pnpm install`.
 
+### One worker and the helper endpoints
+
+Compose sets `UNICORN_WORKERS=1`. `POST /disgo-oracle/reset` flushes Redis, which also wipes MessageBus state. It then drops the pooled DB connections and runs `SiteSetting.refresh!`. That refresh reloads only the calling process and does not notify others. With the default 3 Pitchfork workers, the other workers would keep stale site settings and connections to a swapped-out database, so cook and seed results would vary with whichever worker served the request. A later benchmark profile keeps the official worker count separately.
+
+`POST /disgo-oracle/seed` wraps users, categories and topics in one `ActiveRecord::Base.transaction`. Site settings are applied before the transaction, and their Redis and MessageBus effects cannot be rolled back. So a failed seed, which returns 422 with `"hint": "reset the database from its template before retrying"`, needs a reset from the template before retrying.
+
 Nothing serves `public/` in front of Pitchfork, so compose sets `DISCOURSE_SERVE_STATIC_ASSETS=true` (GlobalSetting `serve_static_assets`). Rails then serves `/assets/*` itself.
 
 The template database `disgo_snapshot`, copied from the migrated `disgo_ref`, has 408 public base tables. This matches the baseline schema, so there is nothing to explain.

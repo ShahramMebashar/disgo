@@ -20,9 +20,14 @@ module ::DisgoOracle
       was_disabled = RateLimiter.disabled?
       RateLimiter.disable
       seed_site_settings
-      seed_users
-      seed_categories
-      seed_topics
+      # All-or-nothing for the records. Site settings (and their Redis and
+      # MessageBus side effects) are outside, so a failed seed still needs a
+      # reset from the template.
+      ActiveRecord::Base.transaction do
+        seed_users
+        seed_categories
+        seed_topics
+      end
       @counts
     ensure
       RateLimiter.enable if !was_disabled
