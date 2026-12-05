@@ -1,5 +1,6 @@
 [
   {"verb":"GET","path":"/srv/status","controller":"forums","action":"status","engine":"","alternatives":[]},
   {"verb":"GET","path":"/theme-qunit","controller":"qunit","action":"index","engine":"","alternatives":[{"controller":"qunit","action":"theme","requirements":{"format":"json|html"}}]},
+  {"verb":"GET","path":"/disgo-oracle/ping","controller":"disgo_oracle/ping","action":"index","engine":"","alternatives":[]},
   {"verb":"ANY","path":"/mount","controller":"","action":"","engine":"","alternatives":[]}
 ]

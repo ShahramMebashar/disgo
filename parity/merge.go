@@ -64,9 +64,15 @@ func RunInventory(ref, routesPath, unitsDir, milestonesPath string) error {
 	if err != nil {
 		return err
 	}
-	existing, err := LoadUnits(unitsDir)
+	loaded, err := LoadUnits(unitsDir)
 	if err != nil {
 		return err
+	}
+	existing := loaded[:0]
+	for _, u := range loaded {
+		if !IsOracleUnit(u.ID) {
+			existing = append(existing, u)
+		}
 	}
 	ms, err := LoadMilestones(milestonesPath)
 	if err != nil {

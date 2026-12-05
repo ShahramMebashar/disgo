@@ -34,6 +34,9 @@ func Extract(refRoot string, routesJSON io.Reader) ([]Unit, error) {
 		return nil, fmt.Errorf("routes.json: %w", err)
 	}
 	for _, r := range routes {
+		if oracleRoute(r.Controller, r.Path) {
+			continue
+		}
 		var src Source
 		if r.Controller != "" && r.Action != "" {
 			src = x.controllerSource(r.Controller)
@@ -44,15 +47,15 @@ func Extract(refRoot string, routesJSON io.Reader) ([]Unit, error) {
 			acts = append(acts, [2]string{a.Controller, a.Action})
 		}
 		for _, a := range acts {
-			if a[0] == "" || a[1] == "" {
+			if a[0] == "" || a[1] == "" || oracleController(a[0]) {
 				continue
 			}
 			x.add(Action, "action:"+a[0]+"#"+a[1], x.controllerSource(a[0]))
 		}
 	}
 	steps := []func() error{
-		func() error { return x.rbTree(Serializer, "app/serializers", "serializer:", "") },
-		func() error { return x.rbTree(Model, "app/models", "model:", "") },
+		func() error { return x.rbTree(Serializer, "app/serializers", "serializer:") },
+		func() error { return x.rbTree(Model, "app/models", "model:") },
 		x.jobs,
 		x.siteSettings,
 		x.migrations,
@@ -64,19 +67,44 @@ func Extract(refRoot string, routesJSON io.Reader) ([]Unit, error) {
 			return nil, err
 		}
 	}
+	if x.dups > 0 {
+		fmt.Fprintf(os.Stderr, "parity: warning: %d duplicate unit ids dropped during extraction\n", x.dups)
+	}
 	sortUnits(x.units)
 	return x.units, nil
+}
+
+// The oracle helper plugin exists only in the reference image and is never
+// shipped, so its routes and actions are not porting work.
+func oracleController(c string) bool { return strings.HasPrefix(c, "disgo_oracle/") }
+
+func oracleRoute(ctrl, path string) bool {
+	return oracleController(ctrl) || strings.HasPrefix(path, "/disgo-oracle/")
+}
+
+// IsOracleUnit reports whether a unit id belongs to the oracle helper plugin.
+func IsOracleUnit(id string) bool {
+	if rest, ok := strings.CutPrefix(id, "action:"); ok {
+		return oracleController(rest)
+	}
+	if rest, ok := strings.CutPrefix(id, "route:"); ok {
+		_, path, _ := strings.Cut(rest, " ")
+		return strings.HasPrefix(path, "/disgo-oracle/")
+	}
+	return false
 }
 
 type extractor struct {
 	root  string
 	units []Unit
 	seen  map[string]bool
+	dups  int
 	err   error
 }
 
 func (x *extractor) add(k Kind, id string, src Source) {
 	if x.seen[id] {
+		x.dups++
 		return
 	}
 	x.seen[id] = true
@@ -134,7 +162,7 @@ func (x *extractor) walk(dir string, fn func(rel string, d fs.DirEntry)) error {
 	})
 }
 
-func (x *extractor) rbTree(k Kind, dir, prefix, skipPrefix string) error {
+func (x *extractor) rbTree(k Kind, dir, prefix string) error {
 	err := x.walk(dir, func(rel string, _ fs.DirEntry) {
 		if !strings.HasSuffix(rel, ".rb") {
 			return

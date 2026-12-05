@@ -6304,10 +6304,6 @@
     sha256: a751379fb784f8bfdc94dde9a8fa42dbb271411f35cec69c6b4a67d7b5d0263c
   milestone: unassigned
   status: todo
-- id: action:disgo_oracle/ping#index
-  kind: action
-  milestone: unassigned
-  status: todo
 - id: action:do_not_disturb#create
   kind: action
   source:

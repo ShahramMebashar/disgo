@@ -99,3 +99,11 @@ func must(t *testing.T, err error) {
 		t.Fatal(err)
 	}
 }
+
+func TestExtractExcludesOracle(t *testing.T) {
+	for _, u := range mustExtract(t, "testdata/ref", "testdata/routes.json") {
+		if strings.Contains(u.ID, "disgo") && strings.Contains(u.ID, "oracle") {
+			t.Fatalf("oracle unit leaked: %s", u.ID)
+		}
+	}
+}

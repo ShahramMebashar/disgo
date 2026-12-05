@@ -5496,10 +5496,6 @@
     sha256: 473a0a9b31cbf1f59c36ced6745f0b05850797a02bab1f0749bdd64fbf3528ec
   milestone: unassigned
   status: todo
-- id: route:GET /disgo-oracle/ping
-  kind: route
-  milestone: unassigned
-  status: todo
 - id: route:GET /drafts
   kind: route
   source:
