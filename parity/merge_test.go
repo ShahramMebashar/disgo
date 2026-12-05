@@ -102,3 +102,25 @@ func TestInventoryIsIdempotent(t *testing.T) {
 		t.Fatal("second inventory run changed files")
 	}
 }
+
+func TestInventoryPurgesExistingOracleUnits(t *testing.T) {
+	dir := t.TempDir()
+	runInventory(t, dir)
+	us, err := LoadUnits(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	us = append(us,
+		Unit{ID: "route:GET /disgo-oracle/old", Kind: Route, Status: Todo},
+		Unit{ID: "action:disgo_oracle/old#index", Kind: Action, Status: Todo})
+	if err := SaveUnits(dir, us); err != nil {
+		t.Fatal(err)
+	}
+	runInventory(t, dir)
+	got, _ := LoadUnits(dir)
+	for _, u := range got {
+		if IsOracleUnit(u.ID) || u.Status == RemovedUpstream {
+			t.Fatalf("leftover %+v", u)
+		}
+	}
+}

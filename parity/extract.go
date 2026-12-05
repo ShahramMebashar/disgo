@@ -34,7 +34,7 @@ func Extract(refRoot string, routesJSON io.Reader) ([]Unit, error) {
 		return nil, fmt.Errorf("routes.json: %w", err)
 	}
 	for _, r := range routes {
-		if oracleRoute(r.Controller, r.Path) {
+		if oracleRoutePath(r.Path) {
 			continue
 		}
 		var src Source
@@ -78,9 +78,7 @@ func Extract(refRoot string, routesJSON io.Reader) ([]Unit, error) {
 // shipped, so its routes and actions are not porting work.
 func oracleController(c string) bool { return strings.HasPrefix(c, "disgo_oracle/") }
 
-func oracleRoute(ctrl, path string) bool {
-	return oracleController(ctrl) || strings.HasPrefix(path, "/disgo-oracle/")
-}
+func oracleRoutePath(path string) bool { return strings.HasPrefix(path, "/disgo-oracle/") }
 
 // IsOracleUnit reports whether a unit id belongs to the oracle helper plugin.
 func IsOracleUnit(id string) bool {
@@ -89,7 +87,7 @@ func IsOracleUnit(id string) bool {
 	}
 	if rest, ok := strings.CutPrefix(id, "route:"); ok {
 		_, path, _ := strings.Cut(rest, " ")
-		return strings.HasPrefix(path, "/disgo-oracle/")
+		return oracleRoutePath(path)
 	}
 	return false
 }
