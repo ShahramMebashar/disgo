@@ -91,3 +91,9 @@ func TestBlockListCovers(t *testing.T) {
 	requireEqual(t, "<table><caption>c</caption> <tr><td>x</td></tr></table>", "<table><caption>c</caption><tr><td>x</td></tr></table>")
 	requireEqual(t, "<details>a</details> <hgroup>b</hgroup>", "<details>a</details><hgroup>b</hgroup>")
 }
+
+func TestInlineMediaWhitespaceKept(t *testing.T) {
+	requireDiff(t, "<p>a <video></video>b</p>", "<p>a<video></video>b</p>")
+	requireDiff(t, "<p>a <iframe></iframe>b</p>", "<p>a<iframe></iframe>b</p>")
+	requireDiff(t, "<p>a <audio controls></audio>b</p>", "<p>a<audio controls></audio>b</p>")
+}

@@ -19,12 +19,12 @@ type Difference struct {
 
 // blockTags is the single list of block-level elements; whitespace at their
 // edges and between them does not render.
-var blockTags = setOf("address", "article", "aside", "audio", "blockquote", "caption", "center",
-	"col", "colgroup", "dd", "details", "dialog", "div", "dl", "dt", "fieldset", "figcaption",
+var blockTags = setOf("address", "article", "aside", "blockquote", "caption", "center",
+	"col", "colgroup", "dd", "details", "div", "dl", "dt", "fieldset", "figcaption",
 	"figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr",
-	"iframe", "legend", "li", "main", "menu", "nav", "noscript", "ol", "p", "pre", "search",
-	"section", "summary", "table", "tbody", "td", "template", "tfoot", "th", "thead", "tr",
-	"ul", "video")
+	"legend", "li", "main", "menu", "nav", "ol", "p", "pre", "search",
+	"section", "summary", "table", "tbody", "td", "tfoot", "th", "thead", "tr",
+	"ul")
 
 // preTags hold preformatted text, compared exactly.
 var preTags = setOf("pre", "textarea", "listing", "plaintext", "script", "style")
