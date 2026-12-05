@@ -8,6 +8,7 @@ import (
 	"app/bootstrap"
 )
 
+// New returns a test client configured for the testing environment.
 func New(t testing.TB, with ...laraveltest.Option) *laraveltest.Client {
 	with = append([]laraveltest.Option{
 		laraveltest.Env(map[string]string{

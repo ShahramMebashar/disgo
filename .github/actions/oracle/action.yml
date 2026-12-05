@@ -1,0 +1,23 @@
+name: oracle
+description: Build the reference image (precompiled assets, layer cache), start the oracle, create the snapshot and the basic fixture.
+runs:
+  using: composite
+  steps:
+    - uses: docker/setup-buildx-action@v3
+    - name: Build reference image (layer cache)
+      uses: docker/build-push-action@v6
+      with:
+        context: oracle/discourse
+        build-args: DISCOURSE_REF=b69b9c02e63f78d44c1598919081d0e6406abf4f
+        tags: disgo-oracle-discourse:latest
+        load: true
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+    - name: Start oracle, snapshot, fixture basic
+      shell: bash
+      env:
+        ORACLE_NO_BUILD: "1"
+      run: |
+        oracle/bin/up
+        oracle/bin/snapshot
+        oracle/bin/fixture basic

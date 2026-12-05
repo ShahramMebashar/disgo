@@ -1,8 +1,12 @@
 name: ci
 
+# The M0b performance benchmark is NOT a blocking job: shared CI runners make
+# timing too noisy to gate on. Run it manually (workflow_dispatch, or `make bench`
+# locally); the parity job picks up bench-results.json only when it is present.
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -33,10 +37,12 @@ jobs:
       - uses: golangci/golangci-lint-action@v8
         with:
           version: v2.15.0
-      - name: Test
+      - name: Test (default build, race, JSON for parity)
         run: |
           set -o pipefail
           go test -race -json ./... > test.json
+      - name: Test (-tags disgotest)
+        run: go test -tags disgotest ./...
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -50,16 +56,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - uses: docker/setup-buildx-action@v3
-      - name: Build reference image (layer cache)
-        uses: docker/build-push-action@v6
-        with:
-          context: oracle/discourse
-          build-args: DISCOURSE_REF=b69b9c02e63f78d44c1598919081d0e6406abf4f
-          tags: disgo-oracle-discourse:latest
-          load: true
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+      - uses: ./.github/actions/oracle
       - name: Run oracle diff suite
         run: oracle/bin/ci
         env:
@@ -70,8 +67,53 @@ jobs:
           name: oracle-results
           path: oracle-results.json
 
+  e2e:
+    needs: [oracle]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - uses: ./.github/actions/oracle
+      - name: Install Playwright browser
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run Playwright specs
+        run: oracle/bin/e2e
+        env:
+          ORACLE_NO_BUILD: "1"
+          CI: "true"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+          if-no-files-found: ignore
+
+  cook-corpus-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: ./.github/actions/oracle
+      - name: Re-record a 200-entry sample and compare
+        run: |
+          go run ./cmd/cookcorpus generate -n 10000 -seed 1
+          go run ./cmd/cookcorpus record -in cook/corpus/inputs-generated.json -out cook/corpus/generated.jsonl -sample 200 -verify
+          git diff --exit-code -- 'cook/corpus/*.jsonl'
+
   parity:
-    needs: [test, oracle]
+    needs: [test, oracle, e2e]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -84,4 +126,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: oracle-results
-      - run: go run ./cmd/parity check -test-json test.json -oracle-json oracle-results.json
+      - name: Parity check (bench JSON only if present)
+        run: |
+          args=(-test-json test.json -oracle-json oracle-results.json)
+          [ -f bench-results.json ] && args+=(-bench-json bench-results.json)
+          go run ./cmd/parity check "${args[@]}"

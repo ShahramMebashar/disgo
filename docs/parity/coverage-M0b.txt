@@ -1,0 +1,22 @@
+# make cover (merged -coverpkg=./... profile, statement-weighted per package)
+# M0b baseline; shared packages are >= docs/parity/coverage-M0a.txt. database/migrations measured 53.8% and 80.8% in two runs (equal to or above the 53.8% baseline).
+app                            0.0%
+app/bootstrap                 66.7%
+app/cmd/bench                  0.0%
+app/cmd/cookcorpus            50.4%
+app/cmd/diffcheck             20.0%
+app/cmd/fixture               31.6%
+app/cmd/parity                 0.0%
+app/compat/forums            100.0%
+app/database/discourse        91.7%
+app/database/migrations       53.8%
+app/oracle/bench              81.6%
+app/oracle/harness            48.1%
+app/oracle/htmlnorm           95.3%
+app/parity                    88.3%
+app/routes                   100.0%
+app/services                 100.0%
+app/spike/cook                42.6%
+app/spike/cook/cmd/cookspike   0.0%
+app/tests                    100.0%
+total                         52.3%

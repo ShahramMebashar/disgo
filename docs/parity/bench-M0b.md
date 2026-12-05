@@ -16,3 +16,7 @@ RSS: reference = whole container (pitchfork workers + sidekiq); Disgo = server p
 - The reference runs behind Docker's port-forward (and a VM on macOS) while Disgo runs natively on loopback. This inflates reference latency and so flatters Disgo.
 - The load generator shares the host with both sides.
 - Running Disgo inside the same Docker network is planned for M1.
+
+## How this benchmark runs
+
+The benchmark is manual: `make bench`, or the `workflow_dispatch` trigger of the CI workflow. It is not a blocking CI job, because shared CI runners make timing too noisy to gate on. CI's `parity` job passes `-bench-json bench-results.json` only when that file is present; the M0b gate run requires it.

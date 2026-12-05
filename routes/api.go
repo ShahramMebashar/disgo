@@ -5,4 +5,5 @@ import (
 	"go.laravel.com/routing"
 )
 
+// API registers the API routes.
 func API(route *routing.Router, cfg *config.Config) {}

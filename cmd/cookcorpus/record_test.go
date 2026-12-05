@@ -2,9 +2,12 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"reflect"
 	"testing"
 )
@@ -80,5 +83,35 @@ func TestRecordSendsOpts(t *testing.T) {
 	_, err := recordOne(context.Background(), srv.URL, Input{Raw: "a", Opts: map[string]any{"sanitize": false}})
 	if err != nil || got != `{"opts":{"sanitize":false},"raw":"a"}` {
 		t.Fatalf("%v %s", err, got)
+	}
+}
+
+func TestSampleInputsDeterministicSubset(t *testing.T) {
+	ins := generate(100, 1)
+	a, b, c := sampleInputs(ins, 10, 1), sampleInputs(ins, 10, 1), sampleInputs(ins, 10, 2)
+	if len(a) != 10 || !reflect.DeepEqual(a, b) || reflect.DeepEqual(a, c) {
+		t.Fatal("sample not deterministic or seed-insensitive")
+	}
+	if got := sampleInputs(ins, 500, 1); len(got) != 100 {
+		t.Fatalf("oversize sample len %d", len(got))
+	}
+}
+
+func TestLoadEntriesAndSameEntryDetectDifference(t *testing.T) {
+	cooked := "<p>x</p>"
+	e := Entry{ID: "abc", Source: "s", Raw: "a", Opts: map[string]any{}, Cooked: &cooked, HelperCalls: json.RawMessage("[]")}
+	line, _ := json.Marshal(e)
+	path := filepath.Join(t.TempDir(), "c.jsonl")
+	if err := os.WriteFile(path, append(line, '\n'), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	want, err := loadEntries(path)
+	if err != nil || !sameEntry(want["abc"], e) {
+		t.Fatalf("roundtrip %v", err)
+	}
+	other := "<p>y</p>"
+	e.Cooked = &other
+	if sameEntry(want["abc"], e) {
+		t.Fatal("difference not detected")
 	}
 }

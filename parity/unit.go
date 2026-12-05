@@ -14,6 +14,7 @@ import (
 // Kind classifies an upstream Discourse feature unit.
 type Kind string
 
+// Kind values.
 const (
 	Route        Kind = "route"
 	Action       Kind = "action"
@@ -33,6 +34,7 @@ var Kinds = []Kind{Route, Action, Serializer, Model, Job, ScheduledJob, SiteSett
 // Status is a unit's claimed port state.
 type Status string
 
+// Status values.
 const (
 	Todo            Status = "todo"
 	InProgress      Status = "in_progress"

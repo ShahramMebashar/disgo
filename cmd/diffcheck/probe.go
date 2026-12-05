@@ -17,6 +17,7 @@ type statusError struct {
 	body   string
 }
 
+// Error implements error.
 func (e *statusError) Error() string {
 	return fmt.Sprintf("POST %s: status %d: %s", e.url, e.status, e.body)
 }

@@ -113,3 +113,12 @@ func TestGateStillRefusesZeroUnitNonToolingMilestone(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestPlansIndexLinksPlansAndStates(t *testing.T) {
+	got := PlansIndex([]Milestone{{ID: "M0a", State: "gated", Plan: "docs/superpowers/plans/p.md"}, {ID: "M1", State: "future"}})
+	for _, want := range []string{"| M0a | [p.md](p.md) | gated |", "| M1 |  | future |"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("missing %q in\n%s", want, got)
+		}
+	}
+}

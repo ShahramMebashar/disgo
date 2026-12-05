@@ -256,5 +256,7 @@ func render(c *config, res bench.Results) string {
 	sb.WriteString("- The reference runs behind Docker's port-forward (and a VM on macOS) while Disgo runs natively on loopback. This inflates reference latency and so flatters Disgo.\n")
 	sb.WriteString("- The load generator shares the host with both sides.\n")
 	sb.WriteString("- Running Disgo inside the same Docker network is planned for M1.\n")
+	sb.WriteString("\n## How this benchmark runs\n\n")
+	sb.WriteString("The benchmark is manual: `make bench`, or the `workflow_dispatch` trigger of the CI workflow. It is not a blocking CI job, because shared CI runners make timing too noisy to gate on. CI's `parity` job passes `-bench-json bench-results.json` only when that file is present; the M0b gate run requires it.\n")
 	return sb.String()
 }

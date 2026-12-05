@@ -241,3 +241,18 @@ func TestBenchUnknownUnitIsCheckProblem(t *testing.T) {
 	ps := Check(nil, oneOpen("M0a"), ev, t.TempDir())
 	assertProblem(t, ps, "route:GET /nope", "unknown unit id")
 }
+
+func TestAddBenchFileReadsResultsAndRejectsMissing(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "bench.json")
+	write(t, p, `{"endpoints":[{"unit":"u","ref_p95_ns":1000,"disgo_p95_ns":5000}]}`)
+	var ev Evidence
+	if err := ev.AddBenchFile(p); err != nil {
+		t.Fatal(err)
+	}
+	if len(ev.BenchUnits) != 1 || len(ev.Failures) != 1 {
+		t.Fatalf("%+v", ev)
+	}
+	if err := ev.AddBenchFile(filepath.Join(t.TempDir(), "none.json")); err == nil {
+		t.Fatal("missing file must error")
+	}
+}

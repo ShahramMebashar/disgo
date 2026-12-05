@@ -143,9 +143,15 @@ func cmdRecord(args []string) error {
 	out := fs.String("out", "", "corpus jsonl")
 	ref := fs.String("ref", defaultRef, "reference URL")
 	pg := fs.String("pg", defaultPG, "admin postgres URL")
+	sample := fs.Int("sample", 0, "with -verify: re-record only N inputs chosen by -seed")
+	seed := fs.Uint64("seed", 1, "seed for -sample")
+	verify := fs.Bool("verify", false, "compare re-recorded entries with -out instead of writing it; exit 1 on any difference")
 	_ = fs.Parse(args)
 	if *in == "" || *out == "" {
 		return errors.New("record needs -in and -out")
+	}
+	if *sample > 0 && !*verify {
+		return errors.New("-sample needs -verify (a partial recording would truncate the corpus)")
 	}
 	raw, err := os.ReadFile(*in)
 	if err != nil {
@@ -156,17 +162,27 @@ func cmdRecord(args []string) error {
 		return fmt.Errorf("%s: %w", *in, err)
 	}
 	ctx := context.Background()
-	if err := resetReference(ctx, *ref, *pg); err != nil {
+	if *verify {
+		if *sample > 0 {
+			ins = sampleInputs(ins, *sample, *seed)
+		}
+		return verifyCorpus(ctx, *ref, *pg, *out, ins)
+	}
+	return writeCorpus(ctx, *ref, *pg, *out, ins)
+}
+
+func writeCorpus(ctx context.Context, ref, pg, out string, ins []Input) error {
+	if err := resetReference(ctx, ref, pg); err != nil {
 		return err
 	}
-	f, err := os.Create(*out)
+	f, err := os.Create(out)
 	if err != nil {
 		return err
 	}
 	w := bufio.NewWriterSize(f, 1<<20)
 	start := time.Now()
 	for i, input := range ins {
-		e, err := recordOne(ctx, *ref, input)
+		e, err := recordOne(ctx, ref, input)
 		if err != nil {
 			_ = f.Close()
 			return fmt.Errorf("input %d (%s): %w", i, input.Source, err)

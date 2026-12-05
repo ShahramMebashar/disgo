@@ -49,7 +49,7 @@
 **Interfaces:**
 - Produces: `Milestone.Tooling bool` (yaml `tooling`). Gate accepts a tooling milestone with zero units. All other gate conditions still apply.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 func TestGateAllowsZeroUnitToolingMilestone(t *testing.T) { /* M0b{Tooling:true}, no units, plan ticked, signed, green → no error */ }
@@ -59,11 +59,11 @@ func TestAllSkippedSubtestsDoNotCountAsTested(t *testing.T) {
 }
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test -count=1 ./parity/ -run 'Tooling|AllSkipped' -v`. Expected: FAIL.
 
-- [ ] **Step 3: Implement the changes**
+- [x] **Step 3: Implement the changes**
 
 - Add `Tooling` and set `tooling: true` on M0b in `milestones.yaml`, with `plan: docs/superpowers/plans/2026-12-05-m0b-data-browser-runtime.md`.
 - In `readTestResults`, a marked parent test counts as tested only if it has no subtests, or at least one subtest passed.
@@ -73,12 +73,12 @@ Run: `go test -count=1 ./parity/ -run 'Tooling|AllSkipped' -v`. Expected: FAIL.
   - **§17:** "A milestone marked `tooling: true` may have zero units; every other gate condition applies."
 - ADR 0004: the bypass rule applies to every directory except the listed tooling ones.
 
-- [ ] **Step 4: Run tests and check**
+- [x] **Step 4: Run tests and check**
 
 Run: `go test -count=1 ./parity/ -v && go run ./cmd/parity check -test-json test.json -oracle-json oracle-results.json`
 Expected: tests PASS. `check` reports only problems that later tasks resolve, or none.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add parity docs .github && git commit -s -m "feat: tooling milestones; subtest-skip evidence; spec updates for M0b"
@@ -101,12 +101,12 @@ git add parity docs .github && git commit -s -m "feat: tooling milestones; subte
   - `POST /disgo-oracle/seed` takes a fixture document (Task 3 format) as the JSON body. It creates the records through Discourse model and service APIs: `User.create!` plus `UserEmail`, `Category.create!`, `PostCreator.create!` with `skip_validations: false`, and `SiteSetting.public_send("#{k}=", v)`. It returns `{"seeded":{"users":N,"categories":N,"topics":N,"posts":N}}`. Any failure returns 422 with `{"error": "..."}`.
   - `POST /disgo-oracle/cook` takes `{"raw": string, "opts": object}` and returns `{"cooked": string|null, "error": string|null, "helper_calls": [{"method": string, "args": array, "result": any}]}`. It records every `PrettyText::Helpers` call made during `PrettyText.cook(raw, opts)` by wrapping the attached methods for the duration of the call.
 
-- [ ] **Step 1: Rebuild the image with assets precompiled and boot it**
+- [x] **Step 1: Rebuild the image with assets precompiled and boot it**
 
 Run: `make oracle-up && curl -s -o /dev/null -w '%{http_code}\n' 127.0.0.1:9292/ && curl -s 127.0.0.1:9292/ | grep -c '<script'`
 Expected: `200`, and a script-tag count of at least 1. Record the build time in ADR 0003.
 
-- [ ] **Step 2: Implement reset and seed, then exercise them**
+- [x] **Step 2: Implement reset and seed, then exercise them**
 
 Run:
 
@@ -118,12 +118,12 @@ curl -s -XPOST -H 'Content-Type: application/json' 127.0.0.1:9292/disgo-oracle/s
 
 Expected: `{"reset":true}`, then `{"seeded":{"users":1,"categories":0,"topics":0,"posts":0}}`. Then run `make oracle-snapshot` to discard the probe.
 
-- [ ] **Step 3: Implement cook and exercise it**
+- [x] **Step 3: Implement cook and exercise it**
 
 Run: `curl -s -XPOST -H 'Content-Type: application/json' 127.0.0.1:9292/disgo-oracle/cook -d '{"raw":"**hi** @probe1 #general","opts":{}}' | jq '{cooked, error, n: (.helper_calls|length)}'`
 Expected: `cooked` contains `<strong>hi</strong>`, `error` is `null`, and `n` is at least 1 (the mention or hashtag lookups were recorded).
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add oracle docs/adr/0003-discourse-reference-pin.md && git commit -s -m "feat: oracle precompiled assets; reset, seed and cook helper endpoints"
@@ -168,7 +168,7 @@ topics:
   5. Run `go run . migrate --force` against `disgo_fx_<name>`.
 - `basic.yaml` creates an admin, so `/` no longer resolves to `finish_installation`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 func TestTemplateForMapsNames(t *testing.T) { /* "", "snapshot" -> disgo_snapshot; "basic" -> disgo_fx_basic; "Bad-Name" -> error */ }
@@ -178,15 +178,15 @@ func TestCheckTemplateCurrentReportsMissingMigrations(t *testing.T) { /* pure he
 
 `CheckTemplateCurrent` splits into a pure `missingMigrations(want, have []string) []string` plus a thin DB query. The unit test covers the pure part.
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test -count=1 ./oracle/harness/ -run 'TemplateFor|FixtureDefaults|TemplateCurrent' -v`. Expected: FAIL.
 
-- [ ] **Step 3: Implement the fixture code, the script, the snapshot change and the harness wiring**
+- [x] **Step 3: Implement the fixture code, the script, the snapshot change and the harness wiring**
 
 `Run` calls `CheckTemplateCurrent` once per distinct template before replaying, and exits 2 on error. `wantMigrations` comes from `migrations.All` names. `cmd/diffcheck` imports `app/database/migrations` for this.
 
-- [ ] **Step 4: Run the tests, then build the fixture and check it**
+- [x] **Step 4: Run the tests, then build the fixture and check it**
 
 Run:
 
@@ -198,7 +198,7 @@ psql postgres://postgres:disgo@127.0.0.1:55432/disgo_fx_basic -tAc "select count
 
 Expected: tests PASS, then `1` and `1`.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add fixtures oracle cmd && git commit -s -m "feat: named fixture templates; framework tables in templates; per-case fixtures"
@@ -222,7 +222,7 @@ git add fixtures oracle cmd && git commit -s -m "feat: named fixture templates; 
   - After each DB reset, `Run` POSTs `/disgo-oracle/reset` (ref) and `/__test/reset` (Disgo) before sending the request.
   - Startup probe `func probeTestAPI(ctx context.Context, disgoURL string) error` returns `disgo has no /__test/drain: build it with -tags disgotest` on a 404.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 // testapi_test.go (disgotest)
@@ -234,19 +234,19 @@ func TestTestAPIAbsentInDefaultBuild(t *testing.T) { tests.New(t).Post("/__test/
 func TestProbeTestAPIReports404(t *testing.T) { /* httptest server returning 404 → error contains "-tags disgotest" */ }
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test -count=1 -tags disgotest ./tests/feature/ -run 'Drain|Reset' -v; go test -count=1 ./tests/feature/ -run Absent -v; go test -count=1 ./cmd/diffcheck/ -v`
 Expected: the disgotest tests FAIL (404). The absent test may already PASS, which is fine because it guards a regression. The probe test FAILS (undefined).
 
-- [ ] **Step 3: Implement the test API, the build-tagged registration and the diffcheck wiring**
+- [x] **Step 3: Implement the test API, the build-tagged registration and the diffcheck wiring**
 
-- [ ] **Step 4: Run the tests, then the oracle comparison**
+- [x] **Step 4: Run the tests, then the oracle comparison**
 
 Run: `go test -count=1 -tags disgotest ./... && go test -count=1 ./... && make ci-oracle`
 Expected: both suites PASS. `ci-oracle` reports `3 cases, 0 failed`.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add routes compat/testapi cmd/diffcheck oracle/bin/ci tests && git commit -s -m "feat: disgotest build-only drain/reset API wired into the harness"
@@ -270,7 +270,7 @@ git add routes compat/testapi cmd/diffcheck oracle/bin/ci tests && git commit -s
   - void elements unified, so `<br>` equals `<br/>`.
 - `func Diff(ref, disgo string) ([]harness.Difference, error)` lives in package `htmlnorm` and imports `app/oracle/harness` only for the `Difference` type. Paths look like `$.p[0].strong[0]#text` or `$.a[1]@href`. It reports text and structure differences exactly.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 func TestAttributeOrderIgnored(t *testing.T)   { requireEqual(t, `<a href="x" class="b a">t</a>`, `<a class="a b" href="x">t</a>`) }
@@ -282,19 +282,19 @@ func TestStructureDifferenceReported(t *testing.T) { d := mustDiff(t, `<p><em>x<
 func TestAttributeValueDifferenceReported(t *testing.T) { d := mustDiff(t, `<a href="/a">x</a>`, `<a href="/b">x</a>`); want1(t, d, "$.a[0]@href") }
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test -count=1 ./oracle/htmlnorm/ -v`. Expected: FAIL (undefined).
 
-- [ ] **Step 3: Implement the normalizer and the harness mode**
+- [x] **Step 3: Implement the normalizer and the harness mode**
 
 Add `golang.org/x/net/html` as a direct dependency. In the harness, a body of `html` that fails to parse on either side yields a `body` difference, mirroring the JSON rule.
 
-- [ ] **Step 4: Run the tests to verify they pass**
+- [x] **Step 4: Run the tests to verify they pass**
 
 Run: `go test -count=1 ./oracle/htmlnorm/ ./oracle/harness/ -v`. Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add oracle go.mod go.sum && git commit -s -m "feat: HTML normalizer and harness html body mode"
@@ -317,7 +317,7 @@ git add oracle go.mod go.sum && git commit -s -m "feat: HTML normalizer and harn
   - `record -in <inputs.json> -out <corpus.jsonl>`: for each input, POSTs `/disgo-oracle/cook` against the `basic` fixture (it resets `disgo_ref` from `disgo_fx_basic` once first). Writes one JSON object per line: `{"id": "<sha256(raw)[:16]>", "source": ..., "raw": ..., "opts": {}, "cooked": ..., "error": ..., "helper_calls": [...]}`.
 - `func recordOne(ctx context.Context, refURL string, in Input) (Entry, error)` is exported for the test through `export_test.go`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 func TestRecordStoresReferenceErrorAsExpectedOutcome(t *testing.T) { // Review Focus 2
@@ -329,11 +329,11 @@ func TestRecordIDIsStableHashOfRaw(t *testing.T) { /* same raw twice -> same id;
 func TestGenerateIsDeterministic(t *testing.T)    { /* generate(n=50, seed=1) twice -> identical; seed=2 differs */ }
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test -count=1 ./cmd/cookcorpus/ -v`. Expected: FAIL.
 
-- [ ] **Step 3: Implement the extractor, generator and recorder, then record**
+- [x] **Step 3: Implement the extractor, generator and recorder, then record**
 
 Run:
 
@@ -350,11 +350,11 @@ Expected:
 - `generated.jsonl` has 10000 lines.
 - A second `record` run gives byte-identical files, as long as no timestamps or random ids leak into the output. If any do, normalize them in the recorder and document it in the README.
 
-- [ ] **Step 4: Run the tests to verify they pass**
+- [x] **Step 4: Run the tests to verify they pass**
 
 Run: `go test -count=1 ./cmd/cookcorpus/ -v`. Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add oracle/discourse/extract_cook_inputs.rb oracle/discourse/Dockerfile cmd/cookcorpus cook/corpus
@@ -383,7 +383,7 @@ git commit -s -m "feat: cooking corpus recorded from the reference with helper-c
 - `func RunCorpus(e Engine, entries []Entry) Result` returns `Result{Engine string; Total, Exact, NormalizedEqual, Errors int; P50, P95 time.Duration; RSSBytes uint64}`. Equality uses `htmlnorm.Diff`. A reference `error` matches when the engine also errors.
 - `cookspike -engines goja,v8go,node -corpus cook/corpus/spec.jsonl,cook/corpus/generated.jsonl -out spike/cook/results.json` runs each engine in a fresh subprocess, so its RSS is measured on its own.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 func TestHelperReplayAnswersRecordedCall(t *testing.T)   { /* recorded format_username("alice") -> "alice" */ }
@@ -393,16 +393,16 @@ func TestRunCorpusMatchesReferenceErrors(t *testing.T)    { /* entry with error,
 func TestGojaCooksBold(t *testing.T) { /* real bundle; "**hi**" -> contains "<strong>hi</strong>"; skip with t.Skip if bundle not fetched */ }
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `spike/cook/fetch-bundle.sh && go test -count=1 ./spike/cook/ -v`. Expected: FAIL (undefined).
 
-- [ ] **Step 3: Implement the three engines and the runner, then run the test build**
+- [x] **Step 3: Implement the three engines and the runner, then run the test build**
 
 Run: `go run ./spike/cook/cmd/cookspike -engines goja,v8go,node -corpus cook/corpus/spec.jsonl,cook/corpus/generated.jsonl -out spike/cook/results.json && jq . spike/cook/results.json`
 Expected: one result per engine. An engine that fails to build or initialise is recorded with its error, not omitted.
 
-- [ ] **Step 4: Write ADR 0005**
+- [x] **Step 4: Write ADR 0005**
 
 1. Put the results table in the ADR.
 2. Pick an engine by these rules:
@@ -414,11 +414,11 @@ Expected: one result per engine. An engine that fails to build or initialise is 
    - **CI:** the toolchain the chosen engine needs.
    - **Reused later:** the same engine runs theme JS and settings migrations in M8.
 
-- [ ] **Step 5: Run the tests to verify they pass**
+- [x] **Step 5: Run the tests to verify they pass**
 
 Run: `go test -count=1 ./spike/cook/ -v`. Expected: PASS.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add spike docs/adr/0005-js-runtime.md oracle/discourse/disgo-oracle && git commit -s -m "spike: JS runtime comparison on the cooking corpus; ADR 0005"
@@ -448,7 +448,7 @@ git add spike docs/adr/0005-js-runtime.md oracle/discourse/disgo-oracle && git c
 - `cmd/bench` flags: `-endpoints bench/endpoints.yaml -ref http://127.0.0.1:9393 -disgo http://127.0.0.1:8000 -runs 5 -concurrency 16 -duration 20s -out bench-results.json -report docs/parity/bench-M0b.md`
 - Evidence: every bench endpoint with `pass:false` goes into `Evidence.Failures` as `bench <unit>: disgo p95 X > ref p95 Y`. A bench unit id unknown to the inventory is a `Check` problem.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 func TestP95RejectsErrorsAndNon2xx(t *testing.T) { _, err := P95([]Sample{{Latency: 1, Status: 200}, {Latency: 1, Status: 500}}); if err == nil { t.Fatal("5xx must fail") } }
@@ -459,13 +459,13 @@ func TestBenchFailureBlocksGate(t *testing.T)   { /* evidence with bench pass:fa
 func TestBenchUnknownUnitIsCheckProblem(t *testing.T) { /* bench unit "route:GET /nope" → Check problem "unknown unit id" */ }
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test -count=1 ./oracle/bench/ ./parity/ -run 'P95|Median|Load|Bench' -v`. Expected: FAIL.
 
-- [ ] **Step 3: Implement the load generator, stats, RSS, the bench profile, the command and the evidence**
+- [x] **Step 3: Implement the load generator, stats, RSS, the bench profile, the command and the evidence**
 
-- [ ] **Step 4: Run the tests, then a real benchmark**
+- [x] **Step 4: Run the tests, then a real benchmark**
 
 Run:
 
@@ -477,7 +477,7 @@ go run ./cmd/bench -out bench-results.json -report docs/parity/bench-M0b.md && c
 
 Expected: tests PASS. The report shows `/srv/status` with both p95 values, `pass`, and both RSS numbers. If Disgo fails the gate on `/srv/status`, stop and report; do not loosen the rule.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add oracle/bench cmd/bench bench parity cmd/parity oracle/docker-compose.yml docs/parity/bench-M0b.md
@@ -501,24 +501,24 @@ git commit -s -m "feat: benchmark harness with per-endpoint p95 gate and RSS"
 - `srv-status.spec.ts` (both projects, fixture `snapshot`): the page text is `ok`.
 - Parity markers for e2e are deferred until UI parity starts in M1. Record this in the plan README.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 - `fixture-required.spec.ts` asserts that a test without `fixture` fails with the message above. Use `test.fail()` around an inner run, or the documented Playwright expected-failure mechanism.
 - `cmd/fixture/main_test.go`: `TestResetRejectsBadNames` (the `-fixture Bad-Name` error comes from `TemplateFor`).
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `cd e2e && npm ci && npx playwright install chromium && npx playwright test --project=ref; cd .. && go test -count=1 ./cmd/fixture/ -v`
 Expected: FAIL (specs and command not implemented).
 
-- [ ] **Step 3: Implement the config, the fixture option, the specs and `cmd/fixture`**
+- [x] **Step 3: Implement the config, the fixture option, the specs and `cmd/fixture`**
 
-- [ ] **Step 4: Run the end-to-end suite**
+- [x] **Step 4: Run the end-to-end suite**
 
 Run: `make e2e`. This starts the oracle and Disgo (with `-tags disgotest`), then runs `npx playwright test`.
 Expected: `smoke-ref` passes on `ref`, `srv-status` passes on both projects, and `fixture-required` passes because it expects the failure.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add e2e cmd/fixture oracle/harness Makefile .gitignore && git commit -s -m "feat: Playwright harness with mandatory per-spec fixture reset"
@@ -542,25 +542,25 @@ git add e2e cmd/fixture oracle/harness Makefile .gitignore && git commit -s -m "
 
   Before encoding any of these, check each against the live reference with curl and record the observed output in the test comments.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 - One Go test per behaviour above, each with `// parity:action:forums#status`.
 - Corpus cases `srv-status-bare-cluster.yaml`, `srv-status-txt.yaml` and `srv-status-cluster-array.yaml` (the reference has no cluster name).
 - `TestNormalizeJSONReplacesDateOnly`.
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test -count=1 ./tests/feature/ -run SrvStatus -v && go test -count=1 ./oracle/harness/ -run DateOnly -v`. Expected: the new tests FAIL.
 
-- [ ] **Step 3: Implement the changes**
+- [x] **Step 3: Implement the changes**
 
 For `.txt`, register `/srv/status.txt` as a second route to the same handler. A route-level format parameter is not needed.
 
-- [ ] **Step 4: Run the tests, then the oracle comparison**
+- [x] **Step 4: Run the tests, then the oracle comparison**
 
 Run: `go test -count=1 ./... && make ci-oracle`. Expected: PASS, with all cases passing (6 or more).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add compat tests oracle docs/parity/M0a-followups.md && git commit -s -m "fix: /srv/status Rails param edge cases; date-only normalization; follow-up ledger"
@@ -584,24 +584,24 @@ git add compat tests oracle docs/parity/M0a-followups.md && git commit -s -m "fi
 **Interfaces:**
 - `make ci`: vet, lint, `go test -race -json ./... > test.json` with pipefail, `go test -tags disgotest ./...`, then `go run ./cmd/parity check -test-json test.json -oracle-json oracle-results.json` (plus `-bench-json bench-results.json` if the file exists).
 
-- [ ] **Step 1: Write the workflow, the Makefile targets and the cookcorpus `-verify`; run locally**
+- [x] **Step 1: Write the workflow, the Makefile targets and the cookcorpus `-verify`; run locally**
 
 Run: `make ci-oracle && make ci-e2e && make ci && go run ./cmd/cookcorpus record -in cook/corpus/inputs-generated.json -out cook/corpus/generated.jsonl -sample 200 -verify`
 Expected: all exit 0. Run `actionlint` on the workflow and expect it clean.
 
-- [ ] **Step 2: Prove the gate refuses while work is unfinished**
+- [x] **Step 2: Prove the gate refuses while work is unfinished**
 
 Run: `go run ./cmd/parity gate M0b -test-json test.json -oracle-json oracle-results.json -bench-json bench-results.json`
 Expected: refusal listing unticked plan boxes and the unsigned `parity/gates/M0b.md`.
 
-- [ ] **Step 3: Refactor pass and tick boxes**
+- [x] **Step 3: Refactor pass and tick boxes**
 
 1. Run the spec §9 definition of done: lint clean, file length and cyclomatic limits, no `TODO` without an issue, exported identifiers documented, ADRs 0005 (and 0003/0004 edits) current.
 2. Regenerate `docs/parity/coverage-M0b.txt` with `make cover`; coverage must not fall below the M0a baseline in the shared packages.
 3. Tick every box in this plan and every genuinely satisfied item in `parity/gates/M0b.md`. Leave `Signed-off-by:` blank.
 4. Re-run the gate. Expected: refusal **only** for the missing sign-off, and no file writes.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add -A && git commit -s -m "chore: M0b CI, refactor pass and gate preparation"

@@ -7,7 +7,7 @@ export default defineConfig({
   fullyParallel: false,
   timeout: 120_000,
   expect: { timeout: 60_000 },
-  reporter: [['list']],
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : [['list']],
   projects: [
     { name: 'ref', use: { baseURL: 'http://127.0.0.1:9292' } },
     { name: 'disgo', testIgnore: /smoke-ref/, use: { baseURL: 'http://127.0.0.1:8000' } },

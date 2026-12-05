@@ -1,4 +1,4 @@
-.PHONY: test lint cover ci ci-oracle oracle-up oracle-snapshot oracle-routes spike-cook e2e
+.PHONY: test lint cover ci ci-oracle ci-e2e oracle-up oracle-snapshot oracle-routes spike-cook e2e bench
 
 test:
 	go test ./...
@@ -14,7 +14,8 @@ ci:
 	go vet ./...
 	golangci-lint run
 	bash -o pipefail -c 'go test -race -json ./... > test.json'
-	go run ./cmd/parity check -test-json test.json -oracle-json oracle-results.json
+	go test -tags disgotest ./...
+	go run ./cmd/parity check -test-json test.json -oracle-json oracle-results.json $$([ -f bench-results.json ] && echo -bench-json bench-results.json)
 
 ci-oracle:
 	oracle/bin/ci
@@ -36,5 +37,14 @@ spike-cook:
 	/tmp/cookspike -no-reset -engines v8go -recycle 250 -soak 100000 -corpus cook/corpus/generated.jsonl -out spike/cook/soak-v8go-recycle250.json
 
 # Playwright end-to-end (reference + Disgo); needs Docker.
-e2e:
+e2e: ci-e2e
+
+ci-e2e:
 	oracle/bin/e2e
+
+# Spec §9 per-endpoint p95 gate (manual: CI runners are too noisy to block on).
+# Starts the bench reference (compose profile "bench"); writes bench-results.json
+# and docs/parity/bench-M0b.md. Needs Docker.
+bench:
+	cd oracle && docker compose --profile bench up -d discourse-bench
+	go run ./cmd/bench
