@@ -30,6 +30,7 @@ func (m *IDMap) Learn(table string, newIDs []int64) {
 	}
 }
 
+// Symbol returns the stable symbol learned for a table row id.
 func (m *IDMap) Symbol(table string, id int64) (string, bool) {
 	s, ok := m.m[table][id]
 	return s, ok

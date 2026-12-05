@@ -12,6 +12,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
+// Request is the HTTP request replayed against both apps.
 type Request struct {
 	Method  string            `yaml:"method"`
 	Path    string            `yaml:"path"`
@@ -19,6 +20,7 @@ type Request struct {
 	Headers map[string]string `yaml:"headers"`
 }
 
+// Compare selects which parts of the responses and database are compared.
 type Compare struct {
 	Status  bool     `yaml:"status"`
 	Headers []string `yaml:"headers"`
@@ -26,6 +28,7 @@ type Compare struct {
 	DB      bool     `yaml:"db"`
 }
 
+// Case is one oracle corpus entry.
 type Case struct {
 	ID      string   `yaml:"id"`
 	Units   []string `yaml:"units"`

@@ -12,6 +12,7 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
+// Config holds the endpoints and settings for a harness run.
 type Config struct {
 	RefURL, DisgoURL, AdminPG string
 	Volatile                  map[string][]string
@@ -23,6 +24,7 @@ type Config struct {
 	Drain func(ctx context.Context, side string) error
 }
 
+// Result is the verdict for one case.
 type Result struct {
 	Case        string       `json:"case"`
 	Units       []string     `json:"units"`

@@ -9,11 +9,13 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
+// Rule is a per-kind coverage requirement of a milestone.
 type Rule struct {
 	Kind  Kind   `yaml:"kind"`
 	Match string `yaml:"match"` // path.Match glob on the ID part after "<kind>:"
 }
 
+// Milestone is one entry of parity/milestones.yaml.
 type Milestone struct {
 	ID    string `yaml:"id"`
 	Title string `yaml:"title"`
@@ -23,8 +25,10 @@ type Milestone struct {
 	Rules []Rule `yaml:"rules,omitempty"`
 }
 
+// Unassigned is the milestone of units not yet scheduled.
 const Unassigned = "unassigned"
 
+// LoadMilestones reads and validates the milestones file.
 func LoadMilestones(p string) ([]Milestone, error) {
 	b, err := os.ReadFile(p)
 	if err != nil {

@@ -11,6 +11,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
+// Kind classifies an upstream Discourse feature unit.
 type Kind string
 
 const (
@@ -29,6 +30,7 @@ const (
 // Kinds lists every kind in a fixed order.
 var Kinds = []Kind{Route, Action, Serializer, Model, Job, ScheduledJob, SiteSetting, Migration, Spec, Plugin}
 
+// Status is a unit's claimed port state.
 type Status string
 
 const (
@@ -41,11 +43,13 @@ const (
 	RemovedUpstream Status = "removed_upstream"
 )
 
+// Source locates a unit in the upstream reference tree.
 type Source struct {
 	Path   string `yaml:"path"`
 	SHA256 string `yaml:"sha256"`
 }
 
+// Unit is one tracked upstream feature.
 type Unit struct {
 	ID        string `yaml:"id"`
 	Kind      Kind   `yaml:"kind"`

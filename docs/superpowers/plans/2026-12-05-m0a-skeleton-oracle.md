@@ -59,25 +59,25 @@ The milestone ends with `/srv/status` proven identical to Discourse.
 **Interfaces:**
 - Produces: `make test` (`go test ./...`) and `make lint` (`golangci-lint run`); the module `app` with `bootstrap.Options()`, `routes.Web`, `routes.API`, `tests.New(t)`.
 
-- [ ] **Step 1: Install toolchain prerequisites**
+- [x] **Step 1: Install toolchain prerequisites**
 
 Run: `brew upgrade go && brew install pgvector && go version`
 Expected: `go version go1.27` or newer. If Go 1.27 isn't available, stop and report; Laravel Go requires it.
 
-- [ ] **Step 2: Generate the app and move it to the repo root**
+- [x] **Step 2: Generate the app and move it to the repo root**
 
 Run `laravel new disgo --go` inside the scratchpad, then move its contents (dotfiles included) into `/Users/shaho/Desktop/Disgo`, keeping the existing `docs/` and `_reference/`. Then `git init -b main`.
 
-- [ ] **Step 3: Remove the starter user/auth/welcome code; keep the Vite/Inertia scaffolding (M13 needs it)**
+- [x] **Step 3: Remove the starter user/auth/welcome code; keep the Vite/Inertia scaffolding (M13 needs it)**
 
 Delete the starter user model, migrations, factories, welcome route, handler and tests. Remove any session-auth wiring in `bootstrap/app.go` that references the deleted user model. Keep `routes.Web`/`routes.API` as empty functions.
 
-- [ ] **Step 4: Verify the skeleton builds and its test suite runs empty**
+- [x] **Step 4: Verify the skeleton builds and its test suite runs empty**
 
 Run: `createdb laravel 2>/dev/null; go build ./... && go test ./...`
 Expected: build succeeds, and `go test` reports `ok` or `no test files` for every package with no failures.
 
-- [ ] **Step 5: Add the open-source and decision files**
+- [x] **Step 5: Add the open-source and decision files**
 
 - `LICENSE`: copy `_reference/discourse/LICENSE.txt` verbatim (GPLv2).
 - `COPYRIGHT.md` and `README.md`: carry the derived-from sentence from Global Constraints. The README also states the pin, the 14-milestone roadmap from spec §10, and links to `PROGRESS.md`.
@@ -93,7 +93,7 @@ Expected: build succeeds, and `go test` reports `ok` or `no test files` for ever
 - `docs/superpowers/plans/README.md`: a table (Milestone | Plan | State) with M0a → this file → `open`, and every other milestone `future`.
 - `.gitignore`: add `_reference/`, `oracle/out/`, `test.json`, `oracle-results.json`.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git commit -s -m "chore: Laravel Go skeleton, license, governance and ADRs"
@@ -110,7 +110,7 @@ git add -A && git commit -s -m "chore: Laravel Go skeleton, license, governance 
 **Interfaces:**
 - Produces: `tests/arch` package. Later milestones add packages under `domain/` and are checked automatically.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```go
 // tests/arch/layering_test.go
@@ -127,19 +127,19 @@ func TestDomainDoesNotImportFrameworkOrOuterLayers(t *testing.T) {
 }
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `go test ./tests/arch/ -run TestDomainDoesNotImport -v`
 Expected: FAIL with `no domain packages found` (or a go list error about the missing pattern).
 
-- [ ] **Step 3: Create the three `doc.go` package files**
+- [x] **Step 3: Create the three `doc.go` package files**
 
-- [ ] **Step 4: Run it to verify it passes, then prove it bites**
+- [x] **Step 4: Run it to verify it passes, then prove it bites**
 
 Run: `go test ./tests/arch/ -v`. Expected: PASS.
 Then temporarily add `import _ "go.laravel.com/web"` to `domain/doc.go` and re-run. Expected: FAIL naming `go.laravel.com/web`. Revert the import.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add domain compat store tests/arch && git commit -s -m "test: enforce domain layering"
@@ -162,7 +162,7 @@ git add domain compat store tests/arch && git commit -s -m "test: enforce domain
   - `discourse.MigrationVersions() []string` (every version in the trailing `INSERT INTO "schema_migrations"`)
   - migration `discourseBaseline(ctx context.Context) error`, registered as `{Name: "2026_12_05_000000_discourse_baseline", Run: discourseBaseline}`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 // tests/feature/schema_test.go  (package feature_test)
@@ -195,12 +195,12 @@ func TestSearchPathRestoredAfterBaseline(t *testing.T) {
 
 `frameworkTables` is a `[]string` in the test file. It starts empty; Step 4 fills it.
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test ./tests/feature/ -run Baseline -v`
 Expected: FAIL (`undefined: discourse.TableNames` / missing migration).
 
-- [ ] **Step 3: Implement the baseline**
+- [x] **Step 3: Implement the baseline**
 
 - `discourse.go` holds the embed and the two parsers. Use regexes `(?m)^CREATE TABLE public\.(\w+) \(` and `\('(\d+)'\)` (versions are scanned only after the `INSERT INTO "schema_migrations"` line).
 - `discourseBaseline`:
@@ -209,7 +209,7 @@ Expected: FAIL (`undefined: discourse.TableNames` / missing migration).
   3. Then run `select pg_catalog.set_config('search_path', '"$user", public', false)`.
 - Export `DiscourseBaselineForTest = discourseBaseline` from an `export_test.go`-style file. The migrations package isn't a `_test` package, so export through a plain exported var named as above. That is acceptable for a migration.
 
-- [ ] **Step 4: Run the tests, then record the framework tables**
+- [x] **Step 4: Run the tests, then record the framework tables**
 
 Run: `go test ./tests/feature/ -run Baseline -v`
 Expected:
@@ -217,7 +217,7 @@ Expected:
 - Test 1 either PASSES or fails listing only Laravel Go's own tables, for example its migrations-tracking table. Copy exactly those names into `frameworkTables`, re-run, and expect PASS.
 - If any listed table isn't clearly framework-owned, stop and report.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add database tests/feature/schema_test.go && git commit -s -m "feat: Discourse baseline schema migration"
@@ -239,7 +239,7 @@ git add database tests/feature/schema_test.go && git commit -s -m "feat: Discour
   - `parity/sources/routes.json`, a JSON array of `{"verb","path","controller","action","engine"}` objects;
   - `GET /disgo-oracle/ping` on the reference, returning `{"oracle":true,"commit":"b69b9c02"}`.
 
-- [ ] **Step 1: Write the compose file and Dockerfile**
+- [x] **Step 1: Write the compose file and Dockerfile**
 
 - Compose services:
   - `postgres`: `pgvector/pgvector:pg18`, `POSTGRES_PASSWORD=disgo`, port `55432:5432`.
@@ -255,20 +255,20 @@ git add database tests/feature/schema_test.go && git commit -s -m "feat: Discour
   - `DISCOURSE_REDIS_HOST=redis`, `DISCOURSE_DEVELOPER_EMAILS=admin@disgo.test`, a fixed `SECRET_KEY_BASE`, `DISGO_ORACLE=1`
 - Entrypoint: `bin/rails db:migrate`, then the production web server (Pitchfork via `config/pitchfork.conf.rb`, listening on 3000).
 
-- [ ] **Step 2: Write the helper plugin**
+- [x] **Step 2: Write the helper plugin**
 
 `plugin.rb`, a Discourse plugin named `disgo-oracle`:
 - Inside `after_initialize`, when `ENV["DISGO_ORACLE"] == "1"`, call `Jobs.run_immediately!`. Jobs then run inside the request, which satisfies spec §9 "queue draining" for the reference side.
 - Append the route `get "/disgo-oracle/ping"`, which renders the JSON above.
 - Do nothing when the env var is absent.
 
-- [ ] **Step 3: Write `oracle/bin/up` and boot the oracle**
+- [x] **Step 3: Write `oracle/bin/up` and boot the oracle**
 
 `up` runs `docker compose up -d --build`, then polls `curl -fsS 127.0.0.1:9292/srv/status` until it returns `ok`, with a 15-minute timeout.
 Run: `make oracle-up && curl -s 127.0.0.1:9292/srv/status && curl -s 127.0.0.1:9292/disgo-oracle/ping`
 Expected: `ok` then `{"oracle":true,"commit":"b69b9c02"}`.
 
-- [ ] **Step 4: Write `oracle/bin/snapshot` and create the template database**
+- [x] **Step 4: Write `oracle/bin/snapshot` and create the template database**
 
 `snapshot`:
 1. Stop the `discourse` service.
@@ -278,13 +278,13 @@ Expected: `ok` then `{"oracle":true,"commit":"b69b9c02"}`.
 Run: `make oracle-snapshot && psql postgres://postgres:disgo@127.0.0.1:55432/disgo_snapshot -tAc "select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'"`
 Expected: `408` or more. Discourse adds no runtime tables, so a count other than 408 must be explained in ADR 0003.
 
-- [ ] **Step 5: Write the route dumper and generate `parity/sources/routes.json`**
+- [x] **Step 5: Write the route dumper and generate `parity/sources/routes.json`**
 
 `dump_routes.rb` walks `Rails.application.routes.routes` and, for mounted engines, each engine's `routes.routes`. It emits one object per route, stripping `(.:format)` and skipping internal Rails routes (`/rails/*`). Output is sorted by path, then verb.
 Run: `make oracle-routes && jq length parity/sources/routes.json && jq -c '.[] | select(.path=="/srv/status")' parity/sources/routes.json`
 Expected: a count above 2000, then `{"verb":"GET","path":"/srv/status","controller":"forums","action":"status","engine":""}`.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add oracle Makefile parity/sources/routes.json docs/adr/0003-discourse-reference-pin.md
@@ -313,7 +313,7 @@ git commit -s -m "feat: pinned reference Discourse oracle with helper plugin"
   - `func Run(ctx context.Context, cfg Config, cases []Case) ([]Result, error)`, with `Config{RefURL, DisgoURL, AdminPG string; Volatile map[string][]string; IDKeys map[string]string}`
 - `cmd/diffcheck` flags: `-corpus oracle/corpus -ref http://127.0.0.1:9292 -disgo http://127.0.0.1:8000 -pg postgres://postgres:disgo@127.0.0.1:55432/postgres -out oracle-results.json`. It writes `[]Result` as JSON and exits 1 if any `Pass` is false.
 
-- [ ] **Step 1: Write the failing unit tests**
+- [x] **Step 1: Write the failing unit tests**
 
 ```go
 func TestNormalizeJSONReplacesTimestampsAndSortsKeys(t *testing.T) {
@@ -344,11 +344,11 @@ func TestLoadCorpusRejectsDuplicateIDsAndMissingUnits(t *testing.T) { /* two fix
 
 `judge(c Case, diffs []Difference) Result` is an unexported helper in `run.go`. It sets `Pass` to `len(diffs)==0` for `match` cases and `len(diffs)>0` for `mismatch` cases.
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test ./oracle/harness/ -v`. Expected: FAIL (undefined symbols).
 
-- [ ] **Step 3: Implement the harness**
+- [x] **Step 3: Implement the harness**
 
 - Timestamps: replace any string matching `^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$` with `"<time>"`.
 - Id keys: rewrite only the keys listed in `idKeys`, and only when `IDMap` knows the value.
@@ -360,11 +360,11 @@ Run: `go test ./oracle/harness/ -v`. Expected: FAIL (undefined symbols).
   5. Compare status, the listed headers, and the body as `json` (normalized) or `text` (exact).
 - Prefix each difference's path with `status`, `header:<name>`, `body` or `db:<table>`.
 
-- [ ] **Step 4: Run the tests to verify they pass**
+- [x] **Step 4: Run the tests to verify they pass**
 
 Run: `go test ./oracle/harness/ -v`. Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add oracle/harness oracle/volatile.yaml oracle/idkeys.yaml cmd/diffcheck
@@ -407,7 +407,7 @@ git commit -s -m "feat: differential harness with normalization, id matching and
   - M0a is `open`, with plan `docs/superpowers/plans/2026-12-05-m0a-skeleton-oracle.md` and rules `{kind: route, match: "GET /srv/status"}` and `{kind: action, match: "forums#status"}`.
   - All other milestones are `future`, with no rules yet. Each milestone's own plan adds them.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 func TestExtractFindsSrvStatusRouteAndAction(t *testing.T) {
@@ -435,15 +435,15 @@ func TestInventoryIsIdempotent(t *testing.T) {                       // Review F
 }
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test ./parity/ -v`. Expected: FAIL (undefined symbols).
 
-- [ ] **Step 3: Implement the extractors, merge, save/load, and `cmd/parity inventory -ref _reference/discourse -routes parity/sources/routes.json -units parity/units -milestones parity/milestones.yaml`**
+- [x] **Step 3: Implement the extractors, merge, save/load, and `cmd/parity inventory -ref _reference/discourse -routes parity/sources/routes.json -units parity/units -milestones parity/milestones.yaml`**
 
 The command order is extract → `Merge` with the existing units → `Assign` → `SaveUnits`.
 
-- [ ] **Step 4: Run the tests, then run the real inventory**
+- [x] **Step 4: Run the tests, then run the real inventory**
 
 Run: `go test ./parity/ -v && go run ./cmd/parity inventory -ref _reference/discourse -routes parity/sources/routes.json -units parity/units -milestones parity/milestones.yaml && grep -c "^- id:" parity/units/serializer.yaml parity/units/scheduled_job.yaml parity/units/job.yaml`
 Expected:
@@ -452,7 +452,7 @@ Expected:
 - `job` + `scheduled_job` together are about 250. Other job subfolders, such as `onceoff`, stay as `job`.
 - Running the inventory a second time leaves `git status` clean.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add parity cmd/parity && git commit -s -m "feat: parity inventory of every unit to port"
@@ -487,7 +487,7 @@ git add parity cmd/parity && git commit -s -m "feat: parity inventory of every u
   - `parity check …same flags`: exits 1 on problems or a stale `PROGRESS.md`
   - `parity gate M0a …same flags`: on success rewrites `milestones.yaml` (M0a `gated`, M0b `open`), writes `docs/parity/M0a.md`, updates `docs/superpowers/plans/README.md`, and prints `git tag -s v0.1 -m "M0a"`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 func TestCheckFailsOnUnknownMarkerAndCaseUnitIDs(t *testing.T) {          // Review Focus 3
@@ -517,11 +517,11 @@ func TestGateRefusesUnsignedRefactorChecklist(t *testing.T) { /* parity/gates/M0
 func TestGateOpensNextMilestone(t *testing.T)            { /* all satisfied -> M0a gated, M0b open, exactly one open */ }
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test ./parity/ -v`. Expected: FAIL (undefined symbols).
 
-- [ ] **Step 3: Implement evidence, check, report, gate and the CLI subcommands**
+- [x] **Step 3: Implement evidence, check, report, gate and the CLI subcommands**
 
 `PROGRESS.md` layout:
 1. A title and a "generated by `parity report`, do not edit" note.
@@ -531,11 +531,11 @@ Run: `go test ./parity/ -v`. Expected: FAIL (undefined symbols).
 
 No timestamps, so the freshness check is stable. `parity/gates/M0a.md` is the spec §9 refactor definition of done as a checklist, ending with `Signed-off-by:` (left blank until Task 9).
 
-- [ ] **Step 4: Run the tests to verify they pass**
+- [x] **Step 4: Run the tests to verify they pass**
 
 Run: `go test ./parity/ -v`. Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add parity cmd/parity && git commit -s -m "feat: parity evidence, check, report and gate"
@@ -556,7 +556,7 @@ git add parity cmd/parity && git commit -s -m "feat: parity evidence, check, rep
 - Consumes: `services.From(r).ClusterName`; the harness `Case` YAML format (Task 5); unit ids (Task 6).
 - Produces: `func Status(r *web.Request) *web.Response` in package `app/compat/forums`; `func Bare(route *routing.Router, cfg *config.Config)` registering `route.Get("/srv/status", forums.Status)`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 // parity:route:GET /srv/status
@@ -581,23 +581,23 @@ func TestSrvStatusClusterMismatch(t *testing.T) {
 
 These strings mirror `ForumsController#status` in `_reference/discourse/app/controllers/forums_controller.rb:11-21`.
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test ./tests/feature/ -run SrvStatus -v`. Expected: FAIL (404).
 
-- [ ] **Step 3: Implement `forums.Status` and the bare route; set the Content-Type explicitly if Laravel Go's default differs**
+- [x] **Step 3: Implement `forums.Status` and the bare route; set the Content-Type explicitly if Laravel Go's default differs**
 
-- [ ] **Step 4: Run the tests to verify they pass**
+- [x] **Step 4: Run the tests to verify they pass**
 
 Run: `go test ./tests/feature/ -run SrvStatus -v`. Expected: PASS.
 
-- [ ] **Step 5: Write the corpus cases**
+- [x] **Step 5: Write the corpus cases**
 
 - `srv-status.yaml`: `units: ["route:GET /srv/status", "action:forums#status"]`, `GET /srv/status`, compare `status`, header `Content-Type`, body `text`.
 - `srv-status-cluster-unset.yaml`: the same with `?cluster=a` (the oracle sets no cluster name, so both sides should return 500 "cluster name not configured").
 - `about-json-negative.yaml`: `units: ["route:GET /about"]`, `expect: mismatch`, `GET /about.json`, compare `status` and body `json`.
 
-- [ ] **Step 6: Prove against the oracle**
+- [x] **Step 6: Prove against the oracle**
 
 Run:
 
@@ -610,12 +610,12 @@ go run ./cmd/diffcheck -out oracle-results.json
 
 Expected: all three cases `Pass: true`, exit 0. The `/about.json` case passes *because* the harness detected a mismatch.
 
-- [ ] **Step 7: Mark the units ported and refresh the report**
+- [x] **Step 7: Mark the units ported and refresh the report**
 
 Run: `go test -json ./... > test.json; go run ./cmd/parity report -test-json test.json -oracle-json oracle-results.json -write && grep "M0a" PROGRESS.md`
 Expected: the M0a row shows 2 units, both `proven`.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add compat routes bootstrap services oracle/corpus tests/feature/srv_status_test.go parity/units PROGRESS.md
@@ -638,25 +638,25 @@ git commit -s -m "feat: port /srv/status, proven against reference Discourse"
   - `make ci-oracle`: oracle up, Disgo up, `diffcheck`
   - workflow jobs `test` (service `pgvector/pgvector:pg18`), `oracle` (builds the reference image with the docker layer cache and uploads `oracle-results.json`) and `parity` (needs both, downloads the artifacts, runs `parity check`)
 
-- [ ] **Step 1: Write `.golangci.yml`**
+- [x] **Step 1: Write `.golangci.yml`**
 
 Enable `govet`, `staticcheck`, `errcheck`, `gocyclo` (`min-complexity: 15`, per spec §9) and `dupl`.
 
-- [ ] **Step 2: Write the workflow and Makefile targets; run locally**
+- [x] **Step 2: Write the workflow and Makefile targets; run locally**
 
 Run: `make ci-oracle && make ci`
 Expected: exit 0; `parity check` prints no problems.
 
-- [ ] **Step 3: Prove the gate refuses while work is unfinished**
+- [x] **Step 3: Prove the gate refuses while work is unfinished**
 
 Run: `go run ./cmd/parity gate M0a -test-json test.json -oracle-json oracle-results.json`
 Expected: error listing the unchecked boxes in this plan (Task 9 boxes) and the unsigned `parity/gates/M0a.md`.
 
-- [ ] **Step 4: Refactor pass, then sign off**
+- [x] **Step 4: Refactor pass, then sign off**
 
 Run the spec §9 definition of done: lint clean, no `TODO` without an issue, `dupl` clean, exported identifiers documented, ADRs current. Fill `parity/gates/M0a.md` and add `Signed-off-by: <maintainer>`. Tick every box in this plan.
 
-- [ ] **Step 5: Run the gate**
+- [x] **Step 5: Run the gate**
 
 Run: `go run ./cmd/parity gate M0a -test-json test.json -oracle-json oracle-results.json && go run ./cmd/parity check -test-json test.json -oracle-json oracle-results.json`
 Expected:
@@ -665,7 +665,7 @@ Expected:
 - It prints `git tag -s v0.1 -m "M0a"`.
 - The follow-up `check` **fails** with "plan file missing" for M0b. That is correct: the M0b plan must be written next.
 
-- [ ] **Step 6: Commit and tag**
+- [x] **Step 6: Commit and tag**
 
 ```bash
 git add -A && git commit -s -m "chore: CI and M0a gate"

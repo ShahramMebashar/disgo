@@ -10,6 +10,7 @@ import (
 // Problem is one contradiction found by Check.
 type Problem struct{ UnitID, Msg string }
 
+// String formats the problem for display.
 func (p Problem) String() string {
 	if p.UnitID == "" {
 		return p.Msg

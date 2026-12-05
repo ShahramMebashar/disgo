@@ -83,6 +83,7 @@ func symbolFor(ids *IDMap, table string, v any) (string, bool) {
 	return "", false
 }
 
+// Difference is one mismatch between reference and Disgo at a path.
 type Difference struct {
 	Path  string `json:"path"`
 	Ref   string `json:"ref"`
