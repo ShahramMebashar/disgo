@@ -37,7 +37,7 @@ func write(t *testing.T, p, s string) {
 func TestLoadCorpusRejectsDuplicateIDsAndMissingUnits(t *testing.T) {
 	d := t.TempDir()
 	write(t, filepath.Join(d, "a", "1.yaml"), "id: c1\nunits: [u]\nrequest: {method: GET, path: /}\ncompare: {status: true}\n")
-	write(t, filepath.Join(d, "b", "2.yaml"), "id: c1\nunits: [u]\nrequest: {method: GET, path: /}\n")
+	write(t, filepath.Join(d, "b", "2.yaml"), "id: c1\nunits: [u]\nrequest: {method: GET, path: /}\ncompare: {status: true}\n")
 	if _, err := LoadCorpus(d); err == nil || !strings.Contains(err.Error(), "duplicate") {
 		t.Fatalf("want duplicate error, got %v", err)
 	}
@@ -51,5 +51,21 @@ func TestLoadCorpusRejectsDuplicateIDsAndMissingUnits(t *testing.T) {
 	cs, err := LoadCorpus(d3)
 	if err != nil || len(cs) != 1 || cs[0].Expect != "match" || !cs[0].Compare.Status {
 		t.Fatalf("%+v %v", cs, err)
+	}
+}
+
+func TestLoadCorpusRejectsBadOrVacuousCompare(t *testing.T) {
+	for name, cmp := range map[string]string{
+		"vacuous":  "compare: {}\n",
+		"dbfalse":  "compare: {db: false}\n",
+		"none":     "compare: {body: none}\n",
+		"badbody":  "compare: {status: true, body: JSON}\n",
+		"nocmpkey": "",
+	} {
+		d := t.TempDir()
+		write(t, filepath.Join(d, "a", "1.yaml"), "id: c1\nunits: [u]\nrequest: {method: GET, path: /}\n"+cmp)
+		if _, err := LoadCorpus(d); err == nil {
+			t.Errorf("%s: expected error", name)
+		}
 	}
 }

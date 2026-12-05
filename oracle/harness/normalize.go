@@ -4,9 +4,11 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"io"
 	"reflect"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -20,8 +22,12 @@ var (
 func NormalizeJSON(raw []byte, ids *IDMap, idKeys map[string]string) (any, error) {
 	dec := json.NewDecoder(bytes.NewReader(raw))
 	var v any
+	dec.UseNumber()
 	if err := dec.Decode(&v); err != nil {
 		return nil, err
+	}
+	if err := dec.Decode(new(any)); err != io.EOF {
+		return nil, fmt.Errorf("trailing data after JSON value")
 	}
 	return normalizeValue(v, ids, idKeys, tsRe, ""), nil
 }
@@ -43,13 +49,13 @@ func normalizeValue(v any, ids *IDMap, idKeys map[string]string, ts *regexp.Rege
 					continue
 				}
 			}
-			out[k] = normalizeValue(e, ids, idKeys, ts, selfTable)
+			out[k] = normalizeValue(e, ids, idKeys, ts, "")
 		}
 		return out
 	case []any:
 		out := make([]any, len(x))
 		for i, e := range x {
-			out[i] = normalizeValue(e, ids, idKeys, ts, selfTable)
+			out[i] = normalizeValue(e, ids, idKeys, ts, "")
 		}
 		return out
 	case string:
@@ -61,11 +67,20 @@ func normalizeValue(v any, ids *IDMap, idKeys map[string]string, ts *regexp.Rege
 }
 
 func symbolFor(ids *IDMap, table string, v any) (string, bool) {
-	f, ok := v.(float64)
-	if !ok || f != float64(int64(f)) {
-		return "", false
+	switch x := v.(type) {
+	case json.Number:
+		id, err := x.Int64()
+		if err != nil {
+			return "", false
+		}
+		return ids.Symbol(table, id)
+	case float64:
+		if x != float64(int64(x)) {
+			return "", false
+		}
+		return ids.Symbol(table, int64(x))
 	}
-	return ids.Symbol(table, int64(f))
+	return "", false
 }
 
 type Difference struct {
@@ -138,12 +153,15 @@ func diffAt(path string, a, b any, out *[]Difference) {
 			}
 			return
 		}
-	default:
-		if reflect.DeepEqual(a, b) {
+	}
+	if as, ok := numStr(a); ok {
+		if bs, ok := numStr(b); ok && as == bs {
 			return
 		}
+	} else if reflect.DeepEqual(a, b) {
+		return
 	}
-	if !reflect.DeepEqual(a, b) {
+	{
 		*out = append(*out, Difference{path, show(a), show(b)})
 	}
 }
@@ -153,4 +171,15 @@ func prefixDiffs(prefix string, ds []Difference) []Difference {
 		ds[i].Path = prefix + strings.TrimPrefix(ds[i].Path, "$")
 	}
 	return ds
+}
+
+// numStr renders json.Number/float64 canonically so numbers compare exactly.
+func numStr(v any) (string, bool) {
+	switch x := v.(type) {
+	case json.Number:
+		return x.String(), true
+	case float64:
+		return strconv.FormatFloat(x, 'f', -1, 64), true
+	}
+	return "", false
 }

@@ -11,11 +11,17 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-// tableSnap holds rows keyed by primary key (or by full row content when the
-// table has no primary key).
+type snapEntry struct {
+	row   map[string]any
+	count int
+}
+
+// tableSnap holds rows keyed by primary key; tables without a primary key
+// are keyed by full row content with a multiplicity count.
 type tableSnap struct {
-	rows map[string]map[string]any
-	keys []string // insertion order = ORDER BY pk / all columns
+	hasPK bool
+	rows  map[string]*snapEntry
+	keys  []string // snapshot order = ORDER BY pk / all columns
 }
 
 type dbSnap map[string]*tableSnap
@@ -94,6 +100,36 @@ func snapshotTable(ctx context.Context, conn *pgx.Conn, table string, volatile m
 		return nil, err
 	}
 	defer rows.Close()
+	var raws []map[string]any
+	for rows.Next() {
+		var raw string
+		if err := rows.Scan(&raw); err != nil {
+			return nil, err
+		}
+		row, err := decodeRow(raw)
+		if err != nil {
+			return nil, err
+		}
+		raws = append(raws, row)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return buildSnap(table, pk, raws, volatile), nil
+}
+
+func decodeRow(raw string) (map[string]any, error) {
+	dec := json.NewDecoder(strings.NewReader(raw))
+	dec.UseNumber()
+	var row map[string]any
+	if err := dec.Decode(&row); err != nil {
+		return nil, err
+	}
+	return row, nil
+}
+
+// buildSnap keys rows (by pk, else by content after dropping volatile columns).
+func buildSnap(table string, pk []string, raws []map[string]any, volatile map[string][]string) *tableSnap {
 	drop := map[string]bool{}
 	for _, c := range volatile["*"] {
 		drop[c] = true
@@ -101,16 +137,8 @@ func snapshotTable(ctx context.Context, conn *pgx.Conn, table string, volatile m
 	for _, c := range volatile[table] {
 		drop[c] = true
 	}
-	ts := &tableSnap{rows: map[string]map[string]any{}}
-	for rows.Next() {
-		var raw string
-		if err := rows.Scan(&raw); err != nil {
-			return nil, err
-		}
-		var row map[string]any
-		if err := json.Unmarshal([]byte(raw), &row); err != nil {
-			return nil, err
-		}
+	ts := &tableSnap{hasPK: len(pk) > 0, rows: map[string]*snapEntry{}}
+	for _, row := range raws {
 		var key string
 		if len(pk) > 0 {
 			parts := make([]string, len(pk))
@@ -125,44 +153,101 @@ func snapshotTable(ctx context.Context, conn *pgx.Conn, table string, volatile m
 		if len(pk) == 0 {
 			key = show(row) // json.Marshal sorts map keys
 		}
-		if _, dup := ts.rows[key]; !dup {
-			ts.keys = append(ts.keys, key)
+		if e, ok := ts.rows[key]; ok {
+			e.count++
+			e.row = row
+			continue
 		}
-		ts.rows[key] = row
+		ts.keys = append(ts.keys, key)
+		ts.rows[key] = &snapEntry{row: row, count: 1}
 	}
-	return ts, rows.Err()
+	return ts
 }
 
-// changeSet returns new or changed rows per table (in snapshot order).
-func changeSet(before, after dbSnap) map[string][]map[string]any {
-	out := map[string][]map[string]any{}
+// tableChange holds rows inserted/updated and rows deleted in one table.
+type tableChange struct {
+	Upserts, Deletes []map[string]any
+}
+
+func repeat(row map[string]any, n int, dst *[]map[string]any) {
+	for i := 0; i < n; i++ {
+		*dst = append(*dst, row)
+	}
+}
+
+// changeSet returns inserted/updated and deleted rows per table. For tables
+// without a primary key, differences in row multiplicity are reported.
+func changeSet(before, after dbSnap) map[string]*tableChange {
+	out := map[string]*tableChange{}
+	get := func(t string) *tableChange {
+		if out[t] == nil {
+			out[t] = &tableChange{}
+		}
+		return out[t]
+	}
 	for t, a := range after {
 		b := before[t]
 		for _, k := range a.keys {
-			row := a.rows[k]
+			e := a.rows[k]
+			var old *snapEntry
 			if b != nil {
-				if old, ok := b.rows[k]; ok && show(old) == show(row) {
+				old = b.rows[k]
+			}
+			if a.hasPK {
+				if old == nil || show(old.row) != show(e.row) {
+					c := get(t)
+					c.Upserts = append(c.Upserts, e.row)
+				}
+				continue
+			}
+			oc := 0
+			if old != nil {
+				oc = old.count
+			}
+			switch {
+			case e.count > oc:
+				repeat(e.row, e.count-oc, &get(t).Upserts)
+			case e.count < oc:
+				repeat(e.row, oc-e.count, &get(t).Deletes)
+			}
+		}
+	}
+	for t, b := range before {
+		a := after[t]
+		for _, k := range b.keys {
+			if a != nil {
+				if _, ok := a.rows[k]; ok {
 					continue
 				}
 			}
-			out[t] = append(out[t], row)
+			e := b.rows[k]
+			n := 1
+			if !b.hasPK {
+				n = e.count
+			}
+			repeat(e.row, n, &get(t).Deletes)
 		}
 	}
 	return out
 }
 
-// newIDs returns the "id" values of rows whose key was absent before.
+// newIDs returns the numeric "id" values of rows of PK tables that did not exist before.
 func newIDs(before, after dbSnap) map[string][]int64 {
 	out := map[string][]int64{}
 	for t, a := range after {
+		if !a.hasPK {
+			continue
+		}
 		for _, k := range a.keys {
 			if b := before[t]; b != nil {
 				if _, ok := b.rows[k]; ok {
 					continue
 				}
 			}
-			if f, ok := a.rows[k]["id"].(float64); ok {
-				out[t] = append(out[t], int64(f))
+			if n, ok := a.rows[k].row["id"].(json.Number); ok {
+				if id, err := n.Int64(); err == nil {
+					out[t] = append(out[t], id)
+				}
 			}
 		}
 		sort.Slice(out[t], func(i, j int) bool { return out[t][i] < out[t][j] })
@@ -170,15 +255,28 @@ func newIDs(before, after dbSnap) map[string][]int64 {
 	return out
 }
 
-// normalizeChanges rewrites ids and timestamps; result is JSON-shaped.
-func normalizeChanges(cs map[string][]map[string]any, ids *IDMap, idKeys map[string]string) map[string]any {
+// normalizeChanges rewrites ids and timestamps; result is JSON-shaped:
+// table -> {"upserts": [...], "deletes": [...]} (empty lists omitted).
+func normalizeChanges(cs map[string]*tableChange, ids *IDMap, idKeys map[string]string) map[string]any {
 	out := map[string]any{}
-	for t, rows := range cs {
+	conv := func(t string, rows []map[string]any) []any {
 		list := make([]any, len(rows))
 		for i, r := range rows {
 			list[i] = normalizeValue(r, ids, idKeys, dbTsRe, t)
 		}
-		out[t] = list
+		return list
+	}
+	for t, c := range cs {
+		m := map[string]any{}
+		if len(c.Upserts) > 0 {
+			m["upserts"] = conv(t, c.Upserts)
+		}
+		if len(c.Deletes) > 0 {
+			m["deletes"] = conv(t, c.Deletes)
+		}
+		if len(m) > 0 {
+			out[t] = m
+		}
 	}
 	return out
 }

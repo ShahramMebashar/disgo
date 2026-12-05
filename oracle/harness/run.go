@@ -16,6 +16,11 @@ type Config struct {
 	RefURL, DisgoURL, AdminPG string
 	Volatile                  map[string][]string
 	IDKeys                    map[string]string
+	// Drain, when non-nil, is called for each side ("ref", "disgo") after the
+	// request and before the after-snapshot, so queued jobs are flushed (spec
+	// section 9). The reference drains itself (Jobs.run_immediately!) and Disgo
+	// uses QUEUE_CONNECTION=sync for now; nil is a no-op.
+	Drain func(ctx context.Context, side string) error
 }
 
 type Result struct {
@@ -153,6 +158,13 @@ func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Clie
 		}
 		s.resp = resp
 	}
+	if cfg.Drain != nil {
+		for _, s := range sides {
+			if err := cfg.Drain(ctx, s.name); err != nil {
+				return nil, fmt.Errorf("drain %s: %w", s.name, err)
+			}
+		}
+	}
 	var diffs []Difference
 	if c.Compare.DB {
 		changes := map[string]any{}
@@ -201,9 +213,7 @@ func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Clie
 		b, errB := NormalizeJSON(dis.body, &sides[1].ids, cfg.IDKeys)
 		switch {
 		case errA != nil || errB != nil:
-			if string(ref.body) != string(dis.body) {
-				diffs = append(diffs, Difference{"body", errOrOK(errA, ref.body), errOrOK(errB, dis.body)})
-			}
+			diffs = append(diffs, Difference{"body", errOrOK(errA, ref.body), errOrOK(errB, dis.body)})
 		default:
 			diffs = append(diffs, prefixDiffs("body", DiffValues(a, b))...)
 		}
@@ -217,14 +227,14 @@ func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Clie
 
 func valueOrEmpty(v any) any {
 	if v == nil {
-		return []any{}
+		return map[string]any{}
 	}
 	return v
 }
 
 func errOrOK(err error, body []byte) string {
 	if err != nil {
-		return "invalid json: " + err.Error()
+		return "<invalid json: " + err.Error() + ">"
 	}
 	return string(body)
 }

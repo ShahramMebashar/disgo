@@ -77,6 +77,15 @@ func LoadCorpus(dir string) ([]Case, error) {
 		if c.Expect != "match" && c.Expect != "mismatch" {
 			return nil, fmt.Errorf("%s: invalid expect %q", f, c.Expect)
 		}
+		switch c.Compare.Body {
+		case "", "json", "text", "none":
+		default:
+			return nil, fmt.Errorf("%s: invalid compare.body %q", f, c.Compare.Body)
+		}
+		cmp := c.Compare
+		if !cmp.Status && len(cmp.Headers) == 0 && (cmp.Body == "" || cmp.Body == "none") && !cmp.DB {
+			return nil, fmt.Errorf("%s: case %q compares nothing", f, c.ID)
+		}
 		if c.Request.Method == "" {
 			c.Request.Method = "GET"
 		}

@@ -1,6 +1,9 @@
 package harness
 
-import "testing"
+import (
+	"encoding/json"
+	"testing"
+)
 
 func TestNormalizeJSONReplacesTimestampsAndSortsKeys(t *testing.T) {
 	a, _ := NormalizeJSON([]byte(`{"b":1,"created_at":"2026-12-05T10:00:00.000Z"}`), &IDMap{}, nil)
@@ -24,5 +27,35 @@ func TestDiffValuesReportsJSONPath(t *testing.T) {
 	d := DiffValues(map[string]any{"a": []any{1.0, 2.0}}, map[string]any{"a": []any{1.0, 3.0}})
 	if len(d) != 1 || d[0].Path != "$.a[1]" {
 		t.Fatalf("%+v", d)
+	}
+}
+
+func TestNormalizeJSONRejectsTrailingData(t *testing.T) {
+	if _, err := NormalizeJSON([]byte(`{"a":1} garbage`), &IDMap{}, nil); err == nil {
+		t.Fatal("expected error")
+	}
+	if _, err := NormalizeJSON([]byte(`{"a":1}{"b":2}`), &IDMap{}, nil); err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+func TestBigIntsCompareExactly(t *testing.T) {
+	a, _ := NormalizeJSON([]byte(`{"n":9007199254740993}`), &IDMap{}, nil)
+	b, _ := NormalizeJSON([]byte(`{"n":9007199254740992}`), &IDMap{}, nil)
+	if len(DiffValues(a, b)) != 1 {
+		t.Fatal("bigints must differ")
+	}
+	if len(DiffValues(a, a)) != 0 {
+		t.Fatal("same bigint must match")
+	}
+}
+
+func TestNestedIDNotRewrittenWithParentTable(t *testing.T) {
+	m := &IDMap{}
+	m.Learn("topics", []int64{5})
+	row := map[string]any{"id": json.Number("5"), "meta": map[string]any{"id": json.Number("5")}}
+	got := normalizeValue(row, m, nil, dbTsRe, "topics").(map[string]any)
+	if got["id"] != "topics#1" || got["meta"].(map[string]any)["id"] != json.Number("5") {
+		t.Fatalf("%v", got)
 	}
 }
