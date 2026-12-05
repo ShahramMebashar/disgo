@@ -1,16 +1,14 @@
-	app		coverage: 0.0% of statements
-	app/bootstrap		coverage: 0.0% of statements
-	app/cmd/diffcheck		coverage: 0.0% of statements
-	app/cmd/parity		coverage: 0.0% of statements
-	app/commands		coverage: 0.0% of statements
-	app/compat/forums		coverage: 0.0% of statements
-	app/database/discourse		coverage: 0.0% of statements
-	app/database/migrations		coverage: 0.0% of statements
-	app/listeners		coverage: 0.0% of statements
-ok  	app/oracle/harness	0.289s	coverage: 47.4% of statements
-ok  	app/parity	0.370s	coverage: 86.4% of statements
-	app/routes		coverage: 0.0% of statements
-	app/services		coverage: 0.0% of statements
-	app/tests		coverage: 0.0% of statements
-ok  	app/tests/arch	0.321s	coverage: [no statements]
-ok  	app/tests/feature	1.605s	coverage: [no statements]
+# make cover (merged -coverpkg=./... profile, statement-weighted per package)
+app                            0.0%
+app/bootstrap                 66.7%
+app/cmd/diffcheck              0.0%
+app/cmd/parity                 0.0%
+app/compat/forums            100.0%
+app/database/discourse        91.7%
+app/database/migrations       53.8%
+app/oracle/harness            47.4%
+app/parity                    86.3%
+app/routes                   100.0%
+app/services                 100.0%
+app/tests                    100.0%
+total                         61.6%
