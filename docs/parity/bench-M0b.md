@@ -1,13 +1,13 @@
 # M0b benchmark
 
-Commit `2b04d97044af36abc6b0560f18ba553658b1f23b`, generated 2026-12-05T19:35:46Z.
+Commit `v0.1-39-g867c0f6ebb9ac8685b0008a7b15933c867d4f06c`, generated 2026-12-05T20:55:25Z.
 
 Gate: Disgo p95 <= reference p95 (+3% band), median of 5 runs, 16 clients, 20s per run, 10s warm-up per side.
 Reference: official configuration (Sidekiq on, default workers, oracle plugin off).
 
 | Unit | Ref p95 | Disgo p95 | Pass | Ref RSS | Disgo RSS | Note |
 |---|---|---|---|---|---|---|
-| `route:GET /srv/status` | 13.004459ms | 443.375µs | true | 1179.6 MiB | 40.3 MiB | median of 5 runs, 16 clients, 20s each |
+| `route:GET /srv/status` | 13.649542ms | 451.791µs | true | 1021.0 MiB | 41.4 MiB | median of 5 runs, 16 clients, 20s each |
 
 RSS: reference = whole container (pitchfork workers + sidekiq); Disgo = server process.
 
