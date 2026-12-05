@@ -17,7 +17,7 @@
 
 ## Global Constraints
 
-- Reference pin `b69b9c022a1d9da05c38dbd7ab44a40b05fc9e2b` (short `b69b9c02`). No other commit.
+- Reference pin `b69b9c02e63f78d44c1598919081d0e6406abf4f` (short `b69b9c02`). No other commit.
 - The oracle helper plugin and all `/disgo-oracle/*` endpoints act only when `DISGO_ORACLE=1`. They are never shipped.
 - Disgo `/__test/*` routes compile only with `-tags disgotest`. The default build must not contain them, and a test proves it.
 - `domain/` imports neither `go.laravel.com/...`, nor `app/compat/...`, nor `app/store/...`. Test/oracle tooling is exempt from the bypass ADR rule (ADR 0004). Spike code lives under `spike/` and is tooling.
