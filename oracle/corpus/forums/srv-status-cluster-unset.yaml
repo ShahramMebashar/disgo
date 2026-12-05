@@ -1,0 +1,9 @@
+id: srv-status-cluster-unset
+units: ["route:GET /srv/status", "action:forums#status"]
+request:
+  method: GET
+  path: /srv/status?cluster=a
+compare:
+  status: true
+  headers: [Content-Type]
+  body: text

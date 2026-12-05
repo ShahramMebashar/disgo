@@ -8,7 +8,7 @@ Open milestone: **M0a: Skeleton and oracle** ([plan](docs/superpowers/plans/2026
 
 | Milestone | State | Units | todo | in progress | ported | tested | proven | deferred/wontport | upstream changes |
 |---|---|---|---|---|---|---|---|---|---|
-| M0a | open | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| M0a | open | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | M0b | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M1 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M2 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -29,8 +29,8 @@ Open milestone: **M0a: Skeleton and oracle** ([plan](docs/superpowers/plans/2026
 
 | Kind | Units | todo | in progress | ported | tested | proven | deferred/wontport | upstream changes |
 |---|---|---|---|---|---|---|---|---|
-| route | 2198 | 2198 | 0 | 0 | 0 | 0 | 0 | 0 |
-| action | 1521 | 1521 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | 2198 | 2197 | 0 | 0 | 0 | 1 | 0 | 0 |
+| action | 1521 | 1520 | 0 | 0 | 0 | 1 | 0 | 0 |
 | serializer | 246 | 246 | 0 | 0 | 0 | 0 | 0 | 0 |
 | model | 398 | 398 | 0 | 0 | 0 | 0 | 0 | 0 |
 | job | 141 | 141 | 0 | 0 | 0 | 0 | 0 | 0 |

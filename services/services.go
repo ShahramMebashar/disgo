@@ -7,10 +7,12 @@ import (
 	"go.laravel.com/config"
 )
 
-type Services struct{}
+type Services struct {
+	ClusterName string
+}
 
 func New(env *config.Env, app *laravel.App) Services {
-	return Services{}
+	return Services{ClusterName: env.String("DISGO_CLUSTER_NAME", "")}
 }
 
 func From(ctx context.Context) *Services {

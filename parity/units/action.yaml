@@ -6562,7 +6562,8 @@
     path: app/controllers/forums_controller.rb
     sha256: 85094b80226dcecb564f81c7beb9239c29eada3b5c8b472ac9abb76ccc1abca4
   milestone: M0a
-  status: todo
+  status: ported
+  disgo: app/compat/forums
 - id: action:gifs#categories
   kind: action
   source:
