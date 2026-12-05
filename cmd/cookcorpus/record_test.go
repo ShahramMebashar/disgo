@@ -120,7 +120,7 @@ func TestLoadEntriesAndSameEntryDetectDifference(t *testing.T) {
 func TestGenerateCoversNonASCII(t *testing.T) {
 	var zwj, cjk, rtl bool
 	for _, in := range generate(500, 1) {
-		zwj = zwj || strings.Contains(in.Raw, "‍")
+		zwj = zwj || strings.Contains(in.Raw, "\u200d")
 		cjk = cjk || strings.ContainsAny(in.Raw, "論日한")
 		rtl = rtl || strings.ContainsAny(in.Raw, "مש")
 	}

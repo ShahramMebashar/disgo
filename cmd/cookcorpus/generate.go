@@ -16,7 +16,7 @@ var (
 	urls      = []string{"https://example.com", "https://example.com/a/b?c=d&e=f", "http://example.org/path#frag", "www.example.net", "https://example.com/a_b_c", "ftp://files.example.com/x"}
 	tableAlns = []string{"---", ":---", "---:", ":---:"}
 	// ZWJ emoji sequences, CJK, and right-to-left scripts.
-	nonASCII = []string{"👩‍👩‍👧‍👦", "🏳️‍🌈", "👨🏽‍💻", "論壇討論", "日本語のテキスト", "한국어 문장", "مرحبا بالعالم", "שלום עולם", "café naïve Ünïcödé"}
+	nonASCII = []string{"👩\u200d👩\u200d👧\u200d👦", "🏳\ufe0f\u200d🌈", "👨🏽\u200d💻", "論壇討論", "日本語のテキスト", "한국어 문장", "مرحبا بالعالم", "שלום עולם", "café naïve Ünïcödé"}
 )
 
 type gen struct{ r *rand.Rand }
