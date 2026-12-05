@@ -32,9 +32,15 @@ RUN bundle install --jobs "$BUILD_JOBS" \
 # don't invalidate this layer (the plugin ships no frontend assets).
 RUN SKIP_DB_AND_REDIS=1 bin/rake assets:precompile
 
+# Bulk-import tooling (script/bulk_import/base.rb needs redcarpet) for the
+# volume generator, oracle/bin/volume. Gems come from the pinned Gemfile.lock.
+RUN bundle config set --local with generic_import \
+ && bundle install --jobs "$BUILD_JOBS"
+
 COPY --chown=discourse:discourse disgo-oracle/ /var/www/discourse/plugins/disgo-oracle/
 COPY --chown=discourse:discourse dump_routes.rb /disgo/dump_routes.rb
 COPY --chown=discourse:discourse extract_cook_inputs.rb /disgo/extract_cook_inputs.rb
+COPY --chown=discourse:discourse bulk/ /disgo/bulk/
 COPY --chown=discourse:discourse entrypoint.sh /disgo/entrypoint.sh
 
 EXPOSE 3000

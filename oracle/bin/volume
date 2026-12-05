@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# Build template database disgo_vol_<name> with deterministic bulk volume data
+# (spec §8): Discourse's bulk importer (oracle/discourse/bulk/disgo_volume.rb on
+# script/bulk_import/base.rb), then `rake import:ensure_consistency`.
+#
+#   oracle/bin/volume <name> [--seed S] [--users U] [--topics T] [--posts P] [--raw-pool N]
+#   oracle/bin/volume --verify <name> [flags]   # build twice, compare fingerprints
+#
+# Tests and bench endpoints select it as fixture `vol_<name>`.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+
+verify=
+if [ "${1:-}" = "--verify" ]; then verify=1; shift; fi
+name="${1:?usage: oracle/bin/volume [--verify] <name> [--seed S] [--users U] [--topics T] [--posts P] [--raw-pool N]}"
+shift
+[[ "$name" =~ ^[a-z0-9_]+$ ]] || { echo "volume: invalid name $name" >&2; exit 1; }
+[ "$name" != snapshot ] || { echo "volume: name snapshot is reserved" >&2; exit 1; }
+
+args=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --seed|--users|--topics|--posts|--raw-pool)
+      [[ "${2:-}" =~ ^[0-9]+$ ]] || { echo "volume: $1 needs a non-negative integer" >&2; exit 1; }
+      args+=("$1" "$2"); shift 2 ;;
+    *) echo "volume: unknown flag $1" >&2; exit 1 ;;
+  esac
+done
+
+ref=http://127.0.0.1:9292
+dc() { (cd oracle && docker compose "$@"); }
+psql() { dc exec -T postgres psql -U postgres -v ON_ERROR_STOP=1 "$@"; }
+
+# Always bring discourse back, even on failure.
+trap 'dc start discourse >/dev/null || true' EXIT
+
+wait_ok() {
+  local deadline=$((SECONDS + 900))
+  until [ "$(curl -fsS --max-time 5 $ref/srv/status 2>/dev/null || true)" = "ok" ]; do
+    if [ "$SECONDS" -ge "$deadline" ]; then echo "volume: /srv/status not ok" >&2; exit 1; fi
+    sleep 5
+  done
+}
+
+# Canonical content fingerprint: row counts plus md5 of titles, raws and cooked in id order.
+fingerprint() {
+  psql -d "$1" -At -c "
+    SELECT 'users=' || (SELECT count(*) FROM users WHERE id > 0)
+        || ' categories=' || (SELECT count(*) FROM categories)
+        || ' topics=' || (SELECT count(*) FROM topics)
+        || ' posts=' || (SELECT count(*) FROM posts)
+        || ' likes=' || (SELECT count(*) FROM post_actions WHERE post_action_type_id = 2)
+        || ' titles=' || (SELECT md5(string_agg(title, E'\n' ORDER BY id)) FROM topics)
+        || ' raw=' || (SELECT md5(string_agg(raw, E'\n' ORDER BY id)) FROM posts)
+        || ' cooked=' || (SELECT md5(string_agg(cooked, E'\n' ORDER BY id)) FROM posts)"
+}
+
+build() {
+  local db="disgo_vol_$1" t0=$SECONDS t
+  # 1. disgo_ref from disgo_snapshot; the web server stays down while importing.
+  dc stop discourse
+  psql -c "DROP DATABASE IF EXISTS disgo_ref WITH (FORCE)"
+  psql -c "CREATE DATABASE disgo_ref TEMPLATE disgo_snapshot"
+
+  # 2-3. bulk import, then make the imported data consistent.
+  t=$SECONDS
+  dc run --rm --no-deps -T -e PGHOST=postgres -e PGUSER=postgres -e PGPASSWORD=disgo \
+    --entrypoint bash discourse -c \
+    "cd /var/www/discourse && bundle exec ruby /disgo/bulk/disgo_volume.rb ${args[*]:-}"
+  echo "volume: import took $((SECONDS - t))s"
+  t=$SECONDS
+  dc run --rm --no-deps -T --entrypoint bash discourse -c \
+    "cd /var/www/discourse && bin/rake import:ensure_consistency"
+  echo "volume: ensure_consistency took $((SECONDS - t))s"
+
+  # 4. copy into the template.
+  psql -c "DROP DATABASE IF EXISTS $db WITH (FORCE)"
+  psql -c "CREATE DATABASE $db TEMPLATE disgo_ref"
+  dc start discourse >/dev/null
+
+  # 5. framework tables.
+  DATABASE_URL="postgres://postgres:disgo@127.0.0.1:55432/$db" go run . migrate --force
+  wait_ok
+  echo "volume: $db created in $((SECONDS - t0))s"
+}
+
+build "$name"
+fp="$(fingerprint "disgo_vol_$name")"
+echo "volume: fingerprint $fp"
+
+if [ -n "$verify" ]; then
+  build "${name}_verify"
+  fp2="$(fingerprint "disgo_vol_${name}_verify")"
+  psql -c "DROP DATABASE IF EXISTS disgo_vol_${name}_verify WITH (FORCE)"
+  if [ "$fp" != "$fp2" ]; then
+    echo "volume: NOT deterministic" >&2
+    echo "  first:  $fp" >&2
+    echo "  second: $fp2" >&2
+    exit 1
+  fi
+  echo "volume: deterministic (two builds, identical fingerprint)"
+fi
+trap - EXIT

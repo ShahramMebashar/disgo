@@ -32,6 +32,10 @@ oracle-snapshot:
 oracle-routes:
 	oracle/bin/dump-routes
 
+# Bulk volume template disgo_vol_small (fixture vol_small); see docs/parity/volume.md.
+oracle-volume-small:
+	oracle/bin/volume small --seed 1 --users 200 --topics 1000 --posts 10000
+
 # JS-runtime spike (ADR 0005); v8go needs cgo and -tags v8go. Needs the oracle up.
 spike-cook:
 	go build -tags v8go -o /tmp/cookspike ./spike/cook/cmd/cookspike
