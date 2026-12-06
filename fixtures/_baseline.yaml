@@ -1,0 +1,28 @@
+# Merged into every fixture (cmd/fixture tojson) and applied to every volume
+# template (oracle/bin/volume) before snapshotting. Fixture values win.
+#
+# - Default-on bundled plugins are off until each plugin's milestone (spec §9,
+#   research §0.2). boards_enabled and enable_discourse_workflows are on through
+#   upcoming changes, so they need explicit rows too.
+# - has_login_hint/global_notice: with has_login_hint=t, / routes to
+#   finish_installation#index (lib/homepage_constraint.rb:9, research §0.1).
+name: _baseline
+site_settings:
+  chat_enabled: false
+  checklist_enabled: false
+  details_enabled: false
+  lazy_videos_enabled: false
+  discourse_local_dates_enabled: false
+  discourse_narrative_bot_enabled: false
+  presence_enabled: false
+  discourse_reactions_enabled: false
+  solved_enabled: false
+  discourse_templates_enabled: false
+  topic_voting_enabled: false
+  enable_markdown_footnotes: false
+  poll_enabled: false
+  spoiler_enabled: false
+  boards_enabled: false
+  enable_discourse_workflows: false
+  has_login_hint: false
+  global_notice: ""

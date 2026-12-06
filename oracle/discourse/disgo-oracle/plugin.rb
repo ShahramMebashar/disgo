@@ -52,6 +52,18 @@ after_initialize do
                status: 422
       end
 
+      # Derived data the scheduled jobs would compute on a live site, so
+      # templates are snapshotted with it (research §0.4): top_topics,
+      # category featured topics and per-category stats. Cached summaries
+      # (users#summary, Discourse.cache) are cleared too.
+      def refresh_derived
+        TopTopic.refresh!
+        CategoryFeaturedTopic.feature_topics
+        Category.update_stats
+        Discourse.cache.clear
+        render json: { refreshed: true }
+      end
+
       def cook
         body = json_body
         raw = body.is_a?(Hash) ? body["raw"] : nil
@@ -118,6 +130,7 @@ after_initialize do
     get "/disgo-oracle/ping" => "disgo_oracle/ping#index"
     post "/disgo-oracle/reset" => "disgo_oracle/helpers#reset"
     post "/disgo-oracle/seed" => "disgo_oracle/helpers#seed"
+    post "/disgo-oracle/refresh-derived" => "disgo_oracle/helpers#refresh_derived"
     post "/disgo-oracle/cook" => "disgo_oracle/helpers#cook"
     get "/disgo-oracle/emoji-unicode" => "disgo_oracle/helpers#emoji_unicode"
     get "/disgo-oracle/pretty-text-extras" => "disgo_oracle/helpers#pretty_text_extras"

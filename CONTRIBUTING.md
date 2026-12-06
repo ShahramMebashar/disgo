@@ -43,6 +43,7 @@ make ci                # vet/lint both builds, race tests, -tags disgotest tests
 make oracle-up         # reference Discourse (Docker)
 make oracle-snapshot   # template disgo_snapshot
 oracle/bin/fixture basic   # template disgo_fx_basic (fixtures/basic.yaml)
+oracle/bin/fixture anon    # template disgo_fx_anon (guardian edge cases for anonymous reads)
 make ci-oracle         # diff suite; writes oracle-results.json
 make ci-e2e            # Playwright, reference and Disgo (make e2e is an alias)
 make bench             # Spec §9 performance gate; writes bench-results.json, docs/parity/bench-M0b.md
@@ -51,8 +52,15 @@ make cover
 
 Test data templates (`oracle/harness.TemplateFor`): `snapshot` → `disgo_snapshot`, `<name>` → `disgo_fx_<name>`
 (`oracle/bin/fixture <name>`), `vol_<name>` → `disgo_vol_<name>` (`oracle/bin/volume <name> --seed S --users U --topics T --posts P`;
-see `docs/parity/volume.md`). Cooking corpus: `go run ./cmd/cookcorpus` (`cook/corpus/README.md`); JS-runtime spike:
+see `docs/parity/volume.md`). Every fixture is merged over `fixtures/_baseline.yaml` (bundled plugins off,
+`has_login_hint` off), which `oracle/bin/volume` also applies; both builders then call
+`POST /disgo-oracle/refresh-derived` (top topics, featured topics, category stats) before snapshotting. Cooking corpus: `go run ./cmd/cookcorpus` (`cook/corpus/README.md`); JS-runtime spike:
 `make spike-cook` (ADR 0005).
+
+Milestone rules (`parity/milestones.yaml`) are `kind` + glob on unit ids; `parity check` fails on a rule that
+matches no unit. The glob cannot select by `client: true`, so M1 lists the core client site settings explicitly;
+regenerate them after a catch-up with `go run ./cmd/parity client-settings` (paste over M1's `site_setting` rules,
+then `go run ./cmd/parity inventory`). A parity test fails while they are out of date.
 
 `parity gate` needs `-bench-json` from `make bench` run at HEAD on a clean tree (a later commit may touch only
 `docs/parity/bench-*.md`), and refuses otherwise.

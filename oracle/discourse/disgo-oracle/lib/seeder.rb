@@ -12,7 +12,8 @@ module ::DisgoOracle
       @doc = doc
       @users = {}
       @categories = {}
-      @counts = { users: 0, categories: 0, topics: 0, posts: 0 }
+      @topics = {}
+      @counts = { users: 0, categories: 0, topics: 0, posts: 0, likes: 0 }
     end
 
     def seed!
@@ -27,6 +28,7 @@ module ::DisgoOracle
         seed_users
         seed_categories
         seed_topics
+        seed_likes
       end
       @counts
     ensure
@@ -47,10 +49,20 @@ module ::DisgoOracle
       value
     end
 
+    # Upserts site_settings rows with the data_type the type supervisor gives
+    # each setting, the way the verified baseline recipe inserts them
+    # (research §0.2). The setter path (add_override!) would also apply
+    # upcoming-change default overrides, which could re-enable settings such
+    # as boards_enabled. The caller resets (SiteSetting.refresh!) afterwards.
     def seed_site_settings
       settings = @doc["site_settings"] || {}
       raise Error, "site_settings must be an object" if !settings.is_a?(Hash)
-      settings.each { |k, v| SiteSetting.public_send("#{k}=", v) }
+      settings.each do |k, v|
+        raise Error, "unknown site setting #{k}" if !SiteSetting.has_setting?(k)
+        val, type = SiteSetting.type_supervisor.to_db_value(k.to_sym, v)
+        SiteSetting.provider.save(k, val, type)
+      end
+      SiteSetting.refresh! if settings.any?
     end
 
     def seed_users
@@ -60,7 +72,7 @@ module ::DisgoOracle
           User.new(
             username: username,
             name: u["name"],
-            active: true,
+            active: u.fetch("active", true),
             approved: true,
             admin: !!u["admin"],
             moderator: !!u["moderator"],
@@ -70,29 +82,37 @@ module ::DisgoOracle
           UserEmail.new(email: fetch!(u, "email", "user #{username}"), primary: true)
         user.password = u["password"] if u["password"].present?
         user.save!
+        user.user_option.update!(hide_profile: true) if u["hide_profile"]
         @users[username] = user
         @counts[:users] += 1
+      end
+      # Staff auto-group membership is what grant_admin!/grant_moderation! leave
+      # behind; read_restricted staff categories check it.
+      if @users.values.any?(&:staff?)
+        Group.refresh_automatic_groups!(:admins, :moderators, :staff)
       end
     end
 
     def seed_categories
       list("categories").each do |c|
         name = fetch!(c, "name", "category")
+        ctx = "category #{name.inspect}"
         attrs = { name: name }
         attrs[:slug] = c["slug"] if c["slug"].present?
         attrs[:color] = c["color"] if c["color"].present?
         attrs[:text_color] = c["text_color"] if c["text_color"].present?
         attrs[:description] = c["description"] if c["description"].present?
+        attrs[:parent_category_id] = category!(c["parent"], ctx).id if c["parent"].present?
         # A fresh site already seeds some categories (e.g. General/general);
         # a fixture naming one of those updates it instead of colliding.
         existing = Category.find_by(slug: attrs[:slug] || Slug.for(name))
-        category =
-          if existing
-            existing.update!(attrs)
-            existing
-          else
-            Category.create!(attrs.merge(user: Discourse.system_user))
-          end
+        category = existing || Category.new(user: Discourse.system_user)
+        category.assign_attributes(attrs)
+        if (groups = c["read_restricted_groups"]).present?
+          raise Error, "#{ctx}: read_restricted_groups must be an array" if !groups.is_a?(Array)
+          category.set_permissions(groups.to_h { |g| [g, :full] })
+        end
+        category.save!
         @categories[category.slug] = category
         @counts[:categories] += 1
       end
@@ -115,20 +135,65 @@ module ::DisgoOracle
         opts = { title: title, raw: fetch!(t, "raw", ctx), skip_validations: false }
         opts[:category] = category!(t["category"], ctx).id if t["category"].present?
         first = PostCreator.create!(user!(fetch!(t, "user", ctx), ctx), opts)
+        topic = first.topic
+        @topics[title] = topic
         @counts[:topics] += 1
         @counts[:posts] += 1
 
         replies = t["replies"] || []
         raise Error, "#{ctx}: replies must be an array" if !replies.is_a?(Array)
-        replies.each do |r|
+        replies.each { |r| seed_reply(topic, r, "#{ctx} reply") }
+        apply_topic_state(topic.reload, t)
+      end
+    end
+
+    POST_TYPES = { nil => :regular, "regular" => :regular, "whisper" => :whisper }.freeze
+
+    def seed_reply(topic, r, ctx)
+      user = user!(fetch!(r, "user", ctx), ctx)
+      post =
+        if r["post_type"] == "small_action"
+          topic.add_small_action(user, fetch!(r, "action_code", ctx))
+        else
+          type = POST_TYPES.fetch(r["post_type"]) { raise Error, "#{ctx}: bad post_type #{r["post_type"]}" }
           PostCreator.create!(
-            user!(fetch!(r, "user", "#{ctx} reply"), "#{ctx} reply"),
-            topic_id: first.topic_id,
-            raw: fetch!(r, "raw", "#{ctx} reply"),
+            user,
+            topic_id: topic.id,
+            raw: fetch!(r, "raw", ctx),
+            post_type: Post.types[type],
             skip_validations: false,
           )
-          @counts[:posts] += 1
         end
+      raise Error, "#{ctx}: post not created" if !post&.persisted?
+      @counts[:posts] += 1
+      post.hide!(PostActionType.types[:inappropriate]) if r["hidden"]
+      PostDestroyer.new(Discourse.system_user, post).destroy if r["deleted"]
+    end
+
+    # Status changes go through the same APIs staff use, so they leave the
+    # small-action posts and logs a real site has.
+    def apply_topic_state(topic, t)
+      system = Discourse.system_user
+      topic.update_pinned(true, true) if t["pinned_globally"]
+      topic.update_pinned(true) if t["pinned"]
+      topic.update_status("closed", true, system) if t["closed"]
+      topic.update_status("archived", true, system) if t["archived"]
+      topic.update_status("visible", false, system) if t["visible"] == false
+      PostDestroyer.new(system, topic.ordered_posts.first).destroy if t["deleted"]
+    end
+
+    def seed_likes
+      list("likes").each do |l|
+        ctx = "like #{l.inspect}"
+        user = user!(fetch!(l, "user", ctx), ctx)
+        title = fetch!(l, "topic", ctx)
+        topic = @topics[title] || raise(Error, "#{ctx}: unknown topic #{title}")
+        post =
+          topic.posts.find_by(post_number: fetch!(l, "post_number", ctx)) ||
+            raise(Error, "#{ctx}: no such post")
+        result = PostActionCreator.like(user, post)
+        raise Error, "#{ctx}: #{result.errors.full_messages.join(", ")}" if result.failed?
+        @counts[:likes] += 1
       end
     end
   end

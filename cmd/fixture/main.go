@@ -2,7 +2,8 @@
 //
 // Subcommands:
 //
-//	tojson <file.yaml>   print the fixture as JSON (the /disgo-oracle/seed body)
+//	tojson <file.yaml>   print the fixture, merged over _baseline.yaml from the
+//	                     same directory, as JSON (the /disgo-oracle/seed body)
 //	reset -fixture <name> -db disgo_ref|disgo_app
 //	                     recreate the database from the fixture template
 package main
@@ -13,7 +14,9 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io/fs"
 	"os"
+	"path/filepath"
 	"time"
 
 	"gopkg.in/yaml.v3"
@@ -47,14 +50,13 @@ func run(args []string) error {
 	}
 }
 
+// baselineFile is merged under every fixture; see fixtures/_baseline.yaml.
+const baselineFile = "_baseline.yaml"
+
 func toJSON(path string) error {
-	raw, err := os.ReadFile(path)
+	doc, err := loadFixture(path)
 	if err != nil {
 		return err
-	}
-	var doc any
-	if err := yaml.Unmarshal(raw, &doc); err != nil {
-		return fmt.Errorf("%s: %w", path, err)
 	}
 	b, err := json.Marshal(doc)
 	if err != nil {
@@ -62,6 +64,72 @@ func toJSON(path string) error {
 	}
 	_, err = fmt.Println(string(b))
 	return err
+}
+
+// loadFixture reads a fixture and merges it over the baseline next to it.
+func loadFixture(path string) (any, error) {
+	doc, err := readYAML(path)
+	if err != nil {
+		return nil, err
+	}
+	base, err := readYAML(filepath.Join(filepath.Dir(path), baselineFile))
+	if errors.Is(err, fs.ErrNotExist) {
+		return doc, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	merged := merge(base, doc)
+	if m, ok := merged.(map[string]any); ok {
+		if d, ok := doc.(map[string]any); ok {
+			m["name"] = d["name"]
+		}
+	}
+	return merged, nil
+}
+
+func readYAML(path string) (any, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var doc any
+	if err := yaml.Unmarshal(raw, &doc); err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	return doc, nil
+}
+
+// merge overlays over on base: maps merge key by key, lists concatenate
+// (base first), anything else is replaced.
+func merge(base, over any) any {
+	switch b := base.(type) {
+	case map[string]any:
+		o, ok := over.(map[string]any)
+		if !ok {
+			break
+		}
+		out := make(map[string]any, len(b)+len(o))
+		for k, v := range b {
+			out[k] = v
+		}
+		for k, v := range o {
+			if bv, ok := out[k]; ok {
+				out[k] = merge(bv, v)
+			} else {
+				out[k] = v
+			}
+		}
+		return out
+	case []any:
+		if o, ok := over.([]any); ok {
+			return append(append([]any{}, b...), o...)
+		}
+	}
+	if over == nil {
+		return base
+	}
+	return over
 }
 
 func reset(args []string) error {

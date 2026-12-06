@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Build template database disgo_fx_<name> from fixtures/<name>.yaml.
+# Build template database disgo_fx_<name> from fixtures/<name>.yaml, merged over
+# fixtures/_baseline.yaml (cmd/fixture tojson), with derived data refreshed.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 name="${1:?usage: oracle/bin/fixture <name>}"
 [[ "$name" =~ ^[a-z0-9_]+$ ]] || { echo "fixture: invalid name $name" >&2; exit 1; }
+[[ "$name" != _* ]] || { echo "fixture: _* files are merged into fixtures, not built" >&2; exit 1; }
 [[ "$name" != vol_* ]] || { echo "fixture: vol_* names are volume templates (oracle/bin/volume)" >&2; exit 1; }
 file="fixtures/$name.yaml"
 [ -f "$file" ] || { echo "fixture: $file not found" >&2; exit 1; }
@@ -40,6 +42,8 @@ resp="$(curl -sS --max-time 300 -X POST -H 'Content-Type: application/json' --da
 code="${resp##*$'\n'}"
 echo "${resp%$'\n'*}"
 [ "$code" = 200 ] || { echo "fixture: seed failed (HTTP $code)" >&2; exit 1; }
+curl -fsS --max-time 300 -X POST $ref/disgo-oracle/refresh-derived
+echo
 
 # 4. copy the seeded ref into the template.
 (cd oracle && docker compose stop discourse)

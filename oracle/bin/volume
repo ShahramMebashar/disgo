@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Build template database disgo_vol_<name> with deterministic bulk volume data
 # (spec §8): Discourse's bulk importer (oracle/discourse/bulk/disgo_volume.rb on
-# script/bulk_import/base.rb), then `rake import:ensure_consistency`.
+# script/bulk_import/base.rb), then `rake import:ensure_consistency`, then the
+# fixtures/_baseline.yaml settings and a derived-data refresh (top topics,
+# featured topics, category stats) through the oracle helper plugin.
 #
 #   oracle/bin/volume <name> [--seed S] [--users U] [--topics T] [--posts P] [--raw-pool N]
 #   oracle/bin/volume --verify <name> [flags]   # build twice, compare fingerprints
@@ -78,17 +80,32 @@ build() {
     "cd /var/www/discourse && bin/rake import:ensure_consistency"
   echo "volume: ensure_consistency took $((SECONDS - t))s"
 
-  # 4. copy into the template.
+  # 4. baseline settings and derived data, through the running app.
+  dc start discourse >/dev/null
+  wait_ok
+  curl -fsS --max-time 120 -X POST $ref/disgo-oracle/reset >/dev/null
+  local resp code
+  resp="$(curl -sS --max-time 300 -X POST -H 'Content-Type: application/json' --data "$baseline" \
+    -w '\n%{http_code}' $ref/disgo-oracle/seed)"
+  code="${resp##*$'\n'}"
+  [ "$code" = 200 ] || { echo "volume: baseline seed failed (HTTP $code): ${resp%$'\n'*}" >&2; exit 1; }
+  t=$SECONDS
+  curl -fsS --max-time 1800 -X POST $ref/disgo-oracle/refresh-derived >/dev/null
+  echo "volume: baseline and derived refresh took $((SECONDS - t))s"
+  dc stop discourse
+
+  # 5. copy into the template.
   psql -c "DROP DATABASE IF EXISTS $db WITH (FORCE)"
   psql -c "CREATE DATABASE $db TEMPLATE disgo_ref"
   dc start discourse >/dev/null
 
-  # 5. framework tables.
+  # 6. framework tables.
   DATABASE_URL="postgres://postgres:disgo@127.0.0.1:55432/$db" go run . migrate --force
   wait_ok
   echo "volume: $db created in $((SECONDS - t0))s"
 }
 
+baseline="$(go run ./cmd/fixture tojson fixtures/_baseline.yaml)"
 build "$name"
 fp="$(fingerprint "disgo_vol_$name")"
 echo "volume: fingerprint $fp"

@@ -27,9 +27,14 @@ it with the same flags (the stale-template error names the command).
    base.rb logs and swallows `COPY` errors.
 3. Runs `rake import:ensure_consistency` (post timings and replies, topic users and views, user
    actions/options/profiles/stats, counters, category definition topics).
-4. Copies `disgo_ref` into `disgo_vol_<name>`, restarts the reference and runs Disgo's migrations
+4. Starts the reference, resets it, seeds `fixtures/_baseline.yaml` (bundled plugins off,
+   `has_login_hint` off, empty `global_notice`; without it `/` routes to `finish_installation#index`)
+   and calls `POST /disgo-oracle/refresh-derived` (`TopTopic.refresh!`,
+   `CategoryFeaturedTopic.feature_topics`, `Category.update_stats`), the derived data the scheduled
+   jobs would have computed.
+5. Copies `disgo_ref` into `disgo_vol_<name>`, restarts the reference and runs Disgo's migrations
    on the template (framework tables).
-5. Prints a fingerprint: row counts and md5 of topic titles, post raws and cooked HTML in id order.
+6. Prints a fingerprint: row counts and md5 of topic titles, post raws and cooked HTML in id order.
 
 The image enables the `generic_import` gem group (base.rb needs `redcarpet`).
 

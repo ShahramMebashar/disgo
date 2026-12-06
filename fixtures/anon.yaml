@@ -1,0 +1,86 @@
+# Guardian edge cases for anonymous reads (M1 Review Focus, research §0.5, §7).
+# The site title stays at its default so the rebrand map is exercised.
+name: anon
+users:
+  - { username: admin1,   email: admin1@disgo.test,   admin: true, trust_level: 4 }
+  - { username: mod1,     email: mod1@disgo.test,     moderator: true, trust_level: 2 }
+  - { username: alice,    email: alice@disgo.test,    trust_level: 2 }
+  - { username: bob,      email: bob@disgo.test,      trust_level: 1 }
+  # Has posts, but hides the profile (can_see_profile? false for anon).
+  - { username: hidden_hank, email: hank@disgo.test,  trust_level: 2, hide_profile: true }
+  # TL0 with no posts: hidden by hide_new_user_profiles.
+  - { username: newbie,   email: newbie@disgo.test,   trust_level: 0 }
+  # Inactive: users#show 404 unless show_inactive_accounts.
+  - { username: inactive_ivy, email: ivy@disgo.test,  trust_level: 1, active: false }
+categories:
+  - { name: General, slug: general, color: "0088CC" }
+  - { name: General Sub, slug: general-sub, color: "25AAE2", parent: general, description: "A public subcategory." }
+  - { name: Staff Only, slug: staff-only, color: "E45735", read_restricted_groups: [staff], description: "Staff eyes only." }
+  - { name: Staff Sub, slug: staff-sub, color: "F7941D", parent: staff-only, read_restricted_groups: [staff] }
+topics:
+  - title: "Globally pinned announcement for everyone"
+    category: general
+    user: admin1
+    raw: "This topic is pinned globally and shows first on every list."
+    pinned_globally: true
+  - title: "Pinned only inside the General category"
+    category: general
+    user: mod1
+    raw: "This topic is pinned in its category only."
+    pinned: true
+  - title: "An unlisted topic reachable by direct link"
+    category: general
+    user: alice
+    raw: "Unlisted topics are hidden from lists but readable by URL."
+    visible: false
+  - title: "A deleted topic nobody anonymous may see"
+    category: general
+    user: bob
+    raw: "This topic gets trashed after creation."
+    deleted: true
+  - title: "Topic with every kind of reply edge case"
+    category: general
+    user: alice
+    raw: "The first post of the edge case topic, with **markdown**."
+    replies:
+      - { user: bob, raw: "A regular visible reply from bob." }
+      - { user: admin1, raw: "A staff whisper anonymous users never see.", post_type: whisper }
+      - { user: admin1, post_type: small_action, action_code: split_topic }
+      - { user: bob, raw: "A reply that gets hidden by a flag.", hidden: true }
+      - { user: alice, raw: "A reply that gets deleted afterwards.", deleted: true }
+      - { user: hidden_hank, raw: "A reply from a user with a hidden profile." }
+  - title: "<script>alert('title')</script> escaping in titles"
+    category: general
+    user: alice
+    raw: "The title of this topic contains a script tag that must stay escaped."
+  - title: "Family emoji 👨‍👩‍👧 joined with ZWJ"
+    category: general-sub
+    user: bob
+    raw: "A title with a zero width joiner emoji sequence."
+  - title: "عنوان باللغة العربية لاختبار النص من اليمين"
+    category: general
+    user: alice
+    raw: "نص عربي للمشاركة الأولى في هذا الموضوع للاختبار."
+  - title: "A closed topic that accepts no replies"
+    category: general
+    user: alice
+    raw: "This topic is closed by the system user."
+    closed: true
+  - title: "An archived topic frozen in time"
+    category: general-sub
+    user: bob
+    raw: "This topic is archived by the system user."
+    archived: true
+  - title: "Staff only discussion about moderation"
+    category: staff-only
+    user: mod1
+    raw: "Anonymous visitors must never see this topic."
+  - title: "Staff subcategory planning thread"
+    category: staff-sub
+    user: admin1
+    raw: "Restricted subcategory topic, also invisible to anonymous users."
+likes:
+  - { user: bob, topic: "Topic with every kind of reply edge case", post_number: 1 }
+  - { user: hidden_hank, topic: "Topic with every kind of reply edge case", post_number: 1 }
+  - { user: alice, topic: "Topic with every kind of reply edge case", post_number: 2 }
+  - { user: bob, topic: "Globally pinned announcement for everyone", post_number: 1 }
