@@ -109,7 +109,7 @@ func withHooks(cfg harness.Config) harness.Config {
 		}
 		return postOK(ctx, disgo+"/__test/reset")
 	}
-	cfg.Settings = func(ctx context.Context, side string, values map[string]any) error {
+	cfg.Settings = func(ctx context.Context, side string, values harness.Settings) error {
 		if side == "ref" {
 			return postJSON(ctx, ref+"/disgo-oracle/settings", values)
 		}

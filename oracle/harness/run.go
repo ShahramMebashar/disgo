@@ -31,7 +31,7 @@ type Config struct {
 	Reset func(ctx context.Context, side string) error
 	// Settings, when non-nil, applies a case's site setting overrides to one
 	// side after its reset hook. A case with settings needs it.
-	Settings func(ctx context.Context, side string, values map[string]any) error
+	Settings func(ctx context.Context, side string, values Settings) error
 	// Rebrand is applied to reference bodies and header values before diffing.
 	Rebrand Rebrand
 }
@@ -163,7 +163,7 @@ func resetHook(ctx context.Context, cfg Config, side string) error {
 	return nil
 }
 
-func settingsHook(ctx context.Context, cfg Config, side string, values map[string]any) error {
+func settingsHook(ctx context.Context, cfg Config, side string, values Settings) error {
 	if len(values) == 0 {
 		return nil
 	}

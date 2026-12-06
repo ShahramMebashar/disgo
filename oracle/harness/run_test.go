@@ -2,6 +2,7 @@ package harness
 
 import (
 	"context"
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -85,17 +86,19 @@ func TestHTMLBodyMode(t *testing.T) {
 	}
 }
 
-func TestLoadCorpusParsesSettingsOverlay(t *testing.T) {
+func TestLoadCorpusParsesSettingsOverlayInOrder(t *testing.T) {
 	d := t.TempDir()
-	write(t, filepath.Join(d, "a", "1.yaml"), "id: c1\nunits: [u]\nsettings: {login_required: true, title: Forum, max_tags_in_filter_list: 7}\nrequest: {path: /}\ncompare: {status: true}\n")
+	write(t, filepath.Join(d, "a", "1.yaml"), "id: c1\nunits: [u]\nsettings: {title: Forum, login_required: true, max_tags_in_filter_list: 7}\nrequest: {path: /}\ncompare: {status: true}\n")
 	cs, err := LoadCorpus(d)
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := map[string]any{"login_required": true, "title": "Forum", "max_tags_in_filter_list": 7}
-	if len(cs[0].Settings) != 3 || cs[0].Settings["login_required"] != true || cs[0].Settings["title"] != "Forum" ||
-		cs[0].Settings["max_tags_in_filter_list"] != 7 {
-		t.Fatalf("settings %#v, want %#v", cs[0].Settings, want)
+	b, err := json.Marshal(cs[0].Settings)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := `{"title":"Forum","login_required":true,"max_tags_in_filter_list":7}`; string(b) != want {
+		t.Fatalf("settings %s, want %s (file order)", b, want)
 	}
 }
 
@@ -104,16 +107,16 @@ func TestSettingsHookAppliesOverlayPerSide(t *testing.T) {
 	if err := settingsHook(ctx, Config{}, "ref", nil); err != nil {
 		t.Fatalf("no settings needs no hook: %v", err)
 	}
-	if err := settingsHook(ctx, Config{}, "ref", map[string]any{"a": 1}); err == nil {
+	if err := settingsHook(ctx, Config{}, "ref", Settings{{"a", 1}}); err == nil {
 		t.Fatal("settings without a hook must fail")
 	}
 	var got []string
-	cfg := Config{Settings: func(_ context.Context, side string, v map[string]any) error {
-		got = append(got, side+":"+v["login_required"].(string))
+	cfg := Config{Settings: func(_ context.Context, side string, v Settings) error {
+		got = append(got, side+":"+v[0].Value.(string))
 		return nil
 	}}
 	for _, side := range []string{"ref", "disgo"} {
-		if err := settingsHook(ctx, cfg, side, map[string]any{"login_required": "t"}); err != nil {
+		if err := settingsHook(ctx, cfg, side, Settings{{"login_required", "t"}}); err != nil {
 			t.Fatal(err)
 		}
 	}

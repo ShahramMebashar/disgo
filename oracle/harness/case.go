@@ -36,9 +36,9 @@ type Case struct {
 	Fixture string   `yaml:"fixture"` // template name; default snapshot
 	// Settings are site setting overrides applied on both sides after the
 	// template reset and before the request (Config.Settings).
-	Settings map[string]any `yaml:"settings"`
-	Request  Request        `yaml:"request"`
-	Compare  Compare        `yaml:"compare"`
+	Settings Settings `yaml:"settings"`
+	Request  Request  `yaml:"request"`
+	Compare  Compare  `yaml:"compare"`
 }
 
 // LoadCorpus reads every *.yaml/*.yml under dir (one case per file).
