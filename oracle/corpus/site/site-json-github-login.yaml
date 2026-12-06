@@ -1,0 +1,16 @@
+# Settings apply in order: the client id and secret must exist before the
+# enable setting validates. An enabled, configured built-in login provider appears in auth_providers.
+id: site-json-github-login
+units: ["route:GET /site", "action:site#site", "serializer:site_serializer"]
+fixture: basic
+settings:
+  github_client_id: DisgoTestId
+  github_client_secret: 0123456789abcdef
+  enable_github_logins: true
+request:
+  method: GET
+  path: /site.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Set-Cookie, Discourse-No-Onebox]
+  body: json

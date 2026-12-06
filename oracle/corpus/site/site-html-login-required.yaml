@@ -1,0 +1,13 @@
+# GET /site in HTML format with login_required: 302 to /login with the
+# destination_url cookie (redirect_to_login, application_controller.rb:882-905).
+id: site-html-login-required
+units: ["route:GET /site", "action:site#site"]
+fixture: basic
+settings:
+  login_required: true
+request:
+  method: GET
+  path: /site
+compare:
+  status: true
+  headers: [Location, Set-Cookie, Cache-Control, Discourse-No-Onebox]

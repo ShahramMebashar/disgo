@@ -1,0 +1,13 @@
+# With the enable_unified_new upcoming change off, homepage_choices gains unread (lib/top_menu.rb:5-9).
+id: site-json-unified-new-off
+units: ["route:GET /site", "action:site#site", "serializer:site_serializer"]
+fixture: basic
+settings:
+  enable_unified_new: false
+request:
+  method: GET
+  path: /site.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Set-Cookie, Discourse-No-Onebox]
+  body: json

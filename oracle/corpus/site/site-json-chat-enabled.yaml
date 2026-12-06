@@ -1,0 +1,13 @@
+# With chat on: chat homepage option and choice, channel hashtag source and the chat-composer context.
+id: site-json-chat-enabled
+units: ["route:GET /site", "action:site#site", "serializer:site_serializer"]
+fixture: basic
+settings:
+  chat_enabled: true
+request:
+  method: GET
+  path: /site.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Set-Cookie, Discourse-No-Onebox]
+  body: json

@@ -1,0 +1,13 @@
+# Without tagging: no tag keys, no tag hashtag source or context type, no allow_global_tags/required_tag_groups on categories.
+id: site-json-tagging-disabled
+units: ["route:GET /site", "action:site#site", "serializer:site_serializer"]
+fixture: basic
+settings:
+  tagging_enabled: false
+request:
+  method: GET
+  path: /site.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Set-Cookie, Discourse-No-Onebox]
+  body: json

@@ -10,6 +10,9 @@ import (
 	"go.laravel.com/laraveltest"
 	"go.laravel.com/redis"
 
+	"app/compat/site"
+	"app/domain/guardian"
+	"app/domain/settings"
 	"app/tests"
 )
 
@@ -260,4 +263,48 @@ func TestSiteJSONRestrictingCategoryInvalidatesCaches(t *testing.T) {
 	if got := ids(); !slices.Equal(got, []int64{1}) {
 		t.Fatalf("after restricting General: %v, want [1]", got)
 	}
+}
+
+// Site.json_for's login_required hash (app/models/site.rb:246-270), which
+// the HTML preload serves; enabled login providers and user fields included.
+//
+// parity:action:site#site
+func TestSiteJSONForLoginRequiredHash(t *testing.T) {
+	c := siteTest(t)
+	ctx := c.Context()
+	s := settings.New(settings.Defs, settings.MapValues{"login_required": "t", "tos_url": "https://example.com/tos",
+		"full_name_requirement": "required_at_signup", "enable_github_logins": "t", "github_client_id": "id",
+		"github_client_secret": "secret"}, nil)
+	got, err := site.JSONFor(ctx, s, guardian.New(guardian.Anonymous(s), s))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := `{"periods":["all","yearly","quarterly","monthly","weekly","daily"],` +
+		`"filters":["latest","unread","new","unseen","top","read","posted","bookmarks","hot","votes"],` +
+		`"anonymous_list_filters":["latest","top","hot","votes"],"user_fields":[],` +
+		`"auth_providers":[{"can_connect":true,"can_revoke":true,"custom_url":null,"frame_height":null,"frame_width":null,` +
+		`"icon_override":"fab-github","name":"github","pretty_name_override":null,"provider_url":"https://github.com","title_override":null}],` +
+		`"full_name_required_for_signup":true,"full_name_visible_in_signup":true,` +
+		`"tos_url":"https://example.com/tos","privacy_policy_url":null,` +
+		`"upcoming_changes_with_css":["enable_composer_redesign","enable_main_outlet_grid_layout_change",` +
+		`"enable_new_checkbox_style","floating_dismiss_topics_on_mobile","modernize_foundation_theme"]}`
+	if got != want {
+		t.Errorf("got  %s\nwant %s", got, want)
+	}
+}
+
+// Reference: GET /site (HTML format) with login_required redirects to
+// /login and remembers the URL; /site.json is NotLoggedIn instead.
+//
+// parity:action:site#site
+func TestSiteHTMLLoginRequiredRedirectsToLogin(t *testing.T) {
+	c := siteTest(t)
+	mustExec(t, c.Context(), `insert into site_settings (name, data_type, value, created_at, updated_at) values ('login_required', 5, 't', now(), now())`)
+	r := c.WithoutRedirects().Get("/site").AssertStatus(302).
+		AssertHeader("Location", "http://localhost/login").
+		AssertHeader("Discourse-No-Onebox", "1")
+	if got := r.Header.Get("Set-Cookie"); got != "destination_url=http%3A%2F%2Flocalhost%2Fsite; path=/; SameSite=Lax" {
+		t.Errorf("Set-Cookie %q", got)
+	}
+	c.WithHeader("X-Requested-With", "XMLHttpRequest").Get("/site").AssertStatus(403)
 }
