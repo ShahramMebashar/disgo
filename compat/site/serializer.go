@@ -39,6 +39,8 @@ type siteData struct {
 	tosURL     string
 	privacyURL string
 	smtp       bool
+	// systemAvatar is Discourse.system_user.avatar_template.
+	systemAvatar string
 }
 
 type obj = rbjson.Object
@@ -56,8 +58,8 @@ func serialize(d siteData) obj {
 	o = append(o,
 		kv{Key: "trust_levels", Val: obj{{Key: "newuser", Val: 0}, {Key: "basic", Val: 1}, {Key: "member", Val: 2}, {Key: "regular", Val: 3}, {Key: "leader", Val: 4}}},
 		kv{Key: "groups", Val: groups(d.groups)}, kv{Key: "filters", Val: filters},
-		kv{Key: "anonymous_list_filters", Val: anonymousListFilters}, kv{Key: "homepage_choices", Val: homepageChoices},
-		kv{Key: "homepage_options", Val: []any{}}, kv{Key: "periods", Val: periods},
+		kv{Key: "anonymous_list_filters", Val: anonymousListFilters}, kv{Key: "homepage_choices", Val: homepageChoices(d.s)},
+		kv{Key: "homepage_options", Val: homepageOptions(d.s)}, kv{Key: "periods", Val: periods},
 		kv{Key: "top_menu_items", Val: topMenuItems}, kv{Key: "anonymous_top_menu_items", Val: anonymousTopMenuItems},
 		kv{Key: "uncategorized_category_id", Val: d.s.Int("uncategorized_category_id")},
 		kv{Key: "user_field_max_length", Val: userFieldMaxLength},
@@ -87,7 +89,7 @@ func serialize(d siteData) obj {
 		o = append(o, kv{Key: "categories", Val: d.categories})
 	}
 	o = append(o, kv{Key: "markdown_additional_options", Val: markdownAdditionalOptions},
-		kv{Key: "hashtag_configurations", Val: hashtagConfigurations}, kv{Key: "hashtag_icons", Val: hashtagIcons})
+		kv{Key: "hashtag_configurations", Val: hashtagConfigurations(d.s)}, kv{Key: "hashtag_icons", Val: hashtagIcons(d.s)})
 	return append(o, optional(d)...)
 }
 
@@ -106,6 +108,9 @@ func optional(d siteData) obj {
 	if d.privacyURL != "" {
 		o = append(o, kv{Key: "privacy_policy_url", Val: d.privacyURL})
 	}
+	if d.s.Bool("show_user_menu_avatars") {
+		o = append(o, kv{Key: "system_user_avatar_template", Val: d.systemAvatar})
+	}
 	if d.g.CanLazyLoadCategories() {
 		o = append(o, kv{Key: "lazy_load_categories", Val: true})
 	}
@@ -113,7 +118,7 @@ func optional(d siteData) obj {
 		kv{Key: "full_name_visible_in_signup", Val: fullNameVisible(d.s)}, kv{Key: "email_configured", Val: d.smtp},
 		kv{Key: "upcoming_changes_with_css", Val: upcomingWithCSS()}, kv{Key: "access_control", Val: accessControl},
 		kv{Key: "archetypes", Val: archetypes(d.locale)}, kv{Key: "user_fields", Val: userFields(d.userFields)},
-		kv{Key: "auth_providers", Val: []any{}})
+		kv{Key: "auth_providers", Val: authProviders(d.s)})
 }
 
 func fullNameRequired(s *settings.Settings) bool {

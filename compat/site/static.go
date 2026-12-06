@@ -15,8 +15,6 @@ var (
 	filters = []string{"latest", "unread", "new", "unseen", "top", "read", "posted", "bookmarks", "hot", "votes"}
 	// anonymousListFilters is Discourse.anonymous_list_filters.
 	anonymousListFilters = []string{"latest", "top", "hot", "votes"}
-	// homepageChoices is HomepageSiteSetting.choices.
-	homepageChoices = []string{"latest", "new", "unseen", "top", "categories", "read", "posted", "bookmarks", "hot", "votes"}
 	// periods is TopTopic.periods.
 	periods = []string{"all", "yearly", "quarterly", "monthly", "weekly", "daily"}
 	// topMenuItems is Discourse.top_menu_items.
@@ -25,10 +23,6 @@ var (
 	anonymousTopMenuItems = []string{"latest", "top", "categories", "hot", "categories", "top", "votes"}
 	// markdownAdditionalOptions is Site.markdown_additional_options (chat registers it).
 	markdownAdditionalOptions = rbjson.Raw(`{"chat":{"limited_pretty_text_features":["anchor","bbcode-block","bbcode-inline","code","category-hashtag","censored","chat-transcript","discourse-local-dates","emoji","inlineEmoji","html-img","hashtag-autocomplete","mentions","unicodeUsernames","onebox","quotes","spoiler-alert","table","text-post-process","upload-protocol","watched-words","chat-html-inline"],"limited_pretty_text_markdown_rules":["autolink","list","backticks","newline","code","fence","image","table","linkify","link","strikethrough","blockquote","emphasis","replacements","escape","entity"],"onebox_limit":"none","hashtag_configurations":{"topic-composer":["category","tag"]}}}`)
-	// hashtagConfigurations is HashtagAutocompleteService.contexts_with_ordered_types.
-	hashtagConfigurations = rbjson.Raw(`{"topic-composer":["category","tag"]}`)
-	// hashtagIcons is HashtagAutocompleteService.data_source_icon_map.
-	hashtagIcons = rbjson.Raw(`{"category":"folder","tag":"tag"}`)
 	// accessControl is Site.access_control (the boards plugin's ACL target).
 	accessControl = rbjson.Raw(`{"mandatory_acl":{"Boards::Board":[{"type":"group","id":1,"permission":"manage"}]},"banned_acl":{"Boards::Board":[{"type":"group","id":4,"permission":"manage"},{"type":"group","id":4,"permission":"edit"},{"type":"group","id":0,"permission":"manage"},{"type":"group","id":0,"permission":"edit"},{"type":"group","id":0,"permission":"view"}]}}`)
 )

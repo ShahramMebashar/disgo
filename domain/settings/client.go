@@ -111,6 +111,12 @@ func (l localeValue) object() object {
 	return object{{Key: "native_name", Val: native}, {Key: "value", Val: l.value}, {Key: "name", Val: "languages." + l.value + ".name"}}
 }
 
+// UploadURL is the URL of the upload an upload setting points at (SiteSetting.<name>.url).
+func (s *Settings) UploadURL(name string) (string, bool) {
+	u, ok := s.upload(s.Value(name))
+	return u.URL, ok
+}
+
 // Computed is a computed string setting (site_logo_url, site_favicon_url, ...): "" for others.
 func (s *Settings) Computed(name string) string {
 	v, _ := s.computed(name).(string)

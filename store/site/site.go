@@ -14,6 +14,7 @@ import (
 	"go.laravel.com/db"
 
 	"app/domain/colorscheme"
+	"app/domain/user"
 )
 
 // Group is the part of a groups row SiteSerializer#groups reads.
@@ -186,4 +187,13 @@ func parseStringArray(raw string) []string {
 	out := []string{}
 	_ = json.Unmarshal([]byte(raw), &out) // array_to_json always yields a JSON array
 	return out
+}
+
+// SystemUser is the system user's avatar fields (Discourse.system_user).
+func SystemUser(ctx context.Context) (user.Avatar, error) {
+	rows, err := db.Select[user.Avatar](ctx, `select id, username, uploaded_avatar_id from users where id = ?`, user.SystemUserID)
+	if err != nil || len(rows) == 0 {
+		return user.Avatar{ID: user.SystemUserID, Username: "system"}, err
+	}
+	return rows[0], nil
 }
