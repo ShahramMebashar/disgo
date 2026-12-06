@@ -10,13 +10,13 @@
       match: forums#status
 - id: M0b
   title: Data, browser and runtime
-  state: open
+  state: gated
   plan: docs/superpowers/plans/2026-12-05-m0b-data-browser-runtime.md
-  tooling: true
   tag: v0.2
+  tooling: true
 - id: M1
   title: Anonymous read-only forum
-  state: future
+  state: open
   tag: v0.3
 - id: M2
   title: Accounts and sessions
