@@ -1,6 +1,8 @@
 package bootstrap
 
 import (
+	"strings"
+
 	laravel "go.laravel.com"
 	"go.laravel.com/config"
 	"go.laravel.com/db"
@@ -19,9 +21,23 @@ import (
 	"app/services"
 )
 
-// trustedProxies is ActionDispatch::RemoteIp::TRUSTED_PROXIES: the loopback
+// defaultProxies is ActionDispatch::RemoteIp::TRUSTED_PROXIES: the loopback
 // and private ranges whose X-Forwarded-* headers the reference believes.
-var trustedProxies = []string{"127.0.0.0/8", "::1/128", "fc00::/7", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"}
+var defaultProxies = []string{"127.0.0.0/8", "::1/128", "fc00::/7", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"}
+
+// trustedProxies is the list of proxies whose X-Forwarded-* headers are
+// believed: TRUSTED_PROXIES (comma-separated IPs or CIDRs, "*", or "none" to
+// trust nobody), else the reference's default.
+func trustedProxies(env *config.Env) []string {
+	value, set := env.Lookup("TRUSTED_PROXIES")
+	switch {
+	case !set:
+		return defaultProxies
+	case strings.EqualFold(value, "none"):
+		return nil
+	}
+	return env.List("TRUSTED_PROXIES")
+}
 
 // Options returns the application options.
 func Options() laravel.Options {
@@ -34,7 +50,7 @@ func Options() laravel.Options {
 			Health:   "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
-			m.Proxies = trustedProxies
+			m.Proxies = trustedProxies(config.ReadEnv("."))
 			m.Web.Append(inertia.Middleware{
 				Share:     share,
 				ErrorPage: "Error",

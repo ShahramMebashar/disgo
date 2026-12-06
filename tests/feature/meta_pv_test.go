@@ -186,3 +186,42 @@ func TestSrvPVUsesForwardedClientAddress(t *testing.T) {
 		t.Errorf("topic_views rows for the forwarded client = %d, want 1", n)
 	}
 }
+
+// Reference curl GET /srv/pv: 404 text/html (the Rails routing error page;
+// the HTML body arrives with Task 8).
+//
+// parity:model:browser_pageview_event
+func TestSrvPVGetIsNotFound(t *testing.T) {
+	tests.New(t).Get("/srv/pv").AssertStatus(404).AssertHeader("Content-Type", "text/html; charset=utf-8")
+}
+
+// Reference: the tracker reads the body itself; a body that is not JSON (or
+// not an object) is an empty payload, so the answer is still 204.
+//
+// parity:model:browser_pageview_event
+func TestSrvPVToleratesMalformedJSON(t *testing.T) {
+	c := pvClient(t)
+	for _, body := range []string{`{"topic_id":`, `[1,2]`, `null`, ``, `"x"`} {
+		c.PostBody("/srv/pv", "application/json", []byte(body)).AssertStatus(204)
+	}
+	if n := count(t, c, `select count(*) from topic_views`); n != 0 {
+		t.Errorf("topic_views rows = %d, want 0", n)
+	}
+}
+
+// TRUSTED_PROXIES replaces the default loopback/private list; "none" trusts
+// nobody, so forwarded headers are ignored.
+//
+// parity:model:topic_view_item
+func TestSrvPVTrustedProxiesFromEnv(t *testing.T) {
+	for env, want := range map[string]string{"none": "10.0.0.2", "10.0.0.0/8": "203.0.113.9", "192.168.0.0/16": "10.0.0.2"} {
+		t.Run(env, func(t *testing.T) {
+			t.Setenv("TRUSTED_PROXIES", env)
+			c := pvClient(t).WithIP("10.0.0.2").WithHeader("X-Forwarded-For", "203.0.113.9")
+			c.PostBody("/srv/pv", "application/json", []byte(pvBody)).AssertStatus(204)
+			if n := count(t, c, `select count(*) from topic_views where ip_address = '`+want+`'`); n != 1 {
+				t.Errorf("topic_views rows for %s = %d, want 1", want, n)
+			}
+		})
+	}
+}

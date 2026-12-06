@@ -48,6 +48,8 @@ make ci                # vet + lint (both builds), race tests (test.json), -tags
 make cover             # per-package coverage, including tests/feature
 ```
 
+Behind a reverse proxy, `TRUSTED_PROXIES` (comma-separated IPs or CIDRs, `*`, or `none`) lists the proxies whose `X-Forwarded-*` headers are believed for the client IP and scheme. It defaults to the loopback and private ranges, as Rails does; see `.env.example`. It is read from the process environment and the `.env` file in the working directory.
+
 `make ci` needs `oracle-results.json` from `make ci-oracle`; it passes `bench-results.json` to the parity check when present.
 
 Oracle (reference Discourse in Docker, test-only):

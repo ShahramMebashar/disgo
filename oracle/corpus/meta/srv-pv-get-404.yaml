@@ -1,0 +1,13 @@
+# GET on the beacon path is a Rails routing error: 404 text/html. Disgo
+# returns the same status and type; the HTML page arrives with Task 8, so the
+# body is not compared.
+id: srv-pv-get-404
+units: ["model:browser_pageview_event"]
+fixture: basic
+request:
+  method: GET
+  path: /srv/pv
+compare:
+  status: true
+  headers: [Content-Type]
+  body: none

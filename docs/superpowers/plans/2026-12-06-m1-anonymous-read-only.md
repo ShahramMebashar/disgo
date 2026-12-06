@@ -414,7 +414,7 @@ git add -A && git commit -s -m "feat: anonymous Guardian, categories store, /sit
   - 204 on a same-origin request, otherwise 403, as in the reference;
   - with a `topic_id`, records a topic view exactly as `TopicViewItem.add` does.
 - `/letter_avatar_proxy/:version/letter/:letter/:color/:size.png`: proxies the configured external system avatars URL, as the reference does. **Ruling:** behaviour must match, so proxy the same upstream. The privacy and rebrand concern is an ADR-tracked follow-up for M7. Corpus cases compare status and headers only (`body: none`), because the upstream bytes are network-dependent.
-- `/user_avatar/:hostname/:username/:size/:version.png`: falls back to the letter avatar.
+- `/user_avatar/:hostname/:username/:size/:version.png`: renders the blank avatar (`render_blank`) for unknown users, out-of-range sizes or no upload, exactly as the reference does (Ruling: corrected from an earlier "letter fallback" wording).
 
 - [ ] **Step 1: Write a failing Go test per route, each with its `// parity:` markers, plus corpus cases**
 

@@ -7,9 +7,13 @@ package avatars
 import (
 	"context"
 	_ "embed"
+	"io"
 	"net/http"
+	"net/url"
+	"regexp"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"go.laravel.com/httpclient"
 	"go.laravel.com/web"
@@ -36,8 +40,17 @@ const (
 // epoch is Time.new(1990, 01, 01), the Last-Modified of proxied and blank avatars.
 var epoch = time.Date(1990, 1, 1, 0, 0, 0, 0, time.UTC)
 
+var (
+	versionRe = regexp.MustCompile(`^[\w.-]+$`)
+	letterRe  = regexp.MustCompile(`^[A-Za-z0-9_%-]{1,16}$`)
+	colorRe   = regexp.MustCompile(`^[0-9A-Fa-f]{3,8}$`)
+	sizeRe    = regexp.MustCompile(`^[0-9]{1,4}$`)
+)
+
 // ProxyLetter ports UserAvatarsController#show_proxy_letter. The reference
-// caches the download on disk; Disgo relies on the immutable response.
+// fetches whatever the URL names and renders the blank avatar when upstream
+// refuses it; Disgo only asks upstream for well-formed segments, and keeps
+// downloads in a bounded in-process cache instead of the reference's disk one.
 func ProxyLetter(r *web.Request) *web.Response {
 	ctx := r.Context()
 	s, err := request.Settings(ctx)
@@ -47,22 +60,45 @@ func ProxyLetter(r *web.Request) *web.Response {
 	if !strings.HasPrefix(s.String("external_system_avatars_url"), "/letter_avatar_proxy") {
 		return request.Finish(notFound(), s)
 	}
-	size, ok := strings.CutSuffix(r.PathValue("size"), ".png")
-	if !ok {
-		return request.Finish(notFound(), s)
+	version, letter, color := r.PathValue("version"), r.PathValue("letter"), r.PathValue("color")
+	size, isPNG := strings.CutSuffix(r.PathValue("size"), ".png")
+	if strings.Contains(version+letter+color+size, "/") {
+		return request.Finish(notFound(), s) // a routing error: segments never hold a slash
 	}
-	url := Upstream + "/" + r.PathValue("version") + "/letter/" + r.PathValue("letter") + "/" +
-		r.PathValue("color") + "/" + size + ".png"
-	ctx, cancel := context.WithTimeout(ctx, downloadTimeout)
-	defer cancel()
-	res, err := httpclient.Get(ctx, url)
-	if err != nil || !res.Successful() || len(res.Body) > maxFileSize {
+	oneLetter := letterRe.MatchString(letter) || utf8.RuneCountInString(letter) == 1
+	if !isPNG || !versionRe.MatchString(version) || !oneLetter || !colorRe.MatchString(color) || !sizeRe.MatchString(size) {
 		return request.Finish(renderBlank(), s)
 	}
-	out := web.Text(string(res.Body)).
+	path := "/" + url.PathEscape(version) + "/letter/" + url.PathEscape(letter) + "/" + url.PathEscape(color) + "/" + url.PathEscape(size) + ".png"
+	body, ok := proxyCache.get(path, func() ([]byte, bool) { return download(ctx, Upstream+path) })
+	if !ok {
+		return request.Finish(renderBlank(), s)
+	}
+	out := web.Text(string(body)).
 		WithHeader("Content-Type", "image/png").
 		WithHeader("Cache-Control", "max-age=31556952, public, immutable")
 	return request.Finish(image(out, epoch), s)
+}
+
+// download fetches url (FileHelper.download: follows redirects, 10 second
+// read timeout, 1 MB cap). The download outlives the request that started
+// it, because other requests may be waiting for it.
+func download(ctx context.Context, url string) ([]byte, bool) {
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), downloadTimeout)
+	defer cancel()
+	res, err := httpclient.Stream(ctx, http.MethodGet, url)
+	if err != nil || res == nil {
+		return nil, false
+	}
+	defer func() { _ = res.Body.Close() }()
+	if res.StatusCode < 200 || res.StatusCode > 299 {
+		return nil, false
+	}
+	body, err := io.ReadAll(io.LimitReader(res.Body, maxFileSize+1))
+	if err != nil || len(body) > maxFileSize {
+		return nil, false
+	}
+	return body, true
 }
 
 // User ports UserAvatarsController#show for a user whose avatar is not an

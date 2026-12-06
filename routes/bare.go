@@ -31,7 +31,7 @@ func Bare(route *routing.Router, cfg *config.Config) {
 	route.Get("/service-worker.js", static.ServiceWorker)
 	route.Get("/session/csrf", session.CSRF)
 	route.Get("/session/csrf.json", session.CSRF)
-	route.Post("/srv/pv", pageview.Beacon)
+	pageview.Register(route)
 	// The :size and :version segments carry the ".png" the reference routes as a format.
 	route.Get("/letter_avatar_proxy/{version}/letter/{letter}/{color}/{size}", avatars.ProxyLetter)
 	route.Get("/user_avatar/{hostname}/{username}/{size}/{version}", avatars.User)

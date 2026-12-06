@@ -5,6 +5,7 @@
 package pageview
 
 import (
+	"context"
 	"encoding/json"
 	"io"
 	"log/slog"
@@ -13,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
 	"app/compat/request"
@@ -32,27 +34,51 @@ const (
 	maxLanguage      = 255
 )
 
-// Beacon ports RequestTracker#call's beacon branch (request_tracker.rb:335-343)
+// Register adds the beacon routes. The beacon is a standard http.Handler so
+// the framework does not parse its body: Rails reads it itself and answers
+// 204 whatever it holds. GET /srv/pv is a routing error in the reference
+// (404; its HTML page arrives with the layout, M1 Task 8).
+func Register(rt *routing.Router) {
+	rt.Handle("POST /srv/pv", http.HandlerFunc(beacon)).Middleware(stashIP)
+	rt.Get("/srv/pv", func(*web.Request) *web.Response {
+		return web.HTML("").WithStatus(http.StatusNotFound)
+	})
+}
+
+type ipKey struct{}
+
+// stashIP hands the client address the framework worked out (trusted proxies
+// applied) to the standard handler.
+var stashIP = web.MiddlewareFunc(func(r *web.Request, next web.Next) *web.Response {
+	*r.Request = *r.Request.WithContext(context.WithValue(r.Context(), ipKey{}, r.IP()))
+	return next(r)
+})
+
+// beacon ports RequestTracker#call's beacon branch (request_tracker.rb:335-343)
 // and the tracking that follows it. Discourse tracks in a deferred job; Disgo
-// tracks before it returns, and logs what fails.
-func Beacon(r *web.Request) *web.Response {
+// tracks before it answers, and logs what fails.
+func beacon(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	s, err := request.Settings(ctx)
 	if err != nil {
-		return web.Fail(err)
+		slog.ErrorContext(ctx, "loading settings for a page view failed", "error", err)
+		w.WriteHeader(http.StatusInternalServerError)
+		return
 	}
 	if !sameOrigin(r, services.From(ctx).BaseURL) {
-		return web.NoContent().WithStatus(http.StatusForbidden)
+		w.WriteHeader(http.StatusForbidden)
+		return
 	}
-	if err := track(r, s); err != nil {
+	ip, _ := ctx.Value(ipKey{}).(string)
+	if err := track(r, s, ip); err != nil {
 		slog.ErrorContext(ctx, "tracking a page view failed", "error", err)
 	}
-	return web.NoContent()
+	w.WriteHeader(http.StatusNoContent)
 }
 
 // sameOrigin is RequestTracker.same_origin_request?: only the host of Origin,
 // else Referer, is compared with the base URL's host.
-func sameOrigin(r *web.Request, base string) bool {
+func sameOrigin(r *http.Request, base string) bool {
 	origin := r.Header.Get("Origin")
 	if origin == "" {
 		origin = r.Header.Get("Referer")
@@ -72,7 +98,7 @@ type payload struct {
 	embed                    bool
 }
 
-func parsePayload(r *web.Request) payload {
+func parsePayload(r *http.Request) payload {
 	var data map[string]any
 	if body, err := io.ReadAll(io.LimitReader(r.Body, maxBody)); err == nil {
 		_ = json.Unmarshal(body, &data) // not an object: an empty payload
@@ -115,7 +141,7 @@ func rubyToI(s string) int64 {
 
 // track is RequestTracker.log_later for an accepted beacon: the browser
 // page-view event and, for a topic, TopicsController.defer_topic_view.
-func track(r *web.Request, s *settings.Settings) error {
+func track(r *http.Request, s *settings.Settings, ip string) error {
 	ua := r.Header.Get("User-Agent")
 	// tracks_browser_page_view?: anonymous visitors only count when login is
 	// not required, and crawlers never do. Disgo has no ASN data
@@ -125,7 +151,6 @@ func track(r *web.Request, s *settings.Settings) error {
 	}
 	p := parsePayload(r)
 	now := time.Now().UTC()
-	ip := r.IP() // ActionDispatch::RemoteIp: bootstrap trusts the same proxies
 	if err := insertEvent(r, p, ip, ua, now); err != nil {
 		return err
 	}
@@ -139,7 +164,7 @@ func blank(s *string) bool { return s == nil || strings.TrimSpace(*s) == "" }
 
 // insertEvent is BrowserPageviewEvent.create_from_payload!; a payload
 // without url, user agent or session id is discarded.
-func insertEvent(r *web.Request, p payload, ip, ua string, at time.Time) error {
+func insertEvent(r *http.Request, p payload, ip, ua string, at time.Time) error {
 	if blank(p.url) || blank(p.sessionID) || strings.TrimSpace(ua) == "" || ip == "" {
 		return nil
 	}
@@ -166,7 +191,7 @@ func insertEvent(r *web.Request, p payload, ip, ua string, at time.Time) error {
 
 // addTopicView is TopicsController.defer_topic_view: only topics the
 // anonymous visitor can see (and that are not shared drafts) get a view.
-func addTopicView(r *web.Request, s *settings.Settings, id int64, ip string, now time.Time) error {
+func addTopicView(r *http.Request, s *settings.Settings, id int64, ip string, now time.Time) error {
 	ctx := r.Context()
 	topic, sharedDraft, found, err := store.Topic(ctx, id)
 	if err != nil || !found || sharedDraft {
