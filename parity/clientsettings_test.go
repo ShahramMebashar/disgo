@@ -24,26 +24,39 @@ basic:
   secret_thing:
     client: false
 `
-	got, err := ClientSettings([]byte(yml))
+	plugin := "chat:\n  chat_enabled:\n    client: true\n  title:\n    client: true\n"
+	got, err := ClientSettings([]byte(yml), []byte(plugin))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := []string{"title", "top_menu"}; !reflect.DeepEqual(got, want) {
+	if want := []string{"chat_enabled", "title", "top_menu"}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %v want %v", got, want)
 	}
 }
 
-// The M1 site_setting rules are the core client settings of the pinned
-// reference; regenerate them with `go run ./cmd/parity client-settings`.
-func TestM1SiteSettingRulesAreTheClientSettings(t *testing.T) {
-	yml, err := os.ReadFile(filepath.Join("..", "_reference", "discourse", "config", "site_settings.yml"))
-	if os.IsNotExist(err) {
-		t.Skip("no _reference/discourse checkout")
-	}
+func TestSettingsFilesListsCoreThenPlugins(t *testing.T) {
+	got, err := SettingsFiles("testdata/ref")
 	if err != nil {
 		t.Fatal(err)
 	}
-	want, err := ClientSettings(yml)
+	if want := []string{"config/site_settings.yml", "plugins/poll/config/settings.yml"}; !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %v", got)
+	}
+}
+
+// The M1 site_setting rules are the core and bundled-plugin client settings
+// of the pinned reference; regenerate them with
+// `go run ./cmd/parity client-settings`.
+func TestM1SiteSettingRulesAreTheClientSettings(t *testing.T) {
+	ref := filepath.Join("..", "_reference", "discourse")
+	if _, err := os.Stat(filepath.Join(ref, "config", "site_settings.yml")); os.IsNotExist(err) {
+		t.Skip("no _reference/discourse checkout")
+	}
+	ymls, err := ReadSettingsFiles(ref)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want, err := ClientSettings(ymls...)
 	if err != nil {
 		t.Fatal(err)
 	}

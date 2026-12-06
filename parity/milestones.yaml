@@ -158,17 +158,111 @@
     - {kind: serializer, match: 'archetype_serializer'}
     - {kind: serializer, match: 'post_action_type_serializer'}
     - {kind: serializer, match: 'topic_flag_type_serializer'}
-    # Core site settings with `client: true` (serialized to siteSettings). Generated:
+    # Site settings with `client: true` (serialized to siteSettings). Generated:
     # `go run ./cmd/parity client-settings`; parity tests fail when out of date.
-    # Bundled-plugin client settings have no units yet, so they have no rules.
+    # Covers core config/site_settings.yml and every plugins/*/config/settings.yml.
     - {kind: site_setting, match: about_page_extra_groups}
     - {kind: site_setting, match: about_page_extra_groups_initial_members}
     - {kind: site_setting, match: about_page_extra_groups_order}
     - {kind: site_setting, match: about_page_extra_groups_show_description}
+    - {kind: site_setting, match: accept_all_solutions_trust_level}
+    - {kind: site_setting, match: ad_plugin_enable_tracking}
+    - {kind: site_setting, match: ad_plugin_routes_enabled}
+    - {kind: site_setting, match: adbutler_above_site_header_zone_id}
+    - {kind: site_setting, match: adbutler_adserver_hostname}
+    - {kind: site_setting, match: adbutler_display_groups}
+    - {kind: site_setting, match: adbutler_mobile_above_site_header_zone_id}
+    - {kind: site_setting, match: adbutler_mobile_post_bottom_zone_id}
+    - {kind: site_setting, match: adbutler_mobile_topic_above_post_stream_zone_id}
+    - {kind: site_setting, match: adbutler_mobile_topic_above_suggested_zone_id}
+    - {kind: site_setting, match: adbutler_mobile_topic_list_top_zone_id}
+    - {kind: site_setting, match: adbutler_nth_post}
+    - {kind: site_setting, match: adbutler_post_bottom_zone_id}
+    - {kind: site_setting, match: adbutler_publisher_id}
+    - {kind: site_setting, match: adbutler_through_trust_level}
+    - {kind: site_setting, match: adbutler_topic_above_post_stream_zone_id}
+    - {kind: site_setting, match: adbutler_topic_above_suggested_zone_id}
+    - {kind: site_setting, match: adbutler_topic_list_top_zone_id}
     - {kind: site_setting, match: admin_allow_filter_untranslated_text}
     - {kind: site_setting, match: admin_quick_start_topic_id}
+    - {kind: site_setting, match: adsense_above_site_header_ad_sizes}
+    - {kind: site_setting, match: adsense_above_site_header_code}
+    - {kind: site_setting, match: adsense_mobile_above_site_header_ad_size}
+    - {kind: site_setting, match: adsense_mobile_above_site_header_code}
+    - {kind: site_setting, match: adsense_mobile_post_bottom_ad_size}
+    - {kind: site_setting, match: adsense_mobile_post_bottom_code}
+    - {kind: site_setting, match: adsense_mobile_topic_above_post_stream_ad_size}
+    - {kind: site_setting, match: adsense_mobile_topic_above_post_stream_code}
+    - {kind: site_setting, match: adsense_mobile_topic_above_suggested_ad_size}
+    - {kind: site_setting, match: adsense_mobile_topic_above_suggested_code}
+    - {kind: site_setting, match: adsense_mobile_topic_list_top_ad_size}
+    - {kind: site_setting, match: adsense_mobile_topic_list_top_code}
+    - {kind: site_setting, match: adsense_nth_post_code}
+    - {kind: site_setting, match: adsense_post_bottom_ad_sizes}
+    - {kind: site_setting, match: adsense_post_bottom_code}
+    - {kind: site_setting, match: adsense_publisher_code}
+    - {kind: site_setting, match: adsense_through_trust_level}
+    - {kind: site_setting, match: adsense_topic_above_post_stream_ad_sizes}
+    - {kind: site_setting, match: adsense_topic_above_post_stream_code}
+    - {kind: site_setting, match: adsense_topic_above_suggested_ad_sizes}
+    - {kind: site_setting, match: adsense_topic_above_suggested_code}
+    - {kind: site_setting, match: adsense_topic_list_top_ad_sizes}
+    - {kind: site_setting, match: adsense_topic_list_top_code}
+    - {kind: site_setting, match: affiliate_amazon_ca}
+    - {kind: site_setting, match: affiliate_amazon_cn}
+    - {kind: site_setting, match: affiliate_amazon_co_jp}
+    - {kind: site_setting, match: affiliate_amazon_co_uk}
+    - {kind: site_setting, match: affiliate_amazon_com}
+    - {kind: site_setting, match: affiliate_amazon_com_au}
+    - {kind: site_setting, match: affiliate_amazon_com_br}
+    - {kind: site_setting, match: affiliate_amazon_com_mx}
+    - {kind: site_setting, match: affiliate_amazon_de}
+    - {kind: site_setting, match: affiliate_amazon_es}
+    - {kind: site_setting, match: affiliate_amazon_eu}
+    - {kind: site_setting, match: affiliate_amazon_fr}
+    - {kind: site_setting, match: affiliate_amazon_in}
+    - {kind: site_setting, match: affiliate_amazon_it}
+    - {kind: site_setting, match: affiliate_amazon_nl}
+    - {kind: site_setting, match: affiliate_enabled}
+    - {kind: site_setting, match: affiliate_ldlc_com}
+    - {kind: site_setting, match: ai_admin_dashboard_enabled}
+    - {kind: site_setting, match: ai_artifact_security}
+    - {kind: site_setting, match: ai_ask_ai_agent}
+    - {kind: site_setting, match: ai_ask_ai_enabled}
+    - {kind: site_setting, match: ai_ask_ai_follow_up_agent}
+    - {kind: site_setting, match: ai_ask_ai_related_count}
+    - {kind: site_setting, match: ai_ask_ai_search_intent_decision_model}
+    - {kind: site_setting, match: ai_ask_ai_summary_detail}
+    - {kind: site_setting, match: ai_bot_add_to_community_section}
+    - {kind: site_setting, match: ai_bot_add_to_header}
+    - {kind: site_setting, match: ai_bot_enable_chat_warning}
+    - {kind: site_setting, match: ai_bot_enable_docked_composer}
+    - {kind: site_setting, match: ai_bot_enabled}
+    - {kind: site_setting, match: ai_bot_enabled_llms}
+    - {kind: site_setting, match: ai_bot_show_model_name}
+    - {kind: site_setting, match: ai_discord_search_enabled}
+    - {kind: site_setting, match: ai_discover_agent}
+    - {kind: site_setting, match: ai_discover_enabled}
+    - {kind: site_setting, match: ai_dsa_classification_decision_model}
+    - {kind: site_setting, match: ai_embeddings_enabled}
+    - {kind: site_setting, match: ai_embeddings_semantic_quick_search_enabled}
+    - {kind: site_setting, match: ai_embeddings_semantic_related_topics_enabled}
+    - {kind: site_setting, match: ai_embeddings_semantic_search_enabled}
+    - {kind: site_setting, match: ai_helper_allowed_in_pm}
+    - {kind: site_setting, match: ai_helper_enabled}
+    - {kind: site_setting, match: ai_helper_enabled_features}
+    - {kind: site_setting, match: ai_llm_temperature_top_p_enabled}
+    - {kind: site_setting, match: ai_post_image_captions_enabled}
+    - {kind: site_setting, match: ai_reviewable_action_suggestions_enabled}
+    - {kind: site_setting, match: ai_sentiment_emotion_enabled}
+    - {kind: site_setting, match: ai_sentiment_enabled}
+    - {kind: site_setting, match: ai_summarization_enabled}
+    - {kind: site_setting, match: ai_summary_gists_enabled}
+    - {kind: site_setting, match: ai_translation_enabled}
     - {kind: site_setting, match: alert_admins_if_errors_per_hour}
     - {kind: site_setting, match: alert_admins_if_errors_per_minute}
+    - {kind: site_setting, match: all_day_event_end_time}
+    - {kind: site_setting, match: all_day_event_start_time}
     - {kind: site_setting, match: allow_all_users_to_flag_illegal_content}
     - {kind: site_setting, match: allow_anonymous_mode}
     - {kind: site_setting, match: allow_bulk_invite}
@@ -178,6 +272,7 @@
     - {kind: site_setting, match: allow_new_registrations}
     - {kind: site_setting, match: allow_passkeys_for_2fa}
     - {kind: site_setting, match: allow_profile_backgrounds}
+    - {kind: site_setting, match: allow_solved_on_all_topics}
     - {kind: site_setting, match: allow_staff_to_upload_any_file_in_pm}
     - {kind: site_setting, match: allow_uncategorized_topics}
     - {kind: site_setting, match: allow_username_in_share_links}
@@ -185,8 +280,46 @@
     - {kind: site_setting, match: allowed_href_schemes}
     - {kind: site_setting, match: allowed_iframes}
     - {kind: site_setting, match: allowed_user_locales}
+    - {kind: site_setting, match: amazon_above_site_header_ad_height_code}
+    - {kind: site_setting, match: amazon_above_site_header_ad_width_code}
+    - {kind: site_setting, match: amazon_above_site_header_src_code}
+    - {kind: site_setting, match: amazon_display_groups}
+    - {kind: site_setting, match: amazon_mobile_above_site_header_ad_height_code}
+    - {kind: site_setting, match: amazon_mobile_above_site_header_ad_width_code}
+    - {kind: site_setting, match: amazon_mobile_above_site_header_src_code}
+    - {kind: site_setting, match: amazon_mobile_post_bottom_ad_height_code}
+    - {kind: site_setting, match: amazon_mobile_post_bottom_ad_width_code}
+    - {kind: site_setting, match: amazon_mobile_post_bottom_src_code}
+    - {kind: site_setting, match: amazon_mobile_topic_above_post_stream_ad_height_code}
+    - {kind: site_setting, match: amazon_mobile_topic_above_post_stream_ad_width_code}
+    - {kind: site_setting, match: amazon_mobile_topic_above_post_stream_src_code}
+    - {kind: site_setting, match: amazon_mobile_topic_above_suggested_ad_height_code}
+    - {kind: site_setting, match: amazon_mobile_topic_above_suggested_ad_width_code}
+    - {kind: site_setting, match: amazon_mobile_topic_above_suggested_src_code}
+    - {kind: site_setting, match: amazon_mobile_topic_list_top_ad_height_code}
+    - {kind: site_setting, match: amazon_mobile_topic_list_top_ad_width_code}
+    - {kind: site_setting, match: amazon_mobile_topic_list_top_src_code}
+    - {kind: site_setting, match: amazon_nth_post_code}
+    - {kind: site_setting, match: amazon_post_bottom_ad_height_code}
+    - {kind: site_setting, match: amazon_post_bottom_ad_width_code}
+    - {kind: site_setting, match: amazon_post_bottom_src_code}
+    - {kind: site_setting, match: amazon_through_trust_level}
+    - {kind: site_setting, match: amazon_topic_above_post_stream_ad_height_code}
+    - {kind: site_setting, match: amazon_topic_above_post_stream_ad_width_code}
+    - {kind: site_setting, match: amazon_topic_above_post_stream_src_code}
+    - {kind: site_setting, match: amazon_topic_above_suggested_ad_height_code}
+    - {kind: site_setting, match: amazon_topic_above_suggested_ad_width_code}
+    - {kind: site_setting, match: amazon_topic_above_suggested_src_code}
+    - {kind: site_setting, match: amazon_topic_list_top_ad_height_code}
+    - {kind: site_setting, match: amazon_topic_list_top_ad_width_code}
+    - {kind: site_setting, match: amazon_topic_list_top_src_code}
     - {kind: site_setting, match: anon_polling_interval}
     - {kind: site_setting, match: apple_touch_icon}
+    - {kind: site_setting, match: assign_allowed_on_groups}
+    - {kind: site_setting, match: assign_enabled}
+    - {kind: site_setting, match: assign_statuses}
+    - {kind: site_setting, match: assigns_public}
+    - {kind: site_setting, match: assigns_user_url_path}
     - {kind: site_setting, match: auth_immediately}
     - {kind: site_setting, match: auth_overrides_email}
     - {kind: site_setting, match: auth_skip_create_confirm}
@@ -198,12 +331,56 @@
     - {kind: site_setting, match: background_polling_interval}
     - {kind: site_setting, match: backup_location}
     - {kind: site_setting, match: base_font}
+    - {kind: site_setting, match: blog_custom_domains_enabled}
+    - {kind: site_setting, match: blog_custom_themes_enabled}
+    - {kind: site_setting, match: blog_drafts_category}
+    - {kind: site_setting, match: blog_enabled}
     - {kind: site_setting, match: blur_tl0_flagged_posts_media}
+    - {kind: site_setting, match: boards_enabled}
+    - {kind: site_setting, match: boards_manage_board_allowed_groups}
     - {kind: site_setting, match: bounce_score_threshold}
     - {kind: site_setting, match: browser_pageview_max_engaged_seconds}
     - {kind: site_setting, match: cache_control_bfcache_compatibility}
+    - {kind: site_setting, match: cakeday_birthday_emoji}
+    - {kind: site_setting, match: cakeday_birthday_enabled}
+    - {kind: site_setting, match: cakeday_emoji}
+    - {kind: site_setting, match: cakeday_enabled}
+    - {kind: site_setting, match: calendar_categories}
+    - {kind: site_setting, match: calendar_categories_outlet}
+    - {kind: site_setting, match: calendar_event_display}
+    - {kind: site_setting, match: calendar_first_day_of_week}
+    - {kind: site_setting, match: calendar_upcoming_events_default_category}
+    - {kind: site_setting, match: calendar_upcoming_events_default_view}
     - {kind: site_setting, match: can_permanently_delete}
+    - {kind: site_setting, match: carbonads_above_post_stream_enabled}
+    - {kind: site_setting, match: carbonads_above_site_header_enabled}
+    - {kind: site_setting, match: carbonads_display_groups}
+    - {kind: site_setting, match: carbonads_placement}
+    - {kind: site_setting, match: carbonads_serve_id}
+    - {kind: site_setting, match: carbonads_through_trust_level}
+    - {kind: site_setting, match: carbonads_topic_list_top_enabled}
     - {kind: site_setting, match: category_colors}
+    - {kind: site_setting, match: chat_allow_archiving_channels}
+    - {kind: site_setting, match: chat_allow_uploads}
+    - {kind: site_setting, match: chat_allowed_groups}
+    - {kind: site_setting, match: chat_channel_retention_days}
+    - {kind: site_setting, match: chat_dm_retention_days}
+    - {kind: site_setting, match: chat_editing_grace_period}
+    - {kind: site_setting, match: chat_editing_grace_period_max_diff_high_trust}
+    - {kind: site_setting, match: chat_editing_grace_period_max_diff_low_trust}
+    - {kind: site_setting, match: chat_enabled}
+    - {kind: site_setting, match: chat_max_direct_message_users}
+    - {kind: site_setting, match: chat_maximum_message_length}
+    - {kind: site_setting, match: chat_minimum_message_length}
+    - {kind: site_setting, match: chat_pinned_messages}
+    - {kind: site_setting, match: chat_preferred_index}
+    - {kind: site_setting, match: chat_search_enabled}
+    - {kind: site_setting, match: chat_separate_sidebar_mode}
+    - {kind: site_setting, match: chat_show_copy_button_on_codeblocks}
+    - {kind: site_setting, match: chat_thread_improvements}
+    - {kind: site_setting, match: chat_threads_enabled}
+    - {kind: site_setting, match: checklist_enabled}
+    - {kind: site_setting, match: close_to_working_day_hours_extension}
     - {kind: site_setting, match: code_formatting_style}
     - {kind: site_setting, match: cold_age_days_high}
     - {kind: site_setting, match: cold_age_days_low}
@@ -226,8 +403,11 @@
     - {kind: site_setting, match: content_localization_language_switcher}
     - {kind: site_setting, match: content_localization_max_locales}
     - {kind: site_setting, match: content_localization_supported_locales}
+    - {kind: site_setting, match: create_policy_allowed_groups}
     - {kind: site_setting, match: custom_flags_limit}
     - {kind: site_setting, match: dashboard_improvements}
+    - {kind: site_setting, match: data_explorer_ai_queries_enabled}
+    - {kind: site_setting, match: data_explorer_enabled}
     - {kind: site_setting, match: default_avatars}
     - {kind: site_setting, match: default_code_lang}
     - {kind: site_setting, match: default_composer_category}
@@ -245,14 +425,101 @@
     - {kind: site_setting, match: delete_removed_posts_after}
     - {kind: site_setting, match: delete_user_max_post_age}
     - {kind: site_setting, match: desktop_category_page_style}
+    - {kind: site_setting, match: details_enabled}
+    - {kind: site_setting, match: dfp_above_site_header_ad_sizes}
+    - {kind: site_setting, match: dfp_above_site_header_code}
+    - {kind: site_setting, match: dfp_mobile_above_site_header_ad_sizes}
+    - {kind: site_setting, match: dfp_mobile_above_site_header_code}
+    - {kind: site_setting, match: dfp_mobile_post_bottom_ad_sizes}
+    - {kind: site_setting, match: dfp_mobile_post_bottom_code}
+    - {kind: site_setting, match: dfp_mobile_topic_above_post_stream_ad_sizes}
+    - {kind: site_setting, match: dfp_mobile_topic_above_post_stream_code}
+    - {kind: site_setting, match: dfp_mobile_topic_above_suggested_ad_sizes}
+    - {kind: site_setting, match: dfp_mobile_topic_above_suggested_code}
+    - {kind: site_setting, match: dfp_mobile_topic_list_top_ad_sizes}
+    - {kind: site_setting, match: dfp_mobile_topic_list_top_code}
+    - {kind: site_setting, match: dfp_nth_post_code}
+    - {kind: site_setting, match: dfp_post_bottom_ad_sizes}
+    - {kind: site_setting, match: dfp_post_bottom_code}
+    - {kind: site_setting, match: dfp_publisher_id}
+    - {kind: site_setting, match: dfp_publisher_id_mobile}
+    - {kind: site_setting, match: dfp_target_above_site_header_key_code}
+    - {kind: site_setting, match: dfp_target_above_site_header_value_code}
+    - {kind: site_setting, match: dfp_target_post_bottom_key_code}
+    - {kind: site_setting, match: dfp_target_post_bottom_value_code}
+    - {kind: site_setting, match: dfp_target_topic_above_post_stream_key_code}
+    - {kind: site_setting, match: dfp_target_topic_above_post_stream_value_code}
+    - {kind: site_setting, match: dfp_target_topic_above_suggested_key_code}
+    - {kind: site_setting, match: dfp_target_topic_above_suggested_value_code}
+    - {kind: site_setting, match: dfp_target_topic_list_top_key_code}
+    - {kind: site_setting, match: dfp_target_topic_list_top_value_code}
+    - {kind: site_setting, match: dfp_through_trust_level}
+    - {kind: site_setting, match: dfp_topic_above_post_stream_ad_sizes}
+    - {kind: site_setting, match: dfp_topic_above_post_stream_code}
+    - {kind: site_setting, match: dfp_topic_above_suggested_ad_sizes}
+    - {kind: site_setting, match: dfp_topic_above_suggested_code}
+    - {kind: site_setting, match: dfp_topic_list_top_ad_sizes}
+    - {kind: site_setting, match: dfp_topic_list_top_code}
     - {kind: site_setting, match: digest_logo}
     - {kind: site_setting, match: disable_digest_emails}
     - {kind: site_setting, match: disable_emails}
     - {kind: site_setting, match: disable_mailing_list_mode}
+    - {kind: site_setting, match: disable_resorting_on_categories_enabled}
+    - {kind: site_setting, match: discourse_adplugin_enabled}
+    - {kind: site_setting, match: discourse_ai_enabled}
+    - {kind: site_setting, match: discourse_automation_enabled}
+    - {kind: site_setting, match: discourse_captcha_enabled}
+    - {kind: site_setting, match: discourse_captcha_provider}
     - {kind: site_setting, match: discourse_connect_overrides_avatar}
+    - {kind: site_setting, match: discourse_events_enabled}
+    - {kind: site_setting, match: discourse_gamification_enabled}
+    - {kind: site_setting, match: discourse_graphviz_enabled}
+    - {kind: site_setting, match: discourse_local_dates_default_formats}
+    - {kind: site_setting, match: discourse_local_dates_default_timezones}
+    - {kind: site_setting, match: discourse_local_dates_email_format}
+    - {kind: site_setting, match: discourse_local_dates_email_timezone}
+    - {kind: site_setting, match: discourse_local_dates_enabled}
+    - {kind: site_setting, match: discourse_math_enable_accessibility}
+    - {kind: site_setting, match: discourse_math_enable_asciimath}
+    - {kind: site_setting, match: discourse_math_enable_latex_delimiters}
+    - {kind: site_setting, match: discourse_math_enable_menu}
+    - {kind: site_setting, match: discourse_math_enabled}
+    - {kind: site_setting, match: discourse_math_mathjax_output}
+    - {kind: site_setting, match: discourse_math_provider}
+    - {kind: site_setting, match: discourse_math_zoom_on_click}
+    - {kind: site_setting, match: discourse_narrative_bot_enabled}
+    - {kind: site_setting, match: discourse_post_event_allowed_custom_fields}
+    - {kind: site_setting, match: discourse_post_event_allowed_on_groups}
+    - {kind: site_setting, match: discourse_post_event_enabled}
+    - {kind: site_setting, match: discourse_reactions_allow_any_emoji}
+    - {kind: site_setting, match: discourse_reactions_desaturated_reaction_panel}
+    - {kind: site_setting, match: discourse_reactions_enabled}
+    - {kind: site_setting, match: discourse_reactions_enabled_reactions}
+    - {kind: site_setting, match: discourse_reactions_like_icon}
+    - {kind: site_setting, match: discourse_reactions_reaction_for_like}
+    - {kind: site_setting, match: discourse_rewind_enabled}
+    - {kind: site_setting, match: discourse_subscriptions_campaign_amount_raised}
+    - {kind: site_setting, match: discourse_subscriptions_campaign_banner_bg_image}
+    - {kind: site_setting, match: discourse_subscriptions_campaign_banner_location}
+    - {kind: site_setting, match: discourse_subscriptions_campaign_banner_shadow_color}
+    - {kind: site_setting, match: discourse_subscriptions_campaign_enabled}
+    - {kind: site_setting, match: discourse_subscriptions_campaign_goal}
+    - {kind: site_setting, match: discourse_subscriptions_campaign_product}
+    - {kind: site_setting, match: discourse_subscriptions_campaign_show_contributors}
+    - {kind: site_setting, match: discourse_subscriptions_campaign_subscribers}
+    - {kind: site_setting, match: discourse_subscriptions_campaign_type}
+    - {kind: site_setting, match: discourse_subscriptions_currency}
+    - {kind: site_setting, match: discourse_subscriptions_extra_nav_subscribe}
+    - {kind: site_setting, match: discourse_subscriptions_pricing_table_enabled}
+    - {kind: site_setting, match: discourse_subscriptions_pricing_table_id}
+    - {kind: site_setting, match: discourse_subscriptions_public_key}
+    - {kind: site_setting, match: discourse_templates_enabled}
+    - {kind: site_setting, match: discourse_workflows_ai_authoring_enabled}
     - {kind: site_setting, match: display_eu_visitor_stats}
+    - {kind: site_setting, match: display_footnotes_inline}
     - {kind: site_setting, match: display_local_time_in_user_card}
     - {kind: site_setting, match: display_name_on_posts}
+    - {kind: site_setting, match: display_post_event_date_on_topic_title}
     - {kind: site_setting, match: dsa_reporting_enabled}
     - {kind: site_setting, match: edit_history_visible_to_public}
     - {kind: site_setting, match: email_address_to_report_illegal_content}
@@ -265,7 +532,10 @@
     - {kind: site_setting, match: emoji_deny_list}
     - {kind: site_setting, match: emoji_picker_pinned_groups}
     - {kind: site_setting, match: emoji_set}
+    - {kind: site_setting, match: enable_ai_bot_starred_conversations}
+    - {kind: site_setting, match: enable_ai_combined_search}
     - {kind: site_setting, match: enable_ai_content_labelling_in_composer}
+    - {kind: site_setting, match: enable_assign_status}
     - {kind: site_setting, match: enable_auto_grid_images}
     - {kind: site_setting, match: enable_backups}
     - {kind: site_setting, match: enable_badge_sql}
@@ -278,8 +548,11 @@
     - {kind: site_setting, match: enable_desktop_push_notifications}
     - {kind: site_setting, match: enable_direct_s3_uploads}
     - {kind: site_setting, match: enable_discourse_connect}
+    - {kind: site_setting, match: enable_discourse_reactions_by_default}
+    - {kind: site_setting, match: enable_discourse_workflows}
     - {kind: site_setting, match: enable_emoji}
     - {kind: site_setting, match: enable_emoji_shortcuts}
+    - {kind: site_setting, match: enable_events_category_type_setup}
     - {kind: site_setting, match: enable_fast_edit}
     - {kind: site_setting, match: enable_filtered_replies_view}
     - {kind: site_setting, match: enable_form_templates}
@@ -287,6 +560,8 @@
     - {kind: site_setting, match: enable_gifs}
     - {kind: site_setting, match: enable_group_directory}
     - {kind: site_setting, match: enable_horizon_high_context_topic_cards}
+    - {kind: site_setting, match: enable_ideas_category_type_setup}
+    - {kind: site_setting, match: enable_improved_event_reminders}
     - {kind: site_setting, match: enable_inline_emoji_translation}
     - {kind: site_setting, match: enable_invite_modal_with_roles}
     - {kind: site_setting, match: enable_local_logins}
@@ -294,6 +569,7 @@
     - {kind: site_setting, match: enable_local_logins_via_email}
     - {kind: site_setting, match: enable_main_outlet_grid_layout_change}
     - {kind: site_setting, match: enable_markdown_endpoints}
+    - {kind: site_setting, match: enable_markdown_footnotes}
     - {kind: site_setting, match: enable_markdown_linkify}
     - {kind: site_setting, match: enable_markdown_typographer}
     - {kind: site_setting, match: enable_max_tags_per_email_subject}
@@ -302,10 +578,12 @@
     - {kind: site_setting, match: enable_new_checkbox_style}
     - {kind: site_setting, match: enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons}
     - {kind: site_setting, match: enable_new_defaults_for_trust_level_3_requirements}
+    - {kind: site_setting, match: enable_new_post_reply_count_position}
     - {kind: site_setting, match: enable_new_reordering_controls}
     - {kind: site_setting, match: enable_offline_indicator}
     - {kind: site_setting, match: enable_passkeys}
     - {kind: site_setting, match: enable_powered_by_discourse}
+    - {kind: site_setting, match: enable_public_channels}
     - {kind: site_setting, match: enable_random_usernames}
     - {kind: site_setting, match: enable_rich_text_paste}
     - {kind: site_setting, match: enable_s3_uploads}
@@ -315,6 +593,9 @@
     - {kind: site_setting, match: enable_simplified_category_creation}
     - {kind: site_setting, match: enable_site_owner_onboarding}
     - {kind: site_setting, match: enable_smtp}
+    - {kind: site_setting, match: enable_solved_shared_issues}
+    - {kind: site_setting, match: enable_solved_tags}
+    - {kind: site_setting, match: enable_support_category_type_setup}
     - {kind: site_setting, match: enable_unified_new}
     - {kind: site_setting, match: enable_upload_debug_mode}
     - {kind: site_setting, match: enable_user_directory}
@@ -324,6 +605,8 @@
     - {kind: site_setting, match: enable_welcome_banner}
     - {kind: site_setting, match: enforce_second_factor}
     - {kind: site_setting, match: enforce_second_factor_on_external_auth}
+    - {kind: site_setting, match: event_participation_buttons}
+    - {kind: site_setting, match: events_calendar_categories}
     - {kind: site_setting, match: exclude_rel_nofollow_domains}
     - {kind: site_setting, match: external_emoji_url}
     - {kind: site_setting, match: external_system_avatars_enabled}
@@ -347,6 +630,7 @@
     - {kind: site_setting, match: gravatar_login_url}
     - {kind: site_setting, match: gravatar_name}
     - {kind: site_setting, match: gtm_container_id}
+    - {kind: site_setting, match: hcaptcha_site_key}
     - {kind: site_setting, match: header_dropdown_category_count}
     - {kind: site_setting, match: heading_font}
     - {kind: site_setting, match: here_mention}
@@ -360,6 +644,12 @@
     - {kind: site_setting, match: history_hours_high}
     - {kind: site_setting, match: history_hours_low}
     - {kind: site_setting, match: history_hours_medium}
+    - {kind: site_setting, match: holiday_calendar_topic_id}
+    - {kind: site_setting, match: holiday_status_emoji}
+    - {kind: site_setting, match: house_ads_after_nth_post}
+    - {kind: site_setting, match: house_ads_after_nth_root}
+    - {kind: site_setting, match: house_ads_after_nth_topic}
+    - {kind: site_setting, match: house_ads_frequency}
     - {kind: site_setting, match: ignored_users_count_message_threshold}
     - {kind: site_setting, match: ignored_users_message_gap_days}
     - {kind: site_setting, match: image_quality}
@@ -378,6 +668,31 @@
     - {kind: site_setting, match: klipy_locale}
     - {kind: site_setting, match: klipy_max_results_limit}
     - {kind: site_setting, match: large_icon}
+    - {kind: site_setting, match: lazy_tiktok_enabled}
+    - {kind: site_setting, match: lazy_videos_enabled}
+    - {kind: site_setting, match: lazy_vimeo_enabled}
+    - {kind: site_setting, match: lazy_youtube_enabled}
+    - {kind: site_setting, match: live_afk_auto_mute_threshold_minutes}
+    - {kind: site_setting, match: live_afk_disconnect_threshold_minutes}
+    - {kind: site_setting, match: live_auto_status_enabled}
+    - {kind: site_setting, match: live_chat_enabled}
+    - {kind: site_setting, match: live_enabled}
+    - {kind: site_setting, match: live_file_transfer_max_size_mb}
+    - {kind: site_setting, match: live_idle_threshold_minutes}
+    - {kind: site_setting, match: live_livekit_recording_enabled}
+    - {kind: site_setting, match: live_max_camera_quality}
+    - {kind: site_setting, match: live_max_screen_share_quality}
+    - {kind: site_setting, match: live_max_voice_quality}
+    - {kind: site_setting, match: live_mesh_privacy_warning_enabled}
+    - {kind: site_setting, match: live_stt_model_base_url}
+    - {kind: site_setting, match: live_subtitles_enabled}
+    - {kind: site_setting, match: live_verbose_logging}
+    - {kind: site_setting, match: live_video_background_blur_enabled}
+    - {kind: site_setting, match: live_video_max_publishers}
+    - {kind: site_setting, match: livestream_allowed_hosts}
+    - {kind: site_setting, match: livestream_embeddable_chat_allowed_paths}
+    - {kind: site_setting, match: livestream_enable_modal_chat_on_mobile}
+    - {kind: site_setting, match: livestream_zoom_enabled}
     - {kind: site_setting, match: log_search_queries}
     - {kind: site_setting, match: login_required}
     - {kind: site_setting, match: logo}
@@ -388,15 +703,20 @@
     - {kind: site_setting, match: long_polling_base_url}
     - {kind: site_setting, match: manifest_icon}
     - {kind: site_setting, match: manifest_screenshots}
+    - {kind: site_setting, match: map_events_title}
+    - {kind: site_setting, match: map_events_to_color}
     - {kind: site_setting, match: markdown_linkify_tlds}
     - {kind: site_setting, match: markdown_typographer_quotation_marks}
     - {kind: site_setting, match: max_allowed_secondary_emails}
+    - {kind: site_setting, match: max_assigned_topics}
     - {kind: site_setting, match: max_attachment_size_kb}
     - {kind: site_setting, match: max_category_nesting}
+    - {kind: site_setting, match: max_chat_auto_joined_users}
     - {kind: site_setting, match: max_favorite_badges}
     - {kind: site_setting, match: max_image_height}
     - {kind: site_setting, match: max_image_size_kb}
     - {kind: site_setting, match: max_image_width}
+    - {kind: site_setting, match: max_mentions_per_chat_message}
     - {kind: site_setting, match: max_new_topics}
     - {kind: site_setting, match: max_oneboxes_per_post}
     - {kind: site_setting, match: max_post_length}
@@ -412,6 +732,7 @@
     - {kind: site_setting, match: max_users_notified_per_group_mention}
     - {kind: site_setting, match: maximum_backups}
     - {kind: site_setting, match: mcp_server_enabled}
+    - {kind: site_setting, match: microsoft_auth_enabled}
     - {kind: site_setting, match: min_admin_password_length}
     - {kind: site_setting, match: min_first_post_length}
     - {kind: site_setting, match: min_password_length}
@@ -447,13 +768,41 @@
     - {kind: site_setting, match: nested_replies_max_depth}
     - {kind: site_setting, match: newuser_max_attachments}
     - {kind: site_setting, match: newuser_max_embedded_media}
+    - {kind: site_setting, match: no_ads_for_categories}
+    - {kind: site_setting, match: no_ads_for_personal_messages}
+    - {kind: site_setting, match: no_ads_for_restricted_categories}
+    - {kind: site_setting, match: no_ads_for_tags}
+    - {kind: site_setting, match: oauth2_button_title}
+    - {kind: site_setting, match: oauth2_enabled}
     - {kind: site_setting, match: old_post_notice_days}
     - {kind: site_setting, match: opengraph_image}
     - {kind: site_setting, match: page_loading_indicator}
+    - {kind: site_setting, match: patreon_donation_prompt_campaign_url}
+    - {kind: site_setting, match: patreon_donation_prompt_enabled}
+    - {kind: site_setting, match: patreon_donation_prompt_show_after_topics}
+    - {kind: site_setting, match: patreon_enabled}
+    - {kind: site_setting, match: patreon_login_enabled}
     - {kind: site_setting, match: penalty_include_post_message}
+    - {kind: site_setting, match: pending_assign_reminder_threshold}
+    - {kind: site_setting, match: policy_enabled}
+    - {kind: site_setting, match: policy_restrict_to_staff_posts}
+    - {kind: site_setting, match: poll_default_public}
+    - {kind: site_setting, match: poll_enabled}
+    - {kind: site_setting, match: poll_export_data_explorer_query_id}
+    - {kind: site_setting, match: poll_export_ranked_choice_data_explorer_query_id}
+    - {kind: site_setting, match: poll_groupable_user_fields}
+    - {kind: site_setting, match: poll_maximum_options}
+    - {kind: site_setting, match: poll_minimum_trust_level_to_create}
     - {kind: site_setting, match: polling_interval}
     - {kind: site_setting, match: post_menu}
     - {kind: site_setting, match: post_menu_hidden_items}
+    - {kind: site_setting, match: post_voting_comment_enabled}
+    - {kind: site_setting, match: post_voting_comment_limit_per_post}
+    - {kind: site_setting, match: post_voting_comment_max_raw_length}
+    - {kind: site_setting, match: post_voting_enable_likes_on_answers}
+    - {kind: site_setting, match: post_voting_enabled}
+    - {kind: site_setting, match: presence_enabled}
+    - {kind: site_setting, match: presence_max_users_shown}
     - {kind: site_setting, match: prevent_anons_from_downloading_files}
     - {kind: site_setting, match: prevent_uploads_only_posts}
     - {kind: site_setting, match: prioritize_full_name_in_ux}
@@ -462,7 +811,10 @@
     - {kind: site_setting, match: privacy_policy_url}
     - {kind: site_setting, match: push_notifications_prompt}
     - {kind: site_setting, match: read_time_word_count}
+    - {kind: site_setting, match: recaptcha_v2_site_key}
+    - {kind: site_setting, match: recaptcha_v3_site_key}
     - {kind: site_setting, match: relative_date_duration}
+    - {kind: site_setting, match: remind_assigns_frequency}
     - {kind: site_setting, match: remove_and_replace_uncategorized}
     - {kind: site_setting, match: remove_muted_tags_from_latest}
     - {kind: site_setting, match: remove_older_backups}
@@ -491,6 +843,7 @@
     - {kind: site_setting, match: show_bottom_topic_map}
     - {kind: site_setting, match: show_category_definitions_in_topic_lists}
     - {kind: site_setting, match: show_copy_button_on_codeblocks}
+    - {kind: site_setting, match: show_filter_by_solved_status}
     - {kind: site_setting, match: show_pinned_excerpt_desktop}
     - {kind: site_setting, match: show_pinned_excerpt_mobile}
     - {kind: site_setting, match: show_preview_for_form_templates}
@@ -501,12 +854,20 @@
     - {kind: site_setting, match: show_time_gap_days}
     - {kind: site_setting, match: show_topic_map_in_topics_without_replies}
     - {kind: site_setting, match: show_user_menu_avatars}
+    - {kind: site_setting, match: show_who_marked_solved}
+    - {kind: site_setting, match: sidebar_show_upcoming_events}
     - {kind: site_setting, match: sidebar_user_navigation}
     - {kind: site_setting, match: simple_email_subject}
     - {kind: site_setting, match: simultaneous_uploads}
     - {kind: site_setting, match: site_archived}
     - {kind: site_setting, match: site_setting_verbose_client_logging}
     - {kind: site_setting, match: slug_generation_method}
+    - {kind: site_setting, match: solved_allow_multiple_solutions}
+    - {kind: site_setting, match: solved_enabled}
+    - {kind: site_setting, match: solved_quote_length}
+    - {kind: site_setting, match: sort_categories_by_event_start_date_enabled}
+    - {kind: site_setting, match: split_grouped_events_by_timezone_threshold}
+    - {kind: site_setting, match: spoiler_enabled}
     - {kind: site_setting, match: staff_category_id}
     - {kind: site_setting, match: suggest_weekends_in_date_pickers}
     - {kind: site_setting, match: suggested_topics}
@@ -535,6 +896,10 @@
     - {kind: site_setting, match: topic_views_heat_high}
     - {kind: site_setting, match: topic_views_heat_low}
     - {kind: site_setting, match: topic_views_heat_medium}
+    - {kind: site_setting, match: topic_voting_enable_vote_limits}
+    - {kind: site_setting, match: topic_voting_enabled}
+    - {kind: site_setting, match: topic_voting_show_votes_on_profile}
+    - {kind: site_setting, match: topic_voting_show_who_voted}
     - {kind: site_setting, match: tos_url}
     - {kind: site_setting, match: traditional_markdown_linebreaks}
     - {kind: site_setting, match: unicode_usernames}
@@ -542,7 +907,10 @@
     - {kind: site_setting, match: update_whispers_allowed_groups_default}
     - {kind: site_setting, match: use_admin_ip_allowlist}
     - {kind: site_setting, match: use_legacy_pageviews}
+    - {kind: site_setting, match: use_local_event_date}
     - {kind: site_setting, match: use_pg_headlines_for_excerpt}
+    - {kind: site_setting, match: user_notes_enabled}
+    - {kind: site_setting, match: user_notes_icon_placement}
     - {kind: site_setting, match: user_selected_primary_groups}
     - {kind: site_setting, match: vapid_public_key_bytes}
     - {kind: site_setting, match: verbose_localization}
@@ -556,7 +924,12 @@
     - {kind: site_setting, match: welcome_banner_location}
     - {kind: site_setting, match: welcome_banner_page_visibility}
     - {kind: site_setting, match: welcome_banner_text_color}
+    - {kind: site_setting, match: working_day_end_hour}
+    - {kind: site_setting, match: working_day_start_hour}
+    - {kind: site_setting, match: working_days}
     - {kind: site_setting, match: x_summary_large_image}
+    - {kind: site_setting, match: zendesk_enabled}
+    - {kind: site_setting, match: zendesk_url}
 - id: M2
   title: Accounts and sessions
   state: future

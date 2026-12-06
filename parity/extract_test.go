@@ -58,6 +58,10 @@ func TestExtractFindsSrvStatusRouteAndAction(t *testing.T) {
 	assertHas(t, us, "migration:20260112082200", Migration)
 	assertHas(t, us, "spec:spec/requests/forums_spec.rb", Spec)
 	assertHas(t, us, "plugin:poll", Plugin)
+	assertHas(t, us, "site_setting:poll_maximum_options", SiteSetting)
+	if s := find(us, "site_setting:poll_enabled").Source; s.Path != "plugins/poll/config/settings.yml" || len(s.SHA256) != 64 {
+		t.Fatalf("plugin setting source %+v", s)
+	}
 	if s := find(us, "route:GET /srv/status").Source; s.Path != "app/controllers/forums_controller.rb" || len(s.SHA256) != 64 {
 		t.Fatalf("route source %+v", s)
 	}

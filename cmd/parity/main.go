@@ -52,18 +52,18 @@ func inventory(args []string) error {
 	return parity.RunInventory(*ref, *routes, *units, *ms)
 }
 
-// clientSettings prints the M1 site_setting rules: one per core setting flagged
+// clientSettings prints the M1 site_setting rules: one per core or bundled-plugin setting flagged
 // `client: true`. Paste the output over M1's site_setting rules in
 // parity/milestones.yaml; parity tests fail while they are out of date.
 func clientSettings(args []string) error {
 	fs := flag.NewFlagSet("client-settings", flag.ExitOnError)
 	ref := fs.String("ref", "_reference/discourse", "Discourse reference tree")
 	_ = fs.Parse(args) // ExitOnError
-	yml, err := os.ReadFile(filepath.Join(*ref, "config", "site_settings.yml"))
+	ymls, err := parity.ReadSettingsFiles(*ref)
 	if err != nil {
 		return err
 	}
-	names, err := parity.ClientSettings(yml)
+	names, err := parity.ClientSettings(ymls...)
 	if err != nil {
 		return err
 	}

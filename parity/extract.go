@@ -191,8 +191,22 @@ func (x *extractor) jobs() error {
 	return x.err
 }
 
+// siteSettings emits a unit per setting of core and bundled-plugin settings
+// files; each unit hashes only its own YAML node.
 func (x *extractor) siteSettings() error {
-	const rel = "config/site_settings.yml"
+	files, err := SettingsFiles(x.root)
+	if err != nil {
+		return err
+	}
+	for _, rel := range files {
+		if err := x.settingsFile(rel); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (x *extractor) settingsFile(rel string) error {
 	b, err := os.ReadFile(filepath.Join(x.root, rel))
 	if err != nil {
 		return err
@@ -201,7 +215,10 @@ func (x *extractor) siteSettings() error {
 	if err := yaml.Unmarshal(b, &doc); err != nil {
 		return fmt.Errorf("%s: %w", rel, err)
 	}
-	if len(doc.Content) == 0 || doc.Content[0].Kind != yaml.MappingNode {
+	if len(doc.Content) == 0 {
+		return nil // an empty plugin settings file
+	}
+	if doc.Content[0].Kind != yaml.MappingNode {
 		return fmt.Errorf("%s: want top-level mapping", rel)
 	}
 	for i := 0; i+1 < len(doc.Content[0].Content); i += 2 {

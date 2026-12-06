@@ -58,7 +58,7 @@ see `docs/parity/volume.md`). Every fixture is merged over `fixtures/_baseline.y
 `make spike-cook` (ADR 0005).
 
 Milestone rules (`parity/milestones.yaml`) are `kind` + glob on unit ids; `parity check` fails on a rule that
-matches no unit. The glob cannot select by `client: true`, so M1 lists the core client site settings explicitly;
+matches no unit. The glob cannot select by `client: true`, so M1 lists the client site settings (core and bundled plugins) explicitly;
 regenerate them after a catch-up with `go run ./cmd/parity client-settings` (paste over M1's `site_setting` rules,
 then `go run ./cmd/parity inventory`). A parity test fails while they are out of date.
 

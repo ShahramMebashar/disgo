@@ -10,7 +10,7 @@ Open milestone: **M1: Anonymous read-only forum** ([plan](docs/superpowers/plans
 |---|---|---|---|---|---|---|---|---|---|
 | M0a | gated | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | M0b | gated | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| M1 | open | 537 | 537 | 0 | 0 | 0 | 0 | 0 | 0 |
+| M1 | open | 910 | 910 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M2 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M3 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M4 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -23,7 +23,7 @@ Open milestone: **M1: Anonymous read-only forum** ([plan](docs/superpowers/plans
 | M11 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M12 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M13 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| unassigned | - | 8693 | 8693 | 0 | 0 | 0 | 0 | 0 | 0 |
+| unassigned | - | 9162 | 9162 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## By kind
 
@@ -35,7 +35,7 @@ Open milestone: **M1: Anonymous read-only forum** ([plan](docs/superpowers/plans
 | model | 398 | 398 | 0 | 0 | 0 | 0 | 0 | 0 |
 | job | 141 | 141 | 0 | 0 | 0 | 0 | 0 | 0 |
 | scheduled_job | 109 | 109 | 0 | 0 | 0 | 0 | 0 | 0 |
-| site_setting | 1116 | 1116 | 0 | 0 | 0 | 0 | 0 | 0 |
+| site_setting | 1958 | 1958 | 0 | 0 | 0 | 0 | 0 | 0 |
 | migration | 1841 | 1841 | 0 | 0 | 0 | 0 | 0 | 0 |
 | spec | 1615 | 1615 | 0 | 0 | 0 | 0 | 0 | 0 |
 | plugin | 47 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
