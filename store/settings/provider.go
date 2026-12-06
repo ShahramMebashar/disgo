@@ -52,7 +52,7 @@ func Load(ctx context.Context, baseURL string) (*Snapshot, error) {
 		return nil, err
 	}
 	for _, g := range groups {
-		for _, id := range strings.Split(g.GroupIDs, "|") {
+		for _, id := range rubySplit(g.GroupIDs) {
 			s.Groups[g.Name] = append(s.Groups[g.Name], int(atoi(id)))
 		}
 	}
@@ -147,6 +147,15 @@ func ThemeValues(ctx context.Context, themeID int) (domain.MapValues, error) {
 		v[r.Name] = r.Value
 	}
 	return v, nil
+}
+
+// rubySplit is String#split("|"): trailing empty fields are dropped, so "" is [].
+func rubySplit(s string) []string {
+	parts := strings.Split(s, "|")
+	for len(parts) > 0 && parts[len(parts)-1] == "" {
+		parts = parts[:len(parts)-1]
+	}
+	return parts
 }
 
 func atoi(s string) int64 {

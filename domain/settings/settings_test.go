@@ -307,3 +307,27 @@ func mustGoldenUploads() goldenUploads {
 	}
 	return g
 }
+
+// TestClientJSONEncodesLikeOj: siteSettings goes through MultiJson/Oj, which
+// leaves U+2028, U+2029 and <>& raw. The golden is the title member of the
+// reference preload with title set to the value below. The layout's
+// escape_unicode (app/helpers/application_helper.rb:246-255) has already
+// replaced U+2028 with "&#x2028;" in it, so the same step is applied here.
+func TestClientJSONEncodesLikeOj(t *testing.T) {
+	m := clientMap(t, mustClientJSON(t, Defs, MapValues{"title": "A\u2028B\u2029C<d>&e\"f\\g/h\u0001i\u00e9"}, testUploads))
+	got := strings.ReplaceAll(`"title":`+string(m["title"]), "\u2028", "&#x2028;")
+	if want := golden(t, "site_settings_title_special.txt"); got != want {
+		t.Errorf("title member:\nwant %q\ngot  %q", want, got)
+	}
+}
+
+func TestOjStringKeepsEscapedBackslashBeforeU2028Text(t *testing.T) {
+	in := "a" + `\` + "u2028\u2028"
+	b, err := encode(in, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := "\"a" + `\\` + "u2028\u2028\""; string(b) != want {
+		t.Errorf("got %q, want %q", b, want)
+	}
+}

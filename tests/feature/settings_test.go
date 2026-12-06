@@ -126,3 +126,28 @@ func TestSettingsProviderReadsGroupsAndThemeRows(t *testing.T) {
 		t.Errorf("themeSiteSettingOverrides = %s, want %s", got, want)
 	}
 }
+
+func TestSettingsProviderEmptyGroupIDsMeanNoGroups(t *testing.T) {
+	client := tests.New(t)
+	ctx := client.Context()
+	mustExec(t, ctx, `insert into site_setting_groups (name, group_ids, created_at, updated_at) values ('enable_unified_new', '', now(), now())`)
+
+	snap, err := store.Load(ctx, "http://localhost")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ids := snap.Groups["enable_unified_new"]; len(ids) != 0 {
+		t.Errorf("group_ids '' = %v, want none (Ruby \"\".split(\"|\") is [])", ids)
+	}
+	up, err := domain.UpcomingChangesJSON(domain.Defs, snap, snap.Groups)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var m map[string]bool
+	if err := json.Unmarshal(up, &m); err != nil {
+		t.Fatal(err)
+	}
+	if !m["enable_unified_new"] {
+		t.Error("enable_unified_new with empty group_ids must stay enabled for anonymous")
+	}
+}

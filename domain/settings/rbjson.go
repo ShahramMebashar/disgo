@@ -7,6 +7,7 @@ import (
 	"math"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 )
 
 // rbFloat is a Ruby Float: it encodes as Float#to_s does (1.0, not 1).
@@ -121,9 +122,33 @@ func writeObject(b *bytes.Buffer, o object, escapeHTML bool) error {
 }
 
 func writeString(b *bytes.Buffer, s string, escapeHTML bool) {
+	if escapeHTML {
+		b.Write(goString(s, true))
+		return
+	}
+	// Oj leaves U+2028 and U+2029 raw (verified against the reference
+	// preload), so encode around them; Go's encoder always escapes them.
+	b.WriteByte('"')
+	for {
+		i := strings.IndexAny(s, "\u2028\u2029")
+		if i < 0 {
+			break
+		}
+		_, size := utf8.DecodeRuneInString(s[i:])
+		seg := goString(s[:i], false)
+		b.Write(seg[1 : len(seg)-1])
+		b.WriteString(s[i : i+size])
+		s = s[i+size:]
+	}
+	seg := goString(s, false)
+	b.Write(seg[1:])
+}
+
+// goString is s as Go's encoder writes it, quotes included.
+func goString(s string, escapeHTML bool) []byte {
 	var tmp bytes.Buffer
 	enc := json.NewEncoder(&tmp)
 	enc.SetEscapeHTML(escapeHTML)
 	_ = enc.Encode(s) // a string always encodes
-	b.Write(bytes.TrimSuffix(tmp.Bytes(), []byte("\n")))
+	return bytes.TrimSuffix(tmp.Bytes(), []byte("\n"))
 }
