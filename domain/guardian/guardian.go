@@ -236,16 +236,23 @@ func (g *Guardian) CanSeeProfile(u UserFacts) bool {
 		return true
 	}
 	if g.s.Bool("hide_new_user_profiles") && !g.s.Bool("invite_only") && !g.s.Bool("must_approve_users") {
-		if u.PostCount == 0 && !hasTrustLevel(u, TrustLevelMember) {
-			if g.user.Anonymous() || !g.user.HasTrustLevel(TrustLevelMember) {
-				return false
-			}
-		}
-		if g.user.Anonymous() || !g.user.HasTrustLevel(TrustLevelBasic) {
-			return hasTrustLevel(u, TrustLevelBasic) && !hidden
+		if visible, decided := g.newUserProfileVisible(u, hidden); decided {
+			return visible
 		}
 	}
 	return !hidden
+}
+
+// newUserProfileVisible is the hide_new_user_profiles branch of can_see_profile?.
+func (g *Guardian) newUserProfileVisible(u UserFacts, hidden bool) (visible, decided bool) {
+	if u.PostCount == 0 && !hasTrustLevel(u, TrustLevelMember) &&
+		(g.user.Anonymous() || !g.user.HasTrustLevel(TrustLevelMember)) {
+		return false, true
+	}
+	if g.user.Anonymous() || !g.user.HasTrustLevel(TrustLevelBasic) {
+		return hasTrustLevel(u, TrustLevelBasic) && !hidden, true
+	}
+	return false, false
 }
 
 // hasTrustLevel is User#has_trust_level?: staff count as every level.

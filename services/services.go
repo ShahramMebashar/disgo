@@ -13,6 +13,10 @@ import (
 // Services holds application-wide dependencies.
 type Services struct {
 	ClusterName string
+	// BaseURL is Discourse.base_url_no_prefix: scheme and host of absolute URLs.
+	BaseURL string
+	// SMTPAddress is GlobalSetting.smtp_address (DISCOURSE_SMTP_ADDRESS).
+	SMTPAddress string
 }
 
 // New builds Services from the environment.
@@ -20,7 +24,11 @@ func New(env *config.Env, app *laravel.App) Services {
 	if err := loadServerStrings(); err != nil {
 		panic("disgo: cannot start: loading the vendored server strings (resources/locales): " + err.Error())
 	}
-	return Services{ClusterName: env.String("DISGO_CLUSTER_NAME", "")}
+	return Services{
+		ClusterName: env.String("DISGO_CLUSTER_NAME", ""),
+		BaseURL:     env.String("DISGO_BASE_URL", "http://localhost"),
+		SMTPAddress: env.String("DISCOURSE_SMTP_ADDRESS", ""),
+	}
 }
 
 // From returns the Services bound to ctx.

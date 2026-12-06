@@ -94,27 +94,24 @@ func write(b *bytes.Buffer, v any, escapeHTML bool) error {
 		b.WriteString(string(v))
 	case Object:
 		return writeObject(b, v, escapeHTML)
+	default:
+		return writeArray(b, v, escapeHTML)
+	}
+	return nil
+}
+
+func writeArray(b *bytes.Buffer, v any, escapeHTML bool) error {
+	switch v := v.(type) {
+	case []any:
+		return writeSlice(b, v, escapeHTML)
 	case []string:
 		return writeSlice(b, v, escapeHTML)
 	case []int64:
 		return writeSlice(b, v, escapeHTML)
 	case []Object:
 		return writeSlice(b, v, escapeHTML)
-	case []any:
-		b.WriteByte('[')
-		for i, e := range v {
-			if i > 0 {
-				b.WriteByte(',')
-			}
-			if err := write(b, e, escapeHTML); err != nil {
-				return err
-			}
-		}
-		b.WriteByte(']')
-	default:
-		return fmt.Errorf("rbjson: cannot encode %T", v)
 	}
-	return nil
+	return fmt.Errorf("rbjson: cannot encode %T", v)
 }
 
 func writeSlice[T any](b *bytes.Buffer, s []T, escapeHTML bool) error {
