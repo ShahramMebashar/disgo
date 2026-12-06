@@ -57,6 +57,9 @@ func snapshot(ctx context.Context, conn *pgx.Conn, volatile map[string][]string)
 	}
 	snap := dbSnap{}
 	for _, t := range tables {
+		if ignoredTable(volatile, t) {
+			continue
+		}
 		ts, err := snapshotTable(ctx, conn, t, volatile)
 		if err != nil {
 			return nil, fmt.Errorf("snapshot %s: %w", t, err)
@@ -64,6 +67,19 @@ func snapshot(ctx context.Context, conn *pgx.Conn, volatile map[string][]string)
 		snap[t] = ts
 	}
 	return snap, nil
+}
+
+// ignoreTablesKey lists, in volatile.yaml, tables whose writes are not
+// compared at all (e.g. Redis-buffered counters).
+const ignoreTablesKey = "ignore_tables"
+
+func ignoredTable(volatile map[string][]string, table string) bool {
+	for _, t := range volatile[ignoreTablesKey] {
+		if t == table {
+			return true
+		}
+	}
+	return false
 }
 
 func snapshotTable(ctx context.Context, conn *pgx.Conn, table string, volatile map[string][]string) (*tableSnap, error) {

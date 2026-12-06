@@ -31,20 +31,25 @@ func main() {
 	out := flag.String("out", "oracle-results.json", "results JSON path")
 	volatile := flag.String("volatile", "oracle/volatile.yaml", "volatile columns file")
 	idkeys := flag.String("idkeys", "oracle/idkeys.yaml", "id keys file")
+	rebrand := flag.String("rebrand", "oracle/rebrand.yaml", "rebrand map applied to reference responses")
 	flag.Parse()
 
-	if err := run(*corpus, *ref, *disgo, *pg, *out, *volatile, *idkeys); err != nil {
+	if err := run(*corpus, *ref, *disgo, *pg, *out, *volatile, *idkeys, *rebrand); err != nil {
 		fmt.Fprintln(os.Stderr, "diffcheck:", err)
 		os.Exit(2)
 	}
 }
 
-func run(corpus, ref, disgo, pg, out, volatile, idkeys string) error {
+func run(corpus, ref, disgo, pg, out, volatile, idkeys, rebrandPath string) error {
 	vol, err := loadYAML[map[string][]string](volatile)
 	if err != nil {
 		return err
 	}
 	keys, err := loadYAML[map[string]string](idkeys)
+	if err != nil {
+		return err
+	}
+	rebrand, err := harness.LoadRebrand(rebrandPath)
 	if err != nil {
 		return err
 	}
@@ -57,7 +62,7 @@ func run(corpus, ref, disgo, pg, out, volatile, idkeys string) error {
 		return err
 	}
 	results, runErr := harness.Run(ctx, harness.Config{
-		RefURL: ref, DisgoURL: disgo, AdminPG: pg, Volatile: vol, IDKeys: keys, Migrations: migrationNames(),
+		RefURL: ref, DisgoURL: disgo, AdminPG: pg, Volatile: vol, IDKeys: keys, Migrations: migrationNames(), Rebrand: rebrand,
 		Drain: func(ctx context.Context, side string) error {
 			// The reference drains itself (Jobs.run_immediately!).
 			if side != "disgo" {

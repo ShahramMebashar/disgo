@@ -1,0 +1,97 @@
+package harness
+
+import (
+	"net/http"
+	"strings"
+	"testing"
+)
+
+func sidesWith(ref, dis string) []*side {
+	return []*side{
+		{name: "ref", resp: &response{200, http.Header{}, []byte(ref)}},
+		{name: "disgo", resp: &response{200, http.Header{}, []byte(dis)}},
+	}
+}
+
+func preloadCase() Case { return Case{ID: "p", Compare: Compare{Body: "html+preload"}} }
+
+// doc wraps a preload script the way the reference's application layout
+// does (checked against live /latest HTML: JSON text content, values double
+// encoded, inner "<" escaped as <).
+func doc(preload, body string) string {
+	return `<!DOCTYPE html><html><head></head><body><discourse-assets-json>` +
+		`<script type="application/json" id="data-preloaded">` + preload + `</script>` +
+		`</discourse-assets-json>` + body + `</body></html>`
+}
+
+func TestPreloadModeDiffsEachKeyAsJSON(t *testing.T) {
+	ref := doc(`{"site":"{\"a\":1}","siteSettings":"{\"title\":\"x\"}"}`, `<p>x</p>`)
+	dis := doc(`{"site":"{\"a\":2}","siteSettings":"{\"title\":\"x\"}"}`, `<p>x</p>`)
+	d := responseDiffs(Config{}, preloadCase(), sidesWith(ref, dis))
+	if len(d) != 1 || d[0].Path != "preload:site.$.a" {
+		t.Fatalf("%+v", d)
+	}
+}
+
+func TestPreloadModeReadsAttributeForm(t *testing.T) {
+	// The older data-preloaded attribute form (research §3).
+	ref := `<html><body><script type="application/json" id="data-preloaded" data-preloaded="{&quot;site&quot;:&quot;{\&quot;a\&quot;:1}&quot;}"></script><p>x</p></body></html>`
+	dis := strings.Replace(ref, `\&quot;a\&quot;:1`, `\&quot;a\&quot;:2`, 1)
+	d := responseDiffs(Config{}, preloadCase(), sidesWith(ref, dis))
+	if len(d) != 1 || d[0].Path != "preload:site.$.a" {
+		t.Fatalf("%+v", d)
+	}
+}
+
+func TestPreloadModeComparesRestOfDocument(t *testing.T) {
+	p := `{"site":"{\"a\":1}"}`
+	d := responseDiffs(Config{}, preloadCase(), sidesWith(doc(p, `<p>x</p>`), doc(p, `<p>y</p>`)))
+	if len(d) != 1 || !strings.HasPrefix(d[0].Path, "body.") || strings.Contains(d[0].Path, "script") {
+		t.Fatalf("%+v", d)
+	}
+}
+
+func TestPreloadModeDecodesEscapes(t *testing.T) {
+	ref := doc(`{"customHTML":"{\"top\":\"\\u003cb\\u003e<\\/b>\"}"}`, ``)
+	dis := doc(`{"customHTML":"{\"top\":\"<b><\\/b>\"}"}`, ``)
+	if d := responseDiffs(Config{}, preloadCase(), sidesWith(ref, dis)); len(d) != 0 {
+		t.Fatalf("%+v", d)
+	}
+}
+
+func TestPreloadModeReportsMissingKeysOrderAndScript(t *testing.T) {
+	ref := doc(`{"a":"1","b":"2"}`, ``)
+	d := responseDiffs(Config{}, preloadCase(), sidesWith(ref, doc(`{"b":"2","a":"1"}`, ``)))
+	if len(d) != 1 || d[0].Path != "preload:order" {
+		t.Fatalf("order: %+v", d)
+	}
+	d = responseDiffs(Config{}, preloadCase(), sidesWith(ref, doc(`{"a":"1"}`, ``)))
+	if len(d) != 2 || d[0].Path != "preload:order" || d[1].Path != "preload:b" || d[1].Disgo != absent {
+		t.Fatalf("missing key: %+v", d)
+	}
+	d = responseDiffs(Config{}, preloadCase(), sidesWith(ref, `<!DOCTYPE html><html><head></head><body><discourse-assets-json></discourse-assets-json></body></html>`))
+	if len(d) != 1 || d[0].Path != "preload" {
+		t.Fatalf("missing script: %+v", d)
+	}
+}
+
+func TestVolatileNormalizersApplyToBothSides(t *testing.T) {
+	ref := doc(`{}`, `<meta name="discourse-track-view-session-id" content="AAAA"><script nonce="n1">x</script>`)
+	dis := doc(`{}`, `<meta name="discourse-track-view-session-id" content="BBBB"><script nonce="n2">x</script>`)
+	s := sidesWith(ref, dis)
+	s[0].resp.headers.Set("Content-Security-Policy", "script-src 'nonce-abc' 'strict-dynamic'")
+	s[1].resp.headers.Set("Content-Security-Policy", "script-src 'nonce-xyz' 'strict-dynamic'")
+	s[0].resp.headers.Set("X-Request-Id", "1")
+	s[1].resp.headers.Set("X-Request-Id", "2")
+	s[0].resp.headers.Set("X-Runtime", "0.1")
+	s[1].resp.headers.Set("X-Runtime", "0.2")
+	c := preloadCase()
+	c.Compare.Headers = []string{"Content-Security-Policy", "X-Request-Id", "X-Runtime"}
+	if d := responseDiffs(Config{}, c, s); len(d) != 0 {
+		t.Fatalf("%+v", d)
+	}
+	s[1].resp.headers.Del("X-Runtime")
+	if d := responseDiffs(Config{}, c, s); len(d) != 1 || d[0].Path != "header:X-Runtime" {
+		t.Fatalf("absent header must still differ: %+v", d)
+	}
+}

@@ -1,2 +1,8 @@
+# Columns dropped from DB snapshots before diffing, per table ("*" = every table).
 users: [last_seen_at, updated_at]
 "*": [updated_at]
+# Tables not compared at all. application_requests holds Redis-buffered
+# per-request counters (ApplicationRequest.increment!,
+# lib/middleware/request_tracker.rb:104-160); Disgo ports them with the admin
+# reports in M7. Every other anonymous write must match.
+ignore_tables: [application_requests]

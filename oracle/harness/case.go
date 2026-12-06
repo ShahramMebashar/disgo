@@ -24,7 +24,7 @@ type Request struct {
 type Compare struct {
 	Status  bool     `yaml:"status"`
 	Headers []string `yaml:"headers"`
-	Body    string   `yaml:"body"` // json | text | html | none
+	Body    string   `yaml:"body"` // json | text | html | html+preload | js | none
 	DB      bool     `yaml:"db"`
 }
 
@@ -110,7 +110,7 @@ func validateCase(f string, c *Case) error {
 		return fmt.Errorf("%s: invalid expect %q", f, c.Expect)
 	}
 	switch c.Compare.Body {
-	case "", "json", "text", "html", "none":
+	case "", "json", "text", "html", "html+preload", "js", "none":
 	default:
 		return fmt.Errorf("%s: invalid compare.body %q", f, c.Compare.Body)
 	}

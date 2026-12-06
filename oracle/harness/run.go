@@ -29,6 +29,8 @@ type Config struct {
 	// Reset, when non-nil, is called for each side right after its database is
 	// reset and before the request, so per-process state (caches) starts clean.
 	Reset func(ctx context.Context, side string) error
+	// Rebrand is applied to reference bodies and header values before diffing.
+	Rebrand Rebrand
 }
 
 // Result is the verdict for one case.
@@ -271,7 +273,8 @@ func dbDiffs(ctx context.Context, cfg Config, sides []*side) ([]Difference, erro
 	return diffs, nil
 }
 
-// responseDiffs compares status, headers and body of the two responses.
+// responseDiffs compares status, headers and body of the two responses. The
+// rebrand map applies to the reference only; volatile normalizers to both.
 func responseDiffs(cfg Config, c Case, sides []*side) []Difference {
 	var diffs []Difference
 	ref, dis := sides[0].resp, sides[1].resp
@@ -279,26 +282,30 @@ func responseDiffs(cfg Config, c Case, sides []*side) []Difference {
 		diffs = append(diffs, Difference{"status", fmt.Sprint(ref.status), fmt.Sprint(dis.status)})
 	}
 	for _, h := range c.Compare.Headers {
-		a := strings.Join(ref.headers.Values(h), ", ")
-		b := strings.Join(dis.headers.Values(h), ", ")
+		a := normalizeVolatileHeader(h, cfg.Rebrand.ApplyString(strings.Join(ref.headers.Values(h), ", ")))
+		b := normalizeVolatileHeader(h, strings.Join(dis.headers.Values(h), ", "))
 		if a != b {
 			diffs = append(diffs, Difference{"header:" + h, a, b})
 		}
 	}
+	refBody := normalizeVolatileBody(cfg.Rebrand.Apply(ref.body))
+	disBody := normalizeVolatileBody(dis.body)
 	switch c.Compare.Body {
 	case "json":
-		a, errA := NormalizeJSON(ref.body, &sides[0].ids, cfg.IDKeys)
-		b, errB := NormalizeJSON(dis.body, &sides[1].ids, cfg.IDKeys)
+		a, errA := NormalizeJSON(refBody, &sides[0].ids, cfg.IDKeys)
+		b, errB := NormalizeJSON(disBody, &sides[1].ids, cfg.IDKeys)
 		if errA != nil || errB != nil {
-			diffs = append(diffs, Difference{"body", errOrOK(errA, ref.body), errOrOK(errB, dis.body)})
+			diffs = append(diffs, Difference{"body", errOrOK(errA, refBody), errOrOK(errB, disBody)})
 		} else {
 			diffs = append(diffs, prefixDiffs("body", DiffValues(a, b))...)
 		}
 	case "html":
-		diffs = append(diffs, htmlDiffs(ref.body, dis.body)...)
-	case "text":
-		if string(ref.body) != string(dis.body) {
-			diffs = append(diffs, Difference{"body", string(ref.body), string(dis.body)})
+		diffs = append(diffs, htmlDiffs(refBody, disBody)...)
+	case "html+preload":
+		diffs = append(diffs, htmlPreloadDiffs(cfg, sides, refBody, disBody)...)
+	case "text", "js":
+		if string(refBody) != string(disBody) {
+			diffs = append(diffs, Difference{"body", string(refBody), string(disBody)})
 		}
 	}
 	return diffs

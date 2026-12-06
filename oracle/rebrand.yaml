@@ -1,0 +1,88 @@
+# Rebrand map (spec §4, research §4): ordered literal {from, to} replacements
+# applied to REFERENCE response bodies and header values before diffing. The
+# reference always says "Discourse"; Disgo never ships the name. Disgo output is
+# never rewritten. Wire identifiers that must stay (X-Discourse-*, the Discourse
+# JS global, data-discourse-*, discourse-assets, ...) are in
+# docs/branding-exceptions.md and must not appear here.
+#
+# Every entry names `source:`, the file:line in _reference/discourse that emits
+# `from`. Entries are applied in order, so specific ones come first. Later M1
+# tasks append entries (locale bundles, server strings); `assets: true` marks
+# entries the vendored-asset rebrand pass also applies to .js/.css.
+#
+# Logo paths (/images/discourse-logo-sketch*.png) are deliberately absent:
+# Disgo serves its own images at the same paths (M1 plan, vendored assets), so
+# URLs stay byte-identical.
+
+# Generator meta. Disgo reports the same pinned upstream version and commit.
+- from: '<meta name="generator" content="Discourse '
+  to: '<meta name="generator" content="Disgo '
+  source: app/views/layouts/_head.html.erb:1
+- from: ' - https://github.com/discourse/discourse version '
+  to: ' - https://github.com/disgo/disgo version '
+  source: app/views/layouts/_head.html.erb:1
+
+# Noscript/crawler footer: powered_by_html.
+- from: 'Powered by <a href="https://www.discourse.org">Discourse</a>'
+  to: 'Powered by <a href="https://github.com/disgo/disgo">Disgo</a>'
+  source: config/locales/server.en.yml:362
+
+# OpenSearch description document (fixed text).
+- from: '<Tags>discourse forum</Tags>'
+  to: '<Tags>disgo forum</Tags>'
+  source: app/views/metadata/opensearch.xml.erb:5
+
+# The default site title. SiteSetting.title defaults to "Discourse"
+# (config/site_settings.yml:115); Disgo's default is "Disgo". These only fire on
+# sites that keep the default title (vol_* volumes, the anon fixture).
+- from: '<ShortName>Discourse Search</ShortName>'
+  to: '<ShortName>Disgo Search</ShortName>'
+  source: app/views/metadata/opensearch.xml.erb:3
+- from: '<Description>Search for posts on Discourse</Description>'
+  to: '<Description>Search for posts on Disgo</Description>'
+  source: app/views/metadata/opensearch.xml.erb:4
+- from: 'title="Discourse Search"'
+  to: 'title="Disgo Search"'
+  source: app/views/layouts/_head.html.erb:23
+- from: '<title>Discourse</title>'
+  to: '<title>Disgo</title>'
+  source: app/views/layouts/application.html.erb:5
+- from: ' - Discourse</title>'
+  to: ' - Disgo</title>'
+  source: app/controllers/list_controller.rb:289
+- from: " - Discourse\n</title>"
+  to: " - Disgo\n</title>"
+  source: app/views/users/show.html.erb:19
+- from: 'property="og:site_name" content="Discourse"'
+  to: 'property="og:site_name" content="Disgo"'
+  source: app/helpers/application_helper.rb:354
+- from: 'content="Discourse"'
+  to: 'content="Disgo"'
+  source: app/helpers/application_helper.rb:373
+- from: ' - Discourse"'
+  to: ' - Disgo"'
+  source: app/controllers/about_controller.rb:12
+- from: "<meta itemprop='name' content='Discourse'>"
+  to: "<meta itemprop='name' content='Disgo'>"
+  source: app/views/topics/show.html.erb:53
+- from: '<a href="/">Discourse</a>'
+  to: '<a href="/">Disgo</a>'
+  source: app/views/layouts/_noscript_header.html.erb:2
+- from: 'alt="Discourse" id="site-logo"'
+  to: 'alt="Disgo" id="site-logo"'
+  source: app/views/application/_header.html.erb:12
+- from: "About Discourse\n"
+  to: "About Disgo\n"
+  source: app/views/about/index.html.erb:5
+- from: '"@type":"WebSite","url":"http://localhost","name":"Discourse"'
+  to: '"@type":"WebSite","url":"http://localhost","name":"Disgo"'
+  source: app/helpers/application_helper.rb:421
+- from: '{"name":"Discourse","short_name":"Discourse"'
+  to: '{"name":"Disgo","short_name":"Disgo"'
+  source: app/controllers/metadata_controller.rb:70
+- from: '"title":"Discourse"'
+  to: '"title":"Disgo"'
+  source: app/controllers/site_controller.rb:36
+- from: '\"title\":\"Discourse\"'
+  to: '\"title\":\"Disgo\"'
+  source: config/site_settings.yml:115

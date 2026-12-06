@@ -80,3 +80,10 @@ func TestNewIDsOnlyForInsertedPKRows(t *testing.T) {
 }
 
 func jn(s string) json.Number { return json.Number(s) }
+
+func TestIgnoredTablesComeFromVolatile(t *testing.T) {
+	v := map[string][]string{"ignore_tables": {"application_requests"}, "users": {"updated_at"}}
+	if !ignoredTable(v, "application_requests") || ignoredTable(v, "users") {
+		t.Fatal("ignore_tables lookup wrong")
+	}
+}
