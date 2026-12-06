@@ -28,6 +28,14 @@ final whole-branch review.
 - Task 11: CI runs snapshot/fixture redundantly and installs npm/Playwright twice. Target: M1.
 - Volume generator: post bodies come from a pool of `--raw-pool` distinct raws (bounded cooking cost); CookedPostProcessor (oneboxes, image sizes) is not run. Target: revisit in M1 if an endpoint depends on post-processed HTML.
 
+## Open → M1
+
+- N1: volume cooking lacks the `Post#cook` options (`omit_nofollow` for TL3, onebox).
+- N2: `git describe --dirty` misses untracked `.go` files.
+- N3: `--no-renames` is missing in `parity/benchfresh.go`.
+- N4: htmlnorm document detection edge cases.
+- N5: the volume name has no length cap (63-character identifier limit).
+
 ## Resolved in the M0b final fix
 
 - Task 6: generator has no non-ASCII branch: `cookcorpus generate` emits ZWJ emoji, CJK and RTL text.
