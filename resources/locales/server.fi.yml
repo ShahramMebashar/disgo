@@ -1,0 +1,138 @@
+fi:
+    category:
+        uncategorized_description: Ketjut, jotka eivät tarvitse aluetta tai eivät sovi muihin alueisiin.
+    frequent_poster: Usein kirjoittava
+    js:
+        browser_update: Valitettavasti <a href="https://discourse.org/about#browser">selaintasi ei tueta</a>. <a href="https://browsehappy.com">Vaihda tuettuun selaimeen</a>, niin voit katsella monipuolista sisältöä, kirjautua sisään ja vastata.
+        filters:
+            bookmarks:
+                help: ketjut, jotka olet lisännyt kirjanmerkkeihin
+                title: Kirjanmerkit
+            categories:
+                help: kaikki ketjut alueen mukaan järjestettynä
+                title: Alueet
+                title_in: Alue – %{categoryName}
+            category:
+                help: Tuoreimmat alueella %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Suodatin
+                reset: palauta
+                title: Suodatetut tulokset suodattimella %{filter}
+            hot:
+                help: suositut viimeaikaiset ketjut
+                lower_title: suosittu
+                title: Suosittu
+            latest:
+                help: ketjut, joissa on viimeaikaisia viestejä
+                title: Tuoreimmat
+                title_with_count:
+                    one: Tuoreimmat (%{count})
+                    other: Tuoreimmat (%{count})
+            new:
+                all: Kaikki
+                all_tooltip: Kaikki uudet ketjut ja ketjut, joihin on vastattu viime päivinä
+                all_with_count: Kaikki (%{count})
+                help: viime päivinä aloitetut ketjut
+                lower_title: uusi
+                lower_title_with_count:
+                    one: '%{count} uusi'
+                    other: '%{count} uutta'
+                new_replies_tooltip: Uudet vastaukset
+                new_topics_tooltip: Uudet ketjut
+                replies: Vastaukset
+                replies_with_count: Vastaukset (%{count})
+                title: Uudet
+                title_with_count:
+                    one: Uudet (%{count})
+                    other: Uudet (%{count})
+                topics: Ketjut
+                topics_with_count: Ketjut (%{count})
+            posted:
+                help: ketjut, joihin olet kirjoittanut
+                title: Viestini
+            read:
+                help: lukemasi ketjut, lukemisjärjestyksessä
+                title: Luetut
+            top:
+                all:
+                    title: Kaikilta ajoilta
+                all_time: Kaikilta ajoilta
+                custom: Mukautettu
+                daily:
+                    title: Päivittäin
+                help: Aktiivisimmat ketjut viimeisen vuoden, kuukauden ja päivän ajalta
+                monthly:
+                    title: Kuukausittain
+                quarterly:
+                    title: Neljännesvuosittain
+                this_month: Kuukausi
+                this_quarter: Vuosineljännes
+                this_week: Viikko
+                this_year: Vuosi
+                title: Suositut
+                today: Tänään
+                weekly:
+                    title: Viikoittain
+                yearly:
+                    title: Vuosittain
+            unified_new:
+                help: ketjut, jotka on luotu tai joihin on vastattu viime päivien aikana
+            unread:
+                help: ketjut, joita seuraat tai tarkkailet tällä hetkellä ja joissa on lukemattomia viestejä
+                lower_title_with_count:
+                    one: '%{count} lukematta'
+                    other: '%{count} lukematta'
+                title: Lukematta
+                title_with_count:
+                    one: Lukematta (%{count})
+                    other: Lukematta (%{count})
+            unseen:
+                help: uudet ketjut ja ketjut, joita seuraat tai tarkkailet tällä hetkellä ja joissa on lukemattomia viestejä
+                lower_title: näkemätön
+                title: Näkemätön
+            with_category: '%{filter} %{category} ketjut'
+            with_topics: '%{filter} ketjut'
+        topic:
+            create: Uusi ketju
+            create_long: Aloita uusi ketju
+        user:
+            bookmarks: Kirjanmerkit
+            messages:
+                inbox: Saapuneet
+            profile: Profiili
+    log_in: Kirjaudu
+    most_recent_poster: Uusin kirjoittaja
+    not_found: Pyydettyä URL-osoitetta tai resurssia ei löytynyt.
+    not_logged_in: Sinun täytyy kirjautua sisään ensin.
+    original_poster: Alkuperäinen kirjoittaja
+    page_not_found:
+        page_title: Sivua ei löytynyt
+        search_button: Haku
+        see_more: Lisää
+        title: Hups! Sivua ei ole tai se on yksityinen.
+    poster_description_joiner: ', '
+    powered_by_html: Palvelun tarjoaa <a href="https://www.discourse.org">Discourse</a>, toimii parhaiten, kun JavaScript on käytössä
+    rss_description:
+        badge: Kunniamerkki %{display_name} sivustolla %{site_title}
+        group_mentions: Uusimmat maininnat ryhmässä %{group_name}
+        group_posts: Uusimmat viestit ryhmässä %{group_name}
+        hot: Suositut ketjut
+        latest: Tuoreimmat ketjut
+        posts: Uusimmat viestit
+        private_posts: Uusimmat henkilökohtaiset viestit
+        tag: Tunnisteelliset ketjut
+        top: Suositut ketjut
+        top_all: Kaikkien aikojen parhaat ketjut
+        top_daily: Päivän parhaat ketjut
+        top_monthly: Kuukauden parhaat ketjut
+        top_quarterly: Vuosineljänneksen parhaat ketjut
+        top_weekly: Viikon parhaat ketjut
+        top_yearly: Vuoden parhaat ketjut
+        user_posts: Viimeisimmät viestit käyttäjältä @%{username}
+        user_topics: Viimeisimmät ketjut käyttäjältä @%{username}
+    topics_in_category: Ketjut alueella '%{category}'

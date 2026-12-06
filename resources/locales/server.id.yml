@@ -1,0 +1,80 @@
+id:
+    category:
+        uncategorized_description: Topik yang tidak membutuhkan kategori, atau tidak masuk dalam kategori yang ada.
+    js:
+        filters:
+            bookmarks:
+                title: Markah
+            categories:
+                title: Kategori
+            category:
+                help: topik terakhir di kategori %{categoryName}
+                title: '%{categoryName}'
+            filter:
+                button:
+                    label: Filter
+                reset: reset
+            latest:
+                title: Terbaru
+            new:
+                all: Semua
+                all_with_count: Semua (%{count})
+                lower_title: baru
+                lower_title_with_count:
+                    other: '%{count} baru'
+                replies: balasan
+                replies_with_count: Balasan (%{count})
+                title: Baru
+                title_with_count:
+                    other: Baru (%{count})
+                topics: Topik
+                topics_with_count: Topik (%{count})
+            read:
+                title: Dibaca
+            top:
+                all:
+                    title: Sepanjang Masa
+                all_time: Sepanjang Masa
+            unread:
+                title: Belum dibaca
+                title_with_count:
+                    other: Belum dibaca (%{count})
+            unseen:
+                lower_title: tak terlihat
+                title: Tak terlihat
+            with_category: '%{filter} %{category} topik'
+            with_topics: '%{filter} topik'
+        topic:
+            create: Topik Baru
+        user:
+            bookmarks: Markah
+            messages:
+                inbox: Kotak Masuk
+            profile: Profil
+    log_in: Log In
+    not_found: URL atau sumber yang diminta tidak dapat ditemukan.
+    not_logged_in: Anda harus login untuk melakukan itu.
+    page_not_found:
+        page_title: Halaman Tidak Ditemukan
+        search_button: Cari
+        see_more: Selengkapnya
+    powered_by_html: Didukung oleh <a href="https://www.discourse.org">Discourse</a>, paling baik dilihat dengan JavaScript diaktifkan
+    rss_description:
+        badge: '%{display_name} badge pada %{site_title}'
+        group_mentions: Mention terkini dari %{group_name}
+        group_posts: Posting terkini dari %{group_name}
+        hot: Topik hangat
+        latest: Topik Terbaru
+        posts: Pos terbaru
+        private_posts: Pesan pribadi terbaru
+        tag: Topik yang diberi tag
+        top: Topik unggulan
+        top_all: Topik teratas sepanjang masa
+        top_daily: Topik teratas harian
+        top_monthly: Topik teratas bulanan
+        top_quarterly: Topik teratas triwulanan
+        top_weekly: Topik teratas mingguan
+        top_yearly: Topik teratas tahunan
+        user_posts: Post terbaru oleh @%{username}
+        user_topics: Topik terakhir oleh @%{username}
+    topics_in_category: Topik dalam kategori '%{category}'

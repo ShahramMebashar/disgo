@@ -1,0 +1,144 @@
+pt_BR:
+    category:
+        uncategorized_description: Tópicos que não precisam de uma categoria ou que não se encaixam em nenhuma outra categoria existente.
+    frequent_poster: Autor(a) frequente
+    js:
+        browser_update: Infelizmente, <a href="https://discourse.org/about#browser">seu navegador não é compatível</a>. <a href="https://browsehappy.com">Mude para um navegador compatível</a> para visualizar o conteúdo avançado, fazer login e responder.
+        filters:
+            bookmarks:
+                help: tópicos que você adicionou aos favoritos
+                title: Favoritos
+            categories:
+                help: todos os tópicos agrupados por categoria
+                title: Categorias
+                title_in: Categoria - %{categoryName}
+            category:
+                help: tópicos recentes na categoria %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filtro
+                reset: redefinir
+                title: Resultados filtrados para %{filter}
+            hot:
+                help: Principais tópicos recentes
+                lower_title: em alta
+                title: Em alta
+            latest:
+                help: tópicos com postagens recentes
+                title: Recentes
+                title_with_count:
+                    one: Recente (%{count})
+                    other: Recentes (%{count})
+            new:
+                all: Tudo
+                all_tooltip: Todos os novos tópicos e os tópicos respondidos nos últimos dias
+                all_with_count: Tudo (%{count})
+                help: tópicos criados nos últimos dias
+                lower_title: nova
+                lower_title_with_count:
+                    one: '%{count} nova'
+                    other: '%{count} novas'
+                new_replies_tooltip: Novas respostas
+                new_topics_tooltip: Novos tópicos
+                replies: Respostas
+                replies_with_count: Respostas (%{count})
+                title: Novo
+                title_with_count:
+                    one: Novo (%{count})
+                    other: Novos (%{count})
+                topics: Tópicos
+                topics_with_count: Tópicos (%{count})
+            posted:
+                help: tópicos nos quais você postou
+                title: Minhas postagens
+            read:
+                help: tópicos que você leu em ordem de leitura a partir do mais recente
+                title: Lidos
+            top:
+                all:
+                    title: Desde o início
+                all_time: Desde o início
+                custom: Personalizados(as)
+                daily:
+                    title: A cada dia
+                help: os tópicos mais ativos no último ano, mês, semana ou dia
+                monthly:
+                    title: Todo mês
+                quarterly:
+                    title: Todo semestre
+                this_month: Mês
+                this_quarter: Trimestre
+                this_week: Semana
+                this_year: Ano
+                title: Melhores
+                today: Hoje
+                weekly:
+                    title: A cada semana
+                yearly:
+                    title: Todo ano
+            unified_new:
+                help: tópicos criados ou respondidos nos últimos dias
+            unread:
+                help: tópicos que você está acompanhando ou monitorando com postagens não lidas
+                lower_title_with_count:
+                    one: '%{count} não lido'
+                    other: '%{count} não lidos'
+                title: Não lidos
+                title_with_count:
+                    one: Não lido (%{count})
+                    other: Não lidos (%{count})
+            unseen:
+                help: novos tópicos e tópicos que você está acompanhando ou monitorando com postagens não lidas
+                lower_title: não vistos
+                title: Não vistos
+            with_category: '%{filter} %{category} tópicos'
+            with_topics: '%{filter} tópicos'
+        topic:
+            create: Novo tópico
+            create_long: Criar um novo tópico
+        user:
+            bookmarks: Favoritos
+            messages:
+                inbox: Caixa de entrada
+            profile: Perfil
+    log_in: Entrar
+    most_recent_poster: Autor(a) mais recente
+    not_found: A URL ou recurso pedido não pôde ser encontrada.
+    not_logged_in: Você precisa entrar com sua conta para fazer isto.
+    original_poster: Autor(a) original
+    page_not_found:
+        home: Voltar para o início
+        page_title: Página não encontrada
+        placeholder: Procurar tópicos por título ou palavras-chave…
+        popular_topics: Tópicos populares
+        recent_topics: Tópicos recentes
+        search_button: Pesquisar
+        search_title: Que tal tentar pesquisar?
+        see_more: Mais
+        subtitle: Procuramos em todos os lugares, mas não conseguimos encontrar a página que você estava procurando.
+        title: Oops! Essa página não existe ou é privada.
+    poster_description_joiner: ', '
+    powered_by_html: Desenvolvido por <a href="https://www.discourse.org">Discourse</a>, melhor visualizado com o JavaScript ativado
+    rss_description:
+        badge: '%{display_name} emblema em %{site_title}'
+        group_mentions: Últimas citações de %{group_name}
+        group_posts: Últimas postagens de %{group_name}
+        hot: Tópicos em alta
+        latest: Últimos tópicos
+        posts: Últimas postagens
+        private_posts: Últimas mensagens pessoais
+        tag: Tópicos com etiqueta
+        top: Tópicos principais
+        top_all: Todos os tópicos principais
+        top_daily: Tópicos principais diários
+        top_monthly: Tópicos principais mensais
+        top_quarterly: Tópicos principais trimestrais
+        top_weekly: Tópicos principais semanais
+        top_yearly: Tópicos principais anuais
+        user_posts: Últimas postagens de @%{username}
+        user_topics: Últimos tópicos de @%{username}
+    topics_in_category: Tópicos na categoria "%{category}"

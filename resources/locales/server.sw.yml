@@ -1,0 +1,106 @@
+sw:
+    category:
+        uncategorized_description: Mada ambazo hazina kategoria, au haziwezi kuwekwa kwenye kategoria zingine.
+    frequent_poster: Mwandishi wa mara kwa mara
+    js:
+        filters:
+            bookmarks:
+                help: mada zenye alamisho
+                title: Mialamisho
+            categories:
+                help: mada zote zimewekwa kulingana na kategoria
+                title: Kategoria
+                title_in: Kategoria - %{Jinalakategoria}
+            category:
+                help: mada za hivi karibuni ndani ya kategoria ya %{Jinalakategoria}
+                title: '%{categoryName}'
+            filter:
+                button:
+                    label: Chuja
+                reset: weka au anza upya
+            latest:
+                help: mada zenye machapisho ya hivi karibuni
+                title: Hivi Karibuni
+                title_with_count:
+                    one: Mada %{count} ya hivi karibuni
+                    other: Mada (%{count}) za hivi karibuni
+            new:
+                all: Vyote
+                help: mada zilizotengenezwa siku chache zilizopita
+                lower_title: mpya
+                lower_title_with_count:
+                    one: Mada mpya %{count}
+                    other: Mada mpya %{count} 
+                replies: Majibu
+                title: Mpya
+                topics: Mada
+            posted:
+                help: mada zenye machapisho yako
+            read:
+                help: mada ambazo umezisoma, kwenye oda ulivyosoma
+                title: Soma
+            top:
+                custom: Binafsi
+                daily:
+                    title: Kila siku
+                help: mada zilizoongelewa sana ndani ya mwaka, mwezi, wiki au siku zilizopita
+                monthly:
+                    title: Klla mwezi
+                quarterly:
+                    title: Kila baada ya miezi mitatu
+                this_month: Mwezi
+                this_quarter: Robo
+                this_week: Wiki
+                this_year: Mwaka
+                title: Juu
+                today: Leo
+                weekly:
+                    title: Kila wiki
+                yearly:
+                    title: Kila Mwaka
+            unread:
+                help: mada unazo fuatilia au angalia zenye machapisho ambayo hayajasomwa
+                lower_title_with_count:
+                    one: '%{count} haijasomwa'
+                    other: '%{count} haijasomwa'
+                title: Haijasomwa
+                title_with_count:
+                    one: Haijasomwa (%{count})
+                    other: Hazijasomwa (%{count})
+            with_category: mada %{filter}%{category}
+            with_topics: mada %{filter}
+        topic:
+            create: Mada Mpya
+        user:
+            bookmarks: Mialamisho
+            messages:
+                inbox: Kisanduku-pokezi
+            profile: 'Maelezo Mafupi '
+    log_in: Ingia
+    most_recent_poster: Mwandishi wa hivi karibuni
+    not_logged_in: Unahitaji uwe umeingia kufanya hivyo.
+    original_poster: Muandishi wa Kwanza
+    page_not_found:
+        page_title: Ukurasa Haujapatikana
+        search_button: Tafuta
+        see_more: Zaidi
+        title: Samahani! Ukurasa huu haupo au ni wa siri.
+    powered_by_html: Imetengenezwa na <a href="https://www.discourse.org">Discourse</a>, inaonekana vizuri ukiruhusu JavaScript
+    rss_description:
+        badge: '%{display_name} beji kwenye %{site_title}'
+        group_mentions: '%{group_name}imetaja hivi karibuni'
+        group_posts: Machapisho Mapya kutoka %{group_name}
+        latest: Mada za hivi karibuni
+        posts: Machapisho Mapya
+        private_posts: Ujumbe binafsi wa hiki karibuni
+        tag: Mada zilizotajwa
+        top: Mada za juu
+        top_all: Mada za juu Mda Wote
+        top_daily: Mada za juu za siku
+        top_monthly: Mada za juu za Mwezi
+        top_quarterly: Mada za juu za Robo Mwaka
+        top_weekly: Mada za juu za wiki
+        top_yearly: Mada za Juu za Kila Mwaka
+        user_posts: Machapisho mapya kutoka kwa @%{username}
+        user_topics: Mada za hivi karibuni za @%{username}
+    topics_in_category: Mada ndani ya kategoria '%{category}'

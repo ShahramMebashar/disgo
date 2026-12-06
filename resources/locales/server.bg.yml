@@ -1,0 +1,110 @@
+bg:
+    frequent_poster: Частен Автор
+    js:
+        filters:
+            bookmarks:
+                help: теми, които сте отбелязали в Отметки
+                title: Отметки
+            categories:
+                help: всички теми групирани по категория
+                title: Категории
+                title_in: Категория - %{categoryName}
+            category:
+                help: последни теми в категория %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Филтър
+                reset: изчисти
+            latest:
+                help: теми със скорошни публикации
+                title: Последни
+                title_with_count:
+                    one: Последен (%{count})
+                    other: Последни (%{count})
+            new:
+                all: Всички
+                help: теми създадени през последните няколко дни
+                lower_title: нови
+                lower_title_with_count:
+                    one: '%{count} нов'
+                    other: '%{count} нови'
+                replies: Отговори
+                title: Нов
+                title_with_count:
+                    one: Нов (%{count})
+                    other: Нови (%{count})
+                topics: Теми
+            posted:
+                help: теми в които сте публикували
+            read:
+                help: прочетени теми по реда на прочитане
+                title: Прочети
+            top:
+                custom: По избор
+                daily:
+                    title: Дневно
+                help: Най-активни теми в последната година, месец, седмица или ден
+                monthly:
+                    title: Месечно
+                quarterly:
+                    title: Тримесечно
+                this_month: Месец
+                this_quarter: Тримесечие
+                this_week: Седмица
+                this_year: Година
+                title: Топ
+                today: Днес
+                weekly:
+                    title: Седмично
+                yearly:
+                    title: Годишно
+            unread:
+                help: теми които гледате или следите, с непрочетени публикации
+                lower_title_with_count:
+                    one: '%{count} непрочетен'
+                    other: '%{count} непрочетени'
+                title: Непрочетени
+                title_with_count:
+                    one: Непрочетен (%{count})
+                    other: Непрочетени (%{count})
+            unseen:
+                lower_title: непрегледани
+                title: Непрегледани
+            with_category: '%{filter} %{category} теми'
+            with_topics: '%{filter} теми'
+        topic:
+            create: Нова тема
+        user:
+            bookmarks: Отметки
+            messages:
+                inbox: Входяща кутия
+            profile: Профил
+    log_in: Вход
+    most_recent_poster: Последен Автор
+    not_found: Заявеният адрес или ресурс не може да бъде намерен.
+    not_logged_in: Трябва да сте логнат за да правите това.
+    original_poster: Автор
+    page_not_found:
+        page_title: Страницата не е намерена
+        search_button: Търсене
+        see_more: Повече
+    rss_description:
+        group_mentions: Последни споменавания от %{group_name}
+        group_posts: Последни публикации от @%{group_name}
+        latest: Последни теми
+        posts: Последни публикации
+        private_posts: Последни лични съобщения
+        top: Топ теми
+        top_all: Топ теми за всички времена
+        top_daily: Дневни топ теми
+        top_monthly: Месечни топ теми
+        top_quarterly: Тримесечни топ теми
+        top_weekly: Седмични топ теми
+        top_yearly: Годишни топ теми
+        user_posts: Последни публикации от @%{username}
+        user_topics: Последни теми от @%{username}
+    topics_in_category: Теми в '%{category}' група

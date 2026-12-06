@@ -1,0 +1,132 @@
+fa_IR:
+    category:
+        uncategorized_description: موضوعاتی که نیاز به دسته‌بندی ندارند، یا قابل دسته‌بندی نیستند.
+    frequent_poster: نویسنده مکرر
+    js:
+        filters:
+            bookmarks:
+                help: موضوعاتی که نشانک زده‌اید
+                title: نشانک‌ها
+            categories:
+                help: همه‌ی موضوعات در دسته‌‌بندی‌ها جای گرفتند
+                title: دسته‌‌بندی‌ها
+                title_in: دسته‌بندی - %{categoryName}
+            category:
+                help: موضوعات تازه در دستهٔ %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: فیلتر
+                reset: بازنشانی
+                title: نتایج فیلتر شده برای %{filter}
+            hot:
+                help: موضوعات برتر تازه
+                lower_title: داغ
+                title: داغ
+            latest:
+                help: موضوعات با نوشته‌های تازه
+                title: آخرین
+                title_with_count:
+                    one: آخرین (%{count})
+                    other: آخرین (%{count})
+            new:
+                all: همه
+                all_with_count: همه (%{count})
+                help: موضوعات ایجاد شده در چند روز گذشته
+                lower_title: جدید
+                lower_title_with_count:
+                    one: '%{count} تازه'
+                    other: '%{count} تازه'
+                replies: پاسخ‌ها
+                replies_with_count: پاسخ‌ها (%{count})
+                title: جدید
+                title_with_count:
+                    one: (%{count}) جدید
+                    other: (%{count}) جدید
+                topics: موضوعات
+                topics_with_count: موضوعات (%{count})
+            posted:
+                help: موضوعاتی که در آن‌ها نوشته دارید
+                title: نوشته‌های من
+            read:
+                help: 'موضوعاتی که شما خواندید، به ترتیب آخرین خوانده شده‌ها. '
+                title: خواندن
+            top:
+                all:
+                    title: همیشه
+                all_time: همیشه
+                custom: سفارشی
+                daily:
+                    title: روزانه
+                help: بیشترین موضوعات فعال در سال گذشته، ماه ، هفته یا روز
+                monthly:
+                    title: 'ماهیانه '
+                quarterly:
+                    title: چهار‌ماهه
+                this_month: ماه
+                this_quarter: چهار‌ماه
+                this_week: هفته
+                this_year: سال
+                title: برترین‌ها
+                today: امروز
+                weekly:
+                    title: هفتگی
+                yearly:
+                    title: 'سالیانه '
+            unread:
+                help: موضوعاتی که در حال حاضر دنبال می‌کنید یا پیگیری می‌کنید که حاوی نوشته های خوانده نشده هستند
+                lower_title_with_count:
+                    one: '%{count} خوانده نشده'
+                    other: '%{count} خوانده نشده'
+                title: خوانده‌ نشده‌
+                title_with_count:
+                    one: ' (%{count}) خوانده‌ نشده‌'
+                    other: ' (%{count}) خوانده‌ نشده‌'
+            unseen:
+                help: موضوعات جدید و موضوعاتی که در حال حاضر دنبال می‌کنید یا پیگیری می‌کنید که در آن‌ها پست‌های خوانده نشده وجود دارد
+                lower_title: دیده نشده
+                title: دیده نشده
+            with_category: '%{filter} %{category} موضوعات'
+            with_topics: '%{filter} موضوعات'
+        topic:
+            create: موضوع جدید
+            create_long: یک موضوع جدید ایجاد کنید
+        user:
+            bookmarks: نشانک‌ها
+            messages:
+                inbox: صندوق دریافت
+            profile: نمایه
+    log_in: ورود
+    most_recent_poster: جدیدترین نویسنده‌ها
+    not_found: URL یا منبع درخواست شده یافت نشد.
+    not_logged_in: برای انجام این‌کار شما باید وارد شوید.
+    original_poster: نویسنده اصلی
+    page_not_found:
+        page_title: صفحه پیدا نشد
+        search_button: جستجو
+        see_more: بیشتر
+        title: اوه! صفحه وجود ندارد یا خصوصی‌ است.
+    poster_description_joiner: '، '
+    powered_by_html: قدرت گرفته از <a href="https://www.discourse.org">دیسکورس</a>، بهترین نمایش با جاوا اسکریپت فعال.
+    rss_description:
+        badge: نشان %{display_name} در %{site_title}
+        group_mentions: آخرین اشاره‌ها از %{group_name}
+        group_posts: آخرین فرسته‌ها در گروه %{group_name}
+        hot: موضوعات داغ
+        latest: آخرین موضوعات
+        posts: آخرین فرسته‌ها
+        private_posts: آخرین پیام های شخصی
+        tag: موضوعات برچسب خورده
+        top: برترین موضوعات
+        top_all: برترین موضوعات در همیشه
+        top_daily: برتین موضوعات روزانه
+        top_monthly: برترین موضوعات ماهانه
+        top_quarterly: برترین موضوعات سه‌ماهه
+        top_weekly: برترین موضوعات هفتگی
+        top_yearly: برترین موضوعات سالانه
+        user_posts: آخرین فرسته‌ها از @%{username}
+        user_topics: آخرین موضوعات توسط @%{username}
+    topics_in_category: موضوعات دسته‌بندی '%{category}'

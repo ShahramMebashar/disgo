@@ -1,0 +1,114 @@
+gl:
+    category:
+        uncategorized_description: Temas que non teñen categoría ou non encaixan en ningunha das xa existentes.
+    frequent_poster: Publicador frecuente
+    js:
+        filters:
+            bookmarks:
+                help: temas que marcou
+                title: Marcadores
+            categories:
+                help: todos os temas agrupados por categoría
+                title: Categorías
+                title_in: Categoría - %{categoryName}
+            category:
+                help: últimos temas na categoría %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filtro
+                reset: restabelecer
+            latest:
+                help: temas con publicacións recentes
+                title: Últimos
+                title_with_count:
+                    one: Último (%{count})
+                    other: (%{count}) últimos
+            new:
+                all: Todas
+                help: temas creados nos últimos días
+                lower_title: novo
+                lower_title_with_count:
+                    one: '%{count} novo'
+                    other: '%{count} novos'
+                replies: Réplicas
+                title: Novo
+                title_with_count:
+                    one: (%{count}) novo
+                    other: (%{count}) novos
+                topics: Temas
+            posted:
+                help: temas nos que publicou
+            read:
+                help: temas que leu, partindo da última lectura
+                title: Lidos
+            top:
+                custom: Personalizado
+                daily:
+                    title: Diario
+                help: os temas máis activos no último ano, mes, semana ou día
+                monthly:
+                    title: Mensual
+                quarterly:
+                    title: Trimestral
+                this_month: Mes
+                this_quarter: Trimestre
+                this_week: Semana
+                this_year: Ano
+                title: Destacados
+                today: Hoxe
+                weekly:
+                    title: Semanal
+                yearly:
+                    title: Anual
+            unread:
+                help: temas con publicacións pendente de lectura que está observando ou seguindo
+                lower_title_with_count:
+                    one: '%{count} pendente de lectura'
+                    other: '%{count} pendentes de lectura'
+                title: Pendentes de lectura
+                title_with_count:
+                    one: (%{count}) pendente de ler
+                    other: (%{count}) pendentes de ler
+            with_category: Temas de %{filter} %{category}
+            with_topics: '%{filter} temas'
+        topic:
+            create: Novo tema
+        user:
+            bookmarks: Marcadores
+            messages:
+                inbox: Caixa de entrada
+            profile: Perfil
+    log_in: Acceder
+    most_recent_poster: Publicador máis recente
+    not_found: Non foi posible atopar o recurso ou o URL solicitado.
+    not_logged_in: Debe iniciar sesión para facer iso.
+    original_poster: Publicador orixinal
+    page_not_found:
+        page_title: Páxina non atopada
+        search_button: Buscar
+        see_more: Máis
+        title: Oopa! Esta páxina non existe ou é privada.
+    poster_description_joiner: ', '
+    powered_by_html: Con tecnoloxía de <a href="https://www.discourse.org">Discourse</a>, vese mellor con Java activado
+    rss_description:
+        badge: '%{display_name} insignia en %{site_title}'
+        group_mentions: Últimas mencións de %{group_name}
+        group_posts: Últimas publicacións de %{group_name}
+        latest: Últimos temas
+        posts: Últimas publicacións
+        private_posts: Últimas mensaxes privadas
+        tag: Temas etiquetados
+        top: Temas destacados
+        top_all: Todos os temas destacados
+        top_daily: Temas destacados do día
+        top_monthly: Temas destacados do mes
+        top_quarterly: Temas destacados do trimestre
+        top_weekly: Temas destacados da semana
+        top_yearly: Temas destacados do ano
+        user_posts: Últimas publicacións de @%{username}
+        user_topics: Últimos temas de @%{username}
+    topics_in_category: Temas na categoría '%{category}'

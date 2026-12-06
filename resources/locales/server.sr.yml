@@ -1,0 +1,99 @@
+sr:
+    js:
+        filters:
+            bookmarks:
+                help: teme koje ste markirali
+                title: Markiraj
+            categories:
+                help: sve teme grupirane po kategorijama
+                title: Kategorije
+                title_in: Kategorija - %{categoryName}
+            category:
+                help: poslednje teme u %{categoryName} kategoriji
+                title: '%{categoryName}'
+            filter:
+                button:
+                    label: Filter
+                reset: resetuj
+            latest:
+                help: teme sa nedavnim porukama
+                title: Poslednje
+                title_with_count:
+                    few: Poslednje (%{count})
+                    one: Poslednje (%{count})
+                    other: Poslednje (%{count})
+            new:
+                all: sve
+                help: teme otvorene u zadnjih par dana
+                lower_title: novo
+                lower_title_with_count:
+                    few: '%{count} novih'
+                    one: '%{count} nova'
+                    other: '%{count} novih'
+                replies: Odgovori
+                title: Novo
+                title_with_count:
+                    few: Nove (%{count})
+                    one: Nove (%{count})
+                    other: Nove (%{count})
+                topics: Teme
+            posted:
+                help: teme u kojima si pisao poruke
+            read:
+                help: Teme koje ste pročitali, po redu po kojem ste ih zadnji put čitali
+                title: Pročitano
+            top:
+                all:
+                    title: Svih vremena
+                all_time: Svih vremena
+                custom: Posebna
+                daily:
+                    title: Top dnevne
+                help: najaktivnije teme u poslednjih godinu, mesec, nedelju ili dan
+                monthly:
+                    title: Top mesečne
+                quarterly:
+                    title: Top kvartalne
+                this_month: Mesec
+                this_quarter: Kvartal
+                this_week: Nedelja
+                this_year: Godina
+                title: Top
+                today: Danas
+                weekly:
+                    title: Top nedeljne
+                yearly:
+                    title: Top godišnje
+            unread:
+                help: teme koje trenutno posmatrate ili pratite s nepročitanim porukama
+                lower_title_with_count:
+                    few: '%{count} nepročitanih'
+                    one: '%{count} nepročitana'
+                    other: '%{count} nepročitanih'
+                title: Nepročitano
+                title_with_count:
+                    few: Nepročitane (%{count})
+                    one: Nepročitane (%{count})
+                    other: Nepročitane (%{count})
+            with_category: '%{filter} %{category} teme'
+            with_topics: '%{filter} teme'
+        topic:
+            create: Nova Tema
+        user:
+            bookmarks: Markiraj
+            messages:
+                inbox: Primljeno
+            profile: Profil
+    log_in: Prijava
+    not_found: Zatraženi URL ili resurs nije pronađen.
+    not_logged_in: Niste prijavljeni da bi uradili to.
+    page_not_found:
+        search_button: Pretraži
+        see_more: Više
+    rss_description:
+        latest: Poslednje teme
+        tag: Označene teme
+        top: Top teme
+        user_posts: Poslednji postovi autora @%{username}
+        user_topics: Poslednje teme autora @%{username}
+    topics_in_category: Teme u '%{category}' kategoriji

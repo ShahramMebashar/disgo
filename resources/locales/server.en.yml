@@ -1,0 +1,146 @@
+en:
+    category:
+        uncategorized_description: Topics that don't need a category, or don't fit into any other existing category.
+    frequent_poster: Frequent Poster
+    js:
+        browser_update: Unfortunately, <a href="https://discourse.org/about#browser">your browser is unsupported</a>. Please <a href="https://browsehappy.com">switch to a supported browser</a> to view rich content, log in and reply.
+        filters:
+            bookmarks:
+                help: topics you have bookmarked
+                title: Bookmarks
+            categories:
+                help: all topics grouped by category
+                title: Categories
+                title_in: Category - %{categoryName}
+            category:
+                help: latest topics in the %{categoryName} category
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filter
+                reset: reset
+                results_for: 'Results for: %{query}'
+                title: Filtered results for %{filter}
+            hot:
+                help: top recent topics
+                lower_title: hot
+                title: Hot
+            latest:
+                help: topics with recent posts
+                title: Latest
+                title_with_count:
+                    one: Latest (%{count})
+                    other: Latest (%{count})
+            new:
+                all: All
+                all_tooltip: All new topics and topics replied to in the last few days
+                all_with_count: All (%{count})
+                help: topics created in the last few days
+                lower_title: new
+                lower_title_with_count:
+                    one: '%{count} new'
+                    other: '%{count} new'
+                new_replies_tooltip: New replies
+                new_topics_tooltip: New topics
+                replies: Replies
+                replies_with_count: Replies (%{count})
+                title: New
+                title_with_count:
+                    one: New (%{count})
+                    other: New (%{count})
+                topics: Topics
+                topics_with_count: Topics (%{count})
+            posted:
+                help: topics you have posted in
+                title: My posts
+            read:
+                help: topics you've read, in the order that you last read them
+                title: Read
+            top:
+                all:
+                    title: All time
+                all_time: All time
+                custom: Custom
+                daily:
+                    title: Daily
+                help: the most active topics in the last year, month, week or day
+                monthly:
+                    title: Monthly
+                quarterly:
+                    title: Quarterly
+                this_month: Month
+                this_quarter: Quarter
+                this_week: Week
+                this_year: Year
+                title: Top
+                today: Today
+                weekly:
+                    title: Weekly
+                yearly:
+                    title: Yearly
+            unified_new:
+                help: topics created or replied to in the last few days
+            unread:
+                help: topics you are currently watching or tracking with unread posts
+                lower_title_with_count:
+                    one: '%{count} unread'
+                    other: '%{count} unread'
+                title: Unread
+                title_with_count:
+                    one: Unread (%{count})
+                    other: Unread (%{count})
+            unseen:
+                help: new topics and topics you are currently watching or tracking with unread posts
+                lower_title: unseen
+                title: Unseen
+            with_category: '%{filter} %{category} topics'
+            with_topics: '%{filter} topics'
+        topic:
+            create: New Topic
+            create_long: Create a new topic
+        user:
+            bookmarks: Bookmarks
+            messages:
+                inbox: Inbox
+            profile: Profile
+    log_in: Log In
+    most_recent_poster: Most Recent Poster
+    not_found: The requested URL or resource could not be found.
+    not_logged_in: You need to be logged in to do that.
+    original_poster: Original Poster
+    page_not_found:
+        home: Take me home
+        page_title: Page Not Found
+        placeholder: Search topics by title or keywords…
+        popular_topics: Popular topics
+        recent_topics: Recent topics
+        search_button: Search
+        search_title: Try searching instead?
+        see_more: More
+        subtitle: We looked everywhere but couldn't find the page you were looking for.
+        title: Oops! That page doesn’t exist or is private.
+    poster_description_joiner: ', '
+    powered_by_html: Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled
+    recent_poster: Recent Poster
+    rss_description:
+        badge: '%{display_name} badge on %{site_title}'
+        group_mentions: Latest mentions from %{group_name}
+        group_posts: Latest posts from %{group_name}
+        hot: Hot topics
+        latest: Latest topics
+        posts: Latest posts
+        private_posts: Latest personal messages
+        tag: Tagged topics
+        top: Top topics
+        top_all: All time top topics
+        top_daily: Daily top topics
+        top_monthly: Monthly top topics
+        top_quarterly: Quarterly top topics
+        top_weekly: Weekly top topics
+        top_yearly: Yearly top topics
+        user_posts: Latest posts by @%{username}
+        user_topics: Latest topics by @%{username}
+    topics_in_category: Topics in the '%{category}' category

@@ -1,0 +1,148 @@
+lt:
+    category:
+        uncategorized_description: Temos, kurioms nereikia kategorijos arba kurios netelpa į jokią kitą esamą kategoriją.
+    js:
+        browser_update: Deja, <a href="https://discourse.org/about#browser">jūsų naršyklė nėra palaikoma</a>. Norėdami peržiūrėti išsamų turinį, prisijungti ir atsakyti, prašome <a href="https://browsehappy.com">pereiti prie palaikomos naršyklės</a>.
+        filters:
+            bookmarks:
+                help: Temos, kurias pažymėjai
+                title: Žymės
+            categories:
+                help: Visos temos sugrupuotos pagal kategoriją
+                title: Kategorijos
+                title_in: Kategorija - %{categoryName}
+            category:
+                help: paskutinės temos kategorijoje %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    few: '%{categoryName} (%{count})'
+                    many: '%{categoryName} (%{count})'
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filtruoti
+                reset: nustatyti iš naujo
+                results_for: 'Rezultatai pagal užklausą: %{query}'
+                title: Filtruoti rezultatai pagal užklausą %{filter}
+            hot:
+                help: populiariausios naujausios temos
+                lower_title: karšta
+                title: Karšta
+            latest:
+                help: temos su paskutiniais įrašais
+                title: Paskutinės
+                title_with_count:
+                    few: Paskutinės (%{count})
+                    many: Paskutinės (%{count})
+                    one: Paskutinis (%{count})
+                    other: Paskutinės (%{count})
+            new:
+                all: Visos
+                all_tooltip: Visos naujos temos ir temos, į kurias atsakyta per pastarąsias kelias dienas
+                all_with_count: Visi (%{count})
+                help: temos, sukurtos per pastarąsias kelias dienas
+                lower_title: nauja
+                lower_title_with_count:
+                    few: '%{count} nauji'
+                    many: '%{count} naujų'
+                    one: '%{count} nauja'
+                    other: '%{count} naujų'
+                new_replies_tooltip: Nauji atsakymai
+                new_topics_tooltip: Naujos temos
+                replies: Atsakymai
+                replies_with_count: Atsakymai (%{count})
+                title: Nauja
+                title_with_count:
+                    few: Naujos (%{count})
+                    many: Naujų (%{count})
+                    one: Naujas (%{count})
+                    other: Naujos (%{count})
+                topics: Temos
+                topics_with_count: Temos (%{count})
+            posted:
+                help: temos, kuriose yra tavo įrašas
+                title: Mano įrašai
+            read:
+                help: Temos, kurias perskaitei, pagal paskutinių perskaitytų temų tvarką
+                title: Perskaityti
+            top:
+                all:
+                    title: Visą laiką
+                all_time: Visą laiką
+                custom: Išskirtinės
+                daily:
+                    title: Kasdien
+                help: pačios aktyviausios temos paskutiniaisiais metais, mėnesį, savaitę ar dieną
+                monthly:
+                    title: Kas mėnesį
+                quarterly:
+                    title: Kas ketvirtį
+                this_month: Per mėnesį
+                this_quarter: Per ketvirtį
+                this_week: Per savaitę
+                this_year: Metai
+                title: Populiarios
+                today: Šiandien
+                weekly:
+                    title: Kas savaitę
+                yearly:
+                    title: Kasmet
+            unified_new:
+                help: temos, sukurtos arba į kurias atsakyta per pastarąsias kelias dienas
+            unread:
+                help: temos, kurias šiuo metu stebite ir kuriose yra neskaitytų pranešimų
+                lower_title_with_count:
+                    few: '%{count} neperskaityti'
+                    many: '%{count} neperskaitytų'
+                    one: '%{count} neperskaitytas'
+                    other: '%{count} neperskaitytų'
+                title: Neperskaitytos
+                title_with_count:
+                    few: Neperskaitytos (%{count})
+                    many: Neperskaitytos (%{count})
+                    one: Neperskaitytas (%{count})
+                    other: Neperskaitytos (%{count})
+            unseen:
+                help: naujos temos ir temos, kurias šiuo metu stebite arba stebite su neskaitytais įrašais
+                lower_title: nematytas
+                title: Nematytas
+            with_category: '%{filter} %{category} temos'
+            with_topics: '%{filter} temos'
+        topic:
+            create: Nauja Tema
+            create_long: Sukurti naują temą
+        user:
+            bookmarks: Žymės
+            messages:
+                inbox: Pranešimų dėžutė
+            profile: Profilis
+    log_in: Prisijungti
+    not_found: Nepavyko rasti prašomo URL ar šaltinio.
+    not_logged_in: Norint tęsti, jums reikia būti prisijungusiam.
+    page_not_found:
+        page_title: Puslapis nerastas
+        search_button: Paieška
+        see_more: Daugiau
+        title: Oi! Šis puslapis neegzistuoja arba yra privatus.
+    poster_description_joiner: ', '
+    powered_by_html: Veikia  <a href="https://www.discourse.org">Discourse</a> pagrindu; geriausiai veikia įjungus „JavaScript“
+    rss_description:
+        badge: '%{display_name} ženklelis puslapyje %{site_title}'
+        group_mentions: Naujausi minėjimai iš %{group_name}
+        group_posts: Naujausi įrašai iš %{group_name}
+        hot: Karštos temos
+        latest: Naujausios temos
+        posts: Naujausi įrašai
+        private_posts: Naujausios asmeninės žinutės
+        tag: Prisegtos temos
+        top: Top temos
+        top_all: Visų laikų Top temos
+        top_daily: Dienos Top temos
+        top_monthly: Mėnesio Top temos
+        top_quarterly: Ketvirčio Top temos
+        top_weekly: Savaitės Top temos
+        top_yearly: Metų Top temos
+        user_posts: Naujausi įrašai nario@%{username}
+        user_topics: Naujausios temos nario @%{username}
+    topics_in_category: Temos kategorijoje '%{category}'

@@ -1,0 +1,113 @@
+ca:
+    category:
+        uncategorized_description: Temes que no necessiten una categoria o no encaixen a cap altra categoria existent.
+    frequent_poster: Ha publicat amb freqüència
+    js:
+        filters:
+            bookmarks:
+                help: temes que heu marcat com a preferits
+                title: Preferits
+            categories:
+                help: tots els temes agrupats per categoria
+                title: Categories
+                title_in: Categoria - %{categoryName}
+            category:
+                help: 'temes més recents en la categoria %{categoryName} '
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filtre
+                reset: restableix
+            latest:
+                help: temes amb publicacions recents
+                title: Més recents
+                title_with_count:
+                    one: Darrer (%{count})
+                    other: Més recents (%{count})
+            new:
+                all: Tot
+                help: temes creats durant els darrers dies
+                lower_title: nou
+                lower_title_with_count:
+                    one: '%{count} nou'
+                    other: '%{count} nous'
+                replies: Respostes
+                title: Nous
+                title_with_count:
+                    one: Nou (%{count})
+                    other: Nous (%{count})
+                topics: Temes
+            posted:
+                help: temes en què heu publicat
+            read:
+                help: temes que heu llegit, segons l'ordre de lectura
+                title: Llegit
+            top:
+                custom: Personalitzat
+                daily:
+                    title: Diàriament
+                help: els temes més actius durant el darrer any, mes, setmana o dia
+                monthly:
+                    title: Mensualment
+                quarterly:
+                    title: Trimestralment
+                this_month: Mes
+                this_quarter: Trimestre
+                this_week: Setmana
+                this_year: Any
+                title: Principals
+                today: Avui
+                weekly:
+                    title: Setmanalment
+                yearly:
+                    title: Anualment
+            unread:
+                help: temes que vigileu o seguiu amb publicacions no llegides
+                lower_title_with_count:
+                    one: '%{count} no llegit'
+                    other: '%{count} no llegits'
+                title: No llegits
+                title_with_count:
+                    one: No llegit (%{count})
+                    other: No llegits (%{count})
+            with_category: '%{filter} %{category} temes'
+            with_topics: '%{filter} temes'
+        topic:
+            create: Tema nou
+        user:
+            bookmarks: Preferits
+            messages:
+                inbox: Safata d'entrada
+            profile: Perfil
+    log_in: Inicia la sessió
+    most_recent_poster: Qui ha publicat més recentment
+    not_found: 'No s''ha trobat l''URL o el recurs sol·licitat. '
+    not_logged_in: 'Cal que inicieu sessió per a fer això. '
+    original_poster: Autor original
+    page_not_found:
+        page_title: Pàgina no trobada
+        search_button: Cerca
+        see_more: Més
+        title: Ai! Aquesta pàgina no existeix o és privada.
+    powered_by_html: Funciona gràcies a <a href="https://www.discourse.org">Discourse</a>. Per a una millor experiència visiteu-nos amb JavaScript activat.
+    rss_description:
+        badge: '%{display_name}insígnia en %{site_title}'
+        group_mentions: Mencions més recents de %{group_name}
+        group_posts: Publicacions més recents de %{group_name}
+        latest: Temes més recents
+        posts: Publicacions més recents
+        private_posts: Missatges personals més recents
+        tag: Temes etiquetats
+        top: Temes principals
+        top_all: Temes principals de tots els temps
+        top_daily: Temés principals del dia
+        top_monthly: Temes principals del mes
+        top_quarterly: Temes principals del trimestre
+        top_weekly: Temes principals de la setmana
+        top_yearly: Temes principals de l'any
+        user_posts: Publicacions més recents per @%{username}
+        user_topics: Temes més recents per @%{username}
+    topics_in_category: 'Temes en la categoria ''%{category}'' '

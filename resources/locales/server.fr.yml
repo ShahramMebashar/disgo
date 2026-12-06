@@ -1,0 +1,145 @@
+fr:
+    category:
+        uncategorized_description: Les sujets qui n'ont pas besoin d'une catégorie ou qui ne correspondent à aucune catégorie existante.
+    frequent_poster: Auteur fréquent
+    js:
+        browser_update: Malheureusement, <a href="https://discourse.org/about#browser">votre navigateur n'est pas pris en charge</a>. Merci de <a href="https://browsehappy.com">mettre à jour votre navigateur</a> pour afficher le contenu enrichi, vous connecter et répondre.
+        filters:
+            bookmarks:
+                help: sujets auxquels vous avez mis un signet
+                title: Signets
+            categories:
+                help: tous les sujets regroupés par catégorie
+                title: Catégories
+                title_in: Catégorie - %{categoryName}
+            category:
+                help: derniers sujets dans la catégorie %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filtrer
+                reset: rétablir
+                title: Résultats filtrés pour %{filter}
+            hot:
+                help: principaux sujets récents
+                lower_title: populaire
+                title: Populaire
+            latest:
+                help: sujets avec des messages récents
+                title: Récents
+                title_with_count:
+                    one: Récent (%{count})
+                    other: Récents (%{count})
+            new:
+                all: Tout
+                all_tooltip: Tous les nouveaux sujets et les sujets ayant reçu une réponse au cours des derniers jours
+                all_with_count: Tous (%{count})
+                help: sujets créés dans les derniers jours
+                lower_title: nouveau
+                lower_title_with_count:
+                    one: '%{count} nouveau'
+                    other: '%{count} nouveaux'
+                new_replies_tooltip: Nouvelles réponses
+                new_topics_tooltip: Nouveaux sujets
+                replies: Réponses
+                replies_with_count: Réponses (%{count})
+                title: Nouveau
+                title_with_count:
+                    one: Nouveau (%{count})
+                    other: Nouveaux (%{count})
+                topics: Sujets
+                topics_with_count: Sujets (%{count})
+            posted:
+                help: sujets auxquels vous avez participé
+                title: Mes publications
+            read:
+                help: sujets que vous avez lus, dans l'ordre de dernière lecture
+                title: Lus
+            top:
+                all:
+                    title: Depuis toujours
+                all_time: Depuis toujours
+                custom: Personnalisé
+                daily:
+                    title: Quotidien
+                help: les meilleurs sujets de l'année, du mois, de la semaine ou du jour
+                monthly:
+                    title: Mensuel
+                quarterly:
+                    title: Trimestriel
+                this_month: Mois
+                this_quarter: Trimestre
+                this_week: Semaine
+                this_year: Année
+                title: Top
+                today: Aujourd'hui
+                weekly:
+                    title: Hebdomadaire
+                yearly:
+                    title: Annuel
+            unified_new:
+                help: sujets créés ou auxquels on a répondu au cours des derniers jours
+            unread:
+                help: sujets avec des messages non lus que vous suivez ou surveillez
+                lower_title_with_count:
+                    one: '%{count} non lu'
+                    other: '%{count} non lus'
+                title: Non lus
+                title_with_count:
+                    one: Non lu (%{count})
+                    other: Non lus (%{count})
+            unseen:
+                help: nouveaux sujets et sujets que vous suivez ou surveillez avec des messages non lus
+                lower_title: non lu(s)
+                title: Non lu(s)
+            with_category: Sujets %{filter} sur %{category}
+            with_topics: Sujets %{filter}
+        topic:
+            create: Créer un sujet
+            create_long: Créer un nouveau sujet
+        user:
+            bookmarks: Signets
+            messages:
+                inbox: Boîte de réception
+            profile: Profil
+    log_in: Se connecter
+    most_recent_poster: Auteur le plus récent
+    not_found: L'URL ou la ressource demandée n'a pas été retrouvée.
+    not_logged_in: Vous devez être connecté(e) pour effectuer cette opération.
+    original_poster: Créateur du sujet
+    page_not_found:
+        home: Me ramener à l'accueil
+        page_title: Page introuvable
+        placeholder: Rechercher des sujets par titre ou mots-clés…
+        popular_topics: Sujets populaires
+        recent_topics: Sujets récents
+        search_button: Rechercher
+        search_title: Et si vous essayiez plutôt une recherche ?
+        see_more: Plus
+        subtitle: Nous avons cherché partout, mais nous n'avons pas trouvé la page que vous recherchiez.
+        title: Oups ! Cette page n'existe pas ou est privée.
+    poster_description_joiner: ', '
+    powered_by_html: Optimisé par <a href="https://www.discourse.org">Discourse</a>, le rendu est meilleur quand JavaScript est activé.
+    recent_poster: Auteur récent
+    rss_description:
+        badge: Badge %{display_name} sur %{site_title}
+        group_mentions: Dernières mentions de %{group_name}
+        group_posts: Derniers messages de %{group_name}
+        hot: Sujets populaires
+        latest: Sujets récents
+        posts: Messages récents
+        private_posts: Derniers messages directs
+        tag: Sujets étiquetés
+        top: Meilleurs sujets
+        top_all: Meilleurs sujets de tous les temps
+        top_daily: Meilleurs sujets du jour
+        top_monthly: Meilleurs sujets du mois
+        top_quarterly: Meilleurs sujets du semestre
+        top_weekly: Meilleurs sujets de la semaine
+        top_yearly: Meilleurs sujets de l'année
+        user_posts: Derniers messages de @%{username}
+        user_topics: Derniers sujets de @%{username}
+    topics_in_category: Sujets dans la catégorie « %{category} »

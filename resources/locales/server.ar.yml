@@ -1,0 +1,169 @@
+ar:
+    category:
+        uncategorized_description: الموضوعات التي لا تحتاج إلي فئة أو لا تندرج تحت أي فئة أخرى.
+    frequent_poster: ناشر متكرر
+    js:
+        browser_update: للأسف، <a href="https://discourse.org/about#browser">متصفحك غير مدعوم</a>. يُرجى <a href="https://browsehappy.com">التبديل إلى متصفح مدعوم</a> لعرض المحتوى الغني، وتسجيل الدخول والرد.
+        filters:
+            bookmarks:
+                help: الموضوعات التي وضعت عليها إشارة مرجعية
+                title: الإشارات المرجعية
+            categories:
+                help: كل الموضوعات مجمَّعة حسب الفئة
+                title: الفئات
+                title_in: الفئة - %{categoryName}
+            category:
+                help: الموضوعات الحديثة في الفئة %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    few: ‏%{categoryName} ‏(%{count})
+                    many: ‏%{categoryName} ‏(%{count})
+                    one: ‏%{categoryName} ‏(%{count})
+                    other: ‏%{categoryName} ‏(%{count})
+                    two: ‏%{categoryName} ‏(%{count})
+                    zero: ‏%{categoryName} ‏(%{count})
+            filter:
+                button:
+                    label: المرشح
+                reset: إعادة التعيين
+                title: تمت تصفية النتائج حسب %{filter}
+            hot:
+                help: أهم الموضوعات الحديثة
+                lower_title: رائج
+                title: رائج
+            latest:
+                help: الموضوعات ذات المنشورات الحديثة
+                title: الحديثة
+                title_with_count:
+                    few: الحديثة (%{count})
+                    many: الحديثة (%{count})
+                    one: الحديثة (%{count})
+                    other: الحديثة (%{count})
+                    two: الحديثة (%{count})
+                    zero: الحديثة (%{count})
+            new:
+                all: الكل
+                all_tooltip: جميع الموضوعات الجديدة والموضوعات التي تلقت ردودًا خلال الأيام القليلة الماضية
+                all_with_count: الكل (%{count})
+                help: الموضوعات التي تم إنشاؤها في الأيام القليلة الماضية
+                lower_title: الجديدة
+                lower_title_with_count:
+                    few: '%{count} جديدة'
+                    many: '%{count} جديدًا'
+                    one: '%{count} جديد'
+                    other: '%{count} جديد'
+                    two: '%{count} جديدان'
+                    zero: '%{count} جديد'
+                new_replies_tooltip: الردود الجديدة
+                new_topics_tooltip: الموضوعات الجديدة
+                replies: الردود
+                replies_with_count: الردود (%{count})
+                title: الجديدة
+                title_with_count:
+                    few: الجديدة (%{count})
+                    many: الجديدة (%{count})
+                    one: الجديدة (%{count})
+                    other: الجديدة (%{count})
+                    two: الجديدة (%{count})
+                    zero: الجديدة (%{count})
+                topics: الموضوعات
+                topics_with_count: الموضوعات (%{count})
+            posted:
+                help: الموضوعات التي نشرت فيها
+                title: منشوراتي
+            read:
+                help: الموضوعات التي قرأتها بالترتيب حسب آخر موضوع قرأته
+                title: المقروءة
+            top:
+                all:
+                    title: طوال الوقت
+                all_time: طوال الوقت
+                custom: مخصَّصة
+                daily:
+                    title: يوميًا
+                help: أكثر الموضوعات نشاطًا في آخر عام أو شهر أو أسبوع أو يوم
+                monthly:
+                    title: شهريًا
+                quarterly:
+                    title: ربع سنوي
+                this_month: الشهر
+                this_quarter: ربع السنة
+                this_week: الأسبوع
+                this_year: العام
+                title: الأكثر نشاطًا
+                today: اليوم
+                weekly:
+                    title: أسبوعيًا
+                yearly:
+                    title: سنويًا
+            unified_new:
+                help: الموضوعات التي تم إنشاؤها أو التي تلقَّت ردودًا خلال الأيام القليلة الماضية
+            unread:
+                help: الموضوعات التي تراقبها أو تتتبَّعها وتتضمَّن منشورات غير مقروءة
+                lower_title_with_count:
+                    few: '%{count} غير مقروءة'
+                    many: '%{count} غير مقروءة'
+                    one: '%{count} غير مقروء'
+                    other: '%{count} غير مقروءة'
+                    two: '%{count} غير مقروءين'
+                    zero: '%{count} غير مقروء'
+                title: غير المقروءة
+                title_with_count:
+                    few: غير المقروءة (%{count})
+                    many: غير المقروءة (%{count})
+                    one: غير المقروءة (%{count})
+                    other: غير المقروءة (%{count})
+                    two: غير المقروءة (%{count})
+                    zero: غير المقروءة (%{count})
+            unseen:
+                help: الموضوعات الجديدة والموضوعات التي تراقبها أو تتتبَّعها حاليًا وبها منشورات غير مقروءة
+                lower_title: غير المُشاهَدة
+                title: غير المُشاهَدة
+            with_category: موضوعات %{filter} في %{category}
+            with_topics: موضوعات %{filter}
+        topic:
+            create: موضوع جديد
+            create_long: إنشاء موضوع جديد
+        user:
+            bookmarks: الإشارات المرجعية
+            messages:
+                inbox: صندوق الوارد
+            profile: الملف الشخصي
+    log_in: تسجيل الدخول
+    most_recent_poster: أحدث كاتب منشور
+    not_found: تعذَّر العثور على عنوان URL أو المورد المطلوب.
+    not_logged_in: عليك تسجيل الدخول لإجراء ذلك.
+    original_poster: كاتب المنشور الأصلي
+    page_not_found:
+        home: الانتقال إلى الصفحة الرئيسية
+        page_title: الصفحة غير موجودة
+        placeholder: البحث عن الموضوعات باستخدام العنوان أو الكلمات الرئيسية…
+        popular_topics: الموضوعات الرائجة
+        recent_topics: الموضوعات الحديثة
+        search_button: البحث
+        search_title: لماذا لا تحاول البحث بدلاً من ذلك؟
+        see_more: المزيد
+        subtitle: بحثنا في كل مكان، لكن لم نتمكن من العثور على الصفحة التي تبحث عنها.
+        title: عذرًا! هذه الصفحة غير موجودة أو خاصة.
+    poster_description_joiner: '، '
+    powered_by_html: بدعم من <a href="http://www.discourse.org">Discourse</a>، يُفضَّل عرضه مع تفعيل JavaScript
+    recent_poster: ناشر حديث
+    rss_description:
+        badge: الشارة %{display_name} على %{site_title}
+        group_mentions: آخر الإشارات من %{group_name}
+        group_posts: آخر المنشورات من %{group_name}
+        hot: الموضوعات الرائجة
+        latest: أحدث الموضوعات
+        posts: آخر المنشورات
+        private_posts: آخر الرسائل الخاصة
+        tag: الموضوعات الموسومة
+        top: الموضوعات الأكثر نشاطًا
+        top_all: الموضوعات الأكثر نشاطًا على الإطلاق
+        top_daily: الموضوعات الأكثر نشاطًا يوميًا
+        top_monthly: الموضوعات الأكثر نشاطًا شهريًا
+        top_quarterly: الموضوعات الأكثر نشاطًا كل 3 أشهر
+        top_weekly: الموضوعات الأكثر نشاطًا أسبوعيًا
+        top_yearly: الموضوعات الأكثر نشاطًا سنويًا
+        user_posts: آخر المنشورات من @%{username}
+        user_topics: أحدث الموضوعات من @%{username}
+    topics_in_category: الموضوعات في الفئة "%{category}"

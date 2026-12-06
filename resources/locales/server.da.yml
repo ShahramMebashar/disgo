@@ -1,0 +1,126 @@
+da:
+    category:
+        uncategorized_description: Emner der ikke behøver kategori, eller ikke passer i eksisterende kategori.
+    frequent_poster: Hyppig forfatter
+    js:
+        filters:
+            bookmarks:
+                help: emner du har bogmærket
+                title: Bogmærker
+            categories:
+                help: alle emner grupperet efter kategori
+                title: Kategorier
+                title_in: Kategori - %{categoryName}
+            category:
+                help: seneste emner i kategorien %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filter
+                reset: nulstil
+            latest:
+                help: de seneste emner
+                title: Seneste
+                title_with_count:
+                    one: Seneste (%{count})
+                    other: Seneste (%{count})
+            new:
+                all: Alle
+                all_with_count: Alle (%{count})
+                help: emner oprettet i de seneste par dage
+                lower_title: nye
+                lower_title_with_count:
+                    one: '%{count} ny'
+                    other: '%{count} nye'
+                replies: Svar
+                replies_with_count: Svar (%{count})
+                title: Nye
+                title_with_count:
+                    one: Nye (%{count})
+                    other: Nye (%{count})
+                topics: Emner
+                topics_with_count: Emner (%{count})
+            posted:
+                help: emner du har skrevet indlæg i
+                title: Mine indlæg
+            read:
+                help: emner, du har læst, i den rækkefølge, du sidst læste dem
+                title: Læste
+            top:
+                all:
+                    title: Altid
+                all_time: Altid
+                custom: Tilpasset
+                daily:
+                    title: Dagligt
+                help: de mest aktive emner i det sidse år, måned, uge eller dag
+                monthly:
+                    title: Månedligt
+                quarterly:
+                    title: Kvartalvis
+                this_month: Måned
+                this_quarter: Kvartal
+                this_week: Uge
+                this_year: År
+                title: Top
+                today: I dag
+                weekly:
+                    title: Ugentligt
+                yearly:
+                    title: Årligt
+            unread:
+                help: emner du overvåger eller følger med i lige nu med ulæste indlæg
+                lower_title_with_count:
+                    one: '%{count} ulæst'
+                    other: '%{count} ulæste'
+                title: Ulæste
+                title_with_count:
+                    one: Ulæst (%{count})
+                    other: Ulæste (%{count})
+            unseen:
+                lower_title: usete
+                title: Usete
+            with_category: '%{filter} %{category} emner'
+            with_topics: '%{filter} emner'
+        topic:
+            create: Nyt emne
+            create_long: Opret et nyt emne
+        user:
+            bookmarks: Bogmærker
+            messages:
+                inbox: Indbakke
+            profile: Profil
+    log_in: Log ind
+    most_recent_poster: Seneste forfatter
+    not_found: Den anmodede URL eller ressource kunne ikke findes.
+    not_logged_in: Du skal logge på for at kunne dette.
+    original_poster: Oprindelig forfatter
+    page_not_found:
+        page_title: Side ikke fundet
+        recent_topics: Seneste emner
+        search_button: Søg
+        see_more: Flere
+        title: Ups! Den side eksisterer ikke eller også er den privat.
+    poster_description_joiner: ', '
+    powered_by_html: Drivet af <a href="https://www.discourse.org">Discourse</a>, ses bedst med JavaScript slået til
+    rss_description:
+        badge: '%{display_name} emblem på %{site_title}'
+        group_mentions: Seneste nævnelser fra %{group_name}
+        group_posts: Seneste indlæg fra %{group_name}
+        latest: Seneste emner
+        posts: Seneste indlæg
+        private_posts: Seneste personlige beskeder
+        tag: Markerede emner
+        top: Populære emner
+        top_all: Top-emner over tid
+        top_daily: Top-emner per dag
+        top_monthly: Top-emner per måned
+        top_quarterly: Top-emner per kvartal
+        top_weekly: Top-emner per uge
+        top_yearly: Top-emner per år
+        user_posts: Seneste indlæg af @%{username}
+        user_topics: Sidste emner af @%{username}
+    topics_in_category: Emner i kategorien '%{category}'

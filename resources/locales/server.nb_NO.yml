@@ -1,0 +1,118 @@
+nb_NO:
+    category:
+        uncategorized_description: Emne som ikke trenger en kategori eller som ikke passer i noen av de andre kategoriene.
+    js:
+        filters:
+            bookmarks:
+                help: emner du har bokmerket
+                title: Bokmerker
+            categories:
+                help: alle emner sortert etter kategori
+                title: Kategorier
+                title_in: Kategori - %{categoryName}
+            category:
+                help: siste emner i %{categoryName}-kategorien
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filtrer
+                reset: tilbakestill
+            latest:
+                help: emner med nylige innlegg
+                title: Siste
+                title_with_count:
+                    one: Siste (%{count})
+                    other: Siste (%{count})
+            new:
+                all: Alle
+                help: emner opprettet de siste dagene
+                lower_title: ny
+                lower_title_with_count:
+                    one: '%{count} ny'
+                    other: '%{count} nye'
+                replies: Svar
+                title: Nye
+                title_with_count:
+                    one: Nye (%{count})
+                    other: Nye (%{count})
+                topics: Emner
+            posted:
+                help: emner du har bidratt med innlegg i
+            read:
+                help: emner du har lest, i den rekkefølgen du sist leste dem
+                title: Lest
+            top:
+                all:
+                    title: Hele tiden
+                all_time: Hele tiden
+                custom: Egendefinert
+                daily:
+                    title: Daglig
+                help: 'de mest aktive emnene det siste året, den siste måneden, uken eller dagen '
+                monthly:
+                    title: Månedlig
+                quarterly:
+                    title: Kvartalsvis
+                this_month: Den siste måneden
+                this_quarter: Det siste kvartalet
+                this_week: Den siste uken
+                this_year: Det siste året
+                title: Aktive
+                today: I dag
+                weekly:
+                    title: Ukentlig
+                yearly:
+                    title: Årlig
+            unread:
+                help: emner du følger eller overvåker for øyeblikket, med uleste innlegg
+                lower_title_with_count:
+                    one: '%{count} ulest'
+                    other: '%{count} uleste'
+                title: Uleste
+                title_with_count:
+                    one: Ulest (%{count})
+                    other: Ulest (%{count})
+            unseen:
+                lower_title: usette
+                title: Usette
+            with_category: '%{filter} %{category} emner'
+            with_topics: '%{filter} emner'
+        topic:
+            create: Nytt emne
+            create_long: Opprett et nytt emne
+        user:
+            bookmarks: Bokmerker
+            messages:
+                inbox: Innboks
+            profile: Profil
+    log_in: Logg inn
+    most_recent_poster: Ferskeste innlegg av
+    not_found: Den etterspurte URL eller ressurs ble ikke funnet
+    not_logged_in: Du må være innlogget for å gjøre det.
+    page_not_found:
+        page_title: Side Ikke funnet
+        search_button: Søk
+        see_more: Mer
+        title: Oisann! Den siden finnes ikke eller er privat.
+    powered_by_html: Drives av <a href="https://www.discourse.org">Discourse</a>, og ser best ut med JavaScript aktivert
+    rss_description:
+        badge: '%{display_name} merke på %{site_title}'
+        group_mentions: Siste omtalelser %{group_name}
+        group_posts: Siste innlegg fra %{group_name}
+        latest: Siste emner
+        posts: Siste innlegg
+        private_posts: Siste personlige beskjeder
+        tag: Emner med stikkord
+        top: Mest populære emner
+        top_all: Tidenes mest populære emner
+        top_daily: Dagens mest populære emner
+        top_monthly: Månedens mest populære emner
+        top_quarterly: Kvartalets mest populære emner
+        top_weekly: Ukens mest populære emner
+        top_yearly: Årets mest populære emner
+        user_posts: Siste innlegg av @%{username}
+        user_topics: Siste emner av @%{username}
+    topics_in_category: Emner i '%{category}'-kategorien

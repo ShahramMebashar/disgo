@@ -1,0 +1,140 @@
+zh_CN:
+    category:
+        uncategorized_description: 不需要类别或不适合任何其他现有类别的话题。
+    frequent_poster: 频繁发帖人
+    js:
+        browser_update: 很抱歉，<a href="https://discourse.org/about#browser">您的浏览器不受支持</a>。请<a href="https://browsehappy.com">切换到支持的浏览器</a>以查看富内容、登录并回复。
+        filters:
+            bookmarks:
+                help: 您已添加书签的话题
+                title: 书签
+            categories:
+                help: 按类别分组的所有话题
+                title: 类别
+                title_in: 类别 - %{categoryName}
+            category:
+                help: '%{categoryName}类别中的最新话题'
+                title: '%{categoryName}'
+                title_with_count:
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: 筛选
+                reset: 重置
+                results_for: 搜索结果： %{query}
+                title: '%{filter} 的筛选结果'
+            hot:
+                help: 最近热门话题
+                lower_title: 热门
+                title: 热门
+            latest:
+                help: 有新帖子的话题
+                title: 最新
+                title_with_count:
+                    other: 最新 (%{count})
+            new:
+                all: 所有
+                all_tooltip: 所有新话题和过去几天回复的话题
+                all_with_count: 所有 (%{count})
+                help: 最近几天创建的话题
+                lower_title: 新
+                lower_title_with_count:
+                    other: '%{count} 新'
+                new_replies_tooltip: 新回复
+                new_topics_tooltip: 新话题
+                replies: 回复
+                replies_with_count: 回复 (%{count})
+                title: 新
+                title_with_count:
+                    other: 新 (%{count})
+                topics: 话题
+                topics_with_count: 话题 (%{count})
+            posted:
+                help: 您发过帖子的话题
+                title: 我的帖子
+            read:
+                help: 您已读过的话题，按您上次阅读它们的顺序排序
+                title: 已读
+            top:
+                all:
+                    title: 所有时间
+                all_time: 所有时间
+                custom: 自定义
+                daily:
+                    title: 每天
+                help: 过去一年、一个月、一周或一天中最活跃的话题
+                monthly:
+                    title: 每月
+                quarterly:
+                    title: 每季度
+                this_month: 月
+                this_quarter: 季度
+                this_week: 周
+                this_year: 年
+                title: 排行榜
+                today: 今天
+                weekly:
+                    title: 每周
+                yearly:
+                    title: 每年
+            unified_new:
+                help: 最近几天创建或回复的话题
+            unread:
+                help: 您当前正在关注或跟踪，具有未读帖子的话题
+                lower_title_with_count:
+                    other: '%{count} 未读'
+                title: 未读
+                title_with_count:
+                    other: 未读 (%{count})
+            unseen:
+                help: 新话题和您当前正在关注或跟踪，具有未读帖子的话题
+                lower_title: 未读
+                title: 未读
+            with_category: '%{filter}%{category}话题'
+            with_topics: '%{filter}话题'
+        topic:
+            create: 新建话题
+            create_long: 创建新话题
+        user:
+            bookmarks: 书签
+            messages:
+                inbox: 收件箱
+            profile: 个人资料
+    log_in: 登录
+    most_recent_poster: 最新发帖人
+    not_found: 找不到请求的 URL 或资源。
+    not_logged_in: 您需要登录才能执行此操作。
+    original_poster: 原始发帖人
+    page_not_found:
+        home: 返回首页
+        page_title: 找不到页面
+        placeholder: 通过标题或关键字搜索话题…
+        popular_topics: 热门话题
+        recent_topics: 近期话题
+        search_button: 搜索
+        search_title: 尝试改为搜索？
+        see_more: 更多
+        subtitle: 我们找遍了所有地方，但没有找到您要找的页面。
+        title: 糟糕！该页面不存在或者是一个不公开页面。
+    poster_description_joiner: 、
+    powered_by_html: 由 <a href="https://www.discourse.org">Discourse</a> 提供技术支持，启用 JavaScript 以获得最佳体验
+    recent_poster: 最近的发帖人
+    rss_description:
+        badge: '%{site_title}上的%{display_name}徽章'
+        group_mentions: '%{group_name} 的最近提及'
+        group_posts: '%{group_name} 的最近帖子'
+        hot: 热门话题
+        latest: 最新话题
+        posts: 最新帖子
+        private_posts: 最新个人消息
+        tag: 带标签的话题
+        top: 热门话题
+        top_all: 所有时间热门话题
+        top_daily: 每日热门话题
+        top_monthly: 月度热门话题
+        top_quarterly: 季度热门话题
+        top_weekly: 每周热门话题
+        top_yearly: 年度热门话题
+        user_posts: '%{username} 的最新帖子'
+        user_topics: '%{username} 的最新话题'
+    topics_in_category: '''%{category}'' 类别中的话题'

@@ -1,0 +1,156 @@
+ru:
+    category:
+        uncategorized_description: Темы, которым не нужна категория, или которые не соответствуют ни одной из существующих категорий.
+    frequent_poster: Частый автор
+    js:
+        browser_update: К сожалению,<a href="https://discourse.org/about#browser">ваш браузер не поддерживается</a>. <a href="https://browsehappy.com">Обновите его</a> для полноценной работы с сайтом.
+        filters:
+            bookmarks:
+                help: темы, которые вы добавили в закладки
+                title: Закладки
+            categories:
+                help: все темы, сгруппированные по категориям
+                title: Категории
+                title_in: Категория — %{categoryName}
+            category:
+                help: Последние темы в категории %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    few: '%{categoryName} (%{count})'
+                    many: '%{categoryName} (%{count})'
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Фильтр
+                reset: Сброс
+                title: Отфильтрованные результаты по «%{filter}»
+            hot:
+                help: самые последние темы
+                lower_title: горячие
+                title: Горячие
+            latest:
+                help: темы с недавно созданными сообщениями
+                title: Последние
+                title_with_count:
+                    few: Последние (%{count})
+                    many: Последние (%{count})
+                    one: Последние (%{count})
+                    other: Последние (%{count})
+            new:
+                all: Все
+                all_tooltip: Все новые темы и темы с ответами за последние несколько дней
+                all_with_count: Все (%{count})
+                help: темы, созданные за последние несколько дней
+                lower_title: новые
+                lower_title_with_count:
+                    few: '%{count} новые'
+                    many: '%{count} новых'
+                    one: '%{count} новая'
+                    other: '%{count} новой'
+                new_replies_tooltip: Новые ответы
+                new_topics_tooltip: Новые темы
+                replies: Ответы
+                replies_with_count: Ответы (%{count})
+                title: Новые
+                title_with_count:
+                    few: Новые (%{count})
+                    many: Новые (%{count})
+                    one: Новые (%{count})
+                    other: Новые (%{count})
+                topics: Темы
+                topics_with_count: Темы (%{count})
+            posted:
+                help: темы, в которых вы принимали участие
+                title: Мои публикации
+            read:
+                help: темы, которые вас заинтересовали (в обратном хронологическом порядке)
+                title: Прочитанные
+            top:
+                all:
+                    title: За всё время
+                all_time: За всё время
+                custom: Другое
+                daily:
+                    title: За день
+                help: Самые активные темы за последний год, месяц, квартал, неделю или день
+                monthly:
+                    title: За месяц
+                quarterly:
+                    title: За квартал
+                this_month: За месяц
+                this_quarter: За квартал
+                this_week: За неделю
+                this_year: За год
+                title: Обсуждаемые
+                today: Сегодня
+                weekly:
+                    title: За неделю
+                yearly:
+                    title: За год
+            unified_new:
+                help: новые темы или темы с ответами за последние несколько дней
+            unread:
+                help: наблюдаемые и отслеживаемые темы с непрочитанными сообщениями
+                lower_title_with_count:
+                    few: '%{count} непрочитанные'
+                    many: '%{count} непрочитанных'
+                    one: '%{count} непрочитанная'
+                    other: '%{count} непрочитанной'
+                title: Непрочитанные
+                title_with_count:
+                    few: Непрочитанные (%{count})
+                    many: Непрочитанные (%{count})
+                    one: Непрочитанная (%{count})
+                    other: Непрочитанные (%{count})
+            unseen:
+                help: новые темы, наблюдаемые и отслеживаемые темы с непрочитанными сообщениями
+                lower_title: непросмотренные
+                title: Непросмотренные
+            with_category: '%{category} — %{filter} темы'
+            with_topics: '%{filter} темы'
+        topic:
+            create: Создать тему
+            create_long: Создать новую тему
+        user:
+            bookmarks: Закладки
+            messages:
+                inbox: Входящие
+            profile: Профиль
+    log_in: Войти
+    most_recent_poster: Последний автор
+    not_found: Запрашиваемый URL-адрес или ресурс не найден.
+    not_logged_in: Для этого действия необходимо авторизоваться.
+    original_poster: Исходный автор
+    page_not_found:
+        home: Вернуть меня домой
+        page_title: Страница не обнаружена
+        placeholder: Поиск тем по названию или ключевым словам…
+        popular_topics: Популярные темы
+        recent_topics: Недавние темы
+        search_button: Искать
+        search_title: Попробуйте воспользоваться поиском?
+        see_more: Ещё
+        subtitle: Мы искали везде, но не смогли найти нужную вам страницу.
+        title: Ошибка. Эта страница не существует или скрыта от публичного просмотра.
+    poster_description_joiner: ', '
+    powered_by_html: На платформе <a href="http://www.discourse.org">Discourse</a>, рекомендуется включить JavaScript
+    rss_description:
+        badge: Награда «%{display_name}» на сайте %{site_title}
+        group_mentions: Последние упоминания в группе «%{group_name}»
+        group_posts: Последние сообщения в группе «%{group_name}»
+        hot: Горячие темы
+        latest: Последние темы
+        posts: Последние сообщения
+        private_posts: Последние личные сообщения
+        tag: Темы с тегами
+        top: Лучшие темы
+        top_all: Лучшие темы за всё время
+        top_daily: Лучшие темы за день
+        top_monthly: Лучшие темы за месяц
+        top_quarterly: Лучшие темы за квартал
+        top_weekly: Лучшие темы за неделю
+        top_yearly: Лучшие темы за год
+        user_posts: Последние сообщения от пользователя @%{username}
+        user_topics: Последние темы от пользователя @%{username}
+    topics_in_category: Темы в категории «%{category}»

@@ -1,0 +1,144 @@
+es:
+    category:
+        uncategorized_description: Temas que no necesitan una categoría o no encajan en ninguna de las categorías existentes.
+    frequent_poster: Autor frecuente
+    js:
+        browser_update: Por desgracia, <a href="https://discourse.org/about#browser">tu navegador no es compatible</a>. Por favor, <a href="https://browsehappy.com">usa otro navegador</a> para ver el contenido completo, iniciar sesión y responder.
+        filters:
+            bookmarks:
+                help: temas que has guardado en marcadores
+                title: Marcadores
+            categories:
+                help: todos los temas agrupados por categoría
+                title: Categorías
+                title_in: Categoría - %{categoryName}
+            category:
+                help: temas recientes en la categoría %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filtrar
+                reset: restablecer
+                title: Resultados filtrados para %{filter}
+            hot:
+                help: principales temas recientes
+                lower_title: caliente
+                title: Caliente
+            latest:
+                help: temas con publicaciones recientes
+                title: Recientes
+                title_with_count:
+                    one: Reciente (%{count})
+                    other: Recientes (%{count})
+            new:
+                all: Todo
+                all_tooltip: Todos los temas nuevos y temas respondidos en los últimos días
+                all_with_count: Todo (%{count})
+                help: temas creados en los últimos días
+                lower_title: nuevo
+                lower_title_with_count:
+                    one: '%{count} nuevo'
+                    other: '%{count} nuevos'
+                new_replies_tooltip: Respuestas nuevas
+                new_topics_tooltip: Temas nuevos
+                replies: Respuestas
+                replies_with_count: Respuestas (%{count})
+                title: Nuevo
+                title_with_count:
+                    one: Nuevo (%{count})
+                    other: Nuevos (%{count})
+                topics: Temas
+                topics_with_count: Temas (%{count})
+            posted:
+                help: temas en los que has publicado
+                title: Mis publicaciones
+            read:
+                help: temas que ya has leído en el orden que los leíste por última vez
+                title: Leídos
+            top:
+                all:
+                    title: Siempre
+                all_time: Siempre
+                custom: Personalizado
+                daily:
+                    title: Diariamente
+                help: los temas con más actividad en el último año, mes, semana o día
+                monthly:
+                    title: Mensualmente
+                quarterly:
+                    title: Trimestralmente
+                this_month: Mes
+                this_quarter: Trimestre
+                this_week: Semana
+                this_year: Año
+                title: Destacados
+                today: Hoy
+                weekly:
+                    title: Semanalmente
+                yearly:
+                    title: Anualmente
+            unified_new:
+                help: temas creados o respondidos en los últimos días
+            unread:
+                help: temas que estás vigilando o siguiendo actualmente con publicaciones sin leer
+                lower_title_with_count:
+                    one: '%{count} sin leer'
+                    other: '%{count} sin leer'
+                title: Sin leer
+                title_with_count:
+                    one: Sin leer (%{count})
+                    other: Sin leer (%{count})
+            unseen:
+                help: nuevos temas y temas que estés vigilando, siguiendo, o que tengan respuestas sin leer
+                lower_title: no vistos
+                title: No vistos
+            with_category: '%{filter} Foro de %{category}'
+            with_topics: '%{filter} temas'
+        topic:
+            create: Nuevo tema
+            create_long: Crear un nuevo tema
+        user:
+            bookmarks: Marcadores
+            messages:
+                inbox: Bandeja de entrada
+            profile: Perfil
+    log_in: Iniciar sesión
+    most_recent_poster: Autor más reciente
+    not_found: No se pudo encontrar la URL o recurso solicitado.
+    not_logged_in: Tienes que iniciar sesión para hacer eso.
+    original_poster: Autor original
+    page_not_found:
+        home: Ir a Inicio
+        page_title: Página no encontrada
+        placeholder: Buscar temas por título o palabras clave…
+        popular_topics: Temas populares
+        recent_topics: Temas recientes
+        search_button: Buscar
+        search_title: ¿Y si pruebas a buscar?
+        see_more: Más
+        subtitle: Hemos buscado por todas partes, pero no hemos podido encontrar la página que buscabas.
+        title: ¡Ups! Esa página no existe o es privada.
+    poster_description_joiner: ', '
+    powered_by_html: Creado con <a href="https://www.discourse.org">Discourse</a>, se ve mejor con JavaScript activado
+    rss_description:
+        badge: '%{display_name} medalla en %{site_title}'
+        group_mentions: Últimas menciones en %{group_name}
+        group_posts: Últimas publicaciones de %{group_name}
+        hot: Temas candentes
+        latest: Temas recientes
+        posts: Últimas publicaciones
+        private_posts: Últimos mensajes personales
+        tag: Temas etiquetados
+        top: Temas destacados
+        top_all: Todos los temas destacados
+        top_daily: Temas destacados del día
+        top_monthly: Temas destacados del mes
+        top_quarterly: Temas destacados del trimestre
+        top_weekly: Temas destacados de la semana
+        top_yearly: Temas destacados del año
+        user_posts: Publicaciones recientes de @%{username}
+        user_topics: Temas recientes de @%{username}
+    topics_in_category: Temas en la categoría «%{category}»

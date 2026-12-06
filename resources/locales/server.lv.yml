@@ -1,0 +1,97 @@
+lv:
+    js:
+        filters:
+            bookmarks:
+                help: tēmas, kurās esat veicis grāmatzīmes
+                title: Grāmatzīmes
+            categories:
+                help: visas tēmas, sagrupētas pēc sadaļām
+                title: Sadaļas
+                title_in: Kategorija - %{categoryName}
+            category:
+                help: pēdējās tēmas sadaļā %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+                    zero: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filtrs
+                reset: atiestatīt
+            latest:
+                help: tēmas ar neseniem ierakstiem
+                title: Pēdējie
+                title_with_count:
+                    one: Pēdējais (%{count})
+                    other: Pēdējie (%{count})
+                    zero: Pēdējie (%{count})
+            new:
+                all: Viss
+                help: pēdējās dažās dienās izveidotās tēmas
+                lower_title: jaunie
+                lower_title_with_count:
+                    one: '%{count} jauna'
+                    other: '%{count} jaunas'
+                    zero: '%{count} jaunas'
+                replies: Atbildes
+                title: Jaunie
+                title_with_count:
+                    one: Jauns (%{count})
+                    other: Jaunie (%{count})
+                    zero: Jaunie (%{count})
+                topics: Tēmas
+            posted:
+                help: tēmas, kurās esat rakstījis
+            read:
+                help: Jūsu lasītās tēmas tajā secībā, kādā lasījāt
+                title: Lasīts
+            top:
+                daily:
+                    title: Dienas
+                help: visaktīvākās tēmas pēdējā gada, mēneša, nedēļas vai dienas laikā
+                monthly:
+                    title: Mēneša
+                quarterly:
+                    title: Ceturkšņa
+                this_month: Mēneša
+                this_quarter: Ceturkšņa
+                this_week: Nedēļas
+                this_year: Gada
+                title: Populārākās
+                today: Šodienas
+                weekly:
+                    title: Nedēļas
+                yearly:
+                    title: Gada
+            unread:
+                help: tēmas, kuras novērojat vai kurām sekojat, ar nelasītiem ierakstiem
+                lower_title_with_count:
+                    one: '%{count} nelasīta'
+                    other: '%{count} nelasītas'
+                    zero: '%{count} nelasītas'
+                title: Nelasīts
+                title_with_count:
+                    one: Nelasīts (%{count})
+                    other: Nelasīti (%{count})
+                    zero: Nelasīti (%{count})
+            unseen:
+                lower_title: neredzēts
+                title: Neredzēts
+            with_category: '%{filter} Sadaļas %{category} tēmas'
+            with_topics: '%{filter} tēmas'
+        topic:
+            create: Jauna tēma
+        user:
+            bookmarks: Grāmatzīmes
+            messages:
+                inbox: Iesūtne
+            profile: Profils
+    log_in: Ienākt
+    page_not_found:
+        page_title: Lapa nav atrasta
+        search_button: Meklēt
+        see_more: Vairāk
+    powered_by_html: Powered by <a href="https://www.discourse.org">Discourse</a>, vislabāk skatāms ar iespējotu JavaScript
+    rss_description:
+        latest: Jaunākās tēmas

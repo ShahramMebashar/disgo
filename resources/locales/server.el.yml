@@ -1,0 +1,140 @@
+el:
+    category:
+        uncategorized_description: Νήματα που δεν χρειάζονται κατηγορία ή που δεν ταιριάζουν σε καμία άλλη από τις υπάρχουσες κατηγορίες.
+    frequent_poster: Συχνός Αναρτητής
+    js:
+        filters:
+            bookmarks:
+                help: θέματα στα οποία έχεις βάλει σελιδοδείκτη
+                title: Σελιδοδείκτες
+            categories:
+                help: όλα τα θέματα ομαδοποιημένα ανά κατηγορία
+                title: Κατηγορίες
+                title_in: Κατηγορία - %{categoryName}
+            category:
+                help: τελευταία θέματα στην κατηγορία %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Φίλτρο
+                reset: επαναφορά
+                title: Φιλτραρισμένα αποτελέσματα για %{filter}
+            hot:
+                help: κορυφαία πρόσφατα θέματα
+                lower_title: δημοφιλή
+                title: Δημοφιλή
+            latest:
+                help: θέματα με πρόσφατες αναρτήσεις
+                title: Τελευταία
+                title_with_count:
+                    one: Τελευταία (%{count})
+                    other: Τελευταία (%{count})
+            new:
+                all: Όλα
+                all_with_count: Όλα (%{count})
+                help: θέματα που δημιουργήθηκαν τις προηγούμενες μέρες
+                lower_title: νέα
+                lower_title_with_count:
+                    one: '%{count} νέο'
+                    other: '%{count} νέα'
+                new_replies_tooltip: Νέες απαντήσεις
+                new_topics_tooltip: Νέα θέματα
+                replies: Απαντήσεις
+                replies_with_count: Απαντήσεις (%{count})
+                title: Νέα
+                title_with_count:
+                    one: Νέα (%{count})
+                    other: Νέα (%{count})
+                topics: Θέματα
+                topics_with_count: Θέματα (%{count})
+            posted:
+                help: θέματα στα οποία έχεις αναρτήσεις
+                title: Οι αναρτήσεις μου
+            read:
+                help: θέματα που έχεις διαβάσει, με τη σειρά που τα έχεις διαβάσει
+                title: Διαβασμένα
+            top:
+                all:
+                    title: Συνολικά
+                all_time: Συνολικά
+                custom: Προσαρμοσμένο
+                daily:
+                    title: Ημερήσια
+                help: τα πιο ενεργά θέματα τον τελευταίο χρόνο, μήνα, εβδομάδα ή μέρα
+                monthly:
+                    title: Μηνιαία
+                quarterly:
+                    title: Τριμηνιαία
+                this_month: Μήνας
+                this_quarter: Τέταρτο
+                this_week: Εβδομάδα
+                this_year: Χρόνος
+                title: Κορυφαία
+                today: Σήμερα
+                weekly:
+                    title: Εβδομαδιαία
+                yearly:
+                    title: Ετήσια
+            unread:
+                help: θέματα που επιτηρείς ή παρακολουθείς με αδιάβαστες αναρτήσεις
+                lower_title_with_count:
+                    one: '%{count} αδιάβαστο'
+                    other: '%{count} αδιάβαστα'
+                title: Αδιάβαστα
+                title_with_count:
+                    one: Αδιάβαστο (%{count})
+                    other: Αδιάβαστα (%{count})
+            unseen:
+                help: νέα θέματα και θέματα που επιτηρείς ή παρακολουθείς με αδιάβαστες αναρτήσεις
+                lower_title: αθέατα
+                title: Αθέατα
+            with_category: '%{filter} %{category} θέματα'
+            with_topics: '%{filter} θέματα'
+        topic:
+            create: Νέο Θέμα
+            create_long: Δημιουργία νέου θέματος
+        user:
+            bookmarks: Σελιδοδείκτες
+            messages:
+                inbox: Εισερχόμενα
+            profile: Προφίλ
+    log_in: Σύνδεση
+    most_recent_poster: Πιο Πρόσφατος Αναρτητής
+    not_found: Η ζητούμενη διεύθυνση URL δεν βρέθηκε.
+    not_logged_in: Χρειάζεται να είσαι συνδεδεμένος για να το κάνεις αυτό.
+    original_poster: Αρχικός Αναρτητής
+    page_not_found:
+        home: Πήγαινέ με σπίτι
+        page_title: Η σελίδα δεν βρέθηκε
+        placeholder: Αναζήτηση θεμάτων με βάση τίτλο ή λέξεις-κλειδιά…
+        popular_topics: Δημοφιλή θέματα
+        recent_topics: Πρόσφατα θέματα
+        search_button: Αναζήτηση
+        search_title: Δοκιμάστε να ψάξετε αντ' αυτού;
+        see_more: Περισσότερα
+        subtitle: Ψάξαμε παντού, αλλά δεν μπορέσαμε να βρούμε τη σελίδα που ψάχνατε.
+        title: Ουπς! Αυτή η σελίδα δεν υπάρχει ή είναι ιδιωτική.
+    poster_description_joiner: ', '
+    powered_by_html: Βασισμένο στο <a href="https://www.discourse.org">Discourse</a>, καλύτερη προβολή με ενεργοποιημένη την JavaScript
+    rss_description:
+        badge: '%{display_name} παράσημο στην %{site_title}'
+        group_mentions: Τελευταίες επισημάνσεις από %{group_name}
+        group_posts: Τελευταίες αναρτήσεις από %{group_name}
+        hot: Καυτά θέματα
+        latest: Τελευταία θέματα
+        posts: Τελευταίες αναρτήσεις
+        private_posts: Τελευταία προσωπικά μηνύματα
+        tag: Θέματα με ετικέτα
+        top: Κορυφαία θέματα
+        top_all: Όλα τα κορυφαία θέματα
+        top_daily: Ημερήσια κορυφαία θέματα
+        top_monthly: Μηνιαία κορυφαία θέματα
+        top_quarterly: Τριμηνιαία κορυφαία θέματα
+        top_weekly: Εβδομαδιαία κορυφαία θέματα
+        top_yearly: Ετήσια κορυφαία θέματα
+        user_posts: Τελευταίες αναρτήσεις από @%{username}
+        user_topics: Τελευταία θέματα από @%{username}
+    topics_in_category: Θέματα στην κατηγορία '%{category}'

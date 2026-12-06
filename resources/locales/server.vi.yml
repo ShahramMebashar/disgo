@@ -1,0 +1,131 @@
+vi:
+    category:
+        uncategorized_description: Chủ đề không cần chuyên mục, hoặc không phù hợp với bất kỳ chuyên mục nào hiện có.
+    frequent_poster: Người Gửi Thường Xuyên
+    js:
+        browser_update: Rất tiếc, <a href="https://discourse.org/about#browser">trình duyệt của bạn không được hỗ trợ</a>. Vui lòng <a href="https://browsehappy.com">chuyển sang trình duyệt được hỗ trợ</a> để xem nội dung phong phú, đăng nhập và trả lời.
+        filters:
+            bookmarks:
+                help: chủ để mà bạn đã đánh dấu
+                title: Đánh dấu
+            categories:
+                help: Tất cả chủ đề được nhóm theo chuyên mục
+                title: Chuyên mục
+                title_in: Chuyên mục - %{categoryName}
+            category:
+                help: 'Những chủ đề mới nhất trong chuyên mục%{categoryName} '
+                title: '%{categoryName}'
+                title_with_count:
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Lọc
+                reset: trạng thái đầu
+                title: Kết quả đã lọc cho %{filter}
+            hot:
+                help: Những chủ đề hàng đầu gần đây
+                lower_title: Hot
+                title: Hot
+            latest:
+                help: Những chủ đề có trả lời gần đây
+                title: Gần đây
+                title_with_count:
+                    other: Gần đây (%{count})
+            new:
+                all: Tất cả
+                all_tooltip: Tất cả chủ đề mới và các chủ đề đã được trả lời trong vài ngày qua
+                all_with_count: Tất cả (%{count})
+                help: Những chủ đề đã tạo cách đây vài ngày
+                lower_title: mới
+                lower_title_with_count:
+                    other: '%{count} mới đăng'
+                new_replies_tooltip: Các trả lời mới
+                new_topics_tooltip: Các chủ đề mới
+                replies: Trả lời
+                replies_with_count: Trả lời (%{count})
+                title: Chủ đề mới
+                title_with_count:
+                    other: Mới (%{count})
+                topics: Các chủ đề
+                topics_with_count: Chủ đề (%{count})
+            posted:
+                help: chủ đề của bạn đã được đăng trong
+                title: Tút của tôi
+            read:
+                help: chủ đề bạn đã đọc, theo thứ tự bạn đọc lần cuối cùng
+                title: Đọc
+            top:
+                all:
+                    title: Từ trước tới nay
+                all_time: Từ trước tới nay
+                custom: Tùy chỉnh
+                daily:
+                    title: Theo ngày
+                help: Những chủ đề sôi nổi nhất trong năm, tháng, tuần, hoặc ngày
+                monthly:
+                    title: Theo tháng
+                quarterly:
+                    title: Theo quý
+                this_month: Tháng
+                this_quarter: Quý
+                this_week: Tuần
+                this_year: Năm
+                title: Top
+                today: Ngày
+                weekly:
+                    title: Theo tuần
+                yearly:
+                    title: Theo năm
+            unified_new:
+                help: các chủ đề được tạo hoặc trả lời trong vài ngày qua
+            unread:
+                help: Những chủ đề bạn đang giám sát hoặc theo dõi mà có tút chưa đọc
+                lower_title_with_count:
+                    other: '%{count} chưa đọc'
+                title: Chưa đọc
+                title_with_count:
+                    other: Chưa đọc (%{count})
+            unseen:
+                help: Những chủ đề mới và những chủ đề bạn đang giám sát hoặc theo dõi mà có tút chưa đọc
+                lower_title: không nhìn thấy
+                title: Không nhìn thấy
+            with_category: '%{filter} %{category} chủ đề'
+            with_topics: '%{filter} chủ đề'
+        topic:
+            create: Chủ đề Mới
+            create_long: Tạo một chủ đề mới
+        user:
+            bookmarks: Đánh dấu
+            messages:
+                inbox: Hộp thư đến
+            profile: Hồ sơ
+    log_in: Đăng nhập
+    most_recent_poster: Người Gửi Mới Đây
+    not_found: Không thể tìm thấy đường dẫn hoặc tài nguyên yêu cầu.
+    not_logged_in: Bạn cần phải đăng nhập để thực hiện việc đó.
+    original_poster: Người viết gốc
+    page_not_found:
+        page_title: Không Tìm Thấy Trang
+        search_button: Tìm kiếm
+        see_more: Thêm
+        title: Rất tiếc! Địa chỉ này không tồn tại hoặc riêng tư.
+    powered_by_html: Được hỗ trợ bởi <a href="https://www.discourse.org">Discourse</a>, được xem tốt nhất khi bật JavaScript
+    recent_poster: Người bình luận gần đây
+    rss_description:
+        badge: '%{display_name} huy hiệu trên %{site_title}'
+        group_mentions: Đề cập mới từ %{group_name}
+        group_posts: Tút mới từ %{group_name}
+        latest: Chủ đề mới nhất
+        posts: Tút mới nhất
+        private_posts: Tin nhắn cá nhân mới nhất
+        tag: Những chủ đề được gắn thẻ
+        top: Top chủ đề
+        top_all: Các chủ đề hàng đầu mọi thời điểm
+        top_daily: Chủ đề hàng ngày
+        top_monthly: Các chủ đề hàng đầu hàng tháng
+        top_quarterly: Các chủ đề hàng đầu hàng quý
+        top_weekly: Các chủ đề hàng đầu hàng tuần
+        top_yearly: Các chủ đề hàng đầu hàng năm
+        user_posts: Tút mới của @%{username}
+        user_topics: Chủ đề mới của @%{username}
+    topics_in_category: Các chủ đề ở chuyên '%{category}'

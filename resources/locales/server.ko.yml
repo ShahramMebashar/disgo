@@ -1,0 +1,122 @@
+ko:
+    category:
+        uncategorized_description: 카테고리가 필요 없는 주제이거나, 주제에 부합하는 카테고리가 없습니다.
+    frequent_poster: 자주 게시하는 사용자
+    js:
+        filters:
+            bookmarks:
+                help: 내가 북마크한 글
+                title: 북마크
+            categories:
+                help: 카테고리별로 그룹화된 모든 주제
+                title: 카테고리
+                title_in: 카테고리 - %{categoryName}
+            category:
+                help: '%{categoryName} 카테고리의 최신 글'
+                title: '%{categoryName}'
+                title_with_count:
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: 필터
+                reset: 리셋
+                title: '%{filter}에 대한 필터링된 결과'
+            hot:
+                title: 인기
+            latest:
+                help: 최신 게시물 포함 주제
+                title: 최신
+                title_with_count:
+                    other: 최신(%{count})
+            new:
+                all: 전체
+                help: 지난 며칠 동안 작성된 주제
+                lower_title: new
+                lower_title_with_count:
+                    other: '%{count} new'
+                replies: 댓글
+                replies_with_count: 댓글 (%{count})
+                title: 새글
+                title_with_count:
+                    other: 새글 (%{count})
+                topics: 글
+                topics_with_count: 글 (%{count})
+            posted:
+                help: 내가 작성한 글
+                title: 내 글
+            read:
+                help: 읽은 주제, 마지막으로 읽은 순입니다
+                title: 읽음
+            top:
+                all:
+                    title: 전체
+                all_time: 전체
+                custom: 사용자 정의
+                daily:
+                    title: 일
+                help: 지난 해, 지난 달, 지난 주 또는 어제 가장 활발했던 글
+                monthly:
+                    title: 매달
+                quarterly:
+                    title: 매분기
+                this_month: 월
+                this_quarter: 분기
+                this_week: 주
+                this_year: 년
+                title: 인기글
+                today: 오늘
+                weekly:
+                    title: 매주
+                yearly:
+                    title: 매년
+            unread:
+                help: 읽지 않은 게시물을 포함한 현재 구독 또는 추적 중인 주제
+                lower_title_with_count:
+                    other: '%{count} unread'
+                title: 읽지 않음
+                title_with_count:
+                    other: 읽지 않음(%{count})
+            unseen:
+                lower_title: 읽지 않음
+                title: 읽지 않음
+            with_category: '%{filter} %{category} 주제'
+            with_topics: '%{filter} 주제'
+        topic:
+            create: 글쓰기
+            create_long: 새글 쓰기
+        user:
+            bookmarks: 북마크
+            messages:
+                inbox: 받은 편지함
+            profile: 프로필
+    log_in: 로그인
+    most_recent_poster: 최근 게시자
+    not_found: 요청한 URL 또는 리소스를 찾을 수 없습니다.
+    not_logged_in: 이 작업을 하려면 로그인이 필요합니다.
+    original_poster: 원본 게시자
+    page_not_found:
+        page_title: 페이지를 찾을 수 없음
+        search_button: 검색
+        see_more: 더 보기
+        title: 이 페이지가 존재하지 않거나 비공개입니다.
+    poster_description_joiner: ', '
+    powered_by_html: <a href="https://www.discourse.org">Discourse</a>를 사용합니다. JavaScript가 활성화된 상태에서 가장 잘 보입니다.
+    rss_description:
+        badge: '%{site_title}의 %{display_name} 배지'
+        group_mentions: '%{group_name}의 최신 멘션'
+        group_posts: '%{group_name}의 최신 게시글'
+        hot: 인기 글
+        latest: 최신 글
+        posts: 최근 게시물
+        private_posts: 최근 개인 메시지
+        tag: 태그된 주제
+        top: 주요 글
+        top_all: 전체 기간의 주요 주제
+        top_daily: 일간 주요 주제
+        top_monthly: 월간 주요 주제
+        top_quarterly: 분기별 주요 주제
+        top_weekly: 주간 주요 주제
+        top_yearly: 연간 주요 주제
+        user_posts: '@%{username} 님의 최신 게시물'
+        user_topics: '@%{username} 님의 최신 주제'
+    topics_in_category: '''%{category}'' 카테고리의 주제'

@@ -1,0 +1,144 @@
+tr_TR:
+    category:
+        uncategorized_description: Kategoriye ihtiyaç duymayan veya mevcut başka bir kategoriye uymayan konular.
+    frequent_poster: Sık Gönderi Sahibi
+    js:
+        browser_update: Ne yazık ki <a href="https://discourse.org/about#browser">tarayıcınız desteklenmiyor</a>. Lütfen zengin içeriği görüntülemek, giriş yapmak ve yanıtlamak için <a href="https://browsehappy.com">desteklenen bir tarayıcıya geçin.</a>
+        filters:
+            bookmarks:
+                help: yer imlerine eklediğiniz konular
+                title: Yer imleri
+            categories:
+                help: kategoriye göre gruplandırılmış tüm konular
+                title: Kategoriler
+                title_in: Kategori - %{categoryName}
+            category:
+                help: '%{categoryName} kategorisindeki en son konular'
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filtrele
+                reset: sıfırla
+                title: '%{filter} için filtrelenmiş sonuçlar'
+            hot:
+                help: en son konular
+                lower_title: popüler
+                title: Popüler
+            latest:
+                help: yakın zamanda gönderi alan konular
+                title: En son
+                title_with_count:
+                    one: En Son (%{count})
+                    other: En Son (%{count})
+            new:
+                all: Tümü
+                all_tooltip: Tüm yeni konular ve son birkaç gün içinde yanıtlanan konular
+                all_with_count: Tümü (%{count})
+                help: son birkaç günde oluşturulmuş konular
+                lower_title: yeni
+                lower_title_with_count:
+                    one: '%{count} yeni'
+                    other: '%{count} yeni'
+                new_replies_tooltip: Yeni yanıtlar
+                new_topics_tooltip: Yeni konular
+                replies: Yanıtlar
+                replies_with_count: Yanıtlar (%{count})
+                title: Yeni
+                title_with_count:
+                    one: Yeni (%{count})
+                    other: Yeni (%{count})
+                topics: Konular
+                topics_with_count: Konular (%{count})
+            posted:
+                help: gönderi yaptığınız konular
+                title: Gönderilerim
+            read:
+                help: okuduğunuz konular, en son okuduğunuz sıraya göre
+                title: Okunmuş
+            top:
+                all:
+                    title: Tüm zamanlar
+                all_time: Tüm zamanlar
+                custom: Özel
+                daily:
+                    title: Günlük
+                help: geçtiğimiz yıl, ay, hafta veya günün en aktif başlıkları
+                monthly:
+                    title: Aylık
+                quarterly:
+                    title: Üç aylık
+                this_month: Ay
+                this_quarter: Üç ay
+                this_week: Hafta
+                this_year: Yıl
+                title: Popüler
+                today: Bugün
+                weekly:
+                    title: Haftalık
+                yearly:
+                    title: Yıllık
+            unified_new:
+                help: son birkaç gün içinde oluşturulan veya yanıtlanan konular
+            unread:
+                help: şu anda izlediğiniz veya okunmamış gönderilerle takip ettiğiniz konular
+                lower_title_with_count:
+                    one: '%{count} okunmamış'
+                    other: '%{count} okunmamış'
+                title: Okunmamış
+                title_with_count:
+                    one: Okunmamış (%{count})
+                    other: Okunmamış (%{count})
+            unseen:
+                help: yeni konular ve şu anda izlediğiniz veya okunmamış gönderilerle takip ettiğiniz konular
+                lower_title: görülmemiş
+                title: Görülmemiş
+            with_category: '%{filter} %{category} konular'
+            with_topics: '%{filter} konular'
+        topic:
+            create: Yeni Konu
+            create_long: Yeni bir konu oluşturun
+        user:
+            bookmarks: Yer imleri
+            messages:
+                inbox: Gelen Kutusu
+            profile: Profil
+    log_in: Giriş Yap
+    most_recent_poster: En Son Gönderi Sahibi
+    not_found: İstenen URL veya kaynak bulunamadı.
+    not_logged_in: Bunu yapmak için giriş yapmanız gerekiyor.
+    original_poster: Orijinal Gönderi Sahibi
+    page_not_found:
+        home: Beni eve götür
+        page_title: Sayfa Bulunamadı
+        placeholder: Başlığa veya anahtar kelimelere göre konu ara…
+        popular_topics: Popüler konular
+        recent_topics: Son konular
+        search_button: Ara
+        search_title: Bunun yerine arama yapmayı denemek ister misiniz?
+        see_more: Daha fazla
+        subtitle: Her yere baktık ama aradığınız sayfayı bulamadık.
+        title: Hay aksi! Bu sayfa mevcut değil ya da gizli.
+    poster_description_joiner: ', '
+    powered_by_html: <a href="https://www.discourse.org">Discourse</a>tarafından destekleniyor, JavaScript etkinleştirildiğinde en iyi şekilde görüntülenebilir
+    rss_description:
+        badge: '%{site_title}''da %{display_name} rozeti'
+        group_mentions: '%{group_name} adlı gruptan en son bahsetmeler'
+        group_posts: '%{group_name} adlı gruptan en son gönderiler'
+        hot: Popüler konular
+        latest: En son konular
+        posts: En son gönderiler
+        private_posts: En son kişisel mesajlar
+        tag: Etiketli konular
+        top: En popüler konular
+        top_all: Tüm zamanların en popüler konuları
+        top_daily: Günlük en popüler konular
+        top_monthly: Aylık en popüler konular
+        top_quarterly: Üç aylık en popüler konular
+        top_weekly: Haftalık en popüler konular
+        top_yearly: Yıllık en popüler konular
+        user_posts: '@%{username} adlı kullanıcının en son gönderileri'
+        user_topics: '@%{username} adlı kullanıcının en son konuları'
+    topics_in_category: '"%{category}" kategorisindeki konular'

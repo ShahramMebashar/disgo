@@ -1,0 +1,123 @@
+ro:
+    category:
+        uncategorized_description: Subiecte care nu au nevoie de o categorie, sau care nu se potrivesc în nicio categorie deja existentă.
+    frequent_poster: Autor prodigios
+    js:
+        browser_update: Din păcate, <a href="https://discourse.org/about#browser">navigatorul tău nu este acceptat</a>. Te rugăm să <a href="https://browsehappy.com">treci la un navigator compatibil</a> pentru a vizualiza conținutul bogat, a te conecta și a răspunde.
+        filters:
+            bookmarks:
+                help: subiecte cu semne de carte
+                title: Semne de carte
+            categories:
+                help: toate subiectele grupate pe categorii
+                title: Categorii
+                title_in: Categoria - %{categoryName}
+            category:
+                help: subiecte recente din categoria %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    few: '%{categoryName} (%{count})'
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filtru
+                reset: Resetează
+                title: Rezultate filtrate pentru %{filter}
+            latest:
+                help: subiecte cu postări recente
+                title: Cele mai recente
+                title_with_count:
+                    few: Cele mai recente (%{count})
+                    one: Cel mai recent (%{count})
+                    other: Cele mai recente (%{count})
+            new:
+                all: Toate
+                help: subiecte create în ultimele zile
+                lower_title: nou
+                lower_title_with_count:
+                    few: '%{count} noi'
+                    one: '%{count} nou'
+                    other: '%{count} noi'
+                replies: Răspunsuri
+                title: Noi
+                title_with_count:
+                    few: Noi (%{count})
+                    one: Nou (%{count})
+                    other: Noi (%{count})
+                topics: Discuții
+            posted:
+                help: subiecte în care ai postat
+                title: Postările mele
+            read:
+                help: Subiecte citite, în ordinea cronologică a citirii
+                title: Citite
+            top:
+                all:
+                    title: Tot timpul
+                all_time: Tot timpul
+                custom: Personalizat
+                daily:
+                    title: Zilnic
+                help: o selecție a celor mai bune subiecte din ultimul an, ultima lună sau zi
+                monthly:
+                    title: Lunar
+                quarterly:
+                    title: Trimestrial
+                this_month: Lună
+                this_quarter: Trimestru
+                this_week: Săptămână
+                this_year: An
+                title: Top
+                today: Astăzi
+                weekly:
+                    title: Săptămânal
+                yearly:
+                    title: Anual
+            unread:
+                help: subiecte pe care le urmărești activ sau cele pe care le urmărești și care includ postări necitite
+                lower_title_with_count:
+                    few: '%{count} necitite'
+                    one: '%{count} necitit'
+                    other: '%{count} necitite'
+                title: Necitite
+                title_with_count:
+                    few: Necitite (%{count})
+                    one: Necitit (%{count})
+                    other: Necitite (%{count})
+            with_category: '%{filter} %{category} subiecte'
+            with_topics: '%{filter} subiecte'
+        topic:
+            create: Subiect nou
+            create_long: Creează un subiect nou
+        user:
+            bookmarks: Semne de carte
+            messages:
+                inbox: Primite
+            profile: Profil
+    log_in: Autentificare
+    most_recent_poster: Cel mai recent autor
+    not_found: Adresa URL sau resursa necesară nu poate fi găsită.
+    not_logged_in: trebuie să fii autentificat pentru a executa această acțiune.
+    original_poster: Creatorul unui subiect
+    page_not_found:
+        home: Du-mă acasă
+        page_title: Pagina nu a fost găsită
+        placeholder: Caută subiecte după titlu sau cuvinte cheie…
+        popular_topics: Subiecte populare
+        recent_topics: Subiecte recente
+        search_button: Caută
+        search_title: Sau încerci căutarea?
+        see_more: Mai multe
+        subtitle: Am căutat peste tot, dar nu am găsit pagina pe care o cauți.
+        title: Oops! Această pagină nu există sau este privată.
+    rss_description:
+        group_mentions: Ultimele menționări de la %{group_name}
+        group_posts: Ultimele postări de la %{group_name}
+        latest: Ultimele subiecte
+        posts: Ultimele postări
+        tag: Subiecte etichetate
+        top: Subiecte fierbinți
+        user_posts: Ultimele postări ale lui @%{username}
+        user_topics: Ultimele subiecte ale lui @%{username}
+    topics_in_category: Subiecte în categoria '%{category}'

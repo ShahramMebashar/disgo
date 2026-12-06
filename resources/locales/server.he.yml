@@ -1,0 +1,149 @@
+he:
+    category:
+        uncategorized_description: נושאים שלא דורשים קטגוריה מסויימת, או שאינם מתאימים לאף קטגוריה קיימת.
+    frequent_poster: מפרסם תכוף
+    js:
+        browser_update: אתרע מזלך וכי <a href="https://discourse.org/about#browser">דפדפנך אינו נתמך עוד</a>. נא <a href="https://browsehappy.com">לעבור לדפדפן נתמך</a> כדי לצפות בתוכן עשיר, להיכנס ולהגיב.
+        filters:
+            bookmarks:
+                help: נושאים עבורם יצרתם סימניות
+                title: סימניות
+            categories:
+                help: כל הנושאים תחת הקטגוריה הזו
+                title: קטגוריות
+                title_in: קטגוריה - %{categoryName}
+            category:
+                help: נושאים מדוברים בקטגוריה %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+                    two: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: סינון
+                reset: אתחול
+                title: תוצאות מסוננות עבור %{filter}
+            hot:
+                help: הנושאים המובילים לאחרונה
+                lower_title: חמים
+                title: חמים
+            latest:
+                help: נושאים עם תגובות לאחרונה
+                title: העדכני ביותר
+                title_with_count:
+                    one: (%{count}) העדכני ביותר
+                    other: (%{count}) העדכניים ביותר
+                    two: (%{count}) העדכניים ביותר
+            new:
+                all: הכול
+                all_tooltip: כל הנושאים החדשים והנושאים שנענו בימים האחרונים
+                all_with_count: הכול (%{count})
+                help: נושאים שנוצרו בימים האחרונים
+                lower_title: חדש
+                lower_title_with_count:
+                    one: חדש (%{count})
+                    other: '%{count} חדשים'
+                    two: '%{count} חדשים'
+                new_replies_tooltip: תגובות חדשות
+                new_topics_tooltip: נושאים חדשים
+                replies: תשובות
+                replies_with_count: תשובות (%{count})
+                title: חדש
+                title_with_count:
+                    one: חדש (%{count})
+                    other: חדשים (%{count})
+                    two: חדשים (%{count})
+                topics: נושאים
+                topics_with_count: נושאים (%{count})
+            posted:
+                help: נושאים בהם פרסמת
+                title: הפוסטים שלי
+            read:
+                help: נושאים שקראת, לפי סדר קריאתם
+                title: נקרא
+            top:
+                all:
+                    title: מאז ומעולם
+                all_time: מאז ומעולם
+                custom: מותאם
+                daily:
+                    title: יומי
+                help: הנושאים הפעילים ביותר בשנה, חודש, שבוע או יום האחרונים
+                monthly:
+                    title: חודשי
+                quarterly:
+                    title: רבעוני
+                this_month: חודש
+                this_quarter: רבעוני
+                this_week: שבוע
+                this_year: שנה
+                title: מובילים
+                today: היום
+                weekly:
+                    title: שבועי
+                yearly:
+                    title: שנתי
+            unified_new:
+                help: נושאים שנוצרו או נענו בימים האחרונים
+            unread:
+                help: נושאים שאתם כרגע צופים או עוקבים אחריהם עם פוסטים שלא נקראו
+                lower_title_with_count:
+                    one: לא נקרא (%{count})
+                    other: 'לא-נקראו %{count} '
+                    two: 'לא-נקראו %{count} '
+                title: לא-נקראו
+                title_with_count:
+                    one: לא נקראה (%{count})
+                    other: לא נקראו (%{count})
+                    two: לא-נקראו (%{count})
+            unseen:
+                help: נושאים חדשים ונושאים שאתם כרגע צופים או עוקבים אחריהם עם פוסטים שלא נקראו
+                lower_title: לא נראו
+                title: לא נראו
+            with_category: '%{filter} %{category} נושאים'
+            with_topics: '%{filter} נושאים'
+        topic:
+            create: נושא חדש
+            create_long: יצירת נושא חדש
+        user:
+            bookmarks: סימניות
+            messages:
+                inbox: דואר נכנס
+            profile: פרופיל
+    log_in: כניסה
+    most_recent_poster: המפרסמים האחרונים
+    not_found: המשאב או הכתובת שביקשת לא נמצאים.
+    not_logged_in: עליך להיכנס למערכת כדי לבצע פעולה זו.
+    original_poster: מפרסמים מקוריים
+    page_not_found:
+        home: אני רוצה הביתה
+        page_title: העמוד לא נמצא
+        placeholder: חיפוש נושאים לפי כותרת או מילות מפתח…
+        popular_topics: נושאים נפוצים
+        recent_topics: הנושאים העדכניים
+        search_button: חיפוש
+        search_title: לנסות לחפש במקום?
+        see_more: עוד
+        title: אופס! הדף לא קיים או שהוא פרטי.
+    poster_description_joiner: ', '
+    powered_by_html: מופעל על גבי <a href="https://www.discourse.org">Discourse</a>, לצפייה מיטבית יש להפעיל JavaScript
+    rss_description:
+        badge: עיטור %{display_name} באתר %{site_title}
+        group_mentions: אזכורים אחרונים ב%{group_name}
+        group_posts: פוסטים אחרונים ב%{group_name}
+        hot: נושאים מובילים
+        latest: נושאים אחרונים
+        posts: פוסטים אחרונים
+        private_posts: הודעות פרטיות אחרונות
+        tag: נושאים מתויגים
+        top: נושאים מובילים
+        top_all: הנושאים המובילים בכל הזמנים
+        top_daily: הנושאים המובילים היומיים
+        top_monthly: הנושאים המובילים החודשיים
+        top_quarterly: הנושאים המובילים הרבעוניים
+        top_weekly: הנושאים המובילים השבועיים
+        top_yearly: הנושאים המובילים השנתיים
+        user_posts: פוסטים אחרונים מאת ‎@%{username}‎
+        user_topics: נושאים אחרונים מאת ‎@%{username}‎
+    topics_in_category: נושאים בקטגוריה ‚%{category}’

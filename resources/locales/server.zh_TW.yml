@@ -1,0 +1,140 @@
+zh_TW:
+    category:
+        uncategorized_description: 不需要分類或不適合任何其他現有分類的主題。
+    frequent_poster: 頻繁發帖人
+    js:
+        browser_update: 很抱歉，<a href="https://discourse.org/about#browser">你的瀏覽器不受支援</a>。請<a href="https://browsehappy.com">切換至受支援的瀏覽器</a>，以檢視豐富內容、登入及回覆。
+        filters:
+            bookmarks:
+                help: 你加進書籤的話題
+                title: 書籤
+            categories:
+                help: 所有話題以分類區分
+                title: 分類
+                title_in: 分類 - %{categoryName}
+            category:
+                help: '%{categoryName} 分類最近的話題'
+                title: '%{categoryName}'
+                title_with_count:
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: 過濾
+                reset: 重設
+                results_for: 搜尋結果：%{query}
+                title: '%{filter}的篩選結果'
+            hot:
+                help: 近期熱門話題
+                lower_title: 熱門
+                title: 熱門
+            latest:
+                help: 最近的話題
+                title: 最新
+                title_with_count:
+                    other: 最新 (%{count})
+            new:
+                all: 全部
+                all_tooltip: 所有新主題，以及最近幾天內有回覆的主題
+                all_with_count: 全部 (%{count})
+                help: 最近幾天開啟的話題
+                lower_title: 新話題
+                lower_title_with_count:
+                    other: '%{count} 近期'
+                new_replies_tooltip: 新回覆
+                new_topics_tooltip: 新主題
+                replies: 回覆
+                replies_with_count: 回覆 (%{count})
+                title: 新的
+                title_with_count:
+                    other: 近期 (%{count})
+                topics: 話題
+                topics_with_count: 話題 (%{count})
+            posted:
+                help: 你回覆過的話題
+                title: 我的貼文
+            read:
+                help: 你看過的話題，以閱讀的先後順序排列
+                title: 已讀
+            top:
+                all:
+                    title: 一直以來
+                all_time: 一直以來
+                custom: 客製
+                daily:
+                    title: 日
+                help: 在本年、月、週或日最熱門的話題
+                monthly:
+                    title: 月
+                quarterly:
+                    title: 季度
+                this_month: 月
+                this_quarter: 季度
+                this_week: 週
+                this_year: 年
+                title: 精選
+                today: 今天
+                weekly:
+                    title: 周
+                yearly:
+                    title: 年
+            unified_new:
+                help: 最近幾天建立或回覆的主題
+            unread:
+                help: 你所關注或追蹤的話題有未讀貼文
+                lower_title_with_count:
+                    other: '%{count} 個未讀'
+                title: 未讀
+                title_with_count:
+                    other: 未讀 (%{count})
+            unseen:
+                help: 新話題和您當前正在關注或追蹤，具有未讀貼文的話題
+                lower_title: 未讀
+                title: 未讀
+            with_category: '%{filter} %{category} 話題'
+            with_topics: '%{filter} 話題'
+        topic:
+            create: 新話題
+            create_long: 開啟新話題
+        user:
+            bookmarks: 書籤
+            messages:
+                inbox: 收件匣
+            profile: 個人檔案
+    log_in: 登錄
+    most_recent_poster: 最新發帖人
+    not_found: 找不到請求的 URL 或資源。
+    not_logged_in: 您需要登錄才能執行此操作。
+    original_poster: 原始發帖人
+    page_not_found:
+        home: 帶我回首頁
+        page_title: 找不到頁面
+        placeholder: 依標題或關鍵字搜尋主題……
+        popular_topics: 熱門主題
+        recent_topics: 近期主題
+        search_button: 搜尋
+        search_title: 要改用搜尋嗎？
+        see_more: 更多
+        subtitle: 我們到處找過了，但仍找不到您要尋找的頁面。
+        title: 糟糕！該頁面不存在或者是一個不公開頁面。
+    poster_description_joiner: 、
+    powered_by_html: 由 <a href="https://www.discourse.org">Discourse</a> 提供技術支持，啟用 JavaScript 以獲得最佳體驗
+    recent_poster: 最近發文者
+    rss_description:
+        badge: '%{site_title} 上的「%{display_name}」徽章'
+        group_mentions: '%{group_name} 的最近提及'
+        group_posts: '%{group_name} 的最近貼文'
+        hot: 熱門主題
+        latest: 最新主題
+        posts: 最新貼文
+        private_posts: 最新個人消息
+        tag: 帶標簽的主題
+        top: 熱門主題
+        top_all: 所有時間熱門主題
+        top_daily: 每日熱門主題
+        top_monthly: 月度熱門主題
+        top_quarterly: 季度熱門主題
+        top_weekly: 每周熱門主題
+        top_yearly: 年度熱門主題
+        user_posts: '%{username} 的最新貼文'
+        user_topics: '%{username} 的最新主題'
+    topics_in_category: '''%{category}'' 分類中的主題'

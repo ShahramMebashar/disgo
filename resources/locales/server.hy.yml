@@ -1,0 +1,122 @@
+hy:
+    category:
+        uncategorized_description: 'Թեմաներ, որոնք կատեգորիայի կարիք չունեն կամ չեն համապատասխանում ցանկացած այլ գոյություն ունեցող կատեգորիայի:'
+    frequent_poster: Հաճախ Հրապարակող
+    js:
+        filters:
+            bookmarks:
+                help: թեմաները, որոնք Դուք էջանշել եք
+                title: Էջանշաններ
+            categories:
+                help: ըստ կատեգորիայի խմբավորված բոլոր թեմաները
+                title: Կատեգորիաներ
+                title_in: Կատեգորիա - %{categoryName}
+            category:
+                help: '%{categoryName} կատեգորիայի վերջին թեմաները'
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Ֆիլտր
+                reset: վերահաստատել
+            hot:
+                lower_title: թոփ
+                title: Թոփ
+            latest:
+                help: վերջերս կատարված գրառումներով թեմաները
+                title: Վերջինները
+                title_with_count:
+                    one: Վերջին (%{count})
+                    other: Վերջինները (%{count})
+            new:
+                all: Բոլորը
+                help: վերջին մի քանի օրվա ընթացքում ստեղծված թեմաներ
+                lower_title: նոր
+                lower_title_with_count:
+                    one: '%{count} նոր'
+                    other: '%{count} նոր'
+                replies: Պատասխաններ
+                title: Նոր
+                title_with_count:
+                    one: Նոր (%{count})
+                    other: Նոր (%{count})
+                topics: Թեմաներ
+            posted:
+                help: թեմաները, որտեղ Դուք գրառում եք կատարել
+            read:
+                help: Ձեր կարդացած թեմաները այն հերթականությամբ, որով Դուք վերջին անգամ կարդացել եք դրանք
+                title: Կարդացած
+            top:
+                all:
+                    title: Ամբողջ ժամանակ
+                all_time: Ամբողջ ժամանակ
+                custom: Մասնավոր
+                daily:
+                    title: Օրվա Ընթացքում
+                help: վերջին տարվա, ամսվա, շաբաթվա կամ օրվա ընթացքում ամենաակտիվ թեմաները
+                monthly:
+                    title: Ամսվա Ընթացքում
+                quarterly:
+                    title: Եռամսյակի Ընթացքում
+                this_month: Ամիս
+                this_quarter: Եռամսյակ
+                this_week: Շաբաթ
+                this_year: Տարի
+                title: Ամենահայտնի
+                today: Այսօր
+                weekly:
+                    title: Շաբաթվա Ընթացքում
+                yearly:
+                    title: Տարվա Ընթացքում
+            unread:
+                help: չկարդացած գրառումներով թեմաները, որոնց Դուք այժմ դիտում եք կամ հետևում եք
+                lower_title_with_count:
+                    one: '%{count} չկարդացած'
+                    other: '%{count} չկարդացած'
+                title: Չկարդացած
+                title_with_count:
+                    one: Չկարդացած (%{count})
+                    other: Չկարդացած (%{count})
+            unseen:
+                lower_title: չդիտված
+                title: Չդիտված
+            with_category: '%{filter} %{category} թեմա'
+            with_topics: '%{filter} թեմա'
+        topic:
+            create: Նոր Թեմա
+        user:
+            bookmarks: Էջանշաններ
+            messages:
+                inbox: Մուտքային
+            profile: Պրոֆիլ
+    log_in: Մուտք Գործել
+    most_recent_poster: Ամենավերջին Հրապարակողը
+    not_found: 'Հարցված URL-ը կամ ռեսուրսը չի գտնվել:'
+    not_logged_in: 'Դա անելու համար Դուք պետք է մուտքագրված լինեք:'
+    original_poster: Սկզբնական Հրապարակող
+    page_not_found:
+        page_title: Էջը Չի Գտնվել
+        search_button: Որոնում
+        see_more: Ավելին
+        title: 'Օյ! Այդ էջը գոյություն չունի կամ մասնավոր է:'
+    powered_by_html: Գործարկված է <a href="https://www.discourse.org">Discourse</a>-ի կողմից, լավագույնս աշխատում է, երբ JavaScript-ը միացված է
+    rss_description:
+        badge: '%{display_name} կրծքանշան %{site_title} -ում'
+        group_mentions: ' %{group_name} -ի վերջին թեմաները'
+        group_posts: ' %{group_name} -ի վերջին թեմաները'
+        latest: Վերջին թեմաները
+        posts: Վերջին գրառումները
+        private_posts: Վերջին անձնական հաղորդագրությունները
+        tag: Թեգերով թեմաներ
+        top: Թոփ թեմաները
+        top_all: Բոլոր ժամանակների թոփ թեմաները
+        top_daily: Օրեկան թոփ թեմաներ
+        top_monthly: Ամսեկան թոփ թեմաներ
+        top_quarterly: Եռամսյակի թոփ թեմաները
+        top_weekly: Շաբաթվա թոփ թեմաները
+        top_yearly: Տարեկան թոփ թեմաներ
+        user_posts: '@%{username}-ի վերջին գրառումները '
+        user_topics: '@%{username}-ի վերջին թեմաները '
+    topics_in_category: '''%{category}'' կատեգորիայի թեմաները'

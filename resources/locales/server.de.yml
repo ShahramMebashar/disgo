@@ -1,0 +1,145 @@
+de:
+    category:
+        uncategorized_description: Themen, welche keine Kategorie benötigen oder in keine existierende Kategorie passen.
+    frequent_poster: Autor vieler Beiträge
+    js:
+        browser_update: Leider wird <a href="https://discourse.org/about#browser">dein Browser nicht unterstützt</a>. Bitte <a href="https://browsehappy.com">wechsle zu einem unterstützten Browser</a>, um die Inhalte in vollem Umfang zu sehen, dich anzumelden und zu antworten.
+        filters:
+            bookmarks:
+                help: Themen, die du mit einem Lesezeichen versehen hast.
+                title: Lesezeichen
+            categories:
+                help: alle Themen, gruppiert nach Kategorie
+                title: Kategorien
+                title_in: Kategorie – %{categoryName}
+            category:
+                help: aktuelle Themen in der Kategorie %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filter
+                reset: zurücksetzen
+                title: Gefilterte Ergebnisse für %{filter}
+            hot:
+                help: aktuelle Top-Themen
+                lower_title: heiß
+                title: Heiß
+            latest:
+                help: Themen mit aktuellen Beiträgen
+                title: Aktuell
+                title_with_count:
+                    one: Aktuell (%{count})
+                    other: Aktuell (%{count})
+            new:
+                all: Alle
+                all_tooltip: Alle neuen Themen und Themen, auf die in den letzten Tagen geantwortet wurde
+                all_with_count: Alle (%{count})
+                help: Themen, die in den letzten paar Tagen erstellt wurden
+                lower_title: neu
+                lower_title_with_count:
+                    one: '%{count} neues'
+                    other: '%{count} neue'
+                new_replies_tooltip: Neue Antworten
+                new_topics_tooltip: Neue Themen
+                replies: Antworten
+                replies_with_count: Antworten (%{count})
+                title: Neu
+                title_with_count:
+                    one: Neu (%{count})
+                    other: Neu (%{count})
+                topics: Themen
+                topics_with_count: Themen (%{count})
+            posted:
+                help: Themen, zu denen du beigetragen hast
+                title: Meine Beiträge
+            read:
+                help: Themen, die du gelesen hast; werden in der Reihenfolge angezeigt, in der du diese gelesen hast
+                title: Gelesen
+            top:
+                all:
+                    title: Gesamt
+                all_time: Gesamt
+                custom: Benutzerdefiniert
+                daily:
+                    title: Täglich
+                help: die aktivsten Themen in diesem Jahr, in diesem Monat, in dieser Woche und heute
+                monthly:
+                    title: Monatlich
+                quarterly:
+                    title: Vierteljährlich
+                this_month: Monat
+                this_quarter: Quartal
+                this_week: Woche
+                this_year: Jahr
+                title: Angesagt
+                today: Heute
+                weekly:
+                    title: Wöchentlich
+                yearly:
+                    title: Jährlich
+            unified_new:
+                help: Themen, die in den letzten Tagen erstellt oder beantwortet wurden
+            unread:
+                help: Themen mit ungelesenen Beiträgen, die du derzeit beobachtest oder verfolgst
+                lower_title_with_count:
+                    one: '%{count} ungelesenes'
+                    other: '%{count} ungelesene'
+                title: Ungelesen
+                title_with_count:
+                    one: Ungelesen (%{count})
+                    other: Ungelesen (%{count})
+            unseen:
+                help: neue Themen und Themen mit ungelesenen Beiträgen, die du derzeit beobachtest oder verfolgst
+                lower_title: ungesehen
+                title: Ungesehen
+            with_category: '%{filter} in %{category}'
+            with_topics: '%{filter}'
+        topic:
+            create: Neues Thema
+            create_long: Neues Thema erstellen
+        user:
+            bookmarks: Lesezeichen
+            messages:
+                inbox: Posteingang
+            profile: Profil
+    log_in: Anmelden
+    most_recent_poster: Autor des jüngsten Beitrags
+    not_found: Die angeforderte URL oder Ressource konnte nicht gefunden werden.
+    not_logged_in: Dazu musst du angemeldet sein.
+    original_poster: Autor des ersten Beitrags
+    page_not_found:
+        home: Zurück zur Startseite
+        page_title: Seite nicht gefunden
+        placeholder: Themen basierend auf Titel oder Stichworten suchen…
+        popular_topics: Beliebte Themen
+        recent_topics: Aktuelle Themen
+        search_button: Suche
+        search_title: Versuche stattdessen zu suchen?
+        see_more: Mehr
+        subtitle: Wir haben überall nachgeschaut, aber wir konnten die vor dir gesuchte Seite nicht finden.
+        title: Hoppla! Diese Seite existiert nicht oder ist privat.
+    poster_description_joiner: ', '
+    powered_by_html: Angetrieben von <a href="https://www.discourse.org">Discourse</a>, beste Erfahrung mit aktiviertem JavaScript
+    recent_poster: Autor aktueller Beiträge
+    rss_description:
+        badge: „%{display_name}“-Abzeichen auf %{site_title}
+        group_mentions: Neueste Erwähnungen von %{group_name}
+        group_posts: Neueste Beiträge von %{group_name}
+        hot: Heiße Themen
+        latest: Aktuelle Themen
+        posts: Letzte Beiträge
+        private_posts: Neueste persönliche Nachrichten
+        tag: Themen mit Schlagwörtern
+        top: Angesagte Themen
+        top_all: Angesagte Themen (gesamt)
+        top_daily: Angesagte Themen (Tag)
+        top_monthly: Angesagte Themen (Monat)
+        top_quarterly: Angesagte Themen (Quartal)
+        top_weekly: Angesagte Themen (Woche)
+        top_yearly: Angesagte Themen (Jahr)
+        user_posts: Neueste Beiträge von @%{username}
+        user_topics: Neueste Themen von @%{username}
+    topics_in_category: Themen in der Kategorie „%{category}“

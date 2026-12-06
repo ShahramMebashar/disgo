@@ -1,0 +1,100 @@
+sq:
+    frequent_poster: Postues i shpeshtë
+    js:
+        filters:
+            bookmarks:
+                help: tema që keni preferuar
+                title: Të preferuarat
+            categories:
+                help: të gjitha temat të grupuara sipas kategorisë
+                title: Kategoritë
+                title_in: Kategoria - %{categoryName}
+            category:
+                help: temat e fundit në kategorinë %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filtro
+                reset: rivendosni
+            latest:
+                help: temat me postime të fundit
+                title: Më të fundit
+                title_with_count:
+                    one: 'Më të fundit (%{count}) '
+                    other: 'Më të fundit (%{count}) '
+            new:
+                all: Të Gjithë
+                help: temat e krijuar gjatë ditëve të fundit
+                lower_title: e re
+                lower_title_with_count:
+                    one: '%{count} e re'
+                    other: '%{count} të reja'
+                replies: Përgjigjet
+                title: Të reja
+                title_with_count:
+                    one: Të reja (%{count})
+                    other: Të reja (%{count})
+                topics: Topics
+            posted:
+                help: temat ku keni dërguar pêrgjigje
+            read:
+                help: temat që keni lexuar, radhitur sipas datës më të fundit të leximit
+                title: Lexo
+            top:
+                all:
+                    title: Gjithë koha
+                all_time: Gjithë koha
+                custom: Grupet e krijuara
+                daily:
+                    title: Ditore
+                help: temat më aktive të vitit, muajit, javës apo ditës së shkuar
+                monthly:
+                    title: Mujore
+                quarterly:
+                    title: Tremujorsh
+                this_month: Këtë muaj
+                this_quarter: Këtë tremujor
+                this_week: Këtë javë
+                this_year: Këtë vit
+                title: Popullore
+                today: Sot
+                weekly:
+                    title: Javore
+                yearly:
+                    title: Vjetore
+            unread:
+                help: topics you are currently watching or tracking with unread posts
+                lower_title_with_count:
+                    one: '%{count} e palexuar'
+                    other: '%{count} të palexuara'
+                title: Të palexuara
+                title_with_count:
+                    one: Të palexuara (%{count})
+                    other: Të palexuara (%{count})
+            with_category: 'Temat nga: %{filter}, %{category}'
+            with_topics: Temat nga %{filter}
+        topic:
+            create: Temë e re
+            create_long: Krijoni një temë të re
+        user:
+            bookmarks: Të preferuarat
+            messages:
+                inbox: Inbox
+            profile: Profili
+    log_in: Identifikohu
+    most_recent_poster: Postuesi i përgjigjes së fundit
+    not_found: The requested URL or resource could not be found.
+    not_logged_in: Ju duhet të identifikoheni për këtë veprim.
+    original_poster: Postuesi fillestar
+    page_not_found:
+        page_title: Faqja nuk u gjet
+        search_button: Kërko
+        see_more: Më shumë
+    powered_by_html: Mundësuar nga <a href="https://www.discourse.org">Discourse</a>, shikohet më së miri me JavaScript të aktivizuar
+    rss_description:
+        latest: Temat e fundit
+        posts: Postimet e fundit
+    topics_in_category: Topics in the '%{category}' category

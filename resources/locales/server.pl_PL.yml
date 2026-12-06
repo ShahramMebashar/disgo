@@ -1,0 +1,158 @@
+pl_PL:
+    category:
+        uncategorized_description: Tematy które nie potrzebują kategorii, albo nie nadają się do żadnej innej.
+    frequent_poster: Aktywny uczestnik
+    js:
+        browser_update: Niestety, <a href="https://discourse.org/about#browser">Twoja przeglądarka nie jest obsługiwana</a>. Proszę <a href="https://browsehappy.com">przełączyć się na obsługiwaną przeglądarkę</a>, aby wyświetlać pełną zawartość, zalogować się i odpowiedzieć.
+        filters:
+            bookmarks:
+                help: tematy dodane do zakładek
+                title: Zakładki
+            categories:
+                help: wszystkie tematy zgrupowane przez kategorię
+                title: Kategorie
+                title_in: Kategoria - %{categoryName}
+            category:
+                help: najnowsze tematy w kategorii %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    few: '%{categoryName} (%{count})'
+                    many: '%{categoryName} (%{count})'
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filtr
+                reset: przywróć
+                results_for: 'Wyniki dla: %{query}'
+                title: Filtrowane wyniki dla %{filter}
+            hot:
+                help: najpopularniejsze ostatnio tematy
+                lower_title: gorące
+                title: Gorące
+            latest:
+                help: tematy z ostatnimi wpisami
+                title: Najnowsze
+                title_with_count:
+                    few: Aktualne (%{count})
+                    many: Aktualne (%{count})
+                    one: Aktualne (%{count})
+                    other: Aktualne (%{count})
+            new:
+                all: Wszystkie
+                all_tooltip: Wszystkie nowe tematy i te, na które odpowiedziano w ciągu ostatnich kilku dni
+                all_with_count: Wszystkie (%{count})
+                help: tematy dodane w ciągu ostatnich kilku dni
+                lower_title: nowe
+                lower_title_with_count:
+                    few: '%{count} nowe'
+                    many: '%{count} nowych'
+                    one: '%{count} nowy'
+                    other: '%{count} nowych'
+                new_replies_tooltip: Nowe odpowiedzi
+                new_topics_tooltip: Nowe tematy
+                replies: Odpowiedzi
+                replies_with_count: Odpowiedzi (%{count})
+                title: Nowe
+                title_with_count:
+                    few: Nowe (%{count})
+                    many: Nowe (%{count})
+                    one: Nowe (%{count})
+                    other: Nowe (%{count})
+                topics: Tematy
+                topics_with_count: Tematy (%{count})
+            posted:
+                help: tematy w których pisałeś
+                title: Moje wpisy
+            read:
+                help: tematy które przeczytałeś, w kolejności od ostatnio przeczytanych
+                title: Przeczytane
+            top:
+                all:
+                    title: Cały czas
+                all_time: Cały czas
+                custom: Niestandardowy
+                daily:
+                    title: Dziennie
+                help: popularne tematy w ubiegłym roku, miesiącu, tygodniu lub dniu
+                monthly:
+                    title: Miesięcznie
+                quarterly:
+                    title: Kwartalnie
+                this_month: Miesiąc
+                this_quarter: Kwartał
+                this_week: Tydzień
+                this_year: Rok
+                title: Popularne
+                today: Dzisiaj
+                weekly:
+                    title: Tygodniowo
+                yearly:
+                    title: Rocznie
+            unified_new:
+                help: tematy utworzone lub na które odpowiedziano w ciągu ostatnich kilku dni
+            unread:
+                help: obserwowane lub śledzone tematy z nieprzeczytanymi wpisami
+                lower_title_with_count:
+                    few: '%{count} nieprzeczytane'
+                    many: '%{count} nieprzeczytanych'
+                    one: '%{count} nieprzeczytany'
+                    other: '%{count} nieprzeczytanych'
+                title: Nieprzeczytane
+                title_with_count:
+                    few: Nieprzeczytane (%{count})
+                    many: Nieprzeczytane (%{count})
+                    one: Nieprzeczytane (%{count})
+                    other: Nieprzeczytane (%{count})
+            unseen:
+                help: nowe tematy i tematy, które aktualnie oglądasz lub śledzisz z nieprzeczytanymi postami
+                lower_title: niewidziany
+                title: Niewidziany
+            with_category: '%{filter} tematy w %{category} '
+            with_topics: '%{filter} tematy'
+        topic:
+            create: Nowy temat
+            create_long: Utwórz nowy temat
+        user:
+            bookmarks: Zakładki
+            messages:
+                inbox: Skrzynka odbiorcza
+            profile: Profil
+    log_in: Logowanie
+    most_recent_poster: Autor najnowszego wpisu
+    not_found: Żądany URL lub źródło nie mógł/mogła zostać znaleziony.
+    not_logged_in: Aby to zrobić musisz się zalogować.
+    original_poster: Autor pierwszego wpisu
+    page_not_found:
+        home: Wróć do strony głównej
+        page_title: Nie znaleziono strony
+        placeholder: Szukaj tematów według tytułu lub słów kluczowych…
+        popular_topics: Popularne tematy
+        recent_topics: Ostatnie tematy
+        search_button: Wyszukaj
+        search_title: Zamiast tego spróbuj wyszukać?
+        see_more: Więcej
+        subtitle: Szukaliśmy wszędzie, ale nie znaleźliśmy poszukiwanej strony
+        title: Ups! Ta strona nie istnieje lub jest prywatna.
+    poster_description_joiner: ', '
+    powered_by_html: Oparte na <a href="https://www.discourse.org">Discourse</a>, najlepiej oglądać z włączonym JavaScriptem
+    recent_poster: Autor ostatniego wpisu
+    rss_description:
+        badge: '%{display_name}odznaka na%{site_title}'
+        group_mentions: Ostatnie wspomnienie z %{group_name}
+        group_posts: Ostatni wpis z %{group_name}
+        hot: Gorące tematy
+        latest: Ostatnie tematy
+        posts: Aktualne wpisy
+        private_posts: Ostatnie prywatne wiadomości
+        tag: Oznaczone tematy
+        top: Najlepsze tematy
+        top_all: Popularne tematy ogółem
+        top_daily: Najpopularniejsze tematy dzisiaj
+        top_monthly: Najpopularniejsze tematy w tym miesiącu
+        top_quarterly: Popularne tematy w kwartale
+        top_weekly: Najpopularniejsze tematy w tym tygodniu
+        top_yearly: Popularnie tematy w tym roku
+        user_posts: Ostatnie wpisy @%{username}
+        user_topics: Ostatnie tematy @%{username}
+    topics_in_category: Tematy w kategorii '%{category}'

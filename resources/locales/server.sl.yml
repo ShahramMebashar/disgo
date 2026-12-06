@@ -1,0 +1,116 @@
+sl:
+    category:
+        uncategorized_description: Teme, ki ne potrebujejo kategorije ali ne sodijo v nobeno obstoječo kategorijo.
+    frequent_poster: Pogosto odgovarja
+    js:
+        filters:
+            bookmarks:
+                help: teme z zaznamki
+                title: Zaznamki
+            categories:
+                help: vse teme združene po kategorijah
+                title: Kategorije
+                title_in: Kategorija - %{categoryName}
+            category:
+                help: zadnje teme v kategoriji %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    few: '%{categoryName} (%{count})'
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+                    two: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filter
+                reset: ponastavi
+            latest:
+                help: teme z nedavnimi prispevki
+                title: Najnovejše
+                title_with_count:
+                    few: Najnovejše (%{count})
+                    one: Najnovejša (%{count})
+                    other: Najnovejših (%{count})
+                    two: Najnovejši (%{count})
+            new:
+                all: Vse
+                all_with_count: Vse (%{count})
+                help: teme ustvarjene v zadnjih dneh
+                lower_title: novo
+                lower_title_with_count:
+                    few: '%{count} nove'
+                    one: '%{count} nova'
+                    other: '%{count} novih'
+                    two: '%{count} novi'
+                replies: Odgovori
+                replies_with_count: Odgovori (%{count})
+                title: Nove
+                title_with_count:
+                    few: Nove (%{count})
+                    one: Nova (%{count})
+                    other: Novih (%{count})
+                    two: Novi (%{count})
+                topics: Tem
+                topics_with_count: Teme (%{count})
+            posted:
+                help: teme v katerih ste objavljali
+                title: Moji prispevki
+            read:
+                help: teme, ki jih prebrali, urejene po času zadnjega branja
+                title: Prebrano
+            top:
+                all:
+                    title: Ves čas
+                all_time: Ves čas
+                custom: Po meri
+                daily:
+                    title: Dnevno
+                help: najbolj aktivne teme v zadnjem letu, mesecu, tednu ali dnevu
+                monthly:
+                    title: Mesečno
+                quarterly:
+                    title: V četrtletju
+                this_month: Mesec
+                this_quarter: Četrtletje
+                this_week: Teden
+                this_year: Leto
+                title: Najboljše
+                today: Danes
+                weekly:
+                    title: Tedensko
+                yearly:
+                    title: V letu
+            unread:
+                help: teme, ki jih opazujete ali jim sledite z neprebranimi sporočili
+                lower_title_with_count:
+                    few: '%{count} neprebrane'
+                    one: '%{count} neprebrana'
+                    other: '%{count} neprebranih'
+                    two: '%{count} neprebrani'
+                title: Neprebrane
+                title_with_count:
+                    few: Neprebrane (%{count})
+                    one: Neprebrana (%{count})
+                    other: Neprebranih (%{count})
+                    two: Neprebrani (%{count})
+            with_category: '%{filter} %{category} teme'
+            with_topics: '%{filter} teme'
+        topic:
+            create: Nova tema
+        user:
+            bookmarks: Zaznamki
+            messages:
+                inbox: Prejeto
+            profile: Profil
+    log_in: Vpis
+    most_recent_poster: Zadnji odgovarja
+    original_poster: Originalni avtor
+    page_not_found:
+        page_title: stran ne obstaja
+        search_button: Išči
+        see_more: Več
+        title: Oops! Ta stran ne obstaja ali je zasebna.
+    poster_description_joiner: ', '
+    powered_by_html: Uporablja tehnologijo <a href="https://www.discourse.org">Discourse</a>, za ogled te strani se priporoča omogočen JavaScript.
+    rss_description:
+        badge: '%{display_name} značka na %{site_title}'
+        latest: Zadnje teme

@@ -1,0 +1,144 @@
+nl:
+    category:
+        uncategorized_description: Topics die geen categorie nodig hebben of niet in een andere bestaande categorie passen.
+    frequent_poster: Frequente schrijver
+    js:
+        browser_update: <a href="https://discourse.org/about#browser">Je browser wordt helaas niet ondersteund</a>. <a href="https://browsehappy.com">Schakel over naar een ondersteunde browser</a> om rijke inhoud te bekijken, je aan te melden en te antwoorden.
+        filters:
+            bookmarks:
+                help: topics waarvoor je een bladwijzer hebt
+                title: Bladwijzers
+            categories:
+                help: alle topics gegroepeerd op categorie
+                title: Categorieën
+                title_in: Categorie - %{categoryName}
+            category:
+                help: nieuwste topics in de categorie %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filter
+                reset: resetten
+                title: Gefilterde resultaten voor %{filter}
+            hot:
+                help: recente populaire topics
+                lower_title: populair
+                title: Populair
+            latest:
+                help: topics met recente berichten
+                title: Nieuwste
+                title_with_count:
+                    one: Nieuwste (%{count})
+                    other: Nieuwste (%{count})
+            new:
+                all: Alles
+                all_tooltip: Alle nieuwe topics en topics waarop de afgelopen dagen is geantwoord
+                all_with_count: Alles (%{count})
+                help: de afgelopen paar dagen gemaakte topics
+                lower_title: nieuw
+                lower_title_with_count:
+                    one: '%{count} nieuw'
+                    other: '%{count} nieuw'
+                new_replies_tooltip: Nieuwe antwoorden
+                new_topics_tooltip: Nieuwe topics
+                replies: Antwoorden
+                replies_with_count: Antwoorden (%{count})
+                title: Nieuw
+                title_with_count:
+                    one: Nieuw (%{count})
+                    other: Nieuw (%{count})
+                topics: Topics
+                topics_with_count: Topics (%{count})
+            posted:
+                help: topics waarin je een bericht hebt geplaatst
+                title: Mijn berichten
+            read:
+                help: topics die je hebt gelezen, in de volgorde waarin je ze het laatst hebt gelezen
+                title: Gelezen
+            top:
+                all:
+                    title: Altijd
+                all_time: Altijd
+                custom: Aangepast
+                daily:
+                    title: Dagelijks
+                help: de meest actieve topics van het afgelopen jaar, maand, week of dag
+                monthly:
+                    title: Maandelijks
+                quarterly:
+                    title: Driemaandelijks
+                this_month: Maand
+                this_quarter: Kwartaal
+                this_week: Week
+                this_year: Jaar
+                title: Top
+                today: Vandaag
+                weekly:
+                    title: Wekelijks
+                yearly:
+                    title: Jaarlijks
+            unified_new:
+                help: topics die de afgelopen dagen zijn gemaakt of beantwoord
+            unread:
+                help: topics die je momenteel observeert of volgt met ongelezen berichten
+                lower_title_with_count:
+                    one: '%{count} ongelezen'
+                    other: '%{count} ongelezen'
+                title: Ongelezen
+                title_with_count:
+                    one: Ongelezen (%{count})
+                    other: Ongelezen (%{count})
+            unseen:
+                help: nieuwe topics en topics die je momenteel observeert of volgt met ongelezen berichten
+                lower_title: ongezien
+                title: Ongezien
+            with_category: '%{filter} topics in %{category}'
+            with_topics: '%{filter} topics'
+        topic:
+            create: Nieuw topic
+            create_long: Maak een nieuw topic
+        user:
+            bookmarks: Bladwijzers
+            messages:
+                inbox: Inbox
+            profile: Profiel
+    log_in: Aanmelden
+    most_recent_poster: Meest recente schrijver
+    not_found: De opgevraagde URL of bron kon niet worden gevonden.
+    not_logged_in: Je moet aangemeld zijn om dat te doen.
+    original_poster: Oorspronkelijk geplaatst door
+    page_not_found:
+        home: Naar de startpagina
+        page_title: Pagina niet gevonden
+        placeholder: Zoek topics op titel of trefwoorden…
+        popular_topics: Populaire topics
+        recent_topics: Recente topics
+        search_button: Zoeken
+        search_title: In plaats daarvan zoeken?
+        see_more: Meer
+        subtitle: We hebben overal gezocht, maar kunnen de pagina die je zoekt niet vinden.
+        title: Oeps! Die pagina bestaat niet of is privé.
+    poster_description_joiner: ', '
+    powered_by_html: Mogelijk gemaakt door <a href="https://www.discourse.org">Discourse</a>, best bekeken met JavaScript ingeschakeld
+    rss_description:
+        badge: '%{display_name}-badge op %{site_title}'
+        group_mentions: Nieuwste vermeldingen van %{group_name}
+        group_posts: Nieuwste berichten van %{group_name}
+        hot: Populaire topics
+        latest: Nieuwste topics
+        posts: Nieuwste berichten
+        private_posts: Nieuwste persoonlijke berichten
+        tag: Topics met tags
+        top: Toptopics
+        top_all: Toptopics vanaf begin
+        top_daily: Dagelijkse toptopics
+        top_monthly: Maandelijkse toptopics
+        top_quarterly: Driemaandelijkse toptopics
+        top_weekly: Wekelijkse toptopics
+        top_yearly: Jaarlijkse toptopics
+        user_posts: Nieuwste berichten van @%{username}
+        user_topics: Nieuwste topics van @%{username}
+    topics_in_category: Topics in de categorie '%{category}'

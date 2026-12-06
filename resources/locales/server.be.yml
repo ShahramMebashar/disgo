@@ -1,0 +1,91 @@
+be:
+    category:
+        uncategorized_description: Тэмы, якія не маюць патрэбы ў катэгорыі, ці не ўпісваюцца ў любой іншай існуючай катэгорыі.
+    frequent_poster: Актыўны аўтар
+    js:
+        filters:
+            bookmarks:
+                title: Закладкі
+            categories:
+                help: усе тэмы, згрупаваныя па катэгорыях
+                title: Катэгорыі
+                title_in: Катэгорыя - %{categoryName}
+            category:
+                help: апошнія тэмы ў катэгорыі %{categoryName}
+                title: '%{CategoryName}'
+            filter:
+                button:
+                    label: Фільтр
+                reset: скінуць
+            latest:
+                help: тэмы са свежымі допісамі
+                title: Апошнія
+            new:
+                all: Усе
+                lower_title: новыя
+                replies: Адказы
+                title: Новыя
+                topics: Тэмы
+            posted:
+                help: тэмы, у якіх ёсць вашы допісы
+                title: Мае допісы
+            read:
+                help: тэмы, якія вы прачыталі, у парадку прачытання
+                title: Прачытаныя
+            top:
+                all:
+                    title: За ўвесь час
+                all_time: За ўвесь час
+                daily:
+                    title: Штодня
+                monthly:
+                    title: Штомесяц
+                quarterly:
+                    title: Штоквартальна
+                this_month: Месяц
+                this_quarter: Квартал
+                this_week: Тыдзень
+                this_year: Год
+                title: Топ тэм
+                today: Сёння
+                weekly:
+                    title: Штотыдзень
+                yearly:
+                    title: Штогод
+            unread:
+                title: Непрачытаныя
+        topic:
+            create: Новая тэма
+        user:
+            bookmarks: Закладкі
+            messages:
+                inbox: Уваходныя
+            profile: Профіль
+    log_in: Увайсці
+    most_recent_poster: Самыя апошнія аўтары
+    not_found: Запытаны URL ці рэсурс не можа быць знойдзены.
+    not_logged_in: Вы павінны ўвайсці ў сістэму, каб зрабіць гэта.
+    original_poster: арыгінальны плакат
+    page_not_found:
+        search_button: Пошук
+        see_more: Больш
+        title: На жаль! Гэтая старонка не існуе або з'яўляецца прыватнай уласнасцю.
+    powered_by_html: Працуе на <a href="https://www.discourse.org">Discourse</a>. Не выключай JavaScript, боўдзіла.
+    rss_description:
+        badge: '%{display_name} значок на %{site_title}'
+        group_mentions: Апошнія згадкі у %{group_name}
+        group_posts: Апошнія паведамленні ў %{group_name}
+        latest: Апошнія тэмы
+        posts: Апошнія паведамленні
+        private_posts: Апошнія асабістыя паведамленні
+        tag: Tagged тэмы
+        top: Папулярныя тэмы
+        top_all: Папулярныя тэмы за ўвесь час
+        top_daily: Штодзённыя папулярныя тэмы
+        top_monthly: Штомесячныя папулярныя тэмы
+        top_quarterly: Квартальныя папулярныя тэмы
+        top_weekly: Штотыднёвыя папулярныя тэмы
+        top_yearly: Штогадовыя папулярныя тэмы
+        user_posts: Апошнія паведамленні ад @%{username}
+        user_topics: Апошнія тэмы на @%{username}
+    topics_in_category: Тэмы ў '%{category}' катэгорыі

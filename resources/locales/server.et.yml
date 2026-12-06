@@ -1,0 +1,107 @@
+et:
+    category:
+        uncategorized_description: Teemad, mis ei vaja või mida ei saa liigitada ühegi olemasoleva foorumi alla.
+    frequent_poster: Tihedam postitaja
+    js:
+        filters:
+            bookmarks:
+                help: järjehoidjatega teemad
+                title: Järjehoidjad
+            categories:
+                help: kõik teemad kategooriate kaupa rühmitatuna
+                title: Kategooriad
+                title_in: Kategooria – %{categoryName}
+            category:
+                help: värskeimad teemad kategoorias %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filter
+                reset: nulli
+            latest:
+                help: teemad hiljutiste postitustega
+                title: Värskeimad
+                title_with_count:
+                    one: Värskeim (%{count})
+                    other: Värskeimad (%{count})
+            new:
+                all: Kõik
+                help: viimase paari päeva jooksul loodud teemad
+                lower_title: uus
+                lower_title_with_count:
+                    one: '%{count} uus'
+                    other: '%{count} uut'
+                replies: Vastused
+                title: Uus
+                title_with_count:
+                    one: Uus (%{count})
+                    other: Uued (%{count})
+                topics: Teemasid
+            posted:
+                help: minu postitustega teemad
+            read:
+                help: loetud teemad, viimase lugemise järjekorras
+                title: Loetud
+            top:
+                all:
+                    title: Kogu aeg
+                all_time: Kogu aeg
+                custom: Individuaalne
+                daily:
+                    title: Igapäevaselt
+                help: aktiivseimad teemad viimase aasta, kuu, nädala või päeva sees
+                monthly:
+                    title: Igakuiselt
+                quarterly:
+                    title: Kvartali kaupa
+                this_month: Kuu
+                this_quarter: Kvartal
+                this_week: Nädal
+                this_year: Aasta
+                title: Juhtivad
+                today: Täna
+                weekly:
+                    title: Iganädalaselt
+                yearly:
+                    title: Iga-aastaselt
+            unread:
+                help: teemad, mida vaatled või jälgid koos lugemata postitustega
+                lower_title_with_count:
+                    one: '%{count} lugemata'
+                    other: '%{count} lugemata'
+                title: Lugemata
+                title_with_count:
+                    one: Lugemata (%{count})
+                    other: Lugemata (%{count})
+            with_category: '%{filter} %{category} teemat'
+            with_topics: '%{filter} teemat'
+        topic:
+            create: Uus teema
+        user:
+            bookmarks: Järjehoidjad
+            messages:
+                inbox: Postkast
+            profile: Profiil
+    log_in: Logi sisse
+    most_recent_poster: Viimane postitaja
+    not_found: Päritud URLi või ressurssi ei leitud.
+    not_logged_in: Selleks peate olema sisse logitud.
+    original_poster: Esialgne postitaja
+    page_not_found:
+        page_title: Lehekülge ei leitud
+        search_button: Otsi
+        see_more: Veel
+        title: Oih! Soovitud lehte ei ole või on see privaatne.
+    rss_description:
+        group_mentions: Viimati mainitud grupis %{group_name}
+        group_posts: Viimased postitused grupilt %{group_name}
+        latest: Viimased teemad
+        posts: Viimased postitused
+        tag: Sildistatud teemad
+        top: Parimad teemad
+        user_posts: Viimased postitused kasutajalt @%{username}
+        user_topics: Viimased teemad kasutajalt @%{username}
+    topics_in_category: Teemad '%{category}' liigis

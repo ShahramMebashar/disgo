@@ -64,3 +64,22 @@ func TestLoadRebrandRejectsEntriesWithoutSource(t *testing.T) {
 		t.Fatal("want error for entry without source")
 	}
 }
+
+func TestRebrandScopedEntriesApplyOnlyInTheirScope(t *testing.T) {
+	r := Rebrand{
+		{From: "Discourse.Formatter", To: "@@k@@", Source: "t", Scope: ScopeLocales},
+		{From: "Discourse", To: "Disgo", Source: "t", Scope: ScopeLocales},
+		{From: "@@k@@", To: "Discourse.Formatter", Source: "t", Scope: ScopeLocales},
+	}
+	in := []byte("Discourse Discourse.Formatter")
+	if got := string(r.Apply(in)); got != string(in) {
+		t.Fatalf("unscoped pass rewrote %q", got)
+	}
+	if got := string(r.ApplyScope(in, ScopeLocales)); got != "Disgo Discourse.Formatter" {
+		t.Fatalf("locales pass: %q", got)
+	}
+	c := Case{ID: "js", Compare: Compare{Body: "js"}}
+	if d := responseDiffs(Config{Rebrand: r}, c, sidesWith("Discourse", "Disgo")); len(d) != 0 {
+		t.Fatalf("%+v", d)
+	}
+}

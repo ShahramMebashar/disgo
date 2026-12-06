@@ -288,7 +288,11 @@ func responseDiffs(cfg Config, c Case, sides []*side) []Difference {
 			diffs = append(diffs, Difference{"header:" + h, a, b})
 		}
 	}
-	refBody := normalizeVolatileBody(cfg.Rebrand.Apply(ref.body))
+	scope := ""
+	if c.Compare.Body == "js" {
+		scope = ScopeLocales
+	}
+	refBody := normalizeVolatileBody(cfg.Rebrand.ApplyScope(ref.body, scope))
 	disBody := normalizeVolatileBody(dis.body)
 	switch c.Compare.Body {
 	case "json":

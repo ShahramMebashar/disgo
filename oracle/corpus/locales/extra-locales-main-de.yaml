@@ -1,0 +1,14 @@
+# The digest in the path is Disgo's (sha1("3|" + rebranded bundle)); the
+# reference serves any 40-char digest and only uses it for caching. Cache-Control
+# is therefore not compared: for this path the reference answers
+# "no-cache, no-store" (digest differs by design) while Disgo answers immutable;
+# tests/feature/extra_locales_test.go pins both branches.
+id: extra-locales-main-de
+units: ["route:GET /extra-locales/:digest/:locale/:bundle", "action:extra_locales#show"]
+request:
+  method: GET
+  path: /extra-locales/b98e1889eb78486b5d099515d71509abc95ac6c2/de/main.js
+compare:
+  status: true
+  headers: [Content-Type, Access-Control-Allow-Origin]
+  body: js

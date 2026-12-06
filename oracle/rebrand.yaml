@@ -97,3 +97,33 @@
 - from: '\"default_locale\":\"en\",\"title\":\"Discourse\"'
   to: '\"default_locale\":\"en\",\"title\":\"Disgo\"'
   source: lib/site_setting_extension.rb:250
+
+# Locale bundles and server strings (scope: locales). These run ONLY on the
+# vendored client bundles (cmd/vendorlocales), the server strings
+# (domain/i18n, at load time) and `body: js` corpus cases, after every unscoped
+# entry above. The reference spells the product name "Discourse" in 49 locales'
+# prose (and inflected: "Discoursen", "Discourse-Administrationsoberfl...").
+# Everything that is an identifier survives: i18n keys and plugin ids are
+# lowercase (discourse_ai, discourse-presence), URLs such as meta.discourse.org
+# are lowercase, and the capitalised wire names below are protected with
+# sentinels (the map is literal and ordered) and restored after the rewrite.
+- from: 'Discourse.Formatter'
+  to: '@@disgo-keep-formatter@@'
+  scope: locales
+  source: lib/js_locale_helper.rb:326
+- from: 'Discourse-Present'
+  to: '@@disgo-keep-present@@'
+  scope: locales
+  source: plugins/discourse-ai/config/locales/client.en.yml:1263
+- from: 'Discourse'
+  to: 'Disgo'
+  scope: locales
+  source: config/locales/client.en.yml (every locale; 83 occurrences in en main.js)
+- from: '@@disgo-keep-formatter@@'
+  to: 'Discourse.Formatter'
+  scope: locales
+  source: lib/js_locale_helper.rb:326
+- from: '@@disgo-keep-present@@'
+  to: 'Discourse-Present'
+  scope: locales
+  source: plugins/discourse-ai/config/locales/client.en.yml:1263

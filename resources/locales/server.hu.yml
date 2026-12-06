@@ -1,0 +1,144 @@
+hu:
+    category:
+        uncategorized_description: Témák, amelyeknek nincs szükségük kategóriára, vagy nem férnek bele semmilyen más létező kategóriába.
+    frequent_poster: Gyakori szerzők
+    js:
+        browser_update: Sajnos <a href="https://discourse.org/about#browser">a böngésződ nem támogatott</a>. Kérlek, <a href="https://browsehappy.com">válts támogatott böngészőre</a> a tartalmak megtekintéséhez, a bejelentkezéshez és a válaszadáshoz.
+        filters:
+            bookmarks:
+                help: Témakörök, amiket könyvjelzővel láttál el
+                title: Könyvjelzők
+            categories:
+                help: minden témakörök, kategóriákba csoportosítva
+                title: Kategóriák
+                title_in: Kategória - %{categoryName}
+            category:
+                help: 'legfrissebb témakörök a következő kategóriában: %{categoryName}'
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Szűrő
+                reset: alaphelyzet
+                title: 'Szűrt eredmények: %{filter}'
+            hot:
+                help: legújabb témák
+                lower_title: felkapott
+                title: Felkapott
+            latest:
+                help: témák friss bejegyzésekkel
+                title: Legújabb
+                title_with_count:
+                    one: Legfrissebb (%{count})
+                    other: Legfrissebb (%{count})
+            new:
+                all: Összes
+                all_tooltip: Minden új téma és az elmúlt napokban megválaszolt téma
+                all_with_count: Mind (%{count})
+                help: az elmúlt napokban létrehozott témakörök
+                lower_title: új
+                lower_title_with_count:
+                    one: '%{count} új'
+                    other: '%{count} új'
+                new_replies_tooltip: Új válaszok
+                new_topics_tooltip: Új téma
+                replies: Válaszok
+                replies_with_count: Válaszok (%{count})
+                title: Új
+                title_with_count:
+                    one: Új (%{count})
+                    other: Új (%{count})
+                topics: Témák
+                topics_with_count: Témák (%{count})
+            posted:
+                help: témakörök, amikhez már hozzászóltál
+                title: Saját bejegyzéseim
+            read:
+                help: olvasott témakörök, az olvasás sorrendjének megfelelően
+                title: Olvasott
+            top:
+                all:
+                    title: Mindenkori
+                all_time: Mindenkori
+                custom: Egyéni
+                daily:
+                    title: Napi
+                help: a legaktívabb témakörök az elmúlt évben, hónapban, hétben vagy napban
+                monthly:
+                    title: Havi
+                quarterly:
+                    title: Negyedéves
+                this_month: Utolsó 30 nap
+                this_quarter: Elmúlt 3 hónap
+                this_week: Utolsó 7 nap
+                this_year: Elmúlt év
+                title: Népszerű
+                today: Utolsó 24 óra
+                weekly:
+                    title: Heti
+                yearly:
+                    title: Éves
+            unified_new:
+                help: az elmúlt napokban létrehozott vagy megválaszolt témák
+            unread:
+                help: az általad figyelt vagy követett témák, melyekben olvasatlan bejegyzések vannak.
+                lower_title_with_count:
+                    one: '%{count} olvasatlan'
+                    other: '%{count} olvasatlan'
+                title: Olvasatlan
+                title_with_count:
+                    one: Olvasatlan (%{count})
+                    other: Olvasatlan (%{count})
+            unseen:
+                help: az általad figyelt vagy követett témák, melyekben olvasatlan bejegyzések vannak.
+                lower_title: nem látott
+                title: Nem látott
+            with_category: '%{filter} %{category} Témák'
+            with_topics: '%{filter} témák'
+        topic:
+            create: Új téma
+            create_long: Új téma létrehozása
+        user:
+            bookmarks: Könyvjelzők
+            messages:
+                inbox: Bejövő
+            profile: Profil
+    log_in: Bejelentkezés
+    most_recent_poster: Legutóbbi szerzők
+    not_found: A kért URL vagy erőforrás nem található.
+    not_logged_in: Ehhez be kell jelentkeznie.
+    original_poster: Eredeti szerző
+    page_not_found:
+        home: Vigyél haza
+        page_title: Az oldal nem található
+        placeholder: Témák keresése cím vagy kulcsszavak alapján…
+        popular_topics: Népszerű témák
+        recent_topics: Legutóbbi témák
+        search_button: Keresés
+        search_title: Próbáljon inkább keresni?
+        see_more: Több
+        subtitle: Mindenhol kerestük, de nem találtuk a keresett oldalt.
+        title: Hoppá! Az az oldal nem létezik, vagy magánjellegű.
+    poster_description_joiner: ', '
+    powered_by_html: 'A motorháztető alatt: <a href="https://www.discourse.org">Discourse</a>, a megtekintése JavaScript engedélyezésével ajánlott'
+    rss_description:
+        badge: '%{display_name} jelvény itt: %{site_title}'
+        group_mentions: Legújabb megemlítések a(z) %{group_name} csoportból
+        group_posts: Legújabb bejegyzések a(z) %{group_name} csoportból
+        hot: Felkapott témák
+        latest: Legutóbbi témák
+        posts: Legújabb bejegyzések
+        private_posts: Legutóbbi személyes üzenetek
+        tag: Megjelölt témák
+        top: Top témák
+        top_all: Minden idők legfelkapottabb témái
+        top_daily: Napi top témák
+        top_monthly: Havi top témák
+        top_quarterly: Negyedéves top témák
+        top_weekly: Heti top témák
+        top_yearly: Éves top témák
+        user_posts: Legújabb bejegyzések @%{username} felhasználótól
+        user_topics: Legújabb témák @%{username} felhasználótól
+    topics_in_category: Témák a(z) „%{category}” kategóriában

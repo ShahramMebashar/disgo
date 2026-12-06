@@ -1,0 +1,169 @@
+// Package i18n is Disgo's server-side translation lookup: I18n.t for the
+// strings the server renders itself (filter titles, poster descriptions, error
+// messages, powered_by_html, manifest shortcut names).
+//
+// Derived from Discourse (GPLv2): config/locales/server.*.yml and the
+// js.* subtree of client.*.yml read by I18n.t, and Rails i18n's fallback,
+// interpolation and pluralization semantics.
+package i18n
+
+import (
+	"fmt"
+	"io/fs"
+	"regexp"
+	"sort"
+	"strings"
+	"sync/atomic"
+
+	"gopkg.in/yaml.v3"
+)
+
+// Fallback is the locale every lookup falls back to (Discourse's default_locale).
+const Fallback = "en"
+
+// Bundle holds the translations of every loaded locale.
+type Bundle struct {
+	trees map[string]map[string]any
+}
+
+// Load reads every server.<locale>.yml at the root of fsys. rebrand, when
+// non-nil, is applied to every string value once, at load time.
+func Load(fsys fs.FS, rebrand func(string) string) (*Bundle, error) {
+	names, err := fs.Glob(fsys, "server.*.yml")
+	if err != nil {
+		return nil, err
+	}
+	b := &Bundle{trees: map[string]map[string]any{}}
+	for _, name := range names {
+		raw, err := fs.ReadFile(fsys, name)
+		if err != nil {
+			return nil, err
+		}
+		var doc map[string]any
+		if err := yaml.Unmarshal(raw, &doc); err != nil {
+			return nil, fmt.Errorf("%s: %w", name, err)
+		}
+		for locale, tree := range doc {
+			m, ok := tree.(map[string]any)
+			if !ok {
+				return nil, fmt.Errorf("%s: locale %q is not a map", name, locale)
+			}
+			b.trees[locale] = rebrandTree(m, rebrand)
+		}
+	}
+	return b, nil
+}
+
+func rebrandTree(m map[string]any, rebrand func(string) string) map[string]any {
+	out := make(map[string]any, len(m))
+	for k, v := range m {
+		switch v := v.(type) {
+		case map[string]any:
+			out[k] = rebrandTree(v, rebrand)
+		case string:
+			if rebrand != nil {
+				v = rebrand(v)
+			}
+			out[k] = v
+		}
+	}
+	return out
+}
+
+// Locales lists the loaded locales, sorted.
+func (b *Bundle) Locales() []string {
+	out := make([]string, 0, len(b.trees))
+	for l := range b.trees {
+		out = append(out, l)
+	}
+	sort.Strings(out)
+	return out
+}
+
+var interpolation = regexp.MustCompile(`%\{(\w+)\}`)
+
+// T looks up key (dotted) for locale, falling back to Fallback, then
+// interpolates %{name} from args. A "count" arg selects a plural form
+// (zero, one, other) when the entry is a map. A missing key renders as
+// "Translation missing: <locale>.<key>", as Rails does.
+func (b *Bundle) T(locale, key string, args map[string]any) string {
+	for _, l := range []string{locale, Fallback} {
+		if s, ok := b.lookup(l, key, args); ok {
+			return interpolate(s, args)
+		}
+		if l == Fallback {
+			break
+		}
+	}
+	return "Translation missing: " + locale + "." + key
+}
+
+func (b *Bundle) lookup(locale, key string, args map[string]any) (string, bool) {
+	var node any = b.trees[locale]
+	for _, part := range strings.Split(key, ".") {
+		m, ok := node.(map[string]any)
+		if !ok {
+			return "", false
+		}
+		if node, ok = m[part]; !ok {
+			return "", false
+		}
+	}
+	switch v := node.(type) {
+	case string:
+		return v, true
+	case map[string]any:
+		count, ok := toInt(args["count"])
+		if !ok {
+			return "", false
+		}
+		form := "other"
+		switch {
+		case count == 0 && v["zero"] != nil:
+			form = "zero"
+		case count == 1:
+			form = "one"
+		}
+		s, ok := v[form].(string)
+		return s, ok
+	}
+	return "", false
+}
+
+func toInt(v any) (int, bool) {
+	switch n := v.(type) {
+	case int:
+		return n, true
+	case int64:
+		return int(n), true
+	case float64:
+		return int(n), true
+	}
+	return 0, false
+}
+
+func interpolate(s string, args map[string]any) string {
+	if !strings.Contains(s, "%{") {
+		return s
+	}
+	return interpolation.ReplaceAllStringFunc(s, func(m string) string {
+		if v, ok := args[m[2:len(m)-1]]; ok {
+			return fmt.Sprint(v)
+		}
+		return m
+	})
+}
+
+var def atomic.Pointer[Bundle]
+
+// SetDefault sets the bundle used by the package-level T.
+func SetDefault(b *Bundle) { def.Store(b) }
+
+// T is Bundle.T on the default bundle.
+func T(locale, key string, args map[string]any) string {
+	b := def.Load()
+	if b == nil {
+		return "Translation missing: " + locale + "." + key
+	}
+	return b.T(locale, key, args)
+}

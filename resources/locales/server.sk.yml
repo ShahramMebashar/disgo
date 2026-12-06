@@ -1,0 +1,150 @@
+sk:
+    category:
+        uncategorized_description: Témy, ktoré nepotrebujú kategóriu, alebo sa do žiadnej existujúcej nehodia.
+    frequent_poster: Častý prispievateľ
+    js:
+        browser_update: Bohužiaľ, <a href="https://discourse.org/about#browser">váš prehliadač nie je podporovaný</a>. Pre zobrazenie bohatého obsahu <a href="https://browsehappy.com">prepnite na podporovaný prehliadač</a> , prihláste sa a odpovedzte.
+        filters:
+            bookmarks:
+                help: témy, ktoré máte v záložkách
+                title: Záložky
+            categories:
+                help: všetky témy zoskupené podľa kategórie
+                title: Kategórie
+                title_in: Kategória - %{categoryName}
+            category:
+                help: najnovšie témy v kategórii %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    few: '%{categoryName} (%{count})'
+                    many: '%{categoryName} (%{count})'
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filter
+                reset: zrušiť
+                title: Filtrované výsledky pre %{filter}
+            hot:
+                help: top aktuálne témy
+                lower_title: horúce
+                title: Horúce
+            latest:
+                help: témy s nedávnymi príspevkami
+                title: Najnovšie
+                title_with_count:
+                    few: Posledné (%{count})
+                    many: Posledných (%{count})
+                    one: Posledný (%{count})
+                    other: Posledných (%{count})
+            new:
+                all: Všetky
+                all_tooltip: Všetky nové témy a témy, na ktoré bolo odpovedané v posledných dňoch
+                all_with_count: Všetky (%{count})
+                help: témy vytvorené za posledných pár dní
+                lower_title: nový
+                lower_title_with_count:
+                    few: '%{count} nové'
+                    many: '%{count} nových'
+                    one: '%{count} nová'
+                    other: '%{count} nových'
+                new_replies_tooltip: Nové odpovede
+                new_topics_tooltip: Nové témy
+                replies: Odpovede
+                replies_with_count: Odpovede (%{count})
+                title: Nové
+                title_with_count:
+                    few: Nové (%{count})
+                    many: Nových (%{count})
+                    one: Nová (%{count})
+                    other: Nových (%{count})
+                topics: Témy
+                topics_with_count: Témy (%{count})
+            posted:
+                help: témy s vašimi príspevkami
+                title: Moje príspevky
+            read:
+                help: prečítané témy, zoradené podľa času ich prečítania
+                title: Prečítaná
+            top:
+                all:
+                    title: Za celú dobu
+                all_time: Za celú dobu
+                custom: Vlastné
+                daily:
+                    title: Denne
+                help: najaktívnejšie témy za posledný rok, mesiac, týždeň, alebo deň
+                monthly:
+                    title: Mesačne
+                quarterly:
+                    title: Štvrťročne
+                this_month: Mesiac
+                this_quarter: Štvrťrok
+                this_week: Týždeň
+                this_year: Rok
+                title: Najlepšie
+                today: Dnes
+                weekly:
+                    title: Týždenne
+                yearly:
+                    title: Ročne
+            unified_new:
+                help: témy vytvorené alebo zodpovedané za posledných niekoľko dní
+            unread:
+                help: 'témy ktorých neprečítané príspevky v súčastnosti sledujete alebo pozorujete '
+                lower_title_with_count:
+                    few: '%{count} neprečítané'
+                    many: '%{count} neprečítaných'
+                    one: '%{count} neprečítaná'
+                    other: '%{count} neprečítaných'
+                title: Neprečítané
+                title_with_count:
+                    few: Neprečítané (%{count})
+                    many: Neprečítaných (%{count})
+                    one: Neprečítaná (%{count})
+                    other: Neprečítaných (%{count})
+            unseen:
+                help: nové témy a témy, ktoré práve sledujete alebo sledujete s neprečítanými príspevkami
+                lower_title: nevidené
+                title: Nevidené
+            with_category: '%{filter} %{category} témy'
+            with_topics: '%{filter} témy'
+        topic:
+            create: Nová téma
+            create_long: Vytvorte novú tému
+        user:
+            bookmarks: Záložky
+            messages:
+                inbox: Prijatá pošta
+            profile: Profil
+    log_in: Prihlásenie
+    most_recent_poster: Najaktuálnejší prispievateľ
+    not_found: Požadovaná URL alebo zdroj sa nenašiel
+    not_logged_in: K tejto akcii musíte byť prihlásený.
+    original_poster: Pôvodný autor
+    page_not_found:
+        page_title: Stránka nenájdená
+        search_button: Hľadať
+        see_more: Viac
+        title: Stránka neexistuje alebo je privátna.
+    poster_description_joiner: ', '
+    powered_by_html: Beží na <a href="https://www.discourse.org">Discourse</a>, najlepšie so zapnutým JavaScriptom
+    rss_description:
+        badge: '%{display_name} odznak na stránke %{site_title}'
+        group_mentions: Najnovšie zmienky od %{group_name}
+        group_posts: Najnovšie príspevky od %{group_name}
+        hot: Horúce témy
+        latest: Najnovšie témy
+        posts: Najnovšie príspevky
+        private_posts: Posledné osobné správy
+        tag: Oštítkované témy
+        top: Top témy
+        top_all: Top témy všetkých čias
+        top_daily: Denné najčastejšie témy
+        top_monthly: Mesačné najčastejšie témy
+        top_quarterly: Štvrťročné top témy
+        top_weekly: Týždenné najčastejšie témy
+        top_yearly: Ročné top témy
+        user_posts: Najnovšie príspevky od @%{username}
+        user_topics: Najnovšie témy od @%{username}
+    topics_in_category: ' ''%{category}'' tém v tejto kategórii'

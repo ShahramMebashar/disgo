@@ -1,0 +1,158 @@
+uk:
+    category:
+        uncategorized_description: Теми, які не потребують розділів або не підходять до жодного іншого наявного розділу.
+    frequent_poster: Частий дописувач
+    js:
+        browser_update: На жаль, <a href="https://discourse.org/about#browser">ваш браузер не підтримується</a>. Будь ласка, <a href="https://browsehappy.com">перейдіть на підтримуваний браузер</a> , щоб повноцінно переглянути вміст, увійти та відповісти.
+        filters:
+            bookmarks:
+                help: теми, які ви додали в закладки
+                title: Закладки
+            categories:
+                help: всі теми, згруповані за розділами
+                title: Розділи
+                title_in: Розділ - %{categoryName}
+            category:
+                help: Останні теми в розділі %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    few: '%{categoryName} (%{count})'
+                    many: '%{categoryName} (%{count})'
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filter
+                reset: скинути
+                results_for: 'Результати за запитом: %{query}'
+                title: Відфільтровані результати для %{filter}
+            hot:
+                help: топ останніх тем
+                lower_title: гаряче
+                title: Гаряче
+            latest:
+                help: теми з найсвіжішими дописами
+                title: Останні
+                title_with_count:
+                    few: Останні (%{count})
+                    many: Останні (%{count})
+                    one: Останні (%{count})
+                    other: Останні (%{count})
+            new:
+                all: Все
+                all_tooltip: Усі нові теми та теми, на які відповіли за останні кілька днів
+                all_with_count: Всі (%{count})
+                help: теми, створені за останні кілька днів
+                lower_title: new
+                lower_title_with_count:
+                    few: '%{count} нових'
+                    many: '%{count} нових'
+                    one: '%{count} нова'
+                    other: '%{count} нових'
+                new_replies_tooltip: Нові відповіді
+                new_topics_tooltip: Нові теми
+                replies: Відповіді
+                replies_with_count: Відповіді (%{count})
+                title: Новий
+                title_with_count:
+                    few: Нові (%{count})
+                    many: Нові (%{count})
+                    one: Нові (%{count})
+                    other: Нові (%{count})
+                topics: Теми
+                topics_with_count: Теми (%{count})
+            posted:
+                help: теми, в які ви дописували
+                title: Мої дописи
+            read:
+                help: теми, які Ви прочитали, у порядку, в якому Ви їх читали востаннє
+                title: Прочитані
+            top:
+                all:
+                    title: За весь час
+                all_time: За весь час
+                custom: Користувацька
+                daily:
+                    title: Щодня
+                help: Найактивніші теми за останній рік, місяць, квартал, тиждень або день
+                monthly:
+                    title: Щомісяця
+                quarterly:
+                    title: Щоквартала
+                this_month: Місяць
+                this_quarter: Квартал
+                this_week: Тиждень
+                this_year: Рік
+                title: Топ
+                today: Today
+                weekly:
+                    title: Щотижня
+                yearly:
+                    title: Щорічно
+            unified_new:
+                help: теми, створені або на які відповіли за останні кілька днів
+            unread:
+                help: теми, які ви зараз переглядаєте або відстежуєте за допомогою непрочитаних дописів
+                lower_title_with_count:
+                    few: '%{count} непрочитаних'
+                    many: '%{count} непрочитаних'
+                    one: '%{count} непрочитана'
+                    other: '%{count} непрочитаних'
+                title: Непрочитані
+                title_with_count:
+                    few: Непрочитані (%{count})
+                    many: Непрочитані (%{count})
+                    one: Непрочитані (%{count})
+                    other: Непрочитані (%{count})
+            unseen:
+                help: нові теми і теми, які ви відстежуєте або які містять непрочитані дописи
+                lower_title: непереглянуті
+                title: Непереглянуті
+            with_category: '%{filter}%{category} теми'
+            with_topics: '%{filter} теми'
+        topic:
+            create: Нова тема
+            create_long: Створити нову тему
+        user:
+            bookmarks: Закладки
+            messages:
+                inbox: Вхідні
+            profile: Профіль
+    log_in: Вхід
+    most_recent_poster: Автор останнього допису
+    not_found: Потрібну URL-адресу або ресурс не знайдено.
+    not_logged_in: Для цього вам потрібно увійти в систему.
+    original_poster: Перший дописувач
+    page_not_found:
+        home: Перейти на домашню сторінку
+        page_title: Сторінку не знайдено
+        placeholder: Пошук тем за назвою або ключовими словами…
+        popular_topics: Популярні теми
+        recent_topics: Останні теми
+        search_button: Пошук
+        search_title: Спробувати виконати пошук?
+        see_more: Більше
+        subtitle: Ми шукали скрізь, але не змогли знайти потрібну вам сторінку.
+        title: Ой! Ця сторінка не існує або є приватною.
+    poster_description_joiner: ', '
+    powered_by_html: Працює на <a href="https://www.discourse.org">Discourse</a>, найкраще переглядати з увімкненим JavaScript
+    recent_poster: Нещодавній автор публікації
+    rss_description:
+        badge: '%{display_name} нагорода на %{site_title}'
+        group_mentions: Останні згадки від %{group_name}
+        group_posts: Останні дописи від %{group_name}
+        hot: Гарячі теми
+        latest: Останні теми
+        posts: Останні дописи
+        private_posts: Останні приватні повідомлення
+        tag: Позначені теми
+        top: Кращі теми
+        top_all: Кращі теми за весь час
+        top_daily: Кращі теми за день
+        top_monthly: Кращі теми за місяць
+        top_quarterly: Кращі теми за квартал
+        top_weekly: Кращі теми за тиждень
+        top_yearly: Кращі теми за рік
+        user_posts: Останні дописи @%{username}
+        user_topics: Останні теми @%{username}
+    topics_in_category: Теми в розділі '%{category}'

@@ -1,0 +1,121 @@
+pt:
+    category:
+        uncategorized_description: Tópicos que não precisam de uma categoria ou que não se encaixam em nenhuma outra categoria existente.
+    frequent_poster: Participante Frequente
+    js:
+        filters:
+            bookmarks:
+                help: tópicos que marcou
+                title: Marcadores
+            categories:
+                help: todos os tópicos agrupados por categoria
+                title: Categorias
+                title_in: Categoria - %{categoryName}
+            category:
+                help: tópicos recentes na categoria %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filtrar
+                reset: repor
+            latest:
+                help: tópicos com publicações recentes
+                title: Recente
+                title_with_count:
+                    one: Recente (%{count})
+                    other: Recentes (%{count})
+            new:
+                all: Tudo
+                help: tópicos criados nos últimos dias
+                lower_title: novo
+                lower_title_with_count:
+                    one: '%{count} novo'
+                    other: '%{count} novos'
+                replies: Respostas
+                title: Novo
+                title_with_count:
+                    one: Novo (%{count})
+                    other: Novos (%{count})
+                topics: Tópicos
+            posted:
+                help: tópicos em que você publicou
+            read:
+                help: tópicos que leu, na ordem que os leu
+                title: Lido
+            top:
+                all:
+                    title: Desde sempre
+                all_time: Desde sempre
+                custom: Personalizar
+                daily:
+                    title: Diário
+                help: os tópicos mais ativos no último ano, mês, semana ou dia
+                monthly:
+                    title: Mensal
+                quarterly:
+                    title: Trimestral
+                this_month: Mês
+                this_quarter: Trimestre
+                this_week: Semana
+                this_year: Ano
+                title: Os Melhores
+                today: Hoje
+                weekly:
+                    title: Semanal
+                yearly:
+                    title: Anual
+            unread:
+                help: tópicos que estão atualmente a vigiar ou a seguir com publicações não lidas
+                lower_title_with_count:
+                    one: '%{count} não lido'
+                    other: '%{count} não lidos'
+                title: Não Lido
+                title_with_count:
+                    one: Não Lido (%{count})
+                    other: Não Lidos (%{count})
+            unseen:
+                lower_title: por ler
+                title: Por ler
+            with_category: '%{filter} %{category} tópicos'
+            with_topics: '%{filter} tópicos'
+        topic:
+            create: Novo Tópico
+            create_long: Criar um novo tópico
+        user:
+            bookmarks: Marcadores
+            messages:
+                inbox: Caixa de Entrada
+            profile: Perfil
+    log_in: Iniciar Sessão
+    most_recent_poster: Participante Mais Recente
+    not_found: O URL ou recurso pedido não foi encontrado.
+    not_logged_in: Necessita de ter sessão iniciada para fazer isso.
+    original_poster: Participante Original
+    page_not_found:
+        page_title: Página Não Encontrada
+        placeholder: Procurar tópicos pelo título ou palavras-chave…
+        search_button: Pesquisar
+        see_more: Mais
+        title: Oops! Essa página não existe or é privada.
+    powered_by_html: Desenvolvido por <a href="https://www.discourse.org">Discourse</a>, e melhor visualização com o JavaScript ativado
+    rss_description:
+        badge: Emblema %{display_name} em %{site_title}
+        group_mentions: Menções recentes em %{group_name}
+        group_posts: Mensagens recentes em %{group_name}
+        latest: Tópicos recentes
+        posts: Últimas mensagens
+        private_posts: Últimas mensagens pessoais
+        tag: Tópicos etiquetados
+        top: Melhores tópicos
+        top_all: Melhores tópicos de todos os tempos
+        top_daily: Melhores tópicos do dia
+        top_monthly: Melhores tópicos do mês
+        top_quarterly: Melhores tópicos do trimestre
+        top_weekly: Melhores tópicos da semana
+        top_yearly: Melhores tópicos do ano
+        user_posts: Mensagens recentes criadas por @%{username}
+        user_topics: Tópicos recentes criados por @%{username}
+    topics_in_category: Tópicos na categoria '%{category}'

@@ -1,0 +1,146 @@
+sv:
+    category:
+        uncategorized_description: Ämnen som inte behöver en kategori, eller som inte passar in i någon annan befintlig kategori.
+    frequent_poster: Flitig skribent
+    js:
+        browser_update: Tyvärr stöds inte <a href="https://discourse.org/about#browser">din webbläsare</a>. Byt till en <a href="https://browsehappy.com">webbläsare som stöds</a> om du vill visa rikt innehåll, logga in och svara.
+        filters:
+            bookmarks:
+                help: Ämnen du har bokmärkt
+                title: Bokmärken
+            categories:
+                help: alla ämnen grupperade efter kategori
+                title: Kategorier
+                title_in: Kategori - %{categoryName}
+            category:
+                help: senaste ämnena i kategorin %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filter
+                reset: återställ
+                results_for: 'Resultat för: %{query}'
+                title: Filtrerade resultat för %{filter}
+            hot:
+                help: de senaste ämnena
+                lower_title: hett
+                title: Hett
+            latest:
+                help: ämnen med nya inlägg
+                title: Senaste
+                title_with_count:
+                    one: Senaste (%{count})
+                    other: Senaste (%{count})
+            new:
+                all: Alla
+                all_tooltip: Alla nya ämnen och ämnen med nya svar från de senaste dagarna
+                all_with_count: Alla (%{count})
+                help: ämnen skapade de senaste dagarna
+                lower_title: ny
+                lower_title_with_count:
+                    one: '%{count} ny'
+                    other: '%{count} nya'
+                new_replies_tooltip: Nya svar
+                new_topics_tooltip: Nya ämnen
+                replies: Svar
+                replies_with_count: Svar (%{count})
+                title: Nya
+                title_with_count:
+                    one: Ny (%{count})
+                    other: Nya (%{count})
+                topics: Ämnen
+                topics_with_count: Ämnen (%{count})
+            posted:
+                help: ämnen som du har gjort inlägg i
+                title: Mina inlägg
+            read:
+                help: ämnen du har läst, i den ordningen du senast läste dem
+                title: Lästa
+            top:
+                all:
+                    title: Alltid
+                all_time: Alltid
+                custom: Anpassad
+                daily:
+                    title: Dagligen
+                help: de mest aktiva ämnena senaste året, månaden, veckan eller dagen
+                monthly:
+                    title: Månadsvis
+                quarterly:
+                    title: Kvartalsvis
+                this_month: Månad
+                this_quarter: Kvartal
+                this_week: Vecka
+                this_year: År
+                title: Topp
+                today: Idag
+                weekly:
+                    title: Veckovis
+                yearly:
+                    title: Årsvis
+            unified_new:
+                help: ämnen som har skapats eller fått svar de senaste dagarna
+            unread:
+                help: ämnen som du bevakar eller följer med olästa inlägg
+                lower_title_with_count:
+                    one: '%{count} oläst'
+                    other: '%{count} olästa'
+                title: Olästa
+                title_with_count:
+                    one: Oläst (%{count})
+                    other: Olästa (%{count})
+            unseen:
+                help: nya ämnen och ämnen som du bevakar eller följer med olästa inlägg
+                lower_title: osedda
+                title: Osedda
+            with_category: '%{filter} %{category} ämnen'
+            with_topics: '%{filter} ämnen'
+        topic:
+            create: Nytt ämne
+            create_long: Skapa ett nytt ämne
+        user:
+            bookmarks: Bokmärken
+            messages:
+                inbox: Inkorg
+            profile: Profil
+    log_in: Logga in
+    most_recent_poster: Senaste skribent
+    not_found: Den efterfrågade URL:en eller resursen kan inte hittas.
+    not_logged_in: Du måste vara inloggad för att göra detta.
+    original_poster: Ursprunglig skribent
+    page_not_found:
+        home: Gå till startsidan
+        page_title: Sidan hittades inte
+        placeholder: Sök ämnen efter rubrik eller sökord…
+        popular_topics: Populära ämnen
+        recent_topics: Senaste ämnen
+        search_button: Sök
+        search_title: Prova att söka i stället?
+        see_more: Mer
+        subtitle: Vi har letat överallt, men hittar inte sidan du söker.
+        title: Hoppsan! Den sidan finns inte eller så är den privat.
+    poster_description_joiner: ', '
+    powered_by_html: Drivs av <a href="https://www.discourse.org">Discourse</a>, visas bäst med JavaScript aktiverat
+    recent_poster: En av de senaste deltagarna
+    rss_description:
+        badge: '%{display_name}-utmärkelse på %{site_title}'
+        group_mentions: Senaste omnämnandena från %{group_name}
+        group_posts: Senaste inläggen från %{group_name}
+        hot: Populära ämnen
+        latest: Aktuella ämnen
+        posts: Senaste inläggen
+        private_posts: Senaste personliga meddelanden
+        tag: Taggade ämnen
+        top: Toppämnen
+        top_all: Toppämnen sedan början
+        top_daily: Toppämnen per dag
+        top_monthly: Toppämnen per månad
+        top_quarterly: Toppämnen per kvartal
+        top_weekly: Toppämnen per vecka
+        top_yearly: Toppämnen per år
+        user_posts: Senaste inläggen av @%{username}
+        user_topics: Senaste ämnena av @%{username}
+    topics_in_category: Ämnen i kategorin '%{category}'

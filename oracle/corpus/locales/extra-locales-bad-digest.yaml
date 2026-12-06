@@ -1,0 +1,9 @@
+# Error statuses only: the reference renders an HTML error page, Disgo a plain one.
+id: extra-locales-bad-digest
+units: ["route:GET /extra-locales/:digest/:locale/:bundle", "action:extra_locales#show"]
+request:
+  method: GET
+  path: /extra-locales/short/en/main.js
+compare:
+  status: true
+  body: none

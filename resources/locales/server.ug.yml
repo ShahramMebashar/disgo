@@ -1,0 +1,140 @@
+ug:
+    category:
+        uncategorized_description: سەھىپە لازىم بولمايدىغان ياكى مەۋجۇت ھېچقانداق سەھىپىگە ماس كەلمەيدىغان تېما.
+    frequent_poster: كۆپ يازما يوللىغۇچى
+    js:
+        browser_update: ئەپسۇس، <a href="https://discourse.org/about#browser">تور كۆرگۈڭىزنى قوللىمايدۇ</a>. مەزمۇننى كۆرۈش ئۈچۈن <a href="https://browsehappy.com">قوللايدىغان تور كۆرگۈگە ئالماشتۇرۇپ</a>، تىزىمغا كىرىپ ئاندىن ئىنكاس قايتۇرۇڭ.
+        filters:
+            bookmarks:
+                help: سىز خەتكۈچلىگەن تېما
+                title: خەتكۈچ
+            categories:
+                help: بارلىق تېما سەھىپە بويىچە گۇرۇپپىلاندى
+                title: سەھىپە
+                title_in: سەھىپە - %{categoryName}
+            category:
+                help: '%{categoryName} سەھىپىدىكى ئاخىرقى تېما'
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: سۈزگۈچ
+                reset: ئەسلىگە قايتۇر
+                title: '%{filter} نىڭ سۈزۈلگەن نەتىجىسى'
+            hot:
+                help: يېقىنقى قىزىق تېما
+                lower_title: قىزىق
+                title: قىزىق
+            latest:
+                help: يېقىنقى يازمىسى بار تېما
+                title: ئاخىرقى
+                title_with_count:
+                    one: ئاخىرقى (%{count})
+                    other: ئاخىرقى (%{count})
+            new:
+                all: ھەممىسى
+                all_tooltip: بارلىق يېڭى تېما ۋە يېقىنقى بىر قانچە كۈندىكى جاۋاب يېزىلغان تېمىلار
+                all_with_count: ھەممىسى (%{count})
+                help: ئۆتكەن بىر قانچە كۈندە قۇرۇلغان يازما
+                lower_title: يېڭى
+                lower_title_with_count:
+                    one: '%{count} يېڭى'
+                    other: '%{count} يېڭى'
+                new_replies_tooltip: يېڭى جاۋاب
+                new_topics_tooltip: يېڭى تېما
+                replies: جاۋاب
+                replies_with_count: جاۋاب (%{count})
+                title: يېڭى
+                title_with_count:
+                    one: يېڭى (%{count})
+                    other: يېڭى (%{count})
+                topics: تېما
+                topics_with_count: تېما (%{count})
+            posted:
+                help: سىز يازما يوللاپ باققان تېما
+                title: يازمىلىرىم
+            read:
+                help: سىز ئوقۇغان تېمىلار، سىز ئوقۇغان تەرتىپتە تىزىلىدۇ
+                title: ئوقۇلدى
+            top:
+                all:
+                    title: ھەممە ۋاقىت
+                all_time: ھەممە ۋاقىت
+                custom: ئىختىيارى
+                daily:
+                    title: كۈندىلىك
+                help: ئۆتكەن يىل، ئاي، ھەپتە ياكى كۈندىكى ئەڭ ئاكتىپ تېما
+                monthly:
+                    title: ئايلىق
+                quarterly:
+                    title: پەسىللىك
+                this_month: ئاي
+                this_quarter: پەسىل
+                this_week: ھەپتە
+                this_year: يىل
+                title: قىزغىن
+                today: بۈگۈن
+                weekly:
+                    title: ھەپتىلىك
+                yearly:
+                    title: يىللىق
+            unified_new:
+                help: يېقىنقى بىر قانچە كۈندە قۇرۇلغان ياكى جاۋاب يېزىلغان تېمىلار
+            unread:
+                help: نۆۋەتتە سىز كۆزىتىۋاتقان ياكى ئىزلاۋاتقان ئوقۇلمىغان يازمىسى بار تېما
+                lower_title_with_count:
+                    one: '%{count} ئوقۇلمىغان'
+                    other: '%{count} ئوقۇلمىغان'
+                title: ئوقۇلمىغان
+                title_with_count:
+                    one: ئوقۇلمىغان (%{count})
+                    other: ئوقۇلمىغان (%{count})
+            unseen:
+                help: يېڭى تېما ۋە نۆۋەتتە سىز كۆزىتىۋاتقان ياكى ئىزلاۋاتقان ئوقۇلمىغان يازمىسى بار تېما
+                lower_title: كۆرۈلمىگەن
+                title: كۆرۈلمىگەن
+            with_category: '%{filter} %{category} تېما'
+            with_topics: '%{filter} تېما'
+        topic:
+            create: يېڭى تېما
+            create_long: يېڭى تېما قۇر
+        user:
+            bookmarks: خەتكۈچ
+            messages:
+                inbox: قوبۇللاش ساندۇقى
+            profile: تەرجىمىھال
+    log_in: تىزىمغا كىرىش
+    most_recent_poster: ئەڭ يېقىنقى يازما يوللىغۇچى
+    not_found: ئىلتىماس قىلىنغان تور ئادرېسى ياكى مەنبە تېپىلمىدى.
+    not_logged_in: بۇنى قىلىش ئۈچۈن تىزىمغا كىرىشىڭىز كېرەك.
+    original_poster: ئەسلى يازما يوللىغۇچى
+    page_not_found:
+        page_title: بەت تېپىلمىدى
+        popular_topics: ئالقىشلىق تېما
+        recent_topics: يېقىنقى تېما
+        search_button: ئىزدە
+        see_more: تېخىمۇ كۆپ
+        title: ئاپلا! ئۇ بەت مەۋجۇت ئەمەس ياكى شەخسىي.
+    poster_description_joiner: '، '
+    powered_by_html: <a href="https://www.discourse.org">Discourse</a> قوللايدۇ، JavaScript قوزغىتىلسا كۆرۈنۈشى تېخىمۇ ياخشى.
+    rss_description:
+        badge: '%{site_title} دىكى %{display_name} تارتۇق'
+        group_mentions: '%{group_name} نىڭ ئاخىرقى ئاتىشى'
+        group_posts: '%{group_name} نىڭ ئاخىرقى يازمىسى'
+        hot: قىزغىن تېما
+        latest: ئاخىرقى تېما
+        posts: ئاخىرقى يازما
+        private_posts: ئاخىرقى شەخسىي ئۇچۇر
+        tag: بەلگە سېلىنغان تېما
+        top: قىزغىن تېما
+        top_all: ئەڭ قىزغىن تېما
+        top_daily: كۈندىلىك قىزغىن تېما
+        top_monthly: ئايلىق قىزغىن تېما
+        top_quarterly: پەسىللىك قىزغىن تېما
+        top_weekly: ھەپتىلىك قىزغىن تېما
+        top_yearly: يىللىق قىزغىن تېما
+        user_posts: '@%{username} نىڭ ئاخىرقى يازمىسى'
+        user_topics: '@%{username} نىڭ ئاخىرقى تېمىسى'
+    topics_in_category: «%{category}» سەھىپىدىكى تېما

@@ -1,0 +1,143 @@
+ur:
+    category:
+        uncategorized_description: وہ ٹاپک جنہیں کسی زُمرہ کی ضرورت نہیں، یا جو کسی اور موجودہ زُمرہ میں فِٹ نہیں ہوتے۔
+    frequent_poster: اکثر پوسٹ کرنے والا
+    js:
+        browser_update: بدقسمتی سے، <a href="https://discourse.org/about#browser">آپ کا براؤزر غیر تعاون یافتہ ہے</a>۔ بھرپور مواد دیکھنے، لاگ ان کرنے اور جواب دینے کے لیے براہ کرم <a href="https://browsehappy.com">معاون براؤزر</a> پر سوئچ کریں۔
+        filters:
+            bookmarks:
+                help: ٹاپک جن کو آپ نے بُک مارک کیا ہے
+                title: بُکمارکس
+            categories:
+                help: تمام ٹاپک زمرہ کے لحاظ سے گروپ کیے گئے
+                title: زمرہ جات
+                title_in: زمرہ - %{categoryName}
+            category:
+                help: '%{categoryName} زمرہ میں تازہ تریں ٹاپک'
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: فِلٹر
+                reset: ری سیٹ
+                title: '%{filter}کے لیے فلٹر شدہ نتائج'
+            hot:
+                help: اوپرکے حالیہ موضوعات
+                lower_title: گرما گرم
+                title: گرما گرم
+            latest:
+                help: حالیہ پوسٹ والے ٹاپک
+                title: تازہ ترین
+                title_with_count:
+                    one: تازہ ترین (%{count})
+                    other: تازہ ترین (%{count})
+            new:
+                all: تمام
+                all_tooltip: پچھلے چند دنوں میں تمام نئے موضوعات اور موضوعات کے جوابات دیے گئے
+                all_with_count: تمام (%{count})
+                help: گزشتہ چند دنوں میں بنائے گئے موضوعات
+                lower_title: نئے
+                lower_title_with_count:
+                    one: '%{count} نیا'
+                    other: '%{count} نئے'
+                new_replies_tooltip: نئے جوابات
+                new_topics_tooltip: نئے موضوعات
+                replies: جوابات
+                replies_with_count: جوابات (%{count})
+                title: نئے
+                title_with_count:
+                    one: نیا (%{count})
+                    other: نئے (%{count})
+                topics: موضوعات
+                topics_with_count: موضوعات (%{count})
+            posted:
+                help: ٹاپک جن میں آپ نے پوسٹ کیا ہے
+                title: میرے دھاگے
+            read:
+                help: ٹاپک جو آپ نے پڑھے ہوے ہیں، اُس ترتیب میں جس میں آپ نے انہیں آخری دفعہ پڑھا تھا
+                title: پڑھیں
+            top:
+                all:
+                    title: ہر وقت
+                all_time: ہر وقت
+                custom: اپنی مرضی کا
+                daily:
+                    title: روزانہ
+                help: گزشتہ سال، ماہ، ہفتہ یا دن میں سب سے سرگرم ترین موضوع
+                monthly:
+                    title: ماہانہ
+                quarterly:
+                    title: سہ ماہی
+                this_month: ماہ
+                this_quarter: سہ ماہ
+                this_week: ہفتہ
+                this_year: سال
+                title: سرِ فہرست
+                today: آج
+                weekly:
+                    title: ہفتہ وار
+                yearly:
+                    title: سالانہ
+            unified_new:
+                help: پچھلے کچھ دنوں میں بنائے اور جواب دیے گئے موضوعات
+            unread:
+                help: وہ موضوعات جنہیں آپ فی الحال بغیر پڑھی ہوئی پوسٹس کے ساتھ دیکھ رہے ہیں یا ٹریک کر رہے ہیں
+                lower_title_with_count:
+                    one: '%{count} بغیر پڑھا ہوا'
+                    other: '%{count} بغیر پڑھے ہوئے'
+                title: بغیر پڑھے
+                title_with_count:
+                    one: بغیر پڑھا (%{count})
+                    other: بغیر پڑھے (%{count})
+            unseen:
+                help: نئے موضوعات اور موضوعات جنہیں آپ فی الحال دیکھ رہے ہیں یا بغیر پڑھی ہوئی پوسٹس کے ساتھ ٹریک کر رہے ہیں۔
+                lower_title: ان دیکھا
+                title: ان دیکھا
+            with_category: '%{filter} %{category} ٹاپک'
+            with_topics: '%{filter} ٹاپک'
+        topic:
+            create: نیا موضوع
+            create_long: ایک نیا موضوع بنائیں
+        user:
+            bookmarks: بُکمارکس
+            messages:
+                inbox: اِن باکس
+            profile: پروفائل
+    log_in: لاگ اِن
+    most_recent_poster: سب سے حالیہ پوسٹ کرنے والا
+    not_found: مطلوبہ URL یا ریسورس نہیں مل سکی۔
+    not_logged_in: آپ کو یہ کرنے کیلئے لاگ اِن ہونا ضروری ہے۔
+    original_poster: اصل پوسٹ کرنے والا
+    page_not_found:
+        home: مجھے پہلے صفحہ پر لے جائیں
+        page_title: صفحہ نہیں ملا
+        placeholder: عنوان یا مطلوبہ الفاظ کے ذریعہ موضوعات تلاش کریں…
+        popular_topics: مقبول موضوعات
+        recent_topics: تازہ ترین موضوعات
+        search_button: تلاش کریں
+        search_title: اس کی بجائے آپ تلاش کرنے کی کوشش کریں؟
+        see_more: مذید
+        title: افوہ! وہ صفحہ موجود نہیں یا ذاتی ہے۔
+    poster_description_joiner: '، '
+    powered_by_html: تقویت بذریعہ <a href="https://www.discourse.org">ڈِسکورس</a>، جاوااسکرپٹ کے ساتھ بہترین نظر آئے گا
+    rss_description:
+        badge: '%{display_name} تمغہ %{site_title} پر'
+        group_mentions: '%{group_name} کی طرف سے تازہ ترین ذکر'
+        group_posts: '%{group_name}سے تازہ ترین پوسٹس'
+        hot: گرما گرم موضوعات
+        latest: تازہ ترین ٹاپک
+        posts: تازہ ترین پوسٹس
+        private_posts: تازہ ترین ذاتی پیغامات
+        tag: ٹیگ ہوے ٹاپک
+        top: ٹاپ ٹاپک
+        top_all: تمام وقت کے ٹاپ ٹاپک
+        top_daily: روزانہ کے ٹاپ ٹاپک
+        top_monthly: ماہانہ سر فہرست موضوعات
+        top_quarterly: سہ ماہی سرفہرست موضوعات
+        top_weekly: ہفتہ وار ٹاپ ٹاپک
+        top_yearly: سالانہ ٹاپ ٹاپک
+        user_posts: '@%{username} کی طرف سے تازہ ترین پوسٹس'
+        user_topics: '@%{username} کی طرف سے تازہ ترین ٹاپک'
+    topics_in_category: '''%{category}'' زُمرہ میں ٹاپک'

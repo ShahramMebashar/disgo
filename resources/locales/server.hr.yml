@@ -1,0 +1,149 @@
+hr:
+    category:
+        uncategorized_description: Teme za koje nije potrebna kategorija ili koje se ne uklapaju ni u jednu postojeću kategoriju.
+    frequent_poster: Česti poster
+    js:
+        browser_update: Nažalost, <a href="https://discourse.org/about#browser">vaš preglednik nije podržan</a>. Molimo <a href="https://browsehappy.com">prebacite se na podržani preglednik</a> kako biste pregledali bogati sadržaj, prijavili se i odgovorili.
+        filters:
+            bookmarks:
+                help: teme koje ste zabilježili
+                title: Oznake
+            categories:
+                help: sve teme grupirane po kategorijama
+                title: Kategorije
+                title_in: Kategorija - %{categoryName}
+            category:
+                help: posljednje teme u %{categoryName} kategoriji
+                title: '%{categoryName}'
+                title_with_count:
+                    few: '%{categoryName} (%{count})'
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filter
+                reset: resetiraj
+                title: Filtrirani rezultati za %{filter}
+            hot:
+                help: najpopularnije nedavne teme
+                lower_title: vruće
+                title: Vruće
+            latest:
+                help: teme s nedavnim objavama
+                title: Zadnje
+                title_with_count:
+                    few: Novi (%{count})
+                    one: Najnovije (%{count})
+                    other: Novi (%{count})
+            new:
+                all: Sve
+                all_tooltip: Sve nove teme i teme na koje je odgovoreno u posljednjih nekoliko dana
+                all_with_count: Sve (%{count})
+                help: teme stvorene u zadnjih par dana
+                lower_title: novo
+                lower_title_with_count:
+                    few: '%{count} novih'
+                    one: '%{count} novi'
+                    other: '%{count} novih'
+                new_replies_tooltip: Novi odgovori
+                new_topics_tooltip: Nove teme
+                replies: Odgovori
+                replies_with_count: Odgovori (%{count})
+                title: Novo
+                title_with_count:
+                    few: Novih (%{count})
+                    one: Novi (%{count})
+                    other: Novih (%{count})
+                topics: Tema
+                topics_with_count: Teme (%{count})
+            posted:
+                help: teme u kojima si objavljivao
+                title: Moje objave
+            read:
+                help: Teme koje ste pročitali, po redu po kojem ste ih zadnji put čitali
+                title: Pročitano
+            top:
+                all:
+                    title: Oduvijek
+                all_time: Oduvijek
+                custom: Posebna
+                daily:
+                    title: Dnevno
+                help: najaktivnije teme u zadnjih godinu, mjesec, tjedan ili dan
+                monthly:
+                    title: Mjesečno
+                quarterly:
+                    title: Tromjesečno
+                this_month: Mjesec
+                this_quarter: Tromjesječje
+                this_week: Tjedan
+                this_year: Godina
+                title: Najaktivnije
+                today: Danas
+                weekly:
+                    title: Tjedno
+                yearly:
+                    title: Godišnje
+            unified_new:
+                help: teme kreirane ili na koje je odgovoreno u posljednjih nekoliko dana
+            unread:
+                help: teme koje trenutno promatrate ili pratite s nepročitanim objavama
+                lower_title_with_count:
+                    few: '%{count} nepročitano'
+                    one: '%{count} nepročitano'
+                    other: '%{count} nepročitano'
+                title: Nepročitano
+                title_with_count:
+                    few: Nepročitanih (%{count})
+                    one: Nepročitano (%{count})
+                    other: Nepročitanih (%{count})
+            unseen:
+                help: nove teme i teme koje trenutno gledate ili pratite s nepročitanim objavama
+                lower_title: nepročitano
+                title: Nepročitano
+            with_category: '%{filter} %{category} teme'
+            with_topics: '%{filter} teme'
+        topic:
+            create: Nova tema
+            create_long: Stvori novu temu
+        user:
+            bookmarks: Oznake
+            messages:
+                inbox: Primljeno
+            profile: Profil
+    log_in: Prijava
+    most_recent_poster: Najnoviji poster
+    not_found: Zatraženi URL ili izvor nije moguće pronaći.
+    not_logged_in: Morate biti prijavljeni da to napravite.
+    original_poster: Originalni plakat
+    page_not_found:
+        home: Odvedi me na naslovnicu
+        page_title: Stranica nije pronađena
+        placeholder: Pretraživanje tema po naslovu ili ključnim riječima…
+        popular_topics: Popularne teme
+        recent_topics: Nedavne teme
+        search_button: Pretraži
+        search_title: Možda da pokušate pretražiti?
+        see_more: Više
+        subtitle: Tražili smo svugdje, ali nismo mogli pronaći stranicu koju tražite.
+        title: Ups! Ta stranica ne postoji ili je privatna.
+    poster_description_joiner: ', '
+    powered_by_html: Pogonjeno <a href="https://www.discourse.org">Discourse</a> platformom, preporučen pregled uz omogućen JavaScript
+    rss_description:
+        badge: '%{display_name} značka na %{site_title}'
+        group_mentions: Najnovije spominjanje od grupe %{group_name}
+        group_posts: Najnovije objave grupe %{group_name}
+        latest: Posljednje teme
+        posts: Najnovije objave
+        private_posts: Najnovije osobne poruke
+        tag: Tagirane teme
+        top: Top teme
+        top_all: Top teme svih vremena
+        top_daily: Top teme dana
+        top_monthly: Top teme mjeseca
+        top_quarterly: Top teme kvartala
+        top_weekly: Tjedne top teme
+        top_yearly: Top teme godine
+        user_posts: Najnovije objave @%{username}
+        user_topics: Najnovije teme @%{username}
+    topics_in_category: Teme u '%{category}' kategoriji.

@@ -1,0 +1,77 @@
+th:
+    js:
+        filters:
+            bookmarks:
+                help: กระทู้ที่คุณได้บุ๊กมาร์ก
+                title: บุ๊กมาร์ก
+            categories:
+                help: ทุกกระทู้ถูกจัดกลุ่มโดยหมวดหมู่
+                title: หมวดหมู่
+                title_in: หมวดหมู่ - %{categoryName}
+            category:
+                help: กระทู้ล่าสุดในหมวดหมู่ %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    other: '%{categoryName} (%{count})'
+            filter:
+                reset: ล้าง
+            latest:
+                help: กระทู้พร้อมโพสต์ล่าสุด
+                title: ล่าสุด
+                title_with_count:
+                    other: ล่าสุด (%{count})
+            new:
+                all: ทั้งหมด
+                help: กระทู้ที่ถูกสร้างในช่วงไม่กี่วันที่ผ่านมา
+                lower_title: ใหม่
+                lower_title_with_count:
+                    other: '%{count} ใหม่'
+                replies: ตอบ
+                title: ใหม่
+                title_with_count:
+                    other: ใหม่ (%{count})
+                topics: หัวข้อ
+            posted:
+                help: กระทู้ที่คุณได้โพสต์
+            read:
+                title: อ่าน
+            top:
+                daily:
+                    title: รายวัน
+                help: กระทู้ที่มีการเคลื่อนไหวมากที่สุดในปี เดือน สัปดาห์ หรือวันที่ผ่านมา
+                monthly:
+                    title: รายเดือน
+                quarterly:
+                    title: รายไตรมาส
+                this_month: เดือน
+                this_quarter: ไตรมาส
+                this_week: สัปดาห์
+                this_year: ปี
+                title: บน
+                today: วันนี้
+                weekly:
+                    title: รายสัปดาห์
+                yearly:
+                    title: รายปี
+            unread:
+                help: กระทู้ที่คุณกำลังดูหรือติดตามพร้อมโพสต์ที่ยังไม่อ่าน
+                lower_title_with_count:
+                    other: '%{count} ยังไม่อ่าน'
+                title: ยังไม่อ่าน
+                title_with_count:
+                    other: ยังไม่อ่าน (%{count})
+            with_category: '%{filter} %{category} กระทู้'
+            with_topics: '%{filter} กระทู้'
+        topic:
+            create: กระทู้ใหม่
+        user:
+            bookmarks: บุ๊กมาร์ก
+            messages:
+                inbox: กล่องจดหมายเข้า
+            profile: โปรไฟล์
+    log_in: เข้าสู่ระบบ
+    page_not_found:
+        page_title: ไม่พบหน้าดังกล่าว
+        search_button: ค้นหา
+        see_more: อื่น
+    powered_by_html: บอร์ดนี้ใช้<a href="https://www.discourse.org">Discourse</a> จะแสดงได้สมบูรณ์เมื่อเปิดการใช้งาน JavaScript

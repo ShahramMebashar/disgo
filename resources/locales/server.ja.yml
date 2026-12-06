@@ -1,0 +1,138 @@
+ja:
+    category:
+        uncategorized_description: カテゴリが不要なトピック、または既存のカテゴリに当てはまらないトピックです。
+    frequent_poster: 頻繁な投稿者
+    js:
+        browser_update: 残念ながら、<a href="https://discourse.org/about#browser">あなたのブラウザはサポートされていません</a>。リッチコンテンツを表示するには<a href="https://browsehappy.com">サポートされているブラウザに切り替え</a>てから、ログインして返信してください。
+        filters:
+            bookmarks:
+                help: ブックマークしたトピック
+                title: ブックマーク
+            categories:
+                help: カテゴリ別トピック
+                title: カテゴリ
+                title_in: カテゴリ - %{categoryName}
+            category:
+                help: '%{categoryName} カテゴリの最新トピック'
+                title: '%{categoryName}'
+                title_with_count:
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: フィルタ
+                reset: リセット
+                title: '%{filter} の絞り込み結果'
+            hot:
+                help: 最近の人気トピック
+                lower_title: ホット
+                title: ホット
+            latest:
+                help: 最近の投稿のあるトピック
+                title: 最新
+                title_with_count:
+                    other: 最新 (%{count})
+            new:
+                all: すべて
+                all_tooltip: 数日以内のすべての新規トピックと返信されたトピック
+                all_with_count: すべて (%{count})
+                help: 数日以内に作成されたトピック
+                lower_title: 新規
+                lower_title_with_count:
+                    other: 新規 %{count}
+                new_replies_tooltip: 新しい返信
+                new_topics_tooltip: 新規トピック
+                replies: 返信
+                replies_with_count: 返信 (%{count})
+                title: 新規
+                title_with_count:
+                    other: 新規 (%{count})
+                topics: トピック
+                topics_with_count: トピック (%{count})
+            posted:
+                help: 投稿したトピック
+                title: 自分の投稿
+            read:
+                help: 既読のトピックを最後に読んだ順に表示する
+                title: 既読
+            top:
+                all:
+                    title: 全期間
+                all_time: 全期間
+                custom: カスタム
+                daily:
+                    title: 日間
+                help: 昨年、先月、先週、または昨日で最もアクティブだったトピック
+                monthly:
+                    title: 月間
+                quarterly:
+                    title: 四半期
+                this_month: 今月
+                this_quarter: 今季
+                this_week: 今週
+                this_year: 今年
+                title: 人気
+                today: 今日
+                weekly:
+                    title: 週間
+                yearly:
+                    title: 年間
+            unified_new:
+                help: 数日以内に作成または返信されたトピック
+            unread:
+                help: 未読の投稿のあるウォッチ中または追跡中のトピック
+                lower_title_with_count:
+                    other: 未読 %{count}
+                title: 未読
+                title_with_count:
+                    other: 未読 (%{count})
+            unseen:
+                help: 新しいトピックと、未読の投稿のあるウォッチ中または追跡中のトピック
+                lower_title: 未読
+                title: 未読
+            with_category: '%{filter} %{category} トピック'
+            with_topics: '%{filter} トピック'
+        topic:
+            create: 新規トピック
+            create_long: 新しいトピックを作成します
+        user:
+            bookmarks: ブックマーク
+            messages:
+                inbox: 受信トレイ
+            profile: プロファイル
+    log_in: ログイン
+    most_recent_poster: 最も最近の投稿者
+    not_found: リクエストされた URL またはリソースは見つかりませんでした。
+    not_logged_in: この操作を行うにはログインしてください。
+    original_poster: 元の投稿者
+    page_not_found:
+        home: ホームに移動
+        page_title: ページが見つかりません
+        placeholder: タイトルまたはキーワードでトピックを検索...
+        popular_topics: 人気のトピック
+        recent_topics: 最近のトピック
+        search_button: 検索
+        search_title: 代わりに検索しますか？
+        see_more: もっと
+        subtitle: どこを探しても、お探しのページは見つかりませんでした。
+        title: おっとっと！ページが存在しないか非公開です。
+    poster_description_joiner: 、
+    powered_by_html: <a href="https://www.discourse.org">Discourse</a> により提供されています。最適な表示のために、Javascript を有効にしてください。
+    rss_description:
+        badge: '%{site_title} の %{display_name} バッジ'
+        group_mentions: '%{group_name} の最新のメンション'
+        group_posts: '%{group_name} の最新の投稿'
+        hot: ホットなトピック
+        latest: 最新のトピック
+        posts: 最新の投稿
+        private_posts: 最新の個人メッセージ
+        tag: タグ付きトピック
+        top: 人気のトピック
+        top_all: 全期間の人気のトピック
+        top_daily: 今日の人気のトピック
+        top_monthly: 月間の人気のトピック
+        top_quarterly: 四半期の人気のトピック
+        top_weekly: 今週の人気のトピック
+        top_yearly: 年間の人気のトピック
+        user_posts: '@%{username} の最新の投稿'
+        user_topics: '@%{username} の最新のトピック'
+    topics_in_category: '''%{category}'' カテゴリ内のトピック'

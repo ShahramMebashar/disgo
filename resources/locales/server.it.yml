@@ -1,0 +1,138 @@
+it:
+    category:
+        uncategorized_description: Argomenti che non necessitano di una categoria, o che non ricadono in nessuna categoria esistente.
+    frequent_poster: Autore Assiduo
+    js:
+        browser_update: Purtroppo, <a href="https://discourse.org/about#browser">il tuo browser non è supportato</a>. <a href="https://browsehappy.com">Passa a un browser supportato</a> per visualizzare contenuti avanzati, accedere e rispondere.
+        filters:
+            bookmarks:
+                help: argomenti che hai aggiunto ai segnalibri
+                title: Segnalibri
+            categories:
+                help: tutti gli argomenti raggruppati per categoria
+                title: Categorie
+                title_in: Categoria - %{categoryName}
+            category:
+                help: argomenti recenti nella categoria %{categoryName}
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: Filtro
+                reset: reimposta
+                title: Risultati filtrati per %{filter}
+            hot:
+                help: argomenti di punta recenti
+                lower_title: novità
+                title: Novità
+            latest:
+                help: argomenti con messaggi recenti
+                title: Recenti
+                title_with_count:
+                    one: Recente (%{count})
+                    other: Recenti (%{count})
+            new:
+                all: Tutti
+                all_tooltip: Tutti i nuovi argomenti e gli argomenti a cui è stata data risposta negli ultimi giorni
+                all_with_count: Tutti (%{count})
+                help: argomenti creati negli ultimi giorni
+                lower_title: nuovi
+                lower_title_with_count:
+                    one: '%{count} nuovo'
+                    other: '%{count} nuovi'
+                new_replies_tooltip: Nuove risposte
+                new_topics_tooltip: Nuovi argomenti
+                replies: Risposte
+                replies_with_count: Risposte (%{count})
+                title: Nuovi
+                title_with_count:
+                    one: Nuovo (%{count})
+                    other: Nuovi (%{count})
+                topics: Argomenti
+                topics_with_count: Argomenti (%{count})
+            posted:
+                help: argomenti in cui hai scritto
+                title: I miei messaggi
+            read:
+                help: argomenti che hai letto, in ordine di lettura
+                title: Letti
+            top:
+                all:
+                    title: Sempre
+                all_time: Sempre
+                custom: Personalizzato
+                daily:
+                    title: Giornaliero
+                help: gli argomenti più attivi nell'ultimo anno, mese, settimana o giorno
+                monthly:
+                    title: Mensile
+                quarterly:
+                    title: Trimestrale
+                this_month: Mese
+                this_quarter: Trimestre
+                this_week: Settimana
+                this_year: Anno
+                title: Popolari
+                today: Oggi
+                weekly:
+                    title: Settimanale
+                yearly:
+                    title: Annuale
+            unified_new:
+                help: argomenti creati o a cui si è risposto negli ultimi giorni
+            unread:
+                help: argomenti che stai osservando o seguendo contenenti messaggi non letti
+                lower_title_with_count:
+                    one: '%{count} non letto'
+                    other: '%{count} non letti'
+                title: Non letti
+                title_with_count:
+                    one: Non letto (%{count})
+                    other: Non letti (%{count})
+            unseen:
+                help: nuovi argomenti e argomenti che stai osservando o seguendo contenenti messaggi non letti
+                lower_title: non visualizzati
+                title: Non visualizzati
+            with_category: '%{filter} %{category} argomenti'
+            with_topics: '%{filter} argomenti'
+        topic:
+            create: Nuovo Argomento
+            create_long: Crea un nuovo argomento
+        user:
+            bookmarks: Segnalibri
+            messages:
+                inbox: In arrivo
+            profile: Profilo
+    log_in: Accedi
+    most_recent_poster: Autore più recente
+    not_found: L'URL o la risorsa richiesta non sono stati trovati.
+    not_logged_in: Devi effettuare l'accesso per questo.
+    original_poster: Autore iniziale
+    page_not_found:
+        page_title: Pagina Non Trovata
+        search_button: Cerca
+        see_more: Altro
+        title: Ops! La pagina richiesta non esiste oppure è privata.
+    poster_description_joiner: ', '
+    powered_by_html: Fornito da <a href="https://www.discourse.org">Discourse</a>, si consiglia di abilitare JavaScript
+    rss_description:
+        badge: distintivo %{display_name} su %{site_title}
+        group_mentions: Ultime menzioni da %{group_name}
+        group_posts: Ultimi messaggi da %{group_name}
+        hot: Argomenti popolari
+        latest: Argomenti più recenti
+        posts: Ultimi messaggi
+        private_posts: Ultimi messaggi personali
+        tag: Argomenti etichettati
+        top: Argomenti di punta
+        top_all: Argomenti di punta di sempre
+        top_daily: Argomenti di punta giornalieri
+        top_monthly: Argomenti di punta mensili
+        top_quarterly: Argomenti di punta trimestrali
+        top_weekly: Argomenti di punta settimanali
+        top_yearly: Argomenti di punta annuali
+        user_posts: Ultimi messaggi di @%{username}
+        user_topics: Ultimi argomenti di @%{username}
+    topics_in_category: Argomenti nella categoria '%{category}'

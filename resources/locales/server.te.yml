@@ -1,0 +1,124 @@
+te:
+    frequent_poster: తరచూ వచ్చే పోస్టర్
+    js:
+        filters:
+            bookmarks:
+                help: మీరు బుక్మార్క్ చేసిన విషయాలు
+                title: బుక్‌మార్క్‌లు
+            categories:
+                help: వర్గాల వారీగా జట్టు కట్టిన అన్ని విషయాలూ
+                title: వర్గాలు
+                title_in: వర్గం - %{categoryName}
+            category:
+                help: '%{categoryName} వర్గంలోని కొత్త విషయాలు'
+                title: '%{categoryName}'
+                title_with_count:
+                    one: '%{categoryName} (%{count})'
+                    other: '%{categoryName} (%{count})'
+            filter:
+                button:
+                    label: ఫిల్టర్ చేయండి
+                reset: రీసెట్
+            hot:
+                help: ఇటీవలి అగ్ర విషయాలు
+                lower_title: హాట్
+                title: హాట్
+            latest:
+                help: ఇటీవలి పోస్ట్‌లతో విషయాలు
+                title: తాజా
+                title_with_count:
+                    one: తాజా (%{count})
+                    other: తాజా (%{count})
+            new:
+                all: అన్ని
+                all_with_count: అన్నీ (%{count})
+                help: గత కొన్ని రోజులుగా సృష్టించబడిన విషయాలు
+                lower_title: కొత్త
+                lower_title_with_count:
+                    one: '%{count} కొత్త'
+                    other: '%{count} కొత్త'
+                replies: ప్రత్యుత్తరాలు
+                replies_with_count: ప్రత్యుత్తరాలు (%{count})
+                title: కొత్త
+                title_with_count:
+                    one: కొత్తవి (%{count})
+                    other: కొత్తవి (%{count})
+                topics: విషయాలు
+                topics_with_count: విషయాలు (%{count})
+            posted:
+                help: మీరు పోస్ట్ చేసిన విషయాలు
+            read:
+                help: మీరు చదివిన విషయాలు, మీరు చివరిసారి చదివిన వరుసలో
+                title: చదివిన
+            top:
+                all:
+                    title: ఎప్పటికీ
+                all_time: ఎప్పటికీ
+                custom: అనురూప
+                daily:
+                    title: రోజువారీ
+                help: గత సంవత్సరం, నెల, వారం లేదా రోజులోని అత్యంత క్రియాశీల విషయాలు
+                monthly:
+                    title: నెలవారీ
+                quarterly:
+                    title: త్రైమాసిక
+                this_month: ఈ నెల
+                this_quarter: త్రైమాసికం
+                this_week: వారం
+                this_year: సంవత్సరం
+                title: అగ్ర
+                today: ఈ రోజు
+                weekly:
+                    title: వారానికోసారి
+                yearly:
+                    title: వార్షిక
+            unread:
+                help: మీరు ప్రస్తుతం అనుసరిస్తున్న లేదా చదవని పోస్ట్‌లతో ట్రాక్ చేస్తున్న విషయాలు
+                lower_title_with_count:
+                    one: '%{count} చదవనవి'
+                    other: '%{count} చదవనవి'
+                title: చదవని
+                title_with_count:
+                    one: చదవనివి (%{count})
+                    other: చదవనివి (%{count})
+            unseen:
+                help: కొత్త అంశాలు మరియు మీరు ప్రస్తుతం అనుసరిస్తున్న లేదా చదవని పోస్ట్‌లతో ట్రాక్ చేస్తున్న అంశాలు
+                lower_title: చూడనవి
+                title: చూడనవి
+            with_category: '%{filter} %{category} విషయాలు'
+            with_topics: '%{filter} విషయాలు'
+        topic:
+            create: కొత్త విషయం
+            create_long: కొత్త విషయం సృష్టించండి
+        user:
+            bookmarks: బుక్‌మార్క్‌లు
+            messages:
+                inbox: ఇన్ బాక్స్
+            profile: ప్రొఫైల్
+    log_in: లాగిన్
+    most_recent_poster: ఇటీవలి పోస్టర్
+    not_found: అభ్యర్థించిన URL లేదా వనరు దొరకలేదు.
+    not_logged_in: 'మీరు లాగిన్ అయి ఉండాలి. '
+    original_poster: మూల టపా రచయిత
+    page_not_found:
+        page_title: పేజీ కనుగొనబడలేదు
+        search_button: వెతుకు
+        see_more: ఇంకా
+    poster_description_joiner: ', '
+    powered_by_html: <a href="https://www.discourse.org">డిస్కోర్స్</a> ద్వారా ఆధారితం. జావాస్క్రిప్ట్ తో ఉత్తమంగా పనిచేస్తుంది
+    rss_description:
+        badge: '%{site_title} లో %{display_name} బ్యాడ్జ్'
+        group_mentions: '%{group_name} నుండి తాజా ప్రస్తావనలు'
+        group_posts: '%{group_name} నుండి తాజా పోస్ట్‌లు'
+        latest: తాజా విషయాలు
+        posts: తాజా పోస్ట్‌లు
+        private_posts: తాజా వ్యక్తిగత సందేశాలు
+        tag: ట్యాగ్ చేయబడిన విషయాలు
+        top: అగ్ర విషయాలు
+        top_all: ఆల్ టైమ్ అగ్ర విషయాలు
+        top_daily: రోజువారీ అగ్ర విషయాలు
+        top_monthly: నెలవారీ అగ్ర విషయాలు
+        top_quarterly: త్రైమాసిక అగ్ర విషయాలు
+        top_weekly: వారపు అగ్ర విషయాలు
+        top_yearly: వార్షిక అగ్ర విషయాలు
+    topics_in_category: '''%{category}'' వర్గంలోని విషయాలు'
