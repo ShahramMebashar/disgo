@@ -33,13 +33,40 @@ func TestPreloadModeDiffsEachKeyAsJSON(t *testing.T) {
 	}
 }
 
-func TestPreloadModeReadsAttributeForm(t *testing.T) {
-	// The older data-preloaded attribute form (research §3).
-	ref := `<html><body><script type="application/json" id="data-preloaded" data-preloaded="{&quot;site&quot;:&quot;{\&quot;a\&quot;:1}&quot;}"></script><p>x</p></body></html>`
-	dis := strings.Replace(ref, `\&quot;a\&quot;:1`, `\&quot;a\&quot;:2`, 1)
+// Regression (review round 1): the client reads only the script's text
+// (frontend/discourse/app/lib/preload-store.js:61-66), so a script with the
+// wrong type, a data-preloaded attribute and garbage text must not pass.
+func TestPreloadModeComparesScriptElementAndTextOnly(t *testing.T) {
+	ref := doc(`{"site":"{\"a\":1}"}`, `<p>x</p>`)
+	dis := `<!DOCTYPE html><html><head></head><body><discourse-assets-json>` +
+		`<script type="text/plain" id="data-preloaded" data-preloaded="{&quot;site&quot;:&quot;{\&quot;a\&quot;:1}&quot;}">garbage</script>` +
+		`</discourse-assets-json><p>x</p></body></html>`
 	d := responseDiffs(Config{}, preloadCase(), sidesWith(ref, dis))
-	if len(d) != 1 || d[0].Path != "preload:site.$.a" {
-		t.Fatalf("%+v", d)
+	paths := map[string]bool{}
+	for _, x := range d {
+		paths[x.Path] = true
+	}
+	if !paths["preload"] || !paths["preload:attribute"] {
+		t.Fatalf("want invalid-text and attribute differences: %+v", d)
+	}
+	attrDiff := false
+	for p := range paths {
+		if strings.HasPrefix(p, "body.") && strings.Contains(p, "script") {
+			attrDiff = true
+		}
+	}
+	if !attrDiff {
+		t.Fatalf("script element attributes must be compared: %+v", d)
+	}
+}
+
+func TestPreloadModeKeepsScriptElementInDocument(t *testing.T) {
+	p := `{"site":"{\"a\":1}"}`
+	ref := doc(p, ``)
+	dis := strings.Replace(doc(p, ``), `type="application/json" `, ``, 1)
+	d := responseDiffs(Config{}, preloadCase(), sidesWith(ref, dis))
+	if len(d) != 1 || !strings.Contains(d[0].Path, "script") {
+		t.Fatalf("missing type attribute must differ: %+v", d)
 	}
 }
 
@@ -70,7 +97,7 @@ func TestPreloadModeReportsMissingKeysOrderAndScript(t *testing.T) {
 		t.Fatalf("missing key: %+v", d)
 	}
 	d = responseDiffs(Config{}, preloadCase(), sidesWith(ref, `<!DOCTYPE html><html><head></head><body><discourse-assets-json></discourse-assets-json></body></html>`))
-	if len(d) != 1 || d[0].Path != "preload" {
+	if len(d) != 2 || d[0].Path != "preload" || !strings.HasSuffix(d[1].Path, "script[0]") {
 		t.Fatalf("missing script: %+v", d)
 	}
 }
@@ -93,5 +120,12 @@ func TestVolatileNormalizersApplyToBothSides(t *testing.T) {
 	s[1].resp.headers.Del("X-Runtime")
 	if d := responseDiffs(Config{}, c, s); len(d) != 1 || d[0].Path != "header:X-Runtime" {
 		t.Fatalf("absent header must still differ: %+v", d)
+	}
+}
+
+func TestNonceNormalizerIgnoresOtherAttributes(t *testing.T) {
+	got := string(normalizeVolatileBody([]byte(`<script nonce="a" data-nonce="b">`)))
+	if got != `<script nonce="<nonce>" data-nonce="b">` {
+		t.Fatalf("got %s", got)
 	}
 }

@@ -22,46 +22,50 @@ type preload struct {
 	values map[string]string
 }
 
-// splitPreload removes the preload script from an HTML document and decodes
-// it. The payload is the element's text (current layout) or its
-// data-preloaded attribute (older layout). found is false without a script.
-func splitPreload(doc []byte) (rest []byte, p preload, found bool, err error) {
+// preloadPlaceholder replaces the preload script's text in the document that
+// htmlnorm compares, so the element itself (tag, type, id, any other
+// attribute) is still diffed.
+const preloadPlaceholder = "<preload>"
+
+// splitPreload decodes the preload script's text, the only part the client
+// reads (frontend/discourse/app/lib/preload-store.js:61-66), and returns the
+// document with that text replaced by preloadPlaceholder, plus the script's
+// data-preloaded attribute (empty in the current layout). found is false
+// without a script.
+func splitPreload(doc []byte) (rest []byte, p preload, attr string, found bool, err error) {
 	z := html.NewTokenizer(bytes.NewReader(doc))
-	off, start := 0, -1
-	var payload string
+	off, textStart := 0, -1
+	var text string
 	for {
 		tt := z.Next()
 		if tt == html.ErrorToken {
 			if z.Err() != io.EOF {
-				return doc, p, false, z.Err()
+				return doc, p, "", false, z.Err()
 			}
-			if start >= 0 {
-				return doc, p, true, errors.New("unterminated preload script")
+			if textStart >= 0 {
+				return doc, p, attr, true, errors.New("unterminated preload script")
 			}
-			return doc, p, false, nil
+			return doc, p, "", false, nil
 		}
 		n := len(z.Raw())
 		switch {
-		case start < 0 && tt == html.StartTagToken:
-			if ok, attr := isPreloadScript(z); ok {
-				start, payload = off, attr
+		case textStart < 0 && tt == html.StartTagToken:
+			if ok, a := isPreloadScript(z); ok {
+				textStart, attr = off+n, a
 			}
-		case start >= 0 && tt == html.TextToken:
-			if payload == "" {
-				payload = string(z.Text())
-			}
-		case start >= 0 && tt == html.EndTagToken:
-			end := off + n
-			rest = append(append([]byte{}, doc[:start]...), doc[end:]...)
-			p, err = decodePreload(payload)
-			return rest, p, true, err
+		case textStart >= 0 && tt == html.TextToken:
+			text += string(z.Text())
+		case textStart >= 0 && tt == html.EndTagToken:
+			rest = append(append(append([]byte{}, doc[:textStart]...), preloadPlaceholder...), doc[off:]...)
+			p, err = decodePreload(text)
+			return rest, p, attr, true, err
 		}
 		off += n
 	}
 }
 
 // isPreloadScript reports whether the current start tag is the preload
-// script, with its data-preloaded attribute (empty in the current layout).
+// script, with its data-preloaded attribute.
 func isPreloadScript(z *html.Tokenizer) (bool, string) {
 	name, hasAttr := z.TagName()
 	if string(name) != "script" || !hasAttr {
@@ -109,9 +113,13 @@ func decodePreload(s string) (preload, error) {
 // htmlPreloadDiffs compares the preload keys as JSON (paths
 // "preload:<key>.$…"), their order, then the rest of the documents.
 func htmlPreloadDiffs(cfg Config, sides []*side, ref, dis []byte) []Difference {
-	refRest, rp, rFound, errA := splitPreload(ref)
-	disRest, dp, dFound, errB := splitPreload(dis)
+	refRest, rp, rAttr, rFound, errA := splitPreload(ref)
+	disRest, dp, dAttr, dFound, errB := splitPreload(dis)
 	var diffs []Difference
+	// The client ignores the attribute; a payload there means it boots empty.
+	if rAttr != "" || dAttr != "" {
+		diffs = append(diffs, Difference{"preload:attribute", rAttr, dAttr})
+	}
 	switch {
 	case errA != nil || errB != nil:
 		diffs = append(diffs, Difference{"preload", errText(errA), errText(errB)})
@@ -176,14 +184,14 @@ func orAbsent(v string, ok bool) string {
 
 // Per-request values both apps randomize (research §3).
 var (
-	nonceAttrRe  = regexp.MustCompile(`\bnonce="[^"]*"`)
+	nonceAttrRe  = regexp.MustCompile(`(\s)nonce="[^"]*"`)
 	nonceCSPRe   = regexp.MustCompile(`'nonce-[^']*'`)
 	trackViewRe  = regexp.MustCompile(`(<meta name="discourse-track-view-session-id" content=")[^"]*"`)
 	volatileHdrs = map[string]bool{"X-Request-Id": true, "X-Runtime": true}
 )
 
 func normalizeVolatileBody(b []byte) []byte {
-	b = nonceAttrRe.ReplaceAll(b, []byte(`nonce="<nonce>"`))
+	b = nonceAttrRe.ReplaceAll(b, []byte(`${1}nonce="<nonce>"`))
 	return trackViewRe.ReplaceAll(b, []byte(`${1}<session>"`))
 }
 
