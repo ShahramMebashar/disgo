@@ -94,6 +94,26 @@ func LoadBenchUnits(file string) ([]string, error) {
 	return us, nil
 }
 
+// LoadBenchProfiles returns the trimmed profile of each endpoint in the file, by unit.
+func LoadBenchProfiles(file string) (map[string]string, error) {
+	b, err := os.ReadFile(file)
+	if err != nil {
+		return nil, err
+	}
+	var eps []struct {
+		Unit    string `yaml:"unit"`
+		Profile string `yaml:"profile"`
+	}
+	if err := yaml.Unmarshal(b, &eps); err != nil {
+		return nil, fmt.Errorf("%s: %w", file, err)
+	}
+	m := make(map[string]string, len(eps))
+	for _, e := range eps {
+		m[e.Unit] = strings.TrimSpace(e.Profile)
+	}
+	return m, nil
+}
+
 // BenchFresh errors unless the bench results file backs a gate at the HEAD of
 // the git repository at root (see BenchStale); endpoints is bench/endpoints.yaml.
 func BenchFresh(root, resultsFile, endpoints string) error {
@@ -109,6 +129,9 @@ func BenchFresh(root, resultsFile, endpoints string) error {
 	}
 	want, err := LoadBenchUnits(endpoints)
 	if err != nil {
+		return err
+	}
+	if err := checkProfiles(res.Endpoints, resultsFile, endpoints); err != nil {
 		return err
 	}
 	if us, err := UntrackedGoFiles(root); err != nil {
@@ -134,6 +157,20 @@ func BenchFresh(root, resultsFile, endpoints string) error {
 	}
 	if ps := BenchStale(res.Commit, head, changed, got, want); len(ps) > 0 {
 		return fmt.Errorf("stale bench evidence %s:\n  %s", resultsFile, strings.Join(ps, "\n  "))
+	}
+	return nil
+}
+
+// checkProfiles refuses results whose profiles differ from the yaml's.
+func checkProfiles(eps []bench.EndpointResult, resultsFile, endpoints string) error {
+	profiles, err := LoadBenchProfiles(endpoints)
+	if err != nil {
+		return err
+	}
+	for _, e := range eps {
+		if want, ok := profiles[e.Unit]; ok && strings.TrimSpace(e.Profile) != want {
+			return fmt.Errorf("stale bench evidence %s: profile of %s (%q) differs from bench/endpoints.yaml (%q): rerun `make bench`", resultsFile, e.Unit, e.Profile, want)
+		}
 	}
 	return nil
 }

@@ -20,3 +20,17 @@ func TestSameStamp(t *testing.T) {
 		t.Fatal("an unresolved template never skips")
 	}
 }
+
+func TestCheckRevision(t *testing.T) {
+	if err := checkRevision("abc-dirty", "abc-dirty"); err != nil {
+		t.Fatal(err)
+	}
+	for _, label := range []string{"", "<no value>", "other"} {
+		if err := checkRevision(label, "abc"); err == nil {
+			t.Fatalf("label %q must be refused", label)
+		}
+	}
+	if err := checkRevision("", ""); err == nil {
+		t.Fatal("an unknown commit never verifies")
+	}
+}

@@ -105,3 +105,18 @@ func TestSpeedup(t *testing.T) {
 		t.Fatal("zero disgo p95 has no speedup")
 	}
 }
+
+func TestGateValidatesProfile(t *testing.T) {
+	for _, p := range []string{"", "  ", "x", "db 70%: ", "db %: q", "db 1000%: q", "70%: q", "db 70% q"} {
+		r := EndpointResult{RefP95: 1000, DisgoP95: 400, Profile: p}
+		if r.Gate() {
+			t.Fatalf("profile %q must not count", p)
+		}
+	}
+	for _, p := range []string{"db 70%: topic list query", "  db 5%: json encode \n"} {
+		r := EndpointResult{RefP95: 1000, DisgoP95: 400, Profile: p}
+		if !r.Gate() {
+			t.Fatalf("profile %q must count", p)
+		}
+	}
+}

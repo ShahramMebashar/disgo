@@ -53,7 +53,7 @@ const (
 func main() {
 	var c config
 	eps := flag.String("endpoints", "bench/endpoints.yaml", "endpoints file")
-	flag.StringVar(&c.ref, "ref", "http://127.0.0.1:9393", "reference base URL")
+	flag.StringVar(&c.ref, "ref", "http://localhost:9393", "reference base URL")
 	flag.StringVar(&c.disgo, "disgo", "", "Disgo base URL (default "+defaultDisgo+", the containerized Disgo; with -disgo-native "+defaultDisgoNative+"; use localhost: TrustHosts under APP_ENV=production answers 400 to 127.0.0.1)")
 	flag.BoolVar(&c.native, "disgo-native", false, "run Disgo as a native process instead of the container (biased: reference goes through Docker's port-forward, Disgo does not)")
 	flag.BoolVar(&c.quick, "quick", false, "smoke run: 3 runs, 8s duration, 5s warm-up; writes bench-quick.json, which never backs a gate")
@@ -111,6 +111,41 @@ func benchCommit() string {
 	return commit
 }
 
+// checkRevision refuses an image whose revision label differs from the commit
+// the results will record.
+func checkRevision(label, commit string) error {
+	if commit == "" || label != commit {
+		return fmt.Errorf("disgo image revision %q does not match bench commit %q: rebuild with `docker compose -p disgo-oracle -f oracle/docker-compose.yml --profile bench up -d --build disgo-bench`", label, commit)
+	}
+	return nil
+}
+
+// buildAndVerifyImage builds the Disgo image for commit, recreates the
+// container, and verifies the running container's revision label.
+func buildAndVerifyImage(c *config, commit string) error {
+	cmd := exec.Command("docker", "compose", "-p", "disgo-oracle", "-f", "oracle/docker-compose.yml", "--profile", "bench", "up", "-d", "--build", "disgo-bench")
+	cmd.Env = append(os.Environ(), "DISGO_COMMIT="+commit)
+	if o, err := cmd.CombinedOutput(); err != nil {
+		return fmt.Errorf("build disgo image: %v\n%s", err, o)
+	}
+	o, err := exec.Command("docker", "inspect", "-f", `{{index .Config.Labels "org.opencontainers.image.revision"}}`, c.disgoContainer).Output()
+	if err != nil {
+		return fmt.Errorf("inspect %s: %w", c.disgoContainer, err)
+	}
+	return checkRevision(strings.TrimSpace(string(o)), commit)
+}
+
+// prepareDisgo builds the native binary, or the verified container image.
+func prepareDisgo(c *config, commit string) error {
+	if !c.native {
+		return buildAndVerifyImage(c, commit)
+	}
+	if o, err := exec.Command("go", "build", "-o", c.tmp, ".").CombinedOutput(); err != nil {
+		return fmt.Errorf("build disgo: %v\n%s", err, o)
+	}
+	return nil
+}
+
 func run(c *config, epsFile, out, report string) error {
 	if c.reqTimeout <= 0 || 2*c.reqTimeout > c.duration {
 		return fmt.Errorf("-request-timeout %v must be positive and at most half of -duration %v", c.reqTimeout, c.duration)
@@ -129,12 +164,12 @@ func run(c *config, epsFile, out, report string) error {
 	}
 	defer func() { _ = os.RemoveAll(dir) }()
 	c.tmp = filepath.Join(dir, "disgo")
-	if o, err := exec.Command("go", "build", "-o", c.tmp, ".").CombinedOutput(); err != nil {
-		return fmt.Errorf("build disgo: %v\n%s", err, o)
-	}
-	ctx := context.Background()
 	res := bench.Results{GeneratedAt: time.Now().UTC().Format(time.RFC3339), Quick: c.quick, Native: c.native}
 	res.Commit = benchCommit()
+	if err := prepareDisgo(c, res.Commit); err != nil {
+		return err
+	}
+	ctx := context.Background()
 	failed := 0
 	for _, e := range eps {
 		r := measure(ctx, c, e)

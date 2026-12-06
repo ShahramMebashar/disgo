@@ -6,7 +6,9 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"regexp"
 	"slices"
+	"strings"
 	"time"
 )
 
@@ -37,8 +39,14 @@ func (r EndpointResult) Gate() bool {
 	if r.RefP95 <= 0 || r.DisgoP95 <= 0 || !Passes(r.RefP95, r.DisgoP95) {
 		return false
 	}
-	return Speedup(r.RefP95, r.DisgoP95) >= TargetSpeedup || r.Profile != ""
+	return Speedup(r.RefP95, r.DisgoP95) >= TargetSpeedup || ValidProfile(r.Profile)
 }
+
+var profileRe = regexp.MustCompile(`^db \d{1,3}%: \S.*`)
+
+// ValidProfile reports whether s, after trimming, is a profile: the DB-time
+// share and the dominant cost, "db 70%: topic list query".
+func ValidProfile(s string) bool { return profileRe.MatchString(strings.TrimSpace(s)) }
 
 // Speedup is ref/disgo; 0 when either side has no measurement.
 func Speedup(ref, disgo time.Duration) float64 {

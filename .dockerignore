@@ -8,8 +8,7 @@ node_modules
 e2e
 oracle
 docs
-.env
-.env.*
+**/.env*
 !.env.example
 *.json.bak
 bench-results.json

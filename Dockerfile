@@ -1,13 +1,19 @@
 # Disgo image for the in-network performance bench (docs/adr/0006). Default
 # build (no disgotest tag), CGO off.
-FROM golang:1.27 AS build
+# Base images are pinned by digest. To update: `docker pull golang:1.27`, then
+# `docker inspect --format '{{index .RepoDigests 0}}' golang:1.27` (same for the
+# distroless static:nonroot image) and paste the new digest.
+FROM golang:1.27@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -o /out/disgo .
 
-FROM gcr.io/distroless/static-debian12:nonroot
+FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+# The bench refuses an image whose revision differs from the commit it records.
+ARG DISGO_COMMIT=unknown
+LABEL org.opencontainers.image.revision=$DISGO_COMMIT
 WORKDIR /app
 COPY --from=build /out/disgo /app/disgo
 EXPOSE 8000

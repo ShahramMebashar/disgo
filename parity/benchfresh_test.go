@@ -173,3 +173,26 @@ func TestBenchFreshRefusesNative(t *testing.T) {
 		t.Fatalf("native results must be refused: %v", err)
 	}
 }
+
+func TestBenchFreshProfileMustMatchYAML(t *testing.T) {
+	d, run, res, eps := newRepo(t)
+	head := run("describe", "--always", "--dirty", "--abbrev=40")
+	// profile in results but not in the yaml
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1","profile":"db 70%: q"}]}`)
+	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "profile") {
+		t.Fatalf("profile absent from yaml must be refused: %v", err)
+	}
+	// yaml profile changed after the run
+	write(t, eps, "- {unit: u1, path: /a, profile: \"db 70%: q\"}\n")
+	run("add", ".")
+	run("commit", "-qm", "profile")
+	head = run("describe", "--always", "--dirty", "--abbrev=40")
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1","profile":"db 70%: q"}]}`)
+	if err := BenchFresh(d, res, eps); err != nil {
+		t.Fatalf("matching profile: %v", err)
+	}
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1"}]}`)
+	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "profile") {
+		t.Fatalf("mismatch must be refused: %v", err)
+	}
+}
