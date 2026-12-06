@@ -33,7 +33,7 @@ var BaseColors = []Color{
 	{"love", "fa6c8d"},
 }
 
-// namesToID is ColorScheme::NAMES_TO_ID_MAP inverted (built-in palettes only).
+// idToName is ColorScheme::NAMES_TO_ID_MAP inverted (built-in palettes only).
 var idToName = map[int64]string{
 	-2: "Dark", -3: "Neutral", -4: "Grey Amber", -5: "Shades of Blue", -6: "Latte", -7: "Summer",
 	-8: "Dark Rose", -9: "WCAG", -10: "WCAG Dark", -11: "Dracula", -12: "Solarized Light",

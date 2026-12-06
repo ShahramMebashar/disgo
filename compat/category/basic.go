@@ -12,8 +12,8 @@ import (
 	"app/domain/settings"
 )
 
-// customFieldTypes are the register_category_custom_field_type types of the
-// preloaded custom fields; the rest are strings.
+// booleanCustomFields are the preloaded custom fields registered with
+// register_category_custom_field_type(..., :boolean); the rest are strings.
 var booleanCustomFields = []string{
 	"has_chat_enabled", "create_as_post_voting_default", "only_post_voting_in_this_category", "enable_topic_voting",
 }
