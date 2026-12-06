@@ -3,6 +3,8 @@
 #   snapshot     → disgo_snapshot (oracle/bin/snapshot)
 #   <name>       → disgo_fx_<name> (fixtures/<name>.yaml, oracle/bin/fixture <name>)
 #   vol_<name>   → disgo_vol_<name> (bulk volume data, oracle/bin/volume <name> ...)
+# profile: (optional string) DB-time share and dominant cost; required for any endpoint
+#   that stays below the 10x target (spec §9, ADR 0006).
 # M1+ read endpoints (topic lists, topic pages) bench against vol_small, built with
 #   oracle/bin/volume small --seed 1 --users 200 --topics 1000 --posts 10000
 - {unit: "route:GET /srv/status", method: GET, path: /srv/status, fixture: snapshot}

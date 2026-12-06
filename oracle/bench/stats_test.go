@@ -46,15 +46,6 @@ func TestParseMemUsage(t *testing.T) {
 	}
 }
 
-func TestPassesBoundary(t *testing.T) {
-	if !Passes(1000, 1030) {
-		t.Fatal("1.03x must pass")
-	}
-	if Passes(1000, 1031) {
-		t.Fatal("1.031x must fail")
-	}
-}
-
 func TestMedianEven(t *testing.T) {
 	if got := Median([]time.Duration{4, 1, 3, 2}); got != 2 {
 		t.Fatalf("got %v, want 2 (mean of 2 and 3, truncated)", got)
@@ -73,7 +64,44 @@ func TestGateRejectsUnmeasured(t *testing.T) {
 	if (EndpointResult{}).Gate() {
 		t.Fatal("zero p95 must not pass")
 	}
-	if !(EndpointResult{RefP95: 10, DisgoP95: 5}).Gate() {
-		t.Fatal("faster Disgo must pass")
+	if !(EndpointResult{RefP95: 100, DisgoP95: 5}).Gate() {
+		t.Fatal("20x faster Disgo must pass")
+	}
+}
+
+func TestPassesRequires2x(t *testing.T) { // 2x floor with the +-3% band
+	if !Passes(1000, 515) {
+		t.Fatal("2x within band must pass")
+	}
+	if Passes(1000, 516) {
+		t.Fatal("just over 2x band must fail")
+	}
+}
+
+func TestGateNeedsProfileBelow10x(t *testing.T) {
+	r := EndpointResult{RefP95: 1000, DisgoP95: 400}
+	if r.Gate() {
+		t.Fatal("below 10x without profile must fail")
+	}
+	r.Profile = "db 70%: topic list query"
+	if !r.Gate() {
+		t.Fatal("profiled must pass")
+	}
+	r2 := EndpointResult{RefP95: 1000, DisgoP95: 90}
+	if !r2.Gate() {
+		t.Fatal("11x passes without profile")
+	}
+	r3 := EndpointResult{RefP95: 1000, DisgoP95: 600, Profile: "x"}
+	if r3.Gate() {
+		t.Fatal("profile never rescues a miss of the 2x floor")
+	}
+}
+
+func TestSpeedup(t *testing.T) {
+	if got := Speedup(1000, 100); got != 10 {
+		t.Fatalf("got %v", got)
+	}
+	if Speedup(1000, 0) != 0 {
+		t.Fatal("zero disgo p95 has no speedup")
 	}
 }

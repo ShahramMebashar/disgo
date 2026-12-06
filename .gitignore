@@ -16,6 +16,8 @@ oracle-results.json
 cover.out
 cook/corpus/inputs-generated.json
 bench-results.json
+bench-quick.json
+bench-quick.md
 e2e/node_modules
 e2e/test-results
 e2e/playwright-report

@@ -41,11 +41,40 @@ func setOf(names ...string) map[string]bool {
 // does not render.
 var docTags = setOf("html", "head", "body")
 
-// isDocument reports whether s is a full document: after leading whitespace it
-// starts with a doctype or an <html> tag (case-insensitive).
+// isDocument reports whether s is a full document: after a BOM, whitespace
+// and comments it starts with a doctype or an <html> tag (case-insensitive;
+// the tag name must end at whitespace, '/' or '>').
 func isDocument(s string) bool {
-	s = strings.ToLower(strings.TrimLeftFunc(strings.TrimPrefix(s, "\uFEFF"), isSpace))
-	return strings.HasPrefix(s, "<!doctype") || strings.HasPrefix(s, "<html")
+	s = strings.TrimPrefix(s, "\uFEFF")
+	for {
+		s = strings.TrimLeftFunc(s, isSpace)
+		if !strings.HasPrefix(s, "<!--") {
+			break
+		}
+		end := strings.Index(s[4:], "-->")
+		if end < 0 {
+			return false
+		}
+		s = s[4+end+3:]
+	}
+	s = strings.ToLower(s)
+	return tagStarts(s, "<!doctype") || tagStarts(s, "<html")
+}
+
+// tagStarts reports whether s starts with prefix followed by a name boundary.
+func tagStarts(s, prefix string) bool {
+	rest, ok := strings.CutPrefix(s, prefix)
+	if !ok {
+		return false
+	}
+	if rest == "" {
+		return true
+	}
+	switch rest[0] {
+	case '>', '/', ' ', '\t', '\n', '\r', '\f':
+		return true
+	}
+	return false
 }
 
 // Normalize returns a normalized document node. A full document (see

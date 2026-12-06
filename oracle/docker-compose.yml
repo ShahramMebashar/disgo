@@ -86,5 +86,36 @@ services:
       redis:
         condition: service_healthy
 
+  # Disgo under the same Docker network and port-forward as the reference, so
+  # both sides are measured from the host through the same path (ADR 0006).
+  # Default build (no disgotest tag). Opt-in profile.
+  disgo-bench:
+    profiles: ["bench"]
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: disgo-bench:latest
+    ports:
+      - "127.0.0.1:8100:8000"
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_NAME: Disgo
+      # Test-only key; the bench never holds real data.
+      APP_KEY: base64:ZGlzZ28tYmVuY2gtdGVzdC1vbmx5LWtleS0wMDAwMDA=
+      # TrustHosts under production accepts the Host the bench client sends.
+      APP_URL: http://localhost:8100
+      LOG_CHANNEL: stderr
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "8000"
+      DATABASE_URL: postgres://postgres:disgo@postgres:5432/disgo_app
+      # Own Redis DB (the reference bench uses 2).
+      REDIS_URL: redis://redis:6379/3
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
 volumes:
   pgdata:

@@ -30,11 +30,7 @@ final whole-branch review.
 
 ## Open → M1
 
-- N1: volume cooking lacks the `Post#cook` options (`omit_nofollow` for TL3, onebox).
-- N2: `git describe --dirty` misses untracked `.go` files.
-- N3: `--no-renames` is missing in `parity/benchfresh.go`.
-- N4: htmlnorm document detection edge cases.
-- N5: the volume name has no length cap (63-character identifier limit).
+- N1 (partly resolved in M1 Task 1): the volume generator now passes `omit_nofollow` (TL3+ authors) to `PrettyText.cook`, cached per `(raw, omit_nofollow)`. Onebox and the other `Post#cook` options that need records stay deferred; revisit when an endpoint depends on them.
 
 ## Resolved in the M0b final fix
 
@@ -42,3 +38,11 @@ final whole-branch review.
 - Task 8: bench commit recorded pre-commit HEAD: now `git describe --always --dirty --abbrev=40`, and `parity gate` refuses stale or dirty bench evidence.
 - Task 11: dead `git diff` step in cook-corpus-check removed; spec and probes now verified in full.
 - Final review: bulk volume generator (`oracle/bin/volume`), bench request timeout, CI bench job, htmlnorm full documents, derived notices, README/CONTRIBUTING.
+
+## Resolved in M1 Task 1
+
+- N2: `BenchFresh` and `cmd/bench` treat untracked `.go` files as a dirty tree.
+- N3: `BenchFresh` diffs with `--no-renames`, so code renamed into a `docs/parity/bench-*.md` path is stale.
+- N4: htmlnorm `isDocument` skips leading comments and requires a tag-name boundary (`<html-foo>` is a fragment).
+- N5: `oracle/bin/volume` caps the name so `disgo_vol_<name>_verify` fits 63 characters.
+- Task 8: reference and Disgo are now both measured through the Docker network (ADR 0006).

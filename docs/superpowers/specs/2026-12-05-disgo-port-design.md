@@ -9,7 +9,7 @@
 Disgo is a new **open-source forum project**: a full port of Discourse (core plus bundled plugins) to Go on Laravel Go, released under its own name. It's for anyone who would otherwise run Discourse.
 
 Why it exists:
-1. **Faster:** lower latency and higher throughput than Ruby/Rails.
+1. **Faster:** **at least 10× faster** than Discourse is the goal, with lower latency and higher throughput than Ruby/Rails (the blocking floor is 2×; see §9 and ADR 0006).
 2. **Cheaper to host:** one Go binary plus a short list of dependencies (§4), instead of Pitchfork, Sidekiq and V8. It should run comfortably on a small VPS.
 3. **Its own product:** an independent codebase that can go beyond Discourse, including a new frontend in the end.
 
@@ -42,7 +42,7 @@ The project is over a million lines, so the plan has to let many contributors wo
 - **Discourse-database compatibility** within a published version window (§12).
 - **Public API compatibility:** Discourse's HTTP API (API keys, user API keys, webhooks) and DiscourseConnect SSO, both treated as guaranteed contracts.
 - Wire compatibility with the Discourse Ember frontend (rebranded) until that frontend is replaced.
-- At least as fast as Discourse on every endpoint, with published headline targets (§9).
+- At least 2× faster than Discourse on every endpoint (blocking floor), with 10× as the goal and published headline targets (§9, ADR 0006).
 - Each milestone is usable on a staging or demo install, and tagged as a release.
 - A healthy open-source project (§14).
 
@@ -186,11 +186,11 @@ No production dump is needed.
 
 **Performance gate**
 - **Baseline:** reference Discourse in its official docker configuration (Pitchfork web server + Sidekiq, as the reference commit ships), on the same machine and volume dataset.
-- **Per endpoint:** Disgo p95 ≤ Discourse p95. Each endpoint is run 5 times and the median is taken; a noise band of ±3% counts as equal.
-- **Known bias (M0b):** the reference runs behind Docker port-forward (and a VM on macOS) while Disgo runs natively, which flatters Disgo; in-network measurement is planned for M1.
+- **Per endpoint:** Disgo p95 × 2 ≤ Discourse p95 (±3%), blocking; 10× is the target; endpoints below 10× must carry a profile (DB-time share and the dominant cost) in `bench/endpoints.yaml`. Each endpoint is run 5 times and the median is taken; the ±3% noise band applies to the 2× floor.
+- **Measurement:** both sides are measured through the Docker network (ADR 0006): the containerized Disgo and the reference sit behind the same port-forward, against the same Postgres. The old native Disgo mode is biased (it flatters Disgo) and never backs a gate.
 - **Headline targets, published with each release:**
-  - ≥ 2× throughput on read endpoints (topic view, lists, `site.json`);
-  - ≤ 25% of Discourse's total RSS under the same load (Pitchfork + Sidekiq vs Disgo).
+  - 10× throughput on read endpoints (topic view, lists, `site.json`);
+  - ≤ 10% of Discourse's total RSS under the same load (Pitchfork + Sidekiq vs Disgo).
 - **Missing a headline target doesn't block a release.** It is reported publicly and tracked as an issue. Failing the per-endpoint rule does block.
 
 **Refactor: definition of done**
@@ -292,7 +292,7 @@ The order of M12 and M13 can be changed after 1.0.
 - One embedded JS runtime; libvips and dart-sass are required external tools; a Node sidecar only as a fallback.
 - Cooking parity is checked on normalized HTML against the pinned `PrettyText.cook` + `CookedPostProcessor`.
 - Volume data is built with bulk SQL; fixture data through Discourse's own APIs.
-- Performance: per-endpoint p95 ≤ Discourse (blocking); 2× read throughput and ≤ 25% RSS are published targets (not blocking).
+- Performance: per-endpoint Disgo p95 × 2 ≤ Discourse p95 (blocking; endpoints below 10× carry a profile); 10× read throughput and ≤ 10% RSS are published targets (not blocking).
 - Upstream catch-up every 3 months; migration window of about 6 months (two pins).
 - DCO, not CLA; maintainer-led governance.
 - Domain model independent of Discourse JSON; `compat/` presenters translate.

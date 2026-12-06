@@ -1,4 +1,4 @@
-.PHONY: test lint cover ci ci-oracle ci-e2e oracle-up oracle-snapshot oracle-routes oracle-volume-small spike-cook e2e bench
+.PHONY: test lint cover ci ci-oracle ci-e2e oracle-up oracle-snapshot oracle-routes oracle-volume-small spike-cook e2e bench bench-quick
 
 test:
 	go test ./...
@@ -49,9 +49,16 @@ e2e: ci-e2e
 ci-e2e:
 	oracle/bin/e2e
 
-# Spec §9 per-endpoint p95 gate (manual: CI runners are too noisy to block on).
-# Starts the bench reference (compose profile "bench"); writes bench-results.json
-# and docs/parity/bench-M0b.md. Needs Docker.
+# Spec §9 per-endpoint gate (2x floor, 10x target; manual: CI runners are too
+# noisy to block on). Starts the bench reference and the containerized Disgo
+# (compose profile "bench"); writes bench-results.json and
+# docs/parity/bench-M0b.md. Needs Docker.
 bench:
-	cd oracle && docker compose --profile bench up -d discourse-bench
+	cd oracle && docker compose --profile bench up -d --build disgo-bench discourse-bench
 	go run ./cmd/bench
+
+# Smoke run (3 runs, 8s, 5s warm-up): writes bench-quick.json and
+# bench-quick.md, which never back a gate.
+bench-quick:
+	cd oracle && docker compose --profile bench up -d --build disgo-bench discourse-bench
+	go run ./cmd/bench -quick

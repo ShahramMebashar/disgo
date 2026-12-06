@@ -17,29 +17,51 @@ type EndpointResult struct {
 	DisgoP95 time.Duration `json:"disgo_p95_ns"`
 	Pass     bool          `json:"pass"`
 	Note     string        `json:"note"`
+	// Speedup is RefP95/DisgoP95 (0 without a valid measurement).
+	Speedup float64 `json:"speedup"`
+	// Profile (from bench/endpoints.yaml) records the DB-time share and the
+	// dominant cost; required for endpoints below TargetSpeedup.
+	Profile string `json:"profile,omitempty"`
 	// RSS in bytes at the end of the endpoint's runs (0 when the endpoint failed).
 	RefRSSBytes   uint64 `json:"ref_rss_bytes"`
 	DisgoRSSBytes uint64 `json:"disgo_rss_bytes"`
 }
 
-// Gate is the pass verdict recomputed from the p95 values. A zero p95 means
-// the endpoint produced no valid measurement and never passes.
+// TargetSpeedup is the Spec §1 goal; endpoints below it must carry a profile.
+const TargetSpeedup = 10.0
+
+// Gate is the pass verdict recomputed from the p95 values: the 2x floor, and
+// either the 10x target or a recorded profile. A zero p95 means the endpoint
+// produced no valid measurement and never passes.
 func (r EndpointResult) Gate() bool {
-	return r.RefP95 > 0 && r.DisgoP95 > 0 && Passes(r.RefP95, r.DisgoP95)
+	if r.RefP95 <= 0 || r.DisgoP95 <= 0 || !Passes(r.RefP95, r.DisgoP95) {
+		return false
+	}
+	return Speedup(r.RefP95, r.DisgoP95) >= TargetSpeedup || r.Profile != ""
+}
+
+// Speedup is ref/disgo; 0 when either side has no measurement.
+func Speedup(ref, disgo time.Duration) float64 {
+	if ref <= 0 || disgo <= 0 {
+		return 0
+	}
+	return float64(ref) / float64(disgo)
 }
 
 // Results is the bench results file.
 type Results struct {
 	Commit        string           `json:"commit"`
 	GeneratedAt   string           `json:"generated_at"`
+	Quick         bool             `json:"quick,omitempty"`  // quick mode: never gate evidence
+	Native        bool             `json:"native,omitempty"` // Disgo ran natively (biased)
 	Endpoints     []EndpointResult `json:"endpoints"`
 	RefRSSBytes   uint64           `json:"ref_rss_bytes"`   // last endpoint with a measurement
 	DisgoRSSBytes uint64           `json:"disgo_rss_bytes"` // last endpoint with a measurement
 }
 
-// Passes applies the gate: Disgo p95 within 3% of (or below) the reference p95.
+// Passes applies the 2x floor: Disgo p95 x 2 <= reference p95, within a 3% band.
 func Passes(ref, disgo time.Duration) bool {
-	return int64(disgo)*100 <= int64(ref)*103
+	return int64(disgo)*2*100 <= int64(ref)*103
 }
 
 // LoadResults reads a bench results file.

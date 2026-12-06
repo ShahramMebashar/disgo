@@ -103,3 +103,73 @@ func TestBenchFreshAgainstGitRepo(t *testing.T) {
 		t.Fatalf("code change after bench must stale it: %v", err)
 	}
 }
+
+func newRepo(t *testing.T) (d string, run func(args ...string) string, res, eps string) {
+	t.Helper()
+	d = t.TempDir()
+	run = func(args ...string) string {
+		t.Helper()
+		out, err := git(d, args...)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	run("init", "-q")
+	run("config", "user.email", "t@example.com")
+	run("config", "user.name", "t")
+	eps = filepath.Join(d, "bench/endpoints.yaml")
+	write(t, eps, "- {unit: u1, path: /a}\n")
+	write(t, filepath.Join(d, "code.go"), "package main\n")
+	run("add", ".")
+	run("commit", "-qm", "a")
+	res = filepath.Join(t.TempDir(), "r.json")
+	return d, run, res, eps
+}
+
+func TestBenchFreshRefusesQuick(t *testing.T) {
+	d, run, res, eps := newRepo(t)
+	head := run("describe", "--always", "--dirty", "--abbrev=40")
+	write(t, res, `{"commit":"`+head+`","quick":true,"endpoints":[{"unit":"u1"}]}`)
+	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "quick") {
+		t.Fatalf("quick results must be refused: %v", err)
+	}
+}
+
+func TestBenchFreshSeesUntrackedGoFiles(t *testing.T) { // N2
+	d, run, res, eps := newRepo(t)
+	write(t, filepath.Join(d, "x.go"), "package main\n")
+	head := run("describe", "--always", "--dirty", "--abbrev=40")
+	if strings.HasSuffix(head, "-dirty") {
+		t.Fatal("precondition: describe misses untracked files")
+	}
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1"}]}`)
+	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "x.go") {
+		t.Fatalf("untracked .go file must make the tree dirty: %v", err)
+	}
+}
+
+func TestBenchFreshRenameIntoBenchDocIsStale(t *testing.T) { // N3
+	d, run, res, eps := newRepo(t)
+	head := run("describe", "--always", "--dirty", "--abbrev=40")
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1"}]}`)
+	write(t, filepath.Join(d, "docs/parity/keep"), "x\n")
+	run("add", ".")
+	run("commit", "-qm", "dir")
+	head = run("describe", "--always", "--dirty", "--abbrev=40")
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1"}]}`)
+	run("mv", "code.go", "docs/parity/bench-x.md")
+	run("commit", "-qm", "rename")
+	if err := BenchFresh(d, res, eps); err == nil {
+		t.Fatal("renaming code into a bench doc path must stale the results")
+	}
+}
+
+func TestBenchFreshRefusesNative(t *testing.T) {
+	d, run, res, eps := newRepo(t)
+	head := run("describe", "--always", "--dirty", "--abbrev=40")
+	write(t, res, `{"commit":"`+head+`","native":true,"endpoints":[{"unit":"u1"}]}`)
+	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "native") {
+		t.Fatalf("native results must be refused: %v", err)
+	}
+}

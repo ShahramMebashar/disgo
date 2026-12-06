@@ -1,0 +1,50 @@
+# 6. Performance gate: 2× floor, 10× target, in-network measurement
+
+Date: 2026-12-06
+
+## Status
+
+Accepted. User decision of 2026-12-06. Supersedes the M0b rule "Disgo p95 ≤ Discourse p95".
+
+## Context
+
+Spec §1 gives "faster than Ruby/Rails" as the first reason Disgo exists. The M0b gate (Disgo p95 within 3% of, or below, the reference p95) was too weak to protect that goal: an endpoint 1.03× slower than Discourse passed. M0b also measured the two sides from different network positions. The reference ran behind Docker's port-forward (and a VM on macOS) while Disgo ran natively on loopback, which inflates reference latency and flatters Disgo.
+
+## Decision
+
+**Gate.** Per endpoint, from the median of 5 runs:
+
+- **Floor (blocking):** Disgo p95 × 2 ≤ reference p95, with the ±3% noise band (`Passes`: `disgo*2*100 <= ref*103`).
+- **Target:** at least 10× (`Speedup = ref p95 / disgo p95`). The goal is stated in spec §1.
+- **Profile rule:** an endpoint below 10× must carry a `profile:` in `bench/endpoints.yaml` (the DB-time share and the dominant cost, for example "db 70%: topic list query"). `EndpointResult.Gate()` is true when the floor holds and either the speedup is at least 10× or a profile is present. A profile never rescues a miss of the floor.
+- **Headline targets (published, not blocking):** 10× throughput on read endpoints, and at most 10% of the reference's RSS.
+
+**Method.** Both sides are measured through the Docker network:
+
+- Disgo runs as a container (`Dockerfile`, default build without the `disgotest` tag, CGO off, distroless runtime) in the same compose project as the reference (`disgo-bench`, bench profile, `127.0.0.1:8100:8000`). The reference is `discourse-bench` on `127.0.0.1:9393`.
+- The container uses `DATABASE_URL=postgres://postgres:disgo@postgres:5432/disgo_app`, `REDIS_URL=redis://redis:6379/3` (its own Redis DB; the reference uses 2), `APP_ENV=production` and `APP_URL=http://localhost:8100`, so TrustHosts accepts `Host: localhost:8100`.
+- `cmd/bench` resets both databases from the fixture template and restarts both containers per endpoint, unless the template is unchanged since the last run (same name and `pg_database` OID in `oracle/out/bench-stamp.json`, containers up). The benchmarked endpoints are read-only.
+- RSS is the whole container for both sides.
+- `-disgo-native` keeps the old native mode. Its report is labelled "native (biased)", and `BenchFresh` refuses it.
+
+**Quick mode.** `cmd/bench -quick` (`make bench-quick`) runs 3 runs of 8 s after a 5 s warm-up and writes `bench-quick.json`. The results carry `"quick": true`, and `BenchFresh` refuses them: a smoke run never backs a gate.
+
+## Measurements
+
+Test machine: macOS arm64 (Apple M3 Max), Docker Desktop, `/srv/status`, 16 clients, `snapshot` fixture.
+
+| Run | Ref p95 | Disgo p95 | Speedup | Ref RSS | Disgo RSS |
+|---|---|---|---|---|---|
+| M0b, native Disgo (biased) | 13.65 ms | 0.45 ms | 30.2× | 1021.0 MiB | 41.4 MiB (process) |
+| M1, in-network, full (5 × 20 s) | 15.80 ms | 1.44 ms | 11.0× | 1158.1 MiB | 25.7 MiB (container) |
+| M1, in-network, quick (3 × 8 s) | 15.64 ms | 1.44 ms | 10.9× | 1130.5 MiB | 22.1 MiB (container) |
+
+The in-network figure is the honest one. Disgo's p95 grows from 0.45 ms to 1.44 ms once its requests also cross Docker's port-forward, so the native speedup (30×) overstated the gain by almost 3×. `/srv/status` still passes the 2× floor and the 10× target. The full report is `docs/parity/bench-M1.md`. It was generated from a tree with uncommitted changes, so rerun `make bench` on a clean checkout before a gate.
+
+`/srv/status` does no database work, so it says nothing yet about reconnection of the containerized Disgo's pool after a database reset. `cmd/bench` restarts the container after a reset, so the pool starts clean. The first DB-backed endpoint must prove the reset path.
+
+## Consequences
+
+- Endpoints that stay near the floor (for example DB-bound lists) need a profile entry; the profile is review evidence, not an excuse to skip optimizing.
+- The load generator shares the host with both sides, and Docker's port-forward adds a latency floor of about 1 ms, which caps the measurable speedup on very fast endpoints.
+- Spec §1, §3 and §9 are updated to match.

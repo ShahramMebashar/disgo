@@ -101,9 +101,20 @@ func BenchFresh(root, resultsFile, endpoints string) error {
 	if err != nil {
 		return err
 	}
+	if res.Quick {
+		return fmt.Errorf("bench evidence %s is from quick mode (-quick), which never backs a gate: rerun `make bench`", resultsFile)
+	}
+	if res.Native {
+		return fmt.Errorf("bench evidence %s is from native mode (biased), which never backs a gate: rerun `make bench`", resultsFile)
+	}
 	want, err := LoadBenchUnits(endpoints)
 	if err != nil {
 		return err
+	}
+	if us, err := UntrackedGoFiles(root); err != nil {
+		return err
+	} else if len(us) > 0 {
+		return fmt.Errorf("stale bench evidence %s: untracked Go files change the code under test (`git describe --dirty` misses them): %s", resultsFile, strings.Join(us, ", "))
 	}
 	head, err := git(root, "rev-parse", "HEAD")
 	if err != nil {
@@ -111,7 +122,7 @@ func BenchFresh(root, resultsFile, endpoints string) error {
 	}
 	var changed []string
 	if sha, _, err := BenchCommitSHA(res.Commit); err == nil && sha != head {
-		out, err := git(root, "diff", "--name-only", sha, head)
+		out, err := git(root, "diff", "--name-only", "--no-renames", sha, head)
 		if err != nil {
 			return fmt.Errorf("bench commit %s: %w", sha, err)
 		}
@@ -125,6 +136,16 @@ func BenchFresh(root, resultsFile, endpoints string) error {
 		return fmt.Errorf("stale bench evidence %s:\n  %s", resultsFile, strings.Join(ps, "\n  "))
 	}
 	return nil
+}
+
+// UntrackedGoFiles lists untracked, non-ignored .go files under root: they
+// are code under test that `git describe --dirty` does not see.
+func UntrackedGoFiles(root string) ([]string, error) {
+	out, err := git(root, "ls-files", "--others", "--exclude-standard", "--", "*.go")
+	if err != nil {
+		return nil, err
+	}
+	return strings.Fields(out), nil
 }
 
 func git(dir string, args ...string) (string, error) {

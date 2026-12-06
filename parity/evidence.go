@@ -33,6 +33,11 @@ func (ev *Evidence) AddBench(rs []BenchResult) {
 		ev.BenchUnits = append(ev.BenchUnits, r.Unit)
 		if !r.Gate() {
 			msg := fmt.Sprintf("bench %s: disgo p95 %v > ref p95 %v", r.Unit, r.DisgoP95, r.RefP95)
+			if r.RefP95 > 0 && r.DisgoP95 > 0 && bench.Passes(r.RefP95, r.DisgoP95) {
+				msg = fmt.Sprintf("bench %s: disgo p95 %v vs ref p95 %v is %.1fx, below the 10x target and the endpoint has no profile in bench/endpoints.yaml", r.Unit, r.DisgoP95, r.RefP95, bench.Speedup(r.RefP95, r.DisgoP95))
+			} else if r.RefP95 > 0 && r.DisgoP95 > 0 {
+				msg += " (2x floor missed)"
+			}
 			if r.Note != "" {
 				msg += " (" + r.Note + ")"
 			}

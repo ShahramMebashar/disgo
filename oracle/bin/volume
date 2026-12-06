@@ -10,10 +10,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
+vol_prefix=disgo_vol_
+verify_suffix=_verify
 verify=
 if [ "${1:-}" = "--verify" ]; then verify=1; shift; fi
 name="${1:?usage: oracle/bin/volume [--verify] <name> [--seed S] [--users U] [--topics T] [--posts P] [--raw-pool N]}"
 shift
+# The longest derived identifier is disgo_vol_<name>_verify (PostgreSQL caps identifiers at 63).
+max_name=$((63 - ${#vol_prefix} - ${#verify_suffix}))
+[ "${#name}" -le "$max_name" ] || { echo "volume: name too long (${#name} > $max_name characters)" >&2; exit 1; }
 [[ "$name" =~ ^[a-z0-9_]+$ ]] || { echo "volume: invalid name $name" >&2; exit 1; }
 [ "$name" != snapshot ] || { echo "volume: name snapshot is reserved" >&2; exit 1; }
 

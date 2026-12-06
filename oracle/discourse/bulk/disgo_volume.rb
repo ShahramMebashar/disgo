@@ -226,6 +226,8 @@ class BulkImport::DisgoVolume < BulkImport::Base
         reply_to_post_number: p[:reply_to],
         like_count: likes[:count][p[:id]] || 0,
         baked_version: Post::BAKED_VERSION,
+        # Post#omit_nofollow? for the author (consumed by process_post/pre_cook; not a column).
+        omit_nofollow: omit_nofollow?(trust_level_of(p[:user])),
       }
     end
 
@@ -261,9 +263,26 @@ class BulkImport::DisgoVolume < BulkImport::Base
   # the generated raws are already Discourse markdown, so keep them verbatim.
   def process_raw(raw) = raw
 
-  def pre_cook(raw)
-    @cooked[raw] ||= PrettyText.cook(raw)
+  # The base class cooks inside process_post, so the author's omit_nofollow is
+  # stashed for pre_cook (Post#markdown_options passes it to PrettyText.cook).
+  def process_post(post)
+    @omit_nofollow = post[:omit_nofollow] == true
+    super
   end
+
+  # Cooked once per (raw, omit_nofollow). Post#cook options that need records
+  # the importer lacks (onebox, hashtag/mention lookups) stay deferred: see
+  # docs/parity/M0b-followups.md.
+  def pre_cook(raw)
+    @cooked[[raw, @omit_nofollow]] ||= PrettyText.cook(raw, omit_nofollow: @omit_nofollow)
+  end
+
+  # Mirrors Post#add_nofollow?: TL3+ authors omit nofollow unless
+  # tl3_links_no_follow is set (the volume has no staff authors).
+  def omit_nofollow?(trust_level) = trust_level >= 3 && !SiteSetting.tl3_links_no_follow
+
+  # Matches the create_users block: trust_level 1 + (imported id % 3).
+  def trust_level_of(imported_user_id) = 1 + (imported_user_id % 3)
 
   private
 

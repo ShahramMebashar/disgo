@@ -127,3 +127,23 @@ func TestFragmentStillParsedAsFragment(t *testing.T) {
 		t.Fatalf("fragment body tag is ignored by the body-context parse: %+v", d)
 	}
 }
+
+func TestDocumentDetectionStrict(t *testing.T) { // N4
+	for in, want := range map[string]bool{
+		"<html-foo>x</html-foo>":                   false,
+		"<htmlx>":                                  false,
+		"<!doctypefoo>":                            false,
+		"<!-- c --><!doctype html><p>x</p>":        true,
+		"  <!-- c -->\n<html><body></body></html>": true,
+		"<html>":                   true,
+		"<html lang=en>":           true,
+		"<!DOCTYPE html>":          true,
+		"<p>x</p>":                 false,
+		"<!-- c --><p>x</p>":       false,
+		"<!-- unterminated <html>": false,
+	} {
+		if got := isDocument(in); got != want {
+			t.Errorf("isDocument(%q) = %v, want %v", in, got, want)
+		}
+	}
+}
