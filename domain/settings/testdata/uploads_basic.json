@@ -1,0 +1,72 @@
+{
+  "-6": {
+    "url": "/images/discourse-logo-sketch-small.png",
+    "width": 512,
+    "height": 512
+  },
+  "-5": {
+    "url": "/images/discourse-logo-sketch.png",
+    "width": 1858,
+    "height": 512
+  },
+  "-4": {
+    "url": "/images/default-apple-touch-icon.png",
+    "width": null,
+    "height": null
+  },
+  "-3": {
+    "url": "/images/default-favicon.ico",
+    "width": null,
+    "height": null
+  },
+  "-2": {
+    "url": "/images/d-logo-sketch-small.png",
+    "width": null,
+    "height": null
+  },
+  "-1": {
+    "url": "/images/d-logo-sketch.png",
+    "width": null,
+    "height": null
+  },
+  "1": {
+    "url": "/uploads/default/original/1X/55984b3217f6041cae0732f6a53b2df57bb4dcef.png",
+    "width": 288,
+    "height": 288
+  },
+  "2": {
+    "url": "/uploads/default/original/1X/288f8119fa0e836a3839f6a2145b77d688b25127.png",
+    "width": null,
+    "height": null
+  },
+  "3": {
+    "url": "/uploads/default/original/1X/9b5ee62c077f4537e940d3740f955fe8ba8a627c.png",
+    "width": null,
+    "height": null
+  },
+  "4": {
+    "url": "/uploads/default/original/1X/e8663356619473691fc33681e50bb171378cf581.png",
+    "width": null,
+    "height": null
+  },
+  "5": {
+    "url": "/uploads/default/original/1X/9c5b3f55a2171a4ceaf7b8b715a4328168efe5a6.png",
+    "width": null,
+    "height": null
+  },
+  "6": {
+    "url": "/uploads/default/original/1X/d8e239e08e14d6a5b7af4dcb83c06ac4102595fd.webp",
+    "width": null,
+    "height": null
+  },
+  "7": {
+    "url": "/uploads/default/original/1X/64686459ff89d486f85942fc8110ddd4bd5fc8be.webp",
+    "width": null,
+    "height": null
+  },
+  "8": {
+    "url": "/uploads/default/original/1X/fefde1dafd8c529f488f2e7671a631f59823fd89.png",
+    "width": 288,
+    "height": 288
+  }
+}

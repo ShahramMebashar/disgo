@@ -1,0 +1,187 @@
+[
+  {
+    "name": "admin_dashboard_reports_seeded",
+    "data_type": 5,
+    "value": "t"
+  },
+  {
+    "name": "admin_quick_start_topic_id",
+    "data_type": 3,
+    "value": "6"
+  },
+  {
+    "name": "api_key_last_used_epoch",
+    "data_type": 1,
+    "value": "2026-12-05 17:30:33 +0000"
+  },
+  {
+    "name": "boards_enabled",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "chat_enabled",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "checklist_enabled",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "default_composer_category",
+    "data_type": 16,
+    "value": "4"
+  },
+  {
+    "name": "default_navigation_menu_categories",
+    "data_type": 11,
+    "value": "2|3|4"
+  },
+  {
+    "name": "default_theme_id",
+    "data_type": 3,
+    "value": "-1"
+  },
+  {
+    "name": "details_enabled",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "directory_columns_seeded",
+    "data_type": 5,
+    "value": "t"
+  },
+  {
+    "name": "discourse_local_dates_enabled",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "discourse_narrative_bot_enabled",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "discourse_reactions_enabled",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "discourse_templates_enabled",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "enable_discourse_workflows",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "enable_markdown_footnotes",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "general_category_id",
+    "data_type": 3,
+    "value": "4"
+  },
+  {
+    "name": "global_notice",
+    "data_type": 1,
+    "value": ""
+  },
+  {
+    "name": "guidelines_topic_id",
+    "data_type": 3,
+    "value": "4"
+  },
+  {
+    "name": "has_login_hint",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "lazy_videos_enabled",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "meta_category_id",
+    "data_type": 3,
+    "value": "2"
+  },
+  {
+    "name": "needs_chat_seeded",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "poll_enabled",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "presence_enabled",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "sidebar_seeded",
+    "data_type": 5,
+    "value": "t"
+  },
+  {
+    "name": "solved_enabled",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "spoiler_enabled",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "staff_category_id",
+    "data_type": 3,
+    "value": "3"
+  },
+  {
+    "name": "title",
+    "data_type": 1,
+    "value": "Disgo Test Forum"
+  },
+  {
+    "name": "topic_voting_enabled",
+    "data_type": 5,
+    "value": "f"
+  },
+  {
+    "name": "uncategorized_category_id",
+    "data_type": 3,
+    "value": "1"
+  },
+  {
+    "name": "vapid_base_url",
+    "data_type": 1,
+    "value": "http://localhost"
+  },
+  {
+    "name": "vapid_public_key",
+    "data_type": 1,
+    "value": "BMMLc1iMD1waLZQC6NiQnJBLOqh_YS6heyMfTEMC7yWxTFolYXGPnBESdUiyNwQLkvWnplQk3AlE-xuAa2b7E3I="
+  },
+  {
+    "name": "vapid_public_key_bytes",
+    "data_type": 1,
+    "value": "4|195|11|115|88|140|15|92|26|45|148|2|232|216|144|156|144|75|58|168|127|97|46|161|123|35|31|76|67|2|239|37|177|76|90|37|97|113|143|156|17|18|117|72|178|55|4|11|146|245|167|166|84|36|220|9|68|251|27|128|107|102|251|19|114"
+  },
+  {
+    "name": "welcome_topic_id",
+    "data_type": 3,
+    "value": "5"
+  }
+]

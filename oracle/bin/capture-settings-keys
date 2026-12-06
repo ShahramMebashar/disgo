@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Capture the reference's site-settings preload on the basic fixture as goldens
+# for domain/settings: siteSettings key order and values,
+# themeSiteSettingOverrides, upcomingChanges, plus the site_settings rows and
+# referenced upload URLs that produced them.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+
+ref=http://localhost:9292
+out=domain/settings/testdata
+ua='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+psql() { (cd oracle && docker compose exec -T postgres psql -U postgres -d disgo_ref -v ON_ERROR_STOP=1 -AtX "$@"); }
+
+go run ./cmd/fixture reset -fixture basic -db disgo_ref
+curl -fsS --max-time 120 -X POST "$ref/disgo-oracle/reset" >/dev/null
+
+mkdir -p "$out"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+# A browser user agent: curl's default gets the crawler view, which has no preload.
+curl -fsS --max-time 60 -A "$ua" "$ref/" -o "$tmp/home.html"
+perl -0ne 'print $1 if m{<script[^>]*id="data-preloaded"[^>]*>(.*?)</script>}s' "$tmp/home.html" >"$tmp/preload.json"
+[ -s "$tmp/preload.json" ] || { echo "capture-settings-keys: no data-preloaded script" >&2; exit 1; }
+
+jq -r '.siteSettings | fromjson | keys_unsorted[]' "$tmp/preload.json" >"$out/site_settings_client_keys.txt"
+# Raw preload strings, byte for byte: Disgo must reproduce the encoding too.
+jq -j '.siteSettings' "$tmp/preload.json" >"$out/site_settings_client_basic.json"
+jq -j '.themeSiteSettingOverrides' "$tmp/preload.json" >"$out/theme_site_setting_overrides_basic.json"
+jq -j '.upcomingChanges' "$tmp/preload.json" >"$out/upcoming_changes_basic.json"
+
+# Secrets are dropped: they are not client settings and must not be committed.
+psql -c "SELECT json_agg(json_build_object('name', name, 'data_type', data_type, 'value', value) ORDER BY name)
+  FROM site_settings WHERE name !~ '(secret|private)'" | jq . >"$out/site_settings_rows_basic.json"
+psql -c "SELECT json_object_agg(id, json_build_object('url', url, 'width', width, 'height', height) ORDER BY id) FROM uploads" \
+  | jq . >"$out/uploads_basic.json"
+psql -c "SELECT coalesce(json_agg(json_build_object('upload_id', upload_id, 'width', width, 'height', height, 'url', url) ORDER BY id), '[]') FROM optimized_images" \
+  | jq . >"$out/optimized_images_basic.json"
+psql -c "SELECT coalesce(json_object_agg(name, group_ids ORDER BY name), '{}') FROM site_setting_groups" | jq . >"$out/site_setting_groups_basic.json"
+
+echo "capture-settings-keys: $(wc -l <"$out/site_settings_client_keys.txt" | tr -d ' ') keys -> $out"
