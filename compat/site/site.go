@@ -6,7 +6,7 @@ package site
 
 import (
 	"context"
-	"runtime/debug"
+	"net/url"
 	"strings"
 
 	"go.laravel.com/web"
@@ -18,6 +18,7 @@ import (
 	"app/domain/i18n"
 	"app/domain/rbjson"
 	"app/domain/settings"
+	"app/domain/user"
 	"app/services"
 	"app/store/categories"
 	storesettings "app/store/settings"
@@ -28,19 +29,6 @@ const (
 	contentTypeJSON = "application/json; charset=utf-8"
 	noStore         = "no-cache, no-store"
 )
-
-// gitVersion stands in for Discourse.git_version in cache keys: the VCS
-// revision Disgo was built from.
-var gitVersion = func() string {
-	if info, ok := debug.ReadBuildInfo(); ok {
-		for _, s := range info.Settings {
-			if s.Key == "vcs.revision" {
-				return s.Value
-			}
-		}
-	}
-	return "unknown"
-}()
 
 // request is the per-request state every action needs.
 type request struct {
@@ -78,6 +66,27 @@ func (q *request) notLoggedIn() *web.Response {
 	return q.respond(body, 403)
 }
 
+// wantsJSON is request.format.json? || request.xhr? || !request.get? from
+// redirect_to_login_if_required (application_controller.rb:940-945).
+func wantsJSON(r *web.Request) bool {
+	return strings.HasSuffix(r.URL.Path, ".json") || strings.Contains(r.Header.Get("Accept"), "application/json") ||
+		strings.EqualFold(r.Header.Get("X-Requested-With"), "XMLHttpRequest") || r.Method != "GET"
+}
+
+// redirectToLogin is ApplicationController#redirect_to_login's default
+// branch (application_controller.rb:882-905): remember the URL in the
+// destination_url cookie and redirect to /login. The auth_immediately
+// branches are not modelled.
+func redirectToLogin(r *web.Request) *web.Response {
+	base := strings.TrimSuffix(services.From(r.Context()).BaseURL, "/")
+	return web.Text("").WithStatus(302).
+		WithHeader("Location", base+"/login").
+		WithHeader("Content-Type", "text/html; charset=utf-8").
+		WithHeader("Cache-Control", noStore).
+		WithHeader("Discourse-No-Onebox", "1").
+		WithHeader("Set-Cookie", "destination_url="+url.QueryEscape(base+r.URL.RequestURI())+"; path=/; SameSite=Lax")
+}
+
 // Site ports SiteController#site (site_controller.rb:10-12). /site.json is
 // not exempt from redirect_to_login_if_required.
 func Site(r *web.Request) *web.Response {
@@ -86,7 +95,10 @@ func Site(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	if q.g.LoginRequired() {
-		return q.notLoggedIn()
+		if wantsJSON(r) {
+			return q.notLoggedIn()
+		}
+		return redirectToLogin(r)
 	}
 	js, err := JSONFor(q.ctx, q.s, q.g)
 	if err != nil {
@@ -98,7 +110,7 @@ func Site(r *web.Request) *web.Response {
 // JSONFor is Site.json_for(guardian) (site.rb:245-307) for an anonymous
 // guardian: the login_required hash, else the SiteSerializer JSON cached in
 // Redis and validated by the /site_json MessageBus seq and a version: the
-// build revision plus store.DataVersion, which stands in for the reference's
+// build revision (Services.Revision) plus store.DataVersion, which stands in for the reference's
 // model callbacks (Site.clear_anon_cache!, Site.clear_cache). The categories
 // cache is keyed by the same version.
 func JSONFor(ctx context.Context, s *settings.Settings, g *guardian.Guardian) (string, error) {
@@ -122,7 +134,7 @@ func JSONFor(ctx context.Context, s *settings.Settings, g *guardian.Guardian) (s
 	if err != nil {
 		return "", err
 	}
-	version := gitVersion + ":" + data
+	version := services.From(ctx).Revision + ":" + data
 	if js, ok, err := store.CachedSiteJSON(ctx, suffix, seq, version); err != nil || ok {
 		return js, err
 	}
@@ -137,8 +149,7 @@ func JSONFor(ctx context.Context, s *settings.Settings, g *guardian.Guardian) (s
 	return string(b), store.StoreSiteJSON(ctx, suffix, string(b), seq, version)
 }
 
-// loginRequiredHash is site.rb:246-270. With no user fields or auth
-// providers configured both lists are empty.
+// loginRequiredHash is site.rb:246-270.
 func loginRequiredHash(ctx context.Context, s *settings.Settings) (rbjson.Object, error) {
 	tos, err := policyURL(ctx, s, "tos_url", "tos_topic_id", "/tos")
 	if err != nil {
@@ -148,9 +159,13 @@ func loginRequiredHash(ctx context.Context, s *settings.Settings) (rbjson.Object
 	if err != nil {
 		return nil, err
 	}
+	fields, err := store.UserFields(ctx)
+	if err != nil {
+		return nil, err
+	}
 	o := rbjson.Object{{Key: "periods", Val: periods}, {Key: "filters", Val: filters},
-		{Key: "anonymous_list_filters", Val: anonymousListFilters}, {Key: "user_fields", Val: []any{}},
-		{Key: "auth_providers", Val: []any{}}, {Key: "full_name_required_for_signup", Val: fullNameRequired(s)},
+		{Key: "anonymous_list_filters", Val: anonymousListFilters}, {Key: "user_fields", Val: userFields(fields)},
+		{Key: "auth_providers", Val: authProviders(s)}, {Key: "full_name_required_for_signup", Val: fullNameRequired(s)},
 		{Key: "full_name_visible_in_signup", Val: fullNameVisible(s)}}
 	return append(o, rbjson.Member{Key: "tos_url", Val: nilIfEmpty(tos)},
 		rbjson.Member{Key: "privacy_policy_url", Val: nilIfEmpty(privacy)},
@@ -184,6 +199,7 @@ func loadSite(ctx context.Context, s *settings.Settings, g *guardian.Guardian, v
 		func() error { return loadDefaultSchemes(ctx, s, &d) },
 		func() (err error) { d.sidebar, err = store.PublicSidebarSections(ctx); return },
 		func() (err error) { d.userFields, err = store.UserFields(ctx); return },
+		func() error { return loadSystemAvatar(ctx, s, &d) },
 		func() (err error) { d.linkIDs, err = store.TopicFeaturedLinkAllowedCategoryIDs(ctx); return },
 		func() (err error) { d.tosURL, err = policyURL(ctx, s, "tos_url", "tos_topic_id", "/tos"); return },
 		func() (err error) {
@@ -197,6 +213,29 @@ func loadSite(ctx context.Context, s *settings.Settings, g *guardian.Guardian, v
 		}
 	}
 	return d, nil
+}
+
+func loadSystemAvatar(ctx context.Context, s *settings.Settings, d *siteData) error {
+	if !s.Bool("show_user_menu_avatars") {
+		return nil
+	}
+	system, err := store.SystemUser(ctx)
+	if err != nil {
+		return err
+	}
+	d.systemAvatar = user.AvatarTemplate(user.Context{Settings: s, Hostname: hostname(ctx, s)}, system)
+	return nil
+}
+
+// hostname is Discourse.current_hostname: force_hostname, else the base URL's host.
+func hostname(ctx context.Context, s *settings.Settings) string {
+	if h := strings.TrimSpace(s.String("force_hostname")); h != "" {
+		return h
+	}
+	if u, err := url.Parse(services.From(ctx).BaseURL); err == nil {
+		return u.Hostname()
+	}
+	return ""
 }
 
 func loadDefaultSchemes(ctx context.Context, s *settings.Settings, d *siteData) error {

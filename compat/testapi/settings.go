@@ -1,5 +1,7 @@
 //go:build disgotest
 
+// Derived from Discourse lib/site_settings/type_supervisor.rb and lib/site_settings/db_provider.rb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-06.
+
 package testapi
 
 import (

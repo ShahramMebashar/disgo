@@ -8,7 +8,8 @@ WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 go build -trimpath -o /out/disgo .
+ARG DISGO_COMMIT
+RUN test -n "$DISGO_COMMIT" && CGO_ENABLED=0 go build -trimpath -ldflags "-X app/buildinfo.Commit=$DISGO_COMMIT" -o /out/disgo .
 
 FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 # The bench refuses an image whose revision differs from the commit it records.

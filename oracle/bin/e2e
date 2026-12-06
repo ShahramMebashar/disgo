@@ -17,7 +17,7 @@ has_db disgo_snapshot || oracle/bin/snapshot
 has_db disgo_fx_basic || oracle/bin/fixture basic
 
 work="$(mktemp -d)"
-go build -tags disgotest -o "$work/disgo" .
+go build -tags disgotest -ldflags "-X app/buildinfo.Commit=$(git describe --always --dirty)" -o "$work/disgo" .
 go build -o "$work/fixture" ./cmd/fixture
 export DISGO_FIXTURE_BIN="$work/fixture"
 

@@ -6,6 +6,7 @@ import (
 	laravel "go.laravel.com"
 	"go.laravel.com/config"
 
+	"app/buildinfo"
 	"app/domain/i18n"
 	"app/resources"
 )
@@ -17,6 +18,8 @@ type Services struct {
 	BaseURL string
 	// SMTPAddress is GlobalSetting.smtp_address (DISCOURSE_SMTP_ADDRESS).
 	SMTPAddress string
+	// Revision identifies the build (Discourse.git_version): buildinfo.Revision.
+	Revision string
 }
 
 // New builds Services from the environment.
@@ -24,7 +27,15 @@ func New(env *config.Env, app *laravel.App) Services {
 	if err := loadServerStrings(); err != nil {
 		panic("disgo: cannot start: loading the vendored server strings (resources/locales): " + err.Error())
 	}
+	revision := buildinfo.Revision()
+	if revision == "" {
+		if env.String("APP_ENV", "production") == "production" {
+			panic("disgo: cannot start: no build revision; build with -ldflags \"-X app/buildinfo.Commit=$(git describe --always --dirty)\" or from a git checkout")
+		}
+		revision = "dev"
+	}
 	return Services{
+		Revision:    revision,
 		ClusterName: env.String("DISGO_CLUSTER_NAME", ""),
 		BaseURL:     env.String("DISGO_BASE_URL", "http://localhost"),
 		SMTPAddress: env.String("DISCOURSE_SMTP_ADDRESS", ""),
