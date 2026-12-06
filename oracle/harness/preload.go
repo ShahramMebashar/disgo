@@ -43,18 +43,8 @@ func splitPreload(doc []byte) (rest []byte, p preload, found bool, err error) {
 		n := len(z.Raw())
 		switch {
 		case start < 0 && tt == html.StartTagToken:
-			name, hasAttr := z.TagName()
-			if string(name) != "script" || !hasAttr {
-				break
-			}
-			attrs := map[string]string{}
-			for more := true; more; {
-				var k, v []byte
-				k, v, more = z.TagAttr()
-				attrs[string(k)] = string(v)
-			}
-			if attrs["id"] == preloadID {
-				start, payload = off, attrs[preloadID]
+			if ok, attr := isPreloadScript(z); ok {
+				start, payload = off, attr
 			}
 		case start >= 0 && tt == html.TextToken:
 			if payload == "" {
@@ -68,6 +58,22 @@ func splitPreload(doc []byte) (rest []byte, p preload, found bool, err error) {
 		}
 		off += n
 	}
+}
+
+// isPreloadScript reports whether the current start tag is the preload
+// script, with its data-preloaded attribute (empty in the current layout).
+func isPreloadScript(z *html.Tokenizer) (bool, string) {
+	name, hasAttr := z.TagName()
+	if string(name) != "script" || !hasAttr {
+		return false, ""
+	}
+	attrs := map[string]string{}
+	for more := true; more; {
+		var k, v []byte
+		k, v, more = z.TagAttr()
+		attrs[string(k)] = string(v)
+	}
+	return attrs["id"] == preloadID, attrs[preloadID]
 }
 
 func decodePreload(s string) (preload, error) {
