@@ -17,6 +17,7 @@
 - id: M1
   title: Anonymous read-only forum
   state: open
+  plan: docs/superpowers/plans/2026-12-06-m1-anonymous-read-only.md
   tag: v0.3
 - id: M2
   title: Accounts and sessions

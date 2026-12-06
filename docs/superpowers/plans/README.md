@@ -4,7 +4,7 @@
 |---|---|---|
 | M0a | [2026-12-05-m0a-skeleton-oracle.md](2026-12-05-m0a-skeleton-oracle.md) | gated |
 | M0b | [2026-12-05-m0b-data-browser-runtime.md](2026-12-05-m0b-data-browser-runtime.md) | gated |
-| M1 |  | open |
+| M1 | [2026-12-06-m1-anonymous-read-only.md](2026-12-06-m1-anonymous-read-only.md) | open |
 | M2 |  | future |
 | M3 |  | future |
 | M4 |  | future |
