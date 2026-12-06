@@ -47,22 +47,24 @@ type Principal interface {
 	InAnyGroups(groupIDs []int) bool
 }
 
-// TopicFacts is what topic visibility reads from a topics row.
+// TopicFacts is what topic visibility reads from a topics row. A nil
+// Category (no or unknown category) denies, as can_see_category?(nil) does.
 type TopicFacts struct {
 	ID             int64
 	UserID         int64
-	Category       category.Category
+	Category       *category.Category
 	Visible        bool
 	Deleted        bool
 	PrivateMessage bool
 	SharedDraft    bool
 }
 
-// PostFacts is what post visibility reads from a posts row and its topic.
+// PostFacts is what post visibility reads from a posts row and its topic
+// (including a deleted topic). A nil Topic denies (post_guardian.rb:577).
 type PostFacts struct {
 	ID       int64
 	UserID   int64
-	Topic    TopicFacts
+	Topic    *TopicFacts
 	PostType int
 	Deleted  bool
 	Hidden   bool
@@ -72,6 +74,7 @@ type PostFacts struct {
 type UserFacts struct {
 	ID          int64
 	Staff       bool
+	Staged      bool
 	TrustLevel  int
 	PostCount   int // user_stats.post_count; 0 without a user_stats row
 	HideProfile bool
@@ -171,7 +174,10 @@ func (g *Guardian) CanSeeTopic(t TopicFacts) bool {
 	if t.SharedDraft && !g.CanSeeSharedDraft() {
 		return false
 	}
-	return g.CanSeeCategory(t.Category)
+	if t.Category == nil {
+		return false
+	}
+	return g.CanSeeCategory(*t.Category)
 }
 
 // CanDiscoverTopic is topic_guardian.rb:280-283: unlisted topics are
@@ -197,7 +203,7 @@ func (g *Guardian) CanSeePost(p PostFacts) bool {
 	if g.user.Admin() {
 		return true
 	}
-	if !g.CanSeeTopic(p.Topic) || !slices.Contains(g.visiblePostTypes(), p.PostType) {
+	if p.Topic == nil || !g.CanSeeTopic(*p.Topic) || !slices.Contains(g.visiblePostTypes(), p.PostType) {
 		return false
 	}
 	if g.user.Moderator() {
@@ -255,8 +261,9 @@ func (g *Guardian) newUserProfileVisible(u UserFacts, hidden bool) (visible, dec
 	return false, false
 }
 
-// hasTrustLevel is User#has_trust_level?: staff count as every level.
-func hasTrustLevel(u UserFacts, level int) bool { return u.Staff || u.TrustLevel >= level }
+// hasTrustLevel is User#has_trust_level? (user.rb:1432-1436): staff and
+// staged users count as every level.
+func hasTrustLevel(u UserFacts, level int) bool { return u.Staff || u.Staged || u.TrustLevel >= level }
 
 // CanSeeUserActions is user_guardian.rb:312-316 with no private action types requested.
 func (g *Guardian) CanSeeUserActions(UserFacts) bool {

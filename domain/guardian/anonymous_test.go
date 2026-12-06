@@ -35,22 +35,22 @@ func TestAnonCannotSeeReadRestrictedCategory(t *testing.T) {
 
 func TestAnonCanSeeUnlistedTopicByDirectLinkButNotInLists(t *testing.T) {
 	g := anon(t, nil)
-	unlisted := guardian.TopicFacts{ID: 1, Category: public, Visible: false}
+	unlisted := guardian.TopicFacts{ID: 1, Category: &public, Visible: false}
 	if !g.CanSeeTopic(unlisted) {
 		t.Error("an unlisted topic is readable by direct link")
 	}
 	if g.CanDiscoverTopic(unlisted) {
 		t.Error("an unlisted topic must not be listed for anon")
 	}
-	listed := guardian.TopicFacts{ID: 2, Category: public, Visible: true}
+	listed := guardian.TopicFacts{ID: 2, Category: &public, Visible: true}
 	if !g.CanSeeTopic(listed) || !g.CanDiscoverTopic(listed) {
 		t.Error("a visible public topic is readable and listable")
 	}
 	for name, tf := range map[string]guardian.TopicFacts{
-		"deleted":         {ID: 3, Category: public, Visible: true, Deleted: true},
+		"deleted":         {ID: 3, Category: &public, Visible: true, Deleted: true},
 		"private message": {ID: 4, Visible: true, PrivateMessage: true},
-		"shared draft":    {ID: 5, Category: public, Visible: true, SharedDraft: true},
-		"restricted":      {ID: 6, Category: restricted, Visible: true},
+		"shared draft":    {ID: 5, Category: &public, Visible: true, SharedDraft: true},
+		"restricted":      {ID: 6, Category: &restricted, Visible: true},
 	} {
 		if g.CanSeeTopic(tf) {
 			t.Errorf("anon must not see a %s topic", name)
@@ -60,12 +60,12 @@ func TestAnonCanSeeUnlistedTopicByDirectLinkButNotInLists(t *testing.T) {
 
 func TestAnonCannotSeeWhisperDeletedOrHiddenPost(t *testing.T) {
 	g := anon(t, nil)
-	topic := guardian.TopicFacts{ID: 1, Category: public, Visible: true}
+	topic := guardian.TopicFacts{ID: 1, Category: &public, Visible: true}
 	for name, p := range map[string]guardian.PostFacts{
-		"whisper": {Topic: topic, PostType: guardian.PostTypeWhisper},
-		"deleted": {Topic: topic, PostType: guardian.PostTypeRegular, Deleted: true},
-		"hidden":  {Topic: topic, PostType: guardian.PostTypeRegular, Hidden: true},
-		"in a restricted topic": {Topic: guardian.TopicFacts{ID: 2, Category: restricted, Visible: true},
+		"whisper": {Topic: &topic, PostType: guardian.PostTypeWhisper},
+		"deleted": {Topic: &topic, PostType: guardian.PostTypeRegular, Deleted: true},
+		"hidden":  {Topic: &topic, PostType: guardian.PostTypeRegular, Hidden: true},
+		"in a restricted topic": {Topic: &guardian.TopicFacts{ID: 2, Category: &restricted, Visible: true},
 			PostType: guardian.PostTypeRegular},
 	} {
 		if g.CanSeePost(p) {
@@ -73,12 +73,12 @@ func TestAnonCannotSeeWhisperDeletedOrHiddenPost(t *testing.T) {
 		}
 	}
 	for _, pt := range []int{guardian.PostTypeRegular, guardian.PostTypeModeratorAction, guardian.PostTypeSmallAction} {
-		if !g.CanSeePost(guardian.PostFacts{Topic: topic, PostType: pt}) {
+		if !g.CanSeePost(guardian.PostFacts{Topic: &topic, PostType: pt}) {
 			t.Errorf("anon must see a post of type %d", pt)
 		}
 	}
 	granular := anon(t, settings.MapValues{"granular_anonymous_and_logged_in_groups_permissions": "t", "hidden_post_visible_groups": "4"})
-	if !granular.CanSeePost(guardian.PostFacts{Topic: topic, PostType: guardian.PostTypeRegular, Hidden: true}) {
+	if !granular.CanSeePost(guardian.PostFacts{Topic: &topic, PostType: guardian.PostTypeRegular, Hidden: true}) {
 		t.Error("granular permissions with anonymous_users in hidden_post_visible_groups show hidden posts")
 	}
 }
@@ -125,5 +125,25 @@ func TestAnonSiteWideRules(t *testing.T) {
 	g = anon(t, settings.MapValues{"allow_anonymous_search": "f", "login_required": "t", "hide_user_activity_tab": "t"})
 	if g.CanSearch() || !g.LoginRequired() || g.CanSeeUserActions(guardian.UserFacts{ID: 1}) {
 		t.Error("allow_anonymous_search, login_required and hide_user_activity_tab apply")
+	}
+}
+
+// Missing facts deny: a topic without a category (can_see_category?(nil),
+// category_guardian.rb:38) and a post without a topic (post_guardian.rb:577).
+func TestAnonMissingFactsDeny(t *testing.T) {
+	g := anon(t, nil)
+	if g.CanSeeTopic(guardian.TopicFacts{ID: 1, Visible: true}) || g.CanDiscoverTopic(guardian.TopicFacts{ID: 1, Visible: true}) {
+		t.Error("a topic without a category is invisible")
+	}
+	if g.CanSeePost(guardian.PostFacts{ID: 1, PostType: guardian.PostTypeRegular}) {
+		t.Error("a post without a topic is invisible")
+	}
+}
+
+// Staged users count as every trust level (User#has_trust_level?, user.rb:1435).
+func TestStagedUserCountsAsTrusted(t *testing.T) {
+	g := anon(t, nil)
+	if !g.CanSeeProfile(guardian.UserFacts{ID: 9, Staged: true}) {
+		t.Error("a staged user without posts passes the new-user profile rule")
 	}
 }
