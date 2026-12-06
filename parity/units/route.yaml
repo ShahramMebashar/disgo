@@ -1215,7 +1215,7 @@
   source:
     path: app/controllers/finish_installation_controller.rb
     sha256: f6186246a750738a988ac8e46a0345dd372c1cd78f6170e09b9255d35c3d0ae5
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /*path
   kind: route
@@ -1282,21 +1282,21 @@
   source:
     path: app/controllers/exceptions_controller.rb
     sha256: 88fa3f8c61ed7992fc27c9daf0688338a0d9c6c2b4c11609784fd523d0b17b4c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /404-body
   kind: route
   source:
     path: app/controllers/exceptions_controller.rb
     sha256: 88fa3f8c61ed7992fc27c9daf0688338a0d9c6c2b4c11609784fd523d0b17b4c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /about
   kind: route
   source:
     path: app/controllers/about_controller.rb
     sha256: 6c3d40412d2cc6413b61adb5894d5b493f03f0d70c7ebdae056c16b28d6a5f2d
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /about/live_post_counts
   kind: route
@@ -4458,14 +4458,14 @@
   source:
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /c/*category_slug_path_with_id.:format
   kind: route
   source:
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /c/*category_slug_path_with_id.rss
   kind: route
@@ -4500,7 +4500,7 @@
   source:
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /c/*category_slug_path_with_id/l/new
   kind: route
@@ -4528,31 +4528,31 @@
   source:
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /c/*category_slug_path_with_id/l/top/all
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /c/*category_slug_path_with_id/l/top/daily
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /c/*category_slug_path_with_id/l/top/monthly
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /c/*category_slug_path_with_id/l/top/quarterly
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /c/*category_slug_path_with_id/l/top/weekly
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /c/*category_slug_path_with_id/l/top/yearly
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /c/*category_slug_path_with_id/l/unread
   kind: route
@@ -4744,14 +4744,14 @@
   source:
     path: app/controllers/categories_controller.rb
     sha256: ada63a2986ef65224fa53f4bb5ada428d07f0aa9fb116c87522fdf88dc64b293
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /categories.:format
   kind: route
   source:
     path: app/controllers/categories_controller.rb
     sha256: ada63a2986ef65224fa53f4bb5ada428d07f0aa9fb116c87522fdf88dc64b293
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /categories/:parent_category_id
   kind: route
@@ -5606,7 +5606,7 @@
   source:
     path: app/controllers/extra_locales_controller.rb
     sha256: 34b10d21803560910db2f110d4a15737244bb6619f91f7d448cf0dd138ace4eb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /faq
   kind: route
@@ -5620,7 +5620,7 @@
   source:
     path: app/controllers/static_controller.rb
     sha256: 9482e7e3e792a9a85371c120dcc38398a0a42bc70a38cb67c279ca90a17d44cb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /feed
   kind: route
@@ -6205,7 +6205,7 @@
   source:
     path: app/controllers/highlight_js_controller.rb
     sha256: ee9534cb34207ccb09b6f9da74cc78f119586b300c8552e1974e321f295e2988
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /hot
   kind: route
@@ -6254,14 +6254,14 @@
   source:
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /latest.:format
   kind: route
   source:
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /latest.rss
   kind: route
@@ -6296,7 +6296,7 @@
   source:
     path: app/controllers/user_avatars_controller.rb
     sha256: f836a6d120d610383957e00cd4a64d177024cf5402a9bf418fb169eac2c343b5
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /live/agents
   kind: route
@@ -6429,7 +6429,7 @@
   source:
     path: app/controllers/metadata_controller.rb
     sha256: 6de33a33d5972d3b1cf38280223a265310219c75f17f038385ee90fe888017bf
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /mcp
   kind: route
@@ -6440,7 +6440,7 @@
   status: todo
 - id: route:GET /message-bus/poll
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /my/*path
   kind: route
@@ -6489,7 +6489,7 @@
   source:
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /new-category
   kind: route
@@ -6538,7 +6538,7 @@
   source:
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /news.:format
   kind: route
@@ -6587,7 +6587,7 @@
   source:
     path: app/controllers/metadata_controller.rb
     sha256: 6de33a33d5972d3b1cf38280223a265310219c75f17f038385ee90fe888017bf
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /p/:post_id(/:user_id)
   kind: route
@@ -6970,7 +6970,7 @@
   source:
     path: app/controllers/robots_txt_controller.rb
     sha256: 766eb1098f21684b95469c6d6946d1d4c281a33c3601c2ed29be333fbfddde2c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /rss
   kind: route
@@ -7142,7 +7142,7 @@
   source:
     path: app/controllers/static_controller.rb
     sha256: 9482e7e3e792a9a85371c120dcc38398a0a42bc70a38cb67c279ca90a17d44cb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /session/2fa
   kind: route
@@ -7156,7 +7156,7 @@
   source:
     path: app/controllers/session_controller.rb
     sha256: 60b9754001862cc58e603e3cf67bf5ad596bb63171adb29106772aeb3a62e68a
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /session/current
   kind: route
@@ -7261,7 +7261,7 @@
   source:
     path: app/controllers/site_controller.rb
     sha256: ff7ddacd5d5a25be1f9941e1163498429cc309f0ede02e7c8fb641d9b07d8b3c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /site/banner
   kind: route
@@ -7275,7 +7275,7 @@
   source:
     path: app/controllers/site_controller.rb
     sha256: ff7ddacd5d5a25be1f9941e1163498429cc309f0ede02e7c8fb641d9b07d8b3c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /site/custom_html
   kind: route
@@ -7367,7 +7367,7 @@
   source:
     path: app/controllers/stylesheets_controller.rb
     sha256: 45fd8571c063987cb184428a7ff3d77e7564a5e6188e0869debff59544f3ba25
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /svg-sprite/:hostname/icon(/:color)/:name.svg
   kind: route
@@ -7381,7 +7381,7 @@
   source:
     path: app/controllers/svg_sprite_controller.rb
     sha256: fc47058949a542f3a5b41c972c1771aef27bb0142171b4f6082bf5256ea23d3e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /svg-sprite/picker-search
   kind: route
@@ -7402,21 +7402,21 @@
   source:
     path: app/controllers/topics_controller.rb
     sha256: ca304d901fe2631e4682150ccec8a9f39c664491646eaf75f289ae4a305460a7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /t/:slug/:topic_id
   kind: route
   source:
     path: app/controllers/topics_controller.rb
     sha256: ca304d901fe2631e4682150ccec8a9f39c664491646eaf75f289ae4a305460a7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /t/:slug/:topic_id.:format
   kind: route
   source:
     path: app/controllers/topics_controller.rb
     sha256: ca304d901fe2631e4682150ccec8a9f39c664491646eaf75f289ae4a305460a7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /t/:slug/:topic_id.rss
   kind: route
@@ -7430,14 +7430,14 @@
   source:
     path: app/controllers/topics_controller.rb
     sha256: ca304d901fe2631e4682150ccec8a9f39c664491646eaf75f289ae4a305460a7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /t/:slug/:topic_id/:post_number.:format
   kind: route
   source:
     path: app/controllers/topics_controller.rb
     sha256: ca304d901fe2631e4682150ccec8a9f39c664491646eaf75f289ae4a305460a7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /t/:slug/:topic_id/last
   kind: route
@@ -7479,28 +7479,28 @@
   source:
     path: app/controllers/topics_controller.rb
     sha256: ca304d901fe2631e4682150ccec8a9f39c664491646eaf75f289ae4a305460a7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /t/:topic_id.:format
   kind: route
   source:
     path: app/controllers/topics_controller.rb
     sha256: ca304d901fe2631e4682150ccec8a9f39c664491646eaf75f289ae4a305460a7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /t/:topic_id/:post_number
   kind: route
   source:
     path: app/controllers/topics_controller.rb
     sha256: ca304d901fe2631e4682150ccec8a9f39c664491646eaf75f289ae4a305460a7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /t/:topic_id/:post_number.:format
   kind: route
   source:
     path: app/controllers/topics_controller.rb
     sha256: ca304d901fe2631e4682150ccec8a9f39c664491646eaf75f289ae4a305460a7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /t/:topic_id/excerpts
   kind: route
@@ -7521,14 +7521,14 @@
   source:
     path: app/controllers/topics_controller.rb
     sha256: ca304d901fe2631e4682150ccec8a9f39c664491646eaf75f289ae4a305460a7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /t/:topic_id/posts
   kind: route
   source:
     path: app/controllers/topics_controller.rb
     sha256: ca304d901fe2631e4682150ccec8a9f39c664491646eaf75f289ae4a305460a7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /t/:topic_id/summary
   kind: route
@@ -8442,7 +8442,7 @@
   source:
     path: app/controllers/theme_javascripts_controller.rb
     sha256: 0cf7ee05b3cb7949cab4439f3870269de8cdccc46544821f6d097a6ce7f00e41
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /theme-javascripts/tests/:theme_id-:digest.js
   kind: route
@@ -8467,14 +8467,14 @@
   source:
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /top.:format
   kind: route
   source:
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /top.rss
   kind: route
@@ -8485,11 +8485,11 @@
   status: todo
 - id: route:GET /top/all
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /top/all.json
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /top/all.rss
   kind: route
@@ -8497,11 +8497,11 @@
   status: todo
 - id: route:GET /top/daily
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /top/daily.json
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /top/daily.rss
   kind: route
@@ -8509,11 +8509,11 @@
   status: todo
 - id: route:GET /top/monthly
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /top/monthly.json
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /top/monthly.rss
   kind: route
@@ -8521,11 +8521,11 @@
   status: todo
 - id: route:GET /top/quarterly
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /top/quarterly.json
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /top/quarterly.rss
   kind: route
@@ -8533,11 +8533,11 @@
   status: todo
 - id: route:GET /top/weekly
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /top/weekly.json
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /top/weekly.rss
   kind: route
@@ -8545,11 +8545,11 @@
   status: todo
 - id: route:GET /top/yearly
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /top/yearly.json
   kind: route
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /top/yearly.rss
   kind: route
@@ -8714,21 +8714,21 @@
   source:
     path: app/controllers/users_controller.rb
     sha256: 6678974ae3cf62f766f7d68415f7162d51f247b3c6aabea7f44820cfcdd6352d
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /u/:username.json
   kind: route
   source:
     path: app/controllers/users_controller.rb
     sha256: 6678974ae3cf62f766f7d68415f7162d51f247b3c6aabea7f44820cfcdd6352d
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /u/:username/activity
   kind: route
   source:
     path: app/controllers/users_controller.rb
     sha256: 6678974ae3cf62f766f7d68415f7162d51f247b3c6aabea7f44820cfcdd6352d
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /u/:username/activity.json
   kind: route
@@ -8749,7 +8749,7 @@
   source:
     path: app/controllers/users_controller.rb
     sha256: 6678974ae3cf62f766f7d68415f7162d51f247b3c6aabea7f44820cfcdd6352d
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /u/:username/activity/topics.rss
   kind: route
@@ -8798,7 +8798,7 @@
   source:
     path: app/controllers/users_controller.rb
     sha256: 6678974ae3cf62f766f7d68415f7162d51f247b3c6aabea7f44820cfcdd6352d
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /u/:username/deleted-posts
   kind: route
@@ -9078,7 +9078,7 @@
   source:
     path: app/controllers/users_controller.rb
     sha256: 6678974ae3cf62f766f7d68415f7162d51f247b3c6aabea7f44820cfcdd6352d
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /u/:username/topic-tracking-state
   kind: route
@@ -9365,7 +9365,7 @@
   source:
     path: app/controllers/user_actions_controller.rb
     sha256: 1a49721534fb10058ff861b6084a566cc7575145306b92718c08398b0154bd42
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /user_actions/:id
   kind: route
@@ -9379,7 +9379,7 @@
   source:
     path: app/controllers/user_avatars_controller.rb
     sha256: f836a6d120d610383957e00cd4a64d177024cf5402a9bf418fb169eac2c343b5
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: route:GET /user_badges
   kind: route

@@ -71,16 +71,18 @@ func Assign(us []Unit, ms []Milestone) []Unit {
 }
 
 func matchMilestone(u Unit, ms []Milestone) string {
-	rest := strings.TrimPrefix(u.ID, string(u.Kind)+":")
 	for _, m := range ms {
 		for _, r := range m.Rules {
-			if r.Kind != u.Kind {
-				continue
-			}
-			if ok, err := path.Match(r.Match, rest); err == nil && ok {
+			if r.Kind == u.Kind && ruleMatches(r, u) {
 				return m.ID
 			}
 		}
 	}
 	return ""
+}
+
+// ruleMatches applies the rule glob to the unit id after "<kind>:".
+func ruleMatches(r Rule, u Unit) bool {
+	ok, err := path.Match(r.Match, strings.TrimPrefix(u.ID, string(u.Kind)+":"))
+	return err == nil && ok
 }

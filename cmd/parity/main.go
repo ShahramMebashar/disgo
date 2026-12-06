@@ -13,7 +13,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-const usage = "usage: parity inventory|report|check|gate [flags]"
+const usage = "usage: parity inventory|report|check|gate|client-settings [flags]"
 
 func main() {
 	if len(os.Args) < 2 {
@@ -30,6 +30,8 @@ func main() {
 		err = check(os.Args[2:])
 	case "gate":
 		err = gate(os.Args[2:])
+	case "client-settings":
+		err = clientSettings(os.Args[2:])
 	default:
 		fmt.Fprintln(os.Stderr, usage)
 		os.Exit(2)
@@ -48,6 +50,27 @@ func inventory(args []string) error {
 	ms := fs.String("milestones", "parity/milestones.yaml", "milestones file")
 	_ = fs.Parse(args) // ExitOnError
 	return parity.RunInventory(*ref, *routes, *units, *ms)
+}
+
+// clientSettings prints the M1 site_setting rules: one per core setting flagged
+// `client: true`. Paste the output over M1's site_setting rules in
+// parity/milestones.yaml; parity tests fail while they are out of date.
+func clientSettings(args []string) error {
+	fs := flag.NewFlagSet("client-settings", flag.ExitOnError)
+	ref := fs.String("ref", "_reference/discourse", "Discourse reference tree")
+	_ = fs.Parse(args) // ExitOnError
+	yml, err := os.ReadFile(filepath.Join(*ref, "config", "site_settings.yml"))
+	if err != nil {
+		return err
+	}
+	names, err := parity.ClientSettings(yml)
+	if err != nil {
+		return err
+	}
+	for _, n := range names {
+		fmt.Printf("    - {kind: site_setting, match: %s}\n", n)
+	}
+	return nil
 }
 
 type state struct {

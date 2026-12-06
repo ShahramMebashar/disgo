@@ -10,28 +10,28 @@
   source:
     path: config/site_settings.yml
     sha256: 592bca47c3d1664956c10c07ff664eeb1f79976794b18489c404b6b084416775
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:about_page_extra_groups_initial_members
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: ace67959aa2d08790ce0f0d55a47b1fc121a210354a1f152807ad414c260bc47
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:about_page_extra_groups_order
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: a593b50db6b3aede0655b6c995943568ec789f3709533efea9f35a3f32ed74d4
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:about_page_extra_groups_show_description
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 3d161c8a17b644e5ea1a8c0bc3979f2fbcf72cbf85e221c1c354ae2651963a7b
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:about_page_hidden_groups
   kind: site_setting
@@ -59,7 +59,7 @@
   source:
     path: config/site_settings.yml
     sha256: d03473ddab71ae7d01458f7f8fb5bc45aac6fef30167a107e99e7e23e78e0337
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:admin_dashboard_reports_seeded
   kind: site_setting
@@ -73,7 +73,7 @@
   source:
     path: config/site_settings.yml
     sha256: 12ff1b19188fd1c6658b9716de9f319f69da439abe0f3327da9e4775dc6c1961
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:adobe_analytics_tags_url
   kind: site_setting
@@ -87,14 +87,14 @@
   source:
     path: config/site_settings.yml
     sha256: 8c21100d2158402a9084c302afc1d1af25131daeb584933e59285ccdc9cf6b53
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:alert_admins_if_errors_per_minute
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 8c21100d2158402a9084c302afc1d1af25131daeb584933e59285ccdc9cf6b53
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allow_all_attachments_for_group_messages
   kind: site_setting
@@ -108,14 +108,14 @@
   source:
     path: config/site_settings.yml
     sha256: 76b05ca35ab91477d2da1d3d3b1c0dc8667bb7809dccadaf3925cd7c04358003
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allow_anonymous_mode
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: fe58f4bc1039b7663b2bb901356621e30dfa08305b6441f00a4884784f714563
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allow_anonymous_search
   kind: site_setting
@@ -129,7 +129,7 @@
   source:
     path: config/site_settings.yml
     sha256: eb23bf34498a41492c98a8a9ad26658521b557c3d342663a8b727fc98280218f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allow_changing_staged_user_tracking
   kind: site_setting
@@ -157,7 +157,7 @@
   source:
     path: config/site_settings.yml
     sha256: fd175fcafb411234e502804c270ee9b1e5edd4b0e328bf1d5b2a61aacc171084
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allow_embedding_site_in_an_iframe
   kind: site_setting
@@ -171,7 +171,7 @@
   source:
     path: config/site_settings.yml
     sha256: eb23bf34498a41492c98a8a9ad26658521b557c3d342663a8b727fc98280218f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allow_flagging_staff
   kind: site_setting
@@ -199,28 +199,28 @@
   source:
     path: config/site_settings.yml
     sha256: 86ed09112a88a97ebee852af3a4ca1ba86f6abb1c318faad974efba16d648341
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allow_new_registrations
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 516e84327ed14520d9131d51a3a4b5d95924400e1c9090857d701c7656711296
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allow_passkeys_for_2fa
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 516e84327ed14520d9131d51a3a4b5d95924400e1c9090857d701c7656711296
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allow_profile_backgrounds
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: bc230d456e38ddae8c83cca404be5f4adef20709dcf6cda001efbd0442484544
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allow_restore
   kind: site_setting
@@ -234,14 +234,14 @@
   source:
     path: config/site_settings.yml
     sha256: b150c37c3cba89c7634b6f3896fa132481132a94560d2617ced685557af1a043
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allow_uncategorized_topics
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 12e70051a0daaf9a66445f93e8f01c5c5e427f3ff2fbb821c30adf04bc2041be
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allow_uppercase_posts
   kind: site_setting
@@ -269,14 +269,14 @@
   source:
     path: config/site_settings.yml
     sha256: e0c0f8be9ae91062506a599ed538841baee28b58b6cbe99e5e1704f629696231
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allow_users_to_hide_profile
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: eb23bf34498a41492c98a8a9ad26658521b557c3d342663a8b727fc98280218f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allowed_crawler_user_agents
   kind: site_setting
@@ -311,14 +311,14 @@
   source:
     path: config/site_settings.yml
     sha256: d4baee899612d348e4ed22a42d66954f0987986bb6eb2a836167a14231e0d4ff
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allowed_iframes
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 0e99ff959c9f578c161bfa1cfc432dd3299461d9b2cafd3272bfab8fff82e491
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allowed_inline_onebox_domains
   kind: site_setting
@@ -381,7 +381,7 @@
   source:
     path: config/site_settings.yml
     sha256: 36e15c87290d96ff30e83bc1e382e5c5a683227dfbedb24857850cf9699099e5
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:allowed_user_website_domains
   kind: site_setting
@@ -430,7 +430,7 @@
   source:
     path: config/site_settings.yml
     sha256: 3c6b30ed1b3eee642d3935af4b558ac55e5983f83c18d850c04a7f3010cb7ac1
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:anonymous_account_duration_minutes
   kind: site_setting
@@ -472,7 +472,7 @@
   source:
     path: config/site_settings.yml
     sha256: 79223feb7e3607df88389482764c5a19ad85bd85284cff011d80bce6a5dc9b62
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:apply_custom_styles_to_digest
   kind: site_setting
@@ -521,7 +521,7 @@
   source:
     path: config/site_settings.yml
     sha256: 7824e8a23ce9536cee020e2c36d2c8a3938e27d42a286ce74d64dcb8c1862a77
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:auth_overrides_avatar
   kind: site_setting
@@ -535,7 +535,7 @@
   source:
     path: config/site_settings.yml
     sha256: f4ae0e3049972990beff82451773e6bccc7dce90d9ea32d5fdc925c20aebeb92
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:auth_overrides_name
   kind: site_setting
@@ -563,21 +563,21 @@
   source:
     path: config/site_settings.yml
     sha256: aef42331ecd4a4407dfd6d836f507d26c70282834e216709f2043a2838b37ad6
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:authorized_extensions
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 65f6ebbb4a522616629c12397adfd77bac33d1eb8a7037b5604542d2d8337092
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:authorized_extensions_for_staff
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 0b542f17099d524fd541d7ef84e8129d8d3b7fc81cdd858dca6f8ba3b05acd2c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:auto_approve_email_domains
   kind: site_setting
@@ -661,7 +661,7 @@
   source:
     path: config/site_settings.yml
     sha256: 38ab9ca7993acbb98bd9baed49e28a1bfd0eecf5babfa121e09a567afe3a4200
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:automatic_topic_heat_values
   kind: site_setting
@@ -689,14 +689,14 @@
   source:
     path: config/site_settings.yml
     sha256: 3580e24916888c52bdeacd73b3777aeeb946dc4a135111b19e142cdd5bf156bb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:avatar_sizes
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: cd0fabb7506011cbcb9b793b278d6edbb861d0719c5db25e1d3913515e65d4f1
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:aws_sns_topic_arn_allowlist
   kind: site_setting
@@ -710,7 +710,7 @@
   source:
     path: config/site_settings.yml
     sha256: bb8e9cbe4cf82f7074c00197aeb0d6c3ceeffe5a8b746b28d22fcbdb7703e8a2
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:backup_drafts_to_pm_length
   kind: site_setting
@@ -738,7 +738,7 @@
   source:
     path: config/site_settings.yml
     sha256: af90883389f75c1317ac8934c75596cb888604c41cce1f15a93fe18567f49ed6
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:backup_time_of_day
   kind: site_setting
@@ -759,7 +759,7 @@
   source:
     path: config/site_settings.yml
     sha256: c7bc9b069fbe8692a8d750588d37769ea761e19085141e4962b78ca3a8b34dbd
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:block_auto_generated_emails
   kind: site_setting
@@ -850,7 +850,7 @@
   source:
     path: config/site_settings.yml
     sha256: 3580e24916888c52bdeacd73b3777aeeb946dc4a135111b19e142cdd5bf156bb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:body_min_entropy
   kind: site_setting
@@ -878,14 +878,14 @@
   source:
     path: config/site_settings.yml
     sha256: de2b4be20531d0a75345dcf43097af24c43aaa0255028768fc9e958230e7b061
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:browser_pageview_max_engaged_seconds
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: cae946d528027f15fb7e781278e226444d8c1e3f60c1a9a897d1ef7dec8b2edf
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:browser_pageview_referrer_backfill_batch_size
   kind: site_setting
@@ -913,14 +913,14 @@
   source:
     path: config/site_settings.yml
     sha256: ba04829ad03dfc1fdfe4b91dc95aa63d18f29a06d7f835053bb61717de0feb9e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:can_permanently_delete
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 3ccb31f080daf59df5815363612beb11dc28ab98967147b8e7cf28c0cd468b50
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:categories_topics
   kind: site_setting
@@ -934,7 +934,7 @@
   source:
     path: config/site_settings.yml
     sha256: 0b32a75c4f3d6379b8be5b54d2231714fdcca04b9dafd001baf55f1e59e24ec9
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:category_search_priority_high_weight
   kind: site_setting
@@ -997,28 +997,28 @@
   source:
     path: config/site_settings.yml
     sha256: 97134670461752b3a5e2dc69b38d26f9d67715cb2d71ec3640ae4a9ab9ff23b7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:cold_age_days_high
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 78855e789ad4c6798bfea039970feb36e6365e4e9c97750f18f904ca90a38119
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:cold_age_days_low
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 65f916b1e857185a383d09158b806ef0315c9bd3604d0efb55cc9410fa0fcf17
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:cold_age_days_medium
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 40cec1b81188d37ccfcca6880c1d086cef03ecebe3161a76d6b7965c96c61889
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:community_owner
   kind: site_setting
@@ -1046,84 +1046,84 @@
   source:
     path: config/site_settings.yml
     sha256: 0ff45601ed54e36483538c6b8fa0777b20bb23b6824d1dcb0183c75f083388ba
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:composer_media_optimization_debug_mode
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: ba04829ad03dfc1fdfe4b91dc95aa63d18f29a06d7f835053bb61717de0feb9e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:composer_media_optimization_gif_conversion_threshold
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 674ad91c5f00a6051c29462157b3e1d356a0cc98a8f5602844bc1be7cd1d170a
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:composer_media_optimization_image_bytes_optimization_threshold
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: d279bcaa20a8767275588f3d6092d0e62d43136db24ba65a7e1bf120954b47a9
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:composer_media_optimization_image_convert_enabled
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 60aedab5de75f594755f1994115ea1a5872960696aacd599994d6870653958c7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:composer_media_optimization_image_enabled
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: b150c37c3cba89c7634b6f3896fa132481132a94560d2617ced685557af1a043
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:composer_media_optimization_image_encode_quality
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 9376893b1d38fc9c03403215955d14bfc8f82e8314d06d5fd18330dd3fbabf36
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:composer_media_optimization_image_resize_dimensions_threshold
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: f72baf4773fbc61eb3f9b94be5d8b6b12b134e41e8d5add4519e0d6341166d34
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:composer_media_optimization_image_resize_linear_rgb
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 47e07c91c9102f00de351daa6fe0673d639e075eba6fea8b626fe4030d7af3a4
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:composer_media_optimization_image_resize_pre_multiply
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 47e07c91c9102f00de351daa6fe0673d639e075eba6fea8b626fe4030d7af3a4
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:composer_media_optimization_image_resize_width_target
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: f72baf4773fbc61eb3f9b94be5d8b6b12b134e41e8d5add4519e0d6341166d34
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:contact_email
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: f8c3cc19b34d55ff41f995d34a73bc2b65865fb88bce86430a8f6f0bcfbad59a
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:contact_url
   kind: site_setting
@@ -1137,14 +1137,14 @@
   source:
     path: config/site_settings.yml
     sha256: d3492d2329d34bdf733539703f5c6af757b2507d60e21c6e8cf1defdc25c2f1b
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:content_localization_allowed_groups
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: e3642f32e9b4d4fc87116f5f48aa0b27ece4e604c96bc343001ff419fbfb363e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:content_localization_crawler_param
   kind: site_setting
@@ -1158,28 +1158,28 @@
   source:
     path: config/site_settings.yml
     sha256: 7c75408037e20641596d85748289364e3758e058e4b3da6f71ca42d39390d6d8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:content_localization_language_switcher
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: bb89a3434d20b8bb6b8720d493172e7ca785226109b01fe3cc7ec9e7e8287286
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:content_localization_max_locales
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: c1b0ac476906496770e54c0f1c5495b793d224ff13cabf50d54881de796dc226
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:content_localization_supported_locales
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 0951f74f5630c8f75335ebda661f9c1fc2760f69edadfeb47c3b621f9d776771
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:content_localization_use_default_locale_when_unsupported
   kind: site_setting
@@ -1340,7 +1340,7 @@
   source:
     path: config/site_settings.yml
     sha256: 24a21b3e279adaa237ff405487c7ea8ff7bf13e08c76232295beff51083fb5ab
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:custom_homepage_crawler_route
   kind: site_setting
@@ -1354,7 +1354,7 @@
   source:
     path: config/site_settings.yml
     sha256: 31763e66e10e155808125ceb4bee5f49c49a4eacdca897ef886ebeddcd793b8e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:decompressed_backup_max_file_size_mb
   kind: site_setting
@@ -1375,7 +1375,7 @@
   source:
     path: config/site_settings.yml
     sha256: 867001b5a1a381c175a3a61e09635ebcc94e8ac643b64537bcc186113bbbe90c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:default_categories_muted
   kind: site_setting
@@ -1417,14 +1417,14 @@
   source:
     path: config/site_settings.yml
     sha256: 32ee16bebfb2e9eb4ac205c0362f7cbf35a3cc784c12c77a3719d12198cb5e8b
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:default_composer_category
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: f14c45b9501097633e5cf816ee5aefb8a78c926b1d4acd9ba6c3f19ef2c9387d
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:default_composition_mode
   kind: site_setting
@@ -1487,7 +1487,7 @@
   source:
     path: config/site_settings.yml
     sha256: a2d01487e16aed40265b374c5ca826926bf97aa8ef3ab7c9f183b0153d4e0b64
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:default_hide_presence
   kind: site_setting
@@ -1508,7 +1508,7 @@
   source:
     path: config/site_settings.yml
     sha256: 6b4c2adce2c9fec0062f988a4ce6a7755830231042e620d39d416cc799bb2962
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:default_include_tl0_in_digests
   kind: site_setting
@@ -1529,14 +1529,14 @@
   source:
     path: config/site_settings.yml
     sha256: 3c286b2742cbbf0adc114c48917e02af6122f73f098b45536af074f7887365e7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:default_navigation_menu_tags
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: e44029286e5fe044833d74617883f2378db69987abaa71cca09a81fa4bdea67d
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:default_other_auto_track_topics_after_msecs
   kind: site_setting
@@ -1627,14 +1627,14 @@
   source:
     path: config/site_settings.yml
     sha256: ab0e5b049ea36b93f4e4f37a34ba8cf4d40d3cea9dfcc04f5abf4e378cf5c365
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:default_subcategory_on_read_only_category
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: c84c7a94e2f6fde84f90b698fcb0625bc9cf5cfafed03277b7d69c6dcaa955b7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:default_tags_muted
   kind: site_setting
@@ -1669,7 +1669,7 @@
   source:
     path: config/site_settings.yml
     sha256: e449995881f617d93fab7b694a756b65917802c9795d8f98c727b8bd2f0ee3df
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:default_theme_id
   kind: site_setting
@@ -1690,7 +1690,7 @@
   source:
     path: config/site_settings.yml
     sha256: 4f1545c698de5521e3bc95d41f0ea6958ad4563f5a8eba976d2c3d2fe44322a3
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:default_trust_level
   kind: site_setting
@@ -1704,7 +1704,7 @@
   source:
     path: config/site_settings.yml
     sha256: 4723e6bb93bc3ef478a65a4e8d648b8143116c15fc878da87168e957cbaa35a6
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:delete_all_posts_and_topics_allowed_groups
   kind: site_setting
@@ -1718,14 +1718,14 @@
   source:
     path: config/site_settings.yml
     sha256: de44d32b2466fe813fb25575207fa74d4666e6c63e05a4a20e67e1228b2b0b87
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:delete_all_posts_max
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: a7188c1ba76144d1b8dead1e2074b38e908baa5a89e0d1ed3b25d0728eb2d881
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:delete_associated_accounts_on_password_reset
   kind: site_setting
@@ -1774,14 +1774,14 @@
   source:
     path: config/site_settings.yml
     sha256: b7f8b09a363e519e239abd01343c57fccf7c2935e8978d6b88516c7611382a6e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:delete_user_max_post_age
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 311006119f1bfeca1a2ad3b88c61f23188976755413a8ba4acbbb6aa66b6b370
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:delete_user_self_max_post_count
   kind: site_setting
@@ -1795,7 +1795,7 @@
   source:
     path: config/site_settings.yml
     sha256: 0c56b8d11b4b103c6c398dc3e1b1fce4cc5e5c581f4cdd0086a4a4309acd56a8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:detailed_404
   kind: site_setting
@@ -1809,7 +1809,7 @@
   source:
     path: config/site_settings.yml
     sha256: 79223feb7e3607df88389482764c5a19ad85bd85284cff011d80bce6a5dc9b62
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:digest_min_excerpt_length
   kind: site_setting
@@ -1879,21 +1879,21 @@
   source:
     path: config/site_settings.yml
     sha256: f2181e0a688c53b62b5c96932db6157dfb4b0fa9523a3a7f8b5e98526fc288c2
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:disable_emails
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 062e6d95d4815242e98efc82976d75db229191b8a1177cb1c4368a2235030089
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:disable_mailing_list_mode
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 4f1545c698de5521e3bc95d41f0ea6958ad4563f5a8eba976d2c3d2fe44322a3
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:disable_onebox_media_download_controls
   kind: site_setting
@@ -1984,7 +1984,7 @@
   source:
     path: config/site_settings.yml
     sha256: aef42331ecd4a4407dfd6d836f507d26c70282834e216709f2043a2838b37ad6
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:discourse_connect_overrides_bio
   kind: site_setting
@@ -2089,14 +2089,14 @@
   source:
     path: config/site_settings.yml
     sha256: 3be8c40306d8ff9d09e2af00a6195b9f5a09601566cec829e9316535256b8a09
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:display_local_time_in_user_card
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 7c75408037e20641596d85748289364e3758e058e4b3da6f71ca42d39390d6d8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:display_name_on_email_from
   kind: site_setting
@@ -2110,7 +2110,7 @@
   source:
     path: config/site_settings.yml
     sha256: 38ab9ca7993acbb98bd9baed49e28a1bfd0eecf5babfa121e09a567afe3a4200
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:display_personal_messages_tag_counts
   kind: site_setting
@@ -2173,7 +2173,7 @@
   source:
     path: config/site_settings.yml
     sha256: e933634ad692cb864c924f0c21efd4f45739aff9a6c6eccb098d3d40688a02bd
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:duplicate_topic_titles
   kind: site_setting
@@ -2201,7 +2201,7 @@
   source:
     path: config/site_settings.yml
     sha256: fc33e24c7652161cf1c38279a686e523bd4ffab537d92a871e8a1ec3c1de09ed
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:edit_post_allowed_groups
   kind: site_setting
@@ -2271,7 +2271,7 @@
   source:
     path: config/site_settings.yml
     sha256: ddf9c9ba6a80aa96fbac907306cb51d31e2357271d931fe7f642da8c6564c375
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:email_custom_css
   kind: site_setting
@@ -2306,14 +2306,14 @@
   source:
     path: config/site_settings.yml
     sha256: 2c7904596746d45e1aa0d337f73641f8b29b92ab4167a28675c37384b591a4f9
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:email_in
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: f2181e0a688c53b62b5c96932db6157dfb4b0fa9523a3a7f8b5e98526fc288c2
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:email_in_allow_system_user_fallback
   kind: site_setting
@@ -2383,7 +2383,7 @@
   source:
     path: config/site_settings.yml
     sha256: c4cf9087ae9762895927258db3d697bc0701dadd19575356a4006b4c30af7e6f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:email_token_valid_hours
   kind: site_setting
@@ -2418,14 +2418,14 @@
   source:
     path: config/site_settings.yml
     sha256: 62e8788c66e7e314abf2d13a61ab8dbb19bbd14ad3596dffa96efc0a1ad8a498
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:embed_full_app_signin_flow
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 51df6a5da06d703664818132ad454ab9a505cf5fd4808b5b2693c7e2efae5c6e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:embed_post_limit
   kind: site_setting
@@ -2495,112 +2495,112 @@
   source:
     path: config/site_settings.yml
     sha256: daed2fb9392966dcb6be04b8af7a6e94c212e25384deb02fd7b072ddbadd42c0
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:emoji_deny_list
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 3b28f6452b55f8e06e666442538a196c894def1a2b08cbdaea3af5afed2708c2
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:emoji_picker_pinned_groups
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 3bcf311db00a9f3434885570148cfcbf6d4aacfd89a73e51e457875230b41e3f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:emoji_set
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 74a18932eb166d4968bc39cc4efc50fbe09c7a0a4ffc6169012e13511cea7cc8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_ai_content_labelling_in_composer
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: fc33e24c7652161cf1c38279a686e523bd4ffab537d92a871e8a1ec3c1de09ed
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_auto_grid_images
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: bc5143590c78c52e4b2b0fff6c3bb0afd2286c11a88138afde70cf2072bcc04d
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_backups
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: b150c37c3cba89c7634b6f3896fa132481132a94560d2617ced685557af1a043
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_badge_sql
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: d4182a7bcbf9b9344da62967d6311a0cb4b16bb603f97be440284fc6ba1e74af
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_badges
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 0fe0644501420fbd74845e8d550964629b769e587c5ca6ea93d984cd4e217440
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_category_group_moderation
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 669cdbffd2fe36bc3abf6b150cd625f0bf93364da0e35a23d9e22b7aafefb9d1
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_category_hashtag_cards
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 82ba09010673bc7b043f5ca6d85448fa8ba71948bc38f579d758a967f0aff994
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_chunked_encoding
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 97b26a4f78a23c05a790f165b4bca16c948423d932c52d50c31c7954adc1f05e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_composer_redesign
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: f78d768dffa6aa423a5ed751c187632c184a1ce825760fc38bccaaff650bd73c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_composer_toolbar_customization
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: f37cb1554bd0b87e4f6aef902bd545b49b364873bd2327d36ef98f243b1a6c11
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_desktop_push_notifications
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 085ef412464f54714a4a9dc6a0cb759e029a4322b42f642b945d7a90747ad507
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_direct_s3_uploads
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: b4cc91cb9066db0363fcb78a87fff25d88b6ba04567159f70879254604a3e2bb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_discord_logins
   kind: site_setting
@@ -2614,7 +2614,7 @@
   source:
     path: config/site_settings.yml
     sha256: 6d9da7fee6edeb8d1391d71a0c68ddcae8e659c733dc60608578616565c9447c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_discourse_connect_provider
   kind: site_setting
@@ -2635,14 +2635,14 @@
   source:
     path: config/site_settings.yml
     sha256: 69b9df33b80b0d89ed89b1512d29bcb6f8c291e0e22c281e1e505b1105f1b9ea
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_emoji_shortcuts
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 69b9df33b80b0d89ed89b1512d29bcb6f8c291e0e22c281e1e505b1105f1b9ea
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_escaped_fragments
   kind: site_setting
@@ -2663,35 +2663,35 @@
   source:
     path: config/site_settings.yml
     sha256: 3580e24916888c52bdeacd73b3777aeeb946dc4a135111b19e142cdd5bf156bb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_filtered_replies_view
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: c969fe1400c386a818320726489e159273964804051cbdef5fde3f116e197144
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_form_templates
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: bc230d456e38ddae8c83cca404be5f4adef20709dcf6cda001efbd0442484544
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_generated_llms_txt
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: cc6fc62166bb42cce6e250ccb3075c720fee8bc799261d088a0e8467c98a898c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_gifs
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: ecfb863d5bb64f1158054de7262674c22c581aec189f707fd2dbe5e61885bdfb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_github_logins
   kind: site_setting
@@ -2712,21 +2712,21 @@
   source:
     path: config/site_settings.yml
     sha256: bc230d456e38ddae8c83cca404be5f4adef20709dcf6cda001efbd0442484544
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_horizon_high_context_topic_cards
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: b886e719e819fc4e10dd7a052688675c65110ff7d5c4616a46c962b2dba32dda
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_inline_emoji_translation
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 3ddd4356e4f5689bb13dbd390b0d199c18f89e3c16f48bc1c6c81c4270e64bfc
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_inline_onebox_on_all_domains
   kind: site_setting
@@ -2740,7 +2740,7 @@
   source:
     path: config/site_settings.yml
     sha256: a4970b4219c7f12c6cb2008774c4545f7a20d8ceeabc9090c5e4ceae4761023e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_linkedin_oidc_logins
   kind: site_setting
@@ -2761,105 +2761,105 @@
   source:
     path: config/site_settings.yml
     sha256: 516e84327ed14520d9131d51a3a4b5d95924400e1c9090857d701c7656711296
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_local_logins_via_code
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 59aa35dd15f0390ae9b3cf8b328f053427320adc82cc24766a0aa1421d622eda
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_local_logins_via_email
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 6e58d9fb80fae4d4f1dccc15936253bffa629a047b63bcd74d93a59b742edcbe
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_main_outlet_grid_layout_change
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 0214ce583d528cbef27795b77ccec9e3cf07c3a140c5a12f1b6b1a6a718606d4
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_markdown_endpoints
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 18611851a7f0662d85d404f578970ef98168099826a8b1c399fbdcbec1c48173
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_markdown_linkify
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: fc33e24c7652161cf1c38279a686e523bd4ffab537d92a871e8a1ec3c1de09ed
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_markdown_typographer
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: fc33e24c7652161cf1c38279a686e523bd4ffab537d92a871e8a1ec3c1de09ed
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_max_tags_per_email_subject
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: a862dd5c8f12861ab2f016782ae26892ed3e2d0b35b044f718b3877bfff74d02
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_mentions
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 3580e24916888c52bdeacd73b3777aeeb946dc4a135111b19e142cdd5bf156bb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_names
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 2c7904596746d45e1aa0d337f73641f8b29b92ab4167a28675c37384b591a4f9
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_new_checkbox_style
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: ea087edb683594eabb30de5c9165f123f47a43bfdcadb484373538f032e8ef01
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_new_default_for_hide_suspension_reasons_and_hide_silencing_reasons
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 93cf6038e1e884dfa105e0f49348cd2cddc27cac3cc17881f365cd91b0d127cd
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_new_defaults_for_trust_level_3_requirements
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: c47452f1e76dcd657657d2ad5268c19b8d7eb87eb1c896f3c1917e691e4a2543
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_new_reordering_controls
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 43eeb99f19c1dc21278d007aad6f92dd32767f54817643d130249d716f2e684c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_offline_indicator
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: bceb7012cba14211239848b262fb103c36ffbe0eb75c2a0d7b5c630213f399a3
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_page_publishing
   kind: site_setting
@@ -2873,28 +2873,28 @@
   source:
     path: config/site_settings.yml
     sha256: cac9886f2a82723ddcee551e362ff4c6d4c61adc3c675a7297c8722d143ae0b7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_powered_by_discourse
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 4e22aba7e313d7981697746043b3aff6da54c4da8ad479c9fc30b8d6b7876318
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_random_usernames
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: d95143bb2a0eace25754a288786d60105fcde4458352dcb62b5fce922dfbf10b
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_rich_text_paste
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: c9b34dddd115116aaa091ba0f7a2f045c75c9dec980b3e10bb869ce58a2c3f2f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_s3_transfer_acceleration
   kind: site_setting
@@ -2908,42 +2908,42 @@
   source:
     path: config/site_settings.yml
     sha256: 86ed09112a88a97ebee852af3a4ca1ba86f6abb1c318faad974efba16d648341
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_safe_mode
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: b150c37c3cba89c7634b6f3896fa132481132a94560d2617ced685557af1a043
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_secondary_emails
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: cac9886f2a82723ddcee551e362ff4c6d4c61adc3c675a7297c8722d143ae0b7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_signup_cta
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 516e84327ed14520d9131d51a3a4b5d95924400e1c9090857d701c7656711296
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_simplified_category_creation
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 684914c04dec5cf36bcc3f6bc2fce027815915b65eb06d679928c21395c3ed03
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_site_owner_onboarding
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: cac9886f2a82723ddcee551e362ff4c6d4c61adc3c675a7297c8722d143ae0b7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_sitemap
   kind: site_setting
@@ -2957,7 +2957,7 @@
   source:
     path: config/site_settings.yml
     sha256: 86ed09112a88a97ebee852af3a4ca1ba86f6abb1c318faad974efba16d648341
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_staged_users
   kind: site_setting
@@ -2985,70 +2985,70 @@
   source:
     path: config/site_settings.yml
     sha256: 429dfe61048b3192577e172e0cc4cd7600705189e94b86d0ef466e636f1d8fd5
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_upload_debug_mode
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 47e07c91c9102f00de351daa6fe0673d639e075eba6fea8b626fe4030d7af3a4
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_user_directory
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 2c7904596746d45e1aa0d337f73641f8b29b92ab4167a28675c37384b591a4f9
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_user_menu_mentions_tab
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 96f9b594e3efcfbb0fb34ecad5e95a33f1282ac226a6c3c7955022550a51f8f8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_user_status
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 2f170d44ff1b1746e895c75e8a6ddd19aab7ba46ce56a9acb910dfdfb781bc3b
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_user_tips
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: faefc1798e3b1efc463359a64f3331e83c7c7470d42da0654db21c8c0d0aaa15
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enable_welcome_banner
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 6bd7dcd9ea9b136f6871313ec3b6c7826cf7f66fa7adb9ee19c4c7316e1a3d91
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enforce_second_factor
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 934764c389c47af80a63d90b30e20149cf983c37174fcfebc0a6992c19851711
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:enforce_second_factor_on_external_auth
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 516e84327ed14520d9131d51a3a4b5d95924400e1c9090857d701c7656711296
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:exclude_rel_nofollow_domains
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 4231a004aa8da90e85e7860ffdd0dac8c38523926d12efa151deece2d9db5ac2
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:experimental_impersonation_time_limit_minutes
   kind: site_setting
@@ -3090,21 +3090,21 @@
   source:
     path: config/site_settings.yml
     sha256: d976e95f25a689b14039959b4c93f8bc9c0de8d0dcd5281bd8e9ad90d4fcf43b
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:external_system_avatars_enabled
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: ae5b8154313abcb910fd72fe3a71d323e672ec9310c19f51edca6d2df3407839
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:external_system_avatars_url
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: c02ddd25b9fc2aa27c3cfe9703cd9a838b7f0fc0685a6827622f0ec0770ed230
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:facebook_app_access_token
   kind: site_setting
@@ -3118,7 +3118,7 @@
   source:
     path: config/site_settings.yml
     sha256: d5932a8a584c6a40d051037b99ff82e7357e9e25b5caca7086faf05f6cf9bd1a
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:facebook_app_secret
   kind: site_setting
@@ -3132,7 +3132,7 @@
   source:
     path: config/site_settings.yml
     sha256: 8bac150776a019d03589a44fe11a4122a24f5e34b4b1b8ef33954f124612b2dd
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:fast_typing_threshold
   kind: site_setting
@@ -3146,7 +3146,7 @@
   source:
     path: config/site_settings.yml
     sha256: 79223feb7e3607df88389482764c5a19ad85bd85284cff011d80bce6a5dc9b62
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:find_related_post_with_key
   kind: site_setting
@@ -3160,14 +3160,14 @@
   source:
     path: config/site_settings.yml
     sha256: 04a693e314b291f2613c86b1c192e7226666ed4f7cc3804548d90eb865748e48
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:fixed_category_positions_on_create
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 04a693e314b291f2613c86b1c192e7226666ed4f7cc3804548d90eb865748e48
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:flag_post_allowed_groups
   kind: site_setting
@@ -3188,14 +3188,14 @@
   source:
     path: config/site_settings.yml
     sha256: e90694071e6fffebe92cc1386e52d36562dbf77c09e8d38eeb432e9882bb57e8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:floating_dismiss_topics_on_mobile
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 9c9256b15094b9bdc30086e4d601835fa9db942fc97d99fa2056e3c6786f9a2f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:force_custom_user_agent_hosts
   kind: site_setting
@@ -3230,7 +3230,7 @@
   source:
     path: config/site_settings.yml
     sha256: 07a3abbfdabfe5543eb2418e2d4156314a2f72c52a3f87d6608ce8f469d7d539
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:forwarded_emails_behaviour
   kind: site_setting
@@ -3258,14 +3258,14 @@
   source:
     path: config/site_settings.yml
     sha256: 1030a3563413146d8be092578b70b65c5a1c56b43d9f61a1e5312b5fb248ac7f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:ga_universal_tracking_code
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: ffa24df2aa70dc3ab266f5f0437eed915172e84f2fc512bdb4eaae7497a6f364
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:ga_version
   kind: site_setting
@@ -3279,14 +3279,14 @@
   source:
     path: config/site_settings.yml
     sha256: 0d1d0d0ac0c953a85828862e7845a200d453cdd31ee4dfe98037274911d098fc
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:generate_topic_og_image
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: ba04829ad03dfc1fdfe4b91dc95aa63d18f29a06d7f835053bb61717de0feb9e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:get_a_room_threshold
   kind: site_setting
@@ -3321,7 +3321,7 @@
   source:
     path: config/site_settings.yml
     sha256: 3e674b65a425ef5c7695782c924c131741a7e48b194ffdf3071f6a123357f070
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:google_oauth2_client_id
   kind: site_setting
@@ -3398,35 +3398,35 @@
   source:
     path: config/site_settings.yml
     sha256: e237c22e49e019d4c8f163d484ee2325d1374a0191fcc4b91d0053c08d2f2af8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:gravatar_base_url
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 96bf6c8376ccbc2dfab184348b3f5980793af2a93f92a8134f5b10a11f67b64f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:gravatar_enabled
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 4d1c717c4c0a18d26d3296e9029c1ad4f97908a2bb46d804661cfc99fa75344c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:gravatar_login_url
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 3222123e59fc173ba9680a17d0a13a59d34cf580e752fd00b6a78be9c2c88a7c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:gravatar_name
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 2032ccf0a7cf14c35d6ed6e65cbdf74a5ff3d541343a79d6ba4325a6eb8c1e25
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:group_in_subject
   kind: site_setting
@@ -3447,7 +3447,7 @@
   source:
     path: config/site_settings.yml
     sha256: 13c7511516dc2721a851b3880c2a37f97cadd19db4c64a7cb53f304854c85ef0
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:guidelines_topic_id
   kind: site_setting
@@ -3475,21 +3475,21 @@
   source:
     path: config/site_settings.yml
     sha256: 2a6c7a48e83677ab37952ff4270c1995e841c994e756448f08d5662dd101d501
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:heading_font
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: c7bc9b069fbe8692a8d750588d37769ea761e19085141e4962b78ca3a8b34dbd
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:here_mention
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: b7b0a46abb6f258c1ca6aaa5ea15e7a7570416433f5fbfa9c617e4bee05b0e6e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:here_mention_allowed_groups
   kind: site_setting
@@ -3510,14 +3510,14 @@
   source:
     path: config/site_settings.yml
     sha256: d4182a7bcbf9b9344da62967d6311a0cb4b16bb603f97be440284fc6ba1e74af
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:hide_email_address_taken
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 516e84327ed14520d9131d51a3a4b5d95924400e1c9090857d701c7656711296
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:hide_new_user_profiles
   kind: site_setting
@@ -3538,28 +3538,28 @@
   source:
     path: config/site_settings.yml
     sha256: ac7591d08330762cb9172e8b2f453de27aee6778aca61e38c529f2ba5985bd62
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:hide_suspension_reasons
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: ac7591d08330762cb9172e8b2f453de27aee6778aca61e38c529f2ba5985bd62
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:hide_user_activity_tab
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: fe58f4bc1039b7663b2bb901356621e30dfa08305b6441f00a4884784f714563
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:hide_user_profiles_from_public
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: fe58f4bc1039b7663b2bb901356621e30dfa08305b6441f00a4884784f714563
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:high_trust_flaggers_auto_hide_posts
   kind: site_setting
@@ -3573,28 +3573,28 @@
   source:
     path: config/site_settings.yml
     sha256: e7e7a9d502eac68e0c2e66afdcb91b71d38fc10cf896d786df889393f975eeb0
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:history_hours_high
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 6d7539aa6dbd36a99e7a8d5d34936e09effdae1e96825290f5d5d1065aefe4b8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:history_hours_low
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 85212ecd0e5a2b2e4895362706eb06701612e4a2f1e661ae01b4361bceed7a1c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:history_hours_medium
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: e75349b5a3edf17f1fdd4c1c84d65346fd01e83627865ace8ca9685efc9a740c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:hot_topics_gravity
   kind: site_setting
@@ -3636,14 +3636,14 @@
   source:
     path: config/site_settings.yml
     sha256: 984e2090b09788b45b2badd8f43af7bdd16be1db37c2a5e408b14767503f8741
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:ignored_users_message_gap_days
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 4226d6be97e2858cc5fe9eef993245d6cba48e1129a4ab0e81dd25c74a68aa7e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:image_preview_jpg_quality
   kind: site_setting
@@ -3657,7 +3657,7 @@
   source:
     path: config/site_settings.yml
     sha256: db9abbd025827ef86b6f4de012ed11aaa5a4d55b30517f837cf77909d1e5c64f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:import_embed_unlisted
   kind: site_setting
@@ -3671,7 +3671,7 @@
   source:
     path: config/site_settings.yml
     sha256: 3c71bf49ac8d7ed2ef91de6f745a5e5e2df1ecea53865947a673bd1cb4c2894f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:include_associated_account_ids
   kind: site_setting
@@ -3692,7 +3692,7 @@
   source:
     path: config/site_settings.yml
     sha256: 47e07c91c9102f00de351daa6fe0673d639e075eba6fea8b626fe4030d7af3a4
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:include_secure_categories_in_tag_counts
   kind: site_setting
@@ -3741,7 +3741,7 @@
   source:
     path: config/site_settings.yml
     sha256: 28e9f5adccdc1687be74e51ed3a614bdff8d8d95a7695674c667cd0308a714b5
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:invalidate_inactive_admin_email_after_days
   kind: site_setting
@@ -3769,35 +3769,35 @@
   source:
     path: config/site_settings.yml
     sha256: 834718e8cef90e3f28e8ec8a6986a9c54a45976312a20dfa6432fa77c1aad1b7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:invite_link_max_redemptions_limit
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 30d5241f0489596ea3cf635b160f746b04ce6da6568a141c4cf74d6b0f672f92
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:invite_link_max_redemptions_limit_users
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: fd1c5429fd4bada696bfa8fd85dc8afc04438f8f17c1e85573f13df0303f8478
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:invite_only
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 70a7bed91050493b3e4a5be7bb76f8a9f446a89a1ef0bc879f36ac10e55c338b
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:invites_per_page
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 0cdbf753fe9f72983e0a1aaf5308a1d02aa19e4e567f91ef05b4a6df2474b76b
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:ios_app_id
   kind: site_setting
@@ -3825,49 +3825,49 @@
   source:
     path: config/site_settings.yml
     sha256: df6643d07971fb7f103605d5bbe92bf531eac59ee50daa76304fdc2b13d095a7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:klipy_country
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 1003da1ecf3a1d42767aa4362df54efa7226309552ce189be0eef3b14893c3ce
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:klipy_file_detail
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 1136f170b9617e1e0bc16ee3fa308d72ea7516a45e7533bb36dafb7c62419c32
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:klipy_limit_infinite_search_results
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: ecfb863d5bb64f1158054de7262674c22c581aec189f707fd2dbe5e61885bdfb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:klipy_locale
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 9692334ca6bffdd60916d2fad98a91d72fb0a319df0a074ad0c645189839244c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:klipy_max_results_limit
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 71bc22786221792dbe08882e7a24830ca2f2780a1b43f3a4e4701a7de5179283
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:large_icon
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 79223feb7e3607df88389482764c5a19ad85bd85284cff011d80bce6a5dc9b62
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:lazy_load_categories_groups
   kind: site_setting
@@ -3965,56 +3965,56 @@
   source:
     path: config/site_settings.yml
     sha256: bc230d456e38ddae8c83cca404be5f4adef20709dcf6cda001efbd0442484544
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:login_required
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 70a7bed91050493b3e4a5be7bb76f8a9f446a89a1ef0bc879f36ac10e55c338b
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:logo
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 45d65c67ec46b2cd0a5b76a42ca81de3b5ad7dff3824036063bf4efb7b2c5717
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:logo_dark
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 79223feb7e3607df88389482764c5a19ad85bd85284cff011d80bce6a5dc9b62
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:logo_small
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 91c69bc160183a522991eec7f11442572e5a0c0e588d0eb3e7bf53927d1c1ecc
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:logo_small_dark
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 79223feb7e3607df88389482764c5a19ad85bd85284cff011d80bce6a5dc9b62
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:logout_redirect
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 5b213e649ad9a6be2cd5e62dc5021e1e3e1174acdd3ce30d3c0f9a189a766ccb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:long_polling_base_url
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: ed2994c7e220e7c536416fbc185703f3591abe04c0a6ffb8f499da4721892e05
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:mailgun_api_key
   kind: site_setting
@@ -4049,14 +4049,14 @@
   source:
     path: config/site_settings.yml
     sha256: 79223feb7e3607df88389482764c5a19ad85bd85284cff011d80bce6a5dc9b62
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:manifest_screenshots
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 3696c7a6d9d98b3750a97ac16ed919b24e274c351519861a6711996b35de2ef5
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:manual_polling_enabled
   kind: site_setting
@@ -4070,14 +4070,14 @@
   source:
     path: config/site_settings.yml
     sha256: 1fa61d1ac1e46b4081c32b2afc7651f70c75181ca68d38eed6b7f69003e56fa6
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:markdown_typographer_quotation_marks
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 07c9b6444b4e1898e0f632ac065871b0020fdf4eed7ce61af2626a8bf2feae89
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_age_unmatched_emails
   kind: site_setting
@@ -4105,7 +4105,7 @@
   source:
     path: config/site_settings.yml
     sha256: 38136edfd9cd469e298154d0f8682fac8726a80ee503e479f9534ef0cb9a2428
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_api_invites
   kind: site_setting
@@ -4119,7 +4119,7 @@
   source:
     path: config/site_settings.yml
     sha256: 5ae313250a2c997b8292925af579e9ea0cb345eb126ddc3859a55a2f315cde1a
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_automatic_membership_email_domains
   kind: site_setting
@@ -4161,7 +4161,7 @@
   source:
     path: config/site_settings.yml
     sha256: d240da7f24c45a262b7d9f4df48afadbda31a8737c5d9a9cbe989915505a378f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_complete_multipart_per_minute
   kind: site_setting
@@ -4238,7 +4238,7 @@
   source:
     path: config/site_settings.yml
     sha256: 050d43e69f275313a8a7b2804f02df307f4d6fe3e10562567ddf8bd1b90f802f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_flags_per_day
   kind: site_setting
@@ -4273,7 +4273,7 @@
   source:
     path: config/site_settings.yml
     sha256: 47a2fdfe4166e0e9d5d1bddb387fd97d283aac3bff09baa335ff6764d7765312
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_image_megapixels
   kind: site_setting
@@ -4287,14 +4287,14 @@
   source:
     path: config/site_settings.yml
     sha256: 2d89ea5b387aebb5d6ef2e46e29272d198495760b7a61f117aa0ccd2d5c8f4d8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_image_width
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 02c8dd521382c54207683bb5d8f240262770f9e962e1a3d2e0e715df1ed90a85
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_interactive_bot_posts_per_day
   kind: site_setting
@@ -4350,7 +4350,7 @@
   source:
     path: config/site_settings.yml
     sha256: 4a618971de2d461b87e0a4c12e063c10ca002805d20024b7976474475a95f8ae
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_notifications_per_user
   kind: site_setting
@@ -4364,7 +4364,7 @@
   source:
     path: config/site_settings.yml
     sha256: fb47f918d25ee44aa9893f8c1577d1451638ec6437de75328329224f366a178a
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_participant_names
   kind: site_setting
@@ -4399,7 +4399,7 @@
   source:
     path: config/site_settings.yml
     sha256: 591a1eff42ad2f57682a523ea2c15ec34be2053f5a2d47a3f1774f89f728b7e7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_presigned_put_per_minute
   kind: site_setting
@@ -4413,7 +4413,7 @@
   source:
     path: config/site_settings.yml
     sha256: 33ee7abfead989fcbae9fc32d268a66259c2e96f9495c8879c4a1b8077b42bea
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_quotes_per_post
   kind: site_setting
@@ -4434,7 +4434,7 @@
   source:
     path: config/site_settings.yml
     sha256: 3769a5a262214efce49f9881c4c6f0fb6f754925088838ec60420e26d03986fb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_sidebar_section_links
   kind: site_setting
@@ -4455,35 +4455,35 @@
   source:
     path: config/site_settings.yml
     sha256: 2aa0b202bb361ea3703f43b5e078b6ebe6a53b7ed13c551b1c4a60d3298d3102
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_tag_search_results
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 15921729922584c57e54960a4e054bb94163a6357d35b5ad4320f453edaf009d
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_tags_in_filter_list
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 6b708fa259727b77989b37c3a5d9bd8bd1146b8fdbb9f7d77db6216ffdd18b3e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_tags_per_email_subject
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 2e55e153dc5b57e9a361ee5faea1ddfd974ae4b85321d3eee83e36987ae0eb7a
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_tags_per_topic
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: f96a4d63d189fe0f2a5a93a1a3d662316dc6e416570438520441da7eb043141d
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_topic_invitations_per_day
   kind: site_setting
@@ -4511,7 +4511,7 @@
   source:
     path: config/site_settings.yml
     sha256: db1ae20c0a59c69466da5df186e8794e04dcaff1f3dfe35f5fe76b89254d7f91
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_topics_in_first_day
   kind: site_setting
@@ -4546,21 +4546,21 @@
   source:
     path: config/site_settings.yml
     sha256: 04ba6d80cc38671dc92bd432952a96d81cf870e85e1bbab019f6fd77e7e94333
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:max_users_notified_per_group_mention
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 3d22a50ae991c228ee0536b3b58286226127787c440991c6ff9dba1128a73193
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:maximum_backups
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: c5b65de514dd1c756ce394438f74055a617b225b73da737a6a4c1e76c8e0fda5
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:maximum_recipients_per_new_group_email
   kind: site_setting
@@ -4665,7 +4665,7 @@
   source:
     path: config/site_settings.yml
     sha256: d5d7c326e135cf92e5d8db239be0c5d08760c5d6e716299c9b2ba35e7b475bad
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:mcp_server_instructions
   kind: site_setting
@@ -4714,7 +4714,7 @@
   source:
     path: config/site_settings.yml
     sha256: e3bcb5d862efbd02c2cd156225d9ccd4aa044b3da66b516e4707a1c9b1cd2800
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:min_ban_entries_for_roll_up
   kind: site_setting
@@ -4728,7 +4728,7 @@
   source:
     path: config/site_settings.yml
     sha256: 9f82868c6603ae667fb000303db8c6d24a957d2cc5a72149310718402270c6f8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:min_first_post_typing_time
   kind: site_setting
@@ -4749,28 +4749,28 @@
   source:
     path: config/site_settings.yml
     sha256: 578de476274b6d9151c2501520ea527ae08a5ca52a668d95f2c5847b3ec7dda9
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:min_personal_message_post_length
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: eb7a9c848d02aa3c24c7ff8226297c8a041be075a910a7c8603826b74ffddd64
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:min_personal_message_title_length
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: d485605d8cb457fd365f55beeba3d236ce631375ab2a052cc512d7af3472b270
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:min_post_length
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 9f82868c6603ae667fb000303db8c6d24a957d2cc5a72149310718402270c6f8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:min_ratio_to_crop
   kind: site_setting
@@ -4784,35 +4784,35 @@
   source:
     path: config/site_settings.yml
     sha256: 6c9fc0bf570a05c91336feea466068ebe96998773270b9c383a7f008f24a474a
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:min_title_similar_length
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: d5fc381784b1f51c50c68ba2ebf18ba0db31486d7051ffd15601aca207b0e149
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:min_topic_title_length
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 8000fdf63d96d4bb32bc047f5fb479b0f3cde1b5436d8b77c280d53ecfe97766
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:min_topic_views_for_delete_confirm
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: de5e82d63fa487be946a2abc24b0d32682ff1204415e17b8f2c230bc71a35e97
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:min_username_length
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: f3e963f489e72835ec90242247a0d82190e967dc8897c4cda539a8118df88d84
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:minimum_topics_similar
   kind: site_setting
@@ -4826,49 +4826,49 @@
   source:
     path: config/site_settings.yml
     sha256: 2f068e6916f4b3d64140d89b448acab62a60c4692a3ced26c831dcbc2dd911e2
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:mobile_footer_navigation
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: c1ce2459bacac17a2bf19e99b13be8daff72e7b3c879ff0ddfab7e24e1b660c0
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:mobile_footer_navigation_tabs
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: c1f014759cef27fdf19a94cb6a8a0f8e1b7cbc9ad01ae5c193747df8f7abc627
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:mobile_logo
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 79223feb7e3607df88389482764c5a19ad85bd85284cff011d80bce6a5dc9b62
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:mobile_logo_dark
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 79223feb7e3607df88389482764c5a19ad85bd85284cff011d80bce6a5dc9b62
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:moderator_guide_topic
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 0ba97f9898ec74282e88698f024f4bb10189a407be310f08c5c1f52eb6526b1e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:moderators_change_post_ownership
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: b4cc91cb9066db0363fcb78a87fff25d88b6ba04567159f70879254604a3e2bb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:moderators_change_trust_levels
   kind: site_setting
@@ -4882,56 +4882,56 @@
   source:
     path: config/site_settings.yml
     sha256: 86ed09112a88a97ebee852af3a4ca1ba86f6abb1c318faad974efba16d648341
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:moderators_manage_groups
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 86ed09112a88a97ebee852af3a4ca1ba86f6abb1c318faad974efba16d648341
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:moderators_view_emails
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: b4cc91cb9066db0363fcb78a87fff25d88b6ba04567159f70879254604a3e2bb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:moderators_view_ips
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: b150c37c3cba89c7634b6f3896fa132481132a94560d2617ced685557af1a043
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:moderators_view_sso_details
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 86ed09112a88a97ebee852af3a4ca1ba86f6abb1c318faad974efba16d648341
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:modernize_foundation_theme
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 2d88ab07aea21ff6836962a60f5ec096b370435a5a1167411eadaa228da2c265
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:must_approve_users
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: b31e27c5fede8f3079c7afc6f6446d8fad0c54f05c952d05de908b74a1c82a92
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:mute_all_categories_by_default
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 8bbdaa1a8cfb9b6eabe075855d7fd32fc0b7131f7490235b924d9e30b4234341
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:native_app_install_banner_android
   kind: site_setting
@@ -4952,7 +4952,7 @@
   source:
     path: config/site_settings.yml
     sha256: f2ed248d9c87c925687add354acc4da0cb1e070bec427480fbad1685cc890aff
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:nested_replies_backfill_batch_size
   kind: site_setting
@@ -4966,28 +4966,28 @@
   source:
     path: config/site_settings.yml
     sha256: 4f8b137dcd2e2229db13c0637d701022c3ceb050198f9b1a4755ca7fb2ef4193
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:nested_replies_default
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 647b52ef3631517800e9948c0e0800981193d139019e2785adb72087a65fde54
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:nested_replies_default_sort
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 7ad40346a05a76dc5614838ac59b6ef6ee62c549c83b0f2369b9f11a4e14a641
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:nested_replies_enabled
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: c969fe1400c386a818320726489e159273964804051cbdef5fde3f116e197144
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:nested_replies_hot_child_penalty
   kind: site_setting
@@ -5120,14 +5120,14 @@
   source:
     path: config/site_settings.yml
     sha256: 647b52ef3631517800e9948c0e0800981193d139019e2785adb72087a65fde54
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:nested_replies_max_depth
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 32ab95d51e9a61f366c3214264cb1b0eff66d27f8879e19ec676a277aa6bc98f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:nested_replies_stats_maintenance_enabled
   kind: site_setting
@@ -5155,14 +5155,14 @@
   source:
     path: config/site_settings.yml
     sha256: 093c05c1372070d51f17933296dae60cfe4f8cad6a6f437c8029187090533ecd
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:newuser_max_embedded_media
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 4ff0f089598b9ce34d9a3bf7476d21690a6eefb8e46ce0865cd8c422119c83ba
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:newuser_max_links
   kind: site_setting
@@ -5274,7 +5274,7 @@
   source:
     path: config/site_settings.yml
     sha256: 844b75407904de6a5ee9fde56933a49344b56d020864dd56f197d900ce971669
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:onebox_locale
   kind: site_setting
@@ -5295,7 +5295,7 @@
   source:
     path: config/site_settings.yml
     sha256: 79223feb7e3607df88389482764c5a19ad85bd85284cff011d80bce6a5dc9b62
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:overridden_robots_txt
   kind: site_setting
@@ -5309,7 +5309,7 @@
   source:
     path: config/site_settings.yml
     sha256: 65ef619c29adbeed8cd16b9c046c22bc26afbc6969acfd200f2c7e4520d60c6c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:password_unique_characters
   kind: site_setting
@@ -5323,7 +5323,7 @@
   source:
     path: config/site_settings.yml
     sha256: 86ed09112a88a97ebee852af3a4ca1ba86f6abb1c318faad974efba16d648341
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:penalty_step_hours
   kind: site_setting
@@ -5393,7 +5393,7 @@
   source:
     path: config/site_settings.yml
     sha256: c246b84077c4e909eed6b2426eaf25a84500b77843ab04e5490e6af09fa5a3f1
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:pop3_polling_delete_from_server
   kind: site_setting
@@ -5498,14 +5498,14 @@
   source:
     path: config/site_settings.yml
     sha256: bb011f8f3341321359891b760c85c30b3c377d7badf82758b4eb81aae1507885
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:post_menu_hidden_items
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 6db96f34d565d054a0a05fc350f4938b901133ee00bba7ad06e7433da07efc39
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:post_onebox_maxlength
   kind: site_setting
@@ -5533,14 +5533,14 @@
   source:
     path: config/site_settings.yml
     sha256: 86ed09112a88a97ebee852af3a4ca1ba86f6abb1c318faad974efba16d648341
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:prevent_uploads_only_posts
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 38ab9ca7993acbb98bd9baed49e28a1bfd0eecf5babfa121e09a567afe3a4200
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:previous_visit_timeout_hours
   kind: site_setting
@@ -5561,28 +5561,28 @@
   source:
     path: config/site_settings.yml
     sha256: 18464fab74189924756a3265357f10b556161572c11b64462409caba110266fd
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:prioritize_recently_used_tags
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: edc5a95ee4142763b70625b1fc5f80535da25bf14fbb7128ee6023c4c6559297
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:prioritize_username_in_ux
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 2c7904596746d45e1aa0d337f73641f8b29b92ab4167a28675c37384b591a4f9
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:privacy_policy_url
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 8bac150776a019d03589a44fe11a4122a24f5e34b4b1b8ef33954f124612b2dd
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:privacy_topic_id
   kind: site_setting
@@ -5673,7 +5673,7 @@
   source:
     path: config/site_settings.yml
     sha256: 085ef412464f54714a4a9dc6a0cb759e029a4322b42f642b945d7a90747ad507
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:pwa_display_browser_regex
   kind: site_setting
@@ -5771,7 +5771,7 @@
   source:
     path: config/site_settings.yml
     sha256: 6d7ba422f3a35539b1566fd4910d62463fec7addc955df0456132a1ba086c8b3
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:rebake_old_posts_count
   kind: site_setting
@@ -5799,14 +5799,14 @@
   source:
     path: config/site_settings.yml
     sha256: 005d14c657db7ff13fd67ee6db9a2e3c21e00f6205bef948307f867eae9ef18a
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:remove_and_replace_uncategorized
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 5855745791a9b9316263c2b5243cb75cf23763c9c9f3092bfea9561664dd8960
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:remove_full_quote
   kind: site_setting
@@ -5820,21 +5820,21 @@
   source:
     path: config/site_settings.yml
     sha256: 08a677447f67f9e5bbb43578ff6d7c10862de99d7ca21b73254da4dbcad4faff
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:remove_older_backups
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: ba64875bebdfe1566e6962b7a66f44ee6e8385650b9525dc091c4a01a74350cf
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:rename_faq_to_guidelines
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 15e47dfc25e8c4911e60e03fd96550c9ef46abe55e5f997baaccfcf0a91ede87
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:reply_by_email_address
   kind: site_setting
@@ -5855,7 +5855,7 @@
   source:
     path: config/site_settings.yml
     sha256: 1e1c9713d2ed95ce29b76248ba142cbead35419bdccd89014c8fcf74d480820d
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:require_change_email_confirmation
   kind: site_setting
@@ -5939,28 +5939,28 @@
   source:
     path: config/site_settings.yml
     sha256: b0d97bd7d064ca11ad98897c2587ac3c470d99f042054bf51ecbcd4505ba7eb5
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:reviewable_claiming
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: e0a4136c9405262a31f8f4c504205f3211f470a64ffc3809e8881e0cb02518d7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:reviewable_default_topics
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 86ed09112a88a97ebee852af3a4ca1ba86f6abb1c318faad974efba16d648341
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:reviewable_default_visibility
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 1364855572c5f9bda28845b384df0001e171f0fd13d03badc5f29b8042394438
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:reviewable_low_priority_threshold
   kind: site_setting
@@ -5974,14 +5974,14 @@
   source:
     path: config/site_settings.yml
     sha256: 60aedab5de75f594755f1994115ea1a5872960696aacd599994d6870653958c7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:reviewable_revision_reasons
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: cb78f0e099cc9360256b6729ad997bc28e7631db4e5b974eb6f3cef8e8d79ba2
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:revoke_api_keys_maxlife_days
   kind: site_setting
@@ -6198,7 +6198,7 @@
   source:
     path: config/site_settings.yml
     sha256: 16c2ce4ba6fc37667f160af9dc0cfcc179f8635802ca726c87ffd64ddd7d3d68
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:search_enable_recent_regular_posts_offset_size
   kind: site_setting
@@ -6212,7 +6212,7 @@
   source:
     path: config/site_settings.yml
     sha256: cd0a3dc5f3a7fdb2f8288ce98672f479fd5f3b478e1897975bc89475e59b5776
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:search_ignore_accents
   kind: site_setting
@@ -6303,7 +6303,7 @@
   source:
     path: config/site_settings.yml
     sha256: 86ed09112a88a97ebee852af3a4ca1ba86f6abb1c318faad974efba16d648341
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:secure_uploads_allow_embed_images_in_emails
   kind: site_setting
@@ -6324,21 +6324,21 @@
   source:
     path: config/site_settings.yml
     sha256: 47e07c91c9102f00de351daa6fe0673d639e075eba6fea8b626fe4030d7af3a4
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:selectable_avatars
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 82de7ced9ed11674acac9eecc3bc450b12f3f6d8768307639adc9c002a4bc6be
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:selectable_avatars_mode
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 6dcedd809045ad7538ece96d686bafd4aef9b168e134f872bd29d640ccd46a14
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:selectable_avatars_random_on_signup
   kind: site_setting
@@ -6401,21 +6401,21 @@
   source:
     path: config/site_settings.yml
     sha256: 575f93740faec6b75f7720642a7e9ec217cd3c41ab6a44b4aa4643c8925ea6c8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:set_locale_from_cookie
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 575f93740faec6b75f7720642a7e9ec217cd3c41ab6a44b4aa4643c8925ea6c8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:set_locale_from_param
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 575f93740faec6b75f7720642a7e9ec217cd3c41ab6a44b4aa4643c8925ea6c8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:share_anonymized_statistics
   kind: site_setting
@@ -6429,21 +6429,21 @@
   source:
     path: config/site_settings.yml
     sha256: 544f02c5c774d6c6ff20c89fa3c60ee4b9f92efc055f1745e5fed9ae5ade6ec9
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:share_quote_buttons
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: baead6bb24b3826c703020d13ba4e82c94ce33859fd1da6f79a6dadd07c81c51
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:share_quote_visibility
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: f0a9c11e82544c9dc09be2c0566dce096e4f6dd5e2a7e76f950b8d261dd0578b
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:shared_drafts_allowed_groups
   kind: site_setting
@@ -6471,7 +6471,7 @@
   source:
     path: config/site_settings.yml
     sha256: 1081947bd23af243552117e379598748d8f706a5061395c02f8f39138c64e35b
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:short_title
   kind: site_setting
@@ -6485,28 +6485,28 @@
   source:
     path: config/site_settings.yml
     sha256: 0fe0644501420fbd74845e8d550964629b769e587c5ca6ea93d984cd4e217440
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:show_bottom_topic_map
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: fc33e24c7652161cf1c38279a686e523bd4ffab537d92a871e8a1ec3c1de09ed
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:show_category_definitions_in_topic_lists
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 12d8c26bb89439a08ffad433c7b0deb61b048847c466a431b0900f53709a4301
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:show_copy_button_on_codeblocks
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: cac9886f2a82723ddcee551e362ff4c6d4c61adc3c675a7297c8722d143ae0b7
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:show_inactive_accounts
   kind: site_setting
@@ -6520,21 +6520,21 @@
   source:
     path: config/site_settings.yml
     sha256: fc33e24c7652161cf1c38279a686e523bd4ffab537d92a871e8a1ec3c1de09ed
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:show_pinned_excerpt_mobile
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: fc33e24c7652161cf1c38279a686e523bd4ffab537d92a871e8a1ec3c1de09ed
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:show_preview_for_form_templates
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 6f257aa136b88f2ced195307aa5dd36471c2a3836ffdba33eb199a57ee401640
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:show_published_pages_login_required
   kind: site_setting
@@ -6548,35 +6548,35 @@
   source:
     path: config/site_settings.yml
     sha256: 516e84327ed14520d9131d51a3a4b5d95924400e1c9090857d701c7656711296
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:show_signup_form_full_name_instructions
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: b31e27c5fede8f3079c7afc6f6446d8fad0c54f05c952d05de908b74a1c82a92
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:show_signup_form_password_instructions
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: b31e27c5fede8f3079c7afc6f6446d8fad0c54f05c952d05de908b74a1c82a92
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:show_signup_form_username_instructions
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: b31e27c5fede8f3079c7afc6f6446d8fad0c54f05c952d05de908b74a1c82a92
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:show_time_gap_days
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 4ca20845173e340cb3fe5217fca506d036ecbac355080d84861d68192df68efa
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:show_topic_featured_link_in_digest
   kind: site_setting
@@ -6590,14 +6590,14 @@
   source:
     path: config/site_settings.yml
     sha256: fc33e24c7652161cf1c38279a686e523bd4ffab537d92a871e8a1ec3c1de09ed
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:show_user_menu_avatars
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: dec458f9967ae98e77dec04a91dddc8a2f8ec5572a9c809cdcd23179c9e2a78b
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:sidebar_seeded
   kind: site_setting
@@ -6611,7 +6611,7 @@
   source:
     path: config/site_settings.yml
     sha256: 65ba8cf0e7c6e45ebbd76b00b83122c604aa110effa8638cf4dfffc1525d23c0
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:silence_new_user_sensitivity
   kind: site_setting
@@ -6625,21 +6625,21 @@
   source:
     path: config/site_settings.yml
     sha256: 86ed09112a88a97ebee852af3a4ca1ba86f6abb1c318faad974efba16d648341
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:simultaneous_uploads
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: a9f8e89e9b322e06b69fe71677089e6f5877f1c3c243d966292583ae0d63db9f
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:site_archived
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 86ed09112a88a97ebee852af3a4ca1ba86f6abb1c318faad974efba16d648341
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:site_contact_group_name
   kind: site_setting
@@ -6674,7 +6674,7 @@
   source:
     path: config/site_settings.yml
     sha256: ba04829ad03dfc1fdfe4b91dc95aa63d18f29a06d7f835053bb61717de0feb9e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:site_traffic_explorer_event_limit
   kind: site_setting
@@ -6737,7 +6737,7 @@
   source:
     path: config/site_settings.yml
     sha256: 9ff4f21d3ad327f9b0c803b15a789901d336d1d5ac01e12ed9c97e30a5c38ec3
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:soft_bounce_score
   kind: site_setting
@@ -6765,7 +6765,7 @@
   source:
     path: config/site_settings.yml
     sha256: 0d1d0d0ac0c953a85828862e7845a200d453cdd31ee4dfe98037274911d098fc
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:staff_edit_locks_post
   kind: site_setting
@@ -6814,14 +6814,14 @@
   source:
     path: config/site_settings.yml
     sha256: bc230d456e38ddae8c83cca404be5f4adef20709dcf6cda001efbd0442484544
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:suggested_topics
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 48a9bb0f0b2018e936a6ac8eda6777ed9e3033b33e447fb7abaa54576cf82450
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:suggested_topics_max_days_old
   kind: site_setting
@@ -6877,14 +6877,14 @@
   source:
     path: config/site_settings.yml
     sha256: 38ab9ca7993acbb98bd9baed49e28a1bfd0eecf5babfa121e09a567afe3a4200
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:support_mixed_text_direction
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 7c75408037e20641596d85748289364e3758e058e4b3da6f71ca42d39390d6d8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:suppress_digest_email_after_days
   kind: site_setting
@@ -6898,21 +6898,21 @@
   source:
     path: config/site_settings.yml
     sha256: a862dd5c8f12861ab2f016782ae26892ed3e2d0b35b044f718b3877bfff74d02
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:suppress_reply_directly_above
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: fc33e24c7652161cf1c38279a686e523bd4ffab537d92a871e8a1ec3c1de09ed
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:suppress_reply_directly_below
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: fc33e24c7652161cf1c38279a686e523bd4ffab537d92a871e8a1ec3c1de09ed
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:suppress_reply_when_quoting
   kind: site_setting
@@ -6940,14 +6940,14 @@
   source:
     path: config/site_settings.yml
     sha256: 74333649defb17e2a6364207bd26260fa24ac4a977523217e712544d3e4f4f96
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:svg_icon_subset
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: e357b7efe37f7a00dccf42ee79123fb9d0c9ad91c3c5134efd0a4f8fa806864a
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:system_user_max_attachment_size_kb
   kind: site_setting
@@ -6961,35 +6961,35 @@
   source:
     path: config/site_settings.yml
     sha256: 071ac9811c4357b6a81223b7baca807cef2769db97714c5401780b69e2435638
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:tag_topic_allowed_groups
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 5333f6f422a0a0b5a8a8adfacfe2a7011e64dafa7c1c5e78f4e4ae979ff74666
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:tagging_enabled
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 75c23d4d54d10af0fa1904bdcd6131046763afdaf05c2a350cc4a626a854ea42
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:tags_listed_by_group
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 819f3ecbe8f520255f2ca70e94a1a26cc23a23d5828ea2eb1b1872ec5e578ef1
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:tags_sort_alphabetically
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 603c1018887fe17f3af0a3a939f2bebd9cd1cf87947f969830a053340d60c8a4
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:theme_authorized_extensions
   kind: site_setting
@@ -7003,7 +7003,7 @@
   source:
     path: config/site_settings.yml
     sha256: 82d7db85db8b0ced012685a6649419f37c91dc2ccf41bd443c3c3d8b0de671b4
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:title_fancy_entities
   kind: site_setting
@@ -7059,7 +7059,7 @@
   source:
     path: config/site_settings.yml
     sha256: 7e569c30a9f515c145b3c4f92859eaba9b75575c593b52fb08ea5690d82b57cc
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:tl1_requires_time_spent_mins
   kind: site_setting
@@ -7178,7 +7178,7 @@
   source:
     path: config/site_settings.yml
     sha256: 23129c88e23d679ceeec48afacad6c58526ea1444a43467a199924199e27e869
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:tl3_promotion_min_duration
   kind: site_setting
@@ -7297,14 +7297,14 @@
   source:
     path: config/site_settings.yml
     sha256: 524938e154bf71c747f0cf1345c0d70149b2921913b553bb544441d33a749b6e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:top_page_default_timeframe
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 3a26980948758761fecbc8f5d9c3868f7c456d17dd2f299a6f4293fa93fc265c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:top_topics_formula_first_post_likes_multiplier
   kind: site_setting
@@ -7339,35 +7339,35 @@
   source:
     path: config/site_settings.yml
     sha256: fc33e24c7652161cf1c38279a686e523bd4ffab537d92a871e8a1ec3c1de09ed
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:topic_page_title_includes_category
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 3580e24916888c52bdeacd73b3777aeeb946dc4a135111b19e142cdd5bf156bb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:topic_post_like_heat_high
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 26f963f44b03d0d264cf6595a0a911e50becfcd66bd960283c8803eeaeae1f5c
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:topic_post_like_heat_low
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 3d45a429ce18640e1cd94679fe4333aa2ab3cb9922e236d65c4c4a72d923d5f6
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:topic_post_like_heat_medium
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 8e1dc69ad36a594712143fdf2f151bdcf2d407603470e90128e27cd7a6b0b3bb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:topic_timers_allowed_groups
   kind: site_setting
@@ -7388,21 +7388,21 @@
   source:
     path: config/site_settings.yml
     sha256: dd2d430dc046e192f049f4316158650eb59c470720db67b5d9850ab435ebb0f4
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:topic_views_heat_low
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: ab28a0919a7cd132dbf12759a067a48a3c34b40a9ac80b88e373972d1c3ad65b
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:topic_views_heat_medium
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 3007544b95897060e97f876fde24380fac2e554599625095f9360a7ef4ac1040
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:topics_per_period_in_top_page
   kind: site_setting
@@ -7430,14 +7430,14 @@
   source:
     path: config/site_settings.yml
     sha256: 8bac150776a019d03589a44fe11a4122a24f5e34b4b1b8ef33954f124612b2dd
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:traditional_markdown_linebreaks
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 38ab9ca7993acbb98bd9baed49e28a1bfd0eecf5babfa121e09a567afe3a4200
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:trim_incoming_emails
   kind: site_setting
@@ -7479,7 +7479,7 @@
   source:
     path: config/site_settings.yml
     sha256: 8a2284e3b466869cebfae517d1b33bdc4e556a384c07f2cb55b04a689873552d
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:unique_posts_mins
   kind: site_setting
@@ -7521,14 +7521,14 @@
   source:
     path: config/site_settings.yml
     sha256: f9e7eb6dbe4dd1264a3f8b048483f6cf0c76e9ff76ae0f7733934b82b488af21
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:update_whispers_allowed_groups_default
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 8faf7f7506aca254a686229c8b031b61e096f4af4bca1c2ab40d785fd510a5d8
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:uploaded_avatars_allowed_groups
   kind: site_setting
@@ -7542,7 +7542,7 @@
   source:
     path: config/site_settings.yml
     sha256: 86ed09112a88a97ebee852af3a4ca1ba86f6abb1c318faad974efba16d648341
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:use_email_for_username_and_name_suggestions
   kind: site_setting
@@ -7556,7 +7556,7 @@
   source:
     path: config/site_settings.yml
     sha256: 47e07c91c9102f00de351daa6fe0673d639e075eba6fea8b626fe4030d7af3a4
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:use_name_for_username_suggestions
   kind: site_setting
@@ -7570,7 +7570,7 @@
   source:
     path: config/site_settings.yml
     sha256: 47e07c91c9102f00de351daa6fe0673d639e075eba6fea8b626fe4030d7af3a4
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:use_site_small_logo_as_system_avatar
   kind: site_setting
@@ -7612,7 +7612,7 @@
   source:
     path: config/site_settings.yml
     sha256: fe58f4bc1039b7663b2bb901356621e30dfa08305b6441f00a4884784f714563
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:username_change_period
   kind: site_setting
@@ -7647,7 +7647,7 @@
   source:
     path: config/site_settings.yml
     sha256: 85c4dec11d3897775f6e9dbebd7c425700bafb4c03850d03cbfd5b9a0c461184
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:verbose_auth_token_logging
   kind: site_setting
@@ -7668,7 +7668,7 @@
   source:
     path: config/site_settings.yml
     sha256: ba04829ad03dfc1fdfe4b91dc95aa63d18f29a06d7f835053bb61717de0feb9e
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:verbose_upload_logging
   kind: site_setting
@@ -7696,7 +7696,7 @@
   source:
     path: config/site_settings.yml
     sha256: d5dbcf37247271737342c9688a25a0eae539715099903b9f7846853cc214afe9
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:video_conversion_enabled
   kind: site_setting
@@ -7717,7 +7717,7 @@
   source:
     path: config/site_settings.yml
     sha256: 0ff45601ed54e36483538c6b8fa0777b20bb23b6824d1dcb0183c75f083388ba
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:view_raw_email_allowed_groups
   kind: site_setting
@@ -7731,56 +7731,56 @@
   source:
     path: config/site_settings.yml
     sha256: 22e7ed1e27f9af19be7b090e1490982b984760ae33326068c915f844249c8616
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:warn_critical_js_deprecations
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 0ff45601ed54e36483538c6b8fa0777b20bb23b6824d1dcb0183c75f083388ba
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:warn_critical_js_deprecations_message
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 85c4dec11d3897775f6e9dbebd7c425700bafb4c03850d03cbfd5b9a0c461184
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:watched_words_regular_expressions
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: b4cc91cb9066db0363fcb78a87fff25d88b6ba04567159f70879254604a3e2bb
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:welcome_banner_image
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 81bb153cdc47a941cd4dfe256db65e93e173eda02618ff0b7efd5ad9184a3fc5
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:welcome_banner_location
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: 91ca44d8ceb3755a505e767e3dc6bcd50a4aaeb49883b606d871630eed167263
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:welcome_banner_page_visibility
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: bc6e7b9fb6d529bec2638f8675ad091144e266bc629144de74cc278b7d5e3c63
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:welcome_banner_text_color
   kind: site_setting
   source:
     path: config/site_settings.yml
     sha256: f5cda659a7fc2ecd1abdc1a3f7cb9a5910f8774b9882d9cc5a032f2ff8b5ab70
-  milestone: unassigned
+  milestone: M1
   status: todo
 - id: site_setting:welcome_topic_id
   kind: site_setting
@@ -7808,5 +7808,5 @@
   source:
     path: config/site_settings.yml
     sha256: 5fc13f1bd85e0af9f0ab95a22dc5707074c95d1cd3effe62c225c66d90a428e8
-  milestone: unassigned
+  milestone: M1
   status: todo

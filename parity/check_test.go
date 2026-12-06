@@ -80,3 +80,20 @@ func TestCheckFailsPortedWithoutDisgoPath(t *testing.T) {
 		}
 	}
 }
+
+func TestCheckFailsOnRuleMatchingNothing(t *testing.T) {
+	ms := []Milestone{{ID: "M1", State: "open", Rules: []Rule{
+		{Kind: Route, Match: "GET /latest"},
+		{Kind: Route, Match: "GET /nothing-here"},
+		{Kind: Action, Match: "GET /latest"}, // right glob, wrong kind
+	}}}
+	us := []Unit{{ID: "route:GET /latest", Kind: Route, Milestone: "M1", Status: Todo}}
+	ps := Check(us, ms, Evidence{}, t.TempDir())
+	assertProblem(t, ps, "", "milestone M1: rule route GET /nothing-here matches no unit")
+	assertProblem(t, ps, "", "milestone M1: rule action GET /latest matches no unit")
+	for _, p := range ps {
+		if strings.Contains(p.Msg, "rule route GET /latest ") {
+			t.Fatalf("matching rule reported: %v", p)
+		}
+	}
+}

@@ -52,10 +52,34 @@ func Check(us []Unit, ms []Milestone, ev Evidence, repoRoot string) []Problem {
 			}
 		}
 	}
+	ps = append(ps, deadRules(us, ms)...)
 	for _, u := range us {
 		ps = append(ps, checkUnit(u, state)...)
 	}
 	return ps
+}
+
+// deadRules reports milestone rules that match no unit: a typo or a unit
+// removed upstream would otherwise silently shrink the milestone.
+func deadRules(us []Unit, ms []Milestone) []Problem {
+	var ps []Problem
+	for _, m := range ms {
+		for _, r := range m.Rules {
+			if !ruleMatchesAny(r, us) {
+				ps = append(ps, Problem{"", fmt.Sprintf("milestone %s: rule %s %s matches no unit", m.ID, r.Kind, r.Match)})
+			}
+		}
+	}
+	return ps
+}
+
+func ruleMatchesAny(r Rule, us []Unit) bool {
+	for _, u := range us {
+		if u.Kind == r.Kind && ruleMatches(r, u) {
+			return true
+		}
+	}
+	return false
 }
 
 func checkUnit(u Unit, state map[string]string) []Problem {
