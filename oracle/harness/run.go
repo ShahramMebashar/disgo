@@ -29,6 +29,9 @@ type Config struct {
 	// Reset, when non-nil, is called for each side right after its database is
 	// reset and before the request, so per-process state (caches) starts clean.
 	Reset func(ctx context.Context, side string) error
+	// Settings, when non-nil, applies a case's site setting overrides to one
+	// side after its reset hook. A case with settings needs it.
+	Settings func(ctx context.Context, side string, values map[string]any) error
 	// Rebrand is applied to reference bodies and header values before diffing.
 	Rebrand Rebrand
 }
@@ -160,6 +163,19 @@ func resetHook(ctx context.Context, cfg Config, side string) error {
 	return nil
 }
 
+func settingsHook(ctx context.Context, cfg Config, side string, values map[string]any) error {
+	if len(values) == 0 {
+		return nil
+	}
+	if cfg.Settings == nil {
+		return fmt.Errorf("case has settings but the harness has no settings hook")
+	}
+	if err := cfg.Settings(ctx, side, values); err != nil {
+		return fmt.Errorf("settings hook %s: %w", side, err)
+	}
+	return nil
+}
+
 func drainSides(ctx context.Context, cfg Config, sides []*side) error {
 	if cfg.Drain == nil {
 		return nil
@@ -186,6 +202,9 @@ func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Clie
 			return nil, fmt.Errorf("reset %s: %w", s.db, err)
 		}
 		if err := resetHook(ctx, cfg, s.name); err != nil {
+			return nil, err
+		}
+		if err := settingsHook(ctx, cfg, s.name, c.Settings); err != nil {
 			return nil, err
 		}
 	}

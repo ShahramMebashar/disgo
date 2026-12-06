@@ -1,6 +1,7 @@
 package harness
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"strings"
@@ -81,5 +82,42 @@ func TestHTMLBodyMode(t *testing.T) {
 	d := responseDiffs(Config{}, c, mk(`<p>hello</p>`, `<p>hullo</p>`))
 	if len(d) != 1 || d[0].Path != "body.p[0]#text" {
 		t.Fatalf("diffs: %+v", d)
+	}
+}
+
+func TestLoadCorpusParsesSettingsOverlay(t *testing.T) {
+	d := t.TempDir()
+	write(t, filepath.Join(d, "a", "1.yaml"), "id: c1\nunits: [u]\nsettings: {login_required: true, title: Forum, max_tags_in_filter_list: 7}\nrequest: {path: /}\ncompare: {status: true}\n")
+	cs, err := LoadCorpus(d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]any{"login_required": true, "title": "Forum", "max_tags_in_filter_list": 7}
+	if len(cs[0].Settings) != 3 || cs[0].Settings["login_required"] != true || cs[0].Settings["title"] != "Forum" ||
+		cs[0].Settings["max_tags_in_filter_list"] != 7 {
+		t.Fatalf("settings %#v, want %#v", cs[0].Settings, want)
+	}
+}
+
+func TestSettingsHookAppliesOverlayPerSide(t *testing.T) {
+	ctx := t.Context()
+	if err := settingsHook(ctx, Config{}, "ref", nil); err != nil {
+		t.Fatalf("no settings needs no hook: %v", err)
+	}
+	if err := settingsHook(ctx, Config{}, "ref", map[string]any{"a": 1}); err == nil {
+		t.Fatal("settings without a hook must fail")
+	}
+	var got []string
+	cfg := Config{Settings: func(_ context.Context, side string, v map[string]any) error {
+		got = append(got, side+":"+v["login_required"].(string))
+		return nil
+	}}
+	for _, side := range []string{"ref", "disgo"} {
+		if err := settingsHook(ctx, cfg, side, map[string]any{"login_required": "t"}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if strings.Join(got, ",") != "ref:t,disgo:t" {
+		t.Fatalf("hook calls %v", got)
 	}
 }

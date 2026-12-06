@@ -28,10 +28,11 @@ var siteJSONAnonKeys = []string{
 	"upcoming_changes_with_css", "access_control", "archetypes", "user_fields", "auth_providers",
 }
 
-// siteTest isolates the Redis database the anon site JSON cache lives in.
+// siteTest starts with an empty test Redis database (tests.New selects
+// REDIS_DB 15), where the anon site JSON cache lives.
 func siteTest(t *testing.T) *laraveltest.Client {
 	t.Helper()
-	c := tests.New(t, laraveltest.Env(map[string]string{"REDIS_DB": "15"}))
+	c := tests.New(t)
 	if err := redis.From(c.Context()).FlushDB(c.Context()).Err(); err != nil {
 		t.Fatalf("redis: %v", err)
 	}

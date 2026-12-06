@@ -41,6 +41,20 @@ after_initialize do
         render json: { reset: true }
       end
 
+      # Per-case site setting overrides (oracle harness `settings:`), set
+      # through the normal setters so overrides, caches and MessageBus
+      # notifications behave as on a live site: {name: value}.
+      def settings
+        body = json_body
+        if !body.is_a?(Hash)
+          return render json: { error: "body must be an object" }, status: 422
+        end
+        body.each { |name, value| SiteSetting.public_send("#{name}=", value) }
+        render json: { settings: body.keys }
+      rescue StandardError => e
+        render json: { error: "#{e.class}: #{e.message}" }, status: 422
+      end
+
       def seed
         counts = Seeder.new(json_body).seed!
         render json: { seeded: counts }
@@ -130,6 +144,7 @@ after_initialize do
     get "/disgo-oracle/ping" => "disgo_oracle/ping#index"
     post "/disgo-oracle/reset" => "disgo_oracle/helpers#reset"
     post "/disgo-oracle/seed" => "disgo_oracle/helpers#seed"
+    post "/disgo-oracle/settings" => "disgo_oracle/helpers#settings"
     post "/disgo-oracle/refresh-derived" => "disgo_oracle/helpers#refresh_derived"
     post "/disgo-oracle/cook" => "disgo_oracle/helpers#cook"
     get "/disgo-oracle/emoji-unicode" => "disgo_oracle/helpers#emoji_unicode"

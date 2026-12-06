@@ -13,6 +13,7 @@ import (
 	"go.laravel.com/config"
 	"go.laravel.com/db"
 	"go.laravel.com/queue"
+	"go.laravel.com/redis"
 	"go.laravel.com/web"
 )
 
@@ -48,16 +49,26 @@ func Drain(r *web.Request) *web.Response {
 	}
 }
 
-// Reset flushes the application cache store and discards idle pooled database
-// connections, so a test that recreated the database never reuses a dead one.
+// Reset flushes the application cache store and Redis database and discards
+// idle pooled database connections, so a test that recreated the database
+// never reuses a dead one.
 func Reset(r *web.Request) *web.Response {
 	ctx := r.Context()
 	if pool := db.From(ctx).Pool(); pool != nil {
 		pool.SetMaxIdleConns(0)
 		pool.SetMaxIdleConns(cmp.Or(config.From(ctx).Database.MaxConnections, 10))
 	}
-	if err := cache.Flush(r.Context()); err != nil {
-		return web.JSON(map[string]string{"error": err.Error()}).WithStatus(http.StatusInternalServerError)
+	if err := flush(r); err != nil {
+		return failure(http.StatusInternalServerError, err)
 	}
 	return web.JSON(map[string]bool{"reset": true})
+}
+
+// flush empties the cache store and Disgo's Redis database, as the
+// reference's reset flushes its Redis (Discourse.redis.flushdb).
+func flush(r *web.Request) error {
+	if err := cache.Flush(r.Context()); err != nil {
+		return err
+	}
+	return redis.From(r.Context()).FlushDB(r.Context()).Err()
 }

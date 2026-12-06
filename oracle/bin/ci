@@ -16,6 +16,9 @@ psql -c "CREATE DATABASE disgo_app TEMPLATE disgo_snapshot"
 
 export DATABASE_URL="postgres://postgres:disgo@127.0.0.1:55432/disgo_app"
 export QUEUE_CONNECTION=sync
+# Disgo shares the oracle's Redis server but not its database (the reference
+# uses db 0); /__test/reset flushes Disgo's.
+export REDIS_URL="redis://127.0.0.1:56379" REDIS_DB=2 REDIS_CACHE_DB=3
 go build -tags disgotest -o "${TMPDIR:-/tmp}/disgo-ci" .
 go run . migrate --force
 

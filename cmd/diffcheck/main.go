@@ -61,22 +61,10 @@ func run(corpus, ref, disgo, pg, out, volatile, idkeys, rebrandPath string) erro
 	if err := probeTestAPI(ctx, disgo); err != nil {
 		return err
 	}
-	results, runErr := harness.Run(ctx, harness.Config{
+	cfg := withHooks(harness.Config{
 		RefURL: ref, DisgoURL: disgo, AdminPG: pg, Volatile: vol, IDKeys: keys, Migrations: migrationNames(), Rebrand: rebrand,
-		Drain: func(ctx context.Context, side string) error {
-			// The reference drains itself (Jobs.run_immediately!).
-			if side != "disgo" {
-				return nil
-			}
-			return postOK(ctx, disgo+"/__test/drain")
-		},
-		Reset: func(ctx context.Context, side string) error {
-			if side == "ref" {
-				return postOK(ctx, ref+"/disgo-oracle/reset")
-			}
-			return postOK(ctx, disgo+"/__test/reset")
-		},
-	}, cases)
+	})
+	results, runErr := harness.Run(ctx, cfg, cases)
 	if results == nil {
 		results = []harness.Result{}
 	}
@@ -102,6 +90,32 @@ func run(corpus, ref, disgo, pg, out, volatile, idkeys, rebrandPath string) erro
 		os.Exit(1)
 	}
 	return nil
+}
+
+// withHooks adds the per-side drain, reset and settings hooks: the
+// disgo-oracle plugin endpoints on the reference, /__test/* on Disgo.
+func withHooks(cfg harness.Config) harness.Config {
+	ref, disgo := cfg.RefURL, cfg.DisgoURL
+	cfg.Drain = func(ctx context.Context, side string) error {
+		// The reference drains itself (Jobs.run_immediately!).
+		if side != "disgo" {
+			return nil
+		}
+		return postOK(ctx, disgo+"/__test/drain")
+	}
+	cfg.Reset = func(ctx context.Context, side string) error {
+		if side == "ref" {
+			return postOK(ctx, ref+"/disgo-oracle/reset")
+		}
+		return postOK(ctx, disgo+"/__test/reset")
+	}
+	cfg.Settings = func(ctx context.Context, side string, values map[string]any) error {
+		if side == "ref" {
+			return postJSON(ctx, ref+"/disgo-oracle/settings", values)
+		}
+		return postJSON(ctx, disgo+"/__test/settings", values)
+	}
+	return cfg
 }
 
 func migrationNames() []string {

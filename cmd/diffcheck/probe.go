@@ -1,7 +1,9 @@
 package main
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -23,19 +25,33 @@ func (e *statusError) Error() string {
 }
 
 // postOK POSTs an empty body to url and requires a 2xx response.
-func postOK(ctx context.Context, url string) error {
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, nil)
+func postOK(ctx context.Context, url string) error { return postJSON(ctx, url, nil) }
+
+// postJSON POSTs body (nil: none) as JSON and fails on a non-2xx status.
+func postJSON(ctx context.Context, url string, body any) error {
+	var rd io.Reader
+	if body != nil {
+		b, err := json.Marshal(body)
+		if err != nil {
+			return err
+		}
+		rd = bytes.NewReader(b)
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, rd)
 	if err != nil {
 		return err
+	}
+	if body != nil {
+		req.Header.Set("Content-Type", "application/json")
 	}
 	resp, err := httpClient.Do(req)
 	if err != nil {
 		return err
 	}
 	defer func() { _ = resp.Body.Close() }()
-	body, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<10))
+	msg, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<10))
 	if resp.StatusCode/100 != 2 {
-		return &statusError{url: url, status: resp.StatusCode, body: string(body)}
+		return &statusError{url: url, status: resp.StatusCode, body: string(msg)}
 	}
 	return nil
 }
