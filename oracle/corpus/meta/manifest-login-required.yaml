@@ -1,0 +1,13 @@
+# The manifest skips the login redirect; login_required only adds Discourse-No-Onebox.
+id: manifest-login-required
+units: ["route:GET /manifest.webmanifest", "action:metadata#manifest"]
+fixture: basic
+settings:
+  login_required: true
+request:
+  method: GET
+  path: /manifest.webmanifest
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Vary, Discourse-No-Onebox]
+  body: json

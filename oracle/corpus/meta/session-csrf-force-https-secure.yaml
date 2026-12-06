@@ -1,0 +1,15 @@
+# Behind a TLS-terminating proxy the cookie is sent, marked secure.
+id: session-csrf-force-https-secure
+units: ["route:GET /session/csrf", "action:session#csrf"]
+fixture: basic
+settings:
+  force_https: true
+request:
+  method: GET
+  path: /session/csrf.json
+  headers:
+    X-Forwarded-Proto: https
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Set-Cookie]
+  body: json

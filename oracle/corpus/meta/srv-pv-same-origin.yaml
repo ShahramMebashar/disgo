@@ -1,0 +1,16 @@
+# Request tracker beacon (request_tracker.rb:336-343): same host as the base URL.
+id: srv-pv-same-origin
+units: ["model:browser_pageview_event"]
+fixture: basic
+request:
+  method: POST
+  path: /srv/pv
+  headers:
+    Origin: http://localhost
+    Content-Type: application/json
+  body: "{}"
+compare:
+  status: true
+  headers: [Content-Type, Set-Cookie]
+  body: text
+  db: true

@@ -1,0 +1,10 @@
+id: favicon-proxied
+units: ["route:GET /favicon/proxied", "action:static#favicon"]
+fixture: basic
+request:
+  method: GET
+  path: /favicon/proxied
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Vary, Access-Control-Allow-Origin, Set-Cookie]
+  body: text

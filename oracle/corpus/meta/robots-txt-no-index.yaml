@@ -1,0 +1,12 @@
+id: robots-txt-no-index
+units: ["route:GET /robots.txt", "action:robots_txt#index"]
+fixture: basic
+settings:
+  allow_index_in_robots_txt: false
+request:
+  method: GET
+  path: /robots.txt
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Vary]
+  body: text

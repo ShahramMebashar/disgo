@@ -1,0 +1,14 @@
+# force_https makes the session cookie secure and Rack does not send a secure
+# cookie over plain HTTP: no Set-Cookie at all.
+id: session-csrf-force-https
+units: ["route:GET /session/csrf", "action:session#csrf"]
+fixture: basic
+settings:
+  force_https: true
+request:
+  method: GET
+  path: /session/csrf.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Set-Cookie]
+  body: json

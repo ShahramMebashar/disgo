@@ -1,0 +1,14 @@
+# The Ember app asks for the token with X-Requested-With; the token and the
+# encrypted session cookie value are normalized by the harness on both sides.
+id: session-csrf
+units: ["route:GET /session/csrf", "action:session#csrf"]
+fixture: basic
+request:
+  method: GET
+  path: /session/csrf
+  headers:
+    X-Requested-With: XMLHttpRequest
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Vary, Set-Cookie]
+  body: json

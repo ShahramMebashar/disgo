@@ -32,6 +32,18 @@
   to: '<Tags>disgo forum</Tags>'
   source: app/views/metadata/opensearch.xml.erb:5
 
+# Service worker (app/views/static/service-worker.js.erb): a comment and the
+# share-target cache names. Disgo's copy spells them with its own name.
+- from: 'focus/open a standalone Discourse window'
+  to: 'focus/open a standalone Disgo window'
+  source: app/views/static/service-worker.js.erb:48
+- from: "var SHARE_TARGET_CACHE = 'discourse-share-target';"
+  to: "var SHARE_TARGET_CACHE = 'disgo-share-target';"
+  source: app/views/static/service-worker.js.erb:135
+- from: "var SHARE_TARGET_KEY_PREFIX = '/__discourse_share_target__/';"
+  to: "var SHARE_TARGET_KEY_PREFIX = '/__disgo_share_target__/';"
+  source: app/views/static/service-worker.js.erb:136
+
 # The default site title. SiteSetting.title defaults to "Discourse"
 # (config/site_settings.yml:115); Disgo's default is "Disgo". These only fire on
 # sites that keep the default title (vol_* volumes, the anon fixture). Each is

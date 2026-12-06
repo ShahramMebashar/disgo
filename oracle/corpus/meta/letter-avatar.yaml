@@ -1,0 +1,11 @@
+# The upstream bytes are network dependent: status and headers only.
+id: letter-avatar
+units: ["route:GET /letter_avatar_proxy/:version/letter/:letter/:color/:size.png", "action:user_avatars#show_proxy_letter"]
+fixture: basic
+request:
+  method: GET
+  path: /letter_avatar_proxy/v4/letter/a/ff0000/45.png
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Last-Modified, Access-Control-Allow-Origin, Content-Transfer-Encoding, Set-Cookie]
+  body: none

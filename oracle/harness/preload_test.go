@@ -129,3 +129,19 @@ func TestNonceNormalizerIgnoresOtherAttributes(t *testing.T) {
 		t.Fatalf("got %s", got)
 	}
 }
+
+func TestCSRFAndSessionCookieAreNormalized(t *testing.T) {
+	got := string(normalizeVolatileBody([]byte(`{"csrf":"abcd-_xyz"}`)))
+	if got != `{"csrf":"<csrf 9>"}` {
+		t.Fatalf("csrf body = %s", got)
+	}
+	for in, want := range map[string]string{
+		"_forum_session=abc%2Fdef%3D%3D; path=/; HttpOnly": "_forum_session=<session>; path=/; HttpOnly",
+		"a=1; path=/, _forum_session=zzz; path=/":          "a=1; path=/, _forum_session=<session>; path=/",
+		"other_forum_session=keep; path=/":                 "other_forum_session=keep; path=/",
+	} {
+		if got := normalizeVolatileHeader("Set-Cookie", in); got != want {
+			t.Errorf("Set-Cookie %q = %q, want %q", in, got, want)
+		}
+	}
+}

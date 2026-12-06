@@ -1,0 +1,12 @@
+id: robots-txt-allowed-crawlers
+units: ["route:GET /robots.txt", "action:robots_txt#index"]
+fixture: basic
+settings:
+  allowed_crawler_user_agents: "Googlebot|Bingbot"
+request:
+  method: GET
+  path: /robots.txt
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Vary]
+  body: text

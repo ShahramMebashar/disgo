@@ -1,0 +1,15 @@
+id: srv-pv-cross-origin-403
+units: ["model:browser_pageview_event"]
+fixture: basic
+request:
+  method: POST
+  path: /srv/pv
+  headers:
+    Origin: http://evil.example
+    Content-Type: application/json
+  body: "{}"
+compare:
+  status: true
+  headers: [Content-Type, Set-Cookie]
+  body: text
+  db: true

@@ -1,0 +1,12 @@
+id: robots-txt-overridden
+units: ["route:GET /robots.txt", "action:robots_txt#index"]
+fixture: basic
+settings:
+  overridden_robots_txt: "User-agent: *\nDisallow: /x"
+request:
+  method: GET
+  path: /robots.txt
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Vary]
+  body: text

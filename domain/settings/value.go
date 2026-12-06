@@ -76,6 +76,9 @@ func (s *Settings) Value(name string) any {
 	return v
 }
 
+// List is a list setting split like String#split("|"): trailing empty fields are dropped.
+func (s *Settings) List(name string) []string { return rubySplit(s.String(name)) }
+
 func (s *Settings) locale() string {
 	if v, ok := s.values.Get("default_locale"); ok && v != "" {
 		return v

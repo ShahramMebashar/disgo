@@ -1,0 +1,10 @@
+id: manifest
+units: ["route:GET /manifest.webmanifest", "action:metadata#manifest"]
+fixture: basic
+request:
+  method: GET
+  path: /manifest.webmanifest
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Vary, Set-Cookie]
+  body: json

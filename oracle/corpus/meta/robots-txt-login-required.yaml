@@ -1,0 +1,13 @@
+# login_required drops the Sitemap line; robots.txt skips the login redirect.
+id: robots-txt-login-required
+units: ["route:GET /robots.txt", "action:robots_txt#index"]
+fixture: basic
+settings:
+  login_required: true
+request:
+  method: GET
+  path: /robots.txt
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Vary, Set-Cookie, Discourse-No-Onebox]
+  body: text

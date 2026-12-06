@@ -187,17 +187,25 @@ var (
 	nonceAttrRe  = regexp.MustCompile(`(\s)nonce="[^"]*"`)
 	nonceCSPRe   = regexp.MustCompile(`'nonce-[^']*'`)
 	trackViewRe  = regexp.MustCompile(`(<meta name="discourse-track-view-session-id" content=")[^"]*"`)
+	csrfRe       = regexp.MustCompile(`("csrf":")([^"]*)"`)
+	sessionRe    = regexp.MustCompile(`(^|[\s,])(_forum_session=)[^;,\s]*`)
 	volatileHdrs = map[string]bool{"X-Request-Id": true, "X-Runtime": true}
 )
 
 func normalizeVolatileBody(b []byte) []byte {
 	b = nonceAttrRe.ReplaceAll(b, []byte(`${1}nonce="<nonce>"`))
-	return trackViewRe.ReplaceAll(b, []byte(`${1}<session>"`))
+	b = trackViewRe.ReplaceAll(b, []byte(`${1}<session>"`))
+	// The CSRF token is random; only its length is compared.
+	return csrfRe.ReplaceAllFunc(b, func(m []byte) []byte {
+		g := csrfRe.FindSubmatch(m)
+		return []byte(fmt.Sprintf(`%s<csrf %d>"`, g[1], len(g[2])))
+	})
 }
 
 func normalizeVolatileHeader(name, v string) string {
 	if v != "" && volatileHdrs[http.CanonicalHeaderKey(name)] {
 		return "<volatile>"
 	}
+	v = sessionRe.ReplaceAllString(v, "${1}${2}<session>")
 	return nonceCSPRe.ReplaceAllString(v, "'nonce-<nonce>'")
 }

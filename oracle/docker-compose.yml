@@ -95,7 +95,7 @@ services:
       context: ..
       dockerfile: Dockerfile
       args:
-        DISGO_COMMIT: ${DISGO_COMMIT:-unknown}
+        DISGO_COMMIT: ${DISGO_COMMIT-}
     image: disgo-bench:latest
     ports:
       - "127.0.0.1:8100:8000"

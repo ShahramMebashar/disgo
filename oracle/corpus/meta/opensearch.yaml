@@ -1,0 +1,10 @@
+id: opensearch
+units: ["route:GET /opensearch", "action:metadata#opensearch"]
+fixture: basic
+request:
+  method: GET
+  path: /opensearch.xml
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Vary, Set-Cookie]
+  body: text

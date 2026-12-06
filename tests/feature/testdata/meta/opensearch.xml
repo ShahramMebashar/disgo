@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>Disgo Test Forum Search</ShortName>
+  <Description>Search for posts on Disgo Test Forum</Description>
+  <Tags>disgo forum</Tags>
+    <Image type="image/png">http://localhost/uploads/default/optimized/1X/_b68166f4bb46bfd2d40d915426ff6a39607e4ea_2_32x32.png</Image>
+  <Url type="application/opensearchdescription+xml" rel="self" template="http://localhost/opensearch.xml"/>
+  <Url type="text/html" template="http://localhost/search?q={searchTerms}"/>
+  <Query role="example" searchTerms="search term"/>
+</OpenSearchDescription>

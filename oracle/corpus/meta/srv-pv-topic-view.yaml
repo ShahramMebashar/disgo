@@ -1,0 +1,20 @@
+# A beacon with a topic id: TopicViewItem.add (topic_views, topics.views,
+# topic_view_stats) plus the BrowserPageviewEvent row. X-Forwarded-For makes
+# both sides see the same client address (the oracle sits behind Docker).
+id: srv-pv-topic-view
+units: ["model:topic_view_item", "model:topic_view_stat", "model:browser_pageview_event"]
+fixture: basic
+request:
+  method: POST
+  path: /srv/pv
+  headers:
+    Origin: http://localhost
+    Content-Type: application/json
+    X-Forwarded-For: 203.0.113.9
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+  body: "{\"topic_id\":3,\"url\":\"http://localhost/t/about-the-general-category/3\",\"referrer\":\"https://www.example.com/a/?utm_source=x\",\"session_id\":\"abcdefabcdefabcdefabcdefabcdefab\",\"language\":\"en-US\",\"navigation\":false}"
+compare:
+  status: true
+  headers: [Content-Type, Set-Cookie]
+  body: text
+  db: true

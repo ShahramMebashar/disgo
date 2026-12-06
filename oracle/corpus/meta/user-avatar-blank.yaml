@@ -1,0 +1,10 @@
+id: user-avatar-blank
+units: ["route:GET /user_avatar/:hostname/:username/:size/:version.png", "action:user_avatars#show"]
+fixture: basic
+request:
+  method: GET
+  path: /user_avatar/localhost/nouser/45/1.png
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Last-Modified, Access-Control-Allow-Origin, Content-Transfer-Encoding, Set-Cookie]
+  body: text

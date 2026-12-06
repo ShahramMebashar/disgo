@@ -1,0 +1,10 @@
+id: service-worker
+units: ["route:GET /service-worker.js", "action:static#service_worker_asset"]
+fixture: basic
+request:
+  method: GET
+  path: /service-worker.js
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Vary, Access-Control-Allow-Origin, Set-Cookie]
+  body: text

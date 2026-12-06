@@ -19,6 +19,10 @@ import (
 	"app/services"
 )
 
+// trustedProxies is ActionDispatch::RemoteIp::TRUSTED_PROXIES: the loopback
+// and private ranges whose X-Forwarded-* headers the reference believes.
+var trustedProxies = []string{"127.0.0.0/8", "::1/128", "fc00::/7", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"}
+
 // Options returns the application options.
 func Options() laravel.Options {
 	return laravel.Options{
@@ -30,6 +34,7 @@ func Options() laravel.Options {
 			Health:   "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+			m.Proxies = trustedProxies
 			m.Web.Append(inertia.Middleware{
 				Share:     share,
 				ErrorPage: "Error",
