@@ -79,7 +79,7 @@ func (s *Settings) audience(d *Def, groups map[string][]int) ([]int, bool) {
 	u := d.Upcoming
 	if u.GroupSetting != "" {
 		if gd, ok := s.byName[u.GroupSetting]; ok && gd.Type == TypeGroupList {
-			return s.groupListMap(u.GroupSetting), true
+			return s.GroupListMap(u.GroupSetting), true
 		}
 		return nil, true
 	}
@@ -94,10 +94,10 @@ func (s *Settings) audience(d *Def, groups map[string][]int) ([]int, bool) {
 	return ids, len(ids) > 0
 }
 
-// groupListMap is the `<group_list>_map` getter: ids, with everyone (0)
+// GroupListMap is the `<group_list>_map` getter: ids, with everyone (0)
 // read as logged_in_users (5) while
 // granular_anonymous_and_logged_in_groups_permissions is enabled.
-func (s *Settings) groupListMap(name string) []int {
+func (s *Settings) GroupListMap(name string) []int {
 	var ids []int
 	for _, p := range rubySplit(s.String(name)) {
 		ids = append(ids, int(rubyToI(p)))

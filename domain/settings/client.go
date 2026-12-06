@@ -17,7 +17,7 @@ func ClientJSON(defs []Def, v Values, uploads UploadURLs) ([]byte, error) {
 		if !d.Client || d.Themeable {
 			continue
 		}
-		obj.set(d.Name, s.clientValue(d))
+		obj.Set(d.Name, s.clientValue(d))
 	}
 	return encode(obj, false)
 }
@@ -157,7 +157,7 @@ func (s *Settings) logoDimensions() object {
 	for _, name := range []string{"logo", "logo_dark", "logo_small", "logo_small_dark", "mobile_logo", "mobile_logo_dark"} {
 		u, ok := s.upload(s.Value(name))
 		if ok && u.Width > 0 && u.Height > 0 {
-			obj.set(s.uploads.FullURL(u.URL), object{{"width", u.Width}, {"height", u.Height}})
+			obj.Set(s.uploads.FullURL(u.URL), object{{"width", u.Width}, {"height", u.Height}})
 		}
 	}
 	return obj

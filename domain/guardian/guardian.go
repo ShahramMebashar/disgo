@@ -1,0 +1,278 @@
+// Package guardian is Discourse's Guardian: what a principal may see. M1
+// ports the anonymous principal only (research §7).
+//
+// Derived from Discourse (GPLv2): lib/guardian.rb,
+// lib/guardian/{category,topic,post,user,tag}_guardian.rb.
+package guardian
+
+import (
+	"slices"
+
+	"app/domain/category"
+	"app/domain/settings"
+)
+
+// Group::AUTO_GROUPS ids the anonymous rules read.
+const (
+	GroupEveryone       = 0
+	GroupAnonymousUsers = 4
+)
+
+// Post.types (app/models/post.rb:192-194).
+const (
+	PostTypeRegular         = 1
+	PostTypeModeratorAction = 2
+	PostTypeSmallAction     = 3
+	PostTypeWhisper         = 4
+)
+
+// TrustLevel ids (TrustLevel.levels).
+const (
+	TrustLevelBasic  = 1
+	TrustLevelMember = 2
+)
+
+// Principal is the user a Guardian answers for (Guardian#@user).
+type Principal interface {
+	Anonymous() bool
+	Admin() bool
+	Staff() bool
+	Moderator() bool
+	Whisperer() bool
+	// HasTrustLevel is User#has_trust_level?.
+	HasTrustLevel(level int) bool
+	// SecureCategoryIDs is User#secure_category_ids.
+	SecureCategoryIDs() []int64
+	// InAnyGroups is User#in_any_groups?.
+	InAnyGroups(groupIDs []int) bool
+}
+
+// TopicFacts is what topic visibility reads from a topics row.
+type TopicFacts struct {
+	ID             int64
+	UserID         int64
+	Category       category.Category
+	Visible        bool
+	Deleted        bool
+	PrivateMessage bool
+	SharedDraft    bool
+}
+
+// PostFacts is what post visibility reads from a posts row and its topic.
+type PostFacts struct {
+	ID       int64
+	UserID   int64
+	Topic    TopicFacts
+	PostType int
+	Deleted  bool
+	Hidden   bool
+}
+
+// UserFacts is what profile visibility reads from users, user_stats and user_options.
+type UserFacts struct {
+	ID          int64
+	Staff       bool
+	TrustLevel  int
+	PostCount   int // user_stats.post_count; 0 without a user_stats row
+	HideProfile bool
+}
+
+// Guardian answers visibility questions for one principal.
+type Guardian struct {
+	user Principal
+	s    *settings.Settings
+}
+
+// New is Guardian.new(user).
+func New(user Principal, s *settings.Settings) *Guardian { return &Guardian{user: user, s: s} }
+
+// IsAdmin is Guardian#is_admin?.
+func (g *Guardian) IsAdmin() bool { return g.user.Admin() }
+
+// IsStaff is Guardian#is_staff?.
+func (g *Guardian) IsStaff() bool { return g.user.Staff() }
+
+// Anonymous is Guardian#anonymous?.
+func (g *Guardian) Anonymous() bool { return g.user.Anonymous() }
+
+// LoginRequired is SiteSetting.login_required for an anonymous principal:
+// redirect_to_login_if_required (application_controller.rb:908-951).
+func (g *Guardian) LoginRequired() bool { return g.user.Anonymous() && g.s.Bool("login_required") }
+
+// CanSearch is guardian.rb:218-220.
+func (g *Guardian) CanSearch() bool { return !g.user.Anonymous() || g.s.Bool("allow_anonymous_search") }
+
+// CanLazyLoadCategories is guardian.rb:703-705.
+func (g *Guardian) CanLazyLoadCategories() bool {
+	return g.user.InAnyGroups(g.s.GroupListMap("lazy_load_categories_groups"))
+}
+
+func (g *Guardian) secureCategory(id int64) bool {
+	return slices.Contains(g.user.SecureCategoryIDs(), id)
+}
+
+// CanSeeCategory is category_guardian.rb:37-43 (staged email-in categories are not modelled).
+func (g *Guardian) CanSeeCategory(c category.Category) bool {
+	if g.user.Admin() && !g.s.Bool("suppress_secured_categories_from_admin") {
+		return true
+	}
+	return !c.ReadRestricted || g.secureCategory(c.ID)
+}
+
+// CanSeeSerializedCategory is category_guardian.rb:29-35.
+func (g *Guardian) CanSeeSerializedCategory(id int64, readRestricted bool) bool {
+	return !readRestricted || g.secureCategory(id)
+}
+
+// CanEditSerializedCategory is category_guardian.rb:16-22.
+func (g *Guardian) CanEditSerializedCategory(id int64, readRestricted bool) bool {
+	return g.user.Admin() || (g.s.Bool("moderators_manage_categories") && g.user.Moderator() &&
+		g.CanSeeSerializedCategory(id, readRestricted))
+}
+
+// AllowedCategoryIDs is category_guardian.rb:61-67: unrestricted categories
+// (in the given order), then the principal's secure category ids.
+func (g *Guardian) AllowedCategoryIDs(all []category.Category) []int64 {
+	var ids []int64
+	for _, c := range all {
+		if !c.ReadRestricted {
+			ids = append(ids, c.ID)
+		}
+	}
+	return append(ids, g.user.SecureCategoryIDs()...)
+}
+
+// CanSeeSharedDraft is topic_guardian.rb:30-32.
+func (g *Guardian) CanSeeSharedDraft() bool {
+	return g.user.InAnyGroups(g.s.GroupListMap("shared_drafts_allowed_groups"))
+}
+
+// CanSeeWhispers is topic_guardian.rb:38-40.
+func (g *Guardian) CanSeeWhispers() bool { return g.user.Whisperer() }
+
+// CanSeeUnlistedTopics is topic_guardian.rb:273-275.
+func (g *Guardian) CanSeeUnlistedTopics() bool {
+	return g.user.Staff() || g.user.HasTrustLevel(4)
+}
+
+// CanSeeTopic is topic_guardian.rb:254-271 with hide_deleted. Deleted topics
+// stay hidden: category group moderation and delete-all rights are staff-only
+// and not modelled for the anonymous principal.
+func (g *Guardian) CanSeeTopic(t TopicFacts) bool {
+	if g.user.Admin() && !g.s.Bool("suppress_secured_categories_from_admin") {
+		return true
+	}
+	if t.Deleted {
+		return false
+	}
+	if t.PrivateMessage {
+		return false // M1: no authenticated principal, so no allowed users
+	}
+	if t.SharedDraft && !g.CanSeeSharedDraft() {
+		return false
+	}
+	return g.CanSeeCategory(t.Category)
+}
+
+// CanDiscoverTopic is topic_guardian.rb:280-283: unlisted topics are
+// readable by link but never offered in lists.
+func (g *Guardian) CanDiscoverTopic(t TopicFacts) bool {
+	if !g.CanSeeTopic(t) {
+		return false
+	}
+	return t.Visible || g.CanSeeUnlistedTopics() // is_my_own? needs an authenticated principal
+}
+
+// visiblePostTypes is Topic.visible_post_types (topic.rb:585-591).
+func (g *Guardian) visiblePostTypes() []int {
+	types := []int{PostTypeRegular, PostTypeModeratorAction, PostTypeSmallAction}
+	if g.user.Whisperer() {
+		types = append(types, PostTypeWhisper)
+	}
+	return types
+}
+
+// CanSeePost is post_guardian.rb:331-342.
+func (g *Guardian) CanSeePost(p PostFacts) bool {
+	if g.user.Admin() {
+		return true
+	}
+	if !g.CanSeeTopic(p.Topic) || !slices.Contains(g.visiblePostTypes(), p.PostType) {
+		return false
+	}
+	if g.user.Moderator() {
+		return true
+	}
+	return (!p.Deleted || g.canSeeDeletedPost()) && (!p.Hidden || g.canSeeHiddenPost())
+}
+
+// canSeeDeletedPost is post_guardian.rb:400-405 for the anonymous principal.
+func (g *Guardian) canSeeDeletedPost() bool { return !g.user.Anonymous() && g.user.Staff() }
+
+// canSeeHiddenPost is post_guardian.rb:431-437 via can_see_all_hidden_posts? (:422-429).
+func (g *Guardian) canSeeHiddenPost() bool {
+	granular := g.s.Bool("granular_anonymous_and_logged_in_groups_permissions")
+	if g.user.Anonymous() && !granular {
+		return false
+	}
+	return g.user.InAnyGroups(g.s.GroupListMap("hidden_post_visible_groups"))
+}
+
+// PublicCanSeeProfiles is user_guardian.rb:211-213.
+func (g *Guardian) PublicCanSeeProfiles() bool {
+	return !g.s.Bool("hide_user_profiles_from_public") || !g.user.Anonymous()
+}
+
+// CanSeeProfile is user_guardian.rb:242-266 (is_me? needs an authenticated principal).
+func (g *Guardian) CanSeeProfile(u UserFacts) bool {
+	if !g.PublicCanSeeProfiles() {
+		return false
+	}
+	if g.user.Staff() {
+		return true
+	}
+	hidden := g.s.Bool("allow_users_to_hide_profile") && u.HideProfile
+	if u.Staff && !hidden {
+		return true
+	}
+	if g.s.Bool("hide_new_user_profiles") && !g.s.Bool("invite_only") && !g.s.Bool("must_approve_users") {
+		if u.PostCount == 0 && !hasTrustLevel(u, TrustLevelMember) {
+			if g.user.Anonymous() || !g.user.HasTrustLevel(TrustLevelMember) {
+				return false
+			}
+		}
+		if g.user.Anonymous() || !g.user.HasTrustLevel(TrustLevelBasic) {
+			return hasTrustLevel(u, TrustLevelBasic) && !hidden
+		}
+	}
+	return !hidden
+}
+
+// hasTrustLevel is User#has_trust_level?: staff count as every level.
+func hasTrustLevel(u UserFacts, level int) bool { return u.Staff || u.TrustLevel >= level }
+
+// CanSeeUserActions is user_guardian.rb:312-316 with no private action types requested.
+func (g *Guardian) CanSeeUserActions(UserFacts) bool {
+	if !g.user.Anonymous() && g.user.Admin() {
+		return true
+	}
+	return !g.s.Bool("hide_user_activity_tab")
+}
+
+// CanCreateTag is tag_guardian.rb:11-13.
+func (g *Guardian) CanCreateTag() bool {
+	return g.s.Bool("tagging_enabled") && g.user.InAnyGroups(g.s.GroupListMap("create_tag_allowed_groups"))
+}
+
+// CanTagTopics is tag_guardian.rb:23-25.
+func (g *Guardian) CanTagTopics() bool {
+	return g.s.Bool("tagging_enabled") && g.user.InAnyGroups(g.s.GroupListMap("tag_topic_allowed_groups"))
+}
+
+// CanTagPMs is tag_guardian.rb:27-33 (system user not modelled).
+func (g *Guardian) CanTagPMs() bool {
+	if !g.s.Bool("tagging_enabled") || g.user.Anonymous() {
+		return false
+	}
+	return g.user.InAnyGroups(g.s.GroupListMap("pm_tags_allowed_for_groups"))
+}
