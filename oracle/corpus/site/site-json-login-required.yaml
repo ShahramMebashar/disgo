@@ -1,0 +1,15 @@
+# With login_required, /site.json is not exempt from
+# redirect_to_login_if_required: 403 not_logged_in plus Discourse-No-Onebox.
+# (The reduced Site.json_for hash only reaches the HTML preload.)
+id: site-json-login-required
+units: ["route:GET /site", "action:site#site"]
+fixture: anon
+settings:
+  login_required: true
+request:
+  method: GET
+  path: /site.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Set-Cookie, Discourse-No-Onebox]
+  body: json

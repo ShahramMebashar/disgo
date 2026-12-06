@@ -1,0 +1,14 @@
+# basic_info is exempt from login_required; the header still says so. The
+# anon fixture keeps the default title, which the rebrand map turns into Disgo.
+id: site-basic-info-login-required
+units: ["route:GET /site/basic-info", "action:site#basic_info"]
+fixture: anon
+settings:
+  login_required: true
+request:
+  method: GET
+  path: /site/basic-info.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Set-Cookie, Discourse-No-Onebox]
+  body: json

@@ -1,0 +1,12 @@
+# Anonymous /site.json on the basic fixture: the SiteSerializer anon branch
+# (research §2.5). Anonymous requests get no session cookie.
+id: site-json-anon
+units: ["route:GET /site", "action:site#site", "serializer:site_serializer", "serializer:site_category_serializer", "serializer:basic_category_serializer", "serializer:flag_serializer", "serializer:color_scheme_serializer", "serializer:sidebar_section_serializer"]
+fixture: basic
+request:
+  method: GET
+  path: /site.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Set-Cookie, Discourse-No-Onebox]
+  body: json

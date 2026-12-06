@@ -1,0 +1,13 @@
+# The anon fixture: read-restricted categories (Staff, Staff Only, Staff Sub)
+# are absent, the public subcategory keeps its parent, flags used by likes
+# report is_used, and the chat custom field is cast to a boolean.
+id: site-json-anon-restricted-hidden
+units: ["route:GET /site", "action:site#site", "serializer:site_serializer", "serializer:site_category_serializer", "serializer:basic_category_serializer"]
+fixture: anon
+request:
+  method: GET
+  path: /site.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Set-Cookie, Discourse-No-Onebox]
+  body: json

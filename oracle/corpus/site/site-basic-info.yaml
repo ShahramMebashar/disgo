@@ -1,0 +1,10 @@
+id: site-basic-info
+units: ["route:GET /site/basic-info", "action:site#basic_info"]
+fixture: basic
+request:
+  method: GET
+  path: /site/basic-info.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Set-Cookie, Discourse-No-Onebox]
+  body: json
