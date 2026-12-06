@@ -82,3 +82,26 @@ func TestLocalesListsLoadedFiles(t *testing.T) {
 		t.Fatalf("got %q", got)
 	}
 }
+
+func TestRebrandTreePreservesNonStringValues(t *testing.T) {
+	fsys := fstest.MapFS{"server.en.yml": {Data: []byte(`en:
+  n: 3
+  flag: true
+  list:
+    - "Discourse one"
+    - 2
+    - sub: "Discourse two"
+`)}}
+	b, err := Load(fsys, rebrand)
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := b.trees["en"]
+	if m["n"] != 3 || m["flag"] != true {
+		t.Fatalf("scalars lost: %#v", m)
+	}
+	list, _ := m["list"].([]any)
+	if len(list) != 3 || list[0] != "Disgo one" || list[1] != 2 || list[2].(map[string]any)["sub"] != "Disgo two" {
+		t.Fatalf("list: %#v", m["list"])
+	}
+}

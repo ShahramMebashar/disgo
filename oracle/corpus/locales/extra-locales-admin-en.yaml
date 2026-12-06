@@ -1,0 +1,10 @@
+# Digest in the path is Disgo's; Cache-Control is not compared (see extra-locales-main-en).
+id: extra-locales-admin-en
+units: ["route:GET /extra-locales/:digest/:locale/:bundle", "action:extra_locales#show"]
+request:
+  method: GET
+  path: /extra-locales/388789e6f733795556e8192b09b2bc8a3484d4c4/en/admin.js
+compare:
+  status: true
+  headers: [Content-Type, Access-Control-Allow-Origin]
+  body: js

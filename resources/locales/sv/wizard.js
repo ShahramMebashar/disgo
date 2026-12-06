@@ -1,0 +1,3 @@
+const localeData = window._discourse_locale_data ??= {};
+localeData.extra ??= {};
+localeData.extra["wizard_js"] = {"sv":{"wizard":{"jump_in":"Nu kör vi!"}},"en":{}};

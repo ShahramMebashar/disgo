@@ -99,7 +99,7 @@ func TestVendoredServerStringsAreRebrandedAndFallBack(t *testing.T) {
 // The corpus cases carry Disgo's digests in their request paths; revendoring
 // changes them, so keep them in step with the vendored bundles.
 func TestExtraLocalesCorpusDigestsMatchVendoredBundles(t *testing.T) {
-	re := regexp.MustCompile(`/extra-locales/([0-9a-f]{40})/([\w]+)/(main|mf)\.js`)
+	re := regexp.MustCompile(`/extra-locales/([0-9a-f]{40})/([\w]+)/(main|mf|admin|wizard)\.js`)
 	files, err := filepath.Glob("../../oracle/corpus/locales/*.yaml")
 	if err != nil || len(files) == 0 {
 		t.Fatalf("corpus cases: %v %v", files, err)
@@ -111,13 +111,66 @@ func TestExtraLocalesCorpusDigestsMatchVendoredBundles(t *testing.T) {
 			t.Fatal(err)
 		}
 		for _, m := range re.FindAllStringSubmatch(string(raw), -1) {
+			if m[2] == "xx" || m[1] == strings.Repeat("0", 40) {
+				continue // error cases use a placeholder digest
+			}
 			seen++
 			if _, want := vendoredBundle(t, m[2], m[3]); m[1] != want {
 				t.Errorf("%s: digest %s, vendored %s/%s is %s", f, m[1], m[2], m[3], want)
 			}
 		}
 	}
-	if seen != 3 {
-		t.Errorf("checked %d digests, want 3", seen)
+	if seen != 5 {
+		t.Errorf("checked %d digests, want 5", seen)
+	}
+}
+
+// parity:action:extra_locales#show
+func TestExtraLocalesServesAdminAndWizardBundles(t *testing.T) {
+	c := tests.New(t)
+	for _, b := range []string{"admin", "wizard"} {
+		js, digest := vendoredBundle(t, "en", b)
+		if strings.Contains(js, "Welcome to Discourse") {
+			t.Fatalf("%s is not rebranded", b)
+		}
+		r := c.Get("/extra-locales/"+digest+"/en/"+b+".js").AssertOK().
+			AssertHeader("Cache-Control", "max-age=31556952, public, immutable").
+			AssertHeader("Access-Control-Allow-Origin", "*")
+		if r.Body != js {
+			t.Fatalf("%s: body differs from vendored bundle", b)
+		}
+	}
+}
+
+// Without translation overrides (none exist before M7) the reference answers
+// 200 with an empty body; the digest of "" is sha1("3|").
+//
+// parity:action:extra_locales#show
+func TestExtraLocalesOverridesIsEmpty200(t *testing.T) {
+	c := tests.New(t)
+	empty := sha1.Sum([]byte("3|")) //nolint:gosec // see import.
+	d := hex.EncodeToString(empty[:])
+	r := c.Get("/extra-locales/"+d+"/en/overrides.js?__ws=localhost").AssertOK().
+		AssertHeader("Cache-Control", "max-age=31556952, public, immutable").
+		AssertHeader("Access-Control-Allow-Origin", "*").
+		AssertHeader("Content-Type", "application/javascript; charset=utf-8")
+	if r.Body != "" {
+		t.Fatalf("body %q", r.Body)
+	}
+	r = c.Get("/extra-locales/"+strings.Repeat("0", 40)+"/de/overrides.js").AssertOK().
+		AssertHeader("Cache-Control", "no-cache, no-store")
+	if r.Body != "" {
+		t.Fatalf("body %q", r.Body)
+	}
+	c.Get("/extra-locales/" + d + "/xx/overrides.js").AssertStatus(404)
+}
+
+func TestServerStringsAvailableAtBootWithoutAnyRequest(t *testing.T) {
+	tests.New(t)
+	if got := i18n.T("en", "not_logged_in", nil); got != "You need to be logged in to do that." {
+		t.Fatalf("got %q", got)
+	}
+	if got := i18n.T("en", "powered_by_html", nil); strings.Contains(got, "Discourse") {
+		t.Fatalf("got %q", got)
 	}
 }

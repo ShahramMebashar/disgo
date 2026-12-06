@@ -1,8 +1,8 @@
 // Command vendorlocales vendors the reference's compiled client locale bundles
 // (ADR 0007). For every locale with a config/locales/client.<locale>.yml it
-// fetches /extra-locales/<digest>/<locale>/{main,mf}.js from the running
+// fetches /extra-locales/<digest>/<locale>/{main,mf,admin,wizard}.js from the running
 // reference oracle (reset to the basic fixture), applies the "locales" scope of
-// oracle/rebrand.yaml and writes resources/locales/<locale>/{main,mf}.js. It
+// oracle/rebrand.yaml and writes resources/locales/<locale>/{main,mf,admin,wizard}.js. It
 // also extracts the server strings Disgo renders itself into
 // resources/locales/server.<locale>.yml and writes the applicable rebrand
 // entries to resources/locales/rebrand.yaml for load-time rebranding.
@@ -26,8 +26,9 @@ import (
 	"app/oracle/harness"
 )
 
-// bundles are the client bundles an anonymous page loads.
-var bundles = []string{"main", "mf"}
+// bundles are the vendored client bundles; overrides is empty until M7 and
+// is served without a file.
+var bundles = []string{"main", "mf", "admin", "wizard"}
 
 // anyDigest is a well-formed digest the reference accepts for any content; it
 // only decides caching.

@@ -57,17 +57,28 @@ func Load(fsys fs.FS, rebrand func(string) string) (*Bundle, error) {
 func rebrandTree(m map[string]any, rebrand func(string) string) map[string]any {
 	out := make(map[string]any, len(m))
 	for k, v := range m {
-		switch v := v.(type) {
-		case map[string]any:
-			out[k] = rebrandTree(v, rebrand)
-		case string:
-			if rebrand != nil {
-				v = rebrand(v)
-			}
-			out[k] = v
-		}
+		out[k] = rebrandValue(v, rebrand)
 	}
 	return out
+}
+
+// rebrandValue rebrands every string inside v and keeps all other values.
+func rebrandValue(v any, rebrand func(string) string) any {
+	switch v := v.(type) {
+	case map[string]any:
+		return rebrandTree(v, rebrand)
+	case []any:
+		out := make([]any, len(v))
+		for i, e := range v {
+			out[i] = rebrandValue(e, rebrand)
+		}
+		return out
+	case string:
+		if rebrand != nil {
+			return rebrand(v)
+		}
+	}
+	return v
 }
 
 // Locales lists the loaded locales, sorted.
@@ -86,6 +97,11 @@ var interpolation = regexp.MustCompile(`%\{(\w+)\}`)
 // interpolates %{name} from args. A "count" arg selects a plural form
 // (zero, one, other) when the entry is a map. A missing key renders as
 // "Translation missing: <locale>.<key>", as Rails does.
+//
+// Known gap: plural selection is English-style only (count 0 uses "zero" when
+// present, 1 uses "one", everything else "other"). The CLDR categories few,
+// many, two of locales such as ru, ar and pl are not implemented; M1 only
+// reads count-0 filter titles and en strings.
 func (b *Bundle) T(locale, key string, args map[string]any) string {
 	for _, l := range []string{locale, Fallback} {
 		if s, ok := b.lookup(l, key, args); ok {

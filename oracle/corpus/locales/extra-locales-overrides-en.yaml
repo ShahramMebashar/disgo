@@ -1,0 +1,11 @@
+# Empty body: no translation overrides exist (before M7). __ws is the site key the
+# reference appends to site-specific bundles. Digest is sha1("3|"), Disgo's.
+id: extra-locales-overrides-en
+units: ["route:GET /extra-locales/:digest/:locale/:bundle", "action:extra_locales#show"]
+request:
+  method: GET
+  path: /extra-locales/35857b71d27aba30ad1a7be7643364b0c96a3e9b/en/overrides.js?__ws=localhost
+compare:
+  status: true
+  headers: [Content-Type, Access-Control-Allow-Origin, Cache-Control]
+  body: js
