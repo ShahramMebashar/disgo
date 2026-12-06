@@ -110,6 +110,9 @@ func (g *Guardian) CanLazyLoadCategories() bool {
 	return g.user.InAnyGroups(g.s.GroupListMap("lazy_load_categories_groups"))
 }
 
+// SecureCategoryIDs is Guardian#secure_category_ids.
+func (g *Guardian) SecureCategoryIDs() []int64 { return g.user.SecureCategoryIDs() }
+
 func (g *Guardian) secureCategory(id int64) bool {
 	return slices.Contains(g.user.SecureCategoryIDs(), id)
 }

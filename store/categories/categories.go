@@ -13,6 +13,7 @@ import (
 	"go.laravel.com/db"
 
 	"app/domain/category"
+	"app/domain/guardian"
 )
 
 // PreloadedCustomFields is Site.preloaded_category_custom_fields, in the
@@ -24,10 +25,21 @@ var PreloadedCustomFields = []string{
 	"empty_box_on_unsolved", "enable_shared_issues", "enable_topic_voting",
 }
 
+// Secured is Category.secured(guardian) (category.rb:214-226): a condition
+// over the categories table, with its bind args, for list queries. Like the
+// reference it does not let admins through.
+func Secured(g *guardian.Guardian) (string, []any) {
+	if ids := g.SecureCategoryIDs(); len(ids) > 0 {
+		return "(not categories.read_restricted or categories.id in (?))", []any{db.In(ids)}
+	}
+	return "not categories.read_restricted", nil
+}
+
 // cacheTTL is all_categories_cache's expires_in.
 const cacheTTL = 30 * time.Minute
 
-// CacheKey is Site.categories_cache_key.
+// CacheKey is Site.categories_cache_key; version also carries the source
+// tables' fingerprint (store/site.DataVersion), so outside writes miss it.
 func CacheKey(locale, version string) string { return "site_categories_" + locale + "_" + version }
 
 // All is Site.all_categories_cache: every category ordered by position,

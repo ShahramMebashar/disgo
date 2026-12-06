@@ -139,7 +139,8 @@ func TestSiteJSONAnonymousKeys(t *testing.T) {
 }
 
 // Site.json_for caches anonymous JSON in Redis under site_json, validated by
-// the /site_json MessageBus last id (app/models/site.rb:272-304).
+// the /site_json MessageBus last id (app/models/site.rb:272-304) and, in
+// Disgo, by the source tables' fingerprint.
 //
 // parity:action:site#site
 func TestSiteJSONAnonymousCacheFollowsMessageBusSeq(t *testing.T) {
@@ -160,16 +161,23 @@ func TestSiteJSONAnonymousCacheFollowsMessageBusSeq(t *testing.T) {
 		t.Errorf("site_json TTL %v, want <= 1800s", ttl)
 	}
 
-	mustExec(t, ctx, `insert into site_settings (name, data_type, value, created_at, updated_at) values ('allow_anonymous_search', 5, 'f', now(), now())`)
-	if got := c.Get("/site.json").AssertOK().Body; got != first {
-		t.Fatal("a cached response must be served until the /site_json seq moves")
+	const marker = `{"cached":true}`
+	if err := rdb.Set(ctx, "default:site_json", marker, 0).Err(); err != nil {
+		t.Fatal(err)
+	}
+	if got := c.Get("/site.json").AssertOK().Body; got != marker {
+		t.Fatalf("a valid cache entry must be served, got %.80s", got)
 	}
 	if err := rdb.Incr(ctx, "__mb_backlog_id_n_/site_json$|$default").Err(); err != nil {
 		t.Fatal(err)
 	}
+	if got := c.Get("/site.json").AssertOK().Body; got != first {
+		t.Fatalf("after the seq moved the JSON is recomputed, got %.80s", got)
+	}
+	mustExec(t, ctx, `insert into site_settings (name, data_type, value, created_at, updated_at) values ('allow_anonymous_search', 5, 'f', now(), now())`)
 	m, _ := siteJSON(t, c.Get("/site.json").AssertOK().Body)
 	if string(m["can_search"]) != "false" {
-		t.Errorf("after the seq moved can_search = %s, want false", m["can_search"])
+		t.Errorf("after a settings write can_search = %s, want false", m["can_search"])
 	}
 	if seq, _ := rdb.Get(ctx, "default:site_json_seq").Result(); seq != "1" {
 		t.Errorf("default:site_json_seq = %q, want 1", seq)
@@ -218,5 +226,38 @@ func TestSiteBasicInfo(t *testing.T) {
 	var m map[string]any
 	if err := json.Unmarshal([]byte(r.Body), &m); err != nil || m["login_required"] != true {
 		t.Errorf("login_required basic-info: %v %v", m["login_required"], err)
+	}
+}
+
+// Writes made outside Disgo invalidate both the anon site JSON and the
+// categories cache on the next request (no FLUSHDB): the caches are keyed by
+// a fingerprint of the source tables.
+//
+// parity:action:site#site
+func TestSiteJSONRestrictingCategoryInvalidatesCaches(t *testing.T) {
+	c := siteTest(t)
+	ctx := c.Context()
+	seedSiteCategories(t, ctx)
+	ids := func() []int64 {
+		m, _ := siteJSON(t, c.Get("/site.json").AssertOK().Body)
+		var cats []struct {
+			ID int64 `json:"id"`
+		}
+		if err := json.Unmarshal(m["categories"], &cats); err != nil {
+			t.Fatal(err)
+		}
+		var out []int64
+		for _, x := range cats {
+			out = append(out, x.ID)
+		}
+		return out
+	}
+	if got := ids(); !slices.Equal(got, []int64{1, 4}) {
+		t.Fatalf("before: %v", got)
+	}
+	mustExec(t, ctx, `update categories set read_restricted = true where id = 4`)
+	mustExec(t, ctx, `insert into category_groups (category_id, group_id, permission_type, created_at, updated_at) values (4, 3, 1, now(), now())`)
+	if got := ids(); !slices.Equal(got, []int64{1}) {
+		t.Fatalf("after restricting General: %v, want [1]", got)
 	}
 }

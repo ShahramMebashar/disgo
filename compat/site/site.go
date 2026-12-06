@@ -97,7 +97,10 @@ func Site(r *web.Request) *web.Response {
 
 // JSONFor is Site.json_for(guardian) (site.rb:245-307) for an anonymous
 // guardian: the login_required hash, else the SiteSerializer JSON cached in
-// Redis and validated by the /site_json MessageBus seq and the build version.
+// Redis and validated by the /site_json MessageBus seq and a version: the
+// build revision plus store.DataVersion, which stands in for the reference's
+// model callbacks (Site.clear_anon_cache!, Site.clear_cache). The categories
+// cache is keyed by the same version.
 func JSONFor(ctx context.Context, s *settings.Settings, g *guardian.Guardian) (string, error) {
 	if g.LoginRequired() {
 		hash, err := loginRequiredHash(ctx, s)
@@ -115,10 +118,15 @@ func JSONFor(ctx context.Context, s *settings.Settings, g *guardian.Guardian) (s
 	if err != nil {
 		return "", err
 	}
-	if js, ok, err := store.CachedSiteJSON(ctx, suffix, seq, gitVersion); err != nil || ok {
+	data, err := store.DataVersion(ctx)
+	if err != nil {
+		return "", err
+	}
+	version := gitVersion + ":" + data
+	if js, ok, err := store.CachedSiteJSON(ctx, suffix, seq, version); err != nil || ok {
 		return js, err
 	}
-	d, err := loadSite(ctx, s, g)
+	d, err := loadSite(ctx, s, g, version)
 	if err != nil {
 		return "", err
 	}
@@ -126,7 +134,7 @@ func JSONFor(ctx context.Context, s *settings.Settings, g *guardian.Guardian) (s
 	if err != nil {
 		return "", err
 	}
-	return string(b), store.StoreSiteJSON(ctx, suffix, string(b), seq, gitVersion)
+	return string(b), store.StoreSiteJSON(ctx, suffix, string(b), seq, version)
 }
 
 // loginRequiredHash is site.rb:246-270. With no user fields or auth
@@ -157,9 +165,9 @@ func nilIfEmpty(v string) any {
 }
 
 // loadSite reads everything SiteSerializer needs (a Site object).
-func loadSite(ctx context.Context, s *settings.Settings, g *guardian.Guardian) (siteData, error) {
+func loadSite(ctx context.Context, s *settings.Settings, g *guardian.Guardian, version string) (siteData, error) {
 	d := siteData{s: s, g: g, locale: s.String("default_locale"), smtp: services.From(ctx).SMTPAddress != ""}
-	all, err := categories.All(ctx, d.locale, gitVersion)
+	all, err := categories.All(ctx, d.locale, version)
 	if err != nil {
 		return d, err
 	}
