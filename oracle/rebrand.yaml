@@ -34,7 +34,9 @@
 
 # The default site title. SiteSetting.title defaults to "Discourse"
 # (config/site_settings.yml:115); Disgo's default is "Disgo". These only fire on
-# sites that keep the default title (vol_* volumes, the anon fixture).
+# sites that keep the default title (vol_* volumes, the anon fixture). Each is
+# anchored on surrounding markup so user content containing "Discourse" is not
+# rewritten; cmd/fixture tests keep the name out of seeded titles and names.
 - from: '<ShortName>Discourse Search</ShortName>'
   to: '<ShortName>Disgo Search</ShortName>'
   source: app/views/metadata/opensearch.xml.erb:3
@@ -56,11 +58,17 @@
 - from: 'property="og:site_name" content="Discourse"'
   to: 'property="og:site_name" content="Disgo"'
   source: app/helpers/application_helper.rb:354
-- from: 'content="Discourse"'
-  to: 'content="Disgo"'
-  source: app/helpers/application_helper.rb:373
-- from: ' - Discourse"'
-  to: ' - Disgo"'
+- from: '<meta property="og:title" content="Discourse"'
+  to: '<meta property="og:title" content="Disgo"'
+  source: app/helpers/application_helper.rb:375
+- from: '<meta name="twitter:title" content="Discourse"'
+  to: '<meta name="twitter:title" content="Disgo"'
+  source: app/helpers/application_helper.rb:376
+- from: '<meta property="og:title" content="About - Discourse"'
+  to: '<meta property="og:title" content="About - Disgo"'
+  source: app/controllers/about_controller.rb:12
+- from: '<meta name="twitter:title" content="About - Discourse"'
+  to: '<meta name="twitter:title" content="About - Disgo"'
   source: app/controllers/about_controller.rb:12
 - from: "<meta itemprop='name' content='Discourse'>"
   to: "<meta itemprop='name' content='Disgo'>"
@@ -71,8 +79,8 @@
 - from: 'alt="Discourse" id="site-logo"'
   to: 'alt="Disgo" id="site-logo"'
   source: app/views/application/_header.html.erb:12
-- from: "About Discourse\n"
-  to: "About Disgo\n"
+- from: "<h1 itemprop=\"name\">\n    About Discourse\n"
+  to: "<h1 itemprop=\"name\">\n    About Disgo\n"
   source: app/views/about/index.html.erb:5
 - from: '"@type":"WebSite","url":"http://localhost","name":"Discourse"'
   to: '"@type":"WebSite","url":"http://localhost","name":"Disgo"'
@@ -80,9 +88,12 @@
 - from: '{"name":"Discourse","short_name":"Discourse"'
   to: '{"name":"Disgo","short_name":"Disgo"'
   source: app/controllers/metadata_controller.rb:70
-- from: '"title":"Discourse"'
-  to: '"title":"Disgo"'
+- from: '"title":"Discourse","description":'
+  to: '"title":"Disgo","description":'
   source: app/controllers/site_controller.rb:36
-- from: '\"title\":\"Discourse\"'
-  to: '\"title\":\"Disgo\"'
-  source: config/site_settings.yml:115
+- from: '"title":"Discourse","locale":'
+  to: '"title":"Disgo","locale":'
+  source: app/serializers/about_serializer.rb:26
+- from: '\"default_locale\":\"en\",\"title\":\"Discourse\"'
+  to: '\"default_locale\":\"en\",\"title\":\"Disgo\"'
+  source: lib/site_setting_extension.rb:250

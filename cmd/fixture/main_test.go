@@ -51,3 +51,31 @@ func TestRepoFixturesIncludeBaseline(t *testing.T) {
 		}
 	}
 }
+
+// The rebrand map rewrites "Discourse" in reference output in a few anchored
+// contexts; seeded content containing the name could be rewritten with it.
+func TestFixturesSeedNoDiscourseNames(t *testing.T) {
+	files, err := filepath.Glob(filepath.Join("..", "..", "fixtures", "*.yaml"))
+	if err != nil || len(files) == 0 {
+		t.Fatalf("no fixtures: %v", err)
+	}
+	fields := map[string][]string{"topics": {"title"}, "categories": {"name", "slug"}, "users": {"username", "name"}}
+	for _, f := range files {
+		doc, err := readYAML(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		m, _ := doc.(map[string]any)
+		for list, keys := range fields {
+			items, _ := m[list].([]any)
+			for _, it := range items {
+				rec, _ := it.(map[string]any)
+				for _, k := range keys {
+					if s, _ := rec[k].(string); strings.Contains(s, "Discourse") {
+						t.Errorf("%s: %s.%s %q contains Discourse", f, list, k, s)
+					}
+				}
+			}
+		}
+	}
+}
