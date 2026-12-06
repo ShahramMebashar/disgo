@@ -1,4 +1,12 @@
 da:
+    archetypes:
+        banner:
+            message:
+                make: Dette emne er nu et banner-emne. Det optræder i toppen af alle sider indtil brugeren fjerner det.
+                remove: Dette emne er ikke mere et banner-emne. Det optræder ikke længere i toppen af alle sider.
+            title: Banneremne
+        regular:
+            title: Almindeligt emne
     category:
         uncategorized_description: Emner der ikke behøver kategori, eller ikke passer i eksisterende kategori.
     frequent_poster: Hyppig forfatter
@@ -104,6 +112,57 @@ da:
         search_button: Søg
         see_more: Flere
         title: Ups! Den side eksisterer ikke eller også er den privat.
+    post_action_types:
+        bookmark:
+            description: Bogmærk dette indlæg
+            short_description: Bogmærk dette indlæg
+            title: Bogmærk
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Et indlæg i "%{title}" afkræver stillingtagen hos administrator
+            short_description: Dette er ulovligt
+            title: Illegal
+        inappropriate:
+            short_description: En overtrædelse af <a href="%{base_path}/guidelines">vores retningslinjer for fællesskabet</a>
+            title: Upassende
+        like:
+            description: Synes godt om dette indlæg
+            short_description: Synes godt om dette indlæg
+            title: Like
+        notify_moderators:
+            description: Dette indlæg kræver moderatorernes opmærksomhed baseret på <a href="%{base_path}/faq">Den Gode Tone</a>, <a href="%{tos_url}">Brugerbetingelser</a> eller en anden grund, som ikke er nævnt ovenfor.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Et indlæg i "%{title}" afkræver stillingtagen hos administrator
+            short_description: Kræver personalets opmærksomhed af en anden grund
+            title: Noget andet
+        notify_user:
+            description: Jeg vil gerne tale med denne person direkte og personligt om deres indlæg.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Dit indlæg i "%{title}"
+            short_description: Jeg vil gerne tale med denne person direkte og personligt om deres indlæg.
+            title: Send @%{username} en besked
+        off_topic:
+            description: Dette indlæg er ikke relevant for denne diskussion som defineret af overskriften og det første indlæg. Det skal nok flyttes et andet sted hen.
+            short_description: Ikke relevant for diskussionen
+            title: Uden for emnet
+        spam:
+            description: Dette indlæg er en annonce, eller hærværk. Det er ikke nyttigt eller relevant for det aktuelle emne.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" blev anmeldt som spam'
+            short_description: Dette er en annonce eller hærværk
+            title: Spam
     poster_description_joiner: ', '
     powered_by_html: Drivet af <a href="https://www.discourse.org">Discourse</a>, ses bedst med JavaScript slået til
     rss_description:
@@ -123,4 +182,33 @@ da:
         top_yearly: Top-emner per år
         user_posts: Seneste indlæg af @%{username}
         user_topics: Sidste emner af @%{username}
+    topic_flag_types:
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Et indlæg i "%{title}" afkræver stillingtagen hos administrator
+            short_description: Dette er ulovligt
+            title: Ulovlig
+        inappropriate:
+            long_form: anmeldte dette som upassende
+            short_description: En overtrædelse af <a href="%{base_path}/guidelines">vores retningslinjer for fællesskabet</a>
+            title: Upassende
+        notify_moderators:
+            description: Dette emne kræver generel opmærksomhed fra personalet baseret på <a href="%{base_path}/guidelines">retningslinjerne</a>, <a href="%{tos_url}">TOS</a>eller af en anden grund ikke nævnt ovenfor.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Emnet "%{title}" kræver moderator-opmærksomhed
+            long_form: anmeldte dette til moderator gennemsyn
+            short_description: Kræver personalets opmærksomhed af en anden grund
+            title: Noget andet
+        spam:
+            description: Dette emne minder mere om en reklame end et debatindlæg. Det er ikke nyttigt eller relevant for diskussionen.
+            long_form: anmeldte dette som spam
+            short_description: Dette er en annonce
+            title: Spam
     topics_in_category: Emner i kategorien '%{category}'
+    uncategorized_category_name: Ukategoriseret

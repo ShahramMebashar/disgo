@@ -1,4 +1,12 @@
 sk:
+    archetypes:
+        banner:
+            message:
+                make: Téma je odteraz baner. Bude sa zobrazovať navrchu každej stránky, pokiaľ ju používateľ nezavrie.
+                remove: Téma odteraz nie je baner. Už sa nebude viac zobrazovat navrchu každej stránky.
+            title: Banerová téma
+        regular:
+            title: Bežná téma
     category:
         uncategorized_description: Témy, ktoré nepotrebujú kategóriu, alebo sa do žiadnej existujúcej nehodia.
     frequent_poster: Častý prispievateľ
@@ -127,6 +135,59 @@ sk:
         search_button: Hľadať
         see_more: Viac
         title: Stránka neexistuje alebo je privátna.
+    post_action_types:
+        bookmark:
+            description: Vytvor záložku na tento príspevok
+            short_description: Vytvor záložku na tento príspevok
+            title: Záložka
+        illegal:
+            description: Tento príspevok si vyžaduje pozornosť personálu, pretože sa domnievam, že obsahuje nezákonný obsah.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Príspevok "%{title}" vyžaduje pozornosť obsluhy
+            short_description: Toto je nezákonné
+            title: Nelegálne
+        inappropriate:
+            description: Tento príspevok obsahuje obsah, ktorý by rozumná osoba považovala za urážlivý, hanlivý, za nenávistné správanie alebo porušenie <a href="%{base_path}/guidelines">našich pokynov pre komunitu</a>.
+            short_description: Porušenie <a href="%{base_path}/guidelines">našich pokynov pre komunitu</a>
+            title: Nevhodné
+        like:
+            description: Páči sa mi tento príspevok
+            short_description: Páči sa mi tento príspevok
+            title: Páči sa mi
+        notify_moderators:
+            description: Tento príspevok vyžaduje pozornosť obsluhy z iného dôvodu ako je uvedené vyššie.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Príspevok "%{title}" vyžaduje pozornosť obsluhy
+            short_description: Vyžaduje si pozornosť personálu z iného dôvodu
+            title: Niečo iné
+        notify_user:
+            description: Chcem sa s touto osobou o jej príspevku porozprávať priamo a osobne.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Váš príspevok v "%{title}"
+            short_description: Chcem sa s touto osobou o jej príspevku porozprávať priamo a osobne.
+            title: Poslať @%{username} správu
+        off_topic:
+            description: Tento príspevok nesúvisí s danou témou popísanou v názve a prvom príspevku a pravdepodobne by mal byť presunutý niekam inam
+            short_description: Nie je relevantné pre diskusiu
+            title: Mimo témy
+        spam:
+            description: Tento príspevok je reklama alebo vandalizmus. Nie je užitočný ani relevantný k aktuálnej téme.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" bol označený ako spam'
+            short_description: Ide o reklamu alebo vandalizmus
+            title: Spam
     poster_description_joiner: ', '
     powered_by_html: Beží na <a href="https://www.discourse.org">Discourse</a>, najlepšie so zapnutým JavaScriptom
     rss_description:
@@ -147,4 +208,35 @@ sk:
         top_yearly: Ročné top témy
         user_posts: Najnovšie príspevky od @%{username}
         user_topics: Najnovšie témy od @%{username}
+    topic_flag_types:
+        illegal:
+            description: Táto téma si vyžaduje pozornosť personálu, pretože sa domnievam, že obsahuje nezákonný obsah.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Príspevok "%{title}" vyžaduje pozornosť obsluhy
+            short_description: Toto je nezákonné
+            title: Nezákonné
+        inappropriate:
+            description: Táto téma obsahuje obsah, ktorý by rozumná osoba považovala za urážlivý, hanlivý, za nenávistné správanie alebo za porušenie <a href="%{base_path}/guidelines">našich pravidiel komunity</a>.
+            long_form: toto označ ako nevhodné
+            short_description: Porušenie <a href="%{base_path}/guidelines">našich pokynov pre komunitu</a>
+            title: Nevhodné
+        notify_moderators:
+            description: Táto téma si vyžaduje všeobecnú pozornosť personálu na základe pokynov <a href="%{base_path}/guidelines"></a>, <a href="%{tos_url}">TOS</a>alebo z iného dôvodu, ktorý nie je uvedený vyššie.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Téma "%{title}" vyžaduje pozornosť moderátora
+            long_form: označené do pozornosti moderátora
+            short_description: Vyžaduje si pozornosť personálu z iného dôvodu
+            title: Niečo iné
+        spam:
+            description: Tento príspevok je reklama. Nijako nesúvisí s danou stránkou, má propagačný charakter.
+            long_form: označiť toto ako spam
+            short_description: Toto je reklama
+            title: Spam
     topics_in_category: ' ''%{category}'' tém v tejto kategórii'
+    uncategorized_category_name: Nezaradené do kategórie

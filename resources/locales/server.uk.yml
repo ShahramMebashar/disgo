@@ -1,6 +1,21 @@
 uk:
+    archetypes:
+        banner:
+            message:
+                make: Ця тема тепер є оголошенням і буде показуватись зверху на всіх сторінках, поки користувачі не приховають її, кожен сам для себе.
+                remove: Ця тема тепер не є оголошенням і більше не буде доступна широкому загалу вгорі всіх сторінок.
+            title: Тема-оголошення
+        regular:
+            title: Звичайна тема
     category:
         uncategorized_description: Теми, які не потребують розділів або не підходять до жодного іншого наявного розділу.
+    category_types:
+        discussion:
+            description: Стандартна категорія з усіма аспектами розмови.
+            name: Обговорення
+            title: обговорення
+        not_available: Тип категорії '%{type_name}' недоступний
+        requires_plugin: Для категорії типу «%{type_name}» необхідно, щоб був увімкнений плагін «%{plugin_name}». Попросіть адміністратора увімкнути його або створити цю категорію.
     frequent_poster: Частий дописувач
     js:
         browser_update: На жаль, <a href="https://discourse.org/about#browser">ваш браузер не підтримується</a>. Будь ласка, <a href="https://browsehappy.com">перейдіть на підтримуваний браузер</a> , щоб повноцінно переглянути вміст, увійти та відповісти.
@@ -134,6 +149,59 @@ uk:
         see_more: Більше
         subtitle: Ми шукали скрізь, але не змогли знайти потрібну вам сторінку.
         title: Ой! Ця сторінка не існує або є приватною.
+    post_action_types:
+        bookmark:
+            description: Додати допис у закладки
+            short_description: Додати допис у закладки
+            title: Додати закладку
+        illegal:
+            description: Ця публікація вимагає уваги персоналу, оскільки я вважаю, що вона містить незаконний вміст.
+            email_body: |
+                %{link}
+
+                %{message}
+            email_title: Допис у темі "%{title}"потребує модерації
+            short_description: Це незаконно
+            title: незаконний
+        inappropriate:
+            description: Ця публікація містить вміст, який розумна людина вважатиме образливим, таким, що розпалює ненависть, або таким, що порушує <a href="%{base_path}/guidelines">наші правила спільноти</a>.
+            short_description: Порушення наших <a href="%{base_path}/guidelines">принципів спільноти</a>
+            title: Неприпустимо
+        like:
+            description: Мені подобається цей допис
+            short_description: Мені подобається
+            title: Вподобати
+        notify_moderators:
+            description: Цей допис потребує модерації з причини, яка не зазначена у списку вище.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Допис у темі "%{title}"потребує модерації
+            short_description: Потребує втручання модератора з інших причин
+            title: Інша причина
+        notify_user:
+            description: Я хочу поговорити з автором особисто про цей допис.
+            email_body: |
+                %{link}
+
+                %{message}
+            email_title: Ваш допис у "%{title}"
+            short_description: Я хочу поговорити з автором особисто про цей допис.
+            title: Надіслати повідомлення @%{username}
+        off_topic:
+            description: Цей допис не стосується поточної дискусії відповідно до її назви та першого повідомлення, ймовірно, він має бути переміщений в інше місце.
+            short_description: Не стосується цієї дискусії
+            title: Офтопік (не по темі)
+        spam:
+            description: Цей допис є рекламою, або вандалізмом. Він не є корисним або не стосується поточної теми.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" було позначено як спам'
+            short_description: Це реклама або вандалізм
+            title: Спам
     poster_description_joiner: ', '
     powered_by_html: Працює на <a href="https://www.discourse.org">Discourse</a>, найкраще переглядати з увімкненим JavaScript
     recent_poster: Нещодавній автор публікації
@@ -155,4 +223,35 @@ uk:
         top_yearly: Кращі теми за рік
         user_posts: Останні дописи @%{username}
         user_topics: Останні теми @%{username}
+    topic_flag_types:
+        illegal:
+            description: Ця тема вимагає уваги персоналу, оскільки я вважаю, що вона містить незаконний контент.
+            email_body: |
+                %{link}
+
+                %{message}
+            email_title: Допис у темі "%{title}"потребує модерації
+            short_description: Це незаконно
+            title: незаконний
+        inappropriate:
+            description: У цій темі міститься вміст, який розумна людина вважатиме образливим, ненавистю чи порушенням <a href="%{base_path}/guidelines">наших правил спільноти</a>.
+            long_form: позначено як неприйнятне
+            short_description: Порушення наших <a href="%{base_path}/guidelines">принципів спільноти</a>
+            title: Недоречно
+        notify_moderators:
+            description: Ця тема потребує уваги модератора на підставі <a href="%{base_path}/guidelines">настанов</a>, <a href="%{tos_url}">TOS</a> або з іншої причини, не зазначеної вище.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Тема "%{title}" потребує уваги модератора
+            long_form: позначено до уваги модератора
+            short_description: Потребує втручання модератора з інших причин
+            title: Інша причина
+        spam:
+            description: Ця тема є рекламою. Вона не є корисною або актуальною для цього сайту, крім того, ще й має рекламний характер.
+            long_form: позначено як спам
+            short_description: Це реклама
+            title: Спам
     topics_in_category: Теми в розділі '%{category}'
+    uncategorized_category_name: Без розділу

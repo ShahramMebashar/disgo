@@ -1,6 +1,21 @@
 pl_PL:
+    archetypes:
+        banner:
+            message:
+                make: Ten temat został ustawiony jako baner. Będzie pojawiać się na górze każdej strony do czasu zamknięcia przez użytkownika.
+                remove: Ten temat nie jest już banerem. Nie będzie pojawiać się na górze każdej strony.
+            title: Ustaw jako baner
+        regular:
+            title: Zwykły temat
     category:
         uncategorized_description: Tematy które nie potrzebują kategorii, albo nie nadają się do żadnej innej.
+    category_types:
+        discussion:
+            description: Standardowa kategoria zawierająca wszystko, co niezbędne do prowadzenia konwersacji.
+            name: Dyskusja
+            title: dyskusja
+        not_available: Typ kategorii „%{type_name}” jest niedostępny
+        requires_plugin: Kategoria typu „%{type_name}” wymaga włączenia wtyczki „%{plugin_name}”. Poproś administratora o jej włączenie lub utwórz tę kategorię.
     frequent_poster: Aktywny uczestnik
     js:
         browser_update: Niestety, <a href="https://discourse.org/about#browser">Twoja przeglądarka nie jest obsługiwana</a>. Proszę <a href="https://browsehappy.com">przełączyć się na obsługiwaną przeglądarkę</a>, aby wyświetlać pełną zawartość, zalogować się i odpowiedzieć.
@@ -134,6 +149,59 @@ pl_PL:
         see_more: Więcej
         subtitle: Szukaliśmy wszędzie, ale nie znaleźliśmy poszukiwanej strony
         title: Ups! Ta strona nie istnieje lub jest prywatna.
+    post_action_types:
+        bookmark:
+            description: Dodaj ten wpis do zakładek
+            short_description: Dodaj ten wpis do zakładek
+            title: Zakładka
+        illegal:
+            description: Ten post wymaga uwagi personelu, ponieważ uważam, że zawiera treści niezgodne z prawem.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Wpis "%{title}" wymaga uwagi moderatora
+            short_description: To jest nielegalne
+            title: Nielegalne
+        inappropriate:
+            description: Ten wpis zawiera treści, które rozsądna osoba uznałaby za agresywne, obrażliwe lub sprzeczne z <a href="%{base_path}/guidelines">wytycznymi naszej społeczności</a>.
+            short_description: Naruszenie <a href="%{base_path}/guidelines">wytycznych naszej społeczności</a>.
+            title: Niewłaściwe
+        like:
+            description: Polub ten wpis
+            short_description: Polub ten wpis
+            title: Polub
+        notify_moderators:
+            description: Ten wpis wymaga uwagi moderatora z powodu nie uwzględnionego na liście powyżej.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Wpis "%{title}" wymaga uwagi moderatora
+            short_description: Wymaga uwagi personelu z innego powodu.
+            title: Coś innego
+        notify_user:
+            description: Chcę bezpośrednio porozmawiać z tą osobą o jej wpisie.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Twój wpis w "%{title}"
+            short_description: Chcę bezpośrednio porozmawiać z tą osobą o jej wpisie.
+            title: Wyślij wiadomość do @%{username}
+        off_topic:
+            description: Ten wpis jest niezwiązany z obecną dyskusją zdefiniowaną przez tytuł i pierwszy wpis, i powinien zostać przeniesiony gdzieś indziej.
+            short_description: Nieistotne z punktu widzenia dyskusji.
+            title: Nie na temat
+        spam:
+            description: Ten wpis jest reklamą lub aktem wandalizmu. Nie jest ani potrzebny, ani istotny w bieżącym temacie.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '%{title}" został oznaczony jako spam'
+            short_description: To jest reklama lub akty wandalizmu.
+            title: Spam
     poster_description_joiner: ', '
     powered_by_html: Oparte na <a href="https://www.discourse.org">Discourse</a>, najlepiej oglądać z włączonym JavaScriptem
     recent_poster: Autor ostatniego wpisu
@@ -155,4 +223,35 @@ pl_PL:
         top_yearly: Popularnie tematy w tym roku
         user_posts: Ostatnie wpisy @%{username}
         user_topics: Ostatnie tematy @%{username}
+    topic_flag_types:
+        illegal:
+            description: Ten temat wymaga uwagi personelu, ponieważ uważam, że zawiera treści niezgodne z prawem.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Wpis "%{title}" wymaga uwagi moderatora
+            short_description: To jest nielegalne
+            title: Nielegalne
+        inappropriate:
+            description: Ten wpis zawiera treści, które rozsądna osoba uznałaby za agresywne, obrażliwe lub sprzeczne z <a href="%{base_path}/guidelines">wytycznymi naszej społeczności</a>.
+            long_form: oflagowano jako niewłaściwe
+            short_description: Naruszenie <a href="%{base_path}/guidelines">wytycznych naszej społeczności</a>.
+            title: Niewłaściwe
+        notify_moderators:
+            description: Ten temat wymaga uwagi moderatora w oparciu o <a href="%{base_path}/guidelines">wytyczne społeczności</a>, <a href="%{tos_url}">warunki użytkowania</a> lub z innego powodu.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Temat "%{title}" wymaga uwagi moderatora
+            long_form: oflagowano to dla uwagi moderatora
+            short_description: Wymaga uwagi personelu z innego powodu.
+            title: Coś innego
+        spam:
+            description: 'Ten temat jest komercyjnym ogłoszeniem. Nie zawiera wartościowej treści, jedynie reklamową. '
+            long_form: oflagowano jako spam
+            short_description: To jest reklama
+            title: Spam
     topics_in_category: Tematy w kategorii '%{category}'
+    uncategorized_category_name: Bez kategorii

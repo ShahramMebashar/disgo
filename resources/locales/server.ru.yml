@@ -1,6 +1,20 @@
 ru:
+    archetypes:
+        banner:
+            message:
+                make: Это тема для баннера, который будет отображаться у каждого пользователя сверху на всех страницах, пока он скроет ее.
+                remove: Это тема больше не является баннером и не будет отображаться вверху каждой страницы.
+            title: Тема для баннера
+        regular:
+            title: Обычная тема
     category:
         uncategorized_description: Темы, которым не нужна категория, или которые не соответствуют ни одной из существующих категорий.
+    category_types:
+        discussion:
+            description: Стандартный раздел со всем необходимым для общения.
+            name: Обсуждение
+            title: обсуждение
+        not_available: Категория типа '%{type_name}' недоступна
     frequent_poster: Частый автор
     js:
         browser_update: К сожалению,<a href="https://discourse.org/about#browser">ваш браузер не поддерживается</a>. <a href="https://browsehappy.com">Обновите его</a> для полноценной работы с сайтом.
@@ -133,6 +147,59 @@ ru:
         see_more: Ещё
         subtitle: Мы искали везде, но не смогли найти нужную вам страницу.
         title: Ошибка. Эта страница не существует или скрыта от публичного просмотра.
+    post_action_types:
+        bookmark:
+            description: Добавить сообщение в закладки
+            short_description: Добавить сообщение в закладки
+            title: Добавить в закладки
+        illegal:
+            description: Эта публикация требует внимания персонала — я считаю, она содержит незаконный контент.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Публикация в теме «%{title}» требует внимания персонала
+            short_description: Это незаконный контент
+            title: Незаконный контент
+        inappropriate:
+            description: Это сообщение содержит контент, который обоснованно можно считать оскорбительным, разжигающим ненависть или нарушающим <a href="%{base_path}/guidelines">рекомендации для сообщества</a>.
+            short_description: Нарушение <a href="%{base_path}/guidelines">рекомендаций для сообщества</a>
+            title: Неприемлемое сообщение
+        like:
+            description: Поставить лайк сообщению
+            short_description: Поставить лайк сообщению
+            title: Лайк
+        notify_moderators:
+            description: Это сообщение требует внимания персонала по иной причине, которая отсутствует в списке выше.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Публикация в теме «%{title}» требует внимания персонала
+            short_description: Требует внимания персонала по другой причине
+            title: Другая причина
+        notify_user:
+            description: Я хочу поговорить с этим человеком напрямую и конкретно об этом сообщении.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Ваше сообщение в теме «%{title}»
+            short_description: Я хочу поговорить с этим человеком напрямую и конкретно об этом сообщении.
+            title: Отправить пользователю @%{username} сообщение
+        off_topic:
+            description: Это сообщение не имеет отношения к обсуждению, судя по названию и содержанию первого сообщения. Возможно, его стоит перенести.
+            short_description: Не относится к обсуждению
+            title: Офтопик (не по теме)
+        spam:
+            description: Это сообщение является рекламой или просто мусором. Оно не несет ценности или не относится к текущей теме.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: 'Отмечено как спам: «%{title}»'
+            short_description: Это реклама или мусор
+            title: Спам
     poster_description_joiner: ', '
     powered_by_html: На платформе <a href="http://www.discourse.org">Discourse</a>, рекомендуется включить JavaScript
     rss_description:
@@ -153,4 +220,35 @@ ru:
         top_yearly: Лучшие темы за год
         user_posts: Последние сообщения от пользователя @%{username}
         user_topics: Последние темы от пользователя @%{username}
+    topic_flag_types:
+        illegal:
+            description: Эта тема требует внимания персонала — я считаю, что она содержит незаконный контент.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Публикация в теме «%{title}» требует внимания персонала
+            short_description: Это незаконный контент
+            title: Незаконный контент
+        inappropriate:
+            description: Эта тема содержит контент, который обоснованно можно считать оскорбительным, разжигающим ненависть или нарушающим <a href="%{base_path}/guidelines">рекомендации для сообщества</a>.
+            long_form: помечено как неуместное
+            short_description: Нарушение <a href="%{base_path}/guidelines">рекомендаций для сообщества</a>
+            title: Неприемлемая тема
+        notify_moderators:
+            description: Эта тема требует внимания персонала по причине нарушения <a href="%{base_path}/guidelines">рекомендаций</a>, <a href="%{tos_url}">условий использования</a> или по иной причине, не перечисленной выше.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Тема «%{title}» требует внимания модератора
+            long_form: помечено для модерации
+            short_description: Требует внимания персонала по другой причине
+            title: Другая причина
+        spam:
+            description: Эта тема представляет собой рекламу. Она не содержит полезной информации и не относится к этому сайту.
+            long_form: помечено как спам
+            short_description: Это реклама
+            title: Спам
     topics_in_category: Темы в категории «%{category}»
+    uncategorized_category_name: Без категории

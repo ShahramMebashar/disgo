@@ -1,4 +1,12 @@
 cs:
+    archetypes:
+        banner:
+            message:
+                make: Tento příspěvek je nyní banner. Bude se zobrazovat na vršku každé stránky dokud ho uživatel nezavře.
+                remove: Tento příspěvek už není banner. Nebude se dále zobrazovat na vršku každé stránky.
+            title: Banner Topic
+        regular:
+            title: Běžné téma
     category:
         uncategorized_description: Témata bez kategorií, případně která nepasují do stávajících kategorií.
     frequent_poster: Častý přispěvatel
@@ -133,6 +141,53 @@ cs:
         see_more: Více
         subtitle: Hledali jsme všude možně, ale stránku, kterou hledáte, jsme nenašli.
         title: Jejda! Tato stránka neexistuje nebo je soukromá.
+    post_action_types:
+        bookmark:
+            description: Přidat záložku k tomuto příspěvku
+            short_description: Přidat záložku k tomuto příspěvku
+            title: Založit
+        illegal:
+            description: Tento příspěvek vyžaduje pozornost redakce, protože se domnívám, že obsahuje nezákonný obsah.
+            email_body: |
+                %{link}\n\n%{message}
+            email_title: Příspěvek v „%{title}“ vyžaduje pozornost redakce
+            short_description: Toto je nezákonné
+            title: Nelegální
+        inappropriate:
+            description: Tento příspěvek obsahuje obsah, který by rozumná osoba považovala za urážlivý, zneužívající, za nenávistné chování nebo za porušení <a href="%{base_path}/guidelines">našich komunitních zásad</a>.
+            short_description: Porušení <a href="%{base_path}/guidelines">našich pravidel komunity</a>
+            title: Nevhodné
+        like:
+            description: Tento příspěvek se mi líbí
+            short_description: Tento příspěvek se mi líbí
+            title: To se mi líbí
+        notify_moderators:
+            description: Tento příspěvek vyžaduje pozornost redakce z jiného důvodu, který není uveden výše.
+            email_body: |
+                %{link}\n\n%{message}
+            email_title: Příspěvek v „%{title}“ vyžaduje pozornost redakce
+            short_description: Vyžaduje pozornost redakce z jiného důvodu
+            title: Něco jiného
+        notify_user:
+            description: Chci si s touto osobou o jejich příspěvku promluvit přímo a osobně.
+            email_body: |
+                %{link}\n\n%{message}
+            email_title: Váš příspěvek v „%{title}“
+            short_description: Chci si s touto osobou o jejich příspěvku promluvit přímo a osobně.
+            title: Poslat zprávu na @%{username}
+        off_topic:
+            description: Tento příspěvek se nevztahuje k diskuzi definované názvem a obsahem prvního příspěvku a měl by asi být přesunut jinam.
+            short_description: Není relevantní k diskuzi
+            title: Mimo téma
+        spam:
+            description: Tento příspěvek je reklama nebo vandalismus. Není to užitečné ani relevantní k aktuálnímu tématu.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" byl označen jako spam'
+            short_description: Jedná se o reklamu nebo vandalismus
+            title: Spam
     powered_by_html: Systém běží na <a href="https://www.discourse.org">Discourse</a>, nejlépe funguje se zapnutým JavaScriptem
     rss_description:
         badge: '%{display_name} odznak na %{site_title}'
@@ -152,4 +207,31 @@ cs:
         top_yearly: Roční nejlepší témata
         user_posts: Nejnovější příspěvky od @%{username}
         user_topics: Nejnovější témata od @%{username}
+    topic_flag_types:
+        illegal:
+            description: Toto téma vyžaduje pozornost redakce, protože se domnívám, že obsahuje nezákonný obsah.
+            email_body: |
+                %{link}\n\n%{message}
+            email_title: Příspěvek v „%{title}“ vyžaduje pozornost redakce
+            short_description: Toto je nezákonné
+            title: Nezákonné
+        inappropriate:
+            description: Toto téma obsahuje obsah, který by rozumná osoba mohla považovat za urážlivý, zneužívající, za nenávistné chování nebo za porušení <a href="%{base_path}/guidelines">našich komunitních zásad</a>.
+            long_form: nahlášeno jako nevhodné
+            short_description: Porušení <a href="%{base_path}/guidelines">našich pravidel komunity</a>
+            title: Nevhodné
+        notify_moderators:
+            description: Toto téma vyžaduje obecnou pozornost redakce na základě <a href="%{base_path}/guidelines">pokynů</a>, <a href="%{tos_url}">podmínek použití</a>nebo z jiného důvodu, který není uveden výše.
+            email_body: |
+                %{link}\n\n%{message}
+            email_title: The topic "%{title}" requires moderator attention
+            long_form: nahlášeno moderátorům
+            short_description: Vyžaduje pozornost redakce z jiného důvodu
+            title: Něco jiného
+        spam:
+            description: Toto téma je reklama. Není užitečné a důležité pro tento web, je naopak propagační.
+            long_form: označeno jako spam
+            short_description: Toto je reklama
+            title: Spam
     topics_in_category: Témata v kategorii '%{category}'
+    uncategorized_category_name: Nezařazené

@@ -1,4 +1,12 @@
 pt:
+    archetypes:
+        banner:
+            message:
+                make: Este tópico é agora uma faixa. Aparecerá no topo de cada página até ser dispensado pelo utilizador.
+                remove: Este tópico já não é uma faixa. Deixará de aparecer no topo de cada página.
+            title: Tópico de Faixa
+        regular:
+            title: Tópico Habitual
     category:
         uncategorized_description: Tópicos que não precisam de uma categoria ou que não se encaixam em nenhuma outra categoria existente.
     frequent_poster: Participante Frequente
@@ -100,6 +108,51 @@ pt:
         search_button: Pesquisar
         see_more: Mais
         title: Oops! Essa página não existe or é privada.
+    post_action_types:
+        bookmark:
+            description: Adicionar um marcador a esta mensagem
+            short_description: Adicionar esta publicação aos marcadores
+            title: Adicionar Marcador
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Uma mensagem em "%{title}" requer a atenção do pessoal
+        inappropriate:
+            title: Inapropriado
+        like:
+            description: Gostar desta mensagem
+            short_description: Gostar desta publicação
+            title: Gostar
+        notify_moderators:
+            description: Esta mensagem requer a atenção do pessoal por outra razão não listada acima.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Uma mensagem em "%{title}" requer a atenção do pessoal
+            short_description: Requer a atenção da equipa por outra razão
+            title: Algo Mais
+        notify_user:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: A sua mensagem em "%{title}"
+            title: Enviar uma mensagem a @%{username}
+        off_topic:
+            description: Esta mensagem não é relevante para a discussão corrente, conforme definido pelo título e pela primeira mensagem, e provavelmente deverá ser transferida para outro tópico.
+            short_description: Não é relevante para a discussão
+            title: Fora de Contexto
+        spam:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" foi sinalizado como spam'
+            short_description: É um anúncio ou vandalismo
+            title: Spam
     powered_by_html: Desenvolvido por <a href="https://www.discourse.org">Discourse</a>, e melhor visualização com o JavaScript ativado
     rss_description:
         badge: Emblema %{display_name} em %{site_title}
@@ -118,4 +171,29 @@ pt:
         top_yearly: Melhores tópicos do ano
         user_posts: Mensagens recentes criadas por @%{username}
         user_topics: Tópicos recentes criados por @%{username}
+    topic_flag_types:
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Uma mensagem em "%{title}" requer a atenção do pessoal
+        inappropriate:
+            description: Este tópico contém conteúdo que uma pessoa razoável consideraria ofensivo, abusivo, uma conduta odiosa ou uma violação de <a href="%{base_path}/guidelines">nossas diretrizes da comunidade</a>.
+            long_form: sinalizou isto como inapropriado
+            title: Inapropriado
+        notify_moderators:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: O tópico "%{title}" requer a atenção do moderador
+            long_form: sinalizou isto para obter a atenção do moderador
+            short_description: Requer a atenção da equipa por outra razão
+            title: Algo Mais
+        spam:
+            description: Este tópico é um anúncio. Não é útil ou relevante para este sítio, apenas promocional na sua natureza.
+            long_form: sinalizou isto como spam
+            title: Spam
     topics_in_category: Tópicos na categoria '%{category}'
+    uncategorized_category_name: Sem categoria

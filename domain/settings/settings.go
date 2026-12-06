@@ -105,6 +105,8 @@ type Upcoming struct {
 	GroupSetting          string
 	AllowEnabledFor       []string
 	RequiresPluginEnabled bool
+	// BodyClass marks changes that add a uc-NAME class to <body> (UpcomingChanges.including_css).
+	BodyClass bool
 }
 
 // DefaultOverride replaces a setting's default while an upcoming change is enabled.

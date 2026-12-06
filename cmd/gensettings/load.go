@@ -114,7 +114,18 @@ func loadDefs(ref string) ([]def, error) {
 			defs = append(defs, d)
 		}
 	}
+	for i := range defs {
+		if v, ok := rebrandedDefaults[defs[i].Name]; ok && defs[i].Default == v.from {
+			defs[i].Default = v.to
+		}
+	}
 	return defs, nil
+}
+
+// rebrandedDefaults are defaults that spell the product name: Disgo never
+// ships "Discourse" (oracle/rebrand.yaml maps the reference's default title).
+var rebrandedDefaults = map[string]struct{ from, to string }{
+	"title": {"Discourse", "Disgo"},
 }
 
 // redefine applies a second definition of a setting the way a second
@@ -323,6 +334,8 @@ func parseUpcoming(d *def, n *yaml.Node) error {
 			u.Impact = kv[1].Value
 		case "group_setting":
 			u.GroupSetting = kv[1].Value
+		case "body_class":
+			u.BodyClass = kv[1].Value == "true"
 		case "requires_plugin_enabled":
 			u.RequiresPluginEnabled = kv[1].Value != "false"
 		case "allow_enabled_for":

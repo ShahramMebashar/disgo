@@ -1,4 +1,12 @@
 bg:
+    archetypes:
+        banner:
+            message:
+                make: Тази тема сега е банер. Тя ще се появява най-отгоре на всяка страница докато не бъде премахната от потребителя.
+                remove: Тази тема вече не е банер. Тя няма да се появява повече най-отгоре на всяка страница.
+            title: Банер тема
+        regular:
+            title: Редовна Тема
     frequent_poster: Частен Автор
     js:
         filters:
@@ -92,6 +100,47 @@ bg:
         page_title: Страницата не е намерена
         search_button: Търсене
         see_more: Повече
+    post_action_types:
+        bookmark:
+            description: Добавете тази публикация в Отметки
+            short_description: Добавете тази публикация в Отметки
+            title: Отметка
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Постът "%{title}" изисква вниманието на човек от екипа
+        inappropriate:
+            title: Неприлично
+        like:
+            description: Харесайте тази публикация
+            short_description: Харесайте тази публикация
+            title: Харесвам
+        notify_moderators:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Постът "%{title}" изисква вниманието на човек от екипа
+            title: Нещо друго
+        notify_user:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Вашата публикация в "%{title}"
+            title: Изпрати съобщение до @%{username}
+        off_topic:
+            description: Тази публикация не е уместна за текущата дискусия, нейното заглавие и първа публикация, и трябва да бъде преместена на друго място.
+            title: Оф-топик
+        spam:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" беше маркиран като спам'
+            title: Спам
     rss_description:
         group_mentions: Последни споменавания от %{group_name}
         group_posts: Последни публикации от @%{group_name}
@@ -107,4 +156,26 @@ bg:
         top_yearly: Годишни топ теми
         user_posts: Последни публикации от @%{username}
         user_topics: Последни теми от @%{username}
+    topic_flag_types:
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Постът "%{title}" изисква вниманието на човек от екипа
+        inappropriate:
+            long_form: Маркирано като неприлично
+            title: Неприлично
+        notify_moderators:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Постът "%{title}" изисква вниманието на модератор
+            long_form: сигнал до модератор
+            title: Нещо друго
+        spam:
+            description: Този пост е реклама.Той е промоционален, не е полезен или не се отнася към текущата тема.
+            long_form: маркирахте това като спам
+            title: Спам
     topics_in_category: Теми в '%{category}' група

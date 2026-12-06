@@ -1,4 +1,12 @@
 be:
+    archetypes:
+        banner:
+            message:
+                make: Гэта тэма цяпер банер. Ён з'явіцца ў верхняй частцы кожнай старонкі, пакуль не будзе выдалены з карыстальнікам.
+                remove: Гэтая тэма не з'яўляецца больш не сцяг. Ён больш не будзе адлюстроўвацца ў верхняй частцы кожнай старонкі.
+            title: банер тэма
+        regular:
+            title: звычайная тэма
     category:
         uncategorized_description: Тэмы, якія не маюць патрэбы ў катэгорыі, ці не ўпісваюцца ў любой іншай існуючай катэгорыі.
     frequent_poster: Актыўны аўтар
@@ -70,6 +78,53 @@ be:
         search_button: Пошук
         see_more: Больш
         title: На жаль! Гэтая старонка не існуе або з'яўляецца прыватнай уласнасцю.
+    post_action_types:
+        bookmark:
+            description: Закладка гэты пост
+            short_description: Закладка гэты пост
+            title: закладка
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Запіс ў "%{title}" патрабуе ўвагі персаналу
+        inappropriate:
+            title: неадпаведныя
+        like:
+            description: Упадабаць гэты пост
+            short_description: Упадабаць гэты пост
+            title: Падабайка
+        notify_moderators:
+            description: Гэта паведамленне патрабуе ўвагі персаналу па іншай прычыне, не пералічанай вышэй.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Запіс ў "%{title}" патрабуе ўвагі персаналу
+            short_description: Патрабуе ўвагі персаналу па іншай прычыне
+            title: Something Else
+        notify_user:
+            description: Я хачу пагаварыць з гэтым чалавекам асабіста і непасрэдна аб іх пасады.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Ваш пост у "%{title}"
+            short_description: Я хачу пагаварыць з гэтым чалавекам асабіста і непасрэдна аб іх пасады.
+            title: Адправіць паведамленне @%{username}
+        off_topic:
+            description: Гэта паведамленне не мае дачынення да цяперашняй дыскусіі, як гэта вызначана назва і першы пост, і, верагодна, варта перанесці ў іншае месца.
+            short_description: Не адносіцца да абмеркавання
+            title: Off-Topic
+        spam:
+            description: Гэта паведамленне з'яўляецца рэкламай або вандалізм. Гэта не карысна або якія маюць дачыненне да бягучай тэме.
+            email_body: |-
+                %{link}
+
+                %{message}
+            short_description: Гэта рэклама або вандалізм
+            title: Спам
     powered_by_html: Працуе на <a href="https://www.discourse.org">Discourse</a>. Не выключай JavaScript, боўдзіла.
     rss_description:
         badge: '%{display_name} значок на %{site_title}'
@@ -88,4 +143,28 @@ be:
         top_yearly: Штогадовыя папулярныя тэмы
         user_posts: Апошнія паведамленні ад @%{username}
         user_topics: Апошнія тэмы на @%{username}
+    topic_flag_types:
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Запіс ў "%{title}" патрабуе ўвагі персаналу
+        inappropriate:
+            long_form: пазначыў гэта як непрыстойныя
+            title: неадпаведныя
+        notify_moderators:
+            email_body: |-
+                %{link}
+
+                %{message}
+            long_form: заўважана гэта для мадэратара увагі
+            short_description: Патрабуе ўвагі персаналу па іншай прычыне
+            title: Something Else
+        spam:
+            description: Гэтая тэма з'яўляецца рэкламай. Гэта не карысна ці стаўленне да гэтага месца, але рэкламны характар.
+            long_form: пазначаны як спам
+            short_description: Гэта рэклама
+            title: Спам
     topics_in_category: Тэмы ў '%{category}' катэгорыі
+    uncategorized_category_name: без

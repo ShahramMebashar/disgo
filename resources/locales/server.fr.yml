@@ -1,6 +1,21 @@
 fr:
+    archetypes:
+        banner:
+            message:
+                make: Ce sujet est maintenant à la une. Il sera affiché en haut de chaque page jusqu'à ce qu'il soit ignoré par un utilisateur.
+                remove: Ce sujet n'est plus à la une. Il ne sera plus affiché en haut de chaque page.
+            title: Sujet à la une
+        regular:
+            title: Sujet normal
     category:
         uncategorized_description: Les sujets qui n'ont pas besoin d'une catégorie ou qui ne correspondent à aucune catégorie existante.
+    category_types:
+        discussion:
+            description: Une catégorie standard avec tous les éléments essentiels pour une conversation.
+            name: Discussion
+            title: discussion
+        not_available: Le type de catégorie « %{type_name} » n'est pas disponible
+        requires_plugin: La catégorie de type « %{type_name} » nécessite l'activation de l'extension « %{plugin_name} ». Veuillez demander à un administrateur de l'activer ou de créer cette catégorie.
     frequent_poster: Auteur fréquent
     js:
         browser_update: Malheureusement, <a href="https://discourse.org/about#browser">votre navigateur n'est pas pris en charge</a>. Merci de <a href="https://browsehappy.com">mettre à jour votre navigateur</a> pour afficher le contenu enrichi, vous connecter et répondre.
@@ -121,6 +136,59 @@ fr:
         see_more: Plus
         subtitle: Nous avons cherché partout, mais nous n'avons pas trouvé la page que vous recherchiez.
         title: Oups ! Cette page n'existe pas ou est privée.
+    post_action_types:
+        bookmark:
+            description: Mettre un signet
+            short_description: Mettre un signet
+            title: Mettre un signet
+        illegal:
+            description: Cette publication requiert l'attention des responsables, car je pense qu'elle contient du contenu illégal.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Une publication dans « %{title} » nécessite l'attention des responsables
+            short_description: C'est illégal
+            title: Illégal
+        inappropriate:
+            description: Le contenu de ce message serait jugé offensant, injurieux, haineux ou en infraction avec les <a href="%{base_path}/guidelines">règles de la communauté</a> par une personne raisonnable.
+            short_description: Une infraction aux <a href="%{base_path}/guidelines">règles de la communauté</a>
+            title: Inapproprié
+        like:
+            description: Aimer ce message
+            short_description: Aimer ce message
+            title: J'aime
+        notify_moderators:
+            description: Ce message requiert l'intervention des responsables pour une autre raison.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Un message dans « %{title} » nécessite l'attention des responsables
+            short_description: Nécessite l'attention des responsables pour une autre raison
+            title: Autre chose
+        notify_user:
+            description: Je souhaite m'entretenir directement et personnellement avec cette personne au sujet de sa publication.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Votre message sur « %{title} »
+            short_description: J'aimerais m'adresser à cette personne directement et personnellement au sujet de son message.
+            title: Envoyer un message à @%{username}
+        off_topic:
+            description: Étant donné le titre et le premier message de cette discussion, ce message n'est pas pertinent dans ce contexte et devrait probablement être déplacé ailleurs.
+            short_description: N'est pas pertinent par rapport à la discussion
+            title: Hors-sujet
+        spam:
+            description: Ce message est une publicité ou du vandalisme. Il n'est pas utile ni pertinent dans le sujet actuel.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: « %{title} » a été signalé comme contenu indésirable
+            short_description: C'est de la publicité ou du vandalisme
+            title: Contenu indésirable
     poster_description_joiner: ', '
     powered_by_html: Optimisé par <a href="https://www.discourse.org">Discourse</a>, le rendu est meilleur quand JavaScript est activé.
     recent_poster: Auteur récent
@@ -142,4 +210,35 @@ fr:
         top_yearly: Meilleurs sujets de l'année
         user_posts: Derniers messages de @%{username}
         user_topics: Derniers sujets de @%{username}
+    topic_flag_types:
+        illegal:
+            description: Ce sujet requiert l'attention des responsables, car je pense qu'elle contient du contenu illégal.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Une publication dans « %{title} » nécessite l'attention des responsables
+            short_description: C'est illégal
+            title: Illégal
+        inappropriate:
+            description: Le contenu de ce sujet serait jugé offensant, injurieux, haineux ou en infraction avec les <a href="%{base_path}/guidelines">règles de la communauté</a> par une personne raisonnable.
+            long_form: signalé comme étant inapproprié
+            short_description: Une infraction aux <a href="%{base_path}/guidelines">règles de la communauté</a>
+            title: Inapproprié
+        notify_moderators:
+            description: Ce sujet nécessite l'attention des responsables en général, que ce soit en raison des <a href="%{base_path}/guidelines">lignes directrices</a>, <a href="%{tos_url}">des conditions d'utilisation</a> ou pour une autre raison qui ne figure pas dans la liste ci-dessus.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Le sujet « %{title} » nécessite l'attention d'un modérateur
+            long_form: signalé pour modération
+            short_description: Nécessite l'attention des responsables pour une autre raison
+            title: Autre chose
+        spam:
+            description: Ce sujet est une publicité. Il n'est pas utile ni pertinent pour le forum, et de nature promotionnelle.
+            long_form: signalé comme contenu indésirable
+            short_description: Ceci est une publicité
+            title: Contenu indésirable
     topics_in_category: Sujets dans la catégorie « %{category} »
+    uncategorized_category_name: Sans catégorie

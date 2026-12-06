@@ -1,4 +1,12 @@
 pt_BR:
+    archetypes:
+        banner:
+            message:
+                make: Este tópico é agora um banner. Ele aparecerá no topo de todas as páginas até que seja descartado pelo(a) usuário(a).
+                remove: Este tópico não é mais um banner. Ele deixará de aparecer no topo de todas as páginas.
+            title: Tópico de banner
+        regular:
+            title: Tópico regular
     category:
         uncategorized_description: Tópicos que não precisam de uma categoria ou que não se encaixam em nenhuma outra categoria existente.
     frequent_poster: Autor(a) frequente
@@ -121,6 +129,59 @@ pt_BR:
         see_more: Mais
         subtitle: Procuramos em todos os lugares, mas não conseguimos encontrar a página que você estava procurando.
         title: Oops! Essa página não existe ou é privada.
+    post_action_types:
+        bookmark:
+            description: Adicionar esta postagem aos favoritos
+            short_description: Adicionar esta postagem aos favoritos
+            title: Adicionar aos favoritos
+        illegal:
+            description: Esta postagem requer atenção da equipe porque acredito que tenha conteúdo ilegal.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Uma postagem em "%{title}" requer a atenção da equipe
+            short_description: Isto é ilegal
+            title: Ilegal
+        inappropriate:
+            description: Esta postagem contém conteúdo que uma pessoa sensata consideraria ofensivo, abusivo, conduta odiosa ou uma violação das <a href="%{base_path}/guidelines">nossas diretrizes da comunidade</a>.
+            short_description: Uma violação das <a href="%{base_path}/guidelines">diretrizes da nossa comunidade</a>
+            title: Inapropriado(a)
+        like:
+            description: Curtir esta postagem
+            short_description: Curtir esta postagem
+            title: Curtir
+        notify_moderators:
+            description: Esta postagem requer atenção da equipe por outra razão não listada acima.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Uma postagem em "%{title}" requer a atenção da equipe
+            short_description: Requer atenção da equipe por outro motivo
+            title: Outro(a)
+        notify_user:
+            description: Quero falar com esta pessoa direto e pessoalmente sobre a sua postagem.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Sua postagem "%{title}"
+            short_description: Quero falar com esta pessoa direto e pessoalmente sobre a sua postagem.
+            title: Enviar uma mensagem para @%{username}
+        off_topic:
+            description: Esta postagem não é relevante para a discussão atual conforme definida pelo título e primeira postagem. Deveria ser movida para outro local.
+            short_description: Isto não é relevante para a discussão
+            title: Desvio de tópico
+        spam:
+            description: Esta postagem é um anúncio ou vandalismo. Não é útil ou relevante para o tópico atual.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" foi sinalizado como spam'
+            short_description: Isto é uma propaganda ou vandalismo
+            title: Spam
     poster_description_joiner: ', '
     powered_by_html: Desenvolvido por <a href="https://www.discourse.org">Discourse</a>, melhor visualizado com o JavaScript ativado
     rss_description:
@@ -141,4 +202,35 @@ pt_BR:
         top_yearly: Tópicos principais anuais
         user_posts: Últimas postagens de @%{username}
         user_topics: Últimos tópicos de @%{username}
+    topic_flag_types:
+        illegal:
+            description: Este tópico requer atenção da equipe porque acredito que tenha conteúdo ilegal.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Uma postagem em "%{title}" requer a atenção da equipe
+            short_description: Isto é ilegal
+            title: Ilegal
+        inappropriate:
+            description: Este tópico contém conteúdo que uma pessoa sensata consideraria ofensivo, abusivo, conduta odiosa ou uma violação das <a href="%{base_path}/guidelines">nossas diretrizes da comunidade</a>.
+            long_form: sinalizado(a) como inapropriado(a)
+            short_description: Uma violação das <a href="%{base_path}/guidelines">nossas diretrizes da comunidade</a>
+            title: Inapropriado(a)
+        notify_moderators:
+            description: Este tópico requer a atenção total da equipe com base nas <a href="%{base_path}/guidelines">diretrizes</a>, nos <a href="%{tos_url}">Termos de Uso</a> ou em outro motivo não listado antes.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: O tópico "%{title}" requer atenção do(a) moderador(a)
+            long_form: sinalizado(a) para atenção da moderação
+            short_description: Requer atenção da equipe por outro motivo
+            title: Algo mais
+        spam:
+            description: Este tópico é um anúncio. Não é útil ou relevante para este site, mas tem fins promocionais.
+            long_form: sinalizado(a) como spam
+            short_description: Isto é um anúncio
+            title: Spam
     topics_in_category: Tópicos na categoria "%{category}"
+    uncategorized_category_name: Sem categoria

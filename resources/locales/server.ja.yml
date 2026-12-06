@@ -1,4 +1,12 @@
 ja:
+    archetypes:
+        banner:
+            message:
+                make: このトピックはバナーに設定されました。ユーザーが閉じるまで各ページの上部に表示されます。
+                remove: このトピックはバナーではなくなりました。各ページの上部に表示されなくなります。
+            title: バナートピック
+        regular:
+            title: 通常のトピック
     category:
         uncategorized_description: カテゴリが不要なトピック、または既存のカテゴリに当てはまらないトピックです。
     frequent_poster: 頻繁な投稿者
@@ -115,6 +123,59 @@ ja:
         see_more: もっと
         subtitle: どこを探しても、お探しのページは見つかりませんでした。
         title: おっとっと！ページが存在しないか非公開です。
+    post_action_types:
+        bookmark:
+            description: この投稿をブックマークする
+            short_description: この投稿をブックマークする
+            title: ブックマーク
+        illegal:
+            description: この投稿には違法なコンテンツが含まれていると思われるため、スタッフの注意が必要です。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" の投稿にはスタッフの注意が必要です'
+            short_description: これは違法です
+            title: 違法
+        inappropriate:
+            description: この投稿には一般的な人が攻撃的、虐待的、ヘイト行為、または<a href="%{base_path}/guidelines">コミュニティーガイドライン</a>に違反すると見なすコンテンツが含まれています。
+            short_description: <a href="%{base_path}/guidelines">コミュニティーガイドライン</a>の違反
+            title: 不適切
+        like:
+            description: この投稿に「いいね！」する
+            short_description: この投稿に「いいね！」する
+            title: いいね！
+        notify_moderators:
+            description: この投稿は上記以外の理由でスタッフの注意が必要です。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" の投稿にはスタッフの注意が必要です'
+            short_description: その他の理由でスタッフの注意が必要
+            title: その他
+        notify_user:
+            description: この投稿についてこのユーザーと直接話すことを希望します。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: 「%{title}」の投稿について
+            short_description: この投稿についてこのユーザーと直接話すことを希望します。
+            title: '@%{username} にメッセージを送る'
+        off_topic:
+            description: この投稿はタイトルと最初の投稿で定義される現在のディスカッションに関連していないため、別の場所に移動する必要があります。
+            short_description: ディスカッションに関連がない
+            title: 関係のないトピック
+        spam:
+            description: この投稿は広告、または悪質行為です。 現在のトピックとは関連性がありません。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" は迷惑として通報されています'
+            short_description: これは広告または悪質行為です
+            title: 迷惑
     poster_description_joiner: 、
     powered_by_html: <a href="https://www.discourse.org">Discourse</a> により提供されています。最適な表示のために、Javascript を有効にしてください。
     rss_description:
@@ -135,4 +196,35 @@ ja:
         top_yearly: 年間の人気のトピック
         user_posts: '@%{username} の最新の投稿'
         user_topics: '@%{username} の最新のトピック'
+    topic_flag_types:
+        illegal:
+            description: このトピックには違法なコンテンツが含まれていると思われるため、スタッフの注意が必要です。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" の投稿にはスタッフの注意が必要です'
+            short_description: これは違法です
+            title: 違法
+        inappropriate:
+            description: このトピックには一般的な人が攻撃的、虐待的、ヘイト行為、または<a href="%{base_path}/guidelines">コミュニティーガイドライン</a>に違反すると見なすコンテンツが含まれています。
+            long_form: 不適切として通報
+            short_description: <a href="%{base_path}/guidelines">コミュニティーガイドライン</a>の違反
+            title: 不適切
+        notify_moderators:
+            description: このトピックは<a href="%{base_path}/guidelines">ガイドライン</a>、<a href="%{tos_url}">利用規約</a>または上記に記載されていない別の理由で、一般のスタッフによる注意が必要です。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: トピック "%{title}" はモデレーターの注意が必要です
+            long_form: モデレーターの注意要として通報
+            short_description: その他の理由でスタッフの注意が必要
+            title: その他
+        spam:
+            description: このトピックは広告です。これは、このサイトに有益ではないまたは関連していない事実上の広告です。
+            long_form: 迷惑として通報
+            short_description: これは広告です
+            title: 迷惑
     topics_in_category: '''%{category}'' カテゴリ内のトピック'
+    uncategorized_category_name: 未分類

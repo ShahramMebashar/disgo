@@ -1,6 +1,21 @@
 sv:
+    archetypes:
+        banner:
+            message:
+                make: Detta ämne är nu en banderoll. Den visas överst på alla sidor tills den blir avfärdad av användaren.
+                remove: Detta ämne är inte längre en banderoll. Den kommer inte att visas överst på varje sida.
+            title: Banderollämne
+        regular:
+            title: Vanligt ämne
     category:
         uncategorized_description: Ämnen som inte behöver en kategori, eller som inte passar in i någon annan befintlig kategori.
+    category_types:
+        discussion:
+            description: En standardkategori med allt som behövs för en diskussion.
+            name: Diskussion
+            title: diskussion
+        not_available: Kategoritypen %{type_name} är inte tillgänglig
+        requires_plugin: Kategoritypen '%{type_name}' kräver att insticksmodulen '%{plugin_name}' är aktiverad. Be en administratör att aktivera den eller skapa kategorin.
     frequent_poster: Flitig skribent
     js:
         browser_update: Tyvärr stöds inte <a href="https://discourse.org/about#browser">din webbläsare</a>. Byt till en <a href="https://browsehappy.com">webbläsare som stöds</a> om du vill visa rikt innehåll, logga in och svara.
@@ -122,6 +137,59 @@ sv:
         see_more: Mer
         subtitle: Vi har letat överallt, men hittar inte sidan du söker.
         title: Hoppsan! Den sidan finns inte eller så är den privat.
+    post_action_types:
+        bookmark:
+            description: Bokmärk detta inlägg
+            short_description: Bokmärk detta inlägg
+            title: Bokmärk
+        illegal:
+            description: Det här inlägget kräver personalens uppmärksamhet eftersom jag tror att det innehåller innehåll som är olagligt.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Ett inlägg i "%{title}" kräver uppmärksamhet från personalen
+            short_description: Detta är olagligt
+            title: Olagligt
+        inappropriate:
+            description: Detta inlägg innehåller saker som en förnuftig person skulle anse vara stötande, kränkande, hatiskt uppförande eller en överträdelse av <a href="%{base_path}/guidelines">vårt forums riktlinjer</a>.
+            short_description: En överträdelse av <a href="%{base_path}/guidelines">vårt forums riktlinjer</a>
+            title: Olämpligt
+        like:
+            description: Gilla detta inlägg
+            short_description: Gilla detta inlägg
+            title: Gilla
+        notify_moderators:
+            description: Det här inlägget kräver en moderators uppmärksamhet av ett annat skäl än de som nämns ovan.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Ett inlägg i "%{title}" kräver uppmärksamhet från personalen
+            short_description: Kräver personals uppmärksamhet av annan orsak
+            title: Övrigt
+        notify_user:
+            description: Jag vill prata med den här personen direkt och privat om inlägget.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Du skrev i "%{title}"
+            short_description: Jag vill prata med den här personen direkt och privat om inlägget.
+            title: Skicka ett meddelande till @%{username}
+        off_topic:
+            description: Det här inlägget är inte relevant för det nuvarande ämnet, sett till ämnets rubrik och det första inlägget, och borde förmodligen flyttas någon annanstans.
+            short_description: Inte relevant för diskussionen
+            title: Irrelevant
+        spam:
+            description: Det här inlägget är en annons eller vandalism. Det är inte lämpligt eller relevant med avseende på det aktuella ämnet.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" flaggades som spam'
+            short_description: Detta är reklam eller vandalism
+            title: Skräppost
     poster_description_joiner: ', '
     powered_by_html: Drivs av <a href="https://www.discourse.org">Discourse</a>, visas bäst med JavaScript aktiverat
     recent_poster: En av de senaste deltagarna
@@ -143,4 +211,35 @@ sv:
         top_yearly: Toppämnen per år
         user_posts: Senaste inläggen av @%{username}
         user_topics: Senaste ämnena av @%{username}
+    topic_flag_types:
+        illegal:
+            description: Det här ämnet kräver personalens uppmärksamhet eftersom jag tror att det innehåller innehåll som är olagligt.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Ett inlägg i "%{title}" kräver uppmärksamhet från personalen
+            short_description: Detta är olagligt
+            title: Olagligt
+        inappropriate:
+            description: Detta ämne innehåller saker som en förnuftig person skulle anse vara stötande, kränkande, hatiskt uppförande eller en överträdelse av <a href="%{base_path}/guidelines">vårt forums riktlinjer</a>.
+            long_form: flaggade detta som olämpligt
+            short_description: En överträdelse av <a href="%{base_path}/guidelines">vårt forums riktlinjer</a>
+            title: Olämpligt
+        notify_moderators:
+            description: Det här inlägget kräver generell uppmärksamhet från personalen baserat på <a href="%{base_path}/guidelines">riktlinjerna</a>, <a href="%{tos_url}">användarvillkoren</a> eller på grund av en annan anledning som inte finns med ovan.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Ämnet "%{title}" kräver moderators uppmärksamhet
+            long_form: flaggade det här för granskning av moderator
+            short_description: Kräver personals uppmärksamhet av annan orsak
+            title: Annat
+        spam:
+            description: Det här ämnet är en annons. Det är inte användbart eller relevant för den här webbplatsen.
+            long_form: flaggade detta som skräppost
+            short_description: Detta är en annons
+            title: Skräppost
     topics_in_category: Ämnen i kategorin '%{category}'
+    uncategorized_category_name: Ej kategoriserad

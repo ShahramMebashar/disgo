@@ -1,4 +1,12 @@
 gl:
+    archetypes:
+        banner:
+            message:
+                make: Este tema está agora na cabeceira. Aparecerá na parte superior de cada páxina ata que sexa descartado polo usuario.
+                remove: Este tema deixou de ser tema de cabeceira. Xa non aparecerá na parte superior de cada páxina.
+            title: Tema da cabeceira
+        regular:
+            title: Tema normal
     category:
         uncategorized_description: Temas que non teñen categoría ou non encaixan en ningunha das xa existentes.
     frequent_poster: Publicador frecuente
@@ -92,6 +100,55 @@ gl:
         search_button: Buscar
         see_more: Máis
         title: Oopa! Esta páxina non existe ou é privada.
+    post_action_types:
+        bookmark:
+            description: Engadir esta publicación aos marcadores
+            short_description: Engadir esta publicación aos marcadores
+            title: Marcador
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Unha publicación en «%{title}» require a atención do equipo
+        inappropriate:
+            short_description: Unha violación das <a href="%{base_path}/guidelines">directrices da nosa comunidade</a>
+            title: Inapropiado
+        like:
+            description: Gústame esta publicación
+            short_description: Gústame esta publicación
+            title: Gústame
+        notify_moderators:
+            description: Esta publicación require a atención dos equipo por unha razón non indicada arriba.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Unha publicación en «%{title}» require a atención do equipo
+            short_description: Require a atención do equipo por outro motivo
+            title: Algo máis
+        notify_user:
+            description: Quero falar con esta persoa directa e persoalmente acerca da súa publicación.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: A súa publicación en "%{title}"
+            short_description: Quero falar con esta persoa directa e persoalmente acerca da súa publicación.
+            title: Enviarlle unha mensaxe a @%{username}
+        off_topic:
+            description: Esta publicación non é relevante para a discusión actual tal e como se define no título e na súa primeira entrada; probablemente debería moverse a outro lugar.
+            short_description: Non é relevante para a discusión
+            title: Sen relación co tema
+        spam:
+            description: Esta publicación é publicidade ou vandalismo. Non é útil nin relevante para o tema.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" foi denunciado como correo lixo'
+            short_description: Isto é publicidade ou vandalismo
+            title: Correo lixo
     poster_description_joiner: ', '
     powered_by_html: Con tecnoloxía de <a href="https://www.discourse.org">Discourse</a>, vese mellor con Java activado
     rss_description:
@@ -111,4 +168,31 @@ gl:
         top_yearly: Temas destacados do ano
         user_posts: Últimas publicacións de @%{username}
         user_topics: Últimos temas de @%{username}
+    topic_flag_types:
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Unha publicación en «%{title}» require a atención do equipo
+        inappropriate:
+            long_form: denunciou isto como inapropiado
+            short_description: Unha violación das <a href="%{base_path}/guidelines">directrices da nosa comunidade</a>
+            title: Inapropiado
+        notify_moderators:
+            description: Este tema require da atención do equipo con base nas <a href="%{base_path}/guidelines">directrices</a>, <a href="%{tos_url}">os termos de servizo</a> ou por calquera outro motivo non listado enriba.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: O tema "%{title}" require a atención do moderador
+            long_form: denunciou isto para que sexa estudado polos moderadores
+            short_description: Require a atención do equipo por outro motivo
+            title: Algo máis
+        spam:
+            description: Este tema é publicidade. Non é util nin relevante para este sitio; ten carácter promocional.
+            long_form: denunciou isto como correo lixo
+            short_description: Isto é publicidade
+            title: Correo lixo
     topics_in_category: Temas na categoría '%{category}'
+    uncategorized_category_name: Sen categoría

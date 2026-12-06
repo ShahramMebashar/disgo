@@ -1,4 +1,9 @@
 et:
+    archetypes:
+        banner:
+            title: Teema Bänneriks
+        regular:
+            title: Tavaline teema
     category:
         uncategorized_description: Teemad, mis ei vaja või mida ei saa liigitada ühegi olemasoleva foorumi alla.
     frequent_poster: Tihedam postitaja
@@ -95,6 +100,48 @@ et:
         search_button: Otsi
         see_more: Veel
         title: Oih! Soovitud lehte ei ole või on see privaatne.
+    post_action_types:
+        bookmark:
+            description: Lisa sellele postitusele järjehoidja
+            short_description: Lisa sellele postitusele järjehoidja
+            title: Järjehoidja
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Postitus teemas "%{title}" nõuab meeskonna tähelepanu
+        inappropriate:
+            title: Ebasünnis
+        like:
+            description: Laigi seda postitust
+            short_description: Laigi seda postitust
+            title: Laigi
+        notify_moderators:
+            description: See postitus nõuab meeskonna tähelepanu eelpool loetlemata põhjusel.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Postitus teemas "%{title}" nõuab meeskonna tähelepanu
+            title: Miski muu
+        notify_user:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Sinu postitus teemas "%{title}"
+            title: Saada kasutajale @%{username} sõnum
+        off_topic:
+            description: Arvestades postituse pealkirja ja sisu, ei ole see postitus käesoleva vestlusega seotud ning see tuleks tõenäoliselt mujale liigutada.
+            title: Teemaväline
+        spam:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" tähistati spämmina'
+            title: Spämm
     rss_description:
         group_mentions: Viimati mainitud grupis %{group_name}
         group_posts: Viimased postitused grupilt %{group_name}
@@ -104,4 +151,27 @@ et:
         top: Parimad teemad
         user_posts: Viimased postitused kasutajalt @%{username}
         user_topics: Viimased teemad kasutajalt @%{username}
+    topic_flag_types:
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Postitus teemas "%{title}" nõuab meeskonna tähelepanu
+        inappropriate:
+            long_form: tähistasin selle kui sobimatu
+            title: Ebasobiv
+        notify_moderators:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Teema "%{title}" nõuab moderaatori tähelepanu
+            long_form: tähistasin selle kui moderaatori tähelepanu vajava
+            title: Miski muu
+        spam:
+            description: See teema on reklaam. See ei ole ei kasulik ega teemakohane.
+            long_form: tähistasin selle kui spämmi
+            short_description: See on reklaam
+            title: Spämm
     topics_in_category: Teemad '%{category}' liigis

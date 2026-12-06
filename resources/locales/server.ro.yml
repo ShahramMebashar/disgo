@@ -1,6 +1,17 @@
 ro:
+    archetypes:
+        banner:
+            message:
+                make: Acest subiect este de acum un banner. Va apărea în susul fiecărei pagini până când opțiunea va fi anulată de către utilizator.
+                remove: Acest subiect nu mai este un banner. Nu va mai apărea în susul fiecărei pagini.
+            title: Subiect banner
+        regular:
+            title: Subiect obișnuit
     category:
         uncategorized_description: Subiecte care nu au nevoie de o categorie, sau care nu se potrivesc în nicio categorie deja existentă.
+    category_types:
+        discussion:
+            title: discuție
     frequent_poster: Autor prodigios
     js:
         browser_update: Din păcate, <a href="https://discourse.org/about#browser">navigatorul tău nu este acceptat</a>. Te rugăm să <a href="https://browsehappy.com">treci la un navigator compatibil</a> pentru a vizualiza conținutul bogat, a te conecta și a răspunde.
@@ -111,6 +122,50 @@ ro:
         see_more: Mai multe
         subtitle: Am căutat peste tot, dar nu am găsit pagina pe care o cauți.
         title: Oops! Această pagină nu există sau este privată.
+    post_action_types:
+        bookmark:
+            description: Adaugă postarea la semne de carte
+            short_description: Adaugă postarea la semne de carte
+            title: Semn de carte
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Un articol din „%{title}” necesită atenția echipei
+            short_description: Acest lucru este ilegal
+            title: Ilegal
+        inappropriate:
+            title: Necorespunzător
+        like:
+            description: Apreciază această postare
+            short_description: Apreciază această postare
+            title: Apreciere
+        notify_moderators:
+            description: Această postare necesită atenția echipei pentru un motiv diferit ce nu este menționat anterior.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: O postare din "%{title}" necesită atenția echipei
+            title: Altceva
+        notify_user:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Postarea ta din "%{title}"
+            title: Trimite-i un mesaj lui @%{username}
+        off_topic:
+            description: Această postare nu este relevantă în contextul discuției așa cum este definită prin titlu și prin prima postare din subiect, așa că probabil ar trebui mutată în altă parte.
+            title: În afara subiectului
+        spam:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" a fost marcat cu marcaj de avertizare spam'
+            title: Spam
     rss_description:
         group_mentions: Ultimele menționări de la %{group_name}
         group_posts: Ultimele postări de la %{group_name}
@@ -120,4 +175,31 @@ ro:
         top: Subiecte fierbinți
         user_posts: Ultimele postări ale lui @%{username}
         user_topics: Ultimele subiecte ale lui @%{username}
+    topic_flag_types:
+        illegal:
+            description: Acest subiect necesită atenția echipei, deoarece cred că are conținut care este ilegal.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Un articol din „%{title}” necesită atenția echipei
+            short_description: Acest lucru este ilegal
+            title: Ilegal
+        inappropriate:
+            long_form: marcat cu marcaj de avertizare ca inadecvat
+            title: Necorespunzător
+        notify_moderators:
+            description: Acest subiect necesită atenția generală a personalului pe baza regulilor <a href="%{base_path}/guidelines"></a>, <a href="%{tos_url}">TOS</a>, sau dintr-un alt motiv care nu este enumerat mai sus.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Subiectul "%{title}" necesită atenția moderatorilor
+            long_form: marcat cu marcaj de avertizare în atenția moderatorilor
+            title: Alt motiv
+        spam:
+            description: Acest subiect este o reclamă. Nu este folositor site-ului și nici relevant, este doar ceva de natură promoțională.
+            long_form: Marchează ca spam
+            title: Spam
     topics_in_category: Subiecte în categoria '%{category}'
+    uncategorized_category_name: Necategorisite

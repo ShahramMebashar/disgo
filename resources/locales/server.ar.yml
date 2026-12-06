@@ -1,6 +1,21 @@
 ar:
+    archetypes:
+        banner:
+            message:
+                make: لقد أصبح هذا الموضوع بانرًا الآن. وسيظهر في أعلى كل صفحة حتى يزيله المستخدم.
+                remove: لم يعُد هذا الموضوع بانرًا. ولن يظهر بعد الآن في أعلى كل صفحة.
+            title: موضوع بانر
+        regular:
+            title: موضوع عادي
     category:
         uncategorized_description: الموضوعات التي لا تحتاج إلي فئة أو لا تندرج تحت أي فئة أخرى.
+    category_types:
+        discussion:
+            description: فئة قياسية تضم جميع العناصر الأساسية للمحادثة
+            name: مناقشة
+            title: مناقشة
+        not_available: نوع الفئة '%{type_name}' غير متاح
+        requires_plugin: نوع الفئة "%{type_name}" يتطلَّب تفعيل المكوِّن الإضافي "%{plugin_name}". اطلب من مسؤول تفعيله أو إنشاء هذه الفئة.
     frequent_poster: ناشر متكرر
     js:
         browser_update: للأسف، <a href="https://discourse.org/about#browser">متصفحك غير مدعوم</a>. يُرجى <a href="https://browsehappy.com">التبديل إلى متصفح مدعوم</a> لعرض المحتوى الغني، وتسجيل الدخول والرد.
@@ -145,6 +160,59 @@ ar:
         see_more: المزيد
         subtitle: بحثنا في كل مكان، لكن لم نتمكن من العثور على الصفحة التي تبحث عنها.
         title: عذرًا! هذه الصفحة غير موجودة أو خاصة.
+    post_action_types:
+        bookmark:
+            description: إضافة إشارة مرجعية لهذا المنشور
+            short_description: إضافة إشارة مرجعية لهذا المنشور
+            title: إضافة إشارة مرجعية
+        illegal:
+            description: يتطلَّب هذا المنشور اهتمام الموظفين لأنني أعتقد أنه يتضمَّن محتوًى غير قانوني.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: يستدعي منشور في "%{title}" انتباه فريق العمل
+            short_description: هذا غير قانوني
+            title: غير قانوني
+        inappropriate:
+            description: يتضمَّن هذا المنشور محتوًى قد يعتبره شخص عاقل هجوميًا أو مسيئًا أو يتضمَّن سلوكًا ينمُّ عن كراهية أو يمثِّل انتهاكًا <a href="%{base_path}/guidelines">لإرشادات مجتمعنا</a>.
+            short_description: ينتهك <a href="%{base_path}/guidelines">إرشادات مجتمعنا</a>.
+            title: غير لائق
+        like:
+            description: تسجيل الإعجاب بهذا المنشور
+            short_description: تسجيل الإعجاب بهذا المنشور
+            title: تسجيل الإعجاب
+        notify_moderators:
+            description: يستدعي هذا المنشور انتباه فريق العمل لسبب آخر لم يتم ذكره أعلاه.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: يستدعي منشور في "%{title}" انتباه فريق العمل
+            short_description: يتطلَّب انتباه فريق العمل لسبب آخر
+            title: سبب آخر
+        notify_user:
+            description: أريد التحدث إلى هذا الشخص بشكلٍ مباشر وشخصي عن منشوره.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: منشورك في "%{title}"
+            short_description: أريد التحدث إلى هذا الشخص بشكلٍ مباشر وشخصي عن منشوره.
+            title: مراسلة @%{username}
+        off_topic:
+            description: لا صلة للمنشور بالمناقشة الحالية كما هو محدَّد في العنوان وأول منشور، وربما ينبغي نقله إلى مكان أخر.
+            short_description: لا علاقة له بالمناقشة
+            title: خارج الموضوع
+        spam:
+            description: هذا المنشور عبارة عن إعلان أو منشور تخريبي. ولا صلة له بالموضوع الحالي.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: تم الإبلاغ عن "%{title}" كمنشور غير مرغوب فيه
+            short_description: هذا إعلان أو تخريب
+            title: غير مرغوب فيه
     poster_description_joiner: '، '
     powered_by_html: بدعم من <a href="http://www.discourse.org">Discourse</a>، يُفضَّل عرضه مع تفعيل JavaScript
     recent_poster: ناشر حديث
@@ -166,4 +234,35 @@ ar:
         top_yearly: الموضوعات الأكثر نشاطًا سنويًا
         user_posts: آخر المنشورات من @%{username}
         user_topics: أحدث الموضوعات من @%{username}
+    topic_flag_types:
+        illegal:
+            description: يتطلَّب هذا الموضوع اهتمام الموظفين لأنني أعتقد أنه يتضمَّن محتوًى غير قانوني.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: يستدعي منشور في "%{title}" انتباه فريق العمل
+            short_description: هذا غير قانوني
+            title: غير قانوني
+        inappropriate:
+            description: يتضمَّن هذا الموضوع محتوًى قد يعتبره شخص عاقل هجوميًا أو مسيئًا أو يتضمَّن سلوكًا ينمُّ عن كراهية أو يمثِّل انتهاكًا <a href="%{base_path}/guidelines">لإرشادات مجتمعنا</a>.
+            long_form: أبلغ عن هذا الموضوع كغير لائق
+            short_description: ينتهك <a href="%{base_path}/guidelines">إرشادات مجتمعنا</a>.
+            title: غير لائق
+        notify_moderators:
+            description: يتطلَّب هذا الموضوع انتباهًا عامًا من فريق العمل بناءً على <a href="%{base_path}/guidelines">الإرشادات</a>، أو <a href="%{tos_url}">شروط الخدمة</a>، أو لسبب آخر غير مذكور أعلاه.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: يستدعي الموضوع "%{title}" انتباه المشرفين
+            long_form: أبلغ عن هذا الموضوع لتنبيه المشرفين
+            short_description: يتطلَّب انتباه فريق العمل لسبب آخر
+            title: سبب آخر
+        spam:
+            description: هذا الموضوع عبارة عن إعلان. وليس مفيدًا أو ذا صلة بهذا الموقع؛ إنه ترويجي فقط.
+            long_form: أبلغ عن هذا الموضوع كغير مرغوب فيه
+            short_description: هذا إعلان
+            title: غير مرغوب فيه
     topics_in_category: الموضوعات في الفئة "%{category}"
+    uncategorized_category_name: غير مصنَّف

@@ -1,4 +1,12 @@
 hr:
+    archetypes:
+        banner:
+            message:
+                make: Ova tema je sada "banner". Pojaviti će se na vrhu svake stranice dok ju korisnik ne odbaci.
+                remove: Ova tema više nije "banner". Neće se više prikazivati na vrhu svake stranice.
+            title: istaknuta objava
+        regular:
+            title: Obična tema
     category:
         uncategorized_description: Teme za koje nije potrebna kategorija ili koje se ne uklapaju ni u jednu postojeću kategoriju.
     frequent_poster: Česti poster
@@ -127,6 +135,51 @@ hr:
         see_more: Više
         subtitle: Tražili smo svugdje, ali nismo mogli pronaći stranicu koju tražite.
         title: Ups! Ta stranica ne postoji ili je privatna.
+    post_action_types:
+        bookmark:
+            description: Zabilježi objavu
+            short_description: Zabilježi objavu
+            title: Zabilješka
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            short_description: Ovo je nepravilno
+        inappropriate:
+            title: Neprikladno
+        like:
+            description: Like-aj objavu
+            short_description: Like-aj objavu
+            title: Like-aj
+        notify_moderators:
+            email_body: |-
+                %{link}
+
+                %{message}
+            title: Nešto drugo
+        notify_user:
+            description: Želim razgovarati s tom osobom izravno i osobno o njihovoj objavi.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Vaša objava u "%{title}"
+            short_description: Želim razgovarati s tom osobom izravno i osobno o njihovoj objavi.
+            title: Pošaljite poruku @%{username}
+        off_topic:
+            description: Ova objava nije relevantna za trenutnu raspravu opisanu naslovom i prvom objavom, Vjerovatno ju se treba premjestiti.
+            short_description: Nije bitno za raspravu
+            title: Van teme
+        spam:
+            description: Ova objava je oglas ili vandalizam. Nije korisna ili bitna za trenutnu temu.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" je označeno kao spam'
+            short_description: Ovo je oglas ili vandalizam.
+            title: Nepoželjno
     poster_description_joiner: ', '
     powered_by_html: Pogonjeno <a href="https://www.discourse.org">Discourse</a> platformom, preporučen pregled uz omogućen JavaScript
     rss_description:
@@ -146,4 +199,35 @@ hr:
         top_yearly: Top teme godine
         user_posts: Najnovije objave @%{username}
         user_topics: Najnovije teme @%{username}
+    topic_flag_types:
+        illegal:
+            description: Ova tema zahtijeva pažnju osoblja jer vjerujem da sadrži sadržaj koji je nezakonit.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Objava u "%{title}" zahtijeva pažnju osoblja
+            short_description: Ovo je nezakonito
+            title: Nezakonito
+        inappropriate:
+            description: Ova tema sadrži sadržaj koji bi razumna osoba smatrala uvredljivim, nasilnim, mržnjom ispunjenim ponašanjem ili kršenjem <a href="%{base_path}/guidelines">naših smjernica zajednice</a>.
+            long_form: označio/la ovo kao neprikladno
+            short_description: Kršenje <a href="%{base_path}/guidelines">smjernica naše zajednice</a>
+            title: Neprikladno
+        notify_moderators:
+            description: Ova tema zahtijeva opću pozornost osoblja na temelju <a href="%{base_path}/guidelines">smjernica</a>, <a href="%{tos_url}">Uvjeta korištenja</a>ili iz drugog razloga koji nije naveden gore.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Tema "%{title}" zahtjeva moderatorsku pozornost
+            long_form: označio/la za pozornost moderatora
+            short_description: Zahtijeva pažnju osoblja iz drugog razloga
+            title: Nešto drugo
+        spam:
+            description: Ova tema je reklama. Nije korisno niti relevantno ovoj stranici već služi u promotivne svrhe.
+            long_form: označio/la ovo kao nepoželjno
+            short_description: Ovo je oglas
+            title: Nepoželjno
     topics_in_category: Teme u '%{category}' kategoriji.
+    uncategorized_category_name: Nekategorizirano

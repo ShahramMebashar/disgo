@@ -1,4 +1,12 @@
 el:
+    archetypes:
+        banner:
+            message:
+                make: Aυτό το θέμα είναι πλέον ανακοίνωση. Θα εμφανίζεται στην κορυφή κάθε σελίδας, μέχρι να κλείσει από το χρήστη.
+                remove: Αυτό το νήμα δεν είναι πλέον νήμα ανακοίνωσης. Δε θα εμφανίζεται στην κορυφή κάθε σελίδας.
+            title: Θέμα Banner
+        regular:
+            title: Κανονικό Θέμα
     category:
         uncategorized_description: Νήματα που δεν χρειάζονται κατηγορία ή που δεν ταιριάζουν σε καμία άλλη από τις υπάρχουσες κατηγορίες.
     frequent_poster: Συχνός Αναρτητής
@@ -117,6 +125,55 @@ el:
         see_more: Περισσότερα
         subtitle: Ψάξαμε παντού, αλλά δεν μπορέσαμε να βρούμε τη σελίδα που ψάχνατε.
         title: Ουπς! Αυτή η σελίδα δεν υπάρχει ή είναι ιδιωτική.
+    post_action_types:
+        bookmark:
+            description: Προσθήκη σελιδοδείκτη στην ανάρτηση
+            short_description: Προσθήκη σελιδοδείκτη στην ανάρτηση
+            title: Σελιδοδείκτης
+        illegal:
+            description: Αυτή η ανάρτηση χρειάζεται έλεγχο από το προσωπικό, επειδή πιστεύω ότι περιέχει παράνομο περιεχόμενο.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Μια ανάρτηση στο "%{title}" απαιτεί έλεγχο από τους συνεργάτες
+            short_description: Αυτό είναι παράνομο
+            title: Παράνομο
+        inappropriate:
+            title: Ανάρμοστο
+        like:
+            description: Μου αρέσει η ανάρτηση
+            short_description: Μου αρέσει η ανάρτηση
+            title: Σας αρέσει
+        notify_moderators:
+            description: Η συγκεκριμένη ανάρτηση απαιτεί έλεγχο από το προσωπικό για έναν άλλον λόγο που δεν αναφέρεται παραπάνω.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Μια ανάρτηση στο "%{title}" χρειάζεται έλεγχο από το προσωπικό
+            short_description: Χρειάζεται έλεγχο από το προσωπικό για διαφορετικό λόγο
+            title: Κάτι άλλο
+        notify_user:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Η ανάρτηση σας στο "%{title}"
+            title: 'Αποστολή μηνύματος στον @%{username} '
+        off_topic:
+            description: Αυτή η ανάρτηση δεν είναι σχετική με την τρέχουσα συζήτηση όπως ορίζεται από τον τίτλο και την πρώτη ανάρτηση και θα πρέπει μάλλον να μετακινηθεί αλλού.
+            short_description: Μη σχετικό με την συζήτηση
+            title: Εκτός-Θέματος
+        spam:
+            description: Αυτή η ανάρτηση είναι διαφήμιση ή δολιοφθορά. Δεν είναι σχετική με το παρόν νήμα.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Το θέμα "%{title}" αναφέρθηκε ως ανεπιθύμητο
+            short_description: Αυτή είναι μια διαφήμιση ή δολιοφθορά
+            title: Ανεπιθύμητα
     poster_description_joiner: ', '
     powered_by_html: Βασισμένο στο <a href="https://www.discourse.org">Discourse</a>, καλύτερη προβολή με ενεργοποιημένη την JavaScript
     rss_description:
@@ -137,4 +194,32 @@ el:
         top_yearly: Ετήσια κορυφαία θέματα
         user_posts: Τελευταίες αναρτήσεις από @%{username}
         user_topics: Τελευταία θέματα από @%{username}
+    topic_flag_types:
+        illegal:
+            description: Αυτό το θέμα χρειάζεται έλεγχο από το προσωπικό, επειδή πιστεύω ότι περιέχει παράνομο περιεχόμενο.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Μια ανάρτηση στο "%{title}" χρειάζεται έλεγχο από το προσωπικό
+            short_description: Αυτό είναι παράνομο
+            title: Παράνομο
+        inappropriate:
+            long_form: αναφέρθηκε ως ανάρμοστο
+            title: Ανάρμοστο
+        notify_moderators:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Το θέμα "%{title}" χρειάζεται έλεγχο από συντονιστή
+            long_form: αναφέρθηκε για έλεγχο από συντονιστή
+            short_description: Χρειάζεται έλεγχο από το προσωπικό για διαφορετικό λόγο
+            title: Κάτι άλλο
+        spam:
+            description: Αυτό το θέμα είναι διαφήμιση. Δεν είναι χρήσιμο ή σχετικό με την ιστοσελίδα, αλλά αποσκοπεί σε διαφημιστική προώθηση.
+            long_form: αναφέρθηκε ως ανεπιθύμητο
+            short_description: Αυτό είναι διαφήμιση
+            title: Ανεπιθύμητα
     topics_in_category: Θέματα στην κατηγορία '%{category}'
+    uncategorized_category_name: Χωρίς κατηγορία

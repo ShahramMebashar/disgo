@@ -1,4 +1,12 @@
 bs_BA:
+    archetypes:
+        banner:
+            message:
+                make: This topic is now a banner. It will appear at the top of every page until it is dismissed by the user.
+                remove: This topic is no longer a banner. It will no longer appear at the top of every page.
+            title: Banner tema
+        regular:
+            title: Regular Topic
     frequent_poster: Čest Autor
     js:
         filters:
@@ -94,7 +102,66 @@ bs_BA:
         page_title: Stranica nije pronađena
         search_button: Pretraži
         see_more: Više
+    post_action_types:
+        bookmark:
+            description: Sačuvaj ovaj post
+            short_description: Sačuvaj ovaj post
+            title: Sačuvaj
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+        inappropriate:
+            title: Neprikladno
+        like:
+            description: Lajkuj ovaj post
+            short_description: Lajkuj ovaj post
+            title: Like
+        notify_moderators:
+            email_body: |-
+                %{link}
+
+                %{message}
+            title: Obavijesti Moderatore
+        notify_user:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Tvoj post u temi "%{title}"
+        off_topic:
+            description: Ovaj post iz korjena mjenja tok ove teme i najvjerovatnije bi ga trebalo premjestiti. Ako je ovo prvi post to jest sama tema, onda mu najvjerovatnije nije mjesto ovde.
+            title: Nije Relevantno
+        spam:
+            email_body: |-
+                %{link}
+
+                %{message}
+            title: Spam
     powered_by_html: Pokretano sa <a href="https://www.discourse.org">Discourse</a>, za najbolje sučelje uključiti JavaScript
     rss_description:
         latest: Latest topics
+    topic_flag_types:
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+        inappropriate:
+            long_form: opomenuto kao neprikladno
+            title: Inappropriate
+        notify_moderators:
+            description: Ova tema zahtijeva opću pažnju administratora na osnovu <a href="%{base_path}/guidelines">smjernica</a>, <a href="%{tos_url}">TOS</a> ili iz drugog razloga koji nije gore naveden.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Ova tema "%{title}" treba pažnju moderatora
+            long_form: moderator obaviješten
+            title: Obavijesti Moderatore
+        spam:
+            description: Ova tema je reklamnog karaktera i ne doprinosi razvoju teme jer je tu iz materijalnih razloga.
+            long_form: opomenuo kao spam
+            title: Spam
     topics_in_category: Topics in the '%{category}' category

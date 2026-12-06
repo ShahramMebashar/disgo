@@ -19,6 +19,7 @@ type Upcoming struct {
 	GroupSetting          string
 	AllowEnabledFor       []string
 	RequiresPluginEnabled bool
+	BodyClass             bool
 }
 
 type DefaultOverride struct {

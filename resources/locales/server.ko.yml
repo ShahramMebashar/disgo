@@ -1,4 +1,12 @@
 ko:
+    archetypes:
+        banner:
+            message:
+                make: 이 주제는 이제 배너입니다. 사용자가 닫을 때까지 모든 페이지의 상단에 나타납니다.
+                remove: 이 글은 이제 배너가 아닙니다. 더 이상 모든 페이지의 상단에 나타나지 않습니다.
+            title: 배너 주제
+        regular:
+            title: 일반 글
     category:
         uncategorized_description: 카테고리가 필요 없는 주제이거나, 주제에 부합하는 카테고리가 없습니다.
     frequent_poster: 자주 게시하는 사용자
@@ -99,6 +107,55 @@ ko:
         search_button: 검색
         see_more: 더 보기
         title: 이 페이지가 존재하지 않거나 비공개입니다.
+    post_action_types:
+        bookmark:
+            description: 이 게시물 북마크하기
+            short_description: 이 게시물 북마크하기
+            title: 북마크
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}"에 운영진의 확인이 필요한 게시글이 있습니다'
+        inappropriate:
+            short_description: <a href="%{base_path}/guidelines">커뮤니티 가이드라인</a> 위반
+            title: 부적절함
+        like:
+            description: 좋아요
+            short_description: 이 게시물에 좋아요 누르기
+            title: 좋아요
+        notify_moderators:
+            description: 이유가 나와 있지는 않지만, 운영진의 확인이 필요한 게시물입니다.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}"의 게시물이 운영진의 확인이 필요합니다.'
+            short_description: 기타 이유로 운영진의 확인이 필요합니다
+            title: 기타
+        notify_user:
+            description: 이 사용자와 게시물에 대해 직접 개인적으로 이야기하고 싶습니다.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}"의 내 게시물'
+            short_description: 이 사용자와 게시물에 대해 직접 개인적으로 이야기하고 싶습니다.
+            title: '@%{username} 님에게 메시지 전송'
+        off_topic:
+            description: 이 게시물은 제목과 첫 게시물에서 정의된 것과 같이 현재 토론과 관련이 없습니다. 다른 곳으로 이동하세요.
+            short_description: 토론과 관련 없음
+            title: 주제에 벗어남
+        spam:
+            description: 이 게시물은 광고거나 반달리즘입니다. 현재 주제와 관련이 없거나 쓸모가 없습니다.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '스팸으로 신고됨: "%{title}"'
+            short_description: 광고 또는 반달리즘입니다
+            title: 스팸
     poster_description_joiner: ', '
     powered_by_html: <a href="https://www.discourse.org">Discourse</a>를 사용합니다. JavaScript가 활성화된 상태에서 가장 잘 보입니다.
     rss_description:
@@ -119,4 +176,31 @@ ko:
         top_yearly: 연간 주요 주제
         user_posts: '@%{username} 님의 최신 게시물'
         user_topics: '@%{username} 님의 최신 주제'
+    topic_flag_types:
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}"에 운영진의 확인이 필요한 게시글이 있습니다'
+        inappropriate:
+            long_form: 부적절한 것으로 신고됨
+            short_description: <a href="%{base_path}/guidelines">커뮤니티 가이드라인</a> 위반
+            title: 부적절함
+        notify_moderators:
+            description: 이 주제는 <a href="%{base_path}/guidelines">가이드라인</a>, <a href="%{tos_url}">TOS</a> 또는 여기에 나열되지 않은 이유에 따라 운영진의 확인이 필요합니다.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" 주제는 운영자의 확인이 필요합니다'
+            long_form: 운영자의 확인을 위해 신고됨
+            short_description: 기타 이유로 운영진의 확인이 필요합니다
+            title: 기타
+        spam:
+            description: 이 주제는 광고입니다. 이 사이트와 관련이 없거나 쓸모가 없지만 기본적으로 프로모션 성격을 갖고 있습니다.
+            long_form: 스팸으로 신고됨
+            short_description: 광고입니다
+            title: 스팸
     topics_in_category: '''%{category}'' 카테고리의 주제'
+    uncategorized_category_name: 미분류

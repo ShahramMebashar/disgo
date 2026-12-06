@@ -11,7 +11,7 @@ import (
 // setting in load order. Themeable settings are left to ThemeOverridesJSON.
 func ClientJSON(defs []Def, v Values, uploads UploadURLs) ([]byte, error) {
 	s := New(defs, v, uploads)
-	obj := object{{"default_locale", s.locale()}}
+	obj := object{{Key: "default_locale", Val: s.locale()}}
 	for i := range defs {
 		d := &defs[i]
 		if !d.Client || d.Themeable {
@@ -88,7 +88,7 @@ func ThemeOverridesJSON(defs []Def, site Values, theme Values) ([]byte, error) {
 		} else {
 			v = s.defaultValue(d)
 		}
-		obj = append(obj, member{n, v})
+		obj = append(obj, member{Key: n, Val: v})
 	}
 	return encode(obj, false)
 }
@@ -108,7 +108,13 @@ func (l localeValue) object() object {
 	if l.nativeName != "" {
 		native = l.nativeName
 	}
-	return object{{"native_name", native}, {"value", l.value}, {"name", "languages." + l.value + ".name"}}
+	return object{{Key: "native_name", Val: native}, {Key: "value", Val: l.value}, {Key: "name", Val: "languages." + l.value + ".name"}}
+}
+
+// Computed is a computed string setting (site_logo_url, site_favicon_url, ...): "" for others.
+func (s *Settings) Computed(name string) string {
+	v, _ := s.computed(name).(string)
+	return v
 }
 
 // computed serves the client settings app/models/site_setting.rb defines as methods.
@@ -157,7 +163,7 @@ func (s *Settings) logoDimensions() object {
 	for _, name := range []string{"logo", "logo_dark", "logo_small", "logo_small_dark", "mobile_logo", "mobile_logo_dark"} {
 		u, ok := s.upload(s.Value(name))
 		if ok && u.Width > 0 && u.Height > 0 {
-			obj.Set(s.uploads.FullURL(u.URL), object{{"width", u.Width}, {"height", u.Height}})
+			obj.Set(s.uploads.FullURL(u.URL), object{{Key: "width", Val: u.Width}, {Key: "height", Val: u.Height}})
 		}
 	}
 	return obj

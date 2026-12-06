@@ -1,4 +1,12 @@
 fi:
+    archetypes:
+        banner:
+            message:
+                make: Tämä ketju on nyt banneri. Se näytetään jokaisen sivun yläosassa, kunnes käyttäjä kuittaa sen nähdyksi.
+                remove: Tämä ketju ei ole enää banneri. Sitä ei näytetä enää jokaisen sivun yläosassa.
+            title: Banneriketju
+        regular:
+            title: Tavallinen ketju
     category:
         uncategorized_description: Ketjut, jotka eivät tarvitse aluetta tai eivät sovi muihin alueisiin.
     frequent_poster: Usein kirjoittava
@@ -115,6 +123,59 @@ fi:
         search_button: Haku
         see_more: Lisää
         title: Hups! Sivua ei ole tai se on yksityinen.
+    post_action_types:
+        bookmark:
+            description: Lisää viesti kirjanmerkkeihin
+            short_description: Lisää viesti kirjanmerkkeihin
+            title: Kirjanmerkki
+        illegal:
+            description: Tämä viesti vaatii henkilökunnan huomiota, koska uskon, että se sisältää laitonta sisältöä.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Henkilökunnan tulisi huomioida viesti ketjussa "%{title}"
+            short_description: Tämä on laitonta
+            title: Laiton
+        inappropriate:
+            description: Tässä viestissä on sisältöä, jota kohtuullinen henkilö pitäisi loukkaavana, herjaavana, vihamielisenä toimintana tai <a href="%{base_path}/guidelines">yhteisön sääntöjen</a> vastaisena.
+            short_description: <a href="%{base_path}/guidelines">Yhteisön sääntöjen</a> vastainen
+            title: Sopimaton
+        like:
+            description: Tykkää viestistä
+            short_description: Tykkää viestistä
+            title: Tykkää
+        notify_moderators:
+            description: Henkilökunnan tulisi huomioida viesti muusta kuin yllä listatusta syystä.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Henkilökunnan tulisi huomioida viesti ketjussa "%{title}"
+            short_description: Henkilökunnan tulisi huomioida muusta syystä
+            title: Jotain muuta
+        notify_user:
+            description: Haluan keskustella viestistä kirjoittajan kanssa kahden kesken.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Viestisi ketjussa "%{title}"
+            short_description: Haluan keskustella viestistä kirjoittajan kanssa kahden kesken.
+            title: Lähetä käyttäjälle @%{username} viesti.
+        off_topic:
+            description: Viesti ei ole liity meneillään olevaan keskusteluun, jonka aiheen määrittelee ketjun otsikko ja aloitusviesti. Viesti pitäisi luultavasti siirtää toiseen paikkaan.
+            short_description: Ei liity aiheeseen
+            title: Eksyy aiheesta
+        spam:
+            description: Viesti on mainos tai ilkivaltaa. Se on hyödytön tai epäolennainen tähän ketjuun.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" liputettiin roskapostiksi'
+            short_description: On mainos tai häiriköintiä
+            title: Roskaposti
     poster_description_joiner: ', '
     powered_by_html: Palvelun tarjoaa <a href="https://www.discourse.org">Discourse</a>, toimii parhaiten, kun JavaScript on käytössä
     rss_description:
@@ -135,4 +196,35 @@ fi:
         top_yearly: Vuoden parhaat ketjut
         user_posts: Viimeisimmät viestit käyttäjältä @%{username}
         user_topics: Viimeisimmät ketjut käyttäjältä @%{username}
+    topic_flag_types:
+        illegal:
+            description: Tämä ketju vaatii henkilökunnan huomiota, koska uskon, että se sisältää laitonta sisältöä.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Henkilökunnan tulisi huomioida viesti ketjussa "%{title}"
+            short_description: Tämä on laitonta
+            title: Laiton
+        inappropriate:
+            description: Tässä ketjussa on sisältöä, jota kohtuullinen henkilö pitäisi loukkaavana, herjaavana, vihamielisenä toimintana tai <a href="%{base_path}/guidelines">yhteisön sääntöjen</a> vastaisena.
+            long_form: liputti tämän sopimattomaksi
+            short_description: <a href="%{base_path}/guidelines">Yhteisön sääntöjen</a> vastainen
+            title: Sopimaton
+        notify_moderators:
+            description: Henkilökunnan tulisi huomioida tämä ketju <a href="%{base_path}/guidelines">sääntöjen</a>, <a href="%{tos_url}">palveluehtojen</a> tai jonkun muun edellä listaamattoman syyn vuoksi.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Ketju"%{title}" kaipaa valvojan huomiota
+            long_form: liputit tämän valvojille tiedoksi
+            short_description: Henkilökunnan tulisi huomioida muusta syystä
+            title: Jotain muuta
+        spam:
+            description: Tämä ketju on mainos. Se ei ole hyödyllinen tai olennainen tällä sivustolla, vaan on luonteeltaan mainostamista.
+            long_form: liputti tämän roskapostiksi
+            short_description: Tämä on mainos
+            title: Roskaposti
     topics_in_category: Ketjut alueella '%{category}'
+    uncategorized_category_name: Luokittelematon

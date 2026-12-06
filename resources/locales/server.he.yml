@@ -1,6 +1,18 @@
 he:
+    archetypes:
+        banner:
+            message:
+                make: נושא זה הוא כעת באנר. הוא יופיע בראש כל עמוד עד שיבוטל על ידי המשתמשים.
+                remove: נושא זה כבר אינו כרזה. הוא לא יופיע יותר בראש כל עמוד.
+            title: נושא כרזה
+        regular:
+            title: נושא רגיל
     category:
         uncategorized_description: נושאים שלא דורשים קטגוריה מסויימת, או שאינם מתאימים לאף קטגוריה קיימת.
+    category_types:
+        discussion:
+            name: דיון
+            title: דיון
     frequent_poster: מפרסם תכוף
     js:
         browser_update: אתרע מזלך וכי <a href="https://discourse.org/about#browser">דפדפנך אינו נתמך עוד</a>. נא <a href="https://browsehappy.com">לעבור לדפדפן נתמך</a> כדי לצפות בתוכן עשיר, להיכנס ולהגיב.
@@ -126,6 +138,59 @@ he:
         search_title: לנסות לחפש במקום?
         see_more: עוד
         title: אופס! הדף לא קיים או שהוא פרטי.
+    post_action_types:
+        bookmark:
+            description: סמנו פוסט זה עם סימנייה
+            short_description: סמנו פוסט זה
+            title: סימנייה
+        illegal:
+            description: הפוסט הזה דורש את תשומת לב הסגל כיוון שלהבנתי הוא מכיל תוכן לא חוקי.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: פוסט תחת „%{title}” דורש את תשומת לב הסגל
+            short_description: זה לא חוקי
+            title: לא חוקי
+        inappropriate:
+            description: פוסט זה מכיל תוכן שלדעת אדם מן השורה נחשב לפוגעני, נצלני, שטוף שנאה או הפרה של <a href="%{base_path}/guidelines">הנחיות הקהילה שלנו</a>.
+            short_description: הפרה של <a href="%{base_path}/guidelines">הנחיות הקהילה שלנו</a>
+            title: לא ראוי
+        like:
+            description: תנו לייק לפוסט זה
+            short_description: אהבו פוסט זה
+            title: לייק
+        notify_moderators:
+            description: פוסט זה דורש את תשומת לב הסגל מסיבה שאינה מצויינת למעלה.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: פוסט תחת „%{title}” דורש את תשומת לב הסגל
+            short_description: דורש תשומת לב של הסגל מסיבה אחרת
+            title: משהו אחר
+        notify_user:
+            description: ברצוני לשוחח אישית באופן ישיר עם מפרסם הפוסט הזה.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: הפוסט שלך תחת „%{title}”
+            short_description: ברצוני לשוחח אישית באופן ישיר עם מפרסם הפוסט הזה.
+            title: שליחת הודעה ל־‎@%{username}
+        off_topic:
+            description: פוסט זה אינו קשור לדיון הנוכחי כפי שהוגדר בכותרת ובמסר הראשוני ולכן כנראה שעליו לעבור למקום אחר.
+            short_description: לא קשור לדיון
+            title: חריגה מהנושא
+        spam:
+            description: פוסט זה הוא פרסומת או השחתה. הוא אינו תורם או קשור לנושא הנוכחי.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: „%{title}” סומן כספאם
+            short_description: זוהי פרסומת או השחתה
+            title: ספאם
     poster_description_joiner: ', '
     powered_by_html: מופעל על גבי <a href="https://www.discourse.org">Discourse</a>, לצפייה מיטבית יש להפעיל JavaScript
     rss_description:
@@ -146,4 +211,35 @@ he:
         top_yearly: הנושאים המובילים השנתיים
         user_posts: פוסטים אחרונים מאת ‎@%{username}‎
         user_topics: נושאים אחרונים מאת ‎@%{username}‎
+    topic_flag_types:
+        illegal:
+            description: הנושא הזה דורש את תשומת לב הסגל כיוון שלהבנתי הוא מכיל תוכן לא חוקי.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: פוסט תחת „%{title}” דורש את תשומת לב הסגל
+            short_description: זה לא חוקי
+            title: לא חוקי
+        inappropriate:
+            description: נושא זה מכיל תוכן שלדעת אדם מן השורה נחשב לפוגעני, נצלני, שטוף שנאה או הפרה של <a href="%{base_path}/guidelines">הנחיות הקהילה שלנו</a>.
+            long_form: סומן כלא ראוי
+            short_description: הפרה של <a href="%{base_path}/guidelines">הנחיות הקהילה שלנו</a>
+            title: לא ראוי
+        notify_moderators:
+            description: נושא זה דורש את תשומת לב הסגל בהתאם ל<a href="%{base_path}/guidelines">הנחיות הקהילה</a>, <a href="%{tos_url}">תנאי השירות</a> או מסיבה אחרת שאינה מצוינת למעלה.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: הנושא „%{title}” דורש תשומת לב של מנחה
+            long_form: סומן לתשומת לב של מפקח
+            short_description: דורש תשומת לב של הצוות מסיבה אחרת
+            title: משהו אחר
+        spam:
+            description: הנושא הזה הוא פרסומת. הוא אינו שימושי או רלוונטי לאתר הזה, אלא שיווקי באופיו.
+            long_form: סימנת את זה כספאם
+            short_description: זו פרסומת
+            title: ספאם
     topics_in_category: נושאים בקטגוריה ‚%{category}’
+    uncategorized_category_name: מחוץ לקטגוריה

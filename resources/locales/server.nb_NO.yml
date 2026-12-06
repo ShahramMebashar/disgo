@@ -1,4 +1,12 @@
 nb_NO:
+    archetypes:
+        banner:
+            message:
+                make: Dette emnet er nå et banner. Det vil vises øverst på hver side til brukeren lukker det.
+                remove: Dette emnet er ikke lenger et banner. Det vil ikke lenger vises øverst på hver side.
+            title: Banneremne
+        regular:
+            title: Vanlig emne
     category:
         uncategorized_description: Emne som ikke trenger en kategori eller som ikke passer i noen av de andre kategoriene.
     js:
@@ -97,6 +105,54 @@ nb_NO:
         search_button: Søk
         see_more: Mer
         title: Oisann! Den siden finnes ikke eller er privat.
+    post_action_types:
+        bookmark:
+            description: Bokmerk dette innlegget
+            short_description: Lag bokmerke for dette innlegget
+            title: Bokmerke
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Et innlegg i "%{title}" krever oppfølging av staben
+        inappropriate:
+            title: Upassende
+        like:
+            description: Liker dette innlegget
+            short_description: Lik dette innlegget
+            title: Lik
+        notify_moderators:
+            description: Dette innlegget krever oppmerksomhet fra staben av en annen grunn enn listen over.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Et innlegg i "%{title}" krever oppfølging av staben
+            short_description: Krever oppmerksomhet fra staben av en annen grunn
+            title: Noe annet
+        notify_user:
+            description: Jeg ønsker å snakke med denne personen direkte og personlig om innlegget.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Ditt innlegg i "%{title}"
+            short_description: Jeg ønsker å snakke med denne personen direkte og personlig om innlegget.
+            title: Send en melding til @%{username}
+        off_topic:
+            description: 'Dette innlegget er ikke relevant for den aktuelle diskusjonen som fastsatt av tittelen og det første innlegget og burde sannsynligvis flyttes til et annet sted. '
+            short_description: Ikke relevant til diskusjonen
+            title: Urelatert
+        spam:
+            description: Dette innlegget er reklame, eller vandalisme. Det er ikke nyttig eller relevant for dette emnet.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" ble rapportert som spam'
+            short_description: Dette er reklame eller vandalisme
+            title: Spam
     powered_by_html: Drives av <a href="https://www.discourse.org">Discourse</a>, og ser best ut med JavaScript aktivert
     rss_description:
         badge: '%{display_name} merke på %{site_title}'
@@ -115,4 +171,29 @@ nb_NO:
         top_yearly: Årets mest populære emner
         user_posts: Siste innlegg av @%{username}
         user_topics: Siste emner av @%{username}
+    topic_flag_types:
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Et innlegg i "%{title}" krever oppfølging av staben
+        inappropriate:
+            long_form: markerte dette som upassende
+            title: Upassende
+        notify_moderators:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Emnet "%{title}" krever oppmerksomhet fra en moderator
+            long_form: Markert for mederering
+            short_description: Krever handling fra staben av en annen grunn
+            title: Noe annet
+        spam:
+            description: Dette innlegget er reklame. Det er ikke nyttig eller relevant for dette nettstedet, men av promoterende karakter.
+            long_form: rapporterte dette som spam
+            short_description: Dette er en reklame
+            title: Spam
     topics_in_category: Emner i '%{category}'-kategorien
+    uncategorized_category_name: Ukategorisert

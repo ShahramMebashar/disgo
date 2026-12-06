@@ -1,4 +1,12 @@
 ur:
+    archetypes:
+        banner:
+            message:
+                make: یہ ٹاپک اب ایک بَینر ہے۔ یہ ہر صفحے کے سب سے اوپر دکھایا جائے گا جب تک صارف اِسے برخاست نہیں کر دیتا۔
+                remove: یہ ٹاپک اب بینر نہیں ہے۔ یہ اب ہر صفحے کے سب سے اوپر دکھایا نہیں جائے گا۔
+            title: بینر ٹاپک
+        regular:
+            title: عام موضوع
     category:
         uncategorized_description: وہ ٹاپک جنہیں کسی زُمرہ کی ضرورت نہیں، یا جو کسی اور موجودہ زُمرہ میں فِٹ نہیں ہوتے۔
     frequent_poster: اکثر پوسٹ کرنے والا
@@ -120,6 +128,55 @@ ur:
         search_title: اس کی بجائے آپ تلاش کرنے کی کوشش کریں؟
         see_more: مذید
         title: افوہ! وہ صفحہ موجود نہیں یا ذاتی ہے۔
+    post_action_types:
+        bookmark:
+            description: اِس پوسٹ کو بُک مارک کریں
+            short_description: اِس پوسٹ کو بُک مارک کریں
+            title: بُک مارک
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" میں ایک پوسٹ پر اسٹاف کی توجہ درکار ہے'
+        inappropriate:
+            short_description: <a href="%{base_path}/guidelines">ہماری کمیونٹی کے قواعد و ضوابط</a> کی خلاف ورزی
+            title: نامناسب
+        like:
+            description: اس پوسٹ کو پسند کریں
+            short_description: اس پوسٹ کو پسند کریں
+            title: لائیک
+        notify_moderators:
+            description: اس دھاگہ پر عملہ کی توجہ درکار ہے جس کی وجہ مندرجہ بالا درج وجوہات میں شامل نہیں ہے۔
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" میں ایک دھاگہ پر عملہ کی توجہ درکار ہے'
+            short_description: عملہ کی توجہ کسی اور وجہ کی بناہ پر درکار ہے
+            title: اس کے علاوہ کچھ اور
+        notify_user:
+            description: میں اِس شخص سے اُس کی پوسٹ کے بارے میں براہ راست اور ذاتی طور پر بات کرنا چاہتا ہوں۔
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: آپ کی "%{title}" میں پوسٹ
+            short_description: میں اِس شخص سے اُس کی پوسٹ کے بارے میں براہ راست اور ذاتی طور پر بات کرنا چاہتا ہوں۔
+            title: '@%{username} کو ایک پیغام بھیجیں'
+        off_topic:
+            description: موجودہ بحث جو کہ عنوان اور پہلی پوسٹ سے واضح ہوتی ہے، یہ پوسٹ اُس سے متعلق نہیں ہے، اور غالباً کہیں اور منتقل ہوجانی چاہئیے۔
+            short_description: بحث سے متعلق نہیں
+            title: موضوع سے ہٹ کر
+        spam:
+            description: یہ پوسٹ ایک اشتہار، یا وَینڈَلِزم ہے۔ یہ مفید یا موجودہ موضوع کے متعلقہ نہیں ہے۔
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" کو سپَیم کے طور پر فلَیگ کیا گیا'
+            short_description: یہ ایک اشتہار، یا وَینڈَلِزم ہے
+            title: سپَیم
     poster_description_joiner: '، '
     powered_by_html: تقویت بذریعہ <a href="https://www.discourse.org">ڈِسکورس</a>، جاوااسکرپٹ کے ساتھ بہترین نظر آئے گا
     rss_description:
@@ -140,4 +197,34 @@ ur:
         top_yearly: سالانہ ٹاپ ٹاپک
         user_posts: '@%{username} کی طرف سے تازہ ترین پوسٹس'
         user_topics: '@%{username} کی طرف سے تازہ ترین ٹاپک'
+    topic_flag_types:
+        illegal:
+            description: یہ موضوع عملے کی توجہ کا متقاضی ہے کیونکہ مجھے یقین ہے کہ اس میں ایسا مواد ہے جو غیر قانونی ہے۔
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" میں ایک پوسٹ پر اسٹاف کی توجہ درکار ہے'
+            short_description: یہ غیر قانونی ہے
+            title: غیر قانونی
+        inappropriate:
+            long_form: اِس کو نامناسب ہونے کے طور پر فلَیگ کیا گیا
+            short_description: <a href="%{base_path}/guidelines">ہماری کمیونٹی کے قواعد و ضوابط</a> کی خلاف ورزی
+            title: نامناسب
+        notify_moderators:
+            description: اِس ٹاپک کو، <a href="%{base_path}/guidelines">قواعد و ضوابط</a>، <a href="%{tos_url}">سروس کی شرائط</a>، یا مندرجہ بالا درج وجوہات کے علاوہ، کے مطابق اسٹاف کی عام توجہ کی ضرورت ہے۔
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: موضوع "%{title}" پر عملہ کی توجہ درکار ہے
+            long_form: اِس کونگران کی توجہ کیلئے نشاندہ کیا گیا
+            short_description: عملہ کی توجہ کسی اور وجہ کی بناہ پر درکار ہے
+            title: کچھ اور
+        spam:
+            description: یہ ٹاپک ایک اشتہار ہے۔ یہ اِس سائٹ کیلئے مفید یا اِس کے متعلقہ نہیں ہے، لیکن نوعیت میں پروموشنل ہے۔
+            long_form: اِس کو سپَیم کے طور پر فلَیگ کیا گیا
+            short_description: یہ ایک اشتہار ہے
+            title: سپَیم
     topics_in_category: '''%{category}'' زُمرہ میں ٹاپک'
+    uncategorized_category_name: بِلا زُمرہ والے

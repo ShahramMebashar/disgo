@@ -1,4 +1,10 @@
 sl:
+    archetypes:
+        banner:
+            message:
+                make: Ta tema je sedaj na oglasnem traku. Pojavila se bo na vrhu vsake strani dokler jo uporabnik ne zapre.
+                remove: Ta tema ni več na oglasnem traku. Ne bo se več pojavljala na vrhu strani.
+            title: Tema na oglasnem traku
     category:
         uncategorized_description: Teme, ki ne potrebujejo kategorije ali ne sodijo v nobeno obstoječo kategorijo.
     frequent_poster: Pogosto odgovarja
@@ -109,8 +115,75 @@ sl:
         search_button: Išči
         see_more: Več
         title: Oops! Ta stran ne obstaja ali je zasebna.
+    post_action_types:
+        bookmark:
+            title: Zaznamek
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Prispevek v "%{title}" potrebuje pregled osebja
+        inappropriate:
+            short_description: Kršitev <a href="%{base_path}/guidelines">pravil skupnosti</a>
+            title: Neprimerno
+        notify_moderators:
+            description: Prispevek potrebuje pregled osebja iz drugega razloga.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Prispevek v "%{title}" potrebuje pregled osebja
+            short_description: Potrebuje pregled osebja iz drugega razloga
+            title: Drug razlog
+        notify_user:
+            description: Rad bi osebno opozoril uporabnika o njegovem prispevku preko zasebnega sporočila.
+            email_body: |-
+                %{link}
+
+                %{message}
+            short_description: Rad bi osebno opozoril uporabnika o njegovem prispevku preko zasebnega sporočila.
+            title: Pošlji uporabniku @%{username} ZS
+        off_topic:
+            description: Prispevek ne ustreza pogovoru v tej temi kot je definiran z naslovom teme in prvim prispevkom v temi in bi verjetno sodil nekam drugam.
+            title: Ne ustreza temi
+        spam:
+            description: Prispevek sodi med oglaševanje ali vandalizem. Prispevek ni uporaben in bistven za to temo.
+            email_body: |-
+                %{link}
+
+                %{message}
+            short_description: To je oglas ali vandalizem
+            title: Neželeno
     poster_description_joiner: ', '
     powered_by_html: Uporablja tehnologijo <a href="https://www.discourse.org">Discourse</a>, za ogled te strani se priporoča omogočen JavaScript.
     rss_description:
         badge: '%{display_name} značka na %{site_title}'
         latest: Zadnje teme
+    topic_flag_types:
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Prispevek v "%{title}" potrebuje pregled osebja
+        inappropriate:
+            long_form: prijavljeno kot neprimerno
+            short_description: Kršitev <a href="%{base_path}/guidelines">pravil skupnosti</a>
+            title: Neprimerno
+        notify_moderators:
+            description: Prispevek potrebuje pregled osebja na podlagi <a href="%{base_path}/guidelines">pravil skupnosti</a>, <a href="%{tos_url}">pogojev uporabe</a>, ali iz drugega razloga, ki ni naveden zgoraj.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Tema "%{title}" potrebuje pregled moderatorja
+            long_form: prijavljeno za pregled moderatorja
+            short_description: Potrebuje pregled osebja iz drugega razloga
+            title: Drug razlog
+        spam:
+            description: Tema sodi med oglaševanje ali vandalizem. Ni uporabna in bistvena za ta forum.
+            long_form: prijavljeno kot neželeno
+            short_description: To je oglas
+            title: Neželeno
+    uncategorized_category_name: Nerazvrščeno

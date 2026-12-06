@@ -1,6 +1,20 @@
 nl:
+    archetypes:
+        banner:
+            message:
+                make: Dit topic is nu een banner. De banner wordt weergegeven bovenaan elke pagina, totdat de gebruiker deze sluit.
+                remove: Dit topic is geen banner meer. Het wordt niet meer bovenaan elke pagina weergegeven.
+            title: Bannertopic
+        regular:
+            title: Normaal topic
     category:
         uncategorized_description: Topics die geen categorie nodig hebben of niet in een andere bestaande categorie passen.
+    category_types:
+        discussion:
+            description: Een standaardcategorie met alle benodigdheden voor een conversatie.
+            name: Discussie
+            title: discussie
+        not_available: Categorietype '%{type_name}' is niet beschikbaar
     frequent_poster: Frequente schrijver
     js:
         browser_update: <a href="https://discourse.org/about#browser">Je browser wordt helaas niet ondersteund</a>. <a href="https://browsehappy.com">Schakel over naar een ondersteunde browser</a> om rijke inhoud te bekijken, je aan te melden en te antwoorden.
@@ -121,6 +135,59 @@ nl:
         see_more: Meer
         subtitle: We hebben overal gezocht, maar kunnen de pagina die je zoekt niet vinden.
         title: Oeps! Die pagina bestaat niet of is privé.
+    post_action_types:
+        bookmark:
+            description: Bladwijzer voor dit bericht maken
+            short_description: Bladwijzer voor dit bericht maken
+            title: Bladwijzer maken
+        illegal:
+            description: Dit bericht vereist de aandacht van het personeel omdat ik van mening ben dat het inhoud bevat die illegaal is.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Een bericht in '%{title}' vereist aandacht van een medewerker
+            short_description: Dit is illegaal
+            title: Illegaal
+        inappropriate:
+            description: Dit bericht bevat inhoud die een redelijk persoon als beledigend, kwetsend, hatelijk gedrag of een overtreding van <a href="%{base_path}/guidelines">onze communityrichtlijnen</a> zou beschouwen.
+            short_description: Een overtreding van <a href="%{base_path}/guidelines">onze communityrichtlijnen</a>
+            title: Ongepast
+        like:
+            description: Dit bericht liken
+            short_description: Dit bericht liken
+            title: Leuk
+        notify_moderators:
+            description: Dit bericht vereist aandacht van een medewerker om een andere reden dan hierboven vermeld.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Een bericht in '%{title}' vereist aandacht van een medewerker
+            short_description: Dit bericht vereist aandacht van een medewerker om een andere reden
+            title: Iets anders
+        notify_user:
+            description: I wil rechtstreeks en persoonlijk met deze persoon over diens bericht praten.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Je bericht in '%{title}'
+            short_description: I wil rechtstreeks en persoonlijk met deze persoon over diens bericht praten.
+            title: '@%{username} een bericht sturen'
+        off_topic:
+            description: Dit bericht is niet relevant voor de huidige discussie zoals beschreven door de titel en het eerste bericht, en dient wellicht naar een ander topic te worden verplaatst.
+            short_description: Niet relevant voor de discussie
+            title: Off-topic
+        spam:
+            description: Dit bericht is een advertentie of vandalisme. Het is niet relevant voor het huidige topic.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '''%{title}'' is als spam gemarkeerd'
+            short_description: Dit is een advertentie of vandalisme
+            title: Spam
     poster_description_joiner: ', '
     powered_by_html: Mogelijk gemaakt door <a href="https://www.discourse.org">Discourse</a>, best bekeken met JavaScript ingeschakeld
     rss_description:
@@ -141,4 +208,35 @@ nl:
         top_yearly: Jaarlijkse toptopics
         user_posts: Nieuwste berichten van @%{username}
         user_topics: Nieuwste topics van @%{username}
+    topic_flag_types:
+        illegal:
+            description: Dit topic vereist de aandacht van het personeel omdat ik van mening ben dat het inhoud bevat die illegaal is.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Een bericht in '%{title}' vereist aandacht van een medewerker
+            short_description: Dit is illegaal
+            title: Illegaal
+        inappropriate:
+            description: Dit topic bevat inhoud die een redelijk persoon als beledigend, kwetsend, hatelijk gedrag of een overtreding van <a href="%{base_path}/guidelines">onze communityrichtlijnen</a> zou beschouwen.
+            long_form: heeft dit als ongepast gemarkeerd
+            short_description: Een overtreding van <a href="%{base_path}/guidelines">onze communityrichtlijnen</a>
+            title: Ongepast
+        notify_moderators:
+            description: Dit topic vereist algemene aandacht van een medewerker op basis van de <a href="%{base_path}/guidelines">richtlijnen</a>, <a href="%{tos_url}">TOS</a>, of om een andere reden dan hierboven vermeld.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Het topic '%{title}' vereist aandacht van een moderator
+            long_form: heeft dit gemarkeerd voor aandacht van een moderator
+            short_description: Dit bericht vereist aandacht van een medewerker om een andere reden
+            title: Iets anders
+        spam:
+            description: Dit topic is een advertentie. Het is niet nuttig of relevant voor deze website, maar promotioneel van aard.
+            long_form: heeft dit als spam gemarkeerd
+            short_description: Dit is een advertentie
+            title: Spam
     topics_in_category: Topics in de categorie '%{category}'
+    uncategorized_category_name: Ongecategoriseerd

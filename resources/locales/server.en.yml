@@ -1,6 +1,21 @@
 en:
+    archetypes:
+        banner:
+            message:
+                make: This topic is now a banner. It will appear at the top of every page until it is dismissed by the user.
+                remove: This topic is no longer a banner. It will no longer appear at the top of every page.
+            title: Banner Topic
+        regular:
+            title: Regular Topic
     category:
         uncategorized_description: Topics that don't need a category, or don't fit into any other existing category.
+    category_types:
+        discussion:
+            description: A standard category with all the essentials for conversation.
+            name: Discussion
+            title: discussion
+        not_available: Category type '%{type_name}' is not available
+        requires_plugin: Category type '%{type_name}' requires the '%{plugin_name}' plugin to be enabled. Ask an administrator to enable it or create this category.
     frequent_poster: Frequent Poster
     js:
         browser_update: Unfortunately, <a href="https://discourse.org/about#browser">your browser is unsupported</a>. Please <a href="https://browsehappy.com">switch to a supported browser</a> to view rich content, log in and reply.
@@ -122,6 +137,59 @@ en:
         see_more: More
         subtitle: We looked everywhere but couldn't find the page you were looking for.
         title: Oops! That page doesn’t exist or is private.
+    post_action_types:
+        bookmark:
+            description: Bookmark this post
+            short_description: Bookmark this post
+            title: Bookmark
+        illegal:
+            description: This post requires staff attention because I believe it contains content that is illegal.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: A post in "%{title}" requires staff attention
+            short_description: This is illegal
+            title: Illegal
+        inappropriate:
+            description: This post contains content that a reasonable person would consider offensive, abusive, to be hateful conduct or a violation of <a href="%{base_path}/guidelines">our community guidelines</a>.
+            short_description: A violation of <a href="%{base_path}/guidelines">our community guidelines</a>
+            title: Inappropriate
+        like:
+            description: Like this post
+            short_description: Like this post
+            title: Like
+        notify_moderators:
+            description: This post requires staff attention for another reason not listed above.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: A post in "%{title}" requires staff attention
+            short_description: Requires staff attention for another reason
+            title: Something Else
+        notify_user:
+            description: I want to talk to this person directly and personally about their post.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Your post in "%{title}"
+            short_description: I want to talk to this person directly and personally about their post.
+            title: Send @%{username} a message
+        off_topic:
+            description: This post is not relevant to the current discussion as defined by the title and first post, and should probably be moved elsewhere.
+            short_description: Not relevant to the discussion
+            title: Off-Topic
+        spam:
+            description: This post is an advertisement, or vandalism. It is not useful or relevant to the current topic.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" was flagged as spam'
+            short_description: This is an advertisement or vandalism
+            title: Spam
     poster_description_joiner: ', '
     powered_by_html: Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled
     recent_poster: Recent Poster
@@ -143,4 +211,35 @@ en:
         top_yearly: Yearly top topics
         user_posts: Latest posts by @%{username}
         user_topics: Latest topics by @%{username}
+    topic_flag_types:
+        illegal:
+            description: This topic requires staff attention because I believe it contains content that is illegal.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: A post in "%{title}" requires staff attention
+            short_description: This is illegal
+            title: Illegal
+        inappropriate:
+            description: This topic contains content that a reasonable person would consider offensive, abusive, to be hateful conduct or a violation of <a href="%{base_path}/guidelines">our community guidelines</a>.
+            long_form: flagged this as inappropriate
+            short_description: A violation of <a href="%{base_path}/guidelines">our community guidelines</a>
+            title: Inappropriate
+        notify_moderators:
+            description: This topic requires general staff attention based on the <a href="%{base_path}/guidelines">guidelines</a>, <a href="%{tos_url}">TOS</a>, or for another reason not listed above.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: The topic "%{title}" requires moderator attention
+            long_form: flagged this for moderator attention
+            short_description: Requires staff attention for another reason
+            title: Something Else
+        spam:
+            description: This topic is an advertisement. It is not useful or relevant to this site, but promotional in nature.
+            long_form: flagged this as spam
+            short_description: This is an advertisement
+            title: Spam
     topics_in_category: Topics in the '%{category}' category
+    uncategorized_category_name: Uncategorized

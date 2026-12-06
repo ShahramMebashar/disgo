@@ -1,4 +1,12 @@
 te:
+    archetypes:
+        banner:
+            message:
+                make: ఈ విషయం ఇప్పుడు బ్యానరు. సభ్యుడు తుడిచే వరకూ ఈ విషయం ప్రతి పుటకు అగ్రభాగాన కనిపిస్తుంది.
+                remove: ఈ విషయం ఇప్పుడు బ్యానరు కాదు. ఇహ అది ప్రతి పుట అగ్రభాగానా కనిపించదు
+            title: బ్యానరు విషయం
+        regular:
+            title: రెగ్యులర్ విషయం
     frequent_poster: తరచూ వచ్చే పోస్టర్
     js:
         filters:
@@ -104,6 +112,48 @@ te:
         page_title: పేజీ కనుగొనబడలేదు
         search_button: వెతుకు
         see_more: ఇంకా
+    post_action_types:
+        bookmark:
+            description: ఈ టపాకు పేజీక ఉంచు
+            short_description: ఈ టపాకు పేజీక ఉంచు
+            title: పేజీక
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            short_description: ఇది చట్టవిరుద్ధం
+            title: చట్టవిరుద్ధం
+        inappropriate:
+            title: అసమంజసమైనది
+        like:
+            description: ఈ టపాను ఇష్టపడు
+            short_description: ఈ టపాను ఇష్టపడు
+            title: ఇష్టం
+        notify_moderators:
+            email_body: |-
+                %{link}
+
+                %{message}
+            title: వేరే ఏదో
+        notify_user:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" లో మీ టపా'
+            title: '@%{username} కి సందేశం పంపండి'
+        off_topic:
+            description: ' శీర్షిక మరియు తొలి టపా ప్రకారం ఈ టపా ప్రస్తుత చర్చకు సంబంధంలేనిది. బహుశా వేరేచోటుకు తరలించాలేమో.'
+            short_description: చర్చకు సంబంధించినది కాదు
+            title: విషయాంతరం
+        spam:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" ప్పాముగా కేతనించాము'
+            title: స్పాము
     poster_description_joiner: ', '
     powered_by_html: <a href="https://www.discourse.org">డిస్కోర్స్</a> ద్వారా ఆధారితం. జావాస్క్రిప్ట్ తో ఉత్తమంగా పనిచేస్తుంది
     rss_description:
@@ -121,4 +171,29 @@ te:
         top_quarterly: త్రైమాసిక అగ్ర విషయాలు
         top_weekly: వారపు అగ్ర విషయాలు
         top_yearly: వార్షిక అగ్ర విషయాలు
+    topic_flag_types:
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            short_description: ఇది చట్టవిరుద్ధం
+            title: చట్టవిరుద్ధం
+        inappropriate:
+            long_form: దీన్ని అసమంజసమైనదిగా కేతనించారు
+            title: అసమంజసం
+        notify_moderators:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" విషయం నిర్వాహకుల దృష్టిలో ఉంది.'
+            long_form: దీన్ని నిర్వాహకుల దృష్టికి తెచ్చారు
+            title: వేరే ఏదో
+        spam:
+            description: ఈ విషయం వాణిజ్య ప్రకటన. ఇది ఎట్టి ఉపయోగం లేనిదీ, ఈ సైటుకు సంబంధం లేనిది మార్కెటింగు గిమ్మిక్కు.
+            long_form: దీన్ని స్పాముగా కేతనించారు
+            short_description: ఇది ఒక ప్రకటన
+            title: స్పాము
     topics_in_category: '''%{category}'' వర్గంలోని విషయాలు'
+    uncategorized_category_name: వర్గీకరించని

@@ -1,4 +1,12 @@
 hy:
+    archetypes:
+        banner:
+            message:
+                make: 'Այս թեման այժմ բաններ է: Այն կհայտնվի յուրաքանչյուր էջի վերևում, մինչև չչեղարկվի օգտատիրոջ կողմից:'
+                remove: 'Այս թեման այլևս բաններ չէ: Այն այլևս չի հայտնվի յուրաքանչյուր էջի վերնամասում:'
+            title: Թեման դարձնել Բաններ
+        regular:
+            title: Սովորական Թեմա
     category:
         uncategorized_description: 'Թեմաներ, որոնք կատեգորիայի կարիք չունեն կամ չեն համապատասխանում ցանկացած այլ գոյություն ունեցող կատեգորիայի:'
     frequent_poster: Հաճախ Հրապարակող
@@ -101,6 +109,57 @@ hy:
         search_button: Որոնում
         see_more: Ավելին
         title: 'Օյ! Այդ էջը գոյություն չունի կամ մասնավոր է:'
+    post_action_types:
+        bookmark:
+            description: Էջանշել այս գրառումը
+            short_description: Էջանշել այս գրառումը
+            title: Էջանշել
+        illegal:
+            description: 'Այս գրառումը պահանջում է անձնակազմի ուշադրությունը, քանի որ կարծում եմ, որ այն պարունակում է նյութ, որն անօրինական է:'
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}"-ում գրառումը պահանջում է անձնակազմի ուշադրությունը'
+        inappropriate:
+            description: Այս գրառումը պարունակում է նյութ, որը հիմնավոր կերպով կարելի է համարել վիրավորական, ատելություն սերմանող կամ խախտում է <a href="%{base_path}/guidelines">համայնքի կանոնները</a>։
+            short_description: <a href="%{base_path}/guidelines">Մեր համայնքի ուղեցույցի</a> խախտում
+            title: Անհամապատասխան
+        like:
+            description: Հավանել այս գրառումը
+            short_description: Հավանել այս գրառումը
+            title: Հավանել
+        notify_moderators:
+            description: 'Այս գրառումը պահանջում է անձնակազմի ուշադրությունը վերը չնշված մեկ այլ պատճառով:'
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}"-ում գրառումը պահանջում է անձնակազմի ուշադրությունը'
+            short_description: Պահանջվում է անձնակազմի ուշադրություն մեկ այլ պատճառով
+            title: Որևէ Այլ Բան
+        notify_user:
+            description: 'Ես ցանկանում եմ ուղղակիորեն և անձամբ խոսել այս մարդու հետ իր գրառման մասին:'
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Ձեր գրառումը "%{title}" -ում
+            short_description: 'Ես ցանկանում եմ ուղղակիորեն և անձամբ խոսել այս մարդու հետ իր գրառման մասին:'
+            title: Ուղարկել նամակ @%{username} -ին
+        off_topic:
+            description: 'Այս գրառումը կապված չէ ընթացիկ քննարկման հետ՝ հաշվի առնելով վերնագիրը և առաջին գրառումը, և հավանաբար պետք է տեղափոխվի մեկ այլ տեղ:'
+            short_description: Կապված չէ քննարկման հետ
+            title: Թեմայից Դուրս
+        spam:
+            description: Այս գրառումը գովազդ է կամ վանդալիզմ։ Այն օգտակար կամ համապատասխան չէ ընթացիկ թեմային։
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" -ը դրոշակավորվել է որպես սպամ'
+            short_description: 'Սա գովազդ է կամ վայրագություն:'
+            title: Սպամ
     powered_by_html: Գործարկված է <a href="https://www.discourse.org">Discourse</a>-ի կողմից, լավագույնս աշխատում է, երբ JavaScript-ը միացված է
     rss_description:
         badge: '%{display_name} կրծքանշան %{site_title} -ում'
@@ -119,4 +178,33 @@ hy:
         top_yearly: Տարեկան թոփ թեմաներ
         user_posts: '@%{username}-ի վերջին գրառումները '
         user_topics: '@%{username}-ի վերջին թեմաները '
+    topic_flag_types:
+        illegal:
+            description: 'Այս թեման պահանջում է անձնակազմի ուշադրությունը, քանի որ կարծում եմ, որ այն պարունակում է նյութ, որն անօրինական է:'
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}"-ում գրառումը պահանջում է անձնակազմի ուշադրությունը'
+        inappropriate:
+            description: Այս թեման պարունակում է նյութ, որը հիմնավոր կերպով կարելի է համարել վիրավորական, ատելություն սերմանող կամ խախտում է <a href="%{base_path}/guidelines">համայնքի կանոնները</a>։
+            long_form: դրոշակավորել է սա որպես անհամապատասխան
+            short_description: <a href="%{base_path}/guidelines">Մեր համայնքի ուղեցույցի</a> խախտում
+            title: Անհամապատասխան
+        notify_moderators:
+            description: 'Այս թեման պահանջում է անձնակազմի ընդհանուր ուշադրությունը՝ ըստ <a href="%{base_path}/guidelines">ուղեցույցներ</a>-ի, <a href="%{tos_url}">TOS-ի</a>կամ վերը չնշված մեկ այլ պատճառով:'
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: ' "%{title}" թեման պահանջում է մոդերատորի ուշադրություն:'
+            long_form: դրոշակավորել է մոդերատորի ուշադրության համար
+            short_description: 'Պահանջում է անձնակազմի ուշադրություն մեկ այլ պատճառով:'
+            title: Ինչ-որ Այլ Բան
+        spam:
+            description: 'Այս թեման գովազդ է։ Այն օգտակար կամ տեղին չէ այս կայքի համար, այլ գովազդային բնույթ ունի:'
+            long_form: դրոշակավորել է սա որպես սպամ
+            short_description: 'Սա գովազդ է:'
+            title: Սպամ
     topics_in_category: '''%{category}'' կատեգորիայի թեմաները'
+    uncategorized_category_name: Չդասակարգված

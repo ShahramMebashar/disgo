@@ -1,4 +1,12 @@
 sq:
+    archetypes:
+        banner:
+            message:
+                make: 'Kjo temë është tani banderolë. Do të shfaqet në majë të gjithë faqes derisa përdoruesi t''a heqë vetë. '
+                remove: 'Kjo temë nuk është më banderolë. Nuk do të shfaqet më në majë të çdo faqeje të sitit. '
+            title: Temë banderolë
+        regular:
+            title: Temë e zakonshme
     frequent_poster: Postues i shpeshtë
     js:
         filters:
@@ -93,8 +101,69 @@ sq:
         page_title: Faqja nuk u gjet
         search_button: Kërko
         see_more: Më shumë
+    post_action_types:
+        bookmark:
+            description: Shto postimin tek të preferuarat
+            short_description: Shto postimin tek të preferuarat
+            title: Shto tek të preferuarat
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+        inappropriate:
+            title: i papërshtatshëm
+        like:
+            description: Më pëlqen ky postim
+            short_description: Më pëlqen ky postim
+            title: Pëlqe
+        notify_moderators:
+            description: Ky postim kërkon vëmendjen e stafit për një arsye që nuk është radhitur më lart.
+            email_body: |-
+                %{link}
+
+                %{message}
+            title: Diçka tjetër
+        notify_user:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Postimi juaj në "%{title}"
+            title: Dërgoji @%{username} një mesazh
+        off_topic:
+            description: Ky postim nuk i përshtatet bisedës në fjalë siç përcaktohet nga titulli dhe postimi i parë dhe duhet të zhvendoset diku tjetër.
+            title: Jashtë teme
+        spam:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" u sinjalizua si spam'
+            title: Spam
     powered_by_html: Mundësuar nga <a href="https://www.discourse.org">Discourse</a>, shikohet më së miri me JavaScript të aktivizuar
     rss_description:
         latest: Temat e fundit
         posts: Postimet e fundit
+    topic_flag_types:
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+        inappropriate:
+            long_form: shënoje si të papërshtatshme
+            title: I papërshtatshëm
+        notify_moderators:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Tema "%{title}" kërkon redaktimin e një moderatori
+            long_form: shënoje për vëmendjen e moderatorëve
+            title: Diçka Tjetër
+        spam:
+            description: Ky postim është një njoftim reklamues. Nuk është i vlefshëm dhe nuk ka lidhje me këtë faqe, por ka natyrë promovuese.
+            long_form: sinjalizoi këtë postim si spam
+            title: Spam
     topics_in_category: Topics in the '%{category}' category

@@ -131,7 +131,7 @@ func UpcomingChangesJSON(defs []Def, v Values, groups map[string][]int) ([]byte,
 	sort.Strings(names)
 	obj := make(object, 0, len(names))
 	for _, n := range names {
-		obj = append(obj, member{n, s.enabledForAnonymous(s.byName[n], groups)})
+		obj = append(obj, member{Key: n, Val: s.enabledForAnonymous(s.byName[n], groups)})
 	}
 	return encode(obj, true)
 }

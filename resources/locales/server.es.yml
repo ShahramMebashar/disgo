@@ -1,6 +1,20 @@
 es:
+    archetypes:
+        banner:
+            message:
+                make: Este tema ahora funciona como banner. Aparecerá en la parte superior de cada página hasta que el usuario lo descarte.
+                remove: Este tema ya no funciona como banner. Ya no aparecerá en la parte superior de cada página.
+            title: Tema de banner
+        regular:
+            title: Tema normal
     category:
         uncategorized_description: Temas que no necesitan una categoría o no encajan en ninguna de las categorías existentes.
+    category_types:
+        discussion:
+            description: Una categoría estándar con todo lo esencial para una conversación.
+            name: Discusión
+            title: discusión
+        not_available: El tipo de categoría «%{type_name}» no está disponible
     frequent_poster: Autor frecuente
     js:
         browser_update: Por desgracia, <a href="https://discourse.org/about#browser">tu navegador no es compatible</a>. Por favor, <a href="https://browsehappy.com">usa otro navegador</a> para ver el contenido completo, iniciar sesión y responder.
@@ -121,6 +135,59 @@ es:
         see_more: Más
         subtitle: Hemos buscado por todas partes, pero no hemos podido encontrar la página que buscabas.
         title: ¡Ups! Esa página no existe o es privada.
+    post_action_types:
+        bookmark:
+            description: Guarda esta publicación en marcadores
+            short_description: Guarda esta publicación en marcadores
+            title: Marcador
+        illegal:
+            description: Esta publicación requiere la atención del personal porque creo que contiene contenido ilegal.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Una publicación en «%{title}» requiere atención del personal
+            short_description: Esto es ilegal
+            title: Ilegal
+        inappropriate:
+            description: Esta publicación tiene contenido que una persona razonable podría considerar ofensivo, abusivo, ser una conducta de odio o una violación de <a href="%{base_path}/guidelines">nuestras directrices de la comunidad</a>.
+            short_description: Infringe <a href="%{base_path}/guidelines">nuestras directrices de la comunidad</a>
+            title: Inapropiado
+        like:
+            description: Me gusta esta publicación
+            short_description: Me gusta esta publicación
+            title: Me gusta
+        notify_moderators:
+            description: Esta publicación requiere la atención del personal por una razón no especificada arriba.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Una publicación en «%{title}» requiere atención del personal
+            short_description: Requiere atención del personal por otro motivo
+            title: Notificar a los moderadores
+        notify_user:
+            description: Quiero hablar con esta persona directamente y personalmente sobre su publicación.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Tu publicación en «%{title}»
+            short_description: Quiero hablar con esta persona directamente y personalmente sobre su publicación.
+            title: Enviar un mensaje a @%{username}
+        off_topic:
+            description: Esta publicación se desvía demasiado o no es relevante para el tema en cuestión (definido por el título del tema y su primera publicación), probablemente se debería mover a otro lugar.
+            short_description: No es relevante para la discusión
+            title: Sin relación con el tema
+        spam:
+            description: Esta publicación es publicidad o vandalismo. No es útil o relevante para el tema.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: «%{title}» fue denunciado como spam
+            short_description: Esto es publicidad o vandalismo
+            title: Spam
     poster_description_joiner: ', '
     powered_by_html: Creado con <a href="https://www.discourse.org">Discourse</a>, se ve mejor con JavaScript activado
     rss_description:
@@ -141,4 +208,35 @@ es:
         top_yearly: Temas destacados del año
         user_posts: Publicaciones recientes de @%{username}
         user_topics: Temas recientes de @%{username}
+    topic_flag_types:
+        illegal:
+            description: Este tema requiere la atención del personal porque creo que contiene contenido ilegal.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Una publicación en «%{title}» requiere atención del personal
+            short_description: Esto es ilegal
+            title: Ilegal
+        inappropriate:
+            description: Este tema tiene contenido que una persona razonable podría considerar ofensivo, abusivo, ser una conducta de odio o una violación de <a href="%{base_path}/guidelines">nuestras directrices de la comunidad</a>.
+            long_form: marcado como inapropiado
+            short_description: Infringe <a href="%{base_path}/guidelines">nuestras directrices de la comunidad</a>
+            title: Inapropiado
+        notify_moderators:
+            description: Este tema necesita ser revisado por un motivo relacionado con las <a href="%{base_path}/guidelines">directrices</a>, <a href="%{tos_url}">Términos de servicio</a> o por otra razón no mencionada anteriormente.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: El tema «%{title}» requiere la atención de un moderador
+            long_form: denunciado para ser atendido por los moderadores
+            short_description: Requiere atención del personal por otro motivo
+            title: Notificar a los moderadores
+        spam:
+            description: Este tema es un anuncio publicitario. No es útil ni relevante para este sitio, sino de naturaleza promocional.
+            long_form: marcado como spam
+            short_description: Esto es un anuncio
+            title: Spam
     topics_in_category: Temas en la categoría «%{category}»
+    uncategorized_category_name: Sin categoría

@@ -1,4 +1,12 @@
 it:
+    archetypes:
+        banner:
+            message:
+                make: Questo argomento è ora un banner. Apparirà in cima ad ogni pagina finché non verrà chiuso dall'utente.
+                remove: Questo argomento non è più un banner. Non apparirà più in cima ad ogni pagina.
+            title: Argomento banner
+        regular:
+            title: Argomento Normale
     category:
         uncategorized_description: Argomenti che non necessitano di una categoria, o che non ricadono in nessuna categoria esistente.
     frequent_poster: Autore Assiduo
@@ -115,6 +123,59 @@ it:
         search_button: Cerca
         see_more: Altro
         title: Ops! La pagina richiesta non esiste oppure è privata.
+    post_action_types:
+        bookmark:
+            description: Aggiungi messaggio ai segnalibri
+            short_description: Aggiungi il messaggio ai segnalibri
+            title: Segnalibro
+        illegal:
+            description: Ho portato questo messaggio all'attenzione dello staff perché ritengo che il suo contenuto sia illegale.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Un messaggio in "%{title}" richiede l'attenzione dello staff
+            short_description: È illegale
+            title: Illegale
+        inappropriate:
+            description: Questo messaggio presenta contenuti che una persona ragionevole potrebbe ritenere offensivi, aggressivi, oppure di incitamento all'odio o in violazione delle nostre <a href="%{base_path}/guidelines">linee guida della community</a>.
+            short_description: Una violazione delle <a href="%{base_path}/guidelines">linee guida della nostra comunità</a>
+            title: Inappropriato
+        like:
+            description: Metti "Mi piace" a questo messaggio
+            short_description: Metti "Mi piace" a questo messaggio
+            title: Mi piace
+        notify_moderators:
+            description: Questo messaggio richiede attenzione da parte dello staff per un altro motivo non elencato.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Un messaggio in "%{title}" richiede l'attenzione dello staff
+            short_description: Richiede l'attenzione dello staff per un altro motivo
+            title: Altro
+        notify_user:
+            description: Voglio parlare direttamente con questa persona a proposito del suo messaggio.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Il tuo messaggio su "%{title}"
+            short_description: Voglio parlare direttamente con questa persona a proposito del suo messaggio.
+            title: Invia un messaggio a @%{username}
+        off_topic:
+            description: 'Questo messaggio è fuori tema rispetto al titolo e al primo messaggio e dovrebbe probabilmente essere spostato altrove. '
+            short_description: Non pertinente alla discussione
+            title: Fuori Tema
+        spam:
+            description: Questo messaggio è una pubblicità o vandalismo. Non è utile o pertinente ai fini di questo argomento.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" è stato segnalato come spam'
+            short_description: E' pubblicità o vandalismo
+            title: Spam
     poster_description_joiner: ', '
     powered_by_html: Fornito da <a href="https://www.discourse.org">Discourse</a>, si consiglia di abilitare JavaScript
     rss_description:
@@ -135,4 +196,35 @@ it:
         top_yearly: Argomenti di punta annuali
         user_posts: Ultimi messaggi di @%{username}
         user_topics: Ultimi argomenti di @%{username}
+    topic_flag_types:
+        illegal:
+            description: Ho portato questo argomento all'attenzione dello staff perché ritengo che il suo contenuto sia illegale.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Un messaggio in "%{title}" richiede l'attenzione dello staff
+            short_description: È illegale
+            title: Illegale
+        inappropriate:
+            description: Questo argomento presenta contenuti che una persona ragionevole potrebbe ritenere offensivi, aggressivi, oppure di incitamento all'odio o in violazione delle nostre <a href="%{base_path}/guidelines">linee guida della community</a>.
+            long_form: segnalato come inappropriato
+            short_description: Una violazione delle <a href="%{base_path}/guidelines">linee guida della nostra comunità</a>
+            title: Inappropriato
+        notify_moderators:
+            description: Questo argomento richiede attenzione da parte deilo staff in base alle <a href="%{base_path}/guidelines">linee guida</a>, ai <a href="%{tos_url}">Termini di Servizio</a>, o per altri motivi non elencati.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: L'argomento "%{title}" richiede l'attenzione di un moderatore
+            long_form: segnalato all'attenzione dei moderatori
+            short_description: Richiede l'attenzione dello staff per un altro motivo
+            title: Altro
+        spam:
+            description: Questo argomento è una pubblicità. Non è utile né rilevante per il sito, bensì promozionale.
+            long_form: segnalato come spam
+            short_description: Questo è un annuncio pubblicitario
+            title: Spam
     topics_in_category: Argomenti nella categoria '%{category}'
+    uncategorized_category_name: Senza categoria

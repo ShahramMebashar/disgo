@@ -103,15 +103,33 @@ var interpolation = regexp.MustCompile(`%\{(\w+)\}`)
 // many, two of locales such as ru, ar and pl are not implemented; M1 only
 // reads count-0 filter titles and en strings.
 func (b *Bundle) T(locale, key string, args map[string]any) string {
-	for _, l := range []string{locale, Fallback} {
-		if s, ok := b.lookup(l, key, args); ok {
-			return interpolate(s, args)
-		}
-		if l == Fallback {
-			break
-		}
+	if s, ok := b.find(locale, key, args); ok {
+		return interpolate(s, args)
 	}
 	return "Translation missing: " + locale + "." + key
+}
+
+// TOr is I18n.t(key, default: fallback): fallback, uninterpolated, when the
+// key is missing in locale and in Fallback. With interpolation args, a
+// translation naming an argument that was not passed also yields fallback,
+// as observed in the reference (topic_flag_types.notify_moderators.description
+// with only base_path renders the flag's empty default).
+func (b *Bundle) TOr(locale, key, fallback string, args map[string]any) string {
+	s, ok := b.find(locale, key, args)
+	if !ok || (args != nil && missingArg(s, args)) {
+		return fallback
+	}
+	return interpolate(s, args)
+}
+
+// find looks key up in locale, then in Fallback.
+func (b *Bundle) find(locale, key string, args map[string]any) (string, bool) {
+	for _, l := range []string{locale, Fallback} {
+		if s, ok := b.lookup(l, key, args); ok {
+			return s, true
+		}
+	}
+	return "", false
 }
 
 func (b *Bundle) lookup(locale, key string, args map[string]any) (string, bool) {
@@ -158,6 +176,15 @@ func toInt(v any) (int, bool) {
 	return 0, false
 }
 
+func missingArg(s string, args map[string]any) bool {
+	for _, m := range interpolation.FindAllString(s, -1) {
+		if _, ok := args[m[2:len(m)-1]]; !ok {
+			return true
+		}
+	}
+	return false
+}
+
 func interpolate(s string, args map[string]any) string {
 	if !strings.Contains(s, "%{") {
 		return s
@@ -182,4 +209,13 @@ func T(locale, key string, args map[string]any) string {
 		return "Translation missing: " + locale + "." + key
 	}
 	return b.T(locale, key, args)
+}
+
+// TOr is Bundle.TOr on the default bundle.
+func TOr(locale, key, fallback string, args map[string]any) string {
+	b := def.Load()
+	if b == nil {
+		return fallback
+	}
+	return b.TOr(locale, key, fallback, args)
 }

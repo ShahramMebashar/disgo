@@ -87,8 +87,8 @@ func writeDef(b *bytes.Buffer, d def) {
 		add("Override: &DefaultOverride{Change: %q, NewDefault: %q, Kind: %s}", o.Change, o.NewDefault, kindNames[o.Kind])
 	}
 	if u := d.Upcoming; u != nil {
-		add("Upcoming: &Upcoming{Status: %q, Impact: %q, GroupSetting: %q, AllowEnabledFor: %s, RequiresPluginEnabled: %v}",
-			u.Status, u.Impact, u.GroupSetting, stringSlice(u.AllowEnabledFor), u.RequiresPluginEnabled)
+		add("Upcoming: &Upcoming{Status: %q, Impact: %q, GroupSetting: %q, AllowEnabledFor: %s, RequiresPluginEnabled: %v, BodyClass: %v}",
+			u.Status, u.Impact, u.GroupSetting, stringSlice(u.AllowEnabledFor), u.RequiresPluginEnabled, u.BodyClass)
 	}
 	fmt.Fprintf(b, "\t{%s},\n", strings.Join(f, ", "))
 }

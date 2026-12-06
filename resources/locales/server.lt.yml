@@ -1,4 +1,11 @@
 lt:
+    archetypes:
+        banner:
+            message:
+                make: Ši tema dabar yra reklaminė juosta. Jis bus rodomas kiekvieno puslapio viršuje, kol vartotojas jo neatsisakys.
+            title: Paryškinta Tema
+        regular:
+            title: Įprastinė tema
     category:
         uncategorized_description: Temos, kurioms nereikia kategorijos arba kurios netelpa į jokią kitą esamą kategoriją.
     js:
@@ -125,6 +132,54 @@ lt:
         search_button: Paieška
         see_more: Daugiau
         title: Oi! Šis puslapis neegzistuoja arba yra privatus.
+    post_action_types:
+        bookmark:
+            description: Išsaugoti šį įrašą
+            short_description: Išsaugoti šį įrašą
+            title: Žymės
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Įrašas „%{title}“ reikalauja darbuotojų dėmesio
+        inappropriate:
+            title: Nederamas
+        like:
+            description: Mėgti šį įrašą
+            short_description: Mėgti šį įrašą
+            title: Patinka
+        notify_moderators:
+            description: Šis pranešimas reikalauja darbuotojų dėmesio dėl kitos priežasties, kuri nėra išvardyta aukščiau.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Įrašas „%{title}“ reikalauja darbuotojų dėmesio
+            short_description: Reikia darbuotojų dėmesio dėl kitos priežasties
+            title: Kažkas kito
+        notify_user:
+            description: Noriu tiesiogiai ir asmeniškai pasikalbėti su šiuo asmeniu apie jo įrašą.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Jūsų įrašas temote "%{title}"
+            short_description: Noriu tiesiogiai ir asmeniškai pasikalbėti su šiuo asmeniu apie jo įrašą.
+            title: Siųsti @%{username} žinutę
+        off_topic:
+            description: Šis įrašas nėra aktualus dabartinei diskusijai, kaip apibrėžta pavadinime ir pirmame įraše, ir tikriausiai turėtų būti perkeltas kitur.
+            short_description: Neaktuali diskusijai
+            title: Ne į temą
+        spam:
+            description: Šis įrašas yra reklama arba vandalizmas. Tai nėra naudinga ar aktualu dabartinei temai.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" pažymėta kaip šlamštas'
+            short_description: Tai reklama ar vandalizmas
+            title: Šlamštas
     poster_description_joiner: ', '
     powered_by_html: Veikia  <a href="https://www.discourse.org">Discourse</a> pagrindu; geriausiai veikia įjungus „JavaScript“
     rss_description:
@@ -145,4 +200,29 @@ lt:
         top_yearly: Metų Top temos
         user_posts: Naujausi įrašai nario@%{username}
         user_topics: Naujausios temos nario @%{username}
+    topic_flag_types:
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Įrašas „%{title}“ reikalauja darbuotojų dėmesio
+        inappropriate:
+            title: Nederamas
+        notify_moderators:
+            description: Šiai temai reikia darbuotojų dėmesio, remiantis <a href="%{base_path}/guidelines">gairėmis</a>, <a href="%{tos_url}">TOS</a>, arba dėl kitos priežasties, kuri nėra išvardyta aukščiau.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Tema "%{title}" reikalauja moderatoriaus dėmesio
+            long_form: pažymėjo tai moderatoriaus dėmesiui
+            short_description: Reikia darbuotojų dėmesio dėl kitos priežasties
+            title: Kažkas kito
+        spam:
+            description: Ši tema yra reklama. Ji nėra naudinga ar aktuali šiai svetainei, bet yra reklaminio pobūdžio.
+            long_form: pažymėtas kaip šlamštas
+            short_description: Tai reklama
+            title: Šlamštas
     topics_in_category: Temos kategorijoje '%{category}'
+    uncategorized_category_name: Neklasifikuota

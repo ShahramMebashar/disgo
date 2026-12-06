@@ -1,4 +1,12 @@
 ug:
+    archetypes:
+        banner:
+            message:
+                make: بۇ تېما لوزۇنكىغا تەڭشەلگەن. ئىشلەتكۈچى پەرۋا قىلماسلىقنى تاللىمىغۇچە ئۇ ھەممە بەتنىڭ چوققىسىدا كۆرۈنىدۇ.
+                remove: بۇ تېما ئەمدى لوزۇنكىغا تەڭشەلمىگەن. ئۇ ئەمدى ھەممە بەتنىڭ چوققىسىدا كۆرۈنمەيدۇ.
+            title: لەۋھە تېما
+        regular:
+            title: ئادەتتىكى تېما
     category:
         uncategorized_description: سەھىپە لازىم بولمايدىغان ياكى مەۋجۇت ھېچقانداق سەھىپىگە ماس كەلمەيدىغان تېما.
     frequent_poster: كۆپ يازما يوللىغۇچى
@@ -117,6 +125,59 @@ ug:
         search_button: ئىزدە
         see_more: تېخىمۇ كۆپ
         title: ئاپلا! ئۇ بەت مەۋجۇت ئەمەس ياكى شەخسىي.
+    post_action_types:
+        bookmark:
+            description: بۇ يازمىنى خەتكۈچكە قوش
+            short_description: بۇ يازمىنى خەتكۈچكە قوش
+            title: خەتكۈچ
+        illegal:
+            description: بۇ يازمىغا باشقۇرغۇچى دىققەت قىلىشى زۆرۈر چۈنكى ئۇنىڭدا قانۇنسىز مەزمۇن بارلىقىغا ئىشىنىمەن.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: «%{title}» دىكى بىر يازمىغا باشقۇرغۇچى خادىم دىققەت قىلىشى كېرەك
+            short_description: بۇ قانۇنسىز
+            title: قانۇنسىز
+        inappropriate:
+            description: ئەقىللىق بىر ئادەم بۇ يازمىدا ھۇجۇم، ھاقارەت ياكى <a href="%{base_path}/guidelines">جامائەت كۆرسەتمىمىز</a>گە خىلاپ مەزمۇن بار دەپ قارايدۇ.
+            short_description: <a href="%{base_path}/guidelines">جامائەت مىزانىمىز</a>غا خىلاپ
+            title: نامۇۋاپىق
+        like:
+            description: بۇ يازمىنى ياقتۇر
+            short_description: بۇ يازمىنى ياقتۇر
+            title: ياقتۇرۇش
+        notify_moderators:
+            description: ئۈستىدە تىزىلمىغان باشقا بىر سەۋەب تۈپەيلىدىن، بۇ يازمىغا باشقۇرغۇچىلار دىققەت قىلىشى كېرەك.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: «%{title}» دىكى بىر يازما ئۇچۇرىغا باشقۇرغۇچى خىزمەتچىلەر دىققەت قىلىشى كېرەك
+            short_description: باشقا سەۋەب تۈپەيلىدىن باشقۇرغۇچى خىزمەتچىلەرنىڭ دىققەت قىلىشىنى تەلەپ قىلىدۇ.
+            title: باشقا مەزمۇن
+        notify_user:
+            description: مەن ئۇلارنىڭ يازمىسى ھەققىدە بۇ كىشى بىلەن بىۋاسىتە ۋە ئۆزۈم سۆزلەشمەكچى.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: «%{title}» دىكى يازمىڭىز
+            short_description: مەن ئۇلارنىڭ يازمىسى ھەققىدە بۇ كىشى بىلەن بىۋاسىتە ۋە ئۆزۈم سۆزلەشمەكچى.
+            title: '@%{username} غا ئۇچۇر يوللايدۇ'
+        off_topic:
+            description: بۇ يازما ماۋزۇ ۋە تۇنجى يازمىدا بەلگىلەنگەن نۆۋەتتىكى سۆھبەت بىلەن مۇناسىۋەتسىز، باشقا جايغا يۆتكەش لازىم بولۇشى مۇمكىن.
+            short_description: سۆھبەت بىلەن مۇناسىۋەتسىز
+            title: تېما سىرتىدا
+        spam:
+            description: بۇ يازما ئېلان ياكى بۇزغۇنچىلىق. ئۇ نۆۋەتتىكى قانالغا پايدىسىز ياكى مۇناسىۋەتسىز.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: «%{title}» ئەخلەت خەت سۈپىتىدە پاش قىلىنغان
+            short_description: بۇ بىر ئېلان ياكى بۇزغۇنچىلىق
+            title: ئەخلەت خەت
     poster_description_joiner: '، '
     powered_by_html: <a href="https://www.discourse.org">Discourse</a> قوللايدۇ، JavaScript قوزغىتىلسا كۆرۈنۈشى تېخىمۇ ياخشى.
     rss_description:
@@ -137,4 +198,35 @@ ug:
         top_yearly: يىللىق قىزغىن تېما
         user_posts: '@%{username} نىڭ ئاخىرقى يازمىسى'
         user_topics: '@%{username} نىڭ ئاخىرقى تېمىسى'
+    topic_flag_types:
+        illegal:
+            description: بۇ تېمىغا باشقۇرغۇچى دىققەت قىلىشى زۆرۈر چۈنكى ئۇنىڭدا قانۇنسىز مەزمۇن بارلىقىغا ئىشىنىمەن.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: «%{title}» دىكى بىر يازمىغا باشقۇرغۇچى خادىم دىققەت قىلىشى كېرەك
+            short_description: بۇ قانۇنسىز
+            title: قانۇنسىز
+        inappropriate:
+            description: ئەقىللىق بىر ئادەم بۇ تېمىدا ھۇجۇم، ھاقارەت ياكى <a href="%{base_path}/guidelines">جامائەت مىزانىمىز</a>غا خىلاپ مەزمۇن بار دەپ قارايدۇ.
+            long_form: بۇ نامۇۋاپىق دەپ پاش قىلىنغان
+            short_description: <a href="%{base_path}/guidelines">جامائەت مىزانىمىز</a>غا خىلاپ
+            title: نامۇۋاپىق
+        notify_moderators:
+            description: <a href="%{base_path}/guidelines">يېتەكچى</a>گە ئاساسلانغاندا، <a href="%{tos_url}">مۇلازىمەت بەلگىلىمىسى</a> ۋە ياكى يۇقىرىدا تىلغا ئېلىنمىغان باشقا سەۋەب تۈپەيلىدىن بۇ تىمىغا باشقۇرغۇچى خادىم دىققەت قىلىشى زۆرۈر.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: بۇ «%{title}» تېمىغا رىياسەتچى دىققەت قىلىش زۆرۈر
+            long_form: رىياسەتچىنىڭ دىققىتىنى تارتىش ئۈچۈن پاش قىلىندى
+            short_description: باشقا سەۋەب تۈپەيلىدىن باشقۇرغۇچى خادىمنىڭ دىققەت قىلىشىنى تەلەپ قىلىدۇ.
+            title: باشقا مەزمۇن
+        spam:
+            description: بۇ تېما بىر ئېلان. ئۇ بۇ تور بېكەتكە پايدىسىز ياكى مۇناسىۋەتسىز، بەلكى تەشۋىقات خاراكتېرىدە.
+            long_form: بۇ ئەخلەت خەت دەپ پاش قىلىنغان
+            short_description: بۇ بىر ئېلان
+            title: ئەخلەت خەت
     topics_in_category: «%{category}» سەھىپىدىكى تېما
+    uncategorized_category_name: تۈرگە ئايرىلمىغان

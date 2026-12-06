@@ -1,4 +1,12 @@
 ca:
+    archetypes:
+        banner:
+            message:
+                make: Aquest tema és ara un bàner. Apareixerà al començament de cada pàgina fins que l'usuari el descarti.
+                remove: Aquest tema ja no és un bàner. Ja no apareixerà més al començament de cada pàgina.
+            title: Converteix el tema en bàner
+        regular:
+            title: Tema habitual
     category:
         uncategorized_description: Temes que no necessiten una categoria o no encaixen a cap altra categoria existent.
     frequent_poster: Ha publicat amb freqüència
@@ -92,6 +100,55 @@ ca:
         search_button: Cerca
         see_more: Més
         title: Ai! Aquesta pàgina no existeix o és privada.
+    post_action_types:
+        bookmark:
+            description: Marca aquesta publicació com a preferit
+            short_description: Marca aquesta publicació com a preferit
+            title: Preferit
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Una publicació en "%{title}" necessita la supervisió de l'equip responsable
+        inappropriate:
+            short_description: Una violació de les <a href="%{base_path}/guidelines">directrius de la nostra comunitat</a>
+            title: Inapropiat
+        like:
+            description: M'agrada aquesta publicació
+            short_description: M'agrada aquesta publicació
+            title: M'agrada
+        notify_moderators:
+            description: Aquesta publicació requereix la supervisió de l'equip responsable per algun motiu no esmentat aquí.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Una publicació en "%{title}" necessita la supervisió de l'equip responsable
+            short_description: Requereix l'atenció de l'equip responsable per un altre motiu.
+            title: Una altra cosa
+        notify_user:
+            description: Vull parlar amb aquesta persona directament i personalment sobre la seva publicació.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: La vostra publicació en "%{title}"
+            short_description: Vull parlar amb aquesta persona directament i personalment sobre la seva publicació.
+            title: Envia un missatge a @%{username}
+        off_topic:
+            description: Aquesta publicació no és rellevant per al tema actual tal com és definit pel títol i la primera publicació, i probablement s'hauria de moure a un altre lloc web.
+            short_description: No és rellevant per a la discussió
+            title: Fora de tema
+        spam:
+            description: Aquesta publicació és un anunci o vandalisme. No és útil ni rellevant per al tema actual.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" ha estat marcat amb bandera com a brossa'
+            short_description: És un anunci o vandalisme.
+            title: Brossa
     powered_by_html: Funciona gràcies a <a href="https://www.discourse.org">Discourse</a>. Per a una millor experiència visiteu-nos amb JavaScript activat.
     rss_description:
         badge: '%{display_name}insígnia en %{site_title}'
@@ -110,4 +167,31 @@ ca:
         top_yearly: Temes principals de l'any
         user_posts: Publicacions més recents per @%{username}
         user_topics: Temes més recents per @%{username}
+    topic_flag_types:
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Una publicació en "%{title}" necessita la supervisió de l'equip responsable
+        inappropriate:
+            long_form: marcat amb bandera com a inapropiat
+            short_description: Una violació de les <a href="%{base_path}/guidelines">directrius de la nostra comunitat</a>
+            title: Inapropiat
+        notify_moderators:
+            description: Aquest tema requereix atenció general de l'equip responsable basant-se en les <a href="%{base_path}/guidelines">directrius</a>,  les <a href="%{tos_url}">condicions del servei</a> o per algun motiu no esmentat aquí.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: El tema "%{title}" necessita moderació
+            long_form: marcat amb bandera per a moderació
+            short_description: Requereix l'atenció de l'equip responsable per un altre motiu
+            title: Una altra cosa
+        spam:
+            description: Aquest tema és un anunci. No és útil o rellevant per a aquest lloc web sinó de caràcter promocional.
+            long_form: marcat amb bandera com a brossa
+            short_description: És un anunci.
+            title: Brossa
     topics_in_category: 'Temes en la categoria ''%{category}'' '
+    uncategorized_category_name: Sense categoria

@@ -1,6 +1,21 @@
 de:
+    archetypes:
+        banner:
+            message:
+                make: Dieses Thema ist jetzt ein Banner. Es wird auf jeder Seite ganz oben angezeigt, bis es vom Benutzer ausgeblendet wird.
+                remove: Dieses Thema ist jetzt kein Banner mehr. Es wird nicht mehr auf jeder Seite ganz oben angezeigt.
+            title: Thema des Ankündigungsbanners
+        regular:
+            title: Normales Thema
     category:
         uncategorized_description: Themen, welche keine Kategorie benötigen oder in keine existierende Kategorie passen.
+    category_types:
+        discussion:
+            description: Eine Standardkategorie mit allem, was man für eine Unterhaltung braucht.
+            name: Diskussion
+            title: Diskussion
+        not_available: Der Kategorietyp '%{type_name}' ist nicht verfügbar.
+        requires_plugin: Für den Kategorietyp „%{type_name}“ muss das Plug-in „%{plugin_name}“ aktiviert sein. Bitte einen Administrator, es zu aktivieren, oder erstelle diese Kategorie.
     frequent_poster: Autor vieler Beiträge
     js:
         browser_update: Leider wird <a href="https://discourse.org/about#browser">dein Browser nicht unterstützt</a>. Bitte <a href="https://browsehappy.com">wechsle zu einem unterstützten Browser</a>, um die Inhalte in vollem Umfang zu sehen, dich anzumelden und zu antworten.
@@ -121,6 +136,59 @@ de:
         see_more: Mehr
         subtitle: Wir haben überall nachgeschaut, aber wir konnten die vor dir gesuchte Seite nicht finden.
         title: Hoppla! Diese Seite existiert nicht oder ist privat.
+    post_action_types:
+        bookmark:
+            description: Diesen Beitrag mit Lesezeichen versehen
+            short_description: Diesen Beitrag mit Lesezeichen versehen
+            title: Lesezeichen
+        illegal:
+            description: Dieser Beitrag erfordert die Aufmerksamkeit des Teams, da er meiner Meinung nach rechtswidrige Inhalte enthält.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Ein Beitrag in „%{title}“ erfordert die Aufmerksamkeit des Teams
+            short_description: Das ist rechtswidrig
+            title: Rechtswidrig
+        inappropriate:
+            description: Dieser Beitrag enthält Inhalte, die eine vernünftige Person als anstößig, beleidigend, hasserfüllt oder <a href="%{base_path}/guidelines">unsere Community-Richtlinien verletzend</a> auffassen würde.
+            short_description: Ein Verstoß gegen <a href="%{base_path}/guidelines">unsere Community-Richtlinien</a>
+            title: Unangemessen
+        like:
+            description: Dieser Beitrag gefällt mir
+            short_description: Dieser Beitrag gefällt mir
+            title: Gefällt mir
+        notify_moderators:
+            description: Dieser Beitrag erfordert die Aufmerksamkeit des Teams aus einem anderen Grund, der oben nicht aufgeführt ist.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Ein Beitrag in „%{title}“ erfordert die Aufmerksamkeit des Teams
+            short_description: Erfordert aus einem anderen Grund die Aufmerksamkeit des Teams
+            title: Sonstiges
+        notify_user:
+            description: Ich möchte mit dieser Person direkt und persönlich über ihren Beitrag reden.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Dein Beitrag in „%{title}“
+            short_description: Ich möchte mit dieser Person direkt und persönlich über ihren Beitrag reden.
+            title: Schreibe @%{username} eine Nachricht
+        off_topic:
+            description: Dieser Beitrag ist nicht relevant für die aktuelle Diskussion im Sinne des Titels und des ersten Beitrags und sollte wohl verschoben werden.
+            short_description: Nicht relevant für die Diskussion
+            title: Am Thema vorbei
+        spam:
+            description: Dieser Beitrag stellt Werbung oder Vandalismus dar. Er ist für das aktuelle Thema weder nützlich noch relevant.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: „%{title}“ wurde als Spam markiert
+            short_description: Dies ist Werbung oder Vandalismus.
+            title: Spam
     poster_description_joiner: ', '
     powered_by_html: Angetrieben von <a href="https://www.discourse.org">Discourse</a>, beste Erfahrung mit aktiviertem JavaScript
     recent_poster: Autor aktueller Beiträge
@@ -142,4 +210,35 @@ de:
         top_yearly: Angesagte Themen (Jahr)
         user_posts: Neueste Beiträge von @%{username}
         user_topics: Neueste Themen von @%{username}
+    topic_flag_types:
+        illegal:
+            description: Dieses Thema erfordert die Aufmerksamkeit des Teams, da es meiner Meinung nach rechtswidrige Inhalte enthält.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Ein Beitrag in „%{title}“ erfordert die Aufmerksamkeit des Teams
+            short_description: Das ist rechtswidrig
+            title: Rechtswidrig
+        inappropriate:
+            description: Dieses Thema enthält Inhalte, die eine vernünftige Person als anstößig, beleidigend, hasserfüllt oder <a href="%{base_path}/guidelines">unsere Community-Richtlinien verletzend</a> auffassen würde.
+            long_form: als unangemessen gemeldet
+            short_description: Ein Verstoß gegen <a href="%{base_path}/guidelines">unsere Community-Richtlinien</a>
+            title: Unangemessen
+        notify_moderators:
+            description: Dieses Thema erfordert die allgemeine Aufmerksamkeit des Teams, da es entweder nicht mit den <a href="%{base_path}/guidelines">Richtlinien</a> oder den <a href="%{tos_url}">Nutzungsbedingungen</a> in Einklang zu bringen ist oder aus anderen Gründen.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Das Thema „%{title}“ erfordert die Aufmerksamkeit eines Moderators
+            long_form: hast dies den Moderatoren gemeldet
+            short_description: Erfordert aus einem anderen Grund die Aufmerksamkeit des Teams
+            title: Sonstiges
+        spam:
+            description: Dieses Thema besteht effektiv nur aus Werbung, die nicht als solche ausgewiesen ist. Es trägt nichts zur Website bei.
+            long_form: als Spam gemeldet
+            short_description: Dies ist Werbung
+            title: Spam
     topics_in_category: Themen in der Kategorie „%{category}“
+    uncategorized_category_name: Nicht kategorisiert

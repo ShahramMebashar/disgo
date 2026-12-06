@@ -1,4 +1,12 @@
 vi:
+    archetypes:
+        banner:
+            message:
+                make: Chủ đề này trở thành một banner. Nó sẽ hiện ở đầu mọi trang tới khi nó được tắt bởi thành viên.
+                remove: Chủ đề này không còn là một banner. Nó sẽ không hiện ở đầu mọi trang nữa.
+            title: Banner chủ đề
+        regular:
+            title: Chủ đề thường
     category:
         uncategorized_description: Chủ đề không cần chuyên mục, hoặc không phù hợp với bất kỳ chuyên mục nào hiện có.
     frequent_poster: Người Gửi Thường Xuyên
@@ -109,6 +117,59 @@ vi:
         search_button: Tìm kiếm
         see_more: Thêm
         title: Rất tiếc! Địa chỉ này không tồn tại hoặc riêng tư.
+    post_action_types:
+        bookmark:
+            description: Đánh dấu tút này
+            short_description: Đánh dấu tút này
+            title: Đánh dấu
+        illegal:
+            description: Tút này cần được BQT xem xét vì tôi cho rằng nó chứa nội dung bất hợp pháp.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Một tút trong "%{title}" cần Ban quản trị lưu ý
+            short_description: Đây là phạm pháp
+            title: Bất hợp pháp
+        inappropriate:
+            description: Tút này chứa nội dung mà một người bình thường sẽ coi là xúc phạm, lăng mạ, có hành vi hận thù hoặc vi phạm <a href="%{base_path}/guidelines">quy định cộng đồng</a>.
+            short_description: Vi phạm <a href="%{base_path}/guidelines">quy định cộng đồng của chúng ta</a>
+            title: Không thích hợp
+        like:
+            description: Thích tút này
+            short_description: Thích tút này
+            title: Thích
+        notify_moderators:
+            description: Tút này cần được BQT chú ý vì một lý do chưa được liệt kê trong danh sách.
+            email_body: |-
+                %{link}
+
+                 %{message}
+            email_title: Một tút trong "%{title}" cần Ban quản trị lưu ý
+            short_description: Yêu cầu BQT chú ý vì một lý do khác
+            title: Khác
+        notify_user:
+            description: Tôi muốn nói chuyện trực tiếp với người này về tút của họ.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Tút của bạn trong "%{title}"
+            short_description: Tôi muốn nói chuyện trực tiếp với người này về tút của họ.
+            title: Nhắn riêng cho @%{username}
+        off_topic:
+            description: Tút này không liên quan đến thảo luận hiện tại như đã được xác định trong tiêu đề và tút gốc, và nên được chuyển sang nơi khác.
+            short_description: Không liên quan đến cuộc thảo luận
+            title: Không-đúng-chủ-đề
+        spam:
+            description: Tút này là quảng cáo hoặc phá hoại. Nó không hữu ích hoặc không liên quan đến chủ đề hiện tại.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" đã bị gắn cờ spam'
+            short_description: Đây là quảng cáo hoặc hành vi phá hoại
+            title: Spam
     powered_by_html: Được hỗ trợ bởi <a href="https://www.discourse.org">Discourse</a>, được xem tốt nhất khi bật JavaScript
     recent_poster: Người bình luận gần đây
     rss_description:
@@ -128,4 +189,35 @@ vi:
         top_yearly: Các chủ đề hàng đầu hàng năm
         user_posts: Tút mới của @%{username}
         user_topics: Chủ đề mới của @%{username}
+    topic_flag_types:
+        illegal:
+            description: Chủ đề này cần được BQT xem xét vì tôi cho rằng nó chứa nội dung bất hợp pháp.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Một tút trong "%{title}" cần Ban quản trị lưu ý
+            short_description: Đây là phạm pháp
+            title: Bất hợp pháp
+        inappropriate:
+            description: Chủ đề này chứa nội dung mà một người bình thường sẽ coi là xúc phạm, lăng mạ, có hành vi hận thù hoặc vi phạm <a href="%{base_path}/guidelines">quy định cộng đồng</a>.
+            long_form: đã đánh dấu bài này không phù hợp
+            short_description: Vi phạm <a href="%{base_path}/guidelines">quy định cộng đồng của chúng ta</a>
+            title: Không phù hợp
+        notify_moderators:
+            description: Chủ đề này yêu cầu BQT chú ý dựa trên <a href="%{base_path}/guidelines">quy định</a>, <a href="%{tos_url}">TOS</a>hoặc vì lý do khác không được liệt kê ở trên.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: Chủ đề "%{title}" cần được ban điều hành quan tâm
+            long_form: đã đánh dấu cho điều hành viên xem xét
+            short_description: Yêu cầu BQT chú ý vì một lý do khác
+            title: Khác
+        spam:
+            description: Chủ đề này mang bản chất quảng cáo, không có ích và không thích hợp với nơi này.
+            long_form: Đã báo cáo tút
+            short_description: Đây là quảng cáo
+            title: Rác
     topics_in_category: Các chủ đề ở chuyên '%{category}'
+    uncategorized_category_name: Chưa phân loại

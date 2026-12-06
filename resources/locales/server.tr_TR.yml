@@ -1,6 +1,20 @@
 tr_TR:
+    archetypes:
+        banner:
+            message:
+                make: Bu konu artık bir banner. Kullanıcı tarafından kapatılana kadar her sayfanın en üstünde görünecek.
+                remove: Bu konu artık bir banner değil. Artık her sayfanın en üstünde görünmeyecek.
+            title: Banner Konusu
+        regular:
+            title: Standart Konu
     category:
         uncategorized_description: Kategoriye ihtiyaç duymayan veya mevcut başka bir kategoriye uymayan konular.
+    category_types:
+        discussion:
+            description: Konuşma için gerekli tüm unsurları içeren standart bir kategori.
+            name: Tartışma
+            title: tartışma
+        not_available: '''%{type_name}'' kategori türü mevcut değil'
     frequent_poster: Sık Gönderi Sahibi
     js:
         browser_update: Ne yazık ki <a href="https://discourse.org/about#browser">tarayıcınız desteklenmiyor</a>. Lütfen zengin içeriği görüntülemek, giriş yapmak ve yanıtlamak için <a href="https://browsehappy.com">desteklenen bir tarayıcıya geçin.</a>
@@ -121,6 +135,59 @@ tr_TR:
         see_more: Daha fazla
         subtitle: Her yere baktık ama aradığınız sayfayı bulamadık.
         title: Hay aksi! Bu sayfa mevcut değil ya da gizli.
+    post_action_types:
+        bookmark:
+            description: Bu gönderiye yer imi ekle
+            short_description: Bu gönderiye yer imi ekle
+            title: Yer İmi
+        illegal:
+            description: Bu gönderi, personelin dikkatini gerektiriyor çünkü yasa dışı içerikler barındırıyor.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" başlıklı konudaki bir gönderi personelin dikkatini gerektiriyor'
+            short_description: Bu, yasa dışı
+            title: Yasa dışı
+        inappropriate:
+            description: Bu gönderi, makul bir kişinin saldırganca, küfür içerikli, nefret dolu davranış veya <a href="%{base_path}/guidelines">topluluk yönergelerimizin</a> ihlali olarak değerlendireceği içerikler içeriyor.
+            short_description: <a href="%{base_path}/guidelines">Topluluk kılavuzumuzun</a> ihlali
+            title: Uygunsuz
+        like:
+            description: Bu gönderiyi beğen
+            short_description: Bu gönderiyi beğen
+            title: Beğen
+        notify_moderators:
+            description: Bu gönderi, yukarıda listelenmeyen başka bir nedenden dolayı personelin dikkatini gerektiriyor.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" konusundaki bir gönderi personelin dikkatini gerektiriyor'
+            short_description: Başka bir nedenle personelin dikkatini gerektiriyor
+            title: Başka Bir Şey
+        notify_user:
+            description: Bu kişiyle gönderisi hakkında doğrudan ve kişisel olarak konuşmak istiyorum.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" başlıklı gönderiniz'
+            short_description: Bu kişiyle gönderisi hakkında doğrudan ve kişisel olarak konuşmak istiyorum.
+            title: '@%{username} adlı kullanıcıya mesaj gönderin'
+        off_topic:
+            description: Bu gönderi, başlıkta ve ilk gönderide tanımlandığı gibi mevcut tartışmayla ilgili değil ve muhtemelen başka bir yere taşınmalı.
+            short_description: Tartışmayla ilgili değil
+            title: Konu Dışı
+        spam:
+            description: Bu gönderi bir reklam veya vandalizm. Mevcut konuyla ilgili veya yararlı değil.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" adlı başlığa istenmeyen içerik bayrağı eklendi'
+            short_description: Bu bir reklam veya vandalizm
+            title: İstenmeyen İçerik
     poster_description_joiner: ', '
     powered_by_html: <a href="https://www.discourse.org">Discourse</a>tarafından destekleniyor, JavaScript etkinleştirildiğinde en iyi şekilde görüntülenebilir
     rss_description:
@@ -141,4 +208,35 @@ tr_TR:
         top_yearly: Yıllık en popüler konular
         user_posts: '@%{username} adlı kullanıcının en son gönderileri'
         user_topics: '@%{username} adlı kullanıcının en son konuları'
+    topic_flag_types:
+        illegal:
+            description: Bu konu, personelin dikkatini gerektiriyor çünkü yasa dışı içerikler barındırıyor.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" başlıklı konudaki bir gönderi personelin dikkatini gerektiriyor'
+            short_description: Bu, yasa dışı
+            title: Yasa dışı
+        inappropriate:
+            description: Bu konu, makul bir kişinin saldırganca, küfür içerikli, nefret dolu davranış veya <a href="%{base_path}/guidelines">topluluk yönergelerimizin</a> ihlali olarak değerlendireceği içerikler içeriyor.
+            long_form: buna uygunsuz bayrağı ekledi
+            short_description: <a href="%{base_path}/guidelines">Topluluk kılavuzumuzun</a> ihlali
+            title: Uygunsuz
+        notify_moderators:
+            description: Bu konu, <a href="%{base_path}/guidelines">kılavuza</a>, <a href="%{tos_url}">Hizmet Koşulları'na</a> veya yukarıda listelenmeyen başka bir nedene dayalı olarak genel personelin dikkatini gerektiriyor.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" başlıklı konu moderatörün dikkatini gerektiriyor'
+            long_form: moderatörün dikkatine bu bayrağı ekledi
+            short_description: Başka bir nedenle personelin dikkatini gerektiriyor
+            title: Başka Bir Şey
+        spam:
+            description: Bu konu bir reklam. Bu site için yararlı veya ilgili değil ancak doğası gereği tanıtım amaçlı.
+            long_form: buna istenmeyen içerik bayrağı ekledi
+            short_description: Bu bir reklam
+            title: İstenmeyen İçerik
     topics_in_category: '"%{category}" kategorisindeki konular'
+    uncategorized_category_name: Kategorize edilmemiş

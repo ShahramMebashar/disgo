@@ -1,6 +1,21 @@
 zh_TW:
+    archetypes:
+        banner:
+            message:
+                make: 此主題現在是一個橫幅。它會出現在每個頁面的頂部，直到被使用者忽略。
+                remove: 此主題不再是橫幅。它將不再顯示在每個頁面的頂部。
+            title: 橫幅主題
+        regular:
+            title: 常規主題
     category:
         uncategorized_description: 不需要分類或不適合任何其他現有分類的主題。
+    category_types:
+        discussion:
+            description: 具備對話所需各項基本功能的標準分類。
+            name: 討論
+            title: 討論
+        not_available: 無法使用分類類型「%{type_name}」
+        requires_plugin: 分類類型「%{type_name}」需要啟用「%{plugin_name}」外掛程式。請要求管理員啟用此外掛程式，或建立此分類。
     frequent_poster: 頻繁發帖人
     js:
         browser_update: 很抱歉，<a href="https://discourse.org/about#browser">你的瀏覽器不受支援</a>。請<a href="https://browsehappy.com">切換至受支援的瀏覽器</a>，以檢視豐富內容、登入及回覆。
@@ -116,6 +131,59 @@ zh_TW:
         see_more: 更多
         subtitle: 我們到處找過了，但仍找不到您要尋找的頁面。
         title: 糟糕！該頁面不存在或者是一個不公開頁面。
+    post_action_types:
+        bookmark:
+            description: 將此貼文加入書籤
+            short_description: 將此貼文加入書籤
+            title: 添加為書簽
+        illegal:
+            description: 我認為此貼文包含違法內容，因此需要工作人員處理。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: 「%{title}」中的一篇貼文需要工作人員處理
+            short_description: 這是違法內容
+            title: 違法內容
+        inappropriate:
+            description: 此貼文包含一般人可能認為具冒犯性、辱罵性、仇恨行為，或違反<a href="%{base_path}/guidelines">我們社群準則</a>的內容。
+            short_description: 違反<a href="%{base_path}/guidelines">我們的社群指南</a>
+            title: 不當內容
+        like:
+            description: 為此貼文按讚
+            short_description: 為此貼文按讚
+            title: 按讚
+        notify_moderators:
+            description: 由于上面未列出的另一個原因，此貼文需要管理人員注意。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: 「%{title}」中的一篇貼文需要工作人員處理
+            short_description: 因其他原因需要工作人員處理
+            title: 其他問題
+        notify_user:
+            description: 我想針對此人的貼文直接私下與其交談。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: 您在“%{title}”中的貼文
+            short_description: 我想針對此人的貼文直接私下與其交談。
+            title: 向 @%{username} 發送消息
+        off_topic:
+            description: 此貼文與標題和第一個貼文定義的當前討論無關，可能應該移到其他地方。
+            short_description: 與討論無關
+            title: 偏離主題
+        spam:
+            description: 此貼文是廣告或者蓄意破壞討論。貼文沒有價值或者與當前主題無關。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: “%{title}”被檢舉為垃圾資訊
+            short_description: 這是廣告或者蓄意破壞行為
+            title: 垃圾訊息
     poster_description_joiner: 、
     powered_by_html: 由 <a href="https://www.discourse.org">Discourse</a> 提供技術支持，啟用 JavaScript 以獲得最佳體驗
     recent_poster: 最近發文者
@@ -137,4 +205,35 @@ zh_TW:
         top_yearly: 年度熱門主題
         user_posts: '%{username} 的最新貼文'
         user_topics: '%{username} 的最新主題'
+    topic_flag_types:
+        illegal:
+            description: 我認為此主題包含違法內容，因此需要工作人員處理。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: 「%{title}」中的一篇貼文需要工作人員處理
+            short_description: 這是違法內容
+            title: 違法內容
+        inappropriate:
+            description: 此主題包含一般人可能認為具冒犯性、辱罵性、仇恨行為，或違反<a href="%{base_path}/guidelines">我們社群準則</a>的內容。
+            long_form: 將此主題檢舉為不當言論
+            short_description: 違反<a href="%{base_path}/guidelines">我們的社群指南</a>
+            title: 不當內容
+        notify_moderators:
+            description: 依據<a href="%{base_path}/guidelines">準則</a>、<a href="%{tos_url}">服務條款</a>或由于上面未列出的其他原因，此主題需要管理人員注意。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: 主題“%{title}”需要版主注意
+            long_form: 檢舉以引起版主注意
+            short_description: 因其他原因需要工作人員處理
+            title: 其他問題
+        spam:
+            description: 此主題是一個廣告。它對本網站沒有用或不相關，僅僅是促銷內容。
+            long_form: 將此檢舉為垃圾資訊
+            short_description: 這是廣告
+            title: 垃圾訊息
     topics_in_category: '''%{category}'' 分類中的主題'
+    uncategorized_category_name: 未分類

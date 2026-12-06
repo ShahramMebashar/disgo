@@ -1,6 +1,18 @@
 hu:
+    archetypes:
+        banner:
+            message:
+                make: Ez a téma most egy plakát. Minden oldal tetején megjelenik, amíg a felhasználó el nem távolítja.
+                remove: Ez a téma már nem kiemelt. Ezt követően nem jelenik meg minden oldal tetején.
+            title: Kiemelt téma
+        regular:
+            title: Általános téma
     category:
         uncategorized_description: Témák, amelyeknek nincs szükségük kategóriára, vagy nem férnek bele semmilyen más létező kategóriába.
+    category_types:
+        discussion:
+            name: Beszélgetés
+            title: beszélgetés
     frequent_poster: Gyakori szerzők
     js:
         browser_update: Sajnos <a href="https://discourse.org/about#browser">a böngésződ nem támogatott</a>. Kérlek, <a href="https://browsehappy.com">válts támogatott böngészőre</a> a tartalmak megtekintéséhez, a bejelentkezéshez és a válaszadáshoz.
@@ -121,6 +133,59 @@ hu:
         see_more: Több
         subtitle: Mindenhol kerestük, de nem találtuk a keresett oldalt.
         title: Hoppá! Az az oldal nem létezik, vagy magánjellegű.
+    post_action_types:
+        bookmark:
+            description: Bejegyzés könyvjelzőzése
+            short_description: Bejegyzés könyvjelzőzése
+            title: Könyvjelző
+        illegal:
+            description: Ez a bejegyzés egy stábtag figyelmét igényli, mert úgy gondolom, hogy a tartalma illegális.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: A(z) "%{title}" bejegyzése a stábtagok figyelmét igényli
+            short_description: Ez illegális
+            title: Illegális
+        inappropriate:
+            description: Ez a bejegyzés olyan tartalmat tartalmaz, amelyet egy ésszerűen gondolkodó ember bántónak, sértőnek, gyűlöletkeltőnek vagy a <a href="%{base_path}/guidelines">közösségi irányelveink</a> megsértésének tartana.
+            short_description: <a href="%{base_path}/guidelines">közösségi irányelveink</a>megsértése
+            title: Nem ideillő
+        like:
+            description: Bejegyzés kedvelése
+            short_description: Bejegyzés kedvelése
+            title: Kedvelés
+        notify_moderators:
+            description: Ez a bejegyzés igényli egy stábtag figyelmét az alábbi okok miatt.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: A(z) "%{title}" bejegyzése a stábtagok figyelmét igényli
+            short_description: Egyéb okból szükséges egy stábtag figyelme
+            title: Valami más
+        notify_user:
+            description: Szeretnék közvetlenül és személyesen beszélni ezzel a személlyel a bejegyzéséről.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: 'A bejegyzése itt: „%{title}”'
+            short_description: Szeretnék közvetlenül és személyesen beszélni ezzel a személlyel a bejegyzéséről.
+            title: Üzenet küldése @%{username} felhasználónak
+        off_topic:
+            description: Ez a bejegyzés nem releváns a jelenlegi vitához, ahogy azt a cím és az első bejegyzés meghatározza, és valószínűleg át kell helyezni máshová.
+            short_description: A beszélgetés szempontjából nem releváns
+            title: Nem a témához tartozó
+        spam:
+            description: Ez a bejegyzés egy reklám, vagy vandalizmus. Nem hasznos és nem releváns az aktuális témához.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: A(z) „%{title}” szemétnek lett jelölve
+            short_description: Ez egy reklám vagy vandalizmus
+            title: Szemét
     poster_description_joiner: ', '
     powered_by_html: 'A motorháztető alatt: <a href="https://www.discourse.org">Discourse</a>, a megtekintése JavaScript engedélyezésével ajánlott'
     rss_description:
@@ -141,4 +206,35 @@ hu:
         top_yearly: Éves top témák
         user_posts: Legújabb bejegyzések @%{username} felhasználótól
         user_topics: Legújabb témák @%{username} felhasználótól
+    topic_flag_types:
+        illegal:
+            description: Ez a téma egy stábtag figyelmét igényli, mert úgy gondolom, hogy a tartalma illegális.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: A(z) "%{title}" bejegyzése a stábtagok figyelmét igényli
+            short_description: Ez illegális
+            title: Illegális
+        inappropriate:
+            description: Ez a téma olyan tartalmat tartalmaz, amelyet egy ésszerűen gondolkodó ember bántónak, sértőnek, gyűlöletkeltőnek vagy a <a href="%{base_path}/guidelines">közösségi irányelveink</a> megsértésének tartana.
+            long_form: megjelölve nem ideillőként
+            short_description: <a href="%{base_path}/guidelines">közösségi irányelveink</a>megsértése
+            title: Nem ideillő
+        notify_moderators:
+            description: Ez a téma általános stabtag figyelmet igényel a <a href="%{base_path}/guidelines">irányelvek</a>, <a href="%{tos_url}">TOS</a>alapján, vagy a fent felsorolt egyéb okok miatt.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: A(z) „%{title}” téma moderátori figyelmet igényel
+            long_form: megjelölte ezt a moderátor figyelmébe
+            short_description: Egyéb okból szükséges egy stábtag figyelme
+            title: Valami más
+        spam:
+            description: Ez a téma egy reklám. Nem hasznos és nem releváns a webhely szempontjából, hanem promóciós jellegű.
+            long_form: megjelölve szemétként
+            short_description: Ez egy hirdetés
+            title: Szemét
     topics_in_category: Témák a(z) „%{category}” kategóriában
+    uncategorized_category_name: Nincs kategorizálva

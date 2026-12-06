@@ -1,6 +1,21 @@
 zh_CN:
+    archetypes:
+        banner:
+            message:
+                make: 此话题现在是一个横幅。它会出现在每个页面的顶部，直到被用户忽略。
+                remove: 此话题不再是横幅。它将不再显示在每个页面的顶部。
+            title: 横幅话题
+        regular:
+            title: 常规话题
     category:
         uncategorized_description: 不需要类别或不适合任何其他现有类别的话题。
+    category_types:
+        discussion:
+            description: 一个包含所有对话元素的标准类别。
+            name: 讨论
+            title: 讨论
+        not_available: 类别类型 '%{type_name}' 不可用
+        requires_plugin: 要使用类别类型 '%{type_name}'，需要启用 '%{plugin_name}' 插件。请联系管理员启用该插件或创建此类别。
     frequent_poster: 频繁发帖人
     js:
         browser_update: 很抱歉，<a href="https://discourse.org/about#browser">您的浏览器不受支持</a>。请<a href="https://browsehappy.com">切换到支持的浏览器</a>以查看富内容、登录并回复。
@@ -116,6 +131,59 @@ zh_CN:
         see_more: 更多
         subtitle: 我们找遍了所有地方，但没有找到您要找的页面。
         title: 糟糕！该页面不存在或者是一个不公开页面。
+    post_action_types:
+        bookmark:
+            description: 将此帖子添加为书签
+            short_description: 将此帖子添加为书签
+            title: 添加为书签
+        illegal:
+            description: 此帖子需要工作人员注意，因为我认为其中包含非法内容。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: “%{title}”中的一个帖子需要管理人员注意
+            short_description: 这是非法的
+            title: 非法
+        inappropriate:
+            description: 这个帖子包含的内容会被一个有理性的人认为具有冒犯性、侮辱性、属于仇恨行为或违反<a href="%{base_path}/guidelines">我们的社区准则</a>。
+            short_description: 违反了<a href="%{base_path}/guidelines">我们的社区准则</a>
+            title: 不当言论
+        like:
+            description: 点赞此帖子
+            short_description: 点赞此帖子
+            title: 点赞
+        notify_moderators:
+            description: 由于上面未列出的另一个原因，此帖子需要管理人员注意。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: “%{title}”中的一个帖子需要管理人员注意
+            short_description: 因其他原因需要管理人员注意
+            title: 其他内容
+        notify_user:
+            description: 我想亲自与此人私下交流关于其帖子的事情。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: 您在“%{title}”中的帖子
+            short_description: 我想亲自与此人私下交流关于其帖子的事情。
+            title: 向 @%{username} 发送消息
+        off_topic:
+            description: 此帖子与标题和第一个帖子定义的当前讨论无关，可能应该移到其他地方。
+            short_description: 与讨论无关
+            title: 偏离话题
+        spam:
+            description: 此帖子是广告或者蓄意破坏讨论。帖子没有价值或者与当前话题无关。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: “%{title}”被举报为垃圾信息
+            short_description: 这是广告或者蓄意破坏行为
+            title: 垃圾信息
     poster_description_joiner: 、
     powered_by_html: 由 <a href="https://www.discourse.org">Discourse</a> 提供技术支持，启用 JavaScript 以获得最佳体验
     recent_poster: 最近的发帖人
@@ -137,4 +205,35 @@ zh_CN:
         top_yearly: 年度热门话题
         user_posts: '%{username} 的最新帖子'
         user_topics: '%{username} 的最新话题'
+    topic_flag_types:
+        illegal:
+            description: 此话题需要管理人员关注，因为我认为其中包含非法内容。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: “%{title}”中的一个帖子需要管理人员注意
+            short_description: 这是非法的
+            title: 非法
+        inappropriate:
+            description: 此话题包含的内容会被一个有理性的人认为具有冒犯性、侮辱性、属于仇恨行为或违反<a href="%{base_path}/guidelines">我们的社区准则</a>。
+            long_form: 将此话题举报为不当言论
+            short_description: 违反了<a href="%{base_path}/guidelines">我们的社区准则</a>
+            title: 不当言论
+        notify_moderators:
+            description: 依据<a href="%{base_path}/guidelines">准则</a>、<a href="%{tos_url}">服务条款</a>或由于上面未列出的其他原因，此话题需要管理人员注意。
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: 话题“%{title}”需要版主注意
+            long_form: 举报以引起版主注意
+            short_description: 因其他原因需要管理人员注意
+            title: 其他内容
+        spam:
+            description: 此话题是一个广告。它对本网站没有用或不相关，仅仅是促销内容。
+            long_form: 将此举报为垃圾信息
+            short_description: 这是广告
+            title: 垃圾信息
     topics_in_category: '''%{category}'' 类别中的话题'
+    uncategorized_category_name: 未分类

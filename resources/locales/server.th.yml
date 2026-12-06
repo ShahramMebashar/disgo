@@ -1,4 +1,7 @@
 th:
+    archetypes:
+        banner:
+            title: ป้ายหัวข้อ
     js:
         filters:
             bookmarks:
@@ -74,4 +77,15 @@ th:
         page_title: ไม่พบหน้าดังกล่าว
         search_button: ค้นหา
         see_more: อื่น
+    post_action_types:
+        bookmark:
+            title: บุ๊คมาร์ค
+        spam:
+            title: ขยะ
     powered_by_html: บอร์ดนี้ใช้<a href="https://www.discourse.org">Discourse</a> จะแสดงได้สมบูรณ์เมื่อเปิดการใช้งาน JavaScript
+    topic_flag_types:
+        inappropriate:
+            long_form: ปักธงไว้ว่าไม่เหมาะสม
+        spam:
+            long_form: ปักธงไว้ว่าเป็นสแปม
+            title: ขยะ

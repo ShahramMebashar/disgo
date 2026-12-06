@@ -1,4 +1,7 @@
 lv:
+    archetypes:
+        banner:
+            title: Banera tēma
     js:
         filters:
             bookmarks:
@@ -92,6 +95,17 @@ lv:
         page_title: Lapa nav atrasta
         search_button: Meklēt
         see_more: Vairāk
+    post_action_types:
+        bookmark:
+            title: Grāmatzīmes
+        spam:
+            title: Spams
     powered_by_html: Powered by <a href="https://www.discourse.org">Discourse</a>, vislabāk skatāms ar iespējotu JavaScript
     rss_description:
         latest: Jaunākās tēmas
+    topic_flag_types:
+        inappropriate:
+            long_form: ziņot par šo kā nepiedienīgu
+        spam:
+            long_form: ziņot par šo kā spamu
+            title: Spams

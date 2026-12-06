@@ -120,6 +120,7 @@ var (
 		"powered_by_html", "log_in", "not_logged_in", "not_found",
 		"original_poster", "most_recent_poster", "frequent_poster", "recent_poster", "poster_description_joiner",
 		"rss_description", "page_not_found", "topics_in_category", "category.uncategorized_description",
+		"uncategorized_category_name", "post_action_types", "topic_flag_types", "archetypes", "category_types",
 	}
 	clientKeys = []string{
 		"filters", "browser_update", "user.profile", "user.messages.inbox", "user.bookmarks",

@@ -1,4 +1,12 @@
 fa_IR:
+    archetypes:
+        banner:
+            message:
+                make: 'این موضوع در حال حاضر یک بنر است و تا زمانی که توسط کاربر رد شود، بالای تمام صفحه‌ها نمایش داده می‌شود. '
+                remove: 'این موضوع دیگر بنر نیست و بالای تمام صفحات به نمایش در نمی‌آید. '
+            title: موضوع بنری
+        regular:
+            title: موضوع عادی
     category:
         uncategorized_description: موضوعاتی که نیاز به دسته‌بندی ندارند، یا قابل دسته‌بندی نیستند.
     frequent_poster: نویسنده مکرر
@@ -109,6 +117,52 @@ fa_IR:
         search_button: جستجو
         see_more: بیشتر
         title: اوه! صفحه وجود ندارد یا خصوصی‌ است.
+    post_action_types:
+        bookmark:
+            description: نشانک‌گذاری این فرسته
+            short_description: نشانک‌گذاری این فرسته
+            title: نشانک‌گذاری
+        illegal:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: یک فرسته در "%{title}" نیاز به توجه مدیران دارد
+        inappropriate:
+            title: نامناسب
+        like:
+            description: پسندیدن این فرسته
+            short_description: پسندیدن این فرسته
+            title: پسندیدن
+        notify_moderators:
+            description: این فرسته، به یک دلیل دیگر که در بالا ذکر نشده، نیاز به توجه مدیران دارد.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: یک فرسته در "%{title}" نیاز به توجه مدیران دارد
+            short_description: به دلیل دیگری، نیازمند توجه همکاران است
+            title: یک چیز دیگر
+        notify_user:
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: فرسته‌ی شما در «%{title}»
+            title: فرستادن پیام به @%{username}
+        off_topic:
+            description: این فرسته بر اساس عنوان و اولین فرسته، ربطی به گفت‌وگوی جاری ندارد و باید به جای دیگری منتقل شود.
+            short_description: به بحث مرتبط نیست
+            title: موضوعات قدیمی
+        spam:
+            description: این فرسته تبلیغاتی یا خرابکاری است و برای موضوع جاری مفید یا به آن مرتبط نیست.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: '"%{title}" به عنوان هرزنامه پرچم گذاری شد'
+            short_description: این یک تبلیغ یا خرابکاری است
+            title: هرزنامه
     poster_description_joiner: '، '
     powered_by_html: قدرت گرفته از <a href="https://www.discourse.org">دیسکورس</a>، بهترین نمایش با جاوا اسکریپت فعال.
     rss_description:
@@ -129,4 +183,35 @@ fa_IR:
         top_yearly: برترین موضوعات سالانه
         user_posts: آخرین فرسته‌ها از @%{username}
         user_topics: آخرین موضوعات توسط @%{username}
+    topic_flag_types:
+        illegal:
+            description: این موضوع به توجه کارکنان نیاز دارد زیرا معتقدم حاوی محتوای غیرقانونی است.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: یک فرسته در "%{title}" نیاز به توجه مدیران دارد
+            short_description: غیر قانونی است
+            title: غیر قانونی
+        inappropriate:
+            description: این موضوع حاوی مطالبی است که یک فرد معقول آن را توهین‌آمیز، زننده، رفتار نفرت‌انگیز یا ناقض <a href="%{base_path}/guidelines">دستورالعمل‌های انجمن ما</a> تلقی می‌کند.
+            long_form: پرچم گذاری شده به عنوان نامناسب
+            short_description: ناقض <a href="%{base_path}/guidelines">دستورالعمل‌های انجمن ما</a>
+            title: نامناسب
+        notify_moderators:
+            description: این موضوع بر اساس <a href="%{base_path}/guidelines"> دستورالعمل‌‌ها</a>، <a href="%{tos_url}"> قوانین و مقررات استفاده از خدمات</a>، یا به دلیل دیگری که در بالا ذکر نشده است، نیازمند توجه کارکنان است.
+            email_body: |-
+                %{link}
+
+                %{message}
+            email_title: 'موضوع "%{title}" نیاز به توجه ناظم دارد. '
+            long_form: این را برای توجه مدیر پرچم گذاری کن
+            short_description: به دلیل دیگری، نیازمند توجه همکاران است
+            title: یک چیز دیگر
+        spam:
+            description: این موضوع تبلیغاتی است. این برای سایت مفید یا مربط نیست، ولی تبلیغات طبیعی است.
+            long_form: پرچم‌گذاری به عنوان یک هرزنامه
+            short_description: این یک تبلیغ است
+            title: هرز‌نامه
     topics_in_category: موضوعات دسته‌بندی '%{category}'
+    uncategorized_category_name: دسته‌بندی‌نشده

@@ -1,4 +1,7 @@
 sr:
+    archetypes:
+        banner:
+            title: Postavi temu kao banner
     js:
         filters:
             bookmarks:
@@ -90,10 +93,18 @@ sr:
     page_not_found:
         search_button: Pretraži
         see_more: Više
+    post_action_types:
+        bookmark:
+            title: Markiraj
+        spam:
+            title: Nepoželjno
     rss_description:
         latest: Poslednje teme
         tag: Označene teme
         top: Top teme
         user_posts: Poslednji postovi autora @%{username}
         user_topics: Poslednje teme autora @%{username}
+    topic_flag_types:
+        spam:
+            title: Nepoželjno
     topics_in_category: Teme u '%{category}' kategoriji
