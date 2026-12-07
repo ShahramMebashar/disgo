@@ -65,6 +65,10 @@ func one(ctx context.Context, c *http.Client, url string, header http.Header, de
 		return Sample{Err: err}, false
 	}
 	for k, vs := range header {
+		if k == "Host" { // net/http sends req.Host, never a Host header
+			req.Host = vs[0]
+			continue
+		}
 		req.Header[k] = vs
 	}
 	resp, err := c.Do(req)

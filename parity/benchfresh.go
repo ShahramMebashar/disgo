@@ -127,6 +127,9 @@ func BenchFresh(root, resultsFile, endpoints string) error {
 	if res.Native {
 		return fmt.Errorf("bench evidence %s is from native mode (biased), which never backs a gate: rerun `make bench`", resultsFile)
 	}
+	if res.PortForward {
+		return fmt.Errorf("bench evidence %s is from the port-forward diagnostic (-via-port-forward), which never backs a gate: rerun `make bench`", resultsFile)
+	}
 	want, err := LoadBenchUnits(endpoints)
 	if err != nil {
 		return err

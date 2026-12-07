@@ -43,6 +43,16 @@ The in-network figure is the honest one. Disgo's p95 grows from 0.45 ms to 1.44 
 
 `/srv/status` does no database work, so it says nothing yet about reconnection of the containerized Disgo's pool after a database reset. `cmd/bench` restarts the container after a reset, so the pool starts clean. The first DB-backed endpoint must prove the reset path.
 
+**In-network load (amended 2026-12-07, Task 9b).**
+- **Reason.** On Docker Desktop for macOS, the host-to-container port-forward caps throughput at about 270 MB/s. A static 62 KB asset served by Disgo tops out at 4,524 req/s ≈ 272 MB/s. Disgo's cache hits for `/latest.json` (48 KB) reached ≈ 224 MB/s, `/top.json` (82 KB) ≈ 255 MB/s, and `/latest` (248 KB) ≈ 269 MB/s, while a 2 KB list ran at 13,700 req/s. Any endpoint whose body is over a few tens of KB therefore measured the pipe, not the server.
+- **Method.**
+  - The `bench-runner` service (bench profile, `Dockerfile.bench-runner`, `cmd/benchload`) generates the load from inside the compose network.
+  - `cmd/bench` still resets the databases, restarts and checks the containers, waits for readiness, warms up and reads RSS from the host. For each warm-up and run it starts `docker compose run --rm bench-runner` against `http://discourse-bench:3000` and `http://disgo-bench:8000`, and reads that run's p95 as JSON from stdout.
+  - Each side gets the Host header its port-forwarded URL would send (`localhost:9393`, `localhost:8100`). TrustHosts, the reference's hostname and both anon-cache keys therefore see the same requests as before.
+- **Diagnostics.** The old host-side load stays as `-via-port-forward` (results marked `port_forward`) and `-disgo-native`. `BenchFresh` refuses both.
+- **Spread.** Every endpoint records the lowest and highest per-run p95 of each side next to the median (results `*_p95_min_ns`/`*_p95_max_ns`, and a spread column in the report), so run-to-run variance is visible.
+- **Commit label.** `make bench` and `make bench-quick` export `DISGO_COMMIT` from `git describe`, so the image label matches the commit the results record.
+
 **Same page on both sides (amended 2026-12-07, Task 9b).** Every benchmarked request carries the same headers to both sides. An endpoint's `user_agent:` in `bench/endpoints.yaml` sets the `User-Agent`. When it is unset, HTML endpoints (no `.json` extension) are requested as a desktop Chrome browser, and `.json` endpoints keep Go's default user agent. Go's `Go-http-client/1.1` is a crawler to the reference, so before this rule `/latest` compared the reference's 76 KB crawler view with Disgo's 134 KB browser page. Crawler-view HTML is benched as separate endpoints with a crawler `user_agent:` once Task 13 ports the crawler views.
 
 ## Consequences

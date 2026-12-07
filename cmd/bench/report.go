@@ -1,0 +1,54 @@
+package main
+
+import (
+	"fmt"
+	"strings"
+
+	"app/oracle/bench"
+)
+
+func render(c *config, res bench.Results) string {
+	var sb strings.Builder
+	title, mode := "# M1 benchmark\n\n", "in-network (the bench-runner container loads both containerized sides by service name on the compose network)"
+	switch {
+	case res.Native:
+		mode = "native (biased diagnostic)"
+	case res.PortForward:
+		mode = "via port-forward (diagnostic: the host loads both containers through Docker's port-forward, whose bandwidth caps large responses)"
+	}
+	if res.Quick {
+		title = "# M1 benchmark (QUICK: smoke run, never backs a gate)\n\n"
+	}
+	sb.WriteString(title)
+	fmt.Fprintf(&sb, "Commit `%s`, generated %s.\n\n", res.Commit, res.GeneratedAt)
+	fmt.Fprintf(&sb, "Mode: %s.\n\n", mode)
+	fmt.Fprintf(&sb, "Gate (spec §9, ADR 0006): Disgo p95 x 2 <= reference p95 (+3%% band) is the blocking floor; 10x is the target, and an endpoint below 10x must carry a profile. Median of %d runs, %d clients, %v per run, %v warm-up per side.\n", c.runs, c.concurrency, c.duration, c.warmup)
+	sb.WriteString("Reference: official configuration (Sidekiq on, default workers, oracle plugin off).\n\n")
+	sb.WriteString("| Unit | Ref p95 | Ref spread | Disgo p95 | Disgo spread | Speedup | Gate | Ref RSS | Disgo RSS | Profile | Note |\n|---|---|---|---|---|---|---|---|---|---|---|\n")
+	for _, r := range res.Endpoints {
+		fmt.Fprintf(&sb, "| `%s` | %v | %v–%v | %v | %v–%v | %.1fx | %v | %.1f MiB | %.1f MiB | %s | %s |\n", r.Unit,
+			r.RefP95, r.RefP95Min, r.RefP95Max, r.DisgoP95, r.DisgoP95Min, r.DisgoP95Max, r.Speedup, r.Gate(),
+			float64(r.RefRSSBytes)/(1<<20), float64(r.DisgoRSSBytes)/(1<<20), cell(r.Profile), cell(r.Note))
+	}
+	sb.WriteString("\nSpread: the lowest and highest per-run p95 around the median.\n")
+	sb.WriteString("\nRSS: reference = whole container (pitchfork workers + sidekiq); Disgo = ")
+	if res.Native {
+		sb.WriteString("server process.\n\n")
+	} else {
+		sb.WriteString("whole container.\n\n")
+	}
+	sb.WriteString("## Measurement caveats\n\n")
+	if res.Native {
+		sb.WriteString("- Native mode: the reference runs behind Docker's port-forward (and a VM on macOS) while Disgo runs natively on loopback. This inflates reference latency and so flatters Disgo; native results never back a gate.\n")
+	} else if res.PortForward {
+		sb.WriteString("- Both sides are measured from the host through Docker's port-forward; its bandwidth (~270 MB/s on Docker Desktop for macOS) caps large responses. Port-forward results never back a gate.\n")
+	} else {
+		sb.WriteString("- Both sides are measured from the bench-runner container on the compose network, against the same Postgres; no traffic crosses Docker's port-forward.\n")
+	}
+	sb.WriteString("- The load generator shares the machine (the Docker VM) with both sides.\n")
+	sb.WriteString("\n## How this benchmark runs\n\n")
+	sb.WriteString("The benchmark is manual: `make bench`, or the `workflow_dispatch` trigger of the CI workflow. It is not a blocking CI job, because shared CI runners make timing too noisy to gate on. `make bench-quick` is a smoke run. CI's `parity` job passes `-bench-json bench-results.json` only when that file is present; the gate run requires it.\n")
+	return sb.String()
+}
+
+func cell(s string) string { return strings.ReplaceAll(strings.ReplaceAll(s, "|", "/"), "\n", " ") }

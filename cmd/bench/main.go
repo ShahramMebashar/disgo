@@ -11,7 +11,6 @@ import (
 	"net/url"
 	"os"
 	"os/exec"
-	"path"
 	"path/filepath"
 	"strings"
 	"syscall"
@@ -40,32 +39,11 @@ type endpoint struct {
 	UserAgent string `yaml:"user_agent"`
 }
 
-// browserUA is a current desktop Chrome.
-const browserUA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
-
-// header is what every benchmarked request of e carries, on both sides.
-func (e endpoint) header() http.Header {
-	ua := e.UserAgent
-	if ua == "" && path.Ext(strings.SplitN(e.Path, "?", 2)[0]) != ".json" {
-		ua = browserUA
-	}
-	if ua == "" {
-		return nil
-	}
-	return http.Header{"User-Agent": {ua}}
-}
-
-// load runs one side's load for e; both sides go through it, so they send
-// the same headers.
-func (c *config) load(ctx context.Context, e endpoint, u string, d time.Duration) []bench.Sample {
-	return bench.Load(ctx, u, e.header(), c.concurrency, d, c.reqTimeout)
-}
-
 type config struct {
 	ref, disgo, adminPG, refContainer, disgoContainer, refDB, disgoDB, tmp, stampFile string
 	runs, concurrency                                                                 int
 	duration, warmup, reqTimeout                                                      time.Duration
-	native, quick                                                                     bool
+	native, quick, portForward                                                        bool
 }
 
 const (
@@ -83,6 +61,7 @@ func main() {
 	flag.StringVar(&c.ref, "ref", "http://localhost:9393", "reference base URL")
 	flag.StringVar(&c.disgo, "disgo", "", "Disgo base URL (default "+defaultDisgo+", the containerized Disgo; with -disgo-native "+defaultDisgoNative+"; use localhost: TrustHosts under APP_ENV=production answers 400 to 127.0.0.1)")
 	flag.BoolVar(&c.native, "disgo-native", false, "run Disgo as a native process instead of the container (biased: reference goes through Docker's port-forward, Disgo does not)")
+	flag.BoolVar(&c.portForward, "via-port-forward", false, "diagnostic: generate the load from the host through Docker's port-forward instead of the in-network bench-runner (its ~270 MB/s ceiling caps large responses; never backs a gate)")
 	flag.BoolVar(&c.quick, "quick", false, "smoke run: 3 runs, 8s duration, 5s warm-up; writes bench-quick.json, which never backs a gate")
 	flag.IntVar(&c.runs, "runs", 5, "runs per endpoint (median taken)")
 	flag.IntVar(&c.concurrency, "concurrency", 16, "concurrent clients")
@@ -155,6 +134,11 @@ func buildAndVerifyImage(c *config, commit string) error {
 	if o, err := cmd.CombinedOutput(); err != nil {
 		return fmt.Errorf("build disgo image: %v\n%s", err, o)
 	}
+	if !c.portForward {
+		if o, err := exec.Command("docker", append(composeArgs(), "build", "bench-runner")...).CombinedOutput(); err != nil {
+			return fmt.Errorf("build bench-runner image: %v\n%s", err, o)
+		}
+	}
 	o, err := exec.Command("docker", "inspect", "-f", `{{index .Config.Labels "org.opencontainers.image.revision"}}`, c.disgoContainer).Output()
 	if err != nil {
 		return fmt.Errorf("inspect %s: %w", c.disgoContainer, err)
@@ -191,7 +175,8 @@ func run(c *config, epsFile, out, report string) error {
 	}
 	defer func() { _ = os.RemoveAll(dir) }()
 	c.tmp = filepath.Join(dir, "disgo")
-	res := bench.Results{GeneratedAt: time.Now().UTC().Format(time.RFC3339), Quick: c.quick, Native: c.native}
+	res := bench.Results{GeneratedAt: time.Now().UTC().Format(time.RFC3339), Quick: c.quick, Native: c.native,
+		PortForward: c.portForward && !c.native}
 	res.Commit = benchCommit()
 	if err := prepareDisgo(c, res.Commit); err != nil {
 		return err
@@ -268,18 +253,18 @@ func measureInto(ctx context.Context, c *config, e endpoint, r *bench.EndpointRe
 	if err := waitOK(ctx, disgoURL, 5*time.Minute, exited); err != nil {
 		return err
 	}
-	c.load(ctx, e, refURL, c.warmup)
-	c.load(ctx, e, disgoURL, c.warmup)
+	_, _ = c.p95(ctx, e, sideRef, c.warmup)
+	_, _ = c.p95(ctx, e, sideDisgo, c.warmup)
 	var refs, dgs []time.Duration
 	for i := range c.runs {
-		rp, err := bench.P95(c.load(ctx, e, refURL, c.duration))
+		rp, err := c.p95(ctx, e, sideRef, c.duration)
 		if err != nil {
 			return fmt.Errorf("reference run %d: %w", i+1, err)
 		}
 		if r.RefRSSBytes, err = bench.ContainerRSS(c.refContainer); err != nil {
 			return err
 		}
-		dp, err := bench.P95(c.load(ctx, e, disgoURL, c.duration))
+		dp, err := c.p95(ctx, e, sideDisgo, c.duration)
 		if err != nil {
 			return fmt.Errorf("disgo run %d: %w", i+1, err)
 		}
@@ -289,6 +274,8 @@ func measureInto(ctx context.Context, c *config, e endpoint, r *bench.EndpointRe
 		refs, dgs = append(refs, rp), append(dgs, dp)
 	}
 	r.RefP95, r.DisgoP95 = bench.Median(refs), bench.Median(dgs)
+	r.RefP95Min, r.RefP95Max = bench.Spread(refs)
+	r.DisgoP95Min, r.DisgoP95Max = bench.Spread(dgs)
 	return saveStamp(c, stampFor(ctx, c, tpl))
 }
 
@@ -467,42 +454,3 @@ func writeJSON(path string, res bench.Results) error {
 	}
 	return os.WriteFile(path, b, 0o644)
 }
-
-func render(c *config, res bench.Results) string {
-	var sb strings.Builder
-	title, mode := "# M1 benchmark\n\n", "in-network (containerized Disgo and the reference behind the same Docker port-forward)"
-	if res.Native {
-		mode = "native (biased)"
-	}
-	if res.Quick {
-		title = "# M1 benchmark (QUICK: smoke run, never backs a gate)\n\n"
-	}
-	sb.WriteString(title)
-	fmt.Fprintf(&sb, "Commit `%s`, generated %s.\n\n", res.Commit, res.GeneratedAt)
-	fmt.Fprintf(&sb, "Mode: %s.\n\n", mode)
-	fmt.Fprintf(&sb, "Gate (spec §9, ADR 0006): Disgo p95 x 2 <= reference p95 (+3%% band) is the blocking floor; 10x is the target, and an endpoint below 10x must carry a profile. Median of %d runs, %d clients, %v per run, %v warm-up per side.\n", c.runs, c.concurrency, c.duration, c.warmup)
-	sb.WriteString("Reference: official configuration (Sidekiq on, default workers, oracle plugin off).\n\n")
-	sb.WriteString("| Unit | Ref p95 | Disgo p95 | Speedup | Gate | Ref RSS | Disgo RSS | Profile | Note |\n|---|---|---|---|---|---|---|---|---|\n")
-	for _, r := range res.Endpoints {
-		fmt.Fprintf(&sb, "| `%s` | %v | %v | %.1fx | %v | %.1f MiB | %.1f MiB | %s | %s |\n", r.Unit, r.RefP95, r.DisgoP95, r.Speedup, r.Gate(),
-			float64(r.RefRSSBytes)/(1<<20), float64(r.DisgoRSSBytes)/(1<<20), cell(r.Profile), cell(r.Note))
-	}
-	sb.WriteString("\nRSS: reference = whole container (pitchfork workers + sidekiq); Disgo = ")
-	if res.Native {
-		sb.WriteString("server process.\n\n")
-	} else {
-		sb.WriteString("whole container.\n\n")
-	}
-	sb.WriteString("## Measurement caveats\n\n")
-	if res.Native {
-		sb.WriteString("- Native mode: the reference runs behind Docker's port-forward (and a VM on macOS) while Disgo runs natively on loopback. This inflates reference latency and so flatters Disgo; native results never back a gate.\n")
-	} else {
-		sb.WriteString("- Both sides are measured from the host through Docker's port-forward, in the same compose network and against the same Postgres.\n")
-	}
-	sb.WriteString("- The load generator shares the host with both sides.\n")
-	sb.WriteString("\n## How this benchmark runs\n\n")
-	sb.WriteString("The benchmark is manual: `make bench`, or the `workflow_dispatch` trigger of the CI workflow. It is not a blocking CI job, because shared CI runners make timing too noisy to gate on. `make bench-quick` is a smoke run. CI's `parity` job passes `-bench-json bench-results.json` only when that file is present; the gate run requires it.\n")
-	return sb.String()
-}
-
-func cell(s string) string { return strings.ReplaceAll(strings.ReplaceAll(s, "|", "/"), "\n", " ") }

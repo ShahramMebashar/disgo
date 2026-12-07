@@ -174,6 +174,15 @@ func TestBenchFreshRefusesNative(t *testing.T) {
 	}
 }
 
+func TestBenchFreshRefusesPortForward(t *testing.T) {
+	d, run, res, eps := newRepo(t)
+	head := run("describe", "--always", "--dirty", "--abbrev=40")
+	write(t, res, `{"commit":"`+head+`","port_forward":true,"endpoints":[{"unit":"u1"}]}`)
+	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "port-forward") {
+		t.Fatalf("port-forward results must be refused: %v", err)
+	}
+}
+
 func TestBenchFreshProfileMustMatchYAML(t *testing.T) {
 	d, run, res, eps := newRepo(t)
 	head := run("describe", "--always", "--dirty", "--abbrev=40")

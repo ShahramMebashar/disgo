@@ -51,14 +51,20 @@ ci-e2e:
 
 # Spec §9 per-endpoint gate (2x floor, 10x target; manual: CI runners are too
 # noisy to block on). Starts the bench reference and the containerized Disgo
-# (compose profile "bench"); writes bench-results.json and
+# (compose profile "bench") and loads them from the in-network bench-runner; writes bench-results.json and
 # docs/parity/bench-M0b.md. Needs Docker.
+# DISGO_COMMIT labels the image; cmd/bench refuses an image whose label is
+# not the commit it records.
+bench: export DISGO_COMMIT = $(shell git describe --always --dirty --abbrev=40)
 bench:
 	cd oracle && docker compose --profile bench up -d --build disgo-bench discourse-bench
+	cd oracle && docker compose --profile bench build bench-runner
 	go run ./cmd/bench
 
 # Smoke run (3 runs, 8s, 5s warm-up): writes bench-quick.json and
 # bench-quick.md, which never back a gate.
+bench-quick: export DISGO_COMMIT = $(shell git describe --always --dirty --abbrev=40)
 bench-quick:
 	cd oracle && docker compose --profile bench up -d --build disgo-bench discourse-bench
+	cd oracle && docker compose --profile bench build bench-runner
 	go run ./cmd/bench -quick

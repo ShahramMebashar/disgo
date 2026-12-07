@@ -24,6 +24,12 @@ type EndpointResult struct {
 	// Profile (from bench/endpoints.yaml) records the DB-time share and the
 	// dominant cost; required for endpoints below TargetSpeedup.
 	Profile string `json:"profile,omitempty"`
+	// The lowest and highest per-run p95 of each side: the run-to-run spread
+	// around the medians above.
+	RefP95Min   time.Duration `json:"ref_p95_min_ns,omitempty"`
+	RefP95Max   time.Duration `json:"ref_p95_max_ns,omitempty"`
+	DisgoP95Min time.Duration `json:"disgo_p95_min_ns,omitempty"`
+	DisgoP95Max time.Duration `json:"disgo_p95_max_ns,omitempty"`
 	// RSS in bytes at the end of the endpoint's runs (0 when the endpoint failed).
 	RefRSSBytes   uint64 `json:"ref_rss_bytes"`
 	DisgoRSSBytes uint64 `json:"disgo_rss_bytes"`
@@ -58,10 +64,13 @@ func Speedup(ref, disgo time.Duration) float64 {
 
 // Results is the bench results file.
 type Results struct {
-	Commit        string           `json:"commit"`
-	GeneratedAt   string           `json:"generated_at"`
-	Quick         bool             `json:"quick,omitempty"`  // quick mode: never gate evidence
-	Native        bool             `json:"native,omitempty"` // Disgo ran natively (biased)
+	Commit      string `json:"commit"`
+	GeneratedAt string `json:"generated_at"`
+	Quick       bool   `json:"quick,omitempty"`  // quick mode: never gate evidence
+	Native      bool   `json:"native,omitempty"` // Disgo ran natively (biased)
+	// PortForward: the load came from the host through Docker's port-forward
+	// (diagnostic; its bandwidth ceiling caps large responses).
+	PortForward   bool             `json:"port_forward,omitempty"`
 	Endpoints     []EndpointResult `json:"endpoints"`
 	RefRSSBytes   uint64           `json:"ref_rss_bytes"`   // last endpoint with a measurement
 	DisgoRSSBytes uint64           `json:"disgo_rss_bytes"` // last endpoint with a measurement
@@ -100,6 +109,32 @@ func P95(samples []Sample) (time.Duration, error) {
 	slices.Sort(lat)
 	rank := int(math.Ceil(0.95 * float64(len(lat))))
 	return lat[rank-1], nil
+}
+
+// Spread is the lowest and highest of xs; zeros for no input.
+func Spread(xs []time.Duration) (lo, hi time.Duration) {
+	if len(xs) == 0 {
+		return 0, 0
+	}
+	return slices.Min(xs), slices.Max(xs)
+}
+
+// RunResult is one load run as the in-network runner (cmd/benchload)
+// reports it: the p95, or why the run has none.
+type RunResult struct {
+	P95     time.Duration `json:"p95_ns"`
+	Samples int           `json:"samples"`
+	Error   string        `json:"error,omitempty"`
+}
+
+// Summarize is a run's RunResult.
+func Summarize(samples []Sample) RunResult {
+	p, err := P95(samples)
+	r := RunResult{P95: p, Samples: len(samples)}
+	if err != nil {
+		r.Error = err.Error()
+	}
+	return r
 }
 
 // Median returns the median (mean of the two middle values for even counts); 0 for no input.

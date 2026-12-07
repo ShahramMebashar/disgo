@@ -119,5 +119,15 @@ services:
       redis:
         condition: service_healthy
 
+  # In-network load generator (cmd/benchload): cmd/bench runs it once per
+  # load run with `docker compose run`, against discourse-bench:3000 and
+  # disgo-bench:8000 by service name, so no traffic crosses the port-forward.
+  bench-runner:
+    profiles: ["bench"]
+    build:
+      context: ..
+      dockerfile: Dockerfile.bench-runner
+    image: disgo-bench-runner:latest
+
 volumes:
   pgdata:
