@@ -1,4 +1,4 @@
-# The top list for a crawler: the crawler title (Top topics - site).
+# The top list for a crawler: top_<period> sets no crawler title (only the filters loop does), so the page keeps the site title.
 id: crawl-top
 units: ["route:GET /top", "action:list#top"]
 fixture: vol_small
