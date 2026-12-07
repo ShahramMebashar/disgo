@@ -1,0 +1,14 @@
+# Desktop Chrome is a browser: the application layout with the preload and
+# no X-Discourse-Crawler-View header.
+id: crawl-chrome-ua-not-crawler
+units: ["route:GET /latest", "action:list#latest"]
+fixture: anon
+request:
+  path: /latest
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-XSS-Protection, X-Content-Type-Options, X-Permitted-Cross-Domain-Policies, Referrer-Policy, X-Discourse-Route, X-Discourse-Crawler-View, Content-Type, Vary, Cross-Origin-Opener-Policy, Cache-Control, Content-Security-Policy, X-Discourse-TrackView, Link]
+  body: html+preload

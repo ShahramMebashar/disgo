@@ -1,0 +1,13 @@
+# A topic page for a crawler: the first 20 posts, Last-Modified from the loaded posts, prev/next links.
+id: crawl-topic
+units: ["route:GET /t/:slug/:topic_id", "action:topics#show"]
+fixture: vol_small
+request:
+  path: "/t/topic-elit-incididunt-labore-sit-magna-2/8"
+  headers:
+    User-Agent: "Googlebot/2.1 (+http://www.google.com/bot.html)"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-XSS-Protection, X-Content-Type-Options, X-Permitted-Cross-Domain-Policies, Referrer-Policy, X-Discourse-Route, X-Discourse-Crawler-View, Content-Type, Vary, Cross-Origin-Opener-Policy, Cache-Control, Content-Security-Policy, X-Discourse-TrackView, Link, Last-Modified]
+  body: html

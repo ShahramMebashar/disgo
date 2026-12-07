@@ -1,0 +1,13 @@
+# The top list for a crawler: the crawler title (Top topics - site).
+id: crawl-top
+units: ["route:GET /top", "action:list#top"]
+fixture: vol_small
+request:
+  path: "/top"
+  headers:
+    User-Agent: "Googlebot/2.1 (+http://www.google.com/bot.html)"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-XSS-Protection, X-Content-Type-Options, X-Permitted-Cross-Domain-Policies, Referrer-Policy, X-Discourse-Route, X-Discourse-Crawler-View, Content-Type, Vary, Cross-Origin-Opener-Policy, Cache-Control, Content-Security-Policy, X-Discourse-TrackView, Link]
+  body: html

@@ -1,0 +1,13 @@
+# The print view: ?print=true is the crawler layout (one 1000-post chunk) with the print-page script after the body.
+id: crawl-topic-print
+units: ["route:GET /t/:slug/:topic_id", "action:topics#show"]
+fixture: anon
+request:
+  path: "/t/topic-with-every-kind-of-reply-edge-case/15?print=true"
+  headers:
+    User-Agent: "Googlebot/2.1 (+http://www.google.com/bot.html)"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-XSS-Protection, X-Content-Type-Options, X-Permitted-Cross-Domain-Policies, Referrer-Policy, X-Discourse-Route, X-Discourse-Crawler-View, Content-Type, Vary, Cross-Origin-Opener-Policy, Cache-Control, Content-Security-Policy, X-Discourse-TrackView, Link, Last-Modified]
+  body: html

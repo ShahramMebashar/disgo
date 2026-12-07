@@ -1,0 +1,13 @@
+# A topic in a staff-only category is not found for a crawler either: the no_ember 404, still flagged as a crawler view.
+id: crawl-restricted-topic-404
+units: ["route:GET /t/:slug/:topic_id", "action:topics#show"]
+fixture: anon
+request:
+  path: "/t/staff-only-discussion-about-moderation/22"
+  headers:
+    User-Agent: "Googlebot/2.1 (+http://www.google.com/bot.html)"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-XSS-Protection, X-Content-Type-Options, X-Permitted-Cross-Domain-Policies, Referrer-Policy, X-Discourse-Route, X-Discourse-Crawler-View, Content-Type, Vary, Cross-Origin-Opener-Policy, Cache-Control, Content-Security-Policy, X-Discourse-TrackView, Link]
+  body: html

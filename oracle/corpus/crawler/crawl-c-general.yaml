@@ -1,0 +1,13 @@
+# A category page for a crawler: the category heading and its visible subcategories.
+id: crawl-c-general
+units: ["route:GET /c/*category_slug_path_with_id", "action:list#category_default"]
+fixture: vol_small
+request:
+  path: "/c/general/4"
+  headers:
+    User-Agent: "Googlebot/2.1 (+http://www.google.com/bot.html)"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-XSS-Protection, X-Content-Type-Options, X-Permitted-Cross-Domain-Policies, Referrer-Policy, X-Discourse-Route, X-Discourse-Crawler-View, Content-Type, Vary, Cross-Origin-Opener-Policy, Cache-Control, Content-Security-Policy, X-Discourse-TrackView, Link]
+  body: html

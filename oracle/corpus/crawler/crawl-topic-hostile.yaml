@@ -1,0 +1,13 @@
+# The <script>-titled topic for a crawler: escaped in the title, headings, breadcrumbs and meta tags.
+id: crawl-topic-hostile
+units: ["route:GET /t/:slug/:topic_id", "action:topics#show"]
+fixture: anon
+request:
+  path: "/t/script-alert-title-script-escaping-in-titles/17"
+  headers:
+    User-Agent: "Googlebot/2.1 (+http://www.google.com/bot.html)"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-XSS-Protection, X-Content-Type-Options, X-Permitted-Cross-Domain-Policies, Referrer-Policy, X-Discourse-Route, X-Discourse-Crawler-View, Content-Type, Vary, Cross-Origin-Opener-Policy, Cache-Control, Content-Security-Policy, X-Discourse-TrackView, Link, Last-Modified]
+  body: html
