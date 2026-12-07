@@ -153,3 +153,25 @@ func TestLoadCorpusParsesWarmPaths(t *testing.T) {
 		t.Fatal("want error for a warm path without a leading slash")
 	}
 }
+
+func TestSendCaseSendsBeforeRequestsFirst(t *testing.T) {
+	var got []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got = append(got, r.Method+" "+r.URL.RequestURI())
+		_, _ = w.Write([]byte(r.URL.Path))
+	}))
+	defer srv.Close()
+	dir := t.TempDir()
+	write(t, filepath.Join(dir, "a.yaml"), "id: a\nunits: [u]\nbefore: [{path: /x}, {path: '/y?q=1'}]\nrequest: {path: /z}\ncompare: {status: true}\n")
+	cases, err := LoadCorpus(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp, err := sendCase(context.Background(), srv.Client(), srv.URL, cases[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Join(got, ",") != "GET /x,GET /y?q=1,GET /z" || string(resp.body) != "/z" {
+		t.Fatalf("requests %q, body %q", got, resp.body)
+	}
+}

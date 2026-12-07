@@ -106,6 +106,17 @@ func send(ctx context.Context, client *http.Client, base string, r Request) (*re
 	return &response{resp.StatusCode, resp.Header, b}, nil
 }
 
+// sendCase sends the case's before requests, then its request, whose
+// response it returns.
+func sendCase(ctx context.Context, client *http.Client, base string, c Case) (*response, error) {
+	for i, b := range c.Before {
+		if _, err := send(ctx, client, base, b); err != nil {
+			return nil, fmt.Errorf("before request %d: %w", i+1, err)
+		}
+	}
+	return send(ctx, client, base, c.Request)
+}
+
 type side struct {
 	name   string
 	db     string
@@ -213,7 +224,7 @@ func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Clie
 		}
 	}
 	for _, s := range sides {
-		resp, err := send(ctx, client, s.url, c.Request)
+		resp, err := sendCase(ctx, client, s.url, c)
 		if err != nil {
 			return nil, fmt.Errorf("%s request: %w", s.name, err)
 		}

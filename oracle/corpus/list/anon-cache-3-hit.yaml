@@ -1,0 +1,14 @@
+# From the third request on the list comes from Redis with its stored
+# headers: X-Discourse-Cached: true.
+id: anon-cache-3-hit
+units: ["spec:spec/lib/middleware/anonymous_cache_spec.rb", "route:GET /latest.:format", "action:list#latest"]
+fixture: anon
+before:
+  - path: "/latest.json"
+  - path: "/latest.json"
+request:
+  path: "/latest.json"
+compare:
+  status: true
+  headers: [X-Discourse-Cached, Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

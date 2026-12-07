@@ -1,0 +1,11 @@
+# Middleware::AnonymousCache: the first anonymous request for a list is a
+# counted miss (anon_cache_store_threshold 2), X-Discourse-Cached: skip.
+id: anon-cache-1-skip
+units: ["spec:spec/lib/middleware/anonymous_cache_spec.rb", "route:GET /latest.:format", "action:list#latest"]
+fixture: anon
+request:
+  path: "/latest.json"
+compare:
+  status: true
+  headers: [X-Discourse-Cached, Content-Type, Cache-Control, X-Discourse-Route]
+  body: json

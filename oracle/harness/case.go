@@ -41,8 +41,11 @@ type Case struct {
 	// and before the request: the reference compiles stylesheets only while
 	// rendering a page, so a fresh container 404s them until then.
 	WarmRef []string `yaml:"warm_ref"`
-	Request Request  `yaml:"request"`
-	Compare Compare  `yaml:"compare"`
+	// Before are requests replayed against each side, in order, before the
+	// compared request (a repeat of it, to reach a cache, or a rate limit).
+	Before  []Request `yaml:"before"`
+	Request Request   `yaml:"request"`
+	Compare Compare   `yaml:"compare"`
 }
 
 // LoadCorpus reads every *.yaml/*.yml under dir (one case per file).
@@ -104,6 +107,11 @@ func loadCase(f string) (Case, error) {
 	}
 	if c.Request.Method == "" {
 		c.Request.Method = "GET"
+	}
+	for i := range c.Before {
+		if c.Before[i].Method == "" {
+			c.Before[i].Method = "GET"
+		}
 	}
 	return c, nil
 }

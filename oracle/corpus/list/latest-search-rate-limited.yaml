@@ -1,0 +1,17 @@
+# rate_limit_search!: an anonymous visitor's third keyword search within the
+# per-IP minute window is refused with the rate_limit JSON error and
+# Retry-After. The body's wait depends on the second the window started,
+# so it is compared by the feature test, not here.
+id: latest-search-rate-limited
+units: ["spec:spec/lib/rate_limiter_spec.rb", "route:GET /latest.:format", "action:list#latest"]
+fixture: anon
+settings: {rate_limit_search_anon_user_per_minute: 2, rate_limit_search_anon_user_per_second: 100}
+before:
+  - path: "/latest.json?search=pinned"
+  - path: "/latest.json?search=welcome"
+request:
+  path: "/latest.json?search=topic"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: none

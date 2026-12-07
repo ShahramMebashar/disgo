@@ -1,0 +1,12 @@
+# The second anonymous request for the same list is stored: X-Discourse-Cached: store.
+id: anon-cache-2-store
+units: ["spec:spec/lib/middleware/anonymous_cache_spec.rb", "route:GET /latest.:format", "action:list#latest"]
+fixture: anon
+before:
+  - path: "/latest.json"
+request:
+  path: "/latest.json"
+compare:
+  status: true
+  headers: [X-Discourse-Cached, Content-Type, Cache-Control, X-Discourse-Route]
+  body: json

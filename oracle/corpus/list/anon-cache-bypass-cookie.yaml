@@ -1,0 +1,17 @@
+# Helper#no_cache_bypass: a _bypass_cache cookie keeps the request out of
+# the cache, however often it repeats (no X-Discourse-Cached at all).
+id: anon-cache-bypass-cookie
+units: ["spec:spec/lib/middleware/anonymous_cache_spec.rb", "route:GET /latest.:format", "action:list#latest"]
+fixture: anon
+before:
+  - path: "/latest.json"
+    headers: {Cookie: "_bypass_cache=1"}
+  - path: "/latest.json"
+    headers: {Cookie: "_bypass_cache=1"}
+request:
+  path: "/latest.json"
+  headers: {Cookie: "_bypass_cache=1"}
+compare:
+  status: true
+  headers: [X-Discourse-Cached, Content-Type]
+  body: json

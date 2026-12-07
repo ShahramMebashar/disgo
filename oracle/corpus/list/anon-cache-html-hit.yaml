@@ -1,0 +1,23 @@
+# A cached HTML page: served from Redis on the third request, with a fresh
+# CSP nonce in the policy and the page (the placeholder never leaks).
+id: anon-cache-html-hit
+units: ["spec:spec/lib/middleware/anonymous_cache_spec.rb", "route:GET /latest", "action:list#latest"]
+fixture: anon
+before:
+  - path: /latest
+    headers:
+      User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+      Accept: text/html
+  - path: /latest
+    headers:
+      User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+      Accept: text/html
+request:
+  path: /latest
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Discourse-Cached, X-Discourse-Route, Content-Type, Vary, Cache-Control, Content-Security-Policy, X-Discourse-TrackView]
+  body: html+preload
