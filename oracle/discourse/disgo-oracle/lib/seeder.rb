@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# Loaded by plugin.rb; see reset_caches.rb for why it is required here.
+require_relative "reset_caches"
+
 module ::DisgoOracle
   # Creates a fixture document's records through Discourse model and service
   # APIs, so callbacks, validations and side effects match a real site.
