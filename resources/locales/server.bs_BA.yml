@@ -22,13 +22,49 @@ bs_BA:
             - Oktobar
             - Novembar
             - Decembar
+    excerpt_image: slika
+    flagging:
+        user_must_edit: <p>This post was flagged by the community and is temporarily hidden.</p>
     frequent_poster: Čest Autor
     guidelines_topic:
         guidelines_title: Smjernice
     home_title: Naslovnica
+    inline_oneboxer:
+        topic_page_title_post_number_by_user: '#%{post_number} od %{username}'
     js:
         about:
             simple_title: O nama
+        action_codes:
+            archived:
+                disabled: Dearhiviran %{when}
+                enabled: Arhiviran %{when}
+            autobumped: Automski drmnuli u %{when}
+            autoclosed:
+                disabled: Otvoren %{when}
+                enabled: Zatvoren %{when}
+            banner:
+                disabled: Maknuo banner %{when}. Banner se više neće prikazivati na vrhu svake stranice.
+                enabled: Pretvoreno u banner %{when}. Banner će biti prikazan na vrhu svake stranice dok ga korisnik ne isključi.
+            closed:
+                disabled: Otvoren %{when}
+                enabled: Zatvoren %{when}
+            invited_group: Pozvan %{who} %{when}
+            invited_user: Pozvan %{who} %{when}
+            pinned:
+                disabled: Otkačen %{when}
+                enabled: Zakačen %{when}
+            pinned_globally:
+                disabled: Otkačen %{when}
+                enabled: Zakačen globalno %{when}
+            private_topic: Je učinio ovu temu privatnom porukom %{when}
+            public_topic: Je učinio ovu temu javnom %{when}
+            removed_group: Ukloljen %{who} %{when}
+            removed_user: Ukloljen %{who} %{when}
+            split_topic: Razdvoji ovu temu %{when}
+            user_left: '%{who} je izašao iz ovog razgovora u %{when}'
+            visible:
+                disabled: Sklonjen %{when}
+                enabled: Izlistan %{when}
         activity: Aktivnost
         categories:
             category: Kategorija
@@ -124,6 +160,7 @@ bs_BA:
                 inbox: Inbox
             profile: Profil
         views: Pregledi
+    likes: Sviđanja
     log_in: Uloguj se
     most_recent_poster: Posljednji Autor
     next_page: next page →
@@ -181,8 +218,13 @@ bs_BA:
             few: Par sati
             one: '%{count} sat'
             other: '%{count} sati'
+    reading_time_minutes:
+        few: "%{count} min \U0001F551"
+        one: "%{count} min \U0001F551"
+        other: "%{count} minuta \U0001F551"
     rss_description:
         latest: Latest topics
+    rss_posts_in_topic: RSS feed of '%{topic}'
     rss_topics_in_category: RSS feed of topics in the '%{category}' category
     sign_up: Registruj se
     time:

@@ -28,14 +28,54 @@ ro:
             - octombrie
             - noiembrie
             - decembrie
+    excerpt_image: imagine
+    flagging:
+        user_must_edit: <p>Această postare a fost marcată de către comunitate cu marcaj de avertizare și a fost ascunsă temporar.</p>
     frequent_poster: Autor prodigios
     guidelines_topic:
         guidelines_title: Reguli generale
     home_title: Acasă
+    inline_oneboxer:
+        topic_page_title_post_number_by_user: '#%{post_number} de %{username}'
     invalid_access: Nu ai permisiunea să vezi această resursă.
     js:
         about:
             simple_title: Despre
+        action_codes:
+            archived:
+                disabled: Dezarhivat %{when}
+                enabled: Arhivat %{when}
+            autobumped: Impuls automat %{when}
+            autoclosed:
+                disabled: Deschis %{when}
+                enabled: Închis %{when}
+            banner:
+                disabled: A eliminat acest banner %{when}. Nu va mai apărea la începutul fiecărei pagini.
+                enabled: A făcut din acesta un banner %{when}. Va apărea la începutul fiecărei pagini până când va fi respins de utilizator.
+            category_changed: Categorie actualizată %{when}
+            closed:
+                disabled: Deschis %{when}
+                enabled: Închis %{when}
+            forwarded: A redirecționat e-mailul de mai sus
+            invited_group: A invitat pe %{who} %{when}
+            invited_user: A invitat pe %{who} %{when}
+            open_topic: A convertit aceasta într-un subiect %{when}
+            pinned:
+                disabled: Nefixat %{when}
+                enabled: Fixat %{when}
+            pinned_globally:
+                disabled: Nefixat %{when}
+                enabled: Fixat la nivel global %{when}
+            private_topic: A transformat acest subiect într-un mesaj personal %{when}
+            public_topic: A făcut acest subiect public %{when}
+            removed_group: A eliminat pe %{who} %{when}
+            removed_user: A eliminat pe %{who} %{when}
+            split_topic: A împărțit acest subiect %{when}
+            tags_changed: Etichete actualizate %{when}
+            user_left: '%{who} s-a eliminat de la acest mesaj %{when}'
+            visible:
+                disabled: Nelistat %{when}
+                enabled: Listat %{when}
         activity: Activitate
         browser_update: Din păcate, <a href="https://discourse.org/about#browser">navigatorul tău nu este acceptat</a>. Te rugăm să <a href="https://browsehappy.com">treci la un navigator compatibil</a> pentru a vizualiza conținutul bogat, a te conecta și a răspunde.
         categories:
@@ -138,6 +178,11 @@ ro:
                 inbox: Primite
             profile: Profil
         views: Vizualizări
+    likes: Aprecieri
+    likes_count:
+        few: '%{count} ❤'
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Autentificare
     most_recent_poster: Cel mai recent autor
     next_page: pagina următoare →
@@ -219,6 +264,11 @@ ro:
             few: '%{count} secunde'
             one: o secundă
             other: '%{count} de secunde'
+    reading_time: Durata citirii
+    reading_time_minutes:
+        few: "%{count} minute \U0001F551"
+        one: "%{count} minut \U0001F551"
+        other: "%{count} de minute \U0001F551"
     rss_description:
         group_mentions: Ultimele menționări de la %{group_name}
         group_posts: Ultimele postări de la %{group_name}
@@ -228,7 +278,9 @@ ro:
         top: Subiecte fierbinți
         user_posts: Ultimele postări ale lui @%{username}
         user_topics: Ultimele subiecte ale lui @%{username}
+    rss_posts_in_topic: RSS din '%{topic}'
     rss_topics_in_category: RSS de subiecte din categoria '%{category}'
+    show_post_in_topic: arată articolul în subiect
     sign_up: Înregistrare
     time:
         formats:

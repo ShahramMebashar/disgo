@@ -32,15 +32,60 @@ zh_CN:
             - 10 月
             - 11 月
             - 12 月
+    excerpt_image: 图片
+    flagging:
+        user_must_edit: <p>此帖子已被社区举报，现已被临时隐藏。</p>
+        you_must_edit: <p>您的帖子已被社区举报。请<a href="%{path}">查看您的消息</a>。</p>
     frequent_poster: 频繁发帖人
     guidelines_topic:
         guidelines_title: 准则
     home_title: 首页
+    inline_oneboxer:
+        concurrency_not_allowed: 不允许将 URL 转换为行内 Onebox 的并发请求。每次请只发送一个请求。
+        too_many_urls: 单次请求中无法将超过 10 个 URL 转换为行内 Onebox。
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number}，来自 %{username}'
     invalid_access: 您没有权限查看请求的资源。
     invalid_params: 您为请求提供了无效参数：%{message}
     js:
         about:
             simple_title: 关于
+        action_codes:
+            archived:
+                disabled: '%{when}取消归档'
+                enabled: '%{when}归档'
+            autobumped: '%{when}自动顶帖'
+            autoclosed:
+                disabled: '%{when}打开'
+                enabled: '%{when}关闭'
+            banner:
+                disabled: '%{when}移除了此横幅。它将不再显示在每个页面的顶部。'
+                enabled: '%{when}将此设置为横幅。在用户忽略前，它将显示在每个页面的顶部。'
+            category_changed: 类别 %{when}更新
+            closed:
+                disabled: '%{when}打开'
+                enabled: '%{when}关闭'
+            forwarded: 转发了上述电子邮件
+            invited_group: '%{when}邀请了 %{who}'
+            invited_user: '%{when}邀请了 %{who}'
+            open_topic: '%{when}将此转换为话题'
+            pinned:
+                disabled: '%{when}取消置顶'
+                enabled: '%{when}置顶'
+            pinned_globally:
+                disabled: '%{when}取消置顶'
+                enabled: '%{when}全站置顶'
+            private_topic: '%{when}将此话题转换为个人消息'
+            public_topic: '%{when}将此话题设为公开'
+            removed_group: '%{when}移除了 %{who}'
+            removed_user: '%{when}移除了 %{who}'
+            split_topic: '%{when}拆分了此话题'
+            tags_changed: 标签 %{when}更新
+            topic_created: '%{when}创建了此话题'
+            user_left: '%{who} 在 %{when}将自己从此消息中移除'
+            visible:
+                disabled: '%{when}取消公开'
+                enabled: '%{when}公开'
         activity: 活动
         browser_update: 很抱歉，<a href="https://discourse.org/about#browser">您的浏览器不受支持</a>。请<a href="https://browsehappy.com">切换到支持的浏览器</a>以查看富内容、登录并回复。
         categories:
@@ -150,6 +195,9 @@ zh_CN:
                 inbox: 收件箱
             profile: 个人资料
         views: 浏览量
+    likes: 赞
+    likes_count:
+        other: '%{count} ❤'
     log_in: 登录
     most_recent_poster: 最新发帖人
     next_page: 下一页 →
@@ -170,6 +218,9 @@ zh_CN:
         subtitle: 我们找遍了所有地方，但没有找到您要找的页面。
         title: 糟糕！该页面不存在或者是一个不公开页面。
     page_num: 第 %{num} 页
+    post:
+        has_likes:
+            other: '%{count} 个赞'
     post_action_types:
         bookmark:
             description: 将此帖子添加为书签
@@ -254,6 +305,9 @@ zh_CN:
         short_time: 几秒
         slow_down: 您执行此操作的次数过多，请稍后再试。
         too_many_requests: 您执行此操作的次数过多。请等待 %{time_left}后再试。
+    reading_time: 阅读时间
+    reading_time_minutes:
+        other: "%{count} 分钟 \U0001F551"
     recent_poster: 最近的发帖人
     rss_description:
         badge: '%{site_title}上的%{display_name}徽章'
@@ -273,7 +327,9 @@ zh_CN:
         top_yearly: 年度热门话题
         user_posts: '%{username} 的最新帖子'
         user_topics: '%{username} 的最新话题'
+    rss_posts_in_topic: '''%{topic}'' 的 RSS Feed'
     rss_topics_in_category: '''%{category}'' 类别中话题的 RSS Feed'
+    show_post_in_topic: 在话题中显示帖子
     sign_up: 注册
     time:
         formats:

@@ -24,15 +24,53 @@ gl:
             - Outubro
             - Novembro
             - Decembro
+    excerpt_image: imaxe
+    flagging:
+        user_must_edit: <p>Esta publicación foi denunciada pola comunidade e permanecerá oculta temporalmente.</p>
+        you_must_edit: <p>A súa publicación foi denunciada pola comunidade. Por favor, <a href="%{path}">revise as súas mensaxes</a>.</p>
     frequent_poster: Publicador frecuente
     guidelines_topic:
         guidelines_title: Directrices
     home_title: Inicio
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} de %{username}'
     invalid_access: Non ten permiso para ver o recurso solicitado.
     invalid_params: 'Proporcionou parámetros non válidos para a solicitude: %{message}'
     js:
         about:
             simple_title: Verbo de
+        action_codes:
+            archived:
+                disabled: Desarquivado o %{when}
+                enabled: Arquivado o %{when}
+            autobumped: Promovido automaticamente %{when}
+            autoclosed:
+                disabled: Aberto o %{when}
+                enabled: Pechado o %{when}
+            banner:
+                disabled: Eliminou este báner %{when}. Xa non aparecerá máis na banda superior de todas as páxinas.
+                enabled: Faga disto un báner %{when}. Aparecerá na banda superior de todas as páxinas ata que sexa desbotado polo usuario.
+            closed:
+                disabled: Aberto o %{when}
+                enabled: Pechado o %{when}
+            invited_group: Convidou ao %{who} o %{when}
+            invited_user: Convidou ao %{who} o %{when}
+            pinned:
+                disabled: Desprendido o %{when}
+                enabled: Fixado o %{when}
+            pinned_globally:
+                disabled: Desprendido o %{when}
+                enabled: Fixado globalmente o %{when}
+            private_topic: Faga deste tema unha mensaxe privada o %{when}
+            public_topic: Faga este tema público o %{when}
+            removed_group: Retirou ao %{who} o %{when}
+            removed_user: Retirou ao %{who} o %{when}
+            split_topic: Divida tema %{when}
+            user_left: '%{who} retiráronse por si mesmos desta mensaxe %{when}'
+            visible:
+                disabled: Retirado da lista o %{when}
+                enabled: Listado o %{when}
         activity: Actividade
         categories:
             category: Categoría
@@ -124,6 +162,10 @@ gl:
                 inbox: Caixa de entrada
             profile: Perfil
         views: Vistas
+    likes: Gústame
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Acceder
     most_recent_poster: Publicador máis recente
     next_page: páxina seguinte →
@@ -138,6 +180,10 @@ gl:
         see_more: Máis
         title: Oopa! Esta páxina non existe ou é privada.
     page_num: Páxina %{num}
+    post:
+        has_likes:
+            one: '%{count} gústame'
+            other: '%{count} gústame'
     post_action_types:
         bookmark:
             description: Engadir esta publicación aos marcadores
@@ -209,6 +255,7 @@ gl:
         short_time: uns poucos segundos
         slow_down: Executou esta acción demasiadas veces, ténteo máis tarde.
         too_many_requests: Executou esta acción demasiadas veces. Agarde %{time_left} antes de volvelo tentar.
+    reading_time: Tempo de lectura
     rss_description:
         badge: '%{display_name} insignia en %{site_title}'
         group_mentions: Últimas mencións de %{group_name}
@@ -226,6 +273,7 @@ gl:
         top_yearly: Temas destacados do ano
         user_posts: Últimas publicacións de @%{username}
         user_topics: Últimos temas de @%{username}
+    rss_posts_in_topic: Fonte RSS de '%{topic}'
     rss_topics_in_category: Fonte RSS dos temas na categoría '%{category}'
     sign_up: Crear conta
     time:

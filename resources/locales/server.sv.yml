@@ -32,15 +32,60 @@ sv:
             - Oktober
             - November
             - December
+    excerpt_image: bild
+    flagging:
+        user_must_edit: <p>Detta inlägg blev flaggat av andra medlemmar i forumet och är dolt för tillfället.</p>
+        you_must_edit: <p>Ditt inlägg blev flaggat av andra medlemmar i forumet. <a href="%{path}">Se över dina meddelanden</a>.</p>
     frequent_poster: Flitig skribent
     guidelines_topic:
         guidelines_title: Riktlinjer
     home_title: Hem
+    inline_oneboxer:
+        concurrency_not_allowed: Det går inte att skapa flera länkförhandsvisningar samtidigt. Skicka en begäran åt gången.
+        too_many_urls: Det går inte att omvandla fler än 10 webbadresser till länkförhandsvisningar i samma begäran.
+        topic_page_title_post_number: Nr %{post_number}
+        topic_page_title_post_number_by_user: Nr %{post_number} av %{username}
     invalid_access: Du har inte behörighet att visa den efterfrågade resursen.
     invalid_params: 'Du levererade ogiltiga parametrar till begäran: %{message}'
     js:
         about:
             simple_title: Om
+        action_codes:
+            archived:
+                disabled: Avarkiverades %{when}
+                enabled: Arkiverades %{when}
+            autobumped: Automatiskt positionerad %{when}
+            autoclosed:
+                disabled: Öppnades %{when}
+                enabled: Stängdes %{when}
+            banner:
+                disabled: Tog bort denna banderoll %{when}. Den kommer inte längre att visas högst upp på varje sida.
+                enabled: Gjorde detta till en banderoll %{when}. Den kommer att visas högst upp på varje sida tills den blir avfärdad av användaren.
+            category_changed: Kategori uppdaterad %{when}
+            closed:
+                disabled: Öppnades %{when}
+                enabled: Stängdes %{when}
+            forwarded: Vidarebefordrade ovanstående e-post
+            invited_group: Bjöd in %{who} %{when}
+            invited_user: Bjöd in %{who} %{when}
+            open_topic: Konverterade detta till ett ämne %{when}
+            pinned:
+                disabled: Togs ner %{when}
+                enabled: Fästes %{when}
+            pinned_globally:
+                disabled: Togs ner %{when}
+                enabled: Globalt fäst %{when}
+            private_topic: Gjorde det här ämnet till ett personligt meddelande %{when}
+            public_topic: Gjorde det här ämnet offentligt %{when}
+            removed_group: Tog bort %{who} %{when}
+            removed_user: Tog bort %{who} %{when}
+            split_topic: Dela det här ämnet %{when}
+            tags_changed: Taggar uppdaterade %{when}
+            topic_created: Skapade det här ämnet %{when}
+            user_left: '%{who} tog bort sig själva från detta meddelande %{when}'
+            visible:
+                disabled: Avlistades %{when}
+                enabled: Listades %{when}
         activity: Aktivitet
         browser_update: Tyvärr stöds inte <a href="https://discourse.org/about#browser">din webbläsare</a>. Byt till en <a href="https://browsehappy.com">webbläsare som stöds</a> om du vill visa rikt innehåll, logga in och svara.
         categories:
@@ -156,6 +201,10 @@ sv:
                 inbox: Inkorg
             profile: Profil
         views: Visningar
+    likes: Gillningar
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Logga in
     most_recent_poster: Senaste skribent
     next_page: nästa sida →
@@ -176,6 +225,10 @@ sv:
         subtitle: Vi har letat överallt, men hittar inte sidan du söker.
         title: Hoppsan! Den sidan finns inte eller så är den privat.
     page_num: Sida %{num}
+    post:
+        has_likes:
+            one: '%{count} gillning'
+            other: '%{count} gillningar'
     post_action_types:
         bookmark:
             description: Bokmärk detta inlägg
@@ -263,6 +316,10 @@ sv:
         short_time: ett par sekunder
         slow_down: Du har utfört den här åtgärden för många gånger, försök igen senare.
         too_many_requests: Du har utfört den här åtgärden för många gånger. Vänta %{time_left} innan du försöker igen.
+    reading_time: Lästid
+    reading_time_minutes:
+        one: "%{count} min \U0001F551"
+        other: "%{count} min \U0001F551"
     recent_poster: En av de senaste deltagarna
     rss_description:
         badge: '%{display_name}-utmärkelse på %{site_title}'
@@ -282,9 +339,11 @@ sv:
         top_yearly: Toppämnen per år
         user_posts: Senaste inläggen av @%{username}
         user_topics: Senaste ämnena av @%{username}
+    rss_posts_in_topic: RSS-flöde för '%{topic}'
     rss_topics_in_category: RSS-flöde för ämnen i kategorin '%{category}'
     search:
         keyword_search_timeout: Sökningen tog för lång tid. Försök med mer specifika sökord.
+    show_post_in_topic: visa inlägg i ämnet
     sign_up: Registrera dig
     time:
         formats:

@@ -31,15 +31,59 @@ nl:
             - oktober
             - november
             - december
+    excerpt_image: afbeelding
+    flagging:
+        user_must_edit: <p>Je bericht is gemarkeerd door de community en is tijdelijk verborgen.</p>
+        you_must_edit: <p>Je bericht is gemarkeerd door de community. <a href="%{path}">Bekijk je berichten</a>.</p>
     frequent_poster: Frequente schrijver
     guidelines_topic:
         guidelines_title: Richtlijnen
     home_title: Start
+    inline_oneboxer:
+        concurrency_not_allowed: Gelijktijdige verzoeken om URL's te converteren naar inline oneboxes zijn niet toegestaan. Stuur één verzoek per keer.
+        too_many_urls: Kan maximaal 10 URL's converteren naar inline oneboxes in één verzoek.
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '%{post_number} van %{username}'
     invalid_access: Je mag de opgevraagde bron niet bekijken.
     invalid_params: 'Je hebt ongeldige parameters opgegeven voor het verzoek: %{message}'
     js:
         about:
             simple_title: Over
+        action_codes:
+            archived:
+                disabled: '%{when} gedearchiveerd'
+                enabled: '%{when} gearchiveerd'
+            autobumped: Heeft %{when} automatisch gebumpt
+            autoclosed:
+                disabled: '%{when} geopend'
+                enabled: '%{when} gesloten'
+            banner:
+                disabled: Deze banner verwijderd op %{when}. De banner wordt niet meer weergegeven bovenaan elke pagina.
+                enabled: Banner gemaakt op %{when}. De banner wordt weergegeven bovenaan elke pagina totdat de gebruiker deze sluit.
+            category_changed: Categorie bijgewerkt %{when}
+            closed:
+                disabled: '%{when} geopend'
+                enabled: '%{when} gesloten'
+            forwarded: Heeft de bovenstaande e-mail doorgestuurd
+            invited_group: Heeft %{who} %{when} uitgenodigd
+            invited_user: Heeft %{who} %{when} uitgenodigd
+            open_topic: Heeft dit %{when} omgezet naar een topic
+            pinned:
+                disabled: '%{when} losgemaakt'
+                enabled: '%{when} vastgemaakt'
+            pinned_globally:
+                disabled: '%{when} Losgemaakt'
+                enabled: '%{when} globaal vastgemaakt'
+            private_topic: Heeft dit topic %{when} een privébericht gemaakt
+            public_topic: Heeft dit topic %{when} openbaar gemaakt
+            removed_group: Heeft %{who} %{when} verwijderd
+            removed_user: Heeft %{who} %{when} verwijderd
+            split_topic: Heeft dit topic %{when} gesplitst
+            tags_changed: Tags bijgewerkt %{when}
+            user_left: '%{who} heeft zichzelf %{when} uit dit bericht verwijderd'
+            visible:
+                disabled: '%{when} onzichtbaar gemaakt'
+                enabled: '%{when} zichtbaar gemaakt'
         activity: Activiteit
         browser_update: <a href="https://discourse.org/about#browser">Je browser wordt helaas niet ondersteund</a>. <a href="https://browsehappy.com">Schakel over naar een ondersteunde browser</a> om rijke inhoud te bekijken, je aan te melden en te antwoorden.
         categories:
@@ -154,6 +198,10 @@ nl:
                 inbox: Inbox
             profile: Profiel
         views: Weergaven
+    likes: Likes
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Aanmelden
     most_recent_poster: Meest recente schrijver
     next_page: volgende pagina →
@@ -174,6 +222,10 @@ nl:
         subtitle: We hebben overal gezocht, maar kunnen de pagina die je zoekt niet vinden.
         title: Oeps! Die pagina bestaat niet of is privé.
     page_num: Pagina %{num}
+    post:
+        has_likes:
+            one: '%{count} like'
+            other: '%{count} likes'
     post_action_types:
         bookmark:
             description: Bladwijzer voor dit bericht maken
@@ -261,6 +313,10 @@ nl:
         short_time: een paar seconden
         slow_down: Je hebt deze actie te vaak uitgevoerd; probeer het later opnieuw.
         too_many_requests: Je hebt deze actie te vaak uitgevoerd. Wacht %{time_left} voordat je het opnieuw probeert.
+    reading_time: Leestijd
+    reading_time_minutes:
+        one: "%{count} min. \U0001F551"
+        other: "%{count} min. \U0001F551"
     rss_description:
         badge: '%{display_name}-badge op %{site_title}'
         group_mentions: Nieuwste vermeldingen van %{group_name}
@@ -279,7 +335,9 @@ nl:
         top_yearly: Jaarlijkse toptopics
         user_posts: Nieuwste berichten van @%{username}
         user_topics: Nieuwste topics van @%{username}
+    rss_posts_in_topic: RSS-feed van '%{topic}'
     rss_topics_in_category: RSS-feed van topics in de categorie '%{category}'
+    show_post_in_topic: bericht weergeven in topic
     sign_up: Registreren
     time:
         formats:

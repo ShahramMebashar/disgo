@@ -32,15 +32,60 @@ de:
             - Oktober
             - November
             - Dezember
+    excerpt_image: Bild
+    flagging:
+        user_must_edit: <p>Dieser Beitrag wurde von der Community gemeldet und ist vorübergehend ausgeblendet.</p>
+        you_must_edit: <p>Dein Beitrag wurde von der Community gemeldet. Bitte <a href="%{path}">überprüfe deine Nachrichten</a>.</p>
     frequent_poster: Autor vieler Beiträge
     guidelines_topic:
         guidelines_title: Richtlinien
     home_title: Startseite
+    inline_oneboxer:
+        concurrency_not_allowed: Gleichzeitige Anfragen zur Umwandlung von URLs in Inline-Oneboxen sind nicht erlaubt. Bitte sende nur eine Anfrage auf einmal.
+        too_many_urls: Es können nicht mehr als 10 URLs in einer einzigen Anfrage in Inline-Oneboxen umgewandelt werden.
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} von %{username}'
     invalid_access: Du bist nicht berechtigt, die angeforderte Ressource anzuzeigen.
     invalid_params: 'Du hast bei der Anfrage ungültige Parameter angegeben: %{message}'
     js:
         about:
             simple_title: Über uns
+        action_codes:
+            archived:
+                disabled: Aus dem Archiv geholt, %{when}
+                enabled: Archiviert, %{when}
+            autobumped: Thema wurde automatisch nach oben geschoben, %{when}
+            autoclosed:
+                disabled: Geöffnet, %{when}
+                enabled: Geschlossen, %{when}
+            banner:
+                disabled: Hat dieses Banner entfernt, %{when}. Es wird nicht mehr oberhalb jeder Seite angezeigt.
+                enabled: Hat dieses Banner erstellt, %{when}. Es wird oberhalb jeder Seite angezeigt, bis es vom Benutzer weggeklickt wird.
+            category_changed: Kategorie aktualisiert %{when}
+            closed:
+                disabled: Geöffnet, %{when}
+                enabled: Geschlossen, %{when}
+            forwarded: Hat die obige E-Mail weitergeleitet
+            invited_group: Hat %{who} eingeladen, %{when}
+            invited_user: Hat %{who} eingeladen, %{when}
+            open_topic: Hat dies in ein Thema umgewandelt, %{when}
+            pinned:
+                disabled: Losgelöst, %{when}
+                enabled: Angeheftet, %{when}
+            pinned_globally:
+                disabled: Losgelöst, %{when}
+                enabled: Global angeheftet, %{when}
+            private_topic: Hat dieses Thema in eine Nachricht umgewandelt, %{when}
+            public_topic: Hat dieses Thema öffentlich gemacht, %{when}
+            removed_group: Hat %{who} entfernt, %{when}
+            removed_user: Hat %{who} entfernt, %{when}
+            split_topic: Hat dieses Thema aufgeteilt, %{when}
+            tags_changed: Schlagwörter aktualisiert %{when}
+            topic_created: Hat dieses Thema erstellt, %{when}
+            user_left: '%{who} hat sich selbst von dieser Nachricht entfernt, %{when}'
+            visible:
+                disabled: Unsichtbar gemacht, %{when}
+                enabled: Sichtbar gemacht, %{when}
         activity: Aktivität
         browser_update: Leider wird <a href="https://discourse.org/about#browser">dein Browser nicht unterstützt</a>. Bitte <a href="https://browsehappy.com">wechsle zu einem unterstützten Browser</a>, um die Inhalte in vollem Umfang zu sehen, dich anzumelden und zu antworten.
         categories:
@@ -155,6 +200,10 @@ de:
                 inbox: Posteingang
             profile: Profil
         views: Aufrufe
+    likes: „Gefällt mir“
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Anmelden
     most_recent_poster: Autor des jüngsten Beitrags
     next_page: nächste Seite →
@@ -175,6 +224,10 @@ de:
         subtitle: Wir haben überall nachgeschaut, aber wir konnten die vor dir gesuchte Seite nicht finden.
         title: Hoppla! Diese Seite existiert nicht oder ist privat.
     page_num: Seite %{num}
+    post:
+        has_likes:
+            one: '%{count} „Gefällt mir“'
+            other: '%{count} „Gefällt mir“'
     post_action_types:
         bookmark:
             description: Diesen Beitrag mit Lesezeichen versehen
@@ -262,6 +315,10 @@ de:
         short_time: ein paar Sekunden
         slow_down: Du hast diese Aktion zu oft durchgeführt. Bitte versuche es später noch einmal.
         too_many_requests: Du hast diese Aktion zu oft durchgeführt. Bitte warte %{time_left}, ehe du es erneut versuchst.
+    reading_time: Lesezeit
+    reading_time_minutes:
+        one: "%{count} Minute \U0001F551"
+        other: "%{count} Minuten \U0001F551"
     recent_poster: Autor aktueller Beiträge
     rss_description:
         badge: „%{display_name}“-Abzeichen auf %{site_title}
@@ -281,7 +338,9 @@ de:
         top_yearly: Angesagte Themen (Jahr)
         user_posts: Neueste Beiträge von @%{username}
         user_topics: Neueste Themen von @%{username}
+    rss_posts_in_topic: RSS-Feed von „%{topic}“
     rss_topics_in_category: RSS-Feed von Themen in der Kategorie „%{category}“
+    show_post_in_topic: Beitrag im Thema anzeigen
     sign_up: Registrieren
     time:
         formats:

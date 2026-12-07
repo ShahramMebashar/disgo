@@ -17,12 +17,46 @@ th:
             - ตุลาคม
             - พฤศจิกายน
             - ธันวาคม
+    excerpt_image: รูปภาพ
     guidelines_topic:
         guidelines_title: คู่มือ
     home_title: หน้าแรก
+    inline_oneboxer:
+        topic_page_title_post_number_by_user: '#%{post_number} โดย %{username}'
     js:
         about:
             simple_title: เกี่ยวกับ
+        action_codes:
+            archived:
+                disabled: ถูกเอาออกจากคลังเมื่อ %{when}
+                enabled: ถูกเก็บเข้าคลังเมื่อ %{when}
+            autoclosed:
+                disabled: เปิดเมื่อ %{when}
+                enabled: ปิดเมื่อ %{when}
+            banner:
+                disabled: ลบแบนเนอร์นี้%{when} จะไม่ปรากฏที่ด้านบนของหน้าใดๆ
+                enabled: ทำให้เป็นแบนเนอร์%{when} จะปรากฏที่ด้านบนสุดของทุกหน้าจนกว่าจะผู้ใช้งานจะกดลบ
+            closed:
+                disabled: เปิดเมื่อ %{when}
+                enabled: ปิดเมื่อ %{when}
+            forwarded: ส่งต่ออีเมลข้างต้น
+            invited_group: ได้เชิญ %{who} %{when}
+            invited_user: ได้เชิญ %{who} %{when}
+            open_topic: แปลงเป็นหัวเรื่องเมื่อ %{when}
+            pinned:
+                disabled: ถูกปลดหมุดเมื่อ %{when}
+                enabled: ถูกปักหมุดเมื่อ %{when}
+            pinned_globally:
+                disabled: ถูกปลดหมุดเมื่อ %{when}
+                enabled: ถูกปักหมุดแบบรวมเมื่อ %{when}
+            public_topic: 'ทำให้กระทู้นี้เป็นสาธารณะ %{when} '
+            removed_group: ลบ %{who} %{when}
+            removed_user: ลบ %{who} %{when}
+            split_topic: แบ่งกระทู้นี้เมื่อ %{when}
+            user_left: '%{who}ลบตัวเองออกจากข้อความนี้%{when}'
+            visible:
+                disabled: ถูกซ่อนเมื่อ %{when}
+                enabled: ถูกแสดงเมื่อ %{when}
         activity: กิจกรรม
         categories:
             category: หมวดหมู่
@@ -102,6 +136,7 @@ th:
                 inbox: กล่องจดหมายเข้า
             profile: โปรไฟล์
         views: ดู
+    likes: ถูกใจ
     log_in: เข้าสู่ระบบ
     next_page: หน้าถัดไป →
     page_not_found:

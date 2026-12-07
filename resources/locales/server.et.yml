@@ -21,14 +21,47 @@ et:
             - oktoober
             - november
             - detsember
+    excerpt_image: pilt
     frequent_poster: Tihedam postitaja
     guidelines_topic:
         guidelines_title: Juhised
     home_title: Avaleht
+    inline_oneboxer:
+        topic_page_title_post_number_by_user: postituse nr%{post_number} tegi %{username}
     invalid_access: Päritud ressursi vaatamiseks puuduvad õigused.
     js:
         about:
             simple_title: Teave
+        action_codes:
+            archived:
+                disabled: Arhiveerimine tühistatud %{when}
+                enabled: Arhiveeritud %{when}
+            autoclosed:
+                disabled: Avatud %{when}
+                enabled: Suletud %{when}
+            banner:
+                disabled: Bänner eemaldatud %{when}. Seda ei kuvata enam iga lehe ülaosas.
+                enabled: Tehtud bänneriks %{when}. Seda kuvatakse iga lehe ülaosas, kuni kasutaja selle eemaldab.
+            closed:
+                disabled: Avatud %{when}
+                enabled: Suletud %{when}
+            invited_group: Kutsutud %{who} %{when}
+            invited_user: Kutsutud %{who} %{when}
+            pinned:
+                disabled: Esiletõstmine eemaldatud %{when}
+                enabled: Esiletõstetud %{when}
+            pinned_globally:
+                disabled: Esiletõstmine eemaldatud %{when}
+                enabled: Esiletõstetud igal pool %{when}
+            private_topic: Tehtud teema  %{when} isiklikuks sõnumiks
+            public_topic: Muudetud teema %{when} avalikuks
+            removed_group: Eemaldatud %{who} %{when}
+            removed_user: Eemaldatud %{who} %{when}
+            split_topic: Eraldatud teema  %{when}
+            user_left: '%{who} eemaldas ennast sellest sõnumist %{when}'
+            visible:
+                disabled: Eemaldatud %{when}
+                enabled: Lisatud %{when}
         activity: Aktiivsus
         categories:
             category: Kategooriad
@@ -121,6 +154,10 @@ et:
                 inbox: Postkast
             profile: Profiil
         views: Vaatamisi
+    likes: Meeldimisi
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Logi sisse
     most_recent_poster: Viimane postitaja
     next_page: järgmine leht →
@@ -189,6 +226,10 @@ et:
         seconds:
             one: '%{count} sekund'
             other: '%{count} sekundit'
+    reading_time: Lugemise aeg
+    reading_time_minutes:
+        one: "%{count} min \U0001F551"
+        other: "%{count} minutit \U0001F551"
     rss_description:
         group_mentions: Viimati mainitud grupis %{group_name}
         group_posts: Viimased postitused grupilt %{group_name}
@@ -198,6 +239,7 @@ et:
         top: Parimad teemad
         user_posts: Viimased postitused kasutajalt @%{username}
         user_topics: Viimased teemad kasutajalt @%{username}
+    rss_posts_in_topic: '''%{topic}'' RSS-kanal'
     rss_topics_in_category: Liigi '%{category}' teemade RSS-kanal
     sign_up: Liitu
     time:

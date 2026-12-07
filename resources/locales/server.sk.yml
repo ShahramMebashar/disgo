@@ -25,15 +25,57 @@ sk:
             - Október
             - November
             - December
+    excerpt_image: Obrázok
+    flagging:
+        user_must_edit: <p>Tento príspevok bol označený komunitou a je dočasne skrytý</p>
+        you_must_edit: <p>Váš príspevok bol nahlásený komunitou. Prosím <a href="%{path}">pozrite si svoje správy</a>.</p>
     frequent_poster: Častý prispievateľ
     guidelines_topic:
         guidelines_title: Pokyny
     home_title: Domov
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} podľa %{username}'
     invalid_access: Nemáte oprávnenie na zobrazenie požadovaných údajov!
     invalid_params: 'Do požiadavky ste zadali neplatné parametre: %{message}'
     js:
         about:
             simple_title: O fóre
+        action_codes:
+            archived:
+                disabled: Odarchivované %{when}
+                enabled: Archivované %{when}
+            autobumped: Automaticky obnovené %{when}
+            autoclosed:
+                disabled: Otvorené %{when}
+                enabled: Uzavreté %{when}
+            banner:
+                disabled: Odstránil(a) tento oznam %{when}. Už sa viac nebude zobrazovať navrchu každej stránky.
+                enabled: Téma je odteraz baner %{when} Bude sa zobrazovať navrchu každej stránky, pokiaľ ju používateľ nezavrie.
+            category_changed: Kategória bola aktualizovaná %{when}
+            closed:
+                disabled: Otvorené %{when}
+                enabled: Uzavreté %{when}
+            forwarded: Preposlanie vyššie uvedeného e-mailu
+            invited_group: Pozvaný %{who} %{when}
+            invited_user: Pozvaný %{who} %{when}
+            open_topic: Prevedené na tému %{when}
+            pinned:
+                disabled: Odopnuté %{when}
+                enabled: Pripnuné %{when}
+            pinned_globally:
+                disabled: Odopnuté %{when}
+                enabled: Globálne pripnuté %{when}
+            private_topic: Urobil(a) z témy osobnú správu%{when}
+            public_topic: Téma je verejná%{when}
+            removed_group: Odstránený %{who} %{when}
+            removed_user: Odstránený %{who} %{when}
+            split_topic: Rozdeľ tému %{when}
+            tags_changed: Tagy aktualizované %{when}
+            user_left: '%{who}ktorí sa odobrali z tejto správy %{when}'
+            visible:
+                disabled: Stiahnuté %{when}
+                enabled: Zverejnené %{when}
         activity: Aktivita
         browser_update: Bohužiaľ, <a href="https://discourse.org/about#browser">váš prehliadač nie je podporovaný</a>. Pre zobrazenie bohatého obsahu <a href="https://browsehappy.com">prepnite na podporovaný prehliadač</a> , prihláste sa a odpovedzte.
         categories:
@@ -160,6 +202,12 @@ sk:
                 inbox: Prijatá pošta
             profile: Profil
         views: Zobrazenia
+    likes: Páči sa mi
+    likes_count:
+        few: '%{count} ❤'
+        many: '%{count} ❤'
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Prihlásenie
     most_recent_poster: Najaktuálnejší prispievateľ
     next_page: nasledujúca stránka →
@@ -174,6 +222,12 @@ sk:
         see_more: Viac
         title: Stránka neexistuje alebo je privátna.
     page_num: Stránka %{num}
+    post:
+        has_likes:
+            few: '%{count} lajkov'
+            many: '%{count} lajkov'
+            one: '%{count} lajk'
+            other: '%{count} lajky'
     post_action_types:
         bookmark:
             description: Vytvor záložku na tento príspevok
@@ -267,6 +321,12 @@ sk:
         short_time: pár sekúnd
         slow_down: Túto akciu ste vykonali príliš veľakrát, skúste to znova neskôr.
         too_many_requests: Túto akciu ste vykonali príliš veľakrát. Pred opätovným pokusom počkajte %{time_left} .
+    reading_time: Doba čítania
+    reading_time_minutes:
+        few: "%{count} minúty \U0001F551"
+        many: "%{count} minút \U0001F551"
+        one: "%{count} minúta \U0001F551"
+        other: "%{count} minút \U0001F551"
     rss_description:
         badge: '%{display_name} odznak na stránke %{site_title}'
         group_mentions: Najnovšie zmienky od %{group_name}
@@ -285,7 +345,9 @@ sk:
         top_yearly: Ročné top témy
         user_posts: Najnovšie príspevky od @%{username}
         user_topics: Najnovšie témy od @%{username}
+    rss_posts_in_topic: RSS kanál témy '%{topic}'
     rss_topics_in_category: RSS kanál tém v kategórii '%{category}'
+    show_post_in_topic: zobraziť príspevok v téme
     sign_up: Registrovať sa
     time:
         formats:

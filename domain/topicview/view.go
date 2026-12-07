@@ -183,3 +183,35 @@ func reverse(s []StreamPost) []StreamPost {
 	}
 	return out
 }
+
+// Gap is the posts of the original stream hidden next to a shown post.
+type Gap struct {
+	ID  int64
+	IDs []int64
+}
+
+// Gaps is Gaps.new(subset, original): before each shown post the hidden
+// posts just before it, and after the last shown post the rest.
+func Gaps(subset, original []int64) (before, after []Gap) {
+	if len(subset) == 0 {
+		return nil, nil
+	}
+	i, j := 0, 0
+	var current []int64
+	for i < len(subset) && j < len(original) {
+		if subset[i] == original[j] {
+			if len(current) > 0 {
+				before = append(before, Gap{ID: subset[i], IDs: current})
+				current = nil
+			}
+			i++
+		} else {
+			current = append(current, original[j])
+		}
+		j++
+	}
+	if j < len(original) {
+		after = append(after, Gap{ID: subset[i-1], IDs: original[j:]})
+	}
+	return before, after
+}

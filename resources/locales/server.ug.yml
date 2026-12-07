@@ -25,15 +25,58 @@ ug:
             - ئۆكتەبىر
             - نويابىر
             - دېكابىر
+    excerpt_image: سۈرەت
+    flagging:
+        user_must_edit: <p>بۇ يازمىنى جامائەت پاش قىلغان ھەمدە ۋاقىتلىق يوشۇرۇلغان.</p>
+        you_must_edit: <p>يازمىڭىزنى جامائەت پاش قىلغان. <a href="%{path}">ئۇچۇرىڭىزنى كۆرۈڭ</a>.</p>
     frequent_poster: كۆپ يازما يوللىغۇچى
     guidelines_topic:
         guidelines_title: كۆرسەتمە
     home_title: باش بەت
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} / %{username}'
     invalid_access: ئىلتىماس قىلغان مەنبەنى كۆرۈش ئىجازىتىڭىز يوق.
     invalid_params: 'ئىلتىماسقا ئىناۋەتسىز پارامېتىر تەمىنلىدىڭىز: %{message}'
     js:
         about:
             simple_title: ھەققىدە
+        action_codes:
+            archived:
+                disabled: '%{when} ئارخىپتىن چىقىدۇ'
+                enabled: '%{when} ئارخىپلىنىدۇ'
+            autobumped: '%{when} ئۆزلۈكىدىن چوققىلاندى'
+            autoclosed:
+                disabled: '%{when} ئېچىلىدۇ'
+                enabled: '%{when} تاقىلىدۇ'
+            banner:
+                disabled: '%{when} دە بۇ لەۋھە چىقىرىۋېتىلدى. ئۇ ئەمدى ھېچقانداق بەتنىڭ چوققىسىدا كۆرۈنمەيدۇ.'
+                enabled: '%{when} دە لوزۇنكىغا تەڭشەيدۇ. ئىشلەتكۈچى پەرۋا قىلماسلىقنى تاللىمىغۇچە ئۇ ھەممە بەتنىڭ چوققىسىدا كۆرۈنىدۇ.'
+            category_changed: سەھىپە %{when} دە يېڭىلاندى
+            closed:
+                disabled: '%{when} ئېچىلىدۇ'
+                enabled: '%{when} تاقىلىدۇ'
+            forwarded: يۇقىرىقى ئېلخەتكە ئۇلاپ يوللاندى.
+            invited_group: '%{when} دە %{who} نى تەكلىپ قىلغان'
+            invited_user: '%{when} دە %{who} نى تەكلىپ قىلغان'
+            open_topic: '%{when} دە بۇنى تېمىغا ئايلاندۇر'
+            pinned:
+                disabled: '%{when} چوققىدىن قالدۇرۇلىدۇ'
+                enabled: '%{when} چوققىلىنىدۇ'
+            pinned_globally:
+                disabled: '%{when} چوققىدىن قالدۇرۇلىدۇ'
+                enabled: '%{when} ئومۇميۈزلۈك چوققىلىنىدۇ'
+            private_topic: '%{when} دە بۇ تېمىنى شەخسىي ئۇچۇرغا ئۆزگەرتىدۇ'
+            public_topic: بۇ تېمىنى %{when} دە ئېلان قىل
+            removed_group: '%{when} دە %{who} نى چىقىرىۋەتتى'
+            removed_user: '%{when} دە %{who} نى چىقىرىۋەتتى'
+            split_topic: بۇ تېمىنى %{when} دە پارچىلا
+            tags_changed: بەلگە %{when} دە يېڭىلاندى
+            topic_created: بۇ تېما %{when} دا قۇرۇلغان
+            user_left: '%{when} دە %{who} بۇ ئۇچۇردىن ئۆزىنى چىقىرىۋەتتى'
+            visible:
+                disabled: '%{when} تىزىمدىن قالدۇرۇلىدۇ'
+                enabled: '%{when} تىزىلىدۇ'
         activity: پائالىيەت
         browser_update: ئەپسۇس، <a href="https://discourse.org/about#browser">تور كۆرگۈڭىزنى قوللىمايدۇ</a>. مەزمۇننى كۆرۈش ئۈچۈن <a href="https://browsehappy.com">قوللايدىغان تور كۆرگۈگە ئالماشتۇرۇپ</a>، تىزىمغا كىرىپ ئاندىن ئىنكاس قايتۇرۇڭ.
         categories:
@@ -148,6 +191,10 @@ ug:
                 inbox: قوبۇللاش ساندۇقى
             profile: تەرجىمىھال
         views: كۆرۈلۈشى
+    likes: ياقتۇرۇش
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: تىزىمغا كىرىش
     most_recent_poster: ئەڭ يېقىنقى يازما يوللىغۇچى
     next_page: كېيىنكى بەت ←
@@ -164,6 +211,10 @@ ug:
         see_more: تېخىمۇ كۆپ
         title: ئاپلا! ئۇ بەت مەۋجۇت ئەمەس ياكى شەخسىي.
     page_num: '%{num}-بەت'
+    post:
+        has_likes:
+            one: '%{count} ياقتۇرۇش'
+            other: '%{count} ياقتۇرۇش'
     post_action_types:
         bookmark:
             description: بۇ يازمىنى خەتكۈچكە قوش
@@ -251,6 +302,10 @@ ug:
         short_time: بىر قانچە سېكۇنت
         slow_down: بۇ مەشغۇلاتنى بەك كۆپ قىلدىڭىز. سەل تۇرۇپ قايتا سىناڭ.
         too_many_requests: بۇ مەشغۇلاتنى بەك كۆپ قىلدىڭىز. %{time_left} كۈتۈپ ئاندىن قايتا سىناڭ.
+    reading_time: ئوقۇش ۋاقتى
+    reading_time_minutes:
+        one: "%{count} مىنۇت \U0001F551"
+        other: "%{count} مىنۇت \U0001F551"
     rss_description:
         badge: '%{site_title} دىكى %{display_name} تارتۇق'
         group_mentions: '%{group_name} نىڭ ئاخىرقى ئاتىشى'
@@ -269,7 +324,9 @@ ug:
         top_yearly: يىللىق قىزغىن تېما
         user_posts: '@%{username} نىڭ ئاخىرقى يازمىسى'
         user_topics: '@%{username} نىڭ ئاخىرقى تېمىسى'
+    rss_posts_in_topic: «%{topic}» نىڭ RSS مەنبەسى
     rss_topics_in_category: «%{category}» سەھىپىدىكى تېمىنىڭ RSS مەنبەسى
+    show_post_in_topic: تېمىدىكى يازمىنى كۆرسەت
     sign_up: تىزىملىتىڭ
     time:
         formats:

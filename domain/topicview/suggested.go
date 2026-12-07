@@ -44,7 +44,9 @@ func (b *SuggestedBuilder) Add(results []Candidate) {
 }
 
 // Results is results: the first max topics.
-func (b *SuggestedBuilder) Results() []Candidate { return b.results[:min(len(b.results), max(b.max, 0))] }
+func (b *SuggestedBuilder) Results() []Candidate {
+	return b.results[:min(len(b.results), max(b.max, 0))]
+}
 
 // Left is results_left.
 func (b *SuggestedBuilder) Left() int { return b.max - len(b.results) }

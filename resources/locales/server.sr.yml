@@ -17,12 +17,50 @@ sr:
             - oktobar
             - novembar
             - decembar
+    excerpt_image: slika
     guidelines_topic:
         guidelines_title: Smernice
     home_title: Home
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} od %{username}'
     js:
         about:
             simple_title: O nama
+        action_codes:
+            archived:
+                disabled: Деархивира %{when}
+                enabled: Архивира %{when}
+            autobumped: Аутоматски ставља на врх %{when}
+            autoclosed:
+                disabled: Отвара %{when}
+                enabled: Затвара %{when}
+            banner:
+                disabled: Уклања овај транспарент %{when}. Транспарент више неће бити приказан на врху сваке странице.
+                enabled: Pretvoreno u banner %{when}. Banner će biti prikazan na vrhu svake stranice dok ga korisnik ne isključi.
+            closed:
+                disabled: Отвара %{when}
+                enabled: Затвара %{when}
+            forwarded: Je prosledio/la navedenu e-poštu
+            invited_group: Позива групу %{who} %{when}
+            invited_user: Позива групу %{who} %{when}
+            open_topic: Konvertovao sam ovo u temu %{when}
+            pinned:
+                disabled: Otkači%{when}
+                enabled: Zakači %{when}
+            pinned_globally:
+                disabled: Otkači %{when}
+                enabled: Globalno zakači %{when}
+            private_topic: Претвара ову тему у приватну поруку %{when}
+            public_topic: Objavi ovu temu javno %{when}
+            removed_group: Уклања групу %{who} %{when}
+            removed_user: Уклања групу %{who} %{when}
+            split_topic: Раздваја ову тему %{when}
+            topic_created: Kreirao ovu temu %{when}
+            user_left: '%{who} напушта овај разговор %{when}'
+            visible:
+                disabled: Isključuje %{when}
+                enabled: Uključuje %{when}
         activity: Aktivnosti
         categories:
             category: Kategorija
@@ -117,6 +155,11 @@ sr:
                 inbox: Primljeno
             profile: Profil
         views: Pregledi
+    likes: Lajkovi
+    likes_count:
+        few: '%{count} ❤'
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Prijava
     next_page: sledeća strana →
     not_found: Zatraženi URL ili resurs nije pronađen.
@@ -139,6 +182,11 @@ sr:
             few: '%{count} sata'
             one: '%{count} sat'
             other: '%{count} sati'
+    reading_time: Vreme za čitanje
+    reading_time_minutes:
+        few: "%{count} min \U0001F551"
+        one: "%{count} min \U0001F551"
+        other: "%{count} min \U0001F551"
     rss_description:
         latest: Poslednje teme
         tag: Označene teme

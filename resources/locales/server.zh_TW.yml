@@ -32,15 +32,60 @@ zh_TW:
             - 十月
             - 十一月
             - 十二月
+    excerpt_image: 圖片
+    flagging:
+        user_must_edit: <p>此貼文已被社群檢舉，現已被臨時隱藏。</p>
+        you_must_edit: <p>您的貼文已被社群檢舉。請<a href="%{path}">查看您的消息</a>。</p>
     frequent_poster: 頻繁發帖人
     guidelines_topic:
         guidelines_title: 準則
     home_title: 首頁
+    inline_oneboxer:
+        concurrency_not_allowed: 不允許同時發出將 URL 轉換為行內 Onebox 的請求。請一次傳送一個請求。
+        too_many_urls: 單次請求無法將超過 10 個 URL 轉換為行內 Onebox。
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number}，作者：%{username}'
     invalid_access: 您沒有權限檢視所要求的資源。
     invalid_params: 您為請求提供了無效參數：%{message}
     js:
         about:
             simple_title: 關於
+        action_codes:
+            archived:
+                disabled: 於 %{when} 解除封存
+                enabled: 於 %{when} 封存
+            autobumped: 將於%{when}自動浮上來
+            autoclosed:
+                disabled: 於 %{when} 開啟
+                enabled: 於 %{when} 關閉
+            banner:
+                disabled: 已於 %{when} 移除該橫幅主題。將不再出現於任何頁面。
+                enabled: 已於 %{when} 將其作為橫幅主題。它將一直顯示直至使用者關閉它。
+            category_changed: 於 %{when} 更新分類
+            closed:
+                disabled: 於 %{when} 開啟
+                enabled: 於 %{when} 關閉
+            forwarded: 已轉寄上述電子郵件
+            invited_group: '於 %{when} 邀請 %{who} '
+            invited_user: '於 %{when} 邀請 %{who} '
+            open_topic: 將此轉換為主題 %{when}
+            pinned:
+                disabled: 於 %{when} 解除置頂
+                enabled: 於 %{when} 置頂
+            pinned_globally:
+                disabled: 於 %{when} 解除置頂
+                enabled: 於 %{when} 全區置頂
+            private_topic: 於 %{when} 私訊這個主題
+            public_topic: 於 %{when} 發佈這個話題
+            removed_group: 刪除 %{who} %{when}
+            removed_user: 刪除 %{who} %{when}
+            split_topic: 於 %{when} 分割此主題
+            tags_changed: 於 %{when} 更新標籤
+            topic_created: 於 %{when} 建立此主題
+            user_left: '%{who} 已於 %{when} 將自己從此訊息中移除'
+            visible:
+                disabled: 於 %{when} 除名
+                enabled: 於 %{when} 列出
         activity: 活動
         browser_update: 很抱歉，<a href="https://discourse.org/about#browser">你的瀏覽器不受支援</a>。請<a href="https://browsehappy.com">切換至受支援的瀏覽器</a>，以檢視豐富內容、登入及回覆。
         categories:
@@ -150,6 +195,9 @@ zh_TW:
                 inbox: 收件匣
             profile: 個人檔案
         views: 觀看
+    likes: 按讚
+    likes_count:
+        other: '%{count} ❤'
     log_in: 登錄
     most_recent_poster: 最新發帖人
     next_page: 下一頁 →
@@ -170,6 +218,9 @@ zh_TW:
         subtitle: 我們到處找過了，但仍找不到您要尋找的頁面。
         title: 糟糕！該頁面不存在或者是一個不公開頁面。
     page_num: 第 %{num} 頁
+    post:
+        has_likes:
+            other: '%{count} 個讚'
     post_action_types:
         bookmark:
             description: 將此貼文加入書籤
@@ -254,6 +305,9 @@ zh_TW:
         short_time: 幾秒
         slow_down: 您執行此操作的次數過多，請稍后再試。
         too_many_requests: 您執行此操作的次數過多。請等待 %{time_left}后再試。
+    reading_time: 閱讀時間
+    reading_time_minutes:
+        other: "%{count} 分鐘 \U0001F551"
     recent_poster: 最近發文者
     rss_description:
         badge: '%{site_title} 上的「%{display_name}」徽章'
@@ -273,7 +327,9 @@ zh_TW:
         top_yearly: 年度熱門主題
         user_posts: '%{username} 的最新貼文'
         user_topics: '%{username} 的最新主題'
+    rss_posts_in_topic: '''%{topic}'' 的 RSS Feed'
     rss_topics_in_category: '''%{category}'' 分類中主題的 RSS Feed'
+    show_post_in_topic: 在主題中顯示貼文
     sign_up: 注冊
     time:
         formats:

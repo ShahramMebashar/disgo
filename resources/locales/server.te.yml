@@ -22,14 +22,55 @@ te:
             - అక్టోబర్
             - నవంబర్
             - డిసెంబర్
+    excerpt_image: బొమ్మ
+    flagging:
+        user_must_edit: <p>ఈ టపా కమ్యునిటీ కేతనించింది. తాత్కాలికంగా దాచబడింది</p>
     frequent_poster: తరచూ వచ్చే పోస్టర్
     guidelines_topic:
         guidelines_title: మార్గదర్శకాలు
     home_title: మొదటి పేజీ
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '%{username} నుండి #%{post_number}'
     invalid_access: అభ్యర్థించిన వనరు వీక్షించడానికి మీకు అనుమతి లేదు.
     js:
         about:
             simple_title: మా సంఘం గురించి
+        action_codes:
+            archived:
+                disabled: '%{when} పునరుద్ధరించబడింది'
+                enabled: '%{when} నిల్వ చేయబడింది'
+            autobumped: '%{when} స్వయంచాలకంగా ముందుకి దూసుకెళ్లింది'
+            autoclosed:
+                disabled: '%{when} తెరవబడింది'
+                enabled: '%{when} మూసివేయబడింది'
+            banner:
+                disabled: '%{when} ఈ బ్యానర్ తీసివేయబడింది. ఇది ఇకపై ప్రతి పేజీ ఎగువన కనిపించదు.'
+                enabled: '%{when} ఈ విషయం బ్యానర్‌గా మారింది. సభ్యునిచే తొలగించబడే వరకు ఇది ప్రతి పేజీ ఎగువన కనిపిస్తుంది.'
+            category_changed: '%{when} వర్గం నవీకరించబడింది'
+            closed:
+                disabled: '%{when} తెరవబడింది'
+                enabled: '%{when} మూసివేయబడింది'
+            forwarded: పై ఇమెయిల్ ఫార్వార్డ్ చేయబడింది
+            invited_group: '%{who} %{when} న ఆహ్వానించబడ్డారు'
+            invited_user: '%{who} %{when} న ఆహ్వానించబడ్డారు'
+            open_topic: '%{when} దీన్ని విషయం గా మార్చారు'
+            pinned:
+                disabled: '%{when} పైన నుండి తొలగించబడింది'
+                enabled: '%{when} పైకి పిన్ చేయబడింది'
+            pinned_globally:
+                disabled: '%{when} పైన నుండి తొలగించబడింది'
+                enabled: '%{when} సైట్ అంతటా పైకి పిన్ చేయబడింది'
+            private_topic: '%{when} ఈ విషయాన్ని వ్యక్తిగత సందేశం గా మార్చారు'
+            public_topic: '%{when} ఈ విషయాన్ని పబ్లిక్ చేశారు'
+            removed_group: '%{who} %{when} న తొలగించబడ్డారు'
+            removed_user: '%{who} %{when} న తొలగించబడ్డారు'
+            split_topic: '%{when} ఈ విషయాన్ని విభజించండి'
+            tags_changed: '%{when} ట్యాగ్‌లు నవీకరించబడ్డాయి'
+            user_left: '%{who} %{when} న ఈ సందేశం నుండి తమను తాము తొలగించుకున్నారు'
+            visible:
+                disabled: '%{when} జాబితా నుండి తొలగించబడింది'
+                enabled: '%{when} జాబితా చేయబడింది'
         activity: కలాపం
         categories:
             category: వర్గం
@@ -136,6 +177,10 @@ te:
                 inbox: ఇన్ బాక్స్
             profile: ప్రొఫైల్
         views: వీక్షణలు
+    likes: ఇష్టాలు
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: లాగిన్
     most_recent_poster: ఇటీవలి పోస్టర్
     next_page: తరువాతి పుట →
@@ -147,6 +192,10 @@ te:
         search_button: వెతుకు
         see_more: ఇంకా
     page_num: పుట %[num]
+    post:
+        has_likes:
+            one: '%{count} ఇష్టం'
+            other: '%{count} ఇష్టాలు'
     post_action_types:
         bookmark:
             description: ఈ టపాకు పేజీక ఉంచు
@@ -206,6 +255,7 @@ te:
             one: ఒక సెకను
             other: '%{count} సెకన్లు'
         short_time: కొన్ని సెకన్లు
+    reading_time: చదివే సమయం
     rss_description:
         badge: '%{site_title} లో %{display_name} బ్యాడ్జ్'
         group_mentions: '%{group_name} నుండి తాజా ప్రస్తావనలు'
@@ -221,6 +271,7 @@ te:
         top_quarterly: త్రైమాసిక అగ్ర విషయాలు
         top_weekly: వారపు అగ్ర విషయాలు
         top_yearly: వార్షిక అగ్ర విషయాలు
+    rss_posts_in_topic: '''%{topic}'' యొక్క ఆర్ యస్ యస్ వడ్డన'
     sign_up: సైన్ అప్
     time:
         formats:

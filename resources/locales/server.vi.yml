@@ -24,15 +24,57 @@ vi:
             - Tháng Mười
             - Tháng Mười Một
             - Tháng Mười Hai
+    excerpt_image: hình ảnh
+    flagging:
+        user_must_edit: <p>Tút này đã bị báo cáo bởi cộng đồng và đang được ẩn tạm thời.</p>
+        you_must_edit: <p>Tút của bạn đã báo cáo bởi cộng đồng. Vui lòng <a href="%{path}">xem tin nhắn của bạn</a>.</p>
     frequent_poster: Người Gửi Thường Xuyên
     guidelines_topic:
         guidelines_title: Hướng dẫn
     home_title: Trang chủ
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} bởi %{username}'
     invalid_access: Bạn không được phép xem tài nguyên đã yêu cầu.
     invalid_params: 'Bạn đã cung cấp các thông số không hợp lệ cho yêu cầu: %{message}'
     js:
         about:
             simple_title: Giới thiệu
+        action_codes:
+            archived:
+                disabled: Đã bỏ lưu trữ %{when}
+                enabled: Đã lưu trữ %{when}
+            autobumped: Đã đẩy chủ đề tự động %{when}
+            autoclosed:
+                disabled: Đã mở %{when}
+                enabled: Đã đóng %{when}
+            banner:
+                disabled: Đã xóa banner này %{when}. Nó sẽ không còn xuất hiện ở đầu mỗi trang.
+                enabled: Đã chọn làm banner %{when}. Nó sẽ xuất hiện ở đầu mỗi trang cho đến khi bị ẩn đi bởi thành viên.
+            category_changed: Chuyên mục đã cập nhật %{when}
+            closed:
+                disabled: Đã mở %{when}
+                enabled: Đã đóng %{when}
+            forwarded: Đã chuyển tiếp email trên
+            invited_group: Đã mời %{who} %{when}
+            invited_user: Đã mời %{who} %{when}
+            open_topic: Đã chuyển đổi thành chủ đề %{when}
+            pinned:
+                disabled: Đã bỏ ghim %{when}
+                enabled: Đã ghim %{when}
+            pinned_globally:
+                disabled: Đã bỏ ghim %{when}
+                enabled: Đã ghim lên toàn trang %{when}
+            private_topic: Đã tạo một tin nhắn từ chủ đề này %{when}
+            public_topic: Đã công khai chủ đề này %{when}
+            removed_group: Đã xóa %{who} %{when}
+            removed_user: Đã xóa %{who} %{when}
+            split_topic: Đã tách chủ đề này %{when}
+            tags_changed: Thẻ đã cập nhật %{when}
+            user_left: '%{who} đã tự xóa mình khỏi tin nhắn này %{when}'
+            visible:
+                disabled: Đã đổi thành không công khai %{when}
+                enabled: Đã liệt kê %{when}
         activity: Hoạt động
         browser_update: Rất tiếc, <a href="https://discourse.org/about#browser">trình duyệt của bạn không được hỗ trợ</a>. Vui lòng <a href="https://browsehappy.com">chuyển sang trình duyệt được hỗ trợ</a> để xem nội dung phong phú, đăng nhập và trả lời.
         categories:
@@ -141,6 +183,9 @@ vi:
                 inbox: Hộp thư đến
             profile: Hồ sơ
         views: Lượt xem
+    likes: Lượt Thích
+    likes_count:
+        other: '%{count} ❤'
     log_in: Đăng nhập
     most_recent_poster: Người Gửi Mới Đây
     next_page: trang sau →
@@ -153,6 +198,9 @@ vi:
         see_more: Thêm
         title: Rất tiếc! Địa chỉ này không tồn tại hoặc riêng tư.
     page_num: Trang %{num}
+    post:
+        has_likes:
+            other: '%{count} Lượt thích'
     post_action_types:
         bookmark:
             description: Đánh dấu tút này
@@ -227,6 +275,9 @@ vi:
         short_time: một vài giây
         slow_down: Bạn đã thực hiện hành động này quá nhiều lần, vui lòng thử lại sau.
         too_many_requests: Bạn đã thực hiện hành động này quá nhiều lần. Vui lòng đợi %{time_left} trước khi thử lại.
+    reading_time: Thời gian đọc
+    reading_time_minutes:
+        other: "%{count} phút \U0001F551"
     recent_poster: Người bình luận gần đây
     rss_description:
         badge: '%{display_name} huy hiệu trên %{site_title}'
@@ -245,6 +296,7 @@ vi:
         top_yearly: Các chủ đề hàng đầu hàng năm
         user_posts: Tút mới của @%{username}
         user_topics: Chủ đề mới của @%{username}
+    rss_posts_in_topic: Nguồn cấp dữ liệu RSS của '%{topic}'
     rss_topics_in_category: Nguồn cấp dữ liệu RSS của các chủ đề trong chuyên mục '%{category}'
     sign_up: Đăng ký
     time:

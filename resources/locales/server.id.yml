@@ -24,14 +24,53 @@ id:
             - Oktober
             - November
             - Desember
+    excerpt_image: gambar
     guidelines_topic:
         guidelines_title: Panduan
     home_title: Beranda
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} oleh %{username}'
     invalid_access: Anda tidak diijinkan untuk melihat sumber yang diminta.
     invalid_params: 'Anda memberikan parameter yang tidak valid untuk permintaan: %{message}'
     js:
         about:
             simple_title: Tentang
+        action_codes:
+            archived:
+                disabled: Tidak diarsipkan %{when}
+                enabled: Diarsipkan %{when}
+            autobumped: Otomatis dibenturkan %{when}
+            autoclosed:
+                disabled: Dibuka %{when}
+                enabled: Ditutup %{when}
+            banner:
+                disabled: Hilangkan spanduk ini %{when}. Spanduk tidak akan lagi tampil pada bagian teratas di tiap halaman.
+                enabled: Jadikan ini sebagai spanduk %{when}. Spanduk akan tampil di bagian atas di setiap halaman hingga diturunkan oleh pengguna.
+            category_changed: Kategori diperbarui %{when}
+            closed:
+                disabled: Dibuka %{when}
+                enabled: Ditutup %{when}
+            forwarded: Meneruskan email di atas
+            invited_group: Diundang%{who}%{when}
+            invited_user: Diundang%{who}%{when}
+            open_topic: Diubah menjadi topik ini %{when}
+            pinned:
+                disabled: Tidak disematkan %{when}
+                enabled: Disematkan %{when}
+            pinned_globally:
+                disabled: Tidak disematkan %{when}
+                enabled: Disematkan secara global %{when}
+            private_topic: Jadikan topik ini sebagai pesan pribadi %{when}
+            public_topic: Membuat topik ini umum %{when}
+            removed_group: '%{who}Dikeluarkan %{when}'
+            removed_user: '%{who}Dikeluarkan %{when}'
+            split_topic: Pisahkan topik ini %{when}
+            tags_changed: Tag diperbarui %{when}
+            user_left: '%{who}keluar dari percakapan ini%{when}'
+            visible:
+                disabled: Tidak terdaftar %{when}
+                enabled: Terdaftar %{when}
         activity: Aktifitas
         categories:
             category: Kategori
@@ -90,6 +129,9 @@ id:
             messages:
                 inbox: Kotak Masuk
             profile: Profil
+    likes: Suka
+    likes_count:
+        other: '%{count} ❤'
     log_in: Log In
     next_page: halaman berikutnya →
     not_found: URL atau sumber yang diminta tidak dapat ditemukan.
@@ -99,6 +141,9 @@ id:
         search_button: Cari
         see_more: Selengkapnya
     page_num: Halaman %{num}
+    post:
+        has_likes:
+            other: '%{count} Suka'
     post_action_types:
         bookmark:
             description: Bookmark post ini
@@ -162,6 +207,9 @@ id:
         seconds:
             other: '%{count} detik'
         short_time: beberapa detik
+    reading_time: Waktu bacaan
+    reading_time_minutes:
+        other: "%{count} menit \U0001F551"
     rss_description:
         badge: '%{display_name} badge pada %{site_title}'
         group_mentions: Mention terkini dari %{group_name}
@@ -180,6 +228,7 @@ id:
         top_yearly: Topik teratas tahunan
         user_posts: Post terbaru oleh @%{username}
         user_topics: Topik terakhir oleh @%{username}
+    rss_posts_in_topic: RSS feed dari '%{topic}'
     rss_topics_in_category: RSS feed dari topik-topik pada kategori '%{category}'
     sign_up: Mendaftar
     time:

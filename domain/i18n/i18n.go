@@ -223,7 +223,7 @@ func TOr(locale, key, fallback string, args map[string]any) string {
 }
 
 // L is I18n.l(time, format: name) for the strftime directives the server
-// formats use (%B, %-d, %d, %Y, %m; others are left as written): the
+// formats use (%B, %-d, %d, %Y, %m, %l, %M, %P; others are left as written): the
 // time.formats entry, month names from date.month_names, falling back to
 // Fallback.
 func (b *Bundle) L(locale string, t time.Time, name string) string {
@@ -255,6 +255,16 @@ func (b *Bundle) L(locale string, t time.Time, name string) string {
 			out.WriteString(strconv.Itoa(t.Year()))
 		case "m":
 			fmt.Fprintf(&out, "%02d", int(t.Month()))
+		case "l": // 12-hour clock, space padded
+			fmt.Fprintf(&out, "%2d", (t.Hour()+11)%12+1)
+		case "M":
+			fmt.Fprintf(&out, "%02d", t.Minute())
+		case "P":
+			if t.Hour() < 12 {
+				out.WriteString("am")
+			} else {
+				out.WriteString("pm")
+			}
 		default:
 			out.WriteString("%" + directive)
 		}

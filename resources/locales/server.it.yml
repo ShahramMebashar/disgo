@@ -25,15 +25,57 @@ it:
             - Ottobre
             - Novembre
             - Dicembre
+    excerpt_image: immagine
+    flagging:
+        user_must_edit: <p>Questo messaggio è stato segnalato dalla comunità ed è stato temporaneamente nascosto.</p>
+        you_must_edit: <p>Il tuo messaggio è stato segnalato dalla comunità. Per favore <a href="%{path}">controlla i tuoi messaggi</a>.</p>
     frequent_poster: Autore Assiduo
     guidelines_topic:
         guidelines_title: Linee Guida
     home_title: Home
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: n°%{post_number} da %{username}
     invalid_access: Non hai il permesso di vedere la risorsa richiesta.
     invalid_params: 'Hai fornito parametri non validi alla richiesta: %{message}'
     js:
         about:
             simple_title: Informazioni
+        action_codes:
+            archived:
+                disabled: Archiviazione annullata %{when}
+                enabled: Archiviato %{when}
+            autobumped: Riproposto automaticamente %{when}
+            autoclosed:
+                disabled: Aperto %{when}
+                enabled: Chiuso %{when}
+            banner:
+                disabled: Ha rimosso questo banner il %{when}. Non apparirà più in cima a ogni pagina.
+                enabled: Lo ha reso un banner il %{when}. Apparirà in cima a ogni pagina finché non verrà chiuso dall'utente.
+            category_changed: Categoria aggiornata il giorno %{when}
+            closed:
+                disabled: Aperto %{when}
+                enabled: Chiuso %{when}
+            forwarded: Ha inoltrato l'e-mail sopra
+            invited_group: Ha invitato %{who} %{when}
+            invited_user: Ha invitato %{who} %{when}
+            open_topic: Ha convertito questo contenuto in un argomento il %{when}
+            pinned:
+                disabled: Sbloccato %{when}
+                enabled: Appuntato %{when}
+            pinned_globally:
+                disabled: Sbloccato %{when}
+                enabled: Appuntato globalmente %{when}
+            private_topic: Ha reso questo argomento un messaggio personale il %{when}
+            public_topic: Ha reso questo argomento pubblico il %{when}
+            removed_group: Ha rimosso %{who} %{when}
+            removed_user: Ha rimosso %{who} %{when}
+            split_topic: Ha separato questo argomento il %{when}
+            tags_changed: Etichette aggiornate il giorno %{when}
+            user_left: '%{who} ha rimosso se stesso da questo messaggio %{when}'
+            visible:
+                disabled: Non visibile in elenco %{when}
+                enabled: Visibile in elenco %{when}
         activity: Attività
         browser_update: Purtroppo, <a href="https://discourse.org/about#browser">il tuo browser non è supportato</a>. <a href="https://browsehappy.com">Passa a un browser supportato</a> per visualizzare contenuti avanzati, accedere e rispondere.
         categories:
@@ -148,6 +190,10 @@ it:
                 inbox: In arrivo
             profile: Profilo
         views: Visualizzazioni
+    likes: Mi piace
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Accedi
     most_recent_poster: Autore più recente
     next_page: pagina seguente →
@@ -162,6 +208,10 @@ it:
         see_more: Altro
         title: Ops! La pagina richiesta non esiste oppure è privata.
     page_num: Pagina %{num}
+    post:
+        has_likes:
+            one: '%{count} Mi Piace'
+            other: '%{count} Mi Piace'
     post_action_types:
         bookmark:
             description: Aggiungi messaggio ai segnalibri
@@ -249,6 +299,10 @@ it:
         short_time: qualche secondo
         slow_down: Hai eseguito questa operazione troppe volte, riprova più tardi.
         too_many_requests: Hai eseguito questa operazione troppe volte. Attendi %{time_left} prima di riprovare.
+    reading_time: Tempo di lettura
+    reading_time_minutes:
+        one: "%{count} min \U0001F551"
+        other: "%{count} min \U0001F551"
     rss_description:
         badge: distintivo %{display_name} su %{site_title}
         group_mentions: Ultime menzioni da %{group_name}
@@ -267,7 +321,9 @@ it:
         top_yearly: Argomenti di punta annuali
         user_posts: Ultimi messaggi di @%{username}
         user_topics: Ultimi argomenti di @%{username}
+    rss_posts_in_topic: Feed RSS di '%{topic}'
     rss_topics_in_category: RSS feed degli argomenti nella categoria '%{category}'
+    show_post_in_topic: mostra messaggio in argomento
     sign_up: Iscriviti
     time:
         formats:

@@ -24,15 +24,58 @@ ur:
             - اکتوبر
             - نومبر
             - دسمبر
+    excerpt_image: تصویر
+    flagging:
+        user_must_edit: <p>یہ پوسٹ کمیونٹی کی طرف سے فلَیگ کی گئی تھی اور عارضی طور پر چھپا دی گئی ہے۔</p>
+        you_must_edit: <p>آپ کی پوسٹ کمیونٹی کی طرف سے فلَیگ کی گئی تھی۔ براہ مہربانی <a href="%{path}">اپنے پیغامات دیکھیے</a>۔</p>
     frequent_poster: اکثر پوسٹ کرنے والا
     guidelines_topic:
         guidelines_title: ہدایات
     home_title: ہَوم
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '%{username} کی طرف سے #%{post_number}'
     invalid_access: آپ کو درخواست کردہ ریسورس کو دیکھنے کی اجازت نہیں ہے۔
     invalid_params: 'آپ نے درخواست پر غلط پیرامیٹرز فراہم کیے ہیں: %{message}'
     js:
         about:
             simple_title: بارے میں
+        action_codes:
+            archived:
+                disabled: '%{when} پرغیر محفوظ کیا گیا'
+                enabled: '%{when} پرمحفوظ کیا گیا'
+            autobumped: خود کار طریقے سے %{when} پر اوپر کریں
+            autoclosed:
+                disabled: '%{when} پرکھولا گیا'
+                enabled: '%{when} پربند کیا گیا'
+            banner:
+                disabled: اِس بینر کو%{when} پر ہٹایا گیا۔ یہ اب ہر صفحے کے سب سے اوپر دکھائی نہیں دیتا۔
+                enabled: اس کو بینر %{when} پر بنایا۔ یہ ہر صفحے کے سب سے اوپر دکھایا جائے گا جب تک رکن اسے برخاست نہیں کرتا۔
+            category_changed: زمرہ کو %{when} پر اپ ڈیٹ کیا گیا
+            closed:
+                disabled: '%{when} پرکھولا گیا'
+                enabled: '%{when} پربند کیا گیا'
+            forwarded: مندرجہ بالا ای میل کو آگے بھیجیں
+            invited_group: '%{who} کو %{when} پر دعوت دی'
+            invited_user: '%{who} کو %{when} پر دعوت دی'
+            open_topic: اسے %{when} پر موضوع میں تبدیل کر دیا گیا
+            pinned:
+                disabled: '%{when} پرپن سے ہٹایا گیا'
+                enabled: '%{when} پرپن کیا گیا'
+            pinned_globally:
+                disabled: '%{when} پرپن سے ہٹایا گیا'
+                enabled: '%{when} پر نمائیاں ظور پر پن کیا گیا'
+            private_topic: اس موضوع کو %{when} پر ذاتی پیغام بنایا گیا
+            public_topic: اس موضوع کو %{when} پر عوامی بنایا گیا
+            removed_group: '%{who} نے %{when} پر حذف کیا'
+            removed_user: '%{who} نے %{when} پر حذف کیا'
+            split_topic: اس موضوع کو %{when} تقسیم کیا گیا
+            tags_changed: ٹیگز کو %{when} پراپ ڈیٹ کیا گیا
+            topic_created: یہ موضوع %{when} پر بنا
+            user_left: '%{who} نے خود کو %{when} پر اس پیغام سے ہٹایا'
+            visible:
+                disabled: '%{when} پر فہرست سے ہٹایا'
+                enabled: '%{when} پر فہرست کیا'
         activity: سرگرمی
         browser_update: بدقسمتی سے، <a href="https://discourse.org/about#browser">آپ کا براؤزر غیر تعاون یافتہ ہے</a>۔ بھرپور مواد دیکھنے، لاگ ان کرنے اور جواب دینے کے لیے براہ کرم <a href="https://browsehappy.com">معاون براؤزر</a> پر سوئچ کریں۔
         categories:
@@ -147,6 +190,10 @@ ur:
                 inbox: اِن باکس
             profile: پروفائل
         views: مشاهدات
+    likes: پسندیدگیاں
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: لاگ اِن
     most_recent_poster: سب سے حالیہ پوسٹ کرنے والا
     next_page: اگلا صفحہ ←
@@ -164,6 +211,10 @@ ur:
         see_more: مذید
         title: افوہ! وہ صفحہ موجود نہیں یا ذاتی ہے۔
     page_num: صفحہ نمبر %{num}
+    post:
+        has_likes:
+            one: '%{count} پسند'
+            other: '%{count} پسندیدگیاں'
     post_action_types:
         bookmark:
             description: اِس پوسٹ کو بُک مارک کریں
@@ -247,6 +298,10 @@ ur:
         short_time: چند سیکنڈ
         slow_down: آپ یہ کارروائی بہت بار کر چکے ہیں، براہ کرم بعد میں دوبارہ کوشش کیجیے۔
         too_many_requests: آپ نے یہ کارروائی بہت زیادہ دفعہ کی ہے۔ براہ کرم دوبارہ کوشش کرنے سے قبل %{time_left} انتظار کریں۔
+    reading_time: پڑھنے کیلئے وقت
+    reading_time_minutes:
+        one: "%{count} منٹ \U0001F551"
+        other: "%{count} منٹ \U0001F551"
     rss_description:
         badge: '%{display_name} تمغہ %{site_title} پر'
         group_mentions: '%{group_name} کی طرف سے تازہ ترین ذکر'
@@ -265,6 +320,7 @@ ur:
         top_yearly: سالانہ ٹاپ ٹاپک
         user_posts: '@%{username} کی طرف سے تازہ ترین پوسٹس'
         user_topics: '@%{username} کی طرف سے تازہ ترین ٹاپک'
+    rss_posts_in_topic: '''%{topic}'' کی RSS فِیڈ'
     rss_topics_in_category: '''%{category}'' زُمرہ میں ٹاپکس کی RSS فِیڈ'
     sign_up: سائن اپ
     time:

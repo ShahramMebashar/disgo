@@ -96,6 +96,7 @@ type Group struct {
 	FlairUploadURL *string `db:"flair_upload_url"`
 	FlairBgColor   *string `db:"flair_bg_color"`
 	FlairColor     *string `db:"flair_color"`
+	Title          *string
 }
 
 // Groups reads the primary and flair groups of the posters, by id.
@@ -105,7 +106,7 @@ func Groups(ctx context.Context, ids []int64) (map[int64]Group, error) {
 		return out, nil
 	}
 	rows, err := db.Select[Group](ctx, `select g.id, g.name, g.flair_icon, u.url as flair_upload_url, g.flair_bg_color,
-		g.flair_color from groups g left join uploads u on u.id = g.flair_upload_id where g.id in (?)`, db.In(ids))
+		g.flair_color, g.title from groups g left join uploads u on u.id = g.flair_upload_id where g.id in (?)`, db.In(ids))
 	if err != nil {
 		return nil, err
 	}

@@ -24,15 +24,56 @@ pt:
             - Outubro
             - Novembro
             - Dezembro
+    excerpt_image: imagem
+    flagging:
+        user_must_edit: <p>Esta mensagem foi sinalizada pela comunidade e está temporariamente oculta.</p>
     frequent_poster: Participante Frequente
     guidelines_topic:
         guidelines_title: Orientações
     home_title: Início
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} por %{username}'
     invalid_access: Não tem permissões para visualizar o recurso pedido.
     invalid_params: 'Você forneceu parâmetros inválidos para o pedido: %{message}'
     js:
         about:
             simple_title: Acerca
+        action_codes:
+            archived:
+                disabled: Removido do arquivo %{when}
+                enabled: Arquivado %{when}
+            autobumped: Automaticamente colidido %{when}
+            autoclosed:
+                disabled: Aberto %{when}
+                enabled: Fechado %{when}
+            banner:
+                disabled: Removeu esta faixa %{when}. Esta não irá aparecer no topo de cada página.
+                enabled: Tornou isto numa faixa %{when}. Esta irá aparecer no topo de cada página até que seja rejeitada pelo utilizador.
+            category_changed: Categoria atualizada %{when}
+            closed:
+                disabled: Aberto %{when}
+                enabled: Fechado %{when}
+            forwarded: Encaminhou a mensagem em cima
+            invited_group: Convidou %{who} %{when}
+            invited_user: Convidou %{who} %{when}
+            open_topic: Converteu isto num tópico %{when}
+            pinned:
+                disabled: Desafixado %{when}
+                enabled: Afixado %{when}
+            pinned_globally:
+                disabled: Desafixado %{when}
+                enabled: Afixado globalmente %{when}
+            private_topic: Tornou este tópico numa mensagem privada %{when}
+            public_topic: Tornei este tópico publico %{when}
+            removed_group: Removeu %{who} %{when}
+            removed_user: Removeu %{who} %{when}
+            split_topic: Dividir este tópico %{when}
+            tags_changed: Etiquetas atualizadas %{when}
+            user_left: '%{who} removeram-se desta mensagem %{when}'
+            visible:
+                disabled: Removido da lista %{when}
+                enabled: Listado %{when}
         activity: Atividade
         categories:
             category: Categoria
@@ -131,6 +172,10 @@ pt:
                 inbox: Caixa de Entrada
             profile: Perfil
         views: Vistas
+    likes: Gostos
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Iniciar Sessão
     most_recent_poster: Participante Mais Recente
     next_page: próxima página →
@@ -144,6 +189,10 @@ pt:
         see_more: Mais
         title: Oops! Essa página não existe or é privada.
     page_num: Página %{num}
+    post:
+        has_likes:
+            one: '%{count} Curtiu'
+            other: '%{count} Curtiram'
     post_action_types:
         bookmark:
             description: Adicionar um marcador a esta mensagem
@@ -211,6 +260,10 @@ pt:
             other: '%{count} segundos'
         slow_down: Você executou esta ação muitas vezes, tente novamente mais tarde.
         too_many_requests: Você executou esta ação muitas vezes. Aguarde %{time_left} antes de tentar novamente.
+    reading_time: Tempo de leitura
+    reading_time_minutes:
+        one: "%{count} minuto \U0001F551"
+        other: "%{count} minutos \U0001F551"
     rss_description:
         badge: Emblema %{display_name} em %{site_title}
         group_mentions: Menções recentes em %{group_name}
@@ -228,6 +281,7 @@ pt:
         top_yearly: Melhores tópicos do ano
         user_posts: Mensagens recentes criadas por @%{username}
         user_topics: Tópicos recentes criados por @%{username}
+    rss_posts_in_topic: Feed RSS de '%{topic}'
     rss_topics_in_category: Feed RSS dos tópicos da categoria '%{category}'
     sign_up: Inscrever-se
     time:

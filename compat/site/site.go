@@ -140,6 +140,11 @@ func JSONFor(ctx context.Context, s *settings.Settings, g *guardian.Guardian) (s
 	if js, ok, err := store.CachedSiteJSON(ctx, suffix, seq, version); err != nil || ok {
 		return js, err
 	}
+	if s.Bool("wizard_enabled") && !s.Bool("bypass_wizard_check") { // include_wizard_required?
+		if err := store.BypassWizardCheck(ctx); err != nil {
+			return "", err
+		}
+	}
 	d, err := loadSite(ctx, s, g, version)
 	if err != nil {
 		return "", err

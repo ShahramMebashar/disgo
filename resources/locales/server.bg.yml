@@ -22,14 +22,55 @@ bg:
             - October
             - November
             - December
+    excerpt_image: изображение
+    flagging:
+        user_must_edit: <p> За тази публикация беше сигнализирано от общността и е временно скрита. .</p>
     frequent_poster: Частен Автор
     guidelines_topic:
         guidelines_title: Насоки
     home_title: Начало
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} от %{username} '
     invalid_access: Вие нямате права да разглеждате този ресурс.
     js:
         about:
             simple_title: Относно
+        action_codes:
+            archived:
+                disabled: Разархивирана %{when}
+                enabled: Архивирана %{when}
+            autobumped: Автоматично вдигната %{when}
+            autoclosed:
+                disabled: Отворена %{when}
+                enabled: Затворена %{when}
+            banner:
+                disabled: Тази тема вече не е банер %{when} . Тя няма да се показва най-отгоре на всяка страница.
+                enabled: 'Направи темата банер на %{when}. Тя ще се появява най-отгоре на всяка страница докато не бъде премахната от потребителя. '
+            category_changed: Категорията е актуализирана %{when}
+            closed:
+                disabled: Отворена %{when}
+                enabled: Затворена %{when}
+            forwarded: Препратих горния имейл
+            invited_group: Покани %{who} на %{when}
+            invited_user: Покани %{who} на %{when}
+            open_topic: Преобразува това в тема %{when}
+            pinned:
+                disabled: Откована %{when}
+                enabled: Закована %{when}
+            pinned_globally:
+                disabled: Откована %{when}
+                enabled: Закована глобално %{when}
+            private_topic: Направи тази тема персонално съобщение%{when}
+            public_topic: Направи тази тема публична на %{when}
+            removed_group: Изтри %{who} на %{when}
+            removed_user: Изтри %{who} на %{when}
+            split_topic: Раздели тази тема %{when}
+            tags_changed: Етикетите са актуализирани %{when}
+            user_left: '%{who}напусна чата %{when}'
+            visible:
+                disabled: Премахната от списъка %{when}
+                enabled: Добавена в списъка %{when}
         activity: Активност
         categories:
             category: Категории
@@ -124,6 +165,10 @@ bg:
                 inbox: Входяща кутия
             profile: Профил
         views: Прегледи
+    likes: Харесвания
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Вход
     most_recent_poster: Последен Автор
     next_page: следваща страница →
@@ -193,6 +238,10 @@ bg:
         seconds:
             one: '%{count} секунда'
             other: '%{count} секунди '
+    reading_time: Време за четене
+    reading_time_minutes:
+        one: "%{count} минута \U0001F551"
+        other: "%{count} минути \U0001F551"
     rss_description:
         group_mentions: Последни споменавания от %{group_name}
         group_posts: Последни публикации от @%{group_name}
@@ -208,6 +257,7 @@ bg:
         top_yearly: Годишни топ теми
         user_posts: Последни публикации от @%{username}
         user_topics: Последни теми от @%{username}
+    rss_posts_in_topic: RSS поддържа '%{topic}'
     rss_topics_in_category: RSS поддържа темите в '%{category}' категория
     sign_up: Регистрирай се
     time:

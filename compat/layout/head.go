@@ -13,6 +13,7 @@ import (
 	"app/compat/assets"
 	"app/compat/locales"
 	"app/domain/emoji"
+	"app/domain/i18n"
 	"app/domain/rbjson"
 )
 
@@ -311,6 +312,15 @@ type CrawlableMeta struct {
 	Title, Description, URL, Image string
 	ImageWidth, ImageHeight        int
 	ImageType                      string
+	// Breadcrumbs are the og:article:section entries (name, color).
+	Breadcrumbs [][2]string
+	Tags        []string
+	// ReadTime and LikeCount add the twitter labels when both are positive.
+	ReadTime, LikeCount int
+	PublishedTime       string
+	IgnoreCanonical     bool
+	// Locale is the I18n locale of the twitter labels.
+	Locale string
 }
 
 // CrawlableMeta renders the og: and twitter: meta tags. URL "" is the
@@ -350,7 +360,36 @@ func (sh *Shell) CrawlableMeta(m CrawlableMeta) HTML {
 			out = append(out, tag("property", "og:"+p[0], content), tag("name", "twitter:"+p[0], content))
 		}
 	}
+	for _, b := range m.Breadcrumbs {
+		out = append(out, tag("property", "og:article:section", b[0]), tag("property", "og:article:section:color", b[1]))
+	}
+	for _, t := range m.Tags {
+		out = append(out, tag("property", "og:article:tag", t))
+	}
+	if m.ReadTime > 0 && m.LikeCount > 0 {
+		value := func(name, v string) string { return `<meta name="` + name + `" value="` + esc(v) + `" />` }
+		count := func(n int) map[string]any { return map[string]any{"count": n} }
+		out = append(out, value("twitter:label1", i18n.T(m.Locale, "reading_time", nil)),
+			value("twitter:data1", i18n.T(m.Locale, "reading_time_minutes", count(m.ReadTime))),
+			value("twitter:label2", i18n.T(m.Locale, "likes", nil)),
+			value("twitter:data2", i18n.T(m.Locale, "likes_count", count(m.LikeCount))))
+	}
+	if m.PublishedTime != "" {
+		out = append(out, tag("property", "article:published_time", m.PublishedTime))
+	}
+	if m.IgnoreCanonical {
+		out = append(out, tag("property", "og:ignore_canonical", "true"))
+	}
 	return HTML(strings.Join(out, "\n"))
+}
+
+// ApplicationLogoURL is application_logo_url: the desktop logo's full URL;
+// "" without one.
+func (sh *Shell) ApplicationLogoURL() string {
+	if logo, ok := sh.applicationLogo(); ok {
+		return sh.fullURL(logo.URL)
+	}
+	return ""
 }
 
 // twitterCard is generate_twitter_card_metadata.

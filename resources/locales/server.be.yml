@@ -24,6 +24,7 @@ be:
             - Кастрычнік
             - Лістапад
             - Снежань
+    excerpt_image: малюнак
     frequent_poster: Актыўны аўтар
     guidelines_topic:
         guidelines_title: інструкцыі
@@ -33,6 +34,9 @@ be:
     js:
         about:
             simple_title: Пра сайт
+        action_codes:
+            category_changed: Катэгорыя абноўлена %{when}
+            tags_changed: Тэгі абноўлены %{when}
         activity: Актыўнасць
         categories:
             category: Катэгорыя
@@ -101,6 +105,12 @@ be:
                 inbox: Уваходныя
             profile: Профіль
         views: Прагляды
+    likes: сімпатыі
+    likes_count:
+        few: '%{count} ❤'
+        many: '%{count} ❤'
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Увайсці
     most_recent_poster: Самыя апошнія аўтары
     next_page: здаецца незразумелым, ці сапраўды гэта закончаны прапанову?...
@@ -183,6 +193,12 @@ be:
         short_time: праз некалькі секунд
         slow_down: Вы выканалі гэтае дзеянне занадта шмат разоў, калі ласка паспрабуйце яшчэ раз пазней.
         too_many_requests: Вы выканалі гэта дзеянне занадта шмат разоў. Калі ласка, пачакайце%{time_left}, затым паўтарыце спробу.
+    reading_time: чытанне часу
+    reading_time_minutes:
+        few: "%{count} хв \U0001F551"
+        many: "%{count} хв \U0001F551"
+        one: "%{count} хв \U0001F551"
+        other: "%{count} хв \U0001F551"
     rss_description:
         badge: '%{display_name} значок на %{site_title}'
         group_mentions: Апошнія згадкі у %{group_name}

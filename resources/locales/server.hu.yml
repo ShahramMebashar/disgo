@@ -29,15 +29,59 @@ hu:
             - október
             - november
             - december
+    excerpt_image: kép
+    flagging:
+        user_must_edit: <p>Ezt a bejegyzést a közösség megjelölte, és ideiglenesen el van rejtve.</p>
+        you_must_edit: <p>A bejegyzésedet megjelölte a közösség. Kérjük, <a href="%{path}">tekintse meg üzeneteit</a>.</p>
     frequent_poster: Gyakori szerzők
     guidelines_topic:
         guidelines_title: Irányelvek
     home_title: Kezdőlap
+    inline_oneboxer:
+        concurrency_not_allowed: Az URL-ek soron belüli oneboxszá alakítására irányuló párhuzamos kérések nem engedélyezettek. Kérjük, egyszerre csak egy kérést küldjön.
+        too_many_urls: Egyetlen kérésben legfeljebb 10 URL alakítható át soron belüli oneboxszá.
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} általa: %{username}'
     invalid_access: Nincs engedélye a kért erőforrás megtekintéséhez.
     invalid_params: 'Érvénytelen paramétereket adott meg a kéréshez: %{message}'
     js:
         about:
             simple_title: Névjegy
+        action_codes:
+            archived:
+                disabled: 'Visszahozva: %{when}'
+                enabled: 'Archiválva: %{when}'
+            autobumped: 'Automatikusan előrehozva: %{when}'
+            autoclosed:
+                disabled: 'Megnyitva: %{when}'
+                enabled: 'Lezárva: %{when}'
+            banner:
+                disabled: 'Kiemelés eltávolítva ekkor: %{when}. Többé nem jelenik meg minden oldal tetején.'
+                enabled: 'Kiemelve ekkor: %{when}. Minden oldal tetején megjelenik, amíg a felhasználó nem törli.'
+            category_changed: Kategória frissítve %{when}
+            closed:
+                disabled: 'Megnyitva: %{when}'
+                enabled: 'Lezárva: %{when}'
+            forwarded: Továbbította a fenti e-mailt
+            invited_group: '%{who} meghívva: %{when}'
+            invited_user: '%{who} meghívva: %{when}'
+            open_topic: 'Témává alakítva: %{when}'
+            pinned:
+                disabled: 'Kitűzés megszüntetve: %{when}'
+                enabled: 'Kitűzve: %{when}'
+            pinned_globally:
+                disabled: 'Kitűzés megszüntetve: %{when}'
+                enabled: 'Globálisan kitűzve: %{when}'
+            private_topic: 'Téma privát üzenetté alakítva: %{when}'
+            public_topic: 'Téma nyilvánossá téve: %{when}'
+            removed_group: '%{who} törölve: %{when}'
+            removed_user: '%{who} törölve: %{when}'
+            split_topic: 'Téma felosztva: %{when}'
+            tags_changed: A címkék frissítve %{when}
+            user_left: '%{who} eltávolította magát ebből az üzenetből ekkor: %{when}'
+            visible:
+                disabled: 'Listázás megszüntetve: %{when}'
+                enabled: 'Listázva: %{when}'
         activity: Aktivitás
         browser_update: Sajnos <a href="https://discourse.org/about#browser">a böngésződ nem támogatott</a>. Kérlek, <a href="https://browsehappy.com">válts támogatott böngészőre</a> a tartalmak megtekintéséhez, a bejelentkezéshez és a válaszadáshoz.
         categories:
@@ -152,6 +196,10 @@ hu:
                 inbox: Bejövő
             profile: Profil
         views: Megtekintések
+    likes: Kedvelések
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Bejelentkezés
     most_recent_poster: Legutóbbi szerzők
     next_page: következő oldal →
@@ -172,6 +220,10 @@ hu:
         subtitle: Mindenhol kerestük, de nem találtuk a keresett oldalt.
         title: Hoppá! Az az oldal nem létezik, vagy magánjellegű.
     page_num: '%{num}. oldal'
+    post:
+        has_likes:
+            one: '%{count} kedvelés'
+            other: '%{count} kedvelés'
     post_action_types:
         bookmark:
             description: Bejegyzés könyvjelzőzése
@@ -259,6 +311,10 @@ hu:
         short_time: néhány másodperc
         slow_down: Túl sokszor hajtotta végre ezt a műveletet, próbálja újra később.
         too_many_requests: 'Túl sokszor hajtotta végre ezt a műveletet. Az újrapróbálkozás előtt várjon ennyi időt: %{time_left}.'
+    reading_time: Olvasási Idő
+    reading_time_minutes:
+        one: "%{count} perc \U0001F551"
+        other: "%{count} perc \U0001F551"
     rss_description:
         badge: '%{display_name} jelvény itt: %{site_title}'
         group_mentions: Legújabb megemlítések a(z) %{group_name} csoportból
@@ -277,7 +333,9 @@ hu:
         top_yearly: Éves top témák
         user_posts: Legújabb bejegyzések @%{username} felhasználótól
         user_topics: Legújabb témák @%{username} felhasználótól
+    rss_posts_in_topic: A(z) „%{topic}” RSS hírcsatornája
     rss_topics_in_category: A(z) „%{category}” témáinak RSS hírcsatornája
+    show_post_in_topic: bejegyzés megjelenítése a témában
     sign_up: Regisztráció
     time:
         formats:

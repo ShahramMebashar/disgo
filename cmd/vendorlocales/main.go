@@ -147,13 +147,15 @@ var (
 		"home_title", "guidelines_topic.guidelines_title", "tos_topic.title", "privacy_topic.title", "sign_up",
 		"page_forbidden", "invalid_params", "next_page", "prev_page", "page_num", "crawler_content_hidden",
 		"rss_topics_in_category", "posts", "views", "time.formats", "date.month_names",
-		"rate_limiter", "search.keyword_search_timeout",
+		"rate_limiter", "search.keyword_search_timeout", "flagging", "post.has_likes", "show_post_in_topic",
+		"rss_posts_in_topic", "reading_time", "reading_time_minutes", "likes", "likes_count", "inline_oneboxer",
+		"excerpt_image",
 	}
 	clientKeys = []string{
 		"filters", "browser_update", "user.profile", "user.messages.inbox", "user.bookmarks",
 		"topic.create", "topic.create_long", "about.simple_title", "errors.reasons.forbidden",
 		"topic.title", "replies", "views", "activity", "user.avatar.name_and_description", "topic.list",
-		"categories.category",
+		"categories.category", "action_codes",
 	}
 )
 

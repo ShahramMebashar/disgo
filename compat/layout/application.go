@@ -121,6 +121,16 @@ func DefaultHeaders(route string) [][2]string {
 	return h
 }
 
+// NonceHeaders name the CSP nonce placeholder of a cacheable request, so
+// the Injector fills it in a response that embeds a page (a JSON error's
+// extras.html) too.
+func (sh *Shell) NonceHeaders() [][2]string {
+	if sh.noncePlaceholder {
+		return [][2]string{{anoncache.NoncePlaceholderHeader, sh.Nonce}}
+	}
+	return nil
+}
+
 // ControllerHeaders are the headers an action sends with an HTML page
 // (research §3): the default headers, the content negotiation Vary, no
 // caching and the CSP with this request's nonce.

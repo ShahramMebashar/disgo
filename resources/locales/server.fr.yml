@@ -32,15 +32,60 @@ fr:
             - Octobre
             - Novembre
             - Décembre
+    excerpt_image: image
+    flagging:
+        user_must_edit: <p>Ce message est provisoirement masqué suite à des signalements de la communauté.</p>
+        you_must_edit: <p>Votre message a été signalé par la communauté. Veuillez <a href="%{path}">consulter vos messages directs</a>.</p>
     frequent_poster: Auteur fréquent
     guidelines_topic:
         guidelines_title: Lignes directrices
     home_title: Accueil
+    inline_oneboxer:
+        concurrency_not_allowed: Les requêtes simultanées de conversion d'URL en boîtes intégrées ne sont pas autorisées. Veuillez envoyer une seule requête à la fois.
+        too_many_urls: Impossible de convertir plus de 10 URL en boîtes intégrées en une seule requête.
+        topic_page_title_post_number: numéro %{post_number}
+        topic_page_title_post_number_by_user: '#%{post_number} par %{username}'
     invalid_access: L'accès à la ressource demandée n'est pas autorisé.
     invalid_params: 'Vous avez fourni des paramètres invalides pour la requête : %{message}'
     js:
         about:
             simple_title: À propos
+        action_codes:
+            archived:
+                disabled: A désarchivé ce sujet (%{when})
+                enabled: A archivé ce sujet (%{when})
+            autobumped: Remonté automatiquement %{when}
+            autoclosed:
+                disabled: A ouvert ce sujet (%{when})
+                enabled: A fermé ce sujet (%{when})
+            banner:
+                disabled: A supprimé ce sujet de la une (%{when}). Il ne sera plus affiché en haut de chaque page.
+                enabled: A mis ce sujet à la une (%{when}). Il sera affiché en haut de chaque page jusqu'à ce qu'il soit ignoré par l'utilisateur.
+            category_changed: Catégorie mise à jour %{when}
+            closed:
+                disabled: A ouvert ce sujet (%{when})
+                enabled: A fermé ce sujet (%{when})
+            forwarded: A transmis l'e-mail ci-dessus
+            invited_group: A invité %{who} (%{when})
+            invited_user: A invité %{who} (%{when})
+            open_topic: A converti ceci en sujet (%{when})
+            pinned:
+                disabled: A désépinglé ce sujet (%{when})
+                enabled: A épinglé ce sujet (%{when})
+            pinned_globally:
+                disabled: A désépinglé ce sujet (%{when})
+                enabled: A épinglé ce sujet globalement (%{when})
+            private_topic: A fait de ce sujet un message direct (%{when})
+            public_topic: A rendu ce sujet public (%{when})
+            removed_group: A retiré %{who} (%{when})
+            removed_user: A retiré %{who} (%{when})
+            split_topic: A scindé ce sujet (%{when})
+            tags_changed: Étiquettes mises à jour %{when}
+            topic_created: A créé ce sujet %{when}
+            user_left: '%{who} a quitté cette conversation %{when}'
+            visible:
+                disabled: A rendu ce sujet invisible (%{when})
+                enabled: A rendu ce sujet visible (%{when})
         activity: Activité
         browser_update: Malheureusement, <a href="https://discourse.org/about#browser">votre navigateur n'est pas pris en charge</a>. Merci de <a href="https://browsehappy.com">mettre à jour votre navigateur</a> pour afficher le contenu enrichi, vous connecter et répondre.
         categories:
@@ -155,6 +200,10 @@ fr:
                 inbox: Boîte de réception
             profile: Profil
         views: Vues
+    likes: J'aime
+    likes_count:
+        one: '%{count}  ❤'
+        other: '%{count}  ❤'
     log_in: Se connecter
     most_recent_poster: Auteur le plus récent
     next_page: page suivante →
@@ -175,6 +224,10 @@ fr:
         subtitle: Nous avons cherché partout, mais nous n'avons pas trouvé la page que vous recherchiez.
         title: Oups ! Cette page n'existe pas ou est privée.
     page_num: Page %{num}
+    post:
+        has_likes:
+            one: '%{count} « J''aime »'
+            other: '%{count} « J''aime »'
     post_action_types:
         bookmark:
             description: Mettre un signet
@@ -262,6 +315,10 @@ fr:
         short_time: quelques secondes
         slow_down: Vous avez réalisé cette action un trop grand nombre de fois, veuillez réessayer plus tard.
         too_many_requests: Vous avez effectué cette action un trop grand nombre de fois. Veuillez attendre %{time_left} avant de réessayer.
+    reading_time: Temps de lecture
+    reading_time_minutes:
+        one: "%{count} minute \U0001F551"
+        other: "%{count} minutes \U0001F551"
     recent_poster: Auteur récent
     rss_description:
         badge: Badge %{display_name} sur %{site_title}
@@ -281,7 +338,9 @@ fr:
         top_yearly: Meilleurs sujets de l'année
         user_posts: Derniers messages de @%{username}
         user_topics: Derniers sujets de @%{username}
+    rss_posts_in_topic: Flux RSS de « %{topic} »
     rss_topics_in_category: Flux RSS des sujets dans la catégorie « %{category} »
+    show_post_in_topic: afficher la publication dans le sujet
     sign_up: S'inscrire
     time:
         formats:

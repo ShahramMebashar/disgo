@@ -24,15 +24,56 @@ ca:
             - octubre
             - novembre
             - desembre
+    excerpt_image: imatge
+    flagging:
+        user_must_edit: <p>Aquesta publicació ha estat marcada amb bandera per la comunitat i temporalment és amagada.</p>
+        you_must_edit: <p> La comunitat ha marcat la vostra publicació amb bandera. Consulteu <a href="%{path}">els vostres missatges</a> . </p>
     frequent_poster: Ha publicat amb freqüència
     guidelines_topic:
         guidelines_title: Directrius
     home_title: Pàgina principal
+    inline_oneboxer:
+        topic_page_title_post_number_by_user: '#%{post_number} per %{username}'
     invalid_access: No teniu permís per a veure el recurs sol·licitat.
     invalid_params: 'Heu donat paràmetres no vàlids a la petició: %{message}'
     js:
         about:
             simple_title: Quant a
+        action_codes:
+            archived:
+                disabled: Desarxivat %{when}
+                enabled: Arxivat %{when}
+            autobumped: Elevat automàticament %{when}
+            autoclosed:
+                disabled: Obert %{when}
+                enabled: Tancat %{when}
+            banner:
+                disabled: Ha suprimit aquest bàner %{when}. No apareixerà més a dalt de cada pàgina.
+                enabled: Convertit en bàner %{when}. Apareixerà a dalt de cada pàgina fins que sigui descartat per l'usuari.
+            category_changed: Categoria actualitzada el %{when}
+            closed:
+                disabled: Obert %{when}
+                enabled: Tancat %{when}
+            forwarded: El missatge de dalt s'ha reenviat
+            invited_group: S'ha convidat %{who} %{when}
+            invited_user: S'ha convidat %{who} %{when}
+            open_topic: S'ha convertit això en un tema el %{when}
+            pinned:
+                disabled: Desafixat %{when}
+                enabled: Afixat %{when}
+            pinned_globally:
+                disabled: Desafixat %{when}
+                enabled: Afixat globalment %{when}
+            private_topic: S'ha convertit el tema en un miSSatge perSonal %{when}
+            public_topic: Tema fet públic %{when}
+            removed_group: Ha suprimit %{who} %{when}
+            removed_user: Ha suprimit %{who} %{when}
+            split_topic: S'ha dividit el tema %{when}
+            tags_changed: Etiquetes actualitzades el %{when}
+            user_left: '%{who} s''ha suprimit d''aquest missatge %{when}'
+            visible:
+                disabled: S'ha fet inviSible %{when}
+                enabled: S'ha fet viSible %{when}
         activity: Activitat
         categories:
             category: Categoria
@@ -122,6 +163,10 @@ ca:
                 inbox: Safata d'entrada
             profile: Perfil
         views: Vistes
+    likes: '''M''agrada'''
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Inicia la sessió
     most_recent_poster: Qui ha publicat més recentment
     next_page: pàgina següent →
@@ -134,6 +179,10 @@ ca:
         see_more: Més
         title: Ai! Aquesta pàgina no existeix o és privada.
     page_num: Pàgina %{num}
+    post:
+        has_likes:
+            one: '%{count} ''M''agrada'''
+            other: '%{count} ''M''agrada'''
     post_action_types:
         bookmark:
             description: Marca aquesta publicació com a preferit
@@ -204,6 +253,10 @@ ca:
         short_time: uns quants segons
         slow_down: Heu fet aquesta acció moltes vegades. Torneu-ho a provar més tard.
         too_many_requests: Heu fet aquesta acció moltes vegades. Espereu %{time_left} abans de tornar-ho a provar.
+    reading_time: Temps de lectura.
+    reading_time_minutes:
+        one: "%{count} min \U0001F551"
+        other: "%{count} min \U0001F551"
     rss_description:
         badge: '%{display_name}insígnia en %{site_title}'
         group_mentions: Mencions més recents de %{group_name}
@@ -221,6 +274,7 @@ ca:
         top_yearly: Temes principals de l'any
         user_posts: Publicacions més recents per @%{username}
         user_topics: Temes més recents per @%{username}
+    rss_posts_in_topic: Sindicació RSS del tema '%{topic}'
     rss_topics_in_category: 'Sindicació RSS de temes de la categoria ''%{category}'' '
     sign_up: Registre
     time:

@@ -23,6 +23,7 @@ import (
 	"app/compat/session"
 	"app/compat/site"
 	"app/compat/static"
+	"app/compat/topics"
 	"app/compat/users"
 )
 
@@ -45,6 +46,7 @@ func Bare(route *routing.Router, cfg *config.Config) {
 	route.Get("/about", about.Index)
 	route.Get("/u/{username}/summary", users.Summary)
 	registerLists(route)
+	route.Get("/t/{path...}", topics.Route)
 	pageview.Register(route)
 	messagebus.Register(route)
 	// The :size and :version segments carry the ".png" the reference routes as a format.

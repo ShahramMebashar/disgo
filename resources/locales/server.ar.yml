@@ -32,15 +32,60 @@ ar:
             - أكتوبر
             - نوفمبر
             - ديسمبر
+    excerpt_image: صورة
+    flagging:
+        user_must_edit: <p>أبلغ المجتمع عن هذا المنشور وتم إخفاؤه مؤقتًا.</p>
+        you_must_edit: <p>تم الإبلاغ عن منشورك بواسطة المجتمع. يُرجى <a href="%{path}">الاطِّلاع على رسائلك</a>.</p>
     frequent_poster: ناشر متكرر
     guidelines_topic:
         guidelines_title: الإرشادات
     home_title: الصفحة الرئيسية
+    inline_oneboxer:
+        concurrency_not_allowed: لا يُسمح بإرسال طلبات متزامنة لتحويل عناوين URL إلى مربعات مضمنة أحادية. يُرجى إرسال طلب واحد في كل مرة.
+        too_many_urls: لا يمكن تحويل أكثر من 10 عناوين URL إلى مربعات مضمنة أحادية في طلب واحد.
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} بواسطة %{username}'
     invalid_access: غير مسموح لك بعرض المورد المطلوب.
     invalid_params: 'لقد قدَّمت معلمات غير صالحة للطلب: %{message}'
     js:
         about:
             simple_title: نبذة
+        action_codes:
+            archived:
+                disabled: تم إلغاء أرشفته في %{when}
+                enabled: تمت أرشفته في %{when}
+            autobumped: تم رفعه تلقائيًا في %{when}
+            autoclosed:
+                disabled: تم فتحه في %{when}
+                enabled: تم إغلاقه في %{when}
+            banner:
+                disabled: أزال هذا البانر في %{when}. ولن يظهر بعد الآن في أعلى كل صفحة.
+                enabled: حوَّل هذا الموضوع إلى بانر في %{when}. سيظهر أعلى كل صفحة حتى يُزيله المستخدم.
+            category_changed: تم تحديث الفئة في %{when}
+            closed:
+                disabled: تم فتحه في %{when}
+                enabled: تم إغلاقه في %{when}
+            forwarded: أعاد توجيه رسالة البريد الإلكتروني أعلاه
+            invited_group: دعا %{who} في ‏%{when}
+            invited_user: دعا %{who} في ‏%{when}
+            open_topic: حوَّل هذا إلى موضوع في %{when}
+            pinned:
+                disabled: تم إلغاء تثبيته في %{when}
+                enabled: تم تثبيته في %{when}
+            pinned_globally:
+                disabled: تم إلغاء تثبيته في %{when}
+                enabled: تم تثبيته بشكلٍ عام في %{when}
+            private_topic: حوَّل هذا الموضوع إلى رسالة خاصة في %{when}
+            public_topic: جعل هذا الموضوع عامًا في %{when}
+            removed_group: أزال %{who} ‏في %{when}
+            removed_user: أزال %{who} ‏في %{when}
+            split_topic: قسَّم هذا الموضوع في %{when}
+            tags_changed: تم تحديث الوسوم في %{when}
+            topic_created: أنشئ هذا الموضوع في %{when}
+            user_left: أزال %{who} نفسه من هذه الرسالة في %{when}
+            visible:
+                disabled: تم إلغاء إدراجه في %{when}
+                enabled: تم إدراجه في %{when}
         activity: النشاط
         browser_update: للأسف، <a href="https://discourse.org/about#browser">متصفحك غير مدعوم</a>. يُرجى <a href="https://browsehappy.com">التبديل إلى متصفح مدعوم</a> لعرض المحتوى الغني، وتسجيل الدخول والرد.
         categories:
@@ -179,6 +224,14 @@ ar:
                 inbox: صندوق الوارد
             profile: الملف الشخصي
         views: مرات العرض
+    likes: تسجيلات الإعجاب
+    likes_count:
+        few: '%{count} ❤'
+        many: '%{count} ❤'
+        one: '%{count} ❤'
+        other: '%{count} ❤'
+        two: '%{count} ❤'
+        zero: '%{count} ❤'
     log_in: تسجيل الدخول
     most_recent_poster: أحدث كاتب منشور
     next_page: الصفحة التالية ←
@@ -199,6 +252,14 @@ ar:
         subtitle: بحثنا في كل مكان، لكن لم نتمكن من العثور على الصفحة التي تبحث عنها.
         title: عذرًا! هذه الصفحة غير موجودة أو خاصة.
     page_num: الصفحة %{num}
+    post:
+        has_likes:
+            few: '%{count} إعجابات'
+            many: '%{count} إعجابًا'
+            one: إعجاب واحد (%{count})
+            other: '%{count} إعجاب'
+            two: إعجابَين (%{count})
+            zero: '%{count} إعجاب'
     post_action_types:
         bookmark:
             description: إضافة إشارة مرجعية لهذا المنشور
@@ -298,6 +359,14 @@ ar:
         short_time: بضع ثوانٍ
         slow_down: لقد نفَّذت هذا الإجراء عدة مرات، يُرجى إعادة المحاولة في وقت لاحق.
         too_many_requests: لقد نفَّذت هذا الإجراء عدة مرات. يُرجى الانتظار %{time_left} قبل إعادة المحاولة.
+    reading_time: وقت القراءة
+    reading_time_minutes:
+        few: "%{count} دقائق \U0001F551"
+        many: "%{count} دقيقة \U0001F551"
+        one: "دقيقة %{count} \U0001F551"
+        other: "%{count} دقيقة \U0001F551"
+        two: "دقيقتان %{count} \U0001F551"
+        zero: "%{count} من الدقائق \U0001F551"
     recent_poster: ناشر حديث
     rss_description:
         badge: الشارة %{display_name} على %{site_title}
@@ -317,7 +386,9 @@ ar:
         top_yearly: الموضوعات الأكثر نشاطًا سنويًا
         user_posts: آخر المنشورات من @%{username}
         user_topics: أحدث الموضوعات من @%{username}
+    rss_posts_in_topic: موجز RSS للموضوع '%{topic}'
     rss_topics_in_category: موجز RSS للموضوعات في الفئة '%{category}'
+    show_post_in_topic: إظهار المنشور في الموضوع
     sign_up: الاشتراك
     time:
         formats:

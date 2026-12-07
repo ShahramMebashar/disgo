@@ -22,14 +22,53 @@ sq:
             - Tetor
             - Nëntor
             - Dhjetor
+    excerpt_image: imazh
+    flagging:
+        user_must_edit: <p>Kjo temë u sinjalizua nga komuniteti dhe është fshehur përkohësisht.</p>
     frequent_poster: Postues i shpeshtë
     guidelines_topic:
         guidelines_title: Udhëzimet
     home_title: Kryefaqja
+    inline_oneboxer:
+        topic_page_title_post_number_by_user: '#%{post_number} nga %{username}'
     invalid_access: Ju nuk jeni të drejta për të parë burimin e kërkuar.
     js:
         about:
             simple_title: Rreth Faqes
+        action_codes:
+            archived:
+                disabled: Paarkivuar %{when}
+                enabled: Arkivoi %{when}
+            autobumped: Kaloi automatikisht %{when}
+            autoclosed:
+                disabled: Hapur %{when}
+                enabled: Mbylli %{when}
+            banner:
+                disabled: U hoq ky baner %{when}. Nuk do të shfaqet më në krye të çdo faqeje.
+                enabled: E bëri këtë një baner %{when}. Ajo do të shfaqet në krye të çdo faqeje derisa të hiqet nga përdoruesi.
+            category_changed: Kategoria u përditësua %{when}
+            closed:
+                disabled: Hapur %{when}
+                enabled: Mbylli %{when}
+            forwarded: Emaili i mësipërm u përcoll.
+            invited_group: Ka ftuar %{who} %{when}
+            invited_user: Ka ftuar %{who} %{when}
+            open_topic: Shndërroi këtë në një temë %{when}
+            pinned:
+                disabled: Çngjitur %{when}
+                enabled: Ngjitur %{when}
+            pinned_globally:
+                disabled: Çngjitur %{when}
+                enabled: Ngjitur globalisht %{when}
+            private_topic: E bëri këtë temë një mesazh personal %{when}
+            public_topic: Tema e bëre publike %{when}
+            removed_group: Hequr %{who} %{when}
+            removed_user: Hequr %{who} %{when}
+            split_topic: Ndaje këtë teme %{when}
+            user_left: u larguan nga ky mesazh
+            visible:
+                disabled: Çlistuar %{when}
+                enabled: Listuar %{when}
         activity: Aktiviteti
         categories:
             category: Kategori
@@ -125,6 +164,10 @@ sq:
                 inbox: Inbox
             profile: Profili
         views: Shikimet
+    likes: Pëlqime
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Identifikohu
     most_recent_poster: Postuesi i përgjigjes së fundit
     next_page: faqja tjetër →
@@ -191,9 +234,14 @@ sq:
         seconds:
             one: '%{count} sekondë'
             other: '%{count} sekonda'
+    reading_time: Koha e leximit
+    reading_time_minutes:
+        one: "%{count} min \U0001F551"
+        other: "%{count} mins \U0001F551"
     rss_description:
         latest: Temat e fundit
         posts: Postimet e fundit
+    rss_posts_in_topic: Burimi RSS i '%{topic}'
     rss_topics_in_category: RSS feed of topics in the '%{category}' category
     sign_up: Regjistrohu
     time:

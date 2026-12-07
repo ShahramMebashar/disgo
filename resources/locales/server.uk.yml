@@ -32,15 +32,60 @@ uk:
             - Жовтень
             - Листопад
             - Грудень
+    excerpt_image: зображення
+    flagging:
+        user_must_edit: <p>Цей допис був позначений спам-прапорцем спільнотою та тимчасово прихований.</p>
+        you_must_edit: <p>Ваш допис був позначений спільнотою. Будь ласка, <a href="%{path}">перегляньте свої особисті повідомлення</a>.</p>
     frequent_poster: Частий дописувач
     guidelines_topic:
         guidelines_title: Настанови
     home_title: Головна
+    inline_oneboxer:
+        concurrency_not_allowed: Одночасні запити на перетворення URL-адрес у вбудовані OneBox не дозволені. Надсилайте по одному запиту за раз.
+        too_many_urls: Неможливо конвертувати більше 10 URL-адрес у вбудовані OneBox за один запит.
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} від %{username}'
     invalid_access: Вам заборонено переглядати запитуваний ресурс.
     invalid_params: 'Ви вказали неприпустимі параметри запиту: %{message}'
     js:
         about:
             simple_title: Інформація
+        action_codes:
+            archived:
+                disabled: Розархівовано %{when}
+                enabled: Заархівовано %{when}
+            autobumped: Автоматично піднято %{when}
+            autoclosed:
+                disabled: Відкрито %{when}
+                enabled: Закрито %{when}
+            banner:
+                disabled: Вилучає цей банер %{when}. Він більше не зʼявлятиметься вгорі кожної сторінки.
+                enabled: Робить це банером %{when}. Він зʼявлятиметься угорі кожної сторінки, поки користувач його не прибере.
+            category_changed: Категорія оновлена %{when}
+            closed:
+                disabled: Відкрито %{when}
+                enabled: Закрито %{when}
+            forwarded: Переслано вказаний вище електронний лист
+            invited_group: Запросив %{who} %{when}
+            invited_user: Запросив %{who} %{when}
+            open_topic: Перетворив це на тему %{when}
+            pinned:
+                disabled: Відкріплено %{when}
+                enabled: Закріплено %{when}
+            pinned_globally:
+                disabled: Відкріплено %{when}
+                enabled: Закріплено глобально %{when}
+            private_topic: Зробив цю тему особистим повідомленням %{when}
+            public_topic: Робить цю тему публічною %{when}
+            removed_group: Вилучив %{who} %{when}
+            removed_user: Вилучив %{who} %{when}
+            split_topic: Розділив цю тему %{when}
+            tags_changed: Теги оновлено %{when}
+            topic_created: Створено цю тему %{when}
+            user_left: '%{who} вилучив себе з цього повідомлення %{when}'
+            visible:
+                disabled: Вилучено зі списку %{when}
+                enabled: Додано у список %{when}
         activity: Активність
         browser_update: На жаль, <a href="https://discourse.org/about#browser">ваш браузер не підтримується</a>. Будь ласка, <a href="https://browsehappy.com">перейдіть на підтримуваний браузер</a> , щоб повноцінно переглянути вміст, увійти та відповісти.
         categories:
@@ -168,6 +213,12 @@ uk:
                 inbox: Вхідні
             profile: Профіль
         views: Перегляди
+    likes: Вподобання
+    likes_count:
+        few: '%{count} ❤'
+        many: '%{count} ❤'
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Вхід
     most_recent_poster: Автор останнього допису
     next_page: наступна сторінка →
@@ -188,6 +239,12 @@ uk:
         subtitle: Ми шукали скрізь, але не змогли знайти потрібну вам сторінку.
         title: Ой! Ця сторінка не існує або є приватною.
     page_num: Сторінка %{num}
+    post:
+        has_likes:
+            few: '%{count} Вподобання'
+            many: '%{count} Вподобань'
+            one: '%{count} Вподобання'
+            other: '%{count} Вподобань'
     post_action_types:
         bookmark:
             description: Додати допис у закладки
@@ -281,6 +338,12 @@ uk:
         short_time: кілька секунд
         slow_down: Ви виконали цю дію занадто багато разів, спробуйте ще раз пізніше.
         too_many_requests: Ви виконуєте цю дію занадто часто. Зачекайте, будь ласка, %{time_left} перш ніж спробувати знову.
+    reading_time: Час читання
+    reading_time_minutes:
+        few: "%{count} хвилини \U0001F551"
+        many: "%{count} хвилин \U0001F551"
+        one: "%{count} хвилина \U0001F551"
+        other: "%{count} хвилин \U0001F551"
     recent_poster: Нещодавній автор публікації
     rss_description:
         badge: '%{display_name} нагорода на %{site_title}'
@@ -300,9 +363,11 @@ uk:
         top_yearly: Кращі теми за рік
         user_posts: Останні дописи @%{username}
         user_topics: Останні теми @%{username}
+    rss_posts_in_topic: RSS-стрічка теми '%{topic}'
     rss_topics_in_category: RSS-стрічка тем у розділі '%{category}'
     search:
         keyword_search_timeout: Пошук тривав забагато часу. Спробуйте конкретніші ключові слова.
+    show_post_in_topic: показати повідомлення в темі
     sign_up: Зареєструватись
     time:
         formats:

@@ -31,15 +31,60 @@ ru:
             - Октябрь
             - Ноябрь
             - Декабрь
+    excerpt_image: изображение
+    flagging:
+        user_must_edit: <p>На это сообщение поступили жалобы от сообщества, поэтому оно временно скрыто.</p>
+        you_must_edit: <p>На ваше сообщение поступила жалоба от сообщества. <a href="%{path}">Проверьте личные сообщения</a>.</p>
     frequent_poster: Частый автор
     guidelines_topic:
         guidelines_title: Рекомендации
     home_title: Главная
+    inline_oneboxer:
+        concurrency_not_allowed: Одновременные запросы на преобразование URL-адресов в однострочные блоки не допускаются. Пожалуйста, отправляйте только один запрос за раз.
+        too_many_urls: Невозможно преобразовать более 10 URL-адресов в однострочные блоки в одном запросе.
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} от пользователя %{username}'
     invalid_access: Вам не разрешено просматривать запрошенный ресурс.
     invalid_params: 'Вы задали неверные параметры запроса: %{message}'
     js:
         about:
             simple_title: О форуме
+        action_codes:
+            archived:
+                disabled: Разархивировал(а) тему %{when}
+                enabled: Архивировал(а) тему %{when}
+            autobumped: Автоматически поднято %{when}
+            autoclosed:
+                disabled: Открыл(а) тему %{when}
+                enabled: Закрыл(а) тему %{when}
+            banner:
+                disabled: Удалил(а) баннер %{when}. Он не будет отображаться вверху каждой страницы.
+                enabled: Создал(а) баннер %{when}, который будет отображаться сверху на всех страницах, пока пользователь не скроет его.
+            category_changed: Категория обновлена %{when}
+            closed:
+                disabled: Открыл(а) тему %{when}
+                enabled: Закрыл(а) тему %{when}
+            forwarded: Переадресовал(а) вышеуказанное письмо
+            invited_group: Пригласил(а) %{who} %{when}
+            invited_user: Пригласил(а) %{who} %{when}
+            open_topic: Преобразовал(а) это в тему %{when}
+            pinned:
+                disabled: Открепил(а) тему глобально %{when}
+                enabled: Закрепил(а) тему %{when}
+            pinned_globally:
+                disabled: Открепил(а) тему глобально %{when}
+                enabled: Закрепил(а) тему глобально %{when}
+            private_topic: Сделал(а) тему личным сообщением %{when}
+            public_topic: Сделал(а) тему публичной %{when}
+            removed_group: Удалил(а) %{who} %{when}
+            removed_user: Удалил(а) %{who} %{when}
+            split_topic: Разделил(а) эту тему %{when}
+            tags_changed: Теги обновлены %{when}
+            topic_created: Эта тема создана %{when}
+            user_left: '%{who} удалил(а) себя из этого сообщения %{when}'
+            visible:
+                disabled: Выключил(а) отображение темы %{when}
+                enabled: Включил(а) отображение темы %{when}
         activity: Активность
         browser_update: К сожалению,<a href="https://discourse.org/about#browser">ваш браузер не поддерживается</a>. <a href="https://browsehappy.com">Обновите его</a> для полноценной работы с сайтом.
         categories:
@@ -166,6 +211,12 @@ ru:
                 inbox: Входящие
             profile: Профиль
         views: Просм.
+    likes: Лайки
+    likes_count:
+        few: '%{count} ❤'
+        many: '%{count} ❤'
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Войти
     most_recent_poster: Последний автор
     next_page: следующая страница →
@@ -186,6 +237,12 @@ ru:
         subtitle: Мы искали везде, но не смогли найти нужную вам страницу.
         title: Ошибка. Эта страница не существует или скрыта от публичного просмотра.
     page_num: Страница %{num}
+    post:
+        has_likes:
+            few: '%{count} лайка'
+            many: '%{count} лайков'
+            one: '%{count} лайк'
+            other: '%{count} лайка'
     post_action_types:
         bookmark:
             description: Добавить сообщение в закладки
@@ -279,6 +336,12 @@ ru:
         short_time: несколько секунд
         slow_down: Вы выполнили это действие слишком много раз, повторите попытку позже.
         too_many_requests: Вы выполняете это действие слишком часто. Подождите %{time_left} перед следующей попыткой.
+    reading_time: Время на прочтение
+    reading_time_minutes:
+        few: "%{count} мин \U0001F551"
+        many: "%{count} мин \U0001F551"
+        one: "%{count} мин \U0001F551"
+        other: "%{count} мин \U0001F551"
     rss_description:
         badge: Награда «%{display_name}» на сайте %{site_title}
         group_mentions: Последние упоминания в группе «%{group_name}»
@@ -297,7 +360,9 @@ ru:
         top_yearly: Лучшие темы за год
         user_posts: Последние сообщения от пользователя @%{username}
         user_topics: Последние темы от пользователя @%{username}
+    rss_posts_in_topic: RSS-лента темы «%{topic}»
     rss_topics_in_category: RSS-лента тем в категории «%{category}»
+    show_post_in_topic: показать публикацию в теме
     sign_up: Зарегистрироваться
     time:
         formats:

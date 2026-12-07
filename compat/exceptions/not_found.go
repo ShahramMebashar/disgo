@@ -165,6 +165,7 @@ func jsonError(sh *layout.Shell, o Options, extras bool) *web.Response {
 		if err != nil {
 			return web.Fail(err)
 		}
+		o.Headers = append(o.Headers, sh.NonceHeaders()...)
 		out = append(out, rbjson.Member{Key: "extras", Val: rbjson.Object{
 			{Key: "title", Val: pageTitle(sh, o.Status)}, {Key: "html", Val: string(body)}, {Key: "group", Val: nil},
 		}})

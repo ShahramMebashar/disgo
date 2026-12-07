@@ -32,15 +32,60 @@ en:
             - October
             - November
             - December
+    excerpt_image: image
+    flagging:
+        user_must_edit: <p>This post was flagged by the community and is temporarily hidden.</p>
+        you_must_edit: <p>Your post was flagged by the community. Please <a href="%{path}">see your messages</a>.</p>
     frequent_poster: Frequent Poster
     guidelines_topic:
         guidelines_title: Guidelines
     home_title: Home
+    inline_oneboxer:
+        concurrency_not_allowed: Concurrent requests to convert URLs to inline oneboxes are not allowed. Please send one request at a time.
+        too_many_urls: Can't convert more than 10 URLs to inline oneboxes in a single request.
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} by %{username}'
     invalid_access: You are not permitted to view the requested resource.
     invalid_params: 'You supplied invalid parameters to the request: %{message}'
     js:
         about:
             simple_title: About
+        action_codes:
+            archived:
+                disabled: Unarchived %{when}
+                enabled: Archived %{when}
+            autobumped: Automatically bumped %{when}
+            autoclosed:
+                disabled: Opened %{when}
+                enabled: Closed %{when}
+            banner:
+                disabled: Removed this banner %{when}. It will no longer appear at the top of every page.
+                enabled: Made this a banner %{when}. It will appear at the top of every page until it is dismissed by the user.
+            category_changed: Category updated %{when}
+            closed:
+                disabled: Opened %{when}
+                enabled: Closed %{when}
+            forwarded: Forwarded the above email
+            invited_group: Invited %{who} %{when}
+            invited_user: Invited %{who} %{when}
+            open_topic: Converted this to a topic %{when}
+            pinned:
+                disabled: Unpinned %{when}
+                enabled: Pinned %{when}
+            pinned_globally:
+                disabled: Unpinned %{when}
+                enabled: Pinned globally %{when}
+            private_topic: Made this topic a personal message %{when}
+            public_topic: Made this topic public %{when}
+            removed_group: Removed %{who} %{when}
+            removed_user: Removed %{who} %{when}
+            split_topic: Split this topic %{when}
+            tags_changed: Tags updated %{when}
+            topic_created: Created this topic %{when}
+            user_left: '%{who} removed themselves from this message %{when}'
+            visible:
+                disabled: Unlisted %{when}
+                enabled: Listed %{when}
         activity: Activity
         browser_update: Unfortunately, <a href="https://discourse.org/about#browser">your browser is unsupported</a>. Please <a href="https://browsehappy.com">switch to a supported browser</a> to view rich content, log in and reply.
         categories:
@@ -156,6 +201,10 @@ en:
                 inbox: Inbox
             profile: Profile
         views: Views
+    likes: Likes
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Log In
     most_recent_poster: Most Recent Poster
     next_page: next page →
@@ -176,6 +225,10 @@ en:
         subtitle: We looked everywhere but couldn't find the page you were looking for.
         title: Oops! That page doesn’t exist or is private.
     page_num: Page %{num}
+    post:
+        has_likes:
+            one: '%{count} Like'
+            other: '%{count} Likes'
     post_action_types:
         bookmark:
             description: Bookmark this post
@@ -265,6 +318,10 @@ en:
         short_time: a few seconds
         slow_down: You’ve performed this action too many times, please try again later.
         too_many_requests: You’ve performed this action too many times. Please wait %{time_left} before trying again.
+    reading_time: Reading time
+    reading_time_minutes:
+        one: "%{count} min \U0001F551"
+        other: "%{count} mins \U0001F551"
     recent_poster: Recent Poster
     rss_description:
         badge: '%{display_name} badge on %{site_title}'
@@ -284,9 +341,11 @@ en:
         top_yearly: Yearly top topics
         user_posts: Latest posts by @%{username}
         user_topics: Latest topics by @%{username}
+    rss_posts_in_topic: RSS feed of '%{topic}'
     rss_topics_in_category: RSS feed of topics in the '%{category}' category
     search:
         keyword_search_timeout: The search took too long. Try more specific keywords.
+    show_post_in_topic: show post in topic
     sign_up: Sign Up
     time:
         formats:

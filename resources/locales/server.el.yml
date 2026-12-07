@@ -25,15 +25,58 @@ el:
             - Οκτώβριος
             - Νοέμβριος
             - Δεκέμβριος
+    excerpt_image: εικόνα
+    flagging:
+        user_must_edit: <p>Αυτή η ανάρτηση έχει αναφερθεί από την κοινότητα και είναι προσωρινά κρυφή.</p>
+        you_must_edit: <p>Η ανάρτησή σου έχει αναφερθεί από την κοινότητα. Παρακαλώ <a href="%{path}">δες τα μηνύματά σου</a>.</p>
     frequent_poster: Συχνός Αναρτητής
     guidelines_topic:
         guidelines_title: Οδηγίες
     home_title: Αρχική Σελίδα
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} από %{username}'
     invalid_access: Δεν έχεις δικαίωμα να δεις τους πόρους που ζήτησες.
     invalid_params: 'Παρείχατε μη έγκυρες παραμέτρους στο αίτημα: %{message}'
     js:
         about:
             simple_title: Σχετικά
+        action_codes:
+            archived:
+                disabled: Αναιρέθηκε η αρχειοθέτηση %{when}
+                enabled: Αρχειοθετήθηκε %{when}
+            autobumped: Ωθήθηκε αυτόματα %{when}
+            autoclosed:
+                disabled: Άνοιξε %{when}
+                enabled: Έκλεισε %{when}
+            banner:
+                disabled: Αφαιρέθηκε από ανακοίνωση %{when}. Δε θα εμφανίζεται πλέον στην κορυφή κάθε σελίδας.
+                enabled: Έγινε ανακοίνωση %{when}. Θα εμφανίζεται στην κορυφή κάθε σελίδας μέχρι να κλείσει από το χρήστη.
+            category_changed: Η κατηγορία ενημερώθηκε %{when}
+            closed:
+                disabled: Άνοιξε %{when}
+                enabled: Έκλεισε %{when}
+            forwarded: Προώθησε το παραπάνω email
+            invited_group: Προσκάλεσε τον/την %{who} %{when}
+            invited_user: Προσκάλεσε τον/την %{who} %{when}
+            open_topic: Μετέτρεψε σε θέμα %{when}
+            pinned:
+                disabled: Ξεκαρφιτσώθηκε %{when}
+                enabled: Καρφιτσώθηκε %{when}
+            pinned_globally:
+                disabled: Ξεκαρφιτσώθηκε %{when}
+                enabled: Καρφιτσώθηκε καθολικά %{when}
+            private_topic: Έκανε αυτό το θέμα ένα προσωπικό μήνυμα στις %{when}
+            public_topic: Έκανε αυτό το θέμα δημόσιο %{when}
+            removed_group: Αφαίρεσε την ομάδα %{who} %{when}
+            removed_user: Αφαίρεσε την ομάδα %{who} %{when}
+            split_topic: Διαχώρισε αυτό το θέμα %{when}
+            tags_changed: Οι ετικέτες ενημερώθηκαν %{when}
+            topic_created: Δημιούργησε αυτό το θέμα %{when}
+            user_left: '%{who} αφαιρέθηκαν από αυτό το μήνυμα στις %{when}'
+            visible:
+                disabled: Έγινε κρυφό %{when}
+                enabled: Έγινε ορατό %{when}
         activity: Δραστηριότητα
         categories:
             category: Κατηγορία
@@ -144,6 +187,10 @@ el:
                 inbox: Εισερχόμενα
             profile: Προφίλ
         views: Προβολές
+    likes: Μου Αρέσει
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Σύνδεση
     most_recent_poster: Πιο Πρόσφατος Αναρτητής
     next_page: επόμενη σελίδα →
@@ -162,6 +209,10 @@ el:
         subtitle: Ψάξαμε παντού, αλλά δεν μπορέσαμε να βρούμε τη σελίδα που ψάχνατε.
         title: Ουπς! Αυτή η σελίδα δεν υπάρχει ή είναι ιδιωτική.
     page_num: Σελίδα %{num}
+    post:
+        has_likes:
+            one: '%{count} «Μου αρέσει»'
+            other: '%{count} «Μου αρέσει»'
     post_action_types:
         bookmark:
             description: Προσθήκη σελιδοδείκτη στην ανάρτηση
@@ -232,6 +283,10 @@ el:
         short_time: λίγα δευτερόλεπτα
         slow_down: Έχεις εκτελέσει αυτήν την ενέργεια πάρα πολλές φορές, δοκίμασε ξανά αργότερα.
         too_many_requests: Έχεις εκτελέσει αυτήν την ενέργεια πάρα πολλές φορές. Περίμενε %{time_left} πριν δοκιμάσεις ξανά.
+    reading_time: Χρόνος ανάγνωσης
+    reading_time_minutes:
+        one: "%{count} λ \U0001F551"
+        other: "%{count} λ \U0001F551"
     rss_description:
         badge: '%{display_name} παράσημο στην %{site_title}'
         group_mentions: Τελευταίες επισημάνσεις από %{group_name}
@@ -250,7 +305,9 @@ el:
         top_yearly: Ετήσια κορυφαία θέματα
         user_posts: Τελευταίες αναρτήσεις από @%{username}
         user_topics: Τελευταία θέματα από @%{username}
+    rss_posts_in_topic: RSS feed του '%{topic}'
     rss_topics_in_category: Ροή RSS των θεμάτων στην κατηγορία '%{category}'
+    show_post_in_topic: εμφάνιση ανάρτησης στο θέμα
     sign_up: Εγγραφείτε
     time:
         formats:

@@ -24,14 +24,55 @@ nb_NO:
             - oktober
             - november
             - desember
+    excerpt_image: bilde
+    flagging:
+        user_must_edit: <p>Dette innlegget ble rapportert av gemenskapen og er midlertidig skjult.</p>
+        you_must_edit: <p>Innlegget ditt ble flagget av samfunnet. Vennligst <a href="%{path}">sjekk meldingene dine</a>.</p>
     guidelines_topic:
         guidelines_title: Retningslinjer
     home_title: Hjem
+    inline_oneboxer:
+        topic_page_title_post_number_by_user: '#%{post_number} av %{username}'
     invalid_access: Du har ingen tilgang til denne resurssen.
     invalid_params: 'Du brukte feil parametre i forespørselen: %{message}'
     js:
         about:
             simple_title: Om
+        action_codes:
+            archived:
+                disabled: Arkivering opphevet %{when}
+                enabled: Arkivert %{when}
+            autobumped: Automatisk flyttet øverst %{when}
+            autoclosed:
+                disabled: Åpnet %{when}
+                enabled: Lukket %{when}
+            banner:
+                disabled: Fjernet dette banneret %{when}. Det vil ikke lenger vises på toppen av hver side.
+                enabled: Gjorde dette til et banner %{when}. Det vil vises på toppen av hver side inntil brukeren lukker det.
+            category_changed: Kategorien oppdatert %{when}
+            closed:
+                disabled: Åpnet %{when}
+                enabled: Lukket %{when}
+            forwarded: Videresendte e-posten ovenfor
+            invited_group: Inviterte %{who} %{when}
+            invited_user: Inviterte %{who} %{when}
+            open_topic: Konverterte dette til et emne %{when}
+            pinned:
+                disabled: Feste fjernet %{when}
+                enabled: Festet %{when}
+            pinned_globally:
+                disabled: Feste fjernet %{when}
+                enabled: Festet globalt %{when}
+            private_topic: Gjorde dette emnet om til en personlig melding %{when}
+            public_topic: Gjorde dette emnet offentlig %{when}
+            removed_group: Fjernet %{who} %{when}
+            removed_user: Fjernet %{who} %{when}
+            split_topic: Del opp dette emnet %{when}
+            tags_changed: Taggene oppdatert %{when}
+            user_left: '%{who} fjernet seg selv fra denne meldingen %{when}'
+            visible:
+                disabled: Skjult %{when}
+                enabled: Gjort synlig %{when}
         activity: Aktivitet
         categories:
             category: Kategori
@@ -130,6 +171,10 @@ nb_NO:
                 inbox: Innboks
             profile: Profil
         views: Visninger
+    likes: Likes
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Logg inn
     most_recent_poster: Ferskeste innlegg av
     next_page: neste side →
@@ -210,6 +255,10 @@ nb_NO:
         short_time: noen få sekunder
         slow_down: Du har utført denne handlingen for mange ganger, vennligst prøv igjen senere.
         too_many_requests: Du har utført denne handlingen for mange ganger. Vennligst vent %{time_left} før du prøver igjen.
+    reading_time: Lesetid
+    reading_time_minutes:
+        one: "%{count} minutt \U0001F551"
+        other: "%{count} minutter \U0001F551"
     rss_description:
         badge: '%{display_name} merke på %{site_title}'
         group_mentions: Siste omtalelser %{group_name}
@@ -227,6 +276,7 @@ nb_NO:
         top_yearly: Årets mest populære emner
         user_posts: Siste innlegg av @%{username}
         user_topics: Siste emner av @%{username}
+    rss_posts_in_topic: RSS-strøm av '%{topic}'
     rss_topics_in_category: RSS-strøm av emner i '%{category}'-kategorien
     sign_up: Registrer deg
     time:

@@ -1,0 +1,312 @@
+// Package excerpt is Discourse's ExcerptParser for plain excerpts: the
+// text of cooked HTML up to a length, quotes and oneboxes left out.
+//
+// Derived from Discourse (GPLv2): lib/excerpt_parser.rb and
+// lib/pretty_text.rb (excerpt, strip_image_wrapping, strip_oneboxed_media).
+package excerpt
+
+import (
+	"html"
+	"regexp"
+	"strings"
+	"unicode/utf8"
+
+	xhtml "golang.org/x/net/html"
+	"golang.org/x/net/html/atom"
+)
+
+// Options are the ExcerptParser options Disgo passes.
+type Options struct {
+	StripLinks   bool
+	TextEntities bool
+	StripImages  bool
+}
+
+var (
+	customExcerptRe = regexp.MustCompile(`<\s*(span|div)[^>]*class\s*=\s*['"]excerpt['"][^>]*>`)
+	emojiRe         = regexp.MustCompile(`\A:\w+:\z`)
+)
+
+// Of is PrettyText.excerpt(html, length, options).
+func Of(cooked string, length int, o Options) string {
+	if strings.TrimSpace(cooked) == "" {
+		return ""
+	}
+	doc := clean(cooked)
+	if strings.Contains(doc, "excerpt") && customExcerptRe.MatchString(doc) {
+		length = len(doc)
+	}
+	p := &parser{length: length, o: o}
+	p.parse(doc)
+	p.closeLink()
+	out := strings.TrimSpace(p.out.String())
+	if o.TextEntities {
+		out = html.UnescapeString(out)
+	}
+	return out
+}
+
+// PlainText is ExcerptParser.to_plain_text: tags removed, entities
+// decoded; "" for nothing.
+func PlainText(s string) string {
+	return html.UnescapeString(tagRe.ReplaceAllString(s, ""))
+}
+
+var tagRe = regexp.MustCompile(`<[^>]*>`)
+
+// clean is PrettyText.excerpt's fragment pass: lightbox meta, audio and
+// video removed, serialized back to HTML.
+func clean(s string) string {
+	body := &xhtml.Node{Type: xhtml.ElementNode, Data: "body", DataAtom: atom.Body}
+	nodes, err := xhtml.ParseFragment(strings.NewReader(s), body)
+	if err != nil {
+		return s
+	}
+	var b strings.Builder
+	for _, n := range nodes {
+		strip(n)
+		if drop(n) {
+			continue
+		}
+		_ = xhtml.Render(&b, n)
+	}
+	return b.String()
+}
+
+func hasClass(n *xhtml.Node, class string) bool {
+	for _, a := range n.Attr {
+		if a.Key == "class" {
+			for _, c := range strings.Fields(a.Val) {
+				if c == class {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
+func drop(n *xhtml.Node) bool {
+	return n.Type == xhtml.ElementNode && (n.Data == "audio" || n.Data == "video" || hasClass(n, "video-onebox"))
+}
+
+func strip(n *xhtml.Node) {
+	for c := n.FirstChild; c != nil; {
+		next := c.NextSibling
+		if drop(c) || (hasClass(c, "meta") && insideLightbox(c)) {
+			n.RemoveChild(c)
+		} else {
+			strip(c)
+		}
+		c = next
+	}
+}
+
+func insideLightbox(n *xhtml.Node) bool {
+	for p := n.Parent; p != nil; p = p.Parent {
+		if hasClass(p, "lightbox-wrapper") {
+			return true
+		}
+	}
+	return false
+}
+
+type parser struct {
+	length, current       int
+	o                     Options
+	out                   strings.Builder
+	inA, inQuote, inSumm  bool
+	startExcerpt, hashtag bool
+	detailsDepth          int
+	done                  bool
+}
+
+func (p *parser) parse(doc string) {
+	z := xhtml.NewTokenizer(strings.NewReader(doc))
+	for !p.done {
+		switch z.Next() {
+		case xhtml.ErrorToken:
+			return
+		case xhtml.TextToken:
+			p.characters(html.UnescapeString(string(z.Text())), true, true, true)
+		case xhtml.StartTagToken:
+			t := z.Token()
+			p.start(t)
+			if voidElement(t.Data) {
+				p.end(t.Data)
+			}
+		case xhtml.SelfClosingTagToken:
+			t := z.Token()
+			p.start(t)
+			p.end(t.Data)
+		case xhtml.EndTagToken:
+			t := z.Token()
+			p.end(t.Data)
+		}
+	}
+}
+
+func voidElement(name string) bool {
+	switch name {
+	case "br", "img", "hr", "input", "meta", "link", "area", "base", "col", "embed", "param", "source", "track", "wbr":
+		return true
+	}
+	return false
+}
+
+func attr(t xhtml.Token, key string) (string, bool) {
+	for _, a := range t.Attr {
+		if a.Key == key {
+			return a.Val, true
+		}
+	}
+	return "", false
+}
+
+func (p *parser) suppressed() bool {
+	return p.inQuote || p.detailsDepth > 1 || (p.detailsDepth == 1 && !p.inSumm)
+}
+
+func (p *parser) start(t xhtml.Token) {
+	class, _ := attr(t, "class")
+	switch t.Data {
+	case "img":
+		alt, _ := attr(t, "alt")
+		if strings.Contains(class, "emoji") {
+			p.characters(alt, true, true, true)
+			return
+		}
+		if p.o.StripImages {
+			return
+		}
+		title, _ := attr(t, "title")
+		switch {
+		case strings.TrimSpace(alt) != "":
+			p.characters("["+alt+"]", true, true, true)
+		case strings.TrimSpace(title) != "":
+			p.characters("["+title+"]", true, true, true)
+		default:
+			p.characters("[image]", true, true, true)
+		}
+	case "a":
+		if !p.o.StripLinks {
+			p.includeTag(t)
+			p.inA = !p.suppressed()
+		}
+	case "aside": // quotes and oneboxes; no keep options are ported
+		p.inQuote = true
+	case "article":
+		if class == "onebox-body" {
+			p.inQuote = true
+		}
+	case "header":
+		for _, c := range strings.Fields(class) {
+			if c == "source" {
+				p.inQuote = true
+			}
+		}
+	case "div", "span":
+		switch {
+		case strings.Contains(class, "excerpt") && !strings.Contains(class, "excerpt hidden"):
+			p.out.Reset()
+			p.current, p.inA, p.startExcerpt = 0, false, true
+		case strings.Contains(class, "hashtag-icon-placeholder"):
+			p.hashtag = true
+			p.includeTag(t)
+		}
+	case "details":
+		p.detailsDepth++
+	case "summary":
+		if p.detailsDepth == 1 && !p.inSumm {
+			p.inSumm = true
+			p.characters("▶ ", false, false, false)
+		}
+	}
+}
+
+func (p *parser) end(name string) {
+	switch name {
+	case "a":
+		p.closeLink()
+	case "p", "br":
+		p.characters(" ", true, true, true)
+	case "aside":
+		p.inQuote = false
+	case "details":
+		p.detailsDepth--
+	case "summary":
+		if p.detailsDepth == 1 {
+			p.inSumm = false
+		}
+	case "div", "span":
+		if p.startExcerpt {
+			p.done = true
+			return
+		}
+		if p.hashtag {
+			p.characters("</span>", false, false, false)
+		}
+	}
+}
+
+func (p *parser) includeTag(t xhtml.Token) {
+	var b strings.Builder
+	b.WriteString("<" + t.Data + " ")
+	for i, a := range t.Attr {
+		if i > 0 {
+			b.WriteString(" ")
+		}
+		v := strings.NewReplacer("&", "&amp;", `"`, "&#34;", "<", "&lt;", ">", "&gt;").Replace(a.Val)
+		b.WriteString(a.Key + `="` + v + `"`)
+	}
+	b.WriteString(">")
+	p.characters(b.String(), false, false, false)
+}
+
+// characters is ExcerptParser#characters: text counted against the
+// length, truncated with an ellipsis once it runs over.
+func (p *parser) characters(s string, truncate, count, encode bool) {
+	if p.suppressed() || p.done {
+		return
+	}
+	n := utf8.RuneCountInString(s)
+	if count && p.current+n > p.length {
+		keep := max(0, p.length-p.current-1)
+		if truncate && !emojiRe.MatchString(s) {
+			r := []rune(s)
+			slice := string(r[:min(keep+1, len(r))])
+			if encode {
+				slice = escape(slice)
+			}
+			p.out.WriteString(slice)
+		}
+		if p.o.TextEntities {
+			p.out.WriteString("...")
+		} else {
+			p.out.WriteString("&hellip;")
+		}
+		p.closeLink()
+		p.done = true
+		return
+	}
+	if encode {
+		s = escape(s)
+	}
+	p.out.WriteString(s)
+	if count {
+		p.current += n
+	}
+}
+
+func (p *parser) closeLink() {
+	if !p.inA {
+		return
+	}
+	p.out.WriteString("</a>")
+	p.inA = false
+}
+
+// escape is ERB::Util.html_escape.
+func escape(s string) string {
+	return strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;", "'", "&#39;").Replace(s)
+}

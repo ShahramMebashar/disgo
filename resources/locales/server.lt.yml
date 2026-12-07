@@ -23,14 +23,57 @@ lt:
             - Spalis
             - Lapkritis
             - Gruodis
+    excerpt_image: paveikslėlis
+    flagging:
+        user_must_edit: <p>Šis įrašas buvo pažymėtas bendruomenės ir yra laikinai paslėptas.</p>
+        you_must_edit: <p>Jūsų įrašą pažymėjo bendruomenė. Prašome <a href="%{path}">pamatyti savo pranešimus</a>.</p>
     guidelines_topic:
         guidelines_title: Instrukcijos
     home_title: Pradinis
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} nuo %{username}'
     invalid_access: Jums neleidžiama peržiūrėti prašomo šaltinio.
     invalid_params: 'Jūs pateikėte negaliojančius parametrus užklausai: %{message}'
     js:
         about:
             simple_title: Apie
+        action_codes:
+            archived:
+                disabled: Nearchyvuota %{when}
+                enabled: Archyvuota %{when}
+            autobumped: Automatiškai pakelti %{when}
+            autoclosed:
+                disabled: Atidaryta %{when}
+                enabled: Uždaryta %{when}
+            banner:
+                disabled: Pašalinta ši reklamjuostė %{when}. Ji nebebus rodoma kiekvieno puslapio viršuje.
+                enabled: Padarė šią reklamjuostę %{when}. Ji pasirodys kiekvieno puslapio viršuje, kol jos neišjungs vartotojas.
+            category_changed: Kategorija atnaujinta %{when}
+            closed:
+                disabled: Atidaryta %{when}
+                enabled: Uždaryta %{when}
+            forwarded: Persiųstas aukščiau nurodytas el. laiškas
+            invited_group: Pakvietė %{who} %{when}
+            invited_user: Pakvietė %{who} %{when}
+            open_topic: Konvertuota į temą %{when}
+            pinned:
+                disabled: Neprisegta %{when}
+                enabled: Prisegta %{when}
+            pinned_globally:
+                disabled: Neprisegta %{when}
+                enabled: Prisegta globaliai %{when}
+            private_topic: Pakeisti temą į asmeninę žinutę %{when}
+            public_topic: Ši tema tapo vieša %{when}
+            removed_group: Pašalino %{who} %{when}
+            removed_user: Pašalino %{who} %{when}
+            split_topic: Padalinti temą %{when}
+            tags_changed: Žymos atnaujintos %{when}
+            topic_created: Sukūrė šią temą %{when}
+            user_left: '%{who} išėjo iš šio pokalbio %{when}'
+            visible:
+                disabled: Neįtraukta į sąrašą %{when}
+                enabled: Įtraukta į sąrašą %{when}
         activity: Aktyvumas
         browser_update: Deja, <a href="https://discourse.org/about#browser">jūsų naršyklė nėra palaikoma</a>. Norėdami peržiūrėti išsamų turinį, prisijungti ir atsakyti, prašome <a href="https://browsehappy.com">pereiti prie palaikomos naršyklės</a>.
         categories:
@@ -158,6 +201,12 @@ lt:
                 inbox: Pranešimų dėžutė
             profile: Profilis
         views: Peržiūros
+    likes: Patikimai
+    likes_count:
+        few: '%{count} ❤'
+        many: '%{count} ❤'
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Prisijungti
     next_page: kitas puslapis →
     not_found: Nepavyko rasti prašomo URL ar šaltinio.
@@ -170,6 +219,12 @@ lt:
         see_more: Daugiau
         title: Oi! Šis puslapis neegzistuoja arba yra privatus.
     page_num: '%{num} Puslapis '
+    post:
+        has_likes:
+            few: '%{count} Patinka'
+            many: '%{count} Patinka'
+            one: '%{count} patinka'
+            other: '%{count} patinka'
     post_action_types:
         bookmark:
             description: Išsaugoti šį įrašą
@@ -257,6 +312,12 @@ lt:
         short_time: kelios sekundės
         slow_down: Šį veiksmą atlikote per daug kartų, vėliau bandykite dar kartą.
         too_many_requests: Jūs atlikote šį veiksmą per daug kartų. Prašome palaukti %{time_left} prieš bandant dar kartą.
+    reading_time: Skaitymo laikas
+    reading_time_minutes:
+        few: "%{count} minutės \U0001F551"
+        many: "%{count} minučių \U0001F551"
+        one: "%{count} minutė \U0001F551"
+        other: "%{count} minučių \U0001F551"
     rss_description:
         badge: '%{display_name} ženklelis puslapyje %{site_title}'
         group_mentions: Naujausi minėjimai iš %{group_name}
@@ -275,6 +336,7 @@ lt:
         top_yearly: Metų Top temos
         user_posts: Naujausi įrašai nario@%{username}
         user_topics: Naujausios temos nario @%{username}
+    rss_posts_in_topic: RSS iš '%{topic}'
     sign_up: Registruotis
     time:
         formats:

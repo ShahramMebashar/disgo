@@ -32,15 +32,60 @@ pl_PL:
             - Październik
             - Listopad
             - Grudzień
+    excerpt_image: zdjęcie
+    flagging:
+        user_must_edit: <p>Ten wpis został oflagowany przez społeczność i został tymczasowo ukryty.</p>
+        you_must_edit: <p>Twój wpis został oflagowany przez społeczność. Sprawdź <a href="%{path}">swoje prywatne wiadomości</a>.</p>
     frequent_poster: Aktywny uczestnik
     guidelines_topic:
         guidelines_title: Wytyczne
     home_title: Strona główna
+    inline_oneboxer:
+        concurrency_not_allowed: Jednoczesne żądania konwersji adresów URL na wbudowane pola jednoskrzynkowe są niedozwolone. Prosimy o wysyłanie jednej prośby na raz.
+        too_many_urls: Nie można przekonwertować więcej niż 10 adresów URL na wbudowane pola jednoskrzynkowe w jednym żądaniu.
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} przez %{username}'
     invalid_access: Nie jesteś uprawniony, by zobaczyć żądane źródło.
     invalid_params: 'Zapytanie zawiera nieprawidłowy parametr: %{message}.'
     js:
         about:
             simple_title: O stronie
+        action_codes:
+            archived:
+                disabled: Dearchiwizacja %{when}
+                enabled: Archiwizacja %{when}
+            autobumped: Automatycznie podbity %{when}
+            autoclosed:
+                disabled: Otworzenie %{when}
+                enabled: Zamknięcie %{when}
+            banner:
+                disabled: Usunięto ten baner %{when}. Nie będzie już pojawiać się u góry każdej strony.
+                enabled: Ustawił ten baner %{when}. Będzie widoczny na górze każdej strony, póki nie zostanie ukryty przez użytkownika.
+            category_changed: Kategoria zaktualizowana %{when}
+            closed:
+                disabled: Otworzenie %{when}
+                enabled: Zamknięcie %{when}
+            forwarded: Przekazano powyższy email
+            invited_group: '%{who} Został zaproszony %{when}'
+            invited_user: '%{who} Został zaproszony %{when}'
+            open_topic: Przekonwertowano to na temat %{when}
+            pinned:
+                disabled: Odpięcie %{when}
+                enabled: Przypięty %{when}
+            pinned_globally:
+                disabled: Odpięcie %{when}
+                enabled: Globalne przypięcie %{when}
+            private_topic: Przekształcił(a) ten temat w prywatną wiadomość %{when}
+            public_topic: Upublicznij ten temat %{when}
+            removed_group: '%{who} Został usunięty %{when}'
+            removed_user: '%{who} Został usunięty %{when}'
+            split_topic: Podziel ten temat %{when}
+            tags_changed: Tagi zaktualizowane %{when}
+            topic_created: Utworzono ten temat %{when}
+            user_left: '%{who} usunął siebie z tej konwersacji %{when}'
+            visible:
+                disabled: Zastrzeżony %{when}
+                enabled: Wylistowanie %{when}
         activity: Aktywność
         browser_update: Niestety, <a href="https://discourse.org/about#browser">Twoja przeglądarka nie jest obsługiwana</a>. Proszę <a href="https://browsehappy.com">przełączyć się na obsługiwaną przeglądarkę</a>, aby wyświetlać pełną zawartość, zalogować się i odpowiedzieć.
         categories:
@@ -168,6 +213,12 @@ pl_PL:
                 inbox: Skrzynka odbiorcza
             profile: Profil
         views: Odsłony
+    likes: Polubienia
+    likes_count:
+        few: '%{count} ❤'
+        many: '%{count} ❤'
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Logowanie
     most_recent_poster: Autor najnowszego wpisu
     next_page: następna strona →
@@ -188,6 +239,12 @@ pl_PL:
         subtitle: Szukaliśmy wszędzie, ale nie znaleźliśmy poszukiwanej strony
         title: Ups! Ta strona nie istnieje lub jest prywatna.
     page_num: Strona %{num}
+    post:
+        has_likes:
+            few: '%{count} polubienia'
+            many: '%{count} polubień'
+            one: '%{count} polubienie'
+            other: '%{count} polubień'
     post_action_types:
         bookmark:
             description: Dodaj ten wpis do zakładek
@@ -283,6 +340,12 @@ pl_PL:
         short_time: kilka sekund
         slow_down: Wykonałeś/łaś tę akcję zbyt wiele razy, spróbuj ponownie później.
         too_many_requests: Wykonałeś/łaś tę akcję zbyt wiele razy, spróbuj ponownie za %{time_left}.
+    reading_time: Czas odczytu
+    reading_time_minutes:
+        few: "%{count} minuty \U0001F551"
+        many: "%{count} minut \U0001F551"
+        one: "%{count} minuta \U0001F551"
+        other: "%{count} minut \U0001F551"
     recent_poster: Autor ostatniego wpisu
     rss_description:
         badge: '%{display_name}odznaka na%{site_title}'
@@ -302,9 +365,11 @@ pl_PL:
         top_yearly: Popularnie tematy w tym roku
         user_posts: Ostatnie wpisy @%{username}
         user_topics: Ostatnie tematy @%{username}
+    rss_posts_in_topic: Kanał RSS tematu '%{topic}'
     rss_topics_in_category: Kanał RSS tematów z kategorii '%{category}'
     search:
         keyword_search_timeout: Wyszukiwanie trwało zbyt długo. Wypróbuj bardziej szczegółowe słowa kluczowe.
+    show_post_in_topic: pokaż post w temacie
     sign_up: Rejestracja
     time:
         formats:

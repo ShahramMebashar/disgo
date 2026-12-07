@@ -25,15 +25,57 @@ fa_IR:
             - اکتبر
             - نوامبر
             - دسامبر
+    excerpt_image: تصویر
+    flagging:
+        user_must_edit: <p>این نوشته توسط انجمن پرچم‌گذاری شده و به طور موقت مخفی است.</p>
+        you_must_edit: <p>پست شما توسط انجمن پرچم گذاری شد. لطفا <a href="%{path}">پیام های خود را ببینید</a>.</p>
     frequent_poster: نویسنده مکرر
     guidelines_topic:
         guidelines_title: راهنماها
     home_title: خانه
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} توسط %{username}'
     invalid_access: شما اجازه مشاهده منبع درخواست شده را ندارید.
     invalid_params: 'شما پارامترهای نامعتبری را به درخواست ارائه کردید: %{message}'
     js:
         about:
             simple_title: درباره
+        action_codes:
+            archived:
+                disabled: در %{when} از بایگانی درآمد
+                enabled: در %{when} بایگانی شد
+            autobumped: این مطلب %{when} به صدر مطالب آورده شد.
+            autoclosed:
+                disabled: در %{when} باز شد
+                enabled: در %{when} بسته شد
+            banner:
+                disabled: این بنر در %{when} حذف شده و دیگر در بالای صفحات نمایش داده نمی‌شود.
+                enabled: این در %{when} یک بنر شد و تا زمانی که کاربر آن را ببندد بالای صفحه خواهد ماند.
+            category_changed: دسته‌بندی به‌روزرسانی شد %{when}
+            closed:
+                disabled: در %{when} باز شد
+                enabled: در %{when} بسته شد
+            forwarded: ایمیل بالا را فوروارد کرد
+            invited_group: '%{who} در %{when} دعوت شده'
+            invited_user: '%{who} در %{when} دعوت شده'
+            open_topic: به تاپیک تبدیل شد در %{when}
+            pinned:
+                disabled: در %{when} سنجاق برداشته شد
+                enabled: در %{when} سنجاق شد
+            pinned_globally:
+                disabled: در %{when} سنجاق برداشته شد
+                enabled: در %{when} به صورت سراسری سنجاق شد
+            private_topic: این موضوع در %{when} یک پیغام خصوصی شده
+            public_topic: این موضوع در %{when} عمومی شده
+            removed_group: '%{who} در %{when} حذف شد'
+            removed_user: '%{who} در %{when} حذف شد'
+            split_topic: این موضوع %{when} جدا شد
+            tags_changed: برچسب‌ها به‌روزرسانی شدند %{when}
+            user_left: '%{who}%{when} خود را از این پیغام حذف کرد.'
+            visible:
+                disabled: در %{when} از فهرست پاک شد
+                enabled: در %{when} وارد فهرست شد
         activity: فعالیت
         categories:
             category: دسته‌بندی
@@ -142,6 +184,10 @@ fa_IR:
                 inbox: صندوق دریافت
             profile: نمایه
         views: نمایش‌ها
+    likes: پسند‌ها
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: ورود
     most_recent_poster: جدیدترین نویسنده‌ها
     next_page: صفحه بعد ←
@@ -154,6 +200,10 @@ fa_IR:
         see_more: بیشتر
         title: اوه! صفحه وجود ندارد یا خصوصی‌ است.
     page_num: صفحه %{num}
+    post:
+        has_likes:
+            one: '%{count} پسندیده'
+            other: '%{count} پسندیده'
     post_action_types:
         bookmark:
             description: نشانک‌گذاری این فرسته
@@ -224,6 +274,10 @@ fa_IR:
         short_time: چند ثانیه
         slow_down: شما این عمل را بارها انجام داده اید، لطفاً بعداً دوباره امتحان کنید.
         too_many_requests: شما این عمل را بارها انجام داده اید. لطفاً قبل از تلاش مجدد %{time_left} صبر کنید.
+    reading_time: زمان مطالعه
+    reading_time_minutes:
+        one: "%{count} دقیقه \U0001F551"
+        other: "%{count} دقیقه \U0001F551"
     rss_description:
         badge: نشان %{display_name} در %{site_title}
         group_mentions: آخرین اشاره‌ها از %{group_name}
@@ -242,7 +296,9 @@ fa_IR:
         top_yearly: برترین موضوعات سالانه
         user_posts: آخرین فرسته‌ها از @%{username}
         user_topics: آخرین موضوعات توسط @%{username}
+    rss_posts_in_topic: خوراک '%{topic}'
     rss_topics_in_category: خوارک موضوعات دسته‌‌بندی '%{category}'
+    show_post_in_topic: نمایش پست در موضوع
     sign_up: ثبت نام
     time:
         formats:

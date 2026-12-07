@@ -24,15 +24,57 @@ ko:
             - 10월
             - 11월
             - 12월
+    excerpt_image: 이미지
+    flagging:
+        user_must_edit: <p>게시물이 신고되었기 때문에 일시적으로 보이지 않습니다.</p>
+        you_must_edit: <p>커뮤니티에서 게시물을 신고했습니다. <a href="%{path}">메시지를 참조</a>하세요.</p>
     frequent_poster: 자주 게시하는 사용자
     guidelines_topic:
         guidelines_title: 가이드라인
     home_title: 홈
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '%{username} 님의 게시물 #%{post_number}'
     invalid_access: 요청한 리소스를 볼 권한이 없습니다.
     invalid_params: 요청에 유효하지 않은 파라미터를 제공했습니다. %{message}
     js:
         about:
             simple_title: 정보
+        action_codes:
+            archived:
+                disabled: '%{when}에 보관 취소됨'
+                enabled: '%{when}에 보관됨'
+            autobumped: '%{when}에 자동으로 끌어 올려짐'
+            autoclosed:
+                disabled: '%{when}에 열림'
+                enabled: '%{when}에 닫힘'
+            banner:
+                disabled: '%{when}에 이 배너를 제거했습니다. 더 이상 모든 페이지의 상단에 표시되지 않습니다.'
+                enabled: '%{when}에 배너를 만들었습니다. 사용자가 닫을 때까지 모든 페이지의 상단에 표시됩니다.'
+            category_changed: '%{when}에 카테고리 업데이트됨'
+            closed:
+                disabled: '%{when}에 열림'
+                enabled: '%{when}에 닫힘'
+            forwarded: 위의 이메일을 전달했습니다.
+            invited_group: '%{when}에 %{who}님이 초대됨'
+            invited_user: '%{when}에 %{who}님이 초대됨'
+            open_topic: '%{when}에 글로 변경됨'
+            pinned:
+                disabled: '%{when}에 고정 해제됨'
+                enabled: '%{when}에 고정됨'
+            pinned_globally:
+                disabled: '%{when}에 고정 해제됨'
+                enabled: '%{when}에 전체적으로 고정됨'
+            private_topic: '%{when}에 이 글을 개인 메시지로 변경'
+            public_topic: 이 글을 %{when}에 공개
+            removed_group: '%{when}에 %{who}님이 삭제됨'
+            removed_user: '%{when}에 %{who}님이 삭제됨'
+            split_topic: 이 글을 %{when}에 분리
+            tags_changed: '%{when}에 태그 업데이트됨'
+            user_left: '%{who} 님이 %{when}에 이 메시지에서 자신을 제거함'
+            visible:
+                disabled: '%{when}에 목록에서 감춤'
+                enabled: '%{when}에 목록에 게시'
         activity: 활동
         categories:
             category: 카테고리
@@ -131,6 +173,9 @@ ko:
                 inbox: 받은 편지함
             profile: 프로필
         views: 조회수
+    likes: 좋아요
+    likes_count:
+        other: '%{count} ❤'
     log_in: 로그인
     most_recent_poster: 최근 게시자
     next_page: 다음 페이지 →
@@ -145,6 +190,9 @@ ko:
         see_more: 더 보기
         title: 이 페이지가 존재하지 않거나 비공개입니다.
     page_num: '%{num}페이지 '
+    post:
+        has_likes:
+            other: '%{count}개의 좋아요'
     post_action_types:
         bookmark:
             description: 이 게시물 북마크하기
@@ -225,6 +273,9 @@ ko:
         short_time: 몇초
         slow_down: 이 작업을 너무 많이 수행했습니다. 나중에 다시 시도하세요.
         too_many_requests: 이 작업을 너무 많이 수행했습니다. %{time_left} 후 다시 시도하세요.
+    reading_time: 읽은 시간
+    reading_time_minutes:
+        other: "%{count}분 \U0001F551"
     rss_description:
         badge: '%{site_title}의 %{display_name} 배지'
         group_mentions: '%{group_name}의 최신 멘션'
@@ -243,6 +294,7 @@ ko:
         top_yearly: 연간 주요 주제
         user_posts: '@%{username} 님의 최신 게시물'
         user_topics: '@%{username} 님의 최신 주제'
+    rss_posts_in_topic: '''%{topic}''의 RSS 피드'
     rss_topics_in_category: '''%{category}'' 카테고리 내 주제의 RSS 피드  '
     sign_up: 회원가입
     time:

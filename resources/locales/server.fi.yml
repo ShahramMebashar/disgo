@@ -25,15 +25,57 @@ fi:
             - Lokakuu
             - Marraskuu
             - Joulukuu
+    excerpt_image: kuva
+    flagging:
+        user_must_edit: <p>Tämä viesti on liputettu ja on siksi piilotettu väliaikaisesti.</p>
+        you_must_edit: <p>Muu yhteisö liputti viestisi. Käy lukemassa <a href="%{path}">saapuneet viestisi</a>.</p>
     frequent_poster: Usein kirjoittava
     guidelines_topic:
         guidelines_title: Ohjeet
     home_title: Aloitus
+    inline_oneboxer:
+        topic_page_title_post_number: '%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} käyttäjältä %{username}'
     invalid_access: Sinulla ei ole oikeutta nähdä pyydettyä resurssia.
     invalid_params: 'Annoit virheelliset parametrit pyyntöön: %{message}'
     js:
         about:
             simple_title: Tietoa
+        action_codes:
+            archived:
+                disabled: Palautettu arkistosta %{when}
+                enabled: Arkistoitu %{when}
+            autobumped: Nostettu automaattisesti %{when}
+            autoclosed:
+                disabled: Avattu %{when}
+                enabled: Suljettu %{when}
+            banner:
+                disabled: Poistettu banneri näkyvistä %{when}. Sitä ei enää näytetä jokaisen sivun ylälaidassa.
+                enabled: Asetettu banneriksi %{when}. Se näytetään jokaisen sivun ylälaidassa, kunnes käyttäjä kuittaa sen nähdyksi.
+            category_changed: Alue on päivitetty %{when}
+            closed:
+                disabled: Avattu %{when}
+                enabled: Suljettu %{when}
+            forwarded: Välitetty yllä oleva sähköposti
+            invited_group: Kutsui käyttäjän %{who} %{when}
+            invited_user: Kutsui käyttäjän %{who} %{when}
+            open_topic: Muunsi tämän ketjuksi %{when}
+            pinned:
+                disabled: Kiinnitys poistettu %{when}
+                enabled: Kiinnitetty %{when}
+            pinned_globally:
+                disabled: Kiinnitys poistettu %{when}
+                enabled: Kiinnitetty sivuston laajuisesti %{when}
+            private_topic: Muutettu yksityiseksi keskusteluksi %{when}
+            public_topic: Muutettu ketju julkiseksi %{when}
+            removed_group: Poistettu käyttäjä %{who} %{when}
+            removed_user: Poistettu käyttäjä %{who} %{when}
+            split_topic: Ketju jaettu %{when}
+            tags_changed: Tunnisteet on päivitetty %{when}
+            user_left: '%{who} poisti itsensä tästä viestistä %{when}'
+            visible:
+                disabled: Listaus peruttu %{when}
+                enabled: Listattu %{when}
         activity: Toiminta
         browser_update: Valitettavasti <a href="https://discourse.org/about#browser">selaintasi ei tueta</a>. <a href="https://browsehappy.com">Vaihda tuettuun selaimeen</a>, niin voit katsella monipuolista sisältöä, kirjautua sisään ja vastata.
         categories:
@@ -148,6 +190,10 @@ fi:
                 inbox: Saapuneet
             profile: Profiili
         views: Katseluita
+    likes: Tykkäykset
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Kirjaudu
     most_recent_poster: Uusin kirjoittaja
     next_page: seuraava sivu →
@@ -162,6 +208,10 @@ fi:
         see_more: Lisää
         title: Hups! Sivua ei ole tai se on yksityinen.
     page_num: Sivu %{num}
+    post:
+        has_likes:
+            one: '%{count} tykkäys'
+            other: '%{count} tykkäystä'
     post_action_types:
         bookmark:
             description: Lisää viesti kirjanmerkkeihin
@@ -249,6 +299,10 @@ fi:
         short_time: muutama sekunti
         slow_down: Olet suorittanut toiminnon liian monta kertaa. Kokeile myöhemmin uudelleen.
         too_many_requests: Olet suorittanut toiminnon liian monta kertaa. Odota %{time_left} ja yritä sitten uudelleen.
+    reading_time: Lukuaika
+    reading_time_minutes:
+        one: "%{count} minuutti \U0001F551"
+        other: "%{count} minuuttia \U0001F551"
     rss_description:
         badge: Kunniamerkki %{display_name} sivustolla %{site_title}
         group_mentions: Uusimmat maininnat ryhmässä %{group_name}
@@ -267,7 +321,9 @@ fi:
         top_yearly: Vuoden parhaat ketjut
         user_posts: Viimeisimmät viestit käyttäjältä @%{username}
         user_topics: Viimeisimmät ketjut käyttäjältä @%{username}
+    rss_posts_in_topic: ketjun '%{topic}' RSS-syöte
     rss_topics_in_category: RSS-syötteet alueen '%{category}' ketjuista
+    show_post_in_topic: näytä viesti ketjussa
     sign_up: Rekisteröidy
     time:
         formats:

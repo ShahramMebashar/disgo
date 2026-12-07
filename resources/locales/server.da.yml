@@ -24,15 +24,57 @@ da:
             - Oktober
             - November
             - December
+    excerpt_image: billede
+    flagging:
+        user_must_edit: <p>Dette indlæg er blevet anmeldt af fællesskabet, og er midlertidigt skjult.</p>
+        you_must_edit: <p>Dit indlæg blev anmeldt af fællesskabet. Venligst <a href="%{path}">se dine beskeder</a>.</p>
     frequent_poster: Hyppig forfatter
     guidelines_topic:
         guidelines_title: Retningslinjer
     home_title: Hjem
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} af %{username}'
     invalid_access: Du har ikke tilladelse til at se den anmodede ressource.
     invalid_params: 'Du leverede ugyldige parametre til anmodningen: %{message}'
     js:
         about:
             simple_title: Om
+        action_codes:
+            archived:
+                disabled: Fjernet fra arkivet %{when}
+                enabled: Arkiveret %{when}
+            autobumped: Automatisk 'bumpet' %{when}
+            autoclosed:
+                disabled: Åbnet %{when}
+                enabled: Lukket %{when}
+            banner:
+                disabled: Fjernede banneret %{when}. Det vil ikke længere vises i toppen af alle sider.
+                enabled: Lavede dette til et banner %{when}. Emnet bliver vist på toppen af alle sider indtil det bliver afskediget af brugeren.
+            category_changed: Kategori opdateret %{when}
+            closed:
+                disabled: Åbnet %{when}
+                enabled: Lukket %{when}
+            forwarded: Videresendte ovenstående e-mail
+            invited_group: Inviterede %{who} %{when}
+            invited_user: Inviterede %{who} %{when}
+            open_topic: Konverterede dette til et emne %{when}
+            pinned:
+                disabled: Frigjort %{when}
+                enabled: Fastgjort %{when}
+            pinned_globally:
+                disabled: Frigjort %{when}
+                enabled: Globalt fastgjort %{when}
+            private_topic: Gjorde dette emne til en privat besked %{when}
+            public_topic: Offentliggjorde dette emne %{when}
+            removed_group: Fjernede %{who} %{when}
+            removed_user: Fjernede %{who} %{when}
+            split_topic: Delte dette emne op %{when}
+            tags_changed: Tags opdateret %{when}
+            user_left: '%{who} fjernede sig selv fra denne besked %{when}'
+            visible:
+                disabled: Unoteret %{when}
+                enabled: Listet %{when}
         activity: Aktivitet
         categories:
             category: Kategori
@@ -135,6 +177,10 @@ da:
                 inbox: Indbakke
             profile: Profil
         views: Visninger
+    likes: Synes godt om
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Log ind
     most_recent_poster: Seneste forfatter
     next_page: næste side →
@@ -148,6 +194,10 @@ da:
         see_more: Flere
         title: Ups! Den side eksisterer ikke eller også er den privat.
     page_num: Side %{num}
+    post:
+        has_likes:
+            one: '%{count} Synes om'
+            other: '%{count} Synes om'
     post_action_types:
         bookmark:
             description: Bogmærk dette indlæg
@@ -223,6 +273,10 @@ da:
         short_time: et par sekunder
         slow_down: Du har udført denne handling for mange gange, prøv venligst igen senere.
         too_many_requests: Du har udført denne handling for mange gange. Vent venligst %{time_left} før du prøver igen.
+    reading_time: Læsetid
+    reading_time_minutes:
+        one: "%{count} min \U0001F551"
+        other: "%{count} min \U0001F551"
     rss_description:
         badge: '%{display_name} emblem på %{site_title}'
         group_mentions: Seneste nævnelser fra %{group_name}
@@ -240,6 +294,7 @@ da:
         top_yearly: Top-emner per år
         user_posts: Seneste indlæg af @%{username}
         user_topics: Sidste emner af @%{username}
+    rss_posts_in_topic: RSS-feed for emnet '%{topic}'
     rss_topics_in_category: RSS-feed for emner i kategorien '%{category}'
     sign_up: Tilmeld dig
     time:

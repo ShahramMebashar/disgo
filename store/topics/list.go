@@ -109,8 +109,10 @@ const listColumns = `select topics.id, topics.title, topics.fancy_title, topics.
 // the SQL inlines them as the reference's ActiveRecord does: the plan, and
 // with it the order of rows tied on the sort key, is the reference's.
 type ListQuery struct {
-	// AllowedCategoryIDs is guardian.allowed_category_ids.
+	// AllowedCategoryIDs is guardian.allowed_category_ids; AnyCategory
+	// lifts the restriction (the system guardian).
 	AllowedCategoryIDs []int64
+	AnyCategory        bool
 	// CategoryID is the list's category, 0 for none; CategoryIDs are the
 	// categories it covers (Category.subcategory_ids, or itself alone with
 	// NoSubcategories).
@@ -275,9 +277,11 @@ func (q ListQuery) where() []string {
 		}
 	}
 	w = append(w, `"topics"."archetype" != 'private_message'`)
-	if len(q.AllowedCategoryIDs) == 0 {
+	switch {
+	case q.AnyCategory:
+	case len(q.AllowedCategoryIDs) == 0:
 		w = append(w, "(topics.category_id is null)")
-	} else {
+	default:
 		w = append(w, "(topics.category_id is null or categories.id in ("+join(q.AllowedCategoryIDs)+"))")
 	}
 	if q.NoDefinitions {

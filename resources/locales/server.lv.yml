@@ -17,12 +17,46 @@ lv:
             - Oktobris
             - Novembris
             - Decembris
+    excerpt_image: bilde
     guidelines_topic:
         guidelines_title: Vadlīnijas
     home_title: Mājas
+    inline_oneboxer:
+        topic_page_title_post_number_by_user: '#%{post_number} - %{username}'
     js:
         about:
             simple_title: Par
+        action_codes:
+            archived:
+                disabled: Izņēma no arhīva %{when}
+                enabled: Pievienoja arhīvam %{when}
+            autobumped: Automātiski bumped %{when}
+            autoclosed:
+                disabled: Atvēra %{when}
+                enabled: Slēdza %{when}
+            banner:
+                disabled: Noņēma šo baneri %{when}. Tas vairs neparādīsies katras lapas augšā.
+                enabled: Padarīja šo par baneri %{when}. Tas parādīsies katras lapas augšā, līdz lietotājs to aizvērs.
+            closed:
+                disabled: Atvēra %{when}
+                enabled: Slēdza %{when}
+            invited_group: Uzaicināja %{who} %{when}
+            invited_user: Uzaicināja %{who} %{when}
+            pinned:
+                disabled: Atsprauda globāli %{when}
+                enabled: Piesprauda %{when}
+            pinned_globally:
+                disabled: Atsprauda globāli %{when}
+                enabled: Piesprauda globāli %{when}
+            private_topic: Padarīja šo tēmu par personisku ziņu %{when}
+            public_topic: Padarīja tēmu publisku %{when}
+            removed_group: Izdzēsa %{who} %{when}
+            removed_user: Izdzēsa %{who} %{when}
+            split_topic: Sadalīja šo tēmu %{when}
+            user_left: '%{who} noņēma sevi no šī ziņojuma %{when}'
+            visible:
+                disabled: Izņēma no uzskaites %{when}
+                enabled: Pievienoja uzskaitei %{when}
         activity: Aktivitāte
         categories:
             category: Sadaļa
@@ -122,6 +156,7 @@ lv:
                 inbox: Iesūtne
             profile: Profils
         views: Skatījumi
+    likes: Patīk
     log_in: Ienākt
     next_page: nākošo lapu →
     page_not_found:
@@ -144,6 +179,10 @@ lv:
             one: '%{count} stunda'
             other: '%{count} stundas'
             zero: '%{count} stundas'
+    reading_time_minutes:
+        one: "%{count} minūtes \U0001F551"
+        other: "%{count} minūtes \U0001F551"
+        zero: "%{count} minūtes \U0001F551"
     rss_description:
         latest: Jaunākās tēmas
     sign_up: Reģistrēties

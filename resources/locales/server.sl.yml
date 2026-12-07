@@ -22,13 +22,51 @@ sl:
             - Oktober
             - November
             - December
+    excerpt_image: slika
+    flagging:
+        user_must_edit: <p>Ta prispevek je bil prijavljen s strani skupnosti in je začasno skrit.</p>
+        you_must_edit: <p>Vaš prispevek je bil prijavljen s strani skupnosti. <a href="%{path}">Preverite vaša sporočila</a>.</p>
     frequent_poster: Pogosto odgovarja
     guidelines_topic:
         guidelines_title: Navodila
     home_title: Domov
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} uporabnika %{username}'
     js:
         about:
             simple_title: O nas
+        action_codes:
+            archived:
+                disabled: Odarhivirano %{when}
+                enabled: Arhivirano %{when}
+            autobumped: Samodejno izpostavljeno %{when}
+            autoclosed:
+                disabled: Odprto %{when}
+                enabled: Zaprto %{when}
+            banner:
+                disabled: Je odstranil ta oglasni trak %{when}. Ne bo se več pojavljal na vrhu vsake strani.
+                enabled: Je ustvaril ta oglasni trak %{when}. Pojavil se bo na vrhu vsake strani, dokler ga uporabnik ne opusti.
+            closed:
+                disabled: Odprto %{when}
+                enabled: Zaprto %{when}
+            invited_group: Je povabil %{who} %{when}
+            invited_user: Je povabil %{who} %{when}
+            pinned:
+                disabled: Odpeta %{when}
+                enabled: Pripeto %{when}
+            pinned_globally:
+                disabled: Odpeta %{when}
+                enabled: Globalno pripeto %{when}
+            private_topic: Je spremenil temo v zasebno sporočilo %{when}
+            public_topic: Je naredil temo javno %{when}
+            removed_group: Je odstranil %{who} %{when}
+            removed_user: Je odstranil %{who} %{when}
+            split_topic: Je razdelil temo %{when}
+            user_left: '%{who}se je odstranil s tega sporočila %{when}'
+            visible:
+                disabled: Izločeno %{when}
+                enabled: Uvrščeno %{when}
         activity: Aktivnost
         categories:
             category: Kategorija
@@ -139,6 +177,12 @@ sl:
                 inbox: Prejeto
             profile: Profil
         views: Ogledi
+    likes: Všečki
+    likes_count:
+        few: '%{count} ❤'
+        one: '%{count} ❤'
+        other: '%{count} ❤'
+        two: '%{count} ❤'
     log_in: Vpis
     most_recent_poster: Zadnji odgovarja
     next_page: naslednja stran →
@@ -149,6 +193,12 @@ sl:
         see_more: Več
         title: Oops! Ta stran ne obstaja ali je zasebna.
     page_num: Stran %{num}
+    post:
+        has_likes:
+            few: '%{count} všečke'
+            one: '%{count} všeček'
+            other: '%{count} všečkov'
+            two: '%{count} všečka'
     post_action_types:
         bookmark:
             title: Zaznamek
@@ -212,6 +262,12 @@ sl:
             other: '%{count} sekund'
             two: '%{count} sekundi'
         short_time: nekaj sekund
+    reading_time: Čas branja
+    reading_time_minutes:
+        few: "%{count} minute \U0001F551"
+        one: "%{count} minuto \U0001F551"
+        other: "%{count} minut \U0001F551"
+        two: "%{count} minuti \U0001F551"
     rss_description:
         badge: '%{display_name} značka na %{site_title}'
         latest: Zadnje teme

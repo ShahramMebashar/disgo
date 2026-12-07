@@ -25,15 +25,57 @@ ja:
             - 10 月
             - 11 月
             - 12 月
+    excerpt_image: 画像
+    flagging:
+        user_must_edit: <p>この投稿はコミュニティーから通報されたため、一時的に非表示にされています。</p>
+        you_must_edit: <p>あなたの投稿はコミュニティーから通報されました。<a href="%{path}">投稿したメッセージを確認</a>してください。</p>
     frequent_poster: 頻繁な投稿者
     guidelines_topic:
         guidelines_title: ガイドライン
     home_title: ホーム
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '%{username} の #%{post_number}'
     invalid_access: リクエストしたリソースの閲覧が許可されていません。
     invalid_params: 'リクエストに無効なパラメーターを指定しました: %{message}'
     js:
         about:
             simple_title: サイト情報
+        action_codes:
+            archived:
+                disabled: 'アーカイブを解除されました: %{when}'
+                enabled: 'アーカイブされました: %{when}'
+            autobumped: '自動的にバンプされました: %{when}'
+            autoclosed:
+                disabled: 'オープンされました: %{when}'
+                enabled: 'クローズされました: %{when}'
+            banner:
+                disabled: '%{when}にこのバナーを削除しました。今後ページの上部に表示されることはありません。'
+                enabled: '%{when}にこれをバナーにしました。ユーザーが閉じるまで各ページの上部に表示されます。'
+            category_changed: 'カテゴリが更新されました: %{when}'
+            closed:
+                disabled: 'オープンされました: %{when}'
+                enabled: 'クローズされました: %{when}'
+            forwarded: 上記のメールを転送しました
+            invited_group: '%{who} を招待しました: %{when}'
+            invited_user: '%{who} を招待しました: %{when}'
+            open_topic: 'これをトピックに変換しました: %{when}'
+            pinned:
+                disabled: '固定解除しました: %{when}'
+                enabled: '固定しました: %{when}'
+            pinned_globally:
+                disabled: '固定解除しました: %{when}'
+                enabled: '全体に固定しました: %{when}'
+            private_topic: 'このトピックを個人メッセージにしました: %{when}'
+            public_topic: 'トピックを公開しました: %{when}'
+            removed_group: '%{who} を削除しました: %{when}'
+            removed_user: '%{who} を削除しました: %{when}'
+            split_topic: 'このトピックを分割しました: %{when}'
+            tags_changed: 'タグが更新されました: %{when}'
+            user_left: '%{who} は %{when} にこのメッセージから退出しました'
+            visible:
+                disabled: '非表示: %{when}'
+                enabled: '表示: %{when}'
         activity: アクティビティ
         browser_update: 残念ながら、<a href="https://discourse.org/about#browser">あなたのブラウザはサポートされていません</a>。リッチコンテンツを表示するには<a href="https://browsehappy.com">サポートされているブラウザに切り替え</a>てから、ログインして返信してください。
         categories:
@@ -142,6 +184,9 @@ ja:
                 inbox: 受信トレイ
             profile: プロファイル
         views: 表示
+    likes: いいね！
+    likes_count:
+        other: '%{count} ❤'
     log_in: ログイン
     most_recent_poster: 最も最近の投稿者
     next_page: 次のページ →
@@ -162,6 +207,9 @@ ja:
         subtitle: どこを探しても、お探しのページは見つかりませんでした。
         title: おっとっと！ページが存在しないか非公開です。
     page_num: '%{num} ページ'
+    post:
+        has_likes:
+            other: 「いいね！」 %{count}
     post_action_types:
         bookmark:
             description: この投稿をブックマークする
@@ -246,6 +294,9 @@ ja:
         short_time: 数分
         slow_down: この操作の実行回数が多すぎます。後でもう一度お試しください。
         too_many_requests: この操作の実行回数が多すぎます。%{time_left}経ってからもう一度お試しください。
+    reading_time: 閲覧時間
+    reading_time_minutes:
+        other: "%{count} 分 \U0001F551"
     rss_description:
         badge: '%{site_title} の %{display_name} バッジ'
         group_mentions: '%{group_name} の最新のメンション'
@@ -264,7 +315,9 @@ ja:
         top_yearly: 年間の人気のトピック
         user_posts: '@%{username} の最新の投稿'
         user_topics: '@%{username} の最新のトピック'
+    rss_posts_in_topic: '''%{topic}'' の RSS フィード'
     rss_topics_in_category: '''%{category}'' カテゴリ内のトピックの RSS フィード'
+    show_post_in_topic: トピックに投稿を表示
     sign_up: アカウントを登録
     time:
         formats:

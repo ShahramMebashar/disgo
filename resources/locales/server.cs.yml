@@ -25,15 +25,57 @@ cs:
             - říjen
             - listopad
             - prosinec
+    excerpt_image: obrázek
+    flagging:
+        user_must_edit: <p>Tento příspěvek byl nahlášen komunitou a je dočasně skrytý.</p>
+        you_must_edit: <p>Váš příspěvek byl nahlášen komunitou. Prosím <a href="%{path}">prohlédněte si své zprávy</a>.</p>
     frequent_poster: Častý přispěvatel
     guidelines_topic:
         guidelines_title: Pokyny
     home_title: Domů
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} od %{username}'
     invalid_access: Nemáte oprávnění na zobrazení požadovaného zdroje.
     invalid_params: 'Do požadavku jste zadali neplatné parametry: %{message}'
     js:
         about:
             simple_title: O tomto webu
+        action_codes:
+            archived:
+                disabled: Odarchivováno %{when}
+                enabled: Archivováno %{when}
+            autobumped: Automaticky pošťouchnuto %{when}
+            autoclosed:
+                disabled: Otevřeno %{when}
+                enabled: Uzavřeno %{when}
+            banner:
+                disabled: Odstranil/a tento banner %{when}. Už se nebude zobrazovat na každé stránce nahoře.
+                enabled: Vytvořil/a tento banner %{when}. Bude se zobrazovat nahoře na každé stránce, dokud nebude uživatelem zrušen.
+            category_changed: Kategorie aktualizována %{when}
+            closed:
+                disabled: Otevřeno %{when}
+                enabled: Uzavřeno %{when}
+            forwarded: Výše uvedený e-mail přeposlán
+            invited_group: '%{who} Pozvána %{when}'
+            invited_user: '%{who} Pozvána %{when}'
+            open_topic: Toto převedl na téma %{when}
+            pinned:
+                disabled: Odepnuto %{when}
+                enabled: Připnuto %{when}
+            pinned_globally:
+                disabled: Odepnuto %{when}
+                enabled: Globálně připnuto %{when}
+            private_topic: Téma změněno na soukromou zprávu %{when}
+            public_topic: Téma zveřejněno %{when}
+            removed_group: '%{who} Smazána %{when}'
+            removed_user: '%{who} Smazána %{when}'
+            split_topic: Rozdělil/a toto téma %{when}
+            tags_changed: Štítky aktualizovány %{when}
+            user_left: '%{who} se odstranil z této zprávy %{when}'
+            visible:
+                disabled: Skryto %{when}
+                enabled: Uvedeno %{when}
         activity: Aktivita
         browser_update: Bohužel, <a href="https://discourse.org/about#browser">váš prohlížeč není podporován</a>. Pro zobrazení bohatého obsahu prosím <a href="https://browsehappy.com">přepněte na podporovaný prohlížeč</a>, přihlaste se a odpovězte.
         categories:
@@ -160,6 +202,12 @@ cs:
                 inbox: Doručené
             profile: Profil
         views: Zobrazení
+    likes: Líbí se
+    likes_count:
+        few: '%{count} ❤'
+        many: '%{count} ❤'
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Přihlásit se
     most_recent_poster: Poslední přispěvatel
     next_page: další strana →
@@ -180,6 +228,12 @@ cs:
         subtitle: Hledali jsme všude možně, ale stránku, kterou hledáte, jsme nenašli.
         title: Jejda! Tato stránka neexistuje nebo je soukromá.
     page_num: Strana %{num}
+    post:
+        has_likes:
+            few: '%{count} Líbí se'
+            many: '%{count} Líbí se'
+            one: '%{count} Líbí se'
+            other: '%{count} Líbí se'
     post_action_types:
         bookmark:
             description: Přidat záložku k tomuto příspěvku
@@ -266,6 +320,12 @@ cs:
         short_time: pár vteřin
         slow_down: Tuto akci jste provedli příliš mnohokrát, zkuste to prosím znovu později.
         too_many_requests: Tuto akci jste provedli příliš mnohokrát. Počkejte prosím %{time_left}, než to zkusíte znovu.
+    reading_time: Čas čtení
+    reading_time_minutes:
+        few: "%{count} minuty \U0001F551"
+        many: "%{count} minut \U0001F551"
+        one: "%{count} minuta \U0001F551"
+        other: "%{count} minut \U0001F551"
     rss_description:
         badge: '%{display_name} odznak na %{site_title}'
         group_mentions: Nejnovější zmínky z %{group_name}
@@ -284,7 +344,9 @@ cs:
         top_yearly: Roční nejlepší témata
         user_posts: Nejnovější příspěvky od @%{username}
         user_topics: Nejnovější témata od @%{username}
+    rss_posts_in_topic: RSS feed tématu '%{topic}'
     rss_topics_in_category: RSS feed témat z kategorie '%{category}'
+    show_post_in_topic: zobrazit příspěvek v tématu
     sign_up: Zaregistrujte se
     time:
         formats:

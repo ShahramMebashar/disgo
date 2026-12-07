@@ -24,15 +24,56 @@ hr:
             - listopad
             - studeni
             - prosinac
+    excerpt_image: slika
+    flagging:
+        user_must_edit: <p>Ovu je objavu zajednica označila zastavicom i privremeno je skrivena.</p>
     frequent_poster: Česti poster
     guidelines_topic:
         guidelines_title: Vodić za uporabu
     home_title: Naslovnica
+    inline_oneboxer:
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} od %{username}'
     invalid_access: Odaberite ispravnu potkategoriju.
     invalid_params: 'Zahtjevu ste dostavili nevažeće parametre: %{message}'
     js:
         about:
             simple_title: O nama
+        action_codes:
+            archived:
+                disabled: Ponovno otvoreno %{when}
+                enabled: Arhivirano %{when}
+            autobumped: Automatski podignuto %{when}
+            autoclosed:
+                disabled: Otvoreno %{when}
+                enabled: Zatvoreno %{when}
+            banner:
+                disabled: Banner isključen %{when}. Neće se više prikazivati na vrhu svake stranice.
+                enabled: Pretvoreno u banner %{when}. Banner će biti prikazan na vrhu svake stranice dok ga korisnik ne isključi.
+            category_changed: Kategorija ažurirana %{when}
+            closed:
+                disabled: Otvoreno %{when}
+                enabled: Zatvoreno %{when}
+            forwarded: Gore naveden email proslijeđen.
+            invited_group: Pozvan/a %{who} %{when}
+            invited_user: Pozvao/la je %{who} %{when}
+            open_topic: Pretvorio/la je ovo u temu %{when}
+            pinned:
+                disabled: Otkvačeno %{when}
+                enabled: Prikvačeno %{when}
+            pinned_globally:
+                disabled: Otkvačeno %{when}
+                enabled: Globalno prikvačeno %{when}
+            private_topic: Pretvorio/la je ovu temu u osobnu poruku %{when}
+            public_topic: Javno je objavio/la ovu temu %{when}
+            removed_group: Uklonjen/a je  %{who} %{when}
+            removed_user: Uklonjen/a je %{who} %{when}
+            split_topic: Razdvojio/la je ovu temu %{when}
+            tags_changed: Oznake ažurirane %{when}
+            user_left: '%{who} se uklonio/la iz ove poruke %{when}'
+            visible:
+                disabled: Neuvršteno %{when}
+                enabled: Uvršteno %{when}
         activity: Aktivnosti
         browser_update: Nažalost, <a href="https://discourse.org/about#browser">vaš preglednik nije podržan</a>. Molimo <a href="https://browsehappy.com">prebacite se na podržani preglednik</a> kako biste pregledali bogati sadržaj, prijavili se i odgovorili.
         categories:
@@ -153,6 +194,11 @@ hr:
                 inbox: Primljeno
             profile: Profil
         views: Pregledi
+    likes: Like-ova
+    likes_count:
+        few: '%{count} ❤'
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Prijava
     most_recent_poster: Najnoviji poster
     next_page: slijedeća stranica →
@@ -171,6 +217,11 @@ hr:
         subtitle: Tražili smo svugdje, ali nismo mogli pronaći stranicu koju tražite.
         title: Ups! Ta stranica ne postoji ili je privatna.
     page_num: Stranica %{num}
+    post:
+        has_likes:
+            few: '%{count} lajka'
+            one: '%{count} lajk'
+            other: '%{count} lajkova'
     post_action_types:
         bookmark:
             description: Zabilježi objavu
@@ -253,6 +304,11 @@ hr:
         short_time: nekoliko sekundi
         slow_down: Izveli ste ovu radnju previše puta, pokušajte ponovno kasnije.
         too_many_requests: Izveli ste ovu radnju previše puta. Molimo pričekajte %{time_left} prije ponovnog pokušaja.
+    reading_time: Vrijeme čitanja
+    reading_time_minutes:
+        few: "%{count} mins \U0001F551"
+        one: "%{count} min \U0001F551"
+        other: "%{count} minuta \U0001F551"
     rss_description:
         badge: '%{display_name} značka na %{site_title}'
         group_mentions: Najnovije spominjanje od grupe %{group_name}
@@ -270,6 +326,7 @@ hr:
         top_yearly: Top teme godine
         user_posts: Najnovije objave @%{username}
         user_topics: Najnovije teme @%{username}
+    rss_posts_in_topic: RSS kanal '%{topic}'
     rss_topics_in_category: RSS kanal tema u '%{category}' kategoriji
     sign_up: Registriraj se
     time:

@@ -24,15 +24,54 @@ hy:
             - Հոկտեմբեր
             - Նոյեմբեր
             - Դեկտեմբեր
+    excerpt_image: նկար
+    flagging:
+        user_must_edit: <p>Այս գրառումը դրոշակավորվել է համայնքի կողմից և ժամանակավորապես թաքցված է:</p>
+        you_must_edit: '<p>Ձեր հրապարակումը դրոշակավորվել է համայնքի կողմից: Խնդրում ենք <a href="%{path}">ստուգել Ձեր հաղորդագրությունները</a>:</p>'
     frequent_poster: Հաճախ Հրապարակող
     guidelines_topic:
         guidelines_title: Ուղեցույց
     home_title: Գլխավոր էջ
+    inline_oneboxer:
+        topic_page_title_post_number_by_user: '#%{post_number} %{username}-ի կողմից'
     invalid_access: 'Դուք թույլտվություն չունեք դիտելու հարցված ռեսուրսը:'
     invalid_params: Դուք առաջարկել եք անվավեր պարամետրեր հարման համար՝ %{message}
     js:
         about:
             simple_title: Մեր Մասին
+        action_codes:
+            archived:
+                disabled: Ապարխիվացվել է %{when}
+                enabled: Արխիվացվել է %{when}
+            autobumped: Ավտոմատ կերպով բարձրացված է %{when}
+            autoclosed:
+                disabled: Բացվել է %{when}
+                enabled: Փակվել է %{when}
+            banner:
+                disabled: 'Հեռացրել է այս բանները %{when}: Այն այլևս չի հայտնվի յուրաքանչյուր էջի վերևում:'
+                enabled: 'Սա դարձրել է բաններ %{when}: Այն կհայտնվի յուրաքանչյուր էջի վերևում, մինչև չհեռացվի օգտատիրոջ կողմից:'
+            closed:
+                disabled: Բացվել է %{when}
+                enabled: Փակվել է %{when}
+            forwarded: Փոխանցել է վերոհիշյալ էլ. փոստը
+            invited_group: Հրավիրված %{who}-ին %{when}
+            invited_user: Հրավիրված %{who}-ին %{when}
+            open_topic: Սա փոխարկեց թեմայի %{when}
+            pinned:
+                disabled: Ապակցվել է %{when}
+                enabled: Ամրակցվել է %{when}
+            pinned_globally:
+                disabled: Ապակցվել է %{when}
+                enabled: Գլոբալ ամրակցվել է %{when}
+            private_topic: Այս թեման դարձրել է անձնական նամակ %{when}
+            public_topic: Այս թեման դարձրել է հրապարակային %{when}
+            removed_group: Հեռացրել է %{who}-ին %{when}
+            removed_user: Հեռացրել է %{who}-ին %{when}
+            split_topic: Բաժանել է այս թեման %{when}
+            user_left: '%{who}-ը հեռացրել է իրեն այս հաղորդագրությունից %{when}'
+            visible:
+                disabled: Չցուցակագրված %{when}
+                enabled: Ցուցակագրվել է %{when}
         activity: Ակտիվություն
         categories:
             category: Կատեգորիա
@@ -131,6 +170,10 @@ hy:
                 inbox: Մուտքային
             profile: Պրոֆիլ
         views: Դիտում
+    likes: Հավանումներ
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Մուտք Գործել
     most_recent_poster: Ամենավերջին Հրապարակողը
     next_page: հաջորդ էջ →
@@ -217,6 +260,10 @@ hy:
         short_time: մի քանի վայրկյան
         slow_down: 'Դուք կատարել եք այս գործողությունը չափից շատ անգամ, խնդրում ենք փորձեք կրկին ավելի ուշ:'
         too_many_requests: 'Դուք կատարել եք այս գործողությունը չափից շատ անգամ: Խնդրում ենք սպասել %{time_left} մինչ կրկին փորձելը:'
+    reading_time: Կարդալու ժամանակը
+    reading_time_minutes:
+        one: "%{count} րոպե \U0001F551"
+        other: "%{count} րոպե \U0001F551"
     rss_description:
         badge: '%{display_name} կրծքանշան %{site_title} -ում'
         group_mentions: ' %{group_name} -ի վերջին թեմաները'
@@ -234,6 +281,7 @@ hy:
         top_yearly: Տարեկան թոփ թեմաներ
         user_posts: '@%{username}-ի վերջին գրառումները '
         user_topics: '@%{username}-ի վերջին թեմաները '
+    rss_posts_in_topic: RSS լրահոս հետևյալի համար՝ '%{topic}'
     rss_topics_in_category: RSS լրահոս '%{category}' կատեգորիայի թեմաների համար
     sign_up: Գրանցվել
     time:

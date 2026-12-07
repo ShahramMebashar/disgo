@@ -25,15 +25,59 @@ pt_BR:
             - Outubro
             - Novembro
             - Dezembro
+    excerpt_image: imagem
+    flagging:
+        user_must_edit: <p>Esta postagem foi sinalizada pela comunidade e está oculta temporariamente.</p>
+        you_must_edit: <p>Sua postagem foi sinalizada pela comunidade. <a href="%{path}">Veja suas mensagens</a>.</p>
     frequent_poster: Autor(a) frequente
     guidelines_topic:
         guidelines_title: Diretrizes
     home_title: Início
+    inline_oneboxer:
+        concurrency_not_allowed: Não são permitidas solicitações simultâneas para converter URLs em oneboxes inline. Envie uma solicitação por vez.
+        too_many_urls: Não é possível converter mais de 10 URLs em oneboxes inline numa única solicitação.
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '#%{post_number} de %{username}'
     invalid_access: Você não tem permissão para ver o recurso pedido.
     invalid_params: Você forneceu parâmetros inválidos para o pedido %{message}
     js:
         about:
             simple_title: Sobre
+        action_codes:
+            archived:
+                disabled: Desarquivado %{when}
+                enabled: Arquivado %{when}
+            autobumped: Automaticamente promovido %{when}
+            autoclosed:
+                disabled: Aberto %{when}
+                enabled: Fechado %{when}
+            banner:
+                disabled: Removido este banner %{when}. Ele não irá mais aparecer no topo de cada página.
+                enabled: Transformado em banner %{when}. Ele será mostrado no topo de cada página até que seja descartado pelo(a) usuário(a).
+            category_changed: Categoria atualizada em %{when}
+            closed:
+                disabled: Aberto %{when}
+                enabled: Fechado %{when}
+            forwarded: Encaminhou o e-mail acima
+            invited_group: Convidou %{who} %{when}
+            invited_user: Convidou %{who} %{when}
+            open_topic: Converteu isto em um tópico %{when}
+            pinned:
+                disabled: Desafixado %{when}
+                enabled: Fixado %{when}
+            pinned_globally:
+                disabled: Desafixado %{when}
+                enabled: Fixado globalmente %{when}
+            private_topic: Tornou este tópico em uma mensagem pessoal %{when}
+            public_topic: Tornou este tópico público %{when}
+            removed_group: Removeu %{who} %{when}
+            removed_user: Removeu %{who} %{when}
+            split_topic: Dividiu este tópico %{when}
+            tags_changed: Etiquetas atualizadas em %{when}
+            user_left: '%{who} se removeram desta mensagem %{when}'
+            visible:
+                disabled: Removeu da lista %{when} atrás
+                enabled: Listado %{when}
         activity: Atividade
         browser_update: Infelizmente, <a href="https://discourse.org/about#browser">seu navegador não é compatível</a>. <a href="https://browsehappy.com">Mude para um navegador compatível</a> para visualizar o conteúdo avançado, fazer login e responder.
         categories:
@@ -148,6 +192,10 @@ pt_BR:
                 inbox: Caixa de entrada
             profile: Perfil
         views: Visualizações
+    likes: Curtidas
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Entrar
     most_recent_poster: Autor(a) mais recente
     next_page: próxima página →
@@ -168,6 +216,10 @@ pt_BR:
         subtitle: Procuramos em todos os lugares, mas não conseguimos encontrar a página que você estava procurando.
         title: Oops! Essa página não existe ou é privada.
     page_num: Página %{num}
+    post:
+        has_likes:
+            one: '%{count} curtida'
+            other: '%{count} curtidas'
     post_action_types:
         bookmark:
             description: Adicionar esta postagem aos favoritos
@@ -255,6 +307,10 @@ pt_BR:
         short_time: alguns segundos
         slow_down: Você executou esta ação muitas vezes. Tente novamente mais tarde.
         too_many_requests: Você já executou esta ação muitas vezes. Espere%{time_left} antes de tentar novamente.
+    reading_time: Tempo de leitura
+    reading_time_minutes:
+        one: "%{count} minuto \U0001F551"
+        other: "%{count} minutos \U0001F551"
     rss_description:
         badge: '%{display_name} emblema em %{site_title}'
         group_mentions: Últimas citações de %{group_name}
@@ -273,7 +329,9 @@ pt_BR:
         top_yearly: Tópicos principais anuais
         user_posts: Últimas postagens de @%{username}
         user_topics: Últimos tópicos de @%{username}
+    rss_posts_in_topic: RSS feed de "%{topic}"
     rss_topics_in_category: RSS feed dos tópicos da categoria "%{category}"
+    show_post_in_topic: exibir postagem no tópico
     sign_up: Cadastrar-se
     time:
         formats:

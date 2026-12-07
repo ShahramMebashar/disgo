@@ -122,3 +122,16 @@ func TestTimelineLookup(t *testing.T) {
 		t.Errorf("sampled lookup: len %d, %v .. %v", len(got), got[1], got[len(got)-1])
 	}
 }
+
+func TestGaps(t *testing.T) {
+	before, after := topicview.Gaps([]int64{1, 4, 5}, []int64{1, 2, 3, 4, 5, 6, 7})
+	if len(before) != 1 || before[0].ID != 4 || !slices.Equal(before[0].IDs, []int64{2, 3}) {
+		t.Errorf("before = %v", before)
+	}
+	if len(after) != 1 || after[0].ID != 5 || !slices.Equal(after[0].IDs, []int64{6, 7}) {
+		t.Errorf("after = %v", after)
+	}
+	if b, a := topicview.Gaps([]int64{1, 2}, []int64{1, 2}); b != nil || a != nil {
+		t.Errorf("no gaps: %v %v", b, a)
+	}
+}

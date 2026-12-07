@@ -29,15 +29,57 @@ he:
             - אוקטובר
             - נובמבר
             - דצמבר
+    excerpt_image: תמונה
+    flagging:
+        user_must_edit: <p>פוסט זה סומן על ידי הקהילה וכרגע מוסתר באופן זמני.</p>
+        you_must_edit: <p>הפוסט שלך סומן בדגל על ידי הקהילה. נא <a href="%{path}">לעיין בהודעות שלך</a>.</p>
     frequent_poster: מפרסם תכוף
     guidelines_topic:
         guidelines_title: הנחיות
     home_title: בית
+    inline_oneboxer:
+        topic_page_title_post_number: מס׳ %{post_number}
+        topic_page_title_post_number_by_user: מס׳ %{post_number} מאת %{username}
     invalid_access: אין לך הרשאות לצפות במשאב המבוקש.
     invalid_params: 'סיפקת משתנים שגויים לבקשה: %{message}'
     js:
         about:
             simple_title: על אודות
+        action_codes:
+            archived:
+                disabled: יצא מהארכיון ב־%{when}
+                enabled: עבר לארכיון ב־%{when}
+            autobumped: הוקפץ אוטומטית ב־%{when}
+            autoclosed:
+                disabled: נפתח ב־%{when}
+                enabled: נסגר ב־%{when}
+            banner:
+                disabled: באנר זה הוסר ב־%{when}. הוא לא יופיע יותר בראש כל דף.
+                enabled: כרזה זו נוצרה ב־%{when}. היא תופיע בראש כל עמוד עד שתוסר על ידי המשתמש.
+            category_changed: הקטגוריה עודכנה ב־%{when}
+            closed:
+                disabled: נפתח ב־%{when}
+                enabled: נסגר ב־%{when}
+            forwarded: העברת ההודעה שלעיל
+            invited_group: נשלחה הזמנה אל %{who} ב־%{when}
+            invited_user: נשלחה הזמנה אל %{who} ב־%{when}
+            open_topic: המרה לנושא ב־%{when}
+            pinned:
+                disabled: נעיצה בוטלה ב־%{when}
+                enabled: ננעץ ב־%{when}
+            pinned_globally:
+                disabled: נעיצה בוטלה ב־%{when}
+                enabled: ננעץ גלובלית ב־%{when}
+            private_topic: נושא זה הפך להודעה פרטית ב־%{when}
+            public_topic: נושא זה הפך לציבורי ב־%{when}
+            removed_group: הוסר ע״י %{who} ב־%{when}
+            removed_user: הוסר ע״י %{who} ב־%{when}
+            split_topic: נושא זה פוצל ב־%{when}
+            tags_changed: התגיות עודכנו ב־%{when}
+            user_left: '%{who} הסירו עצמם מהודעה זו %{when}'
+            visible:
+                disabled: הוצא מהרשימה ב־%{when}
+                enabled: נכנס לרשימה ב־%{when}
         activity: פעילות
         browser_update: אתרע מזלך וכי <a href="https://discourse.org/about#browser">דפדפנך אינו נתמך עוד</a>. נא <a href="https://browsehappy.com">לעבור לדפדפן נתמך</a> כדי לצפות בתוכן עשיר, להיכנס ולהגיב.
         categories:
@@ -158,6 +200,11 @@ he:
                 inbox: דואר נכנס
             profile: פרופיל
         views: צפיות
+    likes: לייקים
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
+        two: '%{count} ❤'
     log_in: כניסה
     most_recent_poster: המפרסמים האחרונים
     next_page: עמוד הבא ←
@@ -177,6 +224,11 @@ he:
         see_more: עוד
         title: אופס! הדף לא קיים או שהוא פרטי.
     page_num: עמוד %{num}
+    post:
+        has_likes:
+            one: לייק %{count}
+            other: '%{count} לייקים'
+            two: '%{count} לייקים'
     post_action_types:
         bookmark:
             description: סמנו פוסט זה עם סימנייה
@@ -267,6 +319,11 @@ he:
         short_time: שניות ספורות
         slow_down: ביצעת את הפעולה הזאת יותר מדי פעמים, נא לנסות שוב מאוחר יותר.
         too_many_requests: ביצעת את הפעולה הזאת יותר מדי פעמים. נא להמתין %{time_left} בטרם ביצוע ניסיון חוזר.
+    reading_time: זמן קריאה
+    reading_time_minutes:
+        one: "דקה \U0001F551"
+        other: "%{count} דקות \U0001F551"
+        two: "%{count} דקות \U0001F551"
     rss_description:
         badge: עיטור %{display_name} באתר %{site_title}
         group_mentions: אזכורים אחרונים ב%{group_name}
@@ -285,7 +342,9 @@ he:
         top_yearly: הנושאים המובילים השנתיים
         user_posts: פוסטים אחרונים מאת ‎@%{username}‎
         user_topics: נושאים אחרונים מאת ‎@%{username}‎
+    rss_posts_in_topic: הזנת RSS של ‚%{topic}’
     rss_topics_in_category: הזנת RSS של נושאים בקטגוריה ‚%{category}’
+    show_post_in_topic: הצגת פוסט בנושא
     sign_up: הרשמה
     time:
         formats:

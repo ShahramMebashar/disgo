@@ -31,15 +31,60 @@ tr_TR:
             - Ekim
             - Kasım
             - Aralık
+    excerpt_image: görüntü
+    flagging:
+        user_must_edit: <p>Bu gönderiye topluluk tarafından bayrak eklendi ve gönderi geçici olarak gizlendi.</p>
+        you_must_edit: <p>Gönderinize topluluk tarafından bayrak eklendi. Lütfen <a href="%{path}">mesajlarınıza bakın</a>.</p>
     frequent_poster: Sık Gönderi Sahibi
     guidelines_topic:
         guidelines_title: Kılavuz
     home_title: Ana Sayfa
+    inline_oneboxer:
+        concurrency_not_allowed: URL'leri satır içi tek kutulara dönüştürmek için eşzamanlı istekler kabul edilmez. Lütfen her seferinde tek bir istek gönderin.
+        too_many_urls: Tek bir istekte 10'dan fazla URL'yi satır içi tek kutulara dönüştüremezsiniz.
+        topic_page_title_post_number: '#%{post_number}'
+        topic_page_title_post_number_by_user: '%{username} tarafından #%{post_number}'
     invalid_access: İstenen kaynağı görüntüleme izniniz yok.
     invalid_params: 'Talebe geçersiz parametreler sağladınız: %{message}'
     js:
         about:
             simple_title: Hakkında
+        action_codes:
+            archived:
+                disabled: Arşivden çıkarıldı, %{when}
+                enabled: Arşivlendi, %{when}
+            autobumped: Otomatik olarak üste sıçradı, %{when}
+            autoclosed:
+                disabled: Açtı, %{when}
+                enabled: Kapattı, %{when}
+            banner:
+                disabled: Bu banner'ı kaldırdı, %{when}. Bundan sonra her sayfanın en üstünde görünmeyecek.
+                enabled: Bunu banner yaptı, %{when}. Kullanıcı tarafından kapatılana kadar her sayfanın en üstünde görünecek.
+            category_changed: Kategori güncellendi (%{when})
+            closed:
+                disabled: Açıldı, %{when}
+                enabled: Kapatıldı, %{when}
+            forwarded: Yukarıdaki e-postayı iletti
+            invited_group: '%{who} adlı kullanıcıyı davet etti, %{when}'
+            invited_user: '%{who} adlı kullanıcıyı davet etti, %{when}'
+            open_topic: Bunu bir konuya dönüştürdü, %{when}
+            pinned:
+                disabled: Sabitlemesi kaldırıldı, %{when}
+                enabled: Sabitlendi, %{when}
+            pinned_globally:
+                disabled: Sabitlemesi kaldırıldı, %{when}
+                enabled: Küresel olarak sabitlendi, %{when}
+            private_topic: Bu konuyu kişisel mesaj yaptı, %{when}
+            public_topic: Bu konuyu herkese açık yaptı, %{when}
+            removed_group: '%{who} adlı kullanıcıyı çıkardı, %{when}'
+            removed_user: '%{who} adlı kullanıcıyı çıkardı, %{when}'
+            split_topic: Bu konuyu böldü, %{when}
+            tags_changed: Etiketler güncellendi (%{when})
+            topic_created: Bu konuyu %{when} tarihinde oluşturdu
+            user_left: '%{who}, %{when} tarihinde bu mesajdan kendini çıkardı'
+            visible:
+                disabled: Listeden kaldırıldı, %{when}
+                enabled: Listelendi, %{when}
         activity: Aktivite
         browser_update: Ne yazık ki <a href="https://discourse.org/about#browser">tarayıcınız desteklenmiyor</a>. Lütfen zengin içeriği görüntülemek, giriş yapmak ve yanıtlamak için <a href="https://browsehappy.com">desteklenen bir tarayıcıya geçin.</a>
         categories:
@@ -154,6 +199,10 @@ tr_TR:
                 inbox: Gelen Kutusu
             profile: Profil
         views: Görüntüleme
+    likes: Beğeniler
+    likes_count:
+        one: '%{count} ❤'
+        other: '%{count} ❤'
     log_in: Giriş Yap
     most_recent_poster: En Son Gönderi Sahibi
     next_page: sonraki sayfa →
@@ -174,6 +223,10 @@ tr_TR:
         subtitle: Her yere baktık ama aradığınız sayfayı bulamadık.
         title: Hay aksi! Bu sayfa mevcut değil ya da gizli.
     page_num: '%{num}. Sayfa'
+    post:
+        has_likes:
+            one: '%{count} Beğeni'
+            other: '%{count} Beğeni'
     post_action_types:
         bookmark:
             description: Bu gönderiye yer imi ekle
@@ -261,6 +314,10 @@ tr_TR:
         short_time: birkaç saniye
         slow_down: Bu eylemi çok fazla gerçekleştirdiniz, lütfen daha sonra tekrar deneyin.
         too_many_requests: Bu eylemi çok fazla kez gerçekleştirdiniz. Lütfen tekrar denemeden önce %{time_left} bekleyin.
+    reading_time: Okuma süresi
+    reading_time_minutes:
+        one: "%{count} dk \U0001F551"
+        other: "%{count} dk \U0001F551"
     rss_description:
         badge: '%{site_title}''da %{display_name} rozeti'
         group_mentions: '%{group_name} adlı gruptan en son bahsetmeler'
@@ -279,7 +336,9 @@ tr_TR:
         top_yearly: Yıllık en popüler konular
         user_posts: '@%{username} adlı kullanıcının en son gönderileri'
         user_topics: '@%{username} adlı kullanıcının en son konuları'
+    rss_posts_in_topic: '"%{topic}" RSS beslemesi'
     rss_topics_in_category: '"%{category}" kategorisindeki konuların RSS beslemesi'
+    show_post_in_topic: konudaki gönderiyi göster
     sign_up: Kaydol
     time:
         formats:

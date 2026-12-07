@@ -24,15 +24,51 @@ sw:
             - Mwezi wa kumi
             - Mwezi wa kumi na moja
             - Mwezi wa kumi na mbili
+    excerpt_image: Picha
+    flagging:
+        user_must_edit: '<p>Chapisho lako limeripotiwa na jumuiya na limefichwa kwa sasa.</p> '
+        you_must_edit: <p>Chapisho lako limeripotiwa na jumuiya. Tafadhali <a href="%{path}">ona ujumbe wako</a>.</p>
     frequent_poster: Mwandishi wa mara kwa mara
     guidelines_topic:
         guidelines_title: Miongozo
     home_title: Nyumbani
+    inline_oneboxer:
+        topic_page_title_post_number_by_user: '#%{post_number} za %{username}'
     invalid_access: Hauna ruhusa kuona rasilimali uliyoomba kuona.
     invalid_params: 'Umeandika kipengele batili kwenye ombi: %{message}'
     js:
         about:
             simple_title: 'Kuhusu '
+        action_codes:
+            archived:
+                disabled: Imeondolewa kwenye hifadhi %{when}
+                enabled: Hifadhiwa%{when}
+            autoclosed:
+                disabled: Imefunguliwa %{when}
+                enabled: Imefungwa %{when}
+            banner:
+                disabled: Aliondoa hili bango %{when}. Halitaonekana tena juu ya kila ukurasa.
+                enabled: Aligeuza hili kuwa bango %{when}. Itaonekana juu ya kila ukurasa mpaka itakapo ondolewa na mtumiaji.
+            closed:
+                disabled: Imefunguliwa %{when}
+                enabled: Imefungwa %{when}
+            invited_group: Amekaribisha %{who}%{when}
+            invited_user: Amekaribisha %{who}%{when}
+            pinned:
+                disabled: Imetolewa %{when}
+                enabled: Imebandikwa%{when}
+            pinned_globally:
+                disabled: Imetolewa %{when}
+                enabled: Imebadikwa na itaonwa na umma %{when}
+            private_topic: Ameifanya hii mada ujumbe binafsi %{when}
+            public_topic: Ameifanya hii mada isiwe ya siri %{when}
+            removed_group: Amemtoa %{who}%{when}
+            removed_user: Amemtoa %{who}%{when}
+            split_topic: Gawanya hii mada %{when}
+            user_left: '%{who}amejitoa kwenye ujumbe%{when}'
+            visible:
+                disabled: Ondolewa katika orodha %{when}
+                enabled: Orodheshwa %{when}
         activity: Kitendo
         categories:
             category: Kategoria
@@ -116,6 +152,7 @@ sw:
                 inbox: Kisanduku-pokezi
             profile: 'Maelezo Mafupi '
         views: Imeonwa
+    likes: Upendo
     log_in: Ingia
     most_recent_poster: Mwandishi wa hivi karibuni
     next_page: Ukurasa ujao →
@@ -189,6 +226,7 @@ sw:
             other: masaa %{count}
         slow_down: Umefanya kitendo hiki mara nyingi sana, tafadhali jaribu tena baadae.
         too_many_requests: Umefanya kitendo hiki mara nyingi sana. Tafadhali subiri %{time_left} kabla ya kujaribu tena.
+    reading_time: Mda wa kusoma
     rss_description:
         badge: '%{display_name} beji kwenye %{site_title}'
         group_mentions: '%{group_name}imetaja hivi karibuni'
@@ -206,6 +244,7 @@ sw:
         top_yearly: Mada za Juu za Kila Mwaka
         user_posts: Machapisho mapya kutoka kwa @%{username}
         user_topics: Mada za hivi karibuni za @%{username}
+    rss_posts_in_topic: Mlisho wavuti wa '%{topic}'
     rss_topics_in_category: Mlisho wavuti wa mada za kategoria '%{category}'
     sign_up: Jiunge
     time:
