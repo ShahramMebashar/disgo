@@ -8,8 +8,8 @@
 # M1+ read endpoints (topic lists, topic pages) bench against vol_small, built with
 #   oracle/bin/volume small --seed 1 --users 200 --topics 1000 --posts 10000
 - {unit: "route:GET /srv/status", method: GET, path: /srv/status, fixture: snapshot}
-- {unit: "route:GET /latest.:format", method: GET, path: /latest.json, fixture: vol_small}
-- {unit: "route:GET /c/*category_slug_path_with_id/l/latest", method: GET, path: /c/general/4/l/latest.json, fixture: vol_small}
-- {unit: "route:GET /top.:format", method: GET, path: /top.json, fixture: vol_small}
-- {unit: "route:GET /latest", method: GET, path: /latest, fixture: vol_small}
-- {unit: "route:GET /site", method: GET, path: /site.json, fixture: vol_small}
+- {unit: "route:GET /latest.:format", method: GET, path: /latest.json, fixture: vol_small, profile: "db 25%: anonymous-cache hit: one settings fingerprint query (cache key and blocked-crawler check), then the Redis read of the stored body; near the ~1.3 ms port-forward floor (/srv/status)"}
+- {unit: "route:GET /c/*category_slug_path_with_id/l/latest", method: GET, path: /c/general/4/l/latest.json, fixture: vol_small, profile: "db 25%: anonymous-cache hit: one settings fingerprint query (cache key and blocked-crawler check), then the Redis read of the stored body; near the ~1.3 ms port-forward floor (/srv/status)"}
+- {unit: "route:GET /top.:format", method: GET, path: /top.json, fixture: vol_small, profile: "db 25%: anonymous-cache hit: one settings fingerprint query (cache key and blocked-crawler check), then the Redis read of the stored body; near the ~1.3 ms port-forward floor (/srv/status)"}
+- {unit: "route:GET /latest", method: GET, path: /latest, fixture: vol_small, profile: "db 5%: bandwidth-bound anonymous-cache hit: the 134 KB full page (no crawler view until Task 13; the reference sends the Go client its 76 KB crawler view) moves ~245 MB/s against the port-forward ceiling of ~290 MB/s"}
+- {unit: "route:GET /site", method: GET, path: /site.json, fixture: vol_small, profile: "db 60%: store/site.DataVersion fingerprint (md5 over categories, settings, groups, themes, flags) per request, then the Redis read of the 70 KB site_json"}
