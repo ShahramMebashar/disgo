@@ -140,7 +140,15 @@ func TestTopicViewFirstChunkAndStream(t *testing.T) {
 // parity:serializer:basic_post_serializer
 func TestTopicViewPostSerializerAnonymous(t *testing.T) {
 	c := topicClient(t)
+	mustExec(t, c.Context(), `insert into site_settings (name, data_type, value, created_at, updated_at) values
+		('public_user_custom_fields', 1, 'city', now(), now())`)
+	mustExec(t, c.Context(), `insert into user_custom_fields (user_id, name, value, created_at, updated_at) values
+		(2, 'city', 'Paris', now(), now()), (2, 'secret', 'x', now(), now())`)
 	v, _ := getView(t, c, "/t/long-topic/20.json")
+	r := c.Get("/t/long-topic/20.json")
+	if !strings.Contains(r.Body, `"user_custom_fields":{"city":"Paris"}`) || strings.Contains(r.Body, "secret") {
+		t.Fatalf("user custom fields: only public ones are serialized")
+	}
 	byNumber := map[int]viewPost{}
 	for _, p := range v.PostStream.Posts {
 		byNumber[p.PostNumber] = p
