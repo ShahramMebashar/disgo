@@ -94,6 +94,9 @@ func vendor(o options) error {
 	if err := escapeUnembeddable(filepath.Join(o.out, "public")); err != nil {
 		return err
 	}
+	if err := recordMtimes(o.out); err != nil {
+		return err
+	}
 	meta := Meta{VendoredAt: time.Now().UTC().Format(http.TimeFormat), ThemeLastModified: map[string]string{}}
 	if meta.CoreTreeHash, err = vendoredTreeHash(o.out); err != nil {
 		return err
@@ -171,6 +174,36 @@ func escapeUnembeddable(root string) error {
 		}
 		return os.Rename(p, filepath.Join(filepath.Dir(p), strings.ReplaceAll(d.Name(), "*", "%2A")))
 	})
+}
+
+// recordMtimes writes mtimes.json: each copied file's mtime in the
+// reference image (tar keeps it), which the static handler sends as
+// Last-Modified, as Rack's file server does. It runs before the rebrand pass
+// and the brand images, which keep the reference mtime.
+func recordMtimes(out string) error {
+	mtimes := map[string]int64{}
+	for _, root := range []string{"ember", "public"} {
+		err := filepath.WalkDir(filepath.Join(out, root), func(p string, d fs.DirEntry, err error) error {
+			if err != nil || d.IsDir() {
+				return err
+			}
+			info, err := d.Info()
+			if err != nil {
+				return err
+			}
+			rel, _ := filepath.Rel(out, p)
+			mtimes[filepath.ToSlash(rel)] = info.ModTime().Unix()
+			return nil
+		})
+		if err != nil {
+			return err
+		}
+	}
+	raw, err := json.Marshal(mtimes)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(out, "mtimes.json"), append(raw, '\n'), 0o644)
 }
 
 func vendoredTreeHash(out string) (string, error) {

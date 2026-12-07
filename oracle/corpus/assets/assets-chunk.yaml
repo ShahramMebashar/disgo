@@ -8,5 +8,5 @@ request:
   path: /assets/js/chunk-0nk97b1p.digested.js
 compare:
   status: true
-  headers: [Content-Type, Vary, Content-Encoding]
+  headers: [Content-Type, Vary, Content-Encoding, Last-Modified, Content-Length]
   body: text

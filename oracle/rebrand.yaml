@@ -9,8 +9,9 @@
 # `from`. Entries are applied in order, so specific ones come first. Later M1
 # tasks append entries (locale bundles, server strings); `assets: true` marks
 # entries the vendored-asset rebrand pass also applies to .js/.css.
-# No entry is marked today (ADR 0008): the Discourse strings left in the vendored
-# Ember JS and compiled CSS are wire identifiers or developer console text.
+# Only the browser-update link is marked (ADR 0008): the other Discourse strings
+# left in the vendored Ember JS and compiled CSS are wire identifiers or
+# developer console text.
 #
 # Logo paths (/images/discourse-logo-sketch*.png) are deliberately absent:
 # Disgo serves its own images at the same paths (M1 plan, vendored assets), so
@@ -111,6 +112,13 @@
 - from: '\"default_locale\":\"en\",\"title\":\"Discourse\"'
   to: '\"default_locale\":\"en\",\"title\":\"Disgo\"'
   source: lib/site_setting_extension.rb:250
+
+# The unsupported-browser notice links to discourse.org: the fallback text in
+# the vendored browser-update script and js.browser_update in every locale.
+- from: 'https://discourse.org/about#browser'
+  to: 'https://github.com/disgo/disgo#supported-browsers'
+  assets: true
+  source: frontend/discourse/scripts/js/browser-update.js:52, config/locales/client.en.yml:6138
 
 # Locale bundles and server strings (scope: locales). These run ONLY on the
 # vendored client bundles (cmd/vendorlocales), the server strings

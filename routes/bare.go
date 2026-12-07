@@ -45,10 +45,10 @@ func Bare(route *routing.Router, cfg *config.Config) {
 // .js, and "svg-sprite/:hostname/svg-:theme_id-:version.js"; each segment
 // here keeps its suffix and the handlers apply the constraints.
 func registerAssets(route *routing.Router) {
-	route.Get("/assets/{path...}", assets.Assets)
-	route.Get("/images/{path...}", assets.Public("images"))
-	route.Get("/fonts/{path...}", assets.Public("fonts"))
-	route.Get("/javascripts/{path...}", assets.Public("javascripts"))
+	route.Handle("GET /assets/{path...}", assets.Assets)
+	route.Handle("GET /images/{path...}", assets.Public("images"))
+	route.Handle("GET /fonts/{path...}", assets.Public("fonts"))
+	route.Handle("GET /javascripts/{path...}", assets.Public("javascripts"))
 	route.Get("/stylesheets/{name}", assets.Stylesheet)
 	route.Get("/theme-javascripts/{digest}", assets.ThemeJavascript)
 	route.Get("/svg-sprite/{hostname}/{file}", assets.SVGSprite)

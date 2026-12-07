@@ -1,0 +1,13 @@
+# Rack's file server answers a byte range with 206.
+id: assets-chunk-range
+units: ["spec:spec/lib/ember_assets_spec.rb"]
+fixture: basic
+request:
+  method: GET
+  path: /assets/js/chunk-0nk97b1p.digested.js
+  headers:
+    Range: "bytes=0-9"
+compare:
+  status: true
+  headers: [Content-Type, Content-Range, Content-Length, Last-Modified]
+  body: text

@@ -25,6 +25,7 @@ Disgo has no Node build, no SCSS compiler and no theme system before M8. The ref
   - the compiled CSS for theme −1: `common`, `color_definitions_light-default_-1_-1` and `color_definitions_dark_13_-1`;
   - the theme −1 JS;
   - the SVG sprite and the highlight.js bundle.
+- `mtimes.json` records each copied file's mtime in the reference image. tar keeps it, and it is recorded before the rebrand pass and the brand images. The static handler sends it as `Last-Modified`, as Rack's file server does.
 - `meta.json` records:
   - `core_tree_hash`;
   - the theme JS `Last-Modified`;
@@ -36,11 +37,15 @@ Disgo has no Node build, no SCSS compiler and no theme system before M8. The ref
 - **Rebrand pass.** Only `oracle/rebrand.yaml` entries marked `assets: true` apply to vendored `.js` and `.css`. Filenames and digests are kept, because the manifest references them.
   - A rewritten file loses its stale `.br`, since Go has no brotli encoder in the standard library.
   - The pass refuses to run if the manifest carries `integrity` hashes. Neither the manifest nor the layout has any.
-  - Today no entry is marked. Every `Discourse` left in the JS and CSS is either a wire identifier (headers such as `Discourse-Present`, the `Discourse` global, `discourse-*` classes, `--discourse_id-*` variables) or developer console text. User-facing strings come from the locale bundles, which are rebranded (ADR 0007).
+  - One entry is marked: the unsupported-browser link `https://discourse.org/about#browser`, which now points at `https://github.com/disgo/disgo#supported-browsers`. It is unscoped, so it also rewrites `js.browser_update` in every locale bundle (revendored) and reference bodies before diffing.
+    - The rewritten file is `browser-update-91688f13.js`. It keeps its name: the layout resolves it by its logical name `browser-update`, and nothing verifies the filename digest. Its `.br` is dropped, so it is served raw (about 2 KB).
+  - Every other `Discourse` left in the JS and CSS is either a wire identifier (headers such as `Discourse-Present`, the `Discourse` global, `discourse-*` classes, `--discourse_id-*` variables) or developer console text. User-facing strings come from the locale bundles, which are rebranded (ADR 0007).
 - **Brand images.** `cmd/vendorassets` overwrites `images/discourse-logo-sketch.png`, `discourse-logo-sketch-small.png`, `d-logo-sketch.png` and `d-logo-sketch-small.png` with placeholder Disgo images of the same size. The paths stay, per `docs/branding-exceptions.md`.
 - **Serving** (`compat/assets`):
-  - `/assets/*` negotiates `Accept-Encoding: br`, sends `Vary: accept-encoding` and `Cache-Control: max-age=31556952, public, immutable`. The reference's own static server sends no `Cache-Control`; its production nginx adds the year.
-  - `/images`, `/fonts` and `/javascripts` are plain static files with Rack's content types.
+  - Static files are plain `http.Handler`s (`route.Handle`) over `http.ServeContent`, read straight from the embedded file. That gives `Content-Length`, `Last-Modified` (the reference mtime), `If-Modified-Since` → 304 and byte ranges (206), as Rack's file server does.
+  - `/assets/*` serves the `.br` sibling with `Content-Encoding: br` when brotli is accepted, and sends `Vary: accept-encoding`.
+  - **Divergence:** `/assets/*` also sends `Cache-Control: max-age=31556952, public, immutable`, which the reference's static server does not. Production Discourse sets it in nginx in front of the app; Disgo has no such front by default, and the brief mandates it. The filenames are content-hashed, so the year is safe. Corpus cases do not compare this header.
+  - `/images`, `/fonts` and `/javascripts` use Rack's content types.
   - The four controller actions match the reference's headers: `immutable`, `Last-Modified`, content types, CORS, and stale-version redirects.
 
 ### Baseline the CSS is valid for
@@ -70,6 +75,10 @@ Any setting change that alters a CSS digest, the theme JS, the sprite version or
 - `svg_icon_subset`.
 
 On such a change the layout would name a digest Disgo does not hold (404), or a version it redirects back from.
+
+Also unsupported:
+- an `emoji_set` other than `twitter`: its images are not vendored;
+- source maps: `.map` requests for JS, CSS and theme JS are 404, and the `sourceMappingURL` comments in the vendored files point at them.
 
 ## Consequences
 

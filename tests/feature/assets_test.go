@@ -3,8 +3,11 @@ package feature_test
 import (
 	"encoding/json"
 	"io/fs"
+	"net/http"
+	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"app/resources/frontend"
 	"app/tests"
@@ -174,4 +177,57 @@ func TestStaticImagesAndFonts(t *testing.T) {
 		t.Error("logo is not the Disgo placeholder")
 	}
 	c.Get("/images/nope.png").AssertStatus(404)
+}
+
+// vendoredMtime is the reference image's mtime of a vendored file, as an
+// HTTP date (Rack's static Last-Modified).
+func vendoredMtime(t *testing.T, path string) string {
+	t.Helper()
+	var mtimes map[string]int64
+	if err := json.Unmarshal([]byte(vendoredFile(t, "mtimes.json")), &mtimes); err != nil {
+		t.Fatal(err)
+	}
+	unix, ok := mtimes[path]
+	if !ok {
+		t.Fatalf("no mtime for %s", path)
+	}
+	return time.Unix(unix, 0).UTC().Format(http.TimeFormat)
+}
+
+// Static files behave like Rack's file server: the reference image's mtime
+// as Last-Modified, Content-Length, If-Modified-Since → 304 and byte ranges
+// (206) over the chosen encoding.
+func TestStaticFilesServeRangesAndConditionals(t *testing.T) {
+	c := tests.New(t)
+	const chunk = "js/chunk-0nk97b1p.digested.js"
+	raw, br := vendoredFile(t, "ember/assets/"+chunk), vendoredFile(t, "ember/assets/"+chunk+".br")
+	lm := vendoredMtime(t, "ember/assets/"+chunk)
+	r := c.WithHeader("Accept-Encoding", "identity").Get("/assets/"+chunk).AssertOK().
+		AssertHeader("Last-Modified", lm).
+		AssertHeader("Content-Length", strconv.Itoa(len(raw)))
+	if r.Body != raw {
+		t.Error("identity body differs")
+	}
+	c.WithHeader("Accept-Encoding", "br").Get("/assets/"+chunk).AssertOK().
+		AssertHeader("Content-Length", strconv.Itoa(len(br))).
+		AssertHeader("Last-Modified", vendoredMtime(t, "ember/assets/"+chunk+".br"))
+	part := c.WithHeader("Range", "bytes=0-9").Get("/assets/"+chunk).AssertStatus(206).
+		AssertHeader("Content-Range", "bytes 0-9/"+strconv.Itoa(len(raw)))
+	if part.Body != raw[:10] {
+		t.Errorf("range body %q", part.Body)
+	}
+	brPart := c.WithHeader("Accept-Encoding", "br").WithHeader("Range", "bytes=0-9").Get("/assets/"+chunk).AssertStatus(206).
+		AssertHeader("Content-Encoding", "br")
+	if brPart.Body != br[:10] {
+		t.Error("br range body differs")
+	}
+	c.WithHeader("If-Modified-Since", lm).Get("/assets/" + chunk).AssertStatus(304)
+
+	const img = "images/lock.svg"
+	imgLM := vendoredMtime(t, "public/"+img)
+	c.Get("/"+img).AssertOK().
+		AssertHeader("Last-Modified", imgLM).
+		AssertHeader("Content-Length", strconv.Itoa(len(vendoredFile(t, "public/"+img))))
+	c.WithHeader("If-Modified-Since", imgLM).Get("/" + img).AssertStatus(304)
+	c.WithHeader("Range", "bytes=0-9").Get("/" + img).AssertStatus(206)
 }

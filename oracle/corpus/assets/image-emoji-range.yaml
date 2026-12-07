@@ -1,0 +1,12 @@
+id: image-emoji-range
+units: ["site_setting:emoji_set"]
+fixture: basic
+request:
+  method: GET
+  path: /images/emoji/twitter/smile.png?v=16
+  headers:
+    Range: "bytes=0-9"
+compare:
+  status: true
+  headers: [Content-Type, Content-Range, Content-Length, Last-Modified]
+  body: text

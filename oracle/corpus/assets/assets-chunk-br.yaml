@@ -9,5 +9,5 @@ request:
     Accept-Encoding: "br"
 compare:
   status: true
-  headers: [Content-Type, Vary, Content-Encoding]
+  headers: [Content-Type, Vary, Content-Encoding, Last-Modified, Content-Length]
   body: text

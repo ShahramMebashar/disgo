@@ -7,7 +7,7 @@ id: extra-locales-main-de
 units: ["route:GET /extra-locales/:digest/:locale/:bundle", "action:extra_locales#show"]
 request:
   method: GET
-  path: /extra-locales/b98e1889eb78486b5d099515d71509abc95ac6c2/de/main.js
+  path: /extra-locales/6a7f0e20962275a5f5fb3b5a07e44227b88dee55/de/main.js
 compare:
   status: true
   headers: [Content-Type, Access-Control-Allow-Origin]

@@ -1,0 +1,12 @@
+# A default emoji_set (twitter) image: a static file whose Last-Modified is
+# its mtime in the reference image.
+id: image-emoji
+units: ["site_setting:emoji_set"]
+fixture: basic
+request:
+  method: GET
+  path: /images/emoji/twitter/smile.png?v=16
+compare:
+  status: true
+  headers: [Content-Type, Content-Length, Last-Modified]
+  body: text

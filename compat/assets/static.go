@@ -4,9 +4,12 @@ package assets
 
 import (
 	"encoding/json"
+	"fmt"
+	"io"
 	"io/fs"
 	"net/http"
 	"path"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -66,35 +69,151 @@ func contentType(name string) string {
 }
 
 // readVendored reads a file of the vendored tree; ok is false for a path
-// that is not a vendored file. Names go:embed refuses hold "%2A" for "*".
+// that is not a vendored file.
 func readVendored(name string) ([]byte, bool) {
-	name = strings.ReplaceAll(name, "*", "%2A")
-	if !fs.ValidPath(name) {
+	name, ok := vendoredName(name)
+	if !ok {
 		return nil, false
 	}
 	raw, err := fs.ReadFile(frontend.Files, name)
 	return raw, err == nil
 }
 
-// Assets serves /assets/* (the Ember build): the .br sibling with
-// Content-Encoding: br when the client accepts brotli, else the raw file.
-// The reference's own static server sends no Cache-Control; production
-// fronts it with a year of immutable caching, which Disgo sends itself.
-func Assets(r *web.Request) *web.Response {
-	name := "ember/assets/" + r.PathValue("path")
-	raw, ok := readVendored(name)
-	if !ok {
-		return notFound()
+// vendoredName maps a request path to its name in the tree: go:embed refuses
+// "*", which is stored as "%2A".
+func vendoredName(name string) (string, bool) {
+	name = strings.ReplaceAll(name, "*", "%2A")
+	return name, fs.ValidPath(name)
+}
+
+var (
+	mtimes     map[string]int64
+	mtimesOnce sync.Once
+)
+
+// mtime is the file's mtime in the reference image (mtimes.json), zero when
+// unknown.
+func mtime(name string) time.Time {
+	mtimesOnce.Do(func() {
+		raw, err := fs.ReadFile(frontend.Files, "mtimes.json")
+		if err == nil {
+			_ = json.Unmarshal(raw, &mtimes)
+		}
+	})
+	if unix, ok := mtimes[name]; ok {
+		return time.Unix(unix, 0)
 	}
-	res := web.Text(string(raw))
-	if acceptsBrotli(r.Header.Get("Accept-Encoding")) {
-		if br, ok := readVendored(name + ".br"); ok {
-			res = web.Text(string(br)).WithHeader("Content-Encoding", "br")
+	return time.Time{}
+}
+
+// Assets serves /assets/* (the Ember build) like the reference's static
+// server: the .br sibling with Content-Encoding: br when the client accepts
+// brotli, else the raw file, varying on Accept-Encoding. The reference
+// sends no Cache-Control; its production nginx adds a year of immutable
+// caching, which Disgo sends itself (ADR 0008).
+var Assets = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	name := "ember/assets/" + r.PathValue("path")
+	h := w.Header()
+	h.Set("Vary", "accept-encoding") // the reference's spelling
+	h.Set("Cache-Control", immutableForAYear)
+	served := name
+	if acceptsBrotli(r.Header.Get("Accept-Encoding")) && exists(name) && exists(name+".br") {
+		served = name + ".br"
+		h.Set("Content-Encoding", "br")
+	}
+	if !serveFile(w, r, served, contentType(name)) {
+		h.Del("Content-Encoding")
+		h.Del("Vary")
+		writeNotFound(w)
+	}
+})
+
+// Public serves the static files under public/<dir>: /images, /fonts and
+// /javascripts.
+func Public(dir string) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		name := "public/" + dir + "/" + r.PathValue("path")
+		if !serveFile(w, r, name, contentType(name)) {
+			writeNotFound(w)
+		}
+	})
+}
+
+func exists(name string) bool {
+	name, ok := vendoredName(name)
+	if !ok {
+		return false
+	}
+	info, err := fs.Stat(frontend.Files, name)
+	return err == nil && !info.IsDir()
+}
+
+// serveFile answers with http.ServeContent straight from the embedded file
+// (no copy): Content-Length, Last-Modified (the reference mtime),
+// If-Modified-Since and byte ranges, as Rack's file server does. It reports
+// false when name is not a vendored file.
+func serveFile(w http.ResponseWriter, r *http.Request, name, ctype string) bool {
+	embedded, ok := vendoredName(name)
+	if !ok {
+		return false
+	}
+	f, err := frontend.Files.Open(embedded)
+	if err != nil {
+		return false
+	}
+	defer func() { _ = f.Close() }()
+	info, err := f.Stat()
+	content, seekable := f.(io.ReadSeeker)
+	if err != nil || info.IsDir() || !seekable {
+		return false
+	}
+	w.Header().Set("Content-Type", ctype)
+	if w.Header().Get("Content-Encoding") != "" {
+		w = &lengthWriter{ResponseWriter: w, size: info.Size()}
+	}
+	http.ServeContent(w, r, "", mtime(embedded), content)
+	return true
+}
+
+// lengthWriter adds the Content-Length http.ServeContent leaves out when a
+// Content-Encoding is set; the reference sends it for the .br variant too.
+type lengthWriter struct {
+	http.ResponseWriter
+	size int64
+}
+
+func (w *lengthWriter) WriteHeader(code int) {
+	h := w.Header()
+	switch {
+	case h.Get("Content-Length") != "":
+	case code == http.StatusOK:
+		h.Set("Content-Length", strconv.FormatInt(w.size, 10))
+	case code == http.StatusPartialContent:
+		var first, last, total int64
+		if n, _ := fmt.Sscanf(h.Get("Content-Range"), "bytes %d-%d/%d", &first, &last, &total); n == 3 {
+			h.Set("Content-Length", strconv.FormatInt(last-first+1, 10))
 		}
 	}
-	return staticHeaders(res, name).
-		WithHeader("Vary", "accept-encoding").
-		WithHeader("Cache-Control", immutableForAYear)
+	w.ResponseWriter.WriteHeader(code)
+}
+
+func writeNotFound(w http.ResponseWriter) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Cache-Control", noCache)
+	w.WriteHeader(http.StatusNotFound)
+}
+
+// notFound is the 404 the controllers raise (Discourse::NotFound).
+func notFound() *web.Response {
+	return web.Text("").WithStatus(http.StatusNotFound).
+		WithHeader("Content-Type", "text/html; charset=utf-8").
+		WithHeader("Cache-Control", noCache)
+}
+
+// notModified reports whether If-Modified-Since is at or after modified.
+func notModified(r *web.Request, modified time.Time) bool {
+	since, err := http.ParseTime(r.Header.Get("If-Modified-Since"))
+	return err == nil && !modified.After(since)
 }
 
 // acceptsBrotli reports whether an Accept-Encoding header lists br with a
@@ -109,38 +228,4 @@ func acceptsBrotli(header string) bool {
 		return q != "q=0" && q != "q=0.0" && q != "q=0.00" && q != "q=0.000"
 	}
 	return false
-}
-
-// Public serves the static files under public/<dir>: /images, /fonts and
-// /javascripts.
-func Public(dir string) web.Handler {
-	return func(r *web.Request) *web.Response {
-		name := "public/" + dir + "/" + r.PathValue("path")
-		raw, ok := readVendored(name)
-		if !ok {
-			return notFound()
-		}
-		return staticHeaders(web.Text(string(raw)), name)
-	}
-}
-
-func staticHeaders(res *web.Response, name string) *web.Response {
-	res = res.WithHeader("Content-Type", contentType(name))
-	if m, err := loadMeta(); err == nil && m.VendoredAt != "" {
-		res = res.WithHeader("Last-Modified", m.VendoredAt)
-	}
-	return res
-}
-
-// notFound is the 404 the controllers raise (Discourse::NotFound).
-func notFound() *web.Response {
-	return web.Text("").WithStatus(http.StatusNotFound).
-		WithHeader("Content-Type", "text/html; charset=utf-8").
-		WithHeader("Cache-Control", noCache)
-}
-
-// notModified reports whether If-Modified-Since is at or after modified.
-func notModified(r *web.Request, modified time.Time) bool {
-	since, err := http.ParseTime(r.Header.Get("If-Modified-Since"))
-	return err == nil && !modified.After(since)
 }
