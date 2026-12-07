@@ -156,3 +156,11 @@ func TestLocaleBundleDigestIsNormalized(t *testing.T) {
 		t.Fatalf("mf digest normalized: %s", got)
 	}
 }
+
+func TestJSONEscapedNonceNormalized(t *testing.T) {
+	a := normalizeVolatileBody([]byte(`{"html":"<script src=\"x\" nonce=\"abc123\"></script>"}`))
+	b := normalizeVolatileBody([]byte(`{"html":"<script src=\"x\" nonce=\"zzz999\"></script>"}`))
+	if string(a) != string(b) {
+		t.Fatalf("escaped nonces differ after normalization: %s vs %s", a, b)
+	}
+}

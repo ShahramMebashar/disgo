@@ -1,0 +1,10 @@
+# The second chunk of a 78-post topic (posts 21-40).
+id: t-page-2
+units: ["route:GET /t/:slug/:topic_id.:format", "action:topics#show", "serializer:topic_view_serializer", "serializer:post_serializer"]
+fixture: vol_small
+request:
+  path: "/t/topic-elit-incididunt-labore-sit-magna-2/8.json?page=2"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

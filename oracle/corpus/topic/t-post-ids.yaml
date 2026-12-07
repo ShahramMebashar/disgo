@@ -1,0 +1,10 @@
+# The timeline asks for the ids after a post number (ascending, no limit).
+id: t-post-ids
+units: ["route:GET /t/:topic_id/post_ids", "action:topics#post_ids"]
+fixture: vol_small
+request:
+  path: "/t/8/post_ids.json?post_number=40"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

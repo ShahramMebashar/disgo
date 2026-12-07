@@ -1,0 +1,11 @@
+# The last posts of the stream with include_suggested=true: the suggested
+# topics come along (the random pool of vol_small is the one recent topic).
+id: t-posts-include-suggested
+units: ["route:GET /t/:topic_id/posts", "action:topics#posts", "serializer:topic_view_posts_serializer", "serializer:suggested_topics_mixin", "serializer:suggested_topic_serializer", "serializer:post_serializer"]
+fixture: vol_small
+request:
+  path: "/t/8/posts.json?post_ids[]=8845&post_ids[]=8921&post_ids[]=9224&include_suggested=true"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

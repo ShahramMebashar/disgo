@@ -1,0 +1,12 @@
+# The 78-post topic as the Ember app loads it: the first chunk of 20 posts,
+# the whole stream, the timeline lookup and the details with participants;
+# no suggested topics because a next page exists.
+id: t-json
+units: ["route:GET /t/:topic_id.:format", "action:topics#show", "serializer:topic_view_serializer", "serializer:topic_view_details_serializer", "serializer:post_stream_serializer_mixin", "serializer:post_serializer", "serializer:basic_post_serializer", "serializer:basic_user_serializer", "serializer:concerns/topic_tags_mixin", "serializer:concerns/localized_fancy_topic_title_mixin"]
+fixture: vol_small
+request:
+  path: "/t/8.json?track_visit=true&forceLoad=true"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

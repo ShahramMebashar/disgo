@@ -1,0 +1,15 @@
+# A browser arriving from another site: IncomingLink.add records the link
+# (incoming_domains, incoming_referers, incoming_links and the counters).
+id: t-incoming-link
+units: ["route:GET /t/:slug/:topic_id", "action:topics#show", "model:incoming_link"]
+fixture: anon
+request:
+  path: "/t/topic-with-every-kind-of-reply-edge-case/15"
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+    Referer: "https://www.example.com/forum/links?x=1"
+    X-Forwarded-For: 203.0.113.9
+compare:
+  status: true
+  db: true

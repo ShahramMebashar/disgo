@@ -51,6 +51,9 @@ func normalizeValue(v any, ids *IDMap, idKeys map[string]string, ts *regexp.Rege
 				}
 			}
 			out[k] = normalizeValue(e, ids, idKeys, ts, "")
+			if setKeys[k] {
+				sortByID(out[k])
+			}
 		}
 		return out
 	case []any:
@@ -193,4 +196,24 @@ func numStr(v any) (string, bool) {
 		return strconv.FormatFloat(x, 'f', -1, 64), true
 	}
 	return "", false
+}
+
+// setKeys are arrays compared as sets of objects (ordered by "id"): the
+// reference draws suggested topics at random (RandomTopicSelector) and
+// orders them by category only, so the order of topics tied on category
+// is not reproducible from the database state (M1 Task 11 ruling; corpus
+// cases keep the random pool within the over-selection so the set is).
+var setKeys = map[string]bool{"suggested_topics": true}
+
+func sortByID(v any) {
+	items, ok := v.([]any)
+	if !ok {
+		return
+	}
+	key := func(e any) string {
+		m, _ := e.(map[string]any)
+		s, _ := numStr(m["id"])
+		return fmt.Sprintf("%020s", s)
+	}
+	sort.SliceStable(items, func(i, j int) bool { return key(items[i]) < key(items[j]) })
 }

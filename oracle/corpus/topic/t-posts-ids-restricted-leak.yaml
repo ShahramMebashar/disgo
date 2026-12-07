@@ -1,0 +1,12 @@
+# post_ids[] of other topics' posts (staff-only 32, staff sub 33, a message
+# 22), the whisper (19) and the deleted reply (23) through a public topic:
+# only the topic's own visible post (18) comes back.
+id: t-posts-ids-restricted-leak
+units: ["route:GET /t/:topic_id/posts", "action:topics#posts", "serializer:topic_view_posts_serializer"]
+fixture: anon
+request:
+  path: "/t/15/posts.json?post_ids[]=32&post_ids[]=33&post_ids[]=22&post_ids[]=19&post_ids[]=23&post_ids[]=18"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

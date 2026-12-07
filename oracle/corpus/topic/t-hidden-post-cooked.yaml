@@ -1,0 +1,10 @@
+# A hidden post's cooked is the flagged notice, with cooked_hidden.
+id: t-hidden-post-cooked
+units: ["route:GET /t/:topic_id/posts", "action:topics#posts", "serializer:basic_post_serializer", "serializer:post_serializer"]
+fixture: anon
+request:
+  path: "/t/15/posts.json?post_ids[]=21"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

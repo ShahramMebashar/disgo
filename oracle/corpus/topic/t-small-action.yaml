@@ -1,0 +1,10 @@
+# A small action post: empty cooked and its action_code.
+id: t-small-action
+units: ["route:GET /t/:topic_id/posts", "action:topics#posts", "serializer:post_serializer"]
+fixture: anon
+request:
+  path: "/t/15/posts.json?post_ids[]=20"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

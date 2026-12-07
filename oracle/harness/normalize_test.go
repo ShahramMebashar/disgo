@@ -71,3 +71,22 @@ func TestNormalizeJSONReplacesDateOnly(t *testing.T) {
 		t.Fatalf("got %v", m)
 	}
 }
+
+func TestSuggestedTopicsCompareAsSet(t *testing.T) {
+	var ids IDMap
+	a, err := NormalizeJSON([]byte(`{"suggested_topics":[{"id":12},{"id":5},{"id":101}],"other":[{"id":2},{"id":1}]}`), &ids, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, err := NormalizeJSON([]byte(`{"suggested_topics":[{"id":101},{"id":12},{"id":5}],"other":[{"id":2},{"id":1}]}`), &ids, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if d := DiffValues(a, b); len(d) != 0 {
+		t.Fatalf("suggested_topics should compare as a set: %v", d)
+	}
+	c, _ := NormalizeJSON([]byte(`{"suggested_topics":[{"id":5}],"other":[{"id":1},{"id":2}]}`), &ids, nil)
+	if d := DiffValues(a, c); len(d) == 0 {
+		t.Fatal("a different set and other arrays' order must still differ")
+	}
+}

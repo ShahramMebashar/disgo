@@ -1,0 +1,9 @@
+# A wrong slug is a 301 to the right one, keeping the format and page.
+id: t-wrong-slug-redirect
+units: ["route:GET /t/:slug/:topic_id.:format", "action:topics#show"]
+fixture: vol_small
+request:
+  path: "/t/wrong-slug/8.json?page=2"
+compare:
+  status: true
+  headers: [Location]

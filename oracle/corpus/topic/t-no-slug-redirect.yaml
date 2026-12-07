@@ -1,0 +1,11 @@
+# A browser at /t/<id> is sent to the canonical URL with the slug.
+id: t-no-slug-redirect
+units: ["route:GET /t/:id", "action:topics#show"]
+fixture: vol_small
+request:
+  path: "/t/8"
+  headers:
+    Accept: text/html
+compare:
+  status: true
+  headers: [Location, X-Discourse-Route]

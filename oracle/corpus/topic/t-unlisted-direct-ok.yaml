@@ -1,0 +1,15 @@
+# An unlisted topic is readable by its link; the response says noindex.
+# suggested_topics: 7 makes the random pool (8 recent topics) fit the
+# over-selection, so every candidate is drawn and the suggested set is the
+# same on both sides (harness rule: suggested_topics compare as a set).
+id: t-unlisted-direct-ok
+units: ["route:GET /t/:topic_id.:format", "action:topics#show", "serializer:topic_view_serializer", "serializer:post_serializer", "serializer:basic_post_serializer"]
+fixture: anon
+settings:
+  suggested_topics: 7
+request:
+  path: "/t/13.json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json

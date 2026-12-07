@@ -186,6 +186,8 @@ func orAbsent(v string, ok bool) string {
 var (
 	nonceAttrRe = regexp.MustCompile(`(\s)nonce="[^"]*"`)
 	nonceCSPRe  = regexp.MustCompile(`'nonce-[^']*'`)
+	// A page embedded in a JSON string (extras.html) escapes its quotes.
+	nonceJSONRe = regexp.MustCompile(`(\s)nonce=\\"[^"\\]*\\"`)
 	trackViewRe = regexp.MustCompile(`(<meta name="discourse-track-view-session-id" content=")[^"]*"`)
 	csrfRe      = regexp.MustCompile(`("csrf":")([^"]*)"`)
 	// The layout links the locale bundles by content digest. Disgo's main
@@ -198,6 +200,7 @@ var (
 
 func normalizeVolatileBody(b []byte) []byte {
 	b = nonceAttrRe.ReplaceAll(b, []byte(`${1}nonce="<nonce>"`))
+	b = nonceJSONRe.ReplaceAll(b, []byte(`${1}nonce=\"<nonce>\"`))
 	b = trackViewRe.ReplaceAll(b, []byte(`${1}<session>"`))
 	b = localeDigestRe.ReplaceAll(b, []byte(`${1}<digest>${2}`))
 	// The CSRF token is random; only its length is compared.

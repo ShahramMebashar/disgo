@@ -1,0 +1,10 @@
+# A private message raises NotLoggedIn, answered as not found.
+id: t-pm-404
+units: ["route:GET /t/:topic_id.:format", "action:topics#show", "serializer:topic_view_serializer", "serializer:post_serializer", "serializer:basic_post_serializer", "action:exceptions#not_found_body"]
+fixture: anon
+request:
+  path: "/t/16.json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

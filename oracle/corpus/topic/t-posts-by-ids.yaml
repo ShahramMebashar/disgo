@@ -1,0 +1,11 @@
+# The stream loads more posts by id; an id of another topic (2, a Staff
+# topic's post) is not returned.
+id: t-posts-by-ids
+units: ["route:GET /t/:topic_id/posts", "action:topics#posts", "serializer:topic_view_posts_serializer", "serializer:post_serializer", "serializer:basic_post_serializer"]
+fixture: vol_small
+request:
+  path: "/t/8/posts.json?post_ids[]=65&post_ids[]=77&post_ids[]=81&post_ids[]=109&post_ids[]=2"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

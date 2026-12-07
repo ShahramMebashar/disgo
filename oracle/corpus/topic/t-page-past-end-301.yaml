@@ -1,0 +1,9 @@
+# A page past the end is a 301 to the last page.
+id: t-page-past-end-301
+units: ["route:GET /t/:slug/:topic_id.:format", "action:topics#show"]
+fixture: vol_small
+request:
+  path: "/t/topic-elit-incididunt-labore-sit-magna-2/8.json?page=9"
+compare:
+  status: true
+  headers: [Location]

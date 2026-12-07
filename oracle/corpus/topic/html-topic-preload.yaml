@@ -1,0 +1,15 @@
+# A browser loads the topic page: the application layout with the topic_8
+# preload first, the title with the category, the crawlable meta data and
+# show.html.erb's posts in the noscript.
+id: html-topic-preload
+units: ["route:GET /t/:slug/:topic_id", "action:topics#show", "serializer:topic_view_serializer", "serializer:post_serializer"]
+fixture: vol_small
+request:
+  path: "/t/topic-elit-incididunt-labore-sit-magna-2/8"
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-XSS-Protection, X-Content-Type-Options, X-Permitted-Cross-Domain-Policies, Referrer-Policy, X-Discourse-Route, Content-Type, Vary, Cross-Origin-Opener-Policy, Cache-Control, Content-Security-Policy, X-Discourse-TrackView, Link]
+  body: html+preload

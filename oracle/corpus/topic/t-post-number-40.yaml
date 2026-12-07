@@ -1,0 +1,11 @@
+# A post number: filter_posts_near (five posts before, the rest after) and
+# the page holding post 40.
+id: t-post-number-40
+units: ["route:GET /t/:slug/:topic_id/:post_number.:format", "action:topics#show", "serializer:topic_view_serializer", "serializer:post_serializer"]
+fixture: vol_small
+request:
+  path: "/t/topic-elit-incididunt-labore-sit-magna-2/8/40.json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

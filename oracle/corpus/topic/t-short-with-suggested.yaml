@@ -1,0 +1,10 @@
+# A one-page topic: no next page, so the suggested topics are included.
+id: t-short-with-suggested
+units: ["route:GET /t/:topic_id.:format", "action:topics#show", "serializer:topic_view_serializer", "serializer:topic_view_details_serializer", "serializer:post_stream_serializer_mixin", "serializer:post_serializer", "serializer:basic_post_serializer", "serializer:basic_user_serializer", "serializer:concerns/topic_tags_mixin", "serializer:concerns/localized_fancy_topic_title_mixin", "serializer:suggested_topics_mixin", "serializer:suggested_topic_serializer"]
+fixture: vol_small
+request:
+  path: "/t/358.json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json
