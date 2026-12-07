@@ -7,6 +7,174 @@ ro:
             title: Subiect banner
         regular:
             title: Subiect obișnuit
+    badges:
+        admired:
+            description: Ai primit câte 5 aprecieri în 300 de postări
+            long_description: |
+                Acest ecuson se acordă când primești cel puțin câte 5 aprecieri în 300 de postări diferite. Wow! Comunitatea îți admiră contribuțiile frecvente și de înaltă calitate.
+            name: Admirat
+        aficionado:
+            description: Ai vizitat 100 zile consecutive
+        anniversary:
+            description: Ești membru activ de un an, ai postat cel puțin odată
+            name: Aniversare
+        appreciated:
+            description: Ai primit câte 1 apreciere la 20 de postări
+            long_description: |
+                Acest ecuson se acordă când primești câte cel puțin o apreciere la 20 de postări diferite. Comunitatea se bucură de contribuțiile tale la conversații!
+            name: Apreciat
+        autobiographer:
+            name: Autobiograf
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Niveluri de încredere</a> toate funcțiile esențiale ale comunității
+            long_description: |
+                Această insignă este acordată atunci când atingi nivelul de încredere 1. Mulțumim că ai ales și ai citit câteva subiecte pentru a afla despre ce este vorba în comunitatea noastră. Au fost ridicate noi restricții pentru utilizatori, ai primit toate abilitățile comunitare esențiale, cum ar fi mesajele personale, semnalarea, editarea wiki și abilitatea de a publica mai multe imagini și legături.
+            name: De bază
+        campaigner:
+            description: Ai invitat 3 utilizatori simpli
+            name: șef de campanie
+        champion:
+            description: 5 membri invitați
+            name: Campion
+        crazy_in_love:
+            name: Maximă stimă
+        devotee:
+            description: Ai vizitat 365 zile consecutive
+        editor:
+            description: Prima postare editată
+            long_description: |
+                Această insignă este acordată prima dată când editezi una dintre postările tale. Deși nu veți putea să vă editați postările pentru totdeauna, editarea este încurajată - puteți îmbunătăți formatarea, puteți remedia mici erori sau puteți adăuga orice ați ratat când ați postat inițial. Editați pentru a vă îmbunătăți și mai bine postările!
+            name: Editor
+        empathetic:
+            description: Ai 500 de postări apreciate și ai oferit 1000 de aprecieri
+            name: Empatic
+        enthusiast:
+            description: Ai vizitat 10 zile consecutive
+            long_description: |
+                Această insignă este acordată pentru vizitarea timp de 10 zile consecutive. Vă mulțumim că ați rămas alături de noi mai bine de o săptămână!
+            name: Entuziast
+        famous_link:
+            description: Ai postat un link extern ce a atras 1000 de click-uri
+            long_description: |
+                Acest ecuson se acordă atunci când ai distribuit un link ce a atras 1000 de click-uri. Wow! Ai postat un link ce a îmbunătățit conversația în mod semnificativ adăugând detalii esențiale, context și informație. Bună treabă!
+            name: Link celebru
+        first_emoji:
+            description: Ai folosit un emoji într-o postare.
+            name: Primul emoji
+        first_flag:
+            description: Marcat postare cu marcaj de avertizare
+            long_description: |
+                Această insignă este acordată prima dată când semnalați o postare. Semnalarea este modul în care contribuim cu toții la menținerea acestui loc frumos pentru toată lumea. Dacă observați postări care necesită atenția moderatorului din orice motiv, vă rugăm să nu ezitați să semnalați. Dacă vedeți o problemă, :flag_black: semnalați-o!
+            name: Primul marcaj de avertizare
+        first_like:
+            description: Ai apreciat o postare
+            long_description: |
+                Acest ecuson se acordă când, pentru prima dată, acorzi o apreciere unei postări folosind butonul :heart: . Acordarea de aprecieri pentru postări reprezintă o metodă minunată de a le arăta colegilor tăi din comunitate că ceea ce au postat ei este interesant, util, mișto sau amuzant. Împășește apreciere!
+            name: Prima apreciere
+        first_link:
+            description: Ai adăugat un link la un alt subiect
+            long_description: |
+                Acest ecuson se acordă când, pentru prima oară, adaugi un link la alt subiect. Legarea subiectelor ajută colegii care citesc să găsească conversații conexe interesante, arătându-le legătura dintre subiecte în ambele direcții. Link-uiește la discreție!
+            name: Primul link
+        first_mention:
+            name: Prima mențiune
+        first_onebox:
+            description: Ai postat un link care a devenit onebox
+            name: Primul onebox
+        first_quote:
+            description: Ai citat o postare
+            long_description: |
+                Acest ecuson este oferit prima dată când citezi o postare într-un răspuns propriu. Citarea părților relevante din postările anterioare în răspunsul tău ajută la menținerea discuțiilor și la păstrarea subiectului lor inițial. Cea mai ușoară cale de a cita este să selectezi o porțiune dintr-o postare și să apeși pe butonul pentru răspuns. Citează frecvent!
+            name: Prima citare
+        first_reply_by_email:
+            long_description: |
+                Acest ecuosn se acordă când ai răspuns pentru prima dată la o postare prin email :e-mail:.
+            name: Forum prin email
+        first_share:
+            description: Ai distribuit o postare
+            long_description: |
+                Acest ecuson se acordă când, pentru prima oară, ai distribuit un link la un răspuns folosind butonul Distribuie. Distribuirea link-urilor reprezintă o metodă foarte bună pentru a arăta discuțiile interesante către restul lumii și de a spori comunitatea.
+            name: Prima distribuire
+        gives_back:
+            description: Ai 100 de postări apreciate și ai acordat 100 de aprecieri
+            long_description: |
+                Acest ecuson se acordă când ai 100 de postări apreciate și ai acordat 100 de alte aprecieri la rândul tău. Îți mulțumim că întorci favoarea și altora.
+            name: Recunoscător
+        good_post:
+            description: Ai primit 25 de aprecieri la un răspuns
+            name: Răspuns mișto
+        good_share:
+            description: Ai distribuit o postare care a atras 300 de vizitatori unici
+            name: Distribuție mișto
+        good_topic:
+            description: Ai primit 25 de aprecieri la un subiect
+            name: Subiect mișto
+        great_post:
+            description: Ai primit 50 de aprecieri la un răspuns
+            name: Răspuns beton
+        great_share:
+            description: Ai distribuit o postare ce a atras 1000 de vizitatori unici
+            name: Distribuție beton
+        great_topic:
+            description: Ai primit 50 de aprecieri la un subiect
+            name: Subiect beton
+        higher_love:
+            name: Înaltă stimă
+        hot_link:
+            description: Ai postat un link extern ce a atras 300 de click-uri
+            long_description: |
+                Acest ecuson se acordă când ai distribuit un link ce a atras 300 de click-uri. Îți mulțumim că ai postat un link fascinant care a împins conversația mai departe și a iluminat discuția!
+            name: Link fierbinte
+        leader:
+            name: Lider
+        member:
+            name: Membru
+        nice_post:
+            description: Ai primit 10 aprecieri la un răspuns
+            name: Răspuns fain
+        nice_share:
+            description: Ai distribuit o postare care a atras 25 de vizitatori unici
+            name: Distribuție faină
+        nice_topic:
+            description: Ai primit 10 de aprecieri la un subiect
+            name: Subiect fain
+        out_of_love:
+            name: Toată stima
+        popular_link:
+            description: Ai postat un link extern ce a atras 50 de click-uri
+            long_description: |
+                Acest ecuson se acordă când ai distribuit un link care a atras 50 de click-uri. Îți mulțumim că postezi link-uri utile și că adaugi un context interesant la conversații!
+            name: Link popular
+        promoter:
+            description: Ai invitat un utilizator
+            name: Promotor
+        read_guidelines:
+            description: Citește <a href="%{base_uri}/guidelines">ghidurile comunității</a>
+            long_description: |
+                Această insignă este acordată pentru <a href="%{base_uri}/guidelines">citirea ghidurilor comunității</a>. Respectarea și împărtășirea acestor instrucțiuni simple ajută la construirea unei comunități sigure, distractive și durabile pentru toată lumea. Amintiți-vă întotdeauna că există o altă ființă umană, una foarte asemănătoare cu tine, pe cealaltă parte a ecranului. Fi drăguț/ă!
+            name: Ghid Citit
+        reader:
+            description: Ai citit toate răspunsurile dintr-un subiect cu mai mult de 100 de răspunsuri
+            long_description: |
+                Acest ecuson se acordă când, pentru prima dată, ai citit un subiect lung cu mai mult de 100 de răspunsuri. Urmărind cu atenție o conversație te ajută să înțelegi diversele puncte de vedere și contribuie la dezvoltarea de conversații interesante. Cu cât citești mai mult, cu atât mai bună devine conversația. După cum ne place să spunem, A citi este fundamental! :slight_smile:
+            name: Cititor
+        regular:
+            name: Utilizator frecvent
+        respected:
+            description: Ai primit câte 2 aprecieri la 100 de postări
+            long_description: |
+                Acest ecuson se acordă când primești cel puțin câte 2 aprecieri la 100 de postări diferite. Comunitatea începe să îți respecte multe contribuții pe care le ai la conversații.
+            name: Respectat
+        thank_you:
+            description: Ai 20 de postări apreciate și ai dat 10 apreiceri
+            long_description: |
+                Acest ecuson se acordă când ai 20 de postări apreciate și ai acordat 10 alte aprecieri la rândul tău. Atunci când cineva îți apreciază postările, găsești timp să apreciezi și tu ce postează alții.
+            name: Mulțumesc
+        welcome:
+            description: Ai primit o apreciere
+            long_description: |
+                Această insignă se acordă atunci când primești primul like la o postare. Felicitări, ai postat ceva ce colegii tăi de comunitate au găsit interesant, mișto sau util!
+            name: Bun venit
     category:
         uncategorized_description: Subiecte care nu au nevoie de o categorie, sau care nu se potrivesc în nicio categorie deja existentă.
     category_types:
@@ -32,6 +200,24 @@ ro:
     flagging:
         user_must_edit: <p>Această postare a fost marcată de către comunitate cu marcaj de avertizare și a fost ascunsă temporar.</p>
     frequent_poster: Autor prodigios
+    groups:
+        default_descriptions:
+            admins: Responsabil pentru configurarea și întreținerea acestui site, cu acces la toate datele privind membrii și activitățile
+            everyone: Grup automat care include toți membrii
+            moderators: Responsabil pentru a răspunde la semnalări, a modera discuțiile și a ajuta membrii cu conturile lor
+            staff: Grup automat, inclusiv administratori și moderatori
+            trust_level_0: Membrii noi cu abilități limitate, care învață normele și funcționalitatea comunității
+            trust_level_1: Membri cu mai multă încredere, care au demonstrat un angajament inițial prin lectură și pot accesa acum mai multe funcții. Toți membrii acestui grup sunt, de asemenea, membri ai grupului trust_level_0.
+        default_names:
+            admins: administratori
+            everyone: toată lumea
+            moderators: moderatori
+            staff: personal
+            trust_level_0: nivel_de_încredere_0
+            trust_level_1: nivel_de_încredere_1
+            trust_level_2: nivel_de_încredere_2
+            trust_level_3: nivel_de_încredere_3
+            trust_level_4: nivel_de_încredere_4
     guidelines_topic:
         guidelines_title: Reguli generale
     home_title: Acasă

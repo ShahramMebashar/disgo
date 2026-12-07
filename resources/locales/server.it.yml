@@ -7,6 +7,250 @@ it:
             title: Argomento banner
         regular:
             title: Argomento Normale
+    badges:
+        admired:
+            description: Ha ricevuto 5 "Mi piace" su 300 messaggi
+            long_description: |
+                Questo distintivo è assegnato quando ricevi almeno 5 "Mi piace" su 300 messaggi differenti. Wow! La comunità ammira i tuoi contributi frequenti e di alta qualità nelle conversazioni.
+            name: Ammirato
+        aficionado:
+            description: Presente per 100 giorni consecutivi
+            long_description: |
+                Questo distintivo è assegnato per aver visitato il sito per oltre 100 giorni consecutivi. Si tratta di oltre tre mesi!
+            name: Amatoriale
+        anniversary:
+            description: Membro attivo per un anno, ha scritto almeno una volta
+            long_description: |
+                Questo distintivo è assegnato a chi è membro della comunità da almeno un anno e ha scritto, in quel periodo, almeno un messaggio. Grazie per essere rimasto nei paraggi e per aver contribuito alla comunità. Non potremmo farcela senza di te.
+            name: Anniversario
+        appreciated:
+            description: Ha ricevuto 1 "Mi piace" su 20 messaggi
+            long_description: |
+                Questo distintivo è assegnato quando ricevi almeno un "Mi piace" su 20 messaggi differenti. La comunità si sta godendo i tuoi contributi alle conversazioni!
+            name: Apprezzato
+        autobiographer:
+            description: Ha compilato le informazioni del <a href="%{base_uri}/my/preferences/profile">profilo</a>
+            long_description: |
+                Questo Distintivo viene assegnato per aver compilato il <a href="%{base_uri}/my/preferences/profile">tuo Profilo utente</a> e aver impostato un'immagine per il profilo. Far sì che la comunità sappia qualcosa di te e dei tuoi interessi aiuta a creare un gruppo migliore e più coeso. Unisciti a noi!
+            name: Autobiografo
+        badge_title_metadata: distintivo %{display_name} su %{site_title}
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Può utilizzare</a> tutte le funzioni essenziali della comunità
+            long_description: |
+                Questo distintivo è assegnato quando si raggiunge il livello di attendibilità 1. Grazie per essere rimasto nei paraggi e per aver letto alcune discussioni, per capire meglio di cosa si occupa la nostra comunità. Le limitazioni imposte ai nuovi utenti sono state rimosse, e ti sono state attivate alcune funzioni essenziali come l'invio di messaggi personali, la segnalazione di messaggi sospetti, la possibilità di modificare gli argomenti Wiki e l'abilità di inviare immagini e collegamenti multipli.
+            name: Base
+        campaigner:
+            description: Ha invitato 3 utenti
+            long_description: |
+                Questo Distintivo è assegnato quando hai invitato 3 persone che successivamente hanno trascorso abbastanza tempo sul sito per diventare utenti di base. Una comunità vivace ha bisogno dell'arrivo costante di nuovi membri che partecipino regolarmente e aggiungano nuove voci alle conversazioni.
+            name: Attivista
+        champion:
+            description: Ha invitato 5 membri
+            long_description: |
+                Questo distintivo viene assegnato a chi ha invitato 5 persone che successivamente hanno trascorso abbastanza tempo sul sito da diventarne membri veri e propri. Wow! Grazie per aver arricchito la diversità della nostra comunità con nuovi membri!
+            name: Campione
+        crazy_in_love:
+            description: Ha usato %{max_likes_per_day} "Mi piace" in un giorno per 20 volte
+            long_description: |
+                Questo distintivo è assegnato quando usi tutti i %{max_likes_per_day} mi piace giornalieri per 20 giorni. Wow, sei davvero un modello di comportamento per i tuoi compagni di comunità!
+            name: Pazzo d’Amore
+        devotee:
+            description: Presente per 365 giorni consecutivi
+            long_description: |
+                Questo distintivo è assegnato per aver visitato il sito per 365 giorni consecutivi. Wow, un intero anno!
+            name: Devoto
+        editor:
+            description: Prima modifica ad un messaggio
+            long_description: |
+                Questo distintivo è assegnato la prima volta che modifichi uno dei tuoi messaggi. Anche se non potrai modificare i tuoi messaggi indefinitamente, la modifica è sempre una buona idea — puoi migliorare i tuoi messaggi, correggere piccoli errori o aggiungere qualcosa che avevi tralasciato nel momento della prima stesura. Effettua modifiche per migliorare i tuoi messaggi!
+            name: Redattore
+        empathetic:
+            description: Ha ricevuto 500 mi piace sui messaggi e dato 1000 mi piace
+            long_description: |
+                Questo distintivo è assegnato quando hai ricevuto 500 mi piace sui messaggi e hai dato 1000 o più mi piace in cambio. Sei un modello di generosità e di apprezzamento reciproco :two_hearts:.
+            name: Empatico
+        enthusiast:
+            description: Presente per 10 giorni consecutivi
+            long_description: |
+                Questo distintivo è assegnato per aver visitato il sito per 10 giorni consecutivi. Grazie per essere rimasto nei paraggi per oltre una settimana!
+            name: Appassionato
+        famous_link:
+            description: Ha pubblicato un collegamento esterno con 1000 clic
+            long_description: |
+                Questo distintivo è assegnato quando un collegamento condiviso riceve 1000 clic. Wow! Hai inserito un collegamento che ha migliorato significativamente la conversazione aggiungendo dettagli, contesto e informazioni essenziali. Ottimo lavoro!
+            name: Collegamento Famoso
+        first_emoji:
+            description: Ha usato una Emoji in un messaggio
+            long_description: |
+                Questo distintivo è assegnato la prima volta che aggiungi Emoji a un tuo messaggio :thumbsup:. Gli Emoji ti permettono di trasmettere emozioni nei tuoi messaggi, dalla felicità :smiley: alla tristezza :anguished: alla rabbia :angry: e tutte le sfumature nel mezzo :sunglasses:. Basta digitare : (due punti) o premere il pulsante della barra degli strumenti Emoji nell'editor per selezionare una tra le centinaia di scelte disponibili :ok_hand:
+            name: Prima Emoji
+        first_flag:
+            description: Segnalato un messaggio
+            long_description: |
+                Questo Distintivo è assegnato la prima volta che segnali un messaggio. Segnalare è il modo in cui tutti noi contribuiamo a mantenere questo posto piacevole per tutti. Se noti dei messaggi che richiedono l'attenzione di un moderatore per qualsiasi motivo, non esitare a segnalare. Se vedi un problema, :flag_black: segnalalo!
+            name: Prima Segnalazione
+        first_like:
+            description: Ha messo "Mi piace" a un messaggio
+            long_description: |
+                Questo distintivo è assegnato la prima volta che metti "Mi piace" ad un messaggio usando il pulsante :heart:. Mettere mi piace a dei messaggi è un ottimo modo per far sapere a tutti i membri della tua comunità che ciò che hanno pubblicato è stato interessante, utile, forte o divertente. Condividi affetto!
+            name: Primo "Mi piace"
+        first_link:
+            description: Ha aggiunto un collegamento ad un altro argomento
+            long_description: |
+                Questo distintivo è assegnato la prima volta che aggiungi un collegamento ad un altro argomento. Collegare argomenti aiuta i tuoi colleghi lettori a trovare interessanti conversazioni correlate, mostrando le connessioni tra gli argomenti in entrambe le direzioni. Collega liberamente!
+            name: Primo Collegamento
+        first_mention:
+            description: Ha menzionato un utente in un messaggio
+            long_description: |
+                Questo distintivo è assegnato la prima volta che menzioni un altro @utente in un tuo messaggio. Ogni menzione genera una notifica a quella persona, così verrà a conoscenza del tuo messaggio. Inizia col digitare il simbolo @ (la chiocciola) per menzionare un altro utente o, se consentito, un gruppo. Si tratta di un modo semplice di portare qualcosa alla loro attenzione.
+            name: Prima Menzione
+        first_onebox:
+            description: ha inserito un collegamento che ha generato una onebox
+            long_description: |
+                Questo distintivo viene assegnato la prima volta che pubblichi un collegamento scrivendolo su una riga a sé stante, in modo che venga incorporato dalla funzione onebox insieme ad un sommario, un titolo e, se disponibile, ad un'immagine.
+            name: Prima Onebox
+        first_quote:
+            description: Ha citato un messaggio
+            long_description: |
+                Questo distintivo è assegnato la prima volta che citi un messaggio in una tua risposta. Citare le parti rilevanti di un messaggio precedente nelle tue risposte aiuta a mantenere coese e in tema le discussioni. Il modo più semplice di citare è selezionare una sezione di un messaggio e cliccare sul pulsante Rispondi. Cita a volontà!
+            name: Prima Citazione
+        first_reply_by_email:
+            description: Ha risposto ad un messaggio tramite email
+            long_description: |
+                Questo distintivo è assegnato la prima volta che rispondi ad un messaggio tramite email :e-mail:.
+            name: Prima Risposta Da Email
+        first_share:
+            description: Ha condiviso un messaggio
+            long_description: |
+                Questo distintivo è assegnato la prima volta che condividi un collegamento ad una risposta o ad un argomento usando il pulsante condividi. Condividere collegamenti è un ottimo modo per mostrare interessanti discussioni al resto del mondo e far crescere la tua comunità.
+            name: Prima Condivisione
+        gives_back:
+            description: Ha ricevuto 100 mi piace sui messaggi e dato 100 mi piace
+            long_description: |
+                Questo distintivo è assegnato quando hai ricevuto 100 "Mi piace" sui messaggi e hai dato 100 o più "Mi piace" in cambio. Grazie per aver ricambiato!
+            name: Ricambiato
+        good_post:
+            description: Ha ricevuto 25 mi piace su una risposta
+            long_description: |
+                Questo distintivo è assegnato quando una tua risposta ottiene 25 "Mi piace". Il tuo messaggio è stato eccezionale e ha reso la conversazione molto più interessante.
+            name: Buona Risposta
+        good_share:
+            description: Ha condiviso un messaggio con 300 visitatori diversi
+            name: Buona Condivisione
+        good_topic:
+            description: Ha ricevuto 25 mi piace su un argomento
+            long_description: |
+                Questo distintivo è assegnato quando un tuo argomento riceve 25 "Mi piace". Hai iniziato una conversazione interessante che ha attratto molto interesse nella comunità.
+            name: Buon Argomento
+        great_post:
+            description: Ha ricevuto 50 mi piace su una risposta
+            long_description: |
+                Questo distintivo è assegnato quando una tua risposta ottiene 50 "Mi piace". La tua risposta è stata ispiratrice, affascinante, divertente, o penetrante e la comunità l'ha amata!
+            name: Grande Risposta
+        great_share:
+            description: Ha condiviso un messaggio con 1000 visitatori diversi
+            name: Grande Condivisione
+        great_topic:
+            description: Ha ricevuto 50 "Mi piace" in un argomento
+            long_description: |
+                Questo distintivo è assegnato quando un tuo argomento ha ricevuto 50 "Mi piace". Hai iniziato una conversazione affascinante e la comunità è stata entusiasta dell'animata conversazione che ne è scaturita.
+            name: Grande Argomento
+        higher_love:
+            description: Ha messo %{max_likes_per_day} Mi piace al giorno per 5 volte
+            long_description: |
+                Questo distintivo è assegnato quando usi tutti i %{max_likes_per_day} mi piace giornalieri per 5 giorni. Grazie per aver dedicato del tempo ad incoraggiare le migliori conversazioni ogni giorno!
+            name: Adorato
+        hot_link:
+            description: Ha pubblicato un collegamento esterno con 300 clic
+            long_description: |
+                Questo distintivo è assegnato quando un collegamento che hai condiviso riceve 300 click. Grazie per aver pubblicato un collegamento affascinante che ha portato avanti la conversazione e ha illuminato la discussione!
+            name: Collegamento Caldo
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Può utilizzare</a> modifica globale, appuntare, chiudere, archiviare, dividere e unire argomenti, e mettere più "mi piace"
+            long_description: |
+                Questo distintivo è assegnato quando si raggiunge il livello di attendibilità 4. Sei un veterano in questa comunità selezionato dallo staff, e qui sei un esempio positivo per il resto della comunità con le tue azioni e parole. Hai la possibilità di modificare tutti i messaggi, agire come un moderatore con azioni comuni quali appuntare, chiudere, rendere invisibile, archiviare, dividere e unire argomenti.
+            name: Veterano
+        mass_award:
+            errors:
+                badge_disabled: Attivare prima il distintivo %{badge_name} .
+                cant_grant_multiple_times: Impossibile assegnare il distintivo %{badge_name} più volte a uno stesso utente.
+                invalid_csv: Si è verificato un errore sulla riga %{line_number}. Si prega di confermare che il CSV ha un'email per riga.
+                too_many_csv_entries:
+                    one: Troppi elementi nel file CSV. Usa un file CSV con non più di %{count} elemento.
+                    other: Troppi elementi nel file CSV. Usa un file CSV con non più di %{count} elementi.
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Può utilizzare</a> inviti, messaggi di gruppo e mettere più "mi piace"
+            long_description: |
+                Questo distintivo è assegnato quando si raggiunge il livello di attendibilità 2. Grazie per esserti unito e per aver partecipato per qualche settimana alla nostra comunità. Ora puoi mandare inviti dalla tua pagina utente o dai singoli argomenti, creare messaggi personali di gruppo, e mettere un numero maggiore di "Mi piace" al giorno.
+            name: Membro
+        new_user_of_the_month:
+            description: Contributi eccezionali nel primo mese
+            long_description: |
+                Questo distintivo è assegnato per congratularsi con due nuovi utenti ogni mese per i loro ottimi contributi globali, misurati sulla frequenza dei "mi piace" ricevuti per i loro messaggi e da chi li ha dati.
+            name: Nuovo Utente del Mese
+        nice_post:
+            description: Ha ricevuto 10 mi piace su una risposta
+            long_description: |
+                Questo distintivo è assegnato quando una tua risposta riceve 10 "Mi piace". La tua risposta ha colpito la comunità e aiutato a portare avanti la discussione.
+            name: Risposta Piacevole
+        nice_share:
+            description: Ha condiviso un messaggio con 25 visitatori diversi
+            name: Piacevole Condivisione
+        nice_topic:
+            description: Ha ricevuto 10 mi piace su un argomento
+            long_description: |
+                Questo distintivo è assegnato quando un tuo argomento ha ricevuto 10 "Mi piace". Hai iniziato una conversazione interessante che la comunità ha gradito.
+            name: Argomento Piacevole
+        out_of_love:
+            description: Ha usato %{max_likes_per_day} "Mi piace" in un giorno
+            long_description: |
+                Questo distintivo è concesso quando usi tutti i tuoi %{max_likes_per_day} "Mi piace" quotidiani. Dedicare un momento per mettere "mi piace" ai messaggi che ti piacciono e apprezzi incoraggia gli altri membri della community a creare discussioni ancora più interessanti in futuro.
+            name: Amato
+        popular_link:
+            description: Ha pubblicato un collegamento esterno con 50 clic
+            long_description: |
+                Questo distintivo è assegnato quando un collegamento che hai condiviso riceve 50 clic. Grazie per aver pubblicato un collegamento utile che ha aggiunto un contesto interessante alla conversazione!
+            name: Collegamento popolare
+        promoter:
+            description: Ha invitato un utente
+            long_description: |
+                Questo Distintivo è assegnato quando inviti qualcuno a unirsi alla community tramite il pulsante di invito sulla tua pagina utente o in fondo a un argomento. Invitare amici che potrebbero essere interessati a discussioni specifiche è un ottimo modo per introdurre nuove persone nella nostra comunità, quindi grazie!
+            name: Promotore
+        read_guidelines:
+            description: Ha letto le <a href="%{base_uri}/guidelines">linee guida della comunità</a>
+            long_description: |
+                Questo distintivo è assegnato per <a href="%{base_uri}/guidelines">aver letto le linee guida della comunità</a>. Seguire e condividere queste semplici regole aiuta a costruire una comunità sicura, divertente e sostenibile per tutti. Ricorda sempre che dall'altra parte dello schermo ci sono esseri umani proprio come te. Sii sempre gentile!
+            name: Linee Guida lette
+        reader:
+            description: Ha letto ogni risposta in un argomento con più di 100 risposte
+            long_description: |
+                Questo distintivo è assegnato la prima volta che leggi un argomento lungo con più di 100 risposte. Leggere una conversazione attentamente ti aiuta a seguire la discussione, a comprendere punti di vista diversi, e conduce a conversazioni ancora più interessanti. Quanto più si legge, tanto è migliore la conversazione. Come ci piace dire, la Lettura è Fondamentale! :slight_smile:
+            name: Lettore
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Può utilizzare</a> opzioni come cambio categoria, rinomina, seguire link, usare wiki e mettere ancora più "mi piace"
+            long_description: |
+                Questo distintivo viene assegnato quando raggiungi il livello di attendibilità 3. Grazie per essere stato parte attiva della nostra comunità per qualche mese. Ora sei uno dei lettori più attivi e un collaboratore affidabile che rende grande la nostra comunità. Ora puoi cambiare categorie e rinominare gli argomenti, usare le segnalazioni spam più potenti e puoi mettere un numero maggiore di "Mi piace" al giorno.
+            name: Abituale
+        respected:
+            description: Ha ricevuto 2 "Mi piace" su 100 messaggi
+            long_description: |
+                Questo distintivo è assegnato quando ricevi almeno 2 mi piace su 100 messaggi differenti. La comunità sta imparando a rispettare i tuoi numerosi contributi alle conversazioni.
+            name: Rispettato
+        thank_you:
+            description: Ha ricevuto 20 mi piace sui messaggi e dato 10 mi piace
+            long_description: |
+                Questo distintivo è assegnato quando ricevi 20 mi piace sui messaggi e dai 10 o più mi piace in cambio. Quando qualcuno mette mi piace ai tuoi messaggi, troverai il tempo per mettere mi piace a ciò che altri scrivono.
+            name: Grazie
+        welcome:
+            description: Ha ricevuto un "Mi piace"
+            long_description: |
+                Questo distintivo è assegnato quando ricevi il tuo primo "Mi piace". Congratulazioni, hai pubblicato qualcosa che gli altri membri della comunità hanno trovato interessante, utile o eccezionale!
+            name: Benvenuto
+        wiki_editor:
+            description: Prima modifica Wiki
+            long_description: |
+                Questo Distintivo è assegnato la prima volta che modifichi un post wiki.
+            name: Wiki Editor
     category:
         uncategorized_description: Argomenti che non necessitano di una categoria, o che non ricadono in nessuna categoria esistente.
     crawler_content_hidden: Contenuto HTML omesso perché hai effettuato l'accesso o stai utilizzando un dispositivo mobile moderno.
@@ -30,6 +274,27 @@ it:
         user_must_edit: <p>Questo messaggio è stato segnalato dalla comunità ed è stato temporaneamente nascosto.</p>
         you_must_edit: <p>Il tuo messaggio è stato segnalato dalla comunità. Per favore <a href="%{path}">controlla i tuoi messaggi</a>.</p>
     frequent_poster: Autore Assiduo
+    groups:
+        default_descriptions:
+            admins: Responsabile della configurazione e della manutenzione di questo sito, con accesso a tutti i dati dei membri e delle attività
+            everyone: Gruppo automatico che include tutti i membri
+            moderators: Responsabile di rispondere alle segnalazioni, moderare le discussioni e aiutare i membri con i loro account
+            staff: Gruppo automatico che include amministratori e moderatori
+            trust_level_0: Nuovi membri con abilità limitate, che stanno imparando le regole e le funzionalità della community
+            trust_level_1: I membri con più fiducia, che hanno mostrato un alto coinvolgimento iniziale e che ora possono accedere a più funzioni. Tutti i membri di questo gruppo sono anche membri del gruppo trust_level_0.
+            trust_level_2: Membri attivi che hanno costantemente contribuito straordinariamente e ottenuto pieni privilegi di cittadinanza. Tutti i membri di questo gruppo sono anche membri dei gruppi trust_level_1 e trust_level_0.
+            trust_level_3: Collaboratori molto impegnati e di lunga data, che costituiscono la spina dorsale della community e hanno ottenuto privilegi di moderazione limitati. Tutti i membri di questo gruppo sono anche membri dei gruppi trust_level_2, trust_level_1 e trust_level_0.
+            trust_level_4: Membri promossi manualmente, riconosciuti per i loro contributi esemplari e a cui sono stati conferiti privilegi di moderazione aggiuntivi. Tutti i membri di questo gruppo sono anche membri dei gruppi trust_level_3, trust_level_2, trust_level_1 e trust_level_0.
+        default_names:
+            admins: amministratori
+            everyone: chiunque
+            moderators: moderatori
+            staff: staff
+            trust_level_0: trust_level_0
+            trust_level_1: trust_level_1
+            trust_level_2: trust_level_2
+            trust_level_3: trust_level_3
+            trust_level_4: trust_level_4
     guidelines_topic:
         guidelines_title: Linee Guida
     home_title: Home

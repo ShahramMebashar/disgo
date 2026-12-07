@@ -7,6 +7,251 @@ sk:
             title: Banerová téma
         regular:
             title: Bežná téma
+    badges:
+        admired:
+            description: Získaných 5 lajkov na 300 príspevkov
+            long_description: |
+                Tento odznak sa udeľuje, keď získate aspoň 5 lajkov na 300 rôznych príspevkoch. Wow! Komunita obdivuje vaše časté a kvalitné príspevky do tunajších diskusií.
+            name: Obdivovaný
+        aficionado:
+            description: Navštívené 100 po sebe nasledujúcich dní
+            long_description: |
+                Tento odznak sa udeľuje za návštevu 100 po sebe nasledujúcich dní. To je viac ako tri mesiace!
+            name: Nadšenec
+        anniversary:
+            description: Aktívny člen, napísal aspoň jeden príspevok za rok
+            long_description: |
+                Tento odznak sa udeľuje, ak ste členom aspoň jeden rok a za ten rok ste pridali aspoň jeden príspevok. Ďakujeme vám, že ste zostali a prispievate do našej komunity. Bez vás by sme to nedokázali.
+            name: Výročie
+        appreciated:
+            description: Prijatý 1 like na 20 príspevkov
+            long_description: |
+                Tento odznak sa udeľuje, keď získate aspoň jeden like na 20 rôznych príspevkoch. Komunita sa teší z vašich príspevkov do tunajších rozhovorov!
+            name: Oceneňovaný
+        autobiographer:
+            description: Vyplnené informácie o <a href="%{base_uri}/my/preferences/profile">profile</a>
+            long_description: |
+                Tento odznak sa udeľuje za vyplnenie <a href="%{base_uri}/my/preferences/profile">profilu používateľa</a> a výber profilového obrázka. Ak dáte komunite vedieť trochu viac o tom, kto ste a čo vás zaujíma, vytvoríte lepšiu a prepojenejšiu komunitu. Pridajte sa k nám!
+            name: Autobiograf
+        badge_title_metadata: '%{display_name} odznak na stránke %{site_title}'
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Poskytnuté</a> všetky základné funkcie spoločenstva
+            long_description: |
+                Tento odznak je udelený, keď dosiahnete úroveň dôvery 1. Ďakujeme, že ste zostali a prečítali si niekoľko tém, aby ste sa dozvedeli, o čom je naša komunita. Obmedzenia pre nových používateľov boli zrušené; boli vám udelené všetky základné schopnosti komunity, ako sú osobné správy, označovanie príspevkov vlajkami, úprava wiki a možnosť zverejňovať viacero obrázkov a odkazov.
+            name: Základné
+        campaigner:
+            description: Pozvaní 3 základní používatelia
+            long_description: |
+                Tento odznak sa udeľuje, keď ste pozvali 3 osoby, ktoré následne strávili na stránke dostatok času, aby sa stali základnými používateľmi. Živá komunita potrebuje pravidelný prílev nových používateľov, ktorí sa pravidelne zapájajú a pridávajú nové hlasy do rozhovorov.
+            name: Bojovník
+        champion:
+            description: Pozvaných 5 členov
+            long_description: |
+                Tento odznak sa udeľuje, keď pozvete 5 ľudí, ktorí následne strávili na stránke dostatok času, aby sa stali plnohodnotnými členmi. Wow! Ďakujeme, že rozširujete rozmanitosť našej komunity o nových členov!
+            name: Šampión
+        crazy_in_love:
+            description: Použil %{max_likes_per_day} 20-krát za deň
+            long_description: |
+                Tento odznak získate, keď počas 20 dní využijete všetky %{max_likes_per_day} svoje denné lajky. Wow! Ste vzorom pre povzbudzovanie svojich kolegov z komunity!
+            name: Bláznivo zamilovaný
+        devotee:
+            description: Navštívené 365 po sebe nasledujúcich dní
+            long_description: |
+                Tento odznak sa udeľuje za návštevu 365 po sebe nasledujúcich dní. Páni, celý rok!
+            name: Oddaný
+        editor:
+            description: Úprava prvého príspevku
+            long_description: |
+                Tento odznak sa udeľuje pri prvej úprave jedného zo svojich príspevkov. Aj keď svoje príspevky nebudete môcť upravovať navždy, odporúčame vám ich upravovať – môžete zlepšiť formátovanie, opraviť drobné chyby alebo pridať čokoľvek, čo ste zmeškali, keď ste pôvodne uverejnili príspevok. Upravte, aby boli vaše príspevky ešte lepšie!
+            name: Editor
+        empathetic:
+            description: Má 500 lajkov a dal 1000 lajkov
+            long_description: |
+                Tento odznak sa udeľuje, keď máte 500 lajkovaných príspevkov a na oplátku dáte 1000 alebo viac lajkov. Wow! Ste vzorom štedrosti a vzájomného uznania :two_hearts:.
+            name: Empatický
+        enthusiast:
+            description: Navštívené 10 po sebe nasledujúcich dní
+            long_description: |
+                Tento odznak sa udeľuje za návštevu 10 po sebe nasledujúcich dní. Ďakujeme, že ste s nami vydržali viac ako týždeň!
+            name: Nadšenec
+        famous_link:
+            description: Publikoval externý odkaz s 1000 kliknutiami
+            long_description: |
+                Tento odznak sa udelí, keď zdieľaný odkaz získa 1000 kliknutí. Wow! Zverejnili ste odkaz, ktorý výrazne zlepšil konverzáciu pridaním podstatných detailov, kontextu a informácií. Skvelá práca!
+            name: Skvelý odkaz
+        first_emoji:
+            description: Použil emodži v príspevku
+            long_description: |
+                Tento odznak sa udeľuje pri prvom pridaní emotikonu do príspevku :thumbsup:. Emoji vám umožňujú vyjadriť emócie vo vašich príspevkoch, od šťastia :smiley: cez smútok :anguished: až po hnev :angry: a všetko medzi tým :sunglasses:. Stačí napísať : (dvojbodka) alebo stlačiť tlačidlo Emoji na paneli nástrojov v editore a vybrať si zo stoviek možností :ok_hand:.
+            name: Prvý Emoji
+        first_flag:
+            description: Označený príspevok
+            long_description: |
+                Tento odznak sa udelí pri prvom označení príspevku. Označovanie je spôsob, akým všetci pomáhame udržiavať toto pekné miesto pre všetkých. Ak si všimnete nejaké príspevky, ktoré si z akéhokoľvek dôvodu vyžadujú pozornosť moderátora, neváhajte ich označiť. Ak vidíte problém, :flag_black: ho označte!
+            name: Prvé označenie
+        first_like:
+            description: Príspevok, ktorý sa páčil
+            long_description: |
+                Tento odznak je udelený za prvé udelené "Páči sa" použitím :heart: talčidla. Označenie príspevku "Páči sa" je najlepšia cesta ako ukázať členom komunity, že ich príspevky sú zaujímavé, užitočné, výnimočné, alebo zábavné. Podeľte sa o to!
+            name: Prvé "Páči sa mi"
+        first_link:
+            description: Pridaný odkaz na inú tému
+            long_description: |
+                Tento odznak sa udeľuje pri prvom pridaní odkazu na inú tému. Prepojenie tém pomáha ostatným čitateľom nájsť zaujímavé súvisiace konverzácie tým, že ukazuje prepojenia medzi témami v oboch smeroch. Odkazujte voľne!
+            name: Prvý odkaz
+        first_mention:
+            description: Spomenul používateľa v príspevku
+            long_description: |
+                Tento odznak sa udelí, keď vo svojom príspevku prvýkrát uvediete niečie meno @. Každá zmienka vygeneruje upozornenie pre danú osobu, aby sa dozvedela o vašom príspevku. Stačí, ak začnete písať @ (pri symbole), aby ste spomenuli akéhokoľvek používateľa alebo, ak je to povolené, skupinu - je to pohodlný spôsob, ako ich na niečo upozorniť.
+            name: Prvá zmienka
+        first_onebox:
+            description: Uverejnil odkaz, ktorý bol oneboxed
+            long_description: |
+                Tento odznak sa udelí pri prvom odoslaní odkazu na samostatný riadok, ktorý sa automaticky rozšíri na jedno políčko so súhrnom, názvom a (ak je k dispozícii) obrázkom.
+            name: Prvý Onebox
+        first_quote:
+            description: Citoval príspevok
+            long_description: |
+                Tento odznak sa udeľuje pri prvom citovaní príspevku v odpovedi. Citovanie relevantných častí predchádzajúcich príspevkov vo vašej odpovedi pomáha udržiavať diskusie prepojené a držať sa témy. Najjednoduchší spôsob citovania je zvýrazniť časť príspevku a potom stlačiť ľubovoľné tlačidlo odpovede. Citujte veľkoryso!
+            name: Prvý citát
+        first_reply_by_email:
+            description: Odpoveď na príspevok prostredníctvom e-mailu
+            long_description: |
+                Tento odznak sa udeľuje pri prvej odpovedi na príspevok prostredníctvom e-mailu :e-mail:.
+            name: Prvá odpoveď e-mailom
+        first_share:
+            description: Zdieľal príspevok
+            long_description: "Tento odznak je udelený za prvý zdieľaný odkaz na odpoveď, alebo tému pužítím zdieľacieho tlačidla. Zdieľanie odkazov je výborná cesta, ako ukázať zaujímavé diskusie zvyšku sveta a rozširovať Vašu komunitu. \n"
+            name: Prvé zdieľanie
+        gives_back:
+            description: Má 100 lajkov a dal 100 lajkov
+            long_description: |
+                Tento odznak sa udeľuje, keď máte 100 lajkovaných príspevkov a na oplátku dáte 100 alebo viac lajkov. Ďakujeme, že to oplácate ďalej!
+            name: Dáva späť
+        good_post:
+            description: Prijatie 25 lajkov na odpoveď
+            long_description: |
+                Tento odznak sa udelí, keď vaša odpoveď získa 25 lajkov. Vaša odpoveď bola výnimočná a urobila konverzáciu oveľa zaujímavejšou.
+            name: Dobrá odpoveď
+        good_share:
+            description: Zdieľaný príspevok s 300 jedinečnými návštevami
+            name: Dobré zdieľanie
+        good_topic:
+            description: Získanie 25 lajkov na tému
+            long_description: |
+                Tento odznak sa udelí, keď vaša téma získa 25 hodnotení Páči sa mi. Spustili ste živú konverzáciu, okolo ktorej sa zhromaždila komunita.
+            name: Dobrá téma
+        great_post:
+            description: Prijatie 50 lajkov na odpoveď
+            long_description: |
+                Tento odznak sa udelí, keď vaša odpoveď získa 50 lajkov. Wow! Vaša odpoveď bola inšpirujúca, fascinujúca, vtipná alebo hlboká a komunite sa páčila!
+            name: Skvelá odpoveď
+        great_share:
+            description: Zdieľaný príspevok s 1000 jedinečnými návštevami
+            name: Výborné zdieľanie
+        great_topic:
+            description: Získanie 50 lajkov na tému
+            long_description: |
+                Tento odznak sa udelí, keď vaša téma získa 50 lajkov. Odštartovali ste fascinujúcu konverzáciu a komunita si zamilovala živú diskusiu, ktorá z toho vznikla!
+            name: Vynikajúca téma
+        higher_love:
+            description: Použil %{max_likes_per_day} lajkov za deň 5 krát
+            long_description: |
+                Tento odznak sa udelí, keď počas 5 dní využijete všetky %{max_likes_per_day} z vašich denných lajkov. Ďakujeme, že si každý deň aktívne nájdete čas na podporu tých najlepších konverzácií!
+            name: Vyššia Láska
+        hot_link:
+            description: Uverejnenie externého odkazu s 300 kliknutiami
+            long_description: |
+                Tento odznak sa udelí, keď zdieľaný odkaz získa 300 kliknutí. Ďakujeme za zverejnenie fascinujúceho odkazu, ktorý posunul konverzáciu dopredu a osvetlil diskusiu!
+            name: Horúci odkaz
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Povolené</a> globálne úpravy, pripnutie, zatvorenie, archivácia, rozdelenie a zlúčenie, viac rád
+            long_description: |
+                Tento odznak je udelený, keď dosiahnete úroveň dôvery 4. Ste lídrom v tejto komunite, vybraným personálom, a svojimi činmi a slovami tu dávate pozitívny príklad zvyšku komunity. Máte schopnosť upravovať všetky príspevky, vykonávať bežné moderátorské akcie, ako je pripnutie, zatvorenie, odznačenie, archivácia, rozdelenie a zlúčenie tém.
+            name: Vodca
+        mass_award:
+            errors:
+                badge_disabled: Najprv povoľte odznak %{badge_name} .
+                cant_grant_multiple_times: Nie je možné udeliť odznak %{badge_name} jednému používateľovi viackrát.
+                invalid_csv: Na riadku %{line_number}sme narazili na chybu. Potvrďte, prosím, že CSV obsahuje jeden e-mail na riadok.
+                too_many_csv_entries:
+                    few: Príliš veľa záznamov v súbore CSV. Poskytnite súbor CSV s maximálne %{count} záznamami.
+                    many: Príliš veľa záznamov v súbore CSV. Poskytnite súbor CSV s maximálne %{count} záznamami.
+                    one: Príliš veľa záznamov v súbore CSV. Poskytnite súbor CSV s maximálne %{count} záznamom.
+                    other: Príliš veľa záznamov v súbore CSV. Poskytnite súbor CSV s maximálne %{count} záznamami.
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Udelené</a> pozvánky, skupinové správy, viac lajkov
+            long_description: |
+                Tento odznak sa udeľuje po dosiahnutí úrovne dôveryhodnosti 2. Ďakujeme, že ste sa počas niekoľkých týždňov zúčastňovali a skutočne sa pripojili k našej komunite. Teraz môžete posielať pozvánky zo svojej používateľskej stránky alebo jednotlivých tém, vytvárať skupinové osobné správy a mať viac lajkov za deň.
+            name: Člen
+        new_user_of_the_month:
+            description: Nesplatené príspevky za prvý mesiac
+            long_description: |
+                Tento odznak sa udeľuje každý mesiac dvom novým používateľom za ich vynikajúce celkové príspevky, merané podľa toho, ako často a kým boli ich príspevky lajkované.
+            name: Nový používateľ mesiaca
+        nice_post:
+            description: Prijatie 10 lajkov na odpoveď
+            long_description: |
+                Tento odznak sa udelí, keď vaša odpoveď získa 10 lajkov. Vaša odpoveď urobila na komunitu dojem a pomohla posunúť konverzáciu vpred.
+            name: Pekná odpoveď
+        nice_share:
+            description: Zdieľaný príspevok s 25 jedinečnými návštevami
+            name: Pekné zdieľanie
+        nice_topic:
+            description: Získanie 10 lajkov na tému
+            long_description: |
+                Tento odznak sa udelí, keď vaša téma získa 10 lajkov. Začali ste zaujímavú konverzáciu, ktorá sa komunite páčila.
+            name: Pekná téma
+        out_of_love:
+            description: Použil %{max_likes_per_day} lajkov za deň
+            long_description: |
+                Tento odznak sa udelí, keď využijete všetky %{max_likes_per_day} svoje denné lajky. Nezabudnite si nájsť chvíľku a lajknúť príspevky, ktoré sa vám páčia a ktoré oceňujete, a povzbudíte tak svojich kolegov z komunity, aby v budúcnosti vytvorili ešte viac skvelých diskusií.
+            name: Z lásky
+        popular_link:
+            description: Uverejnenie externého odkazu s 50 kliknutiami
+            long_description: |
+                Tento odznak sa udelí, keď zdieľaný odkaz získa 50 kliknutí. Ďakujeme za uverejnenie užitočného odkazu, ktorý do konverzácie vniesol zaujímavý kontext!
+            name: Populárny odkaz
+        promoter:
+            description: pozval užívateľa
+            long_description: |
+                Tento odznak sa udeľuje, keď niekoho pozvete do komunity prostredníctvom tlačidla pozvánky na vašej používateľskej stránke alebo na konci témy. Pozývanie priateľov, ktorí by mohli mať záujem o konkrétne diskusie, je skvelý spôsob, ako do našej komunity uviesť nových ľudí, takže ďakujeme!
+            name: Propagátor
+        read_guidelines:
+            description: Prečítajte si <a href="%{base_uri}/guidelines">usmernenia komunity</a>
+            long_description: |
+                Tento odznak je udelený za <a href="%{base_uri}/guidelines">prečítanie komunitných smerníc</a>. Dodržiavanie a zdieľanie týchto jednoduchých smerníc pomáha budovať bezpečnú, zábavnú a udržateľnú komunitu pre všetkých. Vždy pamätaj, že na druhej strane obrazovky je ďalší človek, veľmi podobný tebe. Buď milý!
+            name: Prečítať pravidlá
+        reader:
+            description: Prečítal každú odpoveď v téme s viac ako 100 odpoveďami.
+            long_description: |
+                Tento odznak sa udeľuje pri prvom prečítaní dlhej témy s viac ako 100 odpoveďami. Pozorné čítanie konverzácie vám pomôže sledovať diskusiu, pochopiť rôzne názory a vedie k zaujímavejším konverzáciám. Čím viac čítate, tým je konverzácia lepšia. Ako radi hovoríme, čítanie je základ! :slight_smile:
+            name: Čitateľ
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Poskytnuté</a> prekategorizovať, premenovať, sledované odkazy, wiki, viac likes
+            long_description: |
+                Tento odznak získate, keď dosiahnete úroveň dôveryhodnosti 3. Ďakujeme, že ste boli pravidelnou súčasťou našej komunity počas niekoľkých mesiacov. Teraz patríte medzi najaktívnejších čitateľov a spoľahlivých prispievateľov, ktorí robia našu komunitu skvelou. Teraz môžete témy prekategorizovať a premenovať, využívať silnejšie príznaky spamu a tiež získate oveľa viac lajkov za deň.
+            name: Bežné
+        respected:
+            description: Získané 2 lajky na 100 príspevkov
+            long_description: |
+                Tento odznak sa udeľuje, keď získate aspoň 2 lajky na 100 rôznych príspevkoch. Komunita sa rozrastá a rešpektuje vaše početné príspevky do tunajších rozhovorov.
+            name: Rešpektovaný
+        thank_you:
+            description: Má 20 lajkovaných príspevkov a dal 10 lajkov
+            long_description: |
+                Tento odznak sa udeľuje, keď máte 20 lajkovaných príspevkov a na oplátku dáte 10 alebo viac lajkov. Keď sa niekomu páčia vaše príspevky, nájdete si čas na to, aby sa vám páčili aj príspevky ostatných.
+            name: Ďakujeme
+        welcome:
+            description: Prijal "Páči sa"
+            long_description: |
+                Tento odznak sa udeľuje, keď dostanete prvý lajk na príspevok. Gratulujeme, uverejnili ste niečo, čo členovia vašej komunity považujú za zaujímavé, skvelé alebo užitočné!
+            name: Vitajte
+        wiki_editor:
+            description: Prvá úprava wiki
+            long_description: |
+                Tento odznak sa udeľuje pri prvej úprave jedného wiki príspevku.
+            name: Editor Wiki
     category:
         uncategorized_description: Témy, ktoré nepotrebujú kategóriu, alebo sa do žiadnej existujúcej nehodia.
     crawler_content_hidden: Obsah HTML je vynechaný, pretože ste prihlásení alebo používate moderné mobilné zariadenie.
@@ -30,6 +275,27 @@ sk:
         user_must_edit: <p>Tento príspevok bol označený komunitou a je dočasne skrytý</p>
         you_must_edit: <p>Váš príspevok bol nahlásený komunitou. Prosím <a href="%{path}">pozrite si svoje správy</a>.</p>
     frequent_poster: Častý prispievateľ
+    groups:
+        default_descriptions:
+            admins: Zodpovednosť za konfiguráciu a údržbu tejto stránky s prístupom ku všetkým údajom o členoch a aktivitách
+            everyone: Automatická skupina vrátane všetkých členov
+            moderators: Zodpovedá za odpovede na príznaky, moderovanie diskusií a pomoc členom s ich účtami.
+            staff: Automatická skupina vrátane administrátorov a moderátorov
+            trust_level_0: Noví členovia s obmedzenými schopnosťami, ktorí sa učia normám a funkčnosti komunity
+            trust_level_1: Členovia s väčšou dôverou, ktorí preukázali počiatočnú angažovanosť čítaním a teraz majú prístup k viacerým funkciám. Všetci členovia tejto skupiny sú zároveň členmi skupiny trust_level_0.
+            trust_level_2: Aktívni členovia, ktorí sústavne prispievali nadčasmi a získali plné občianske práva. Všetci členovia tejto skupiny sú zároveň členmi skupín trust_level_1 a trust_level_0.
+            trust_level_3: Vysoko angažovaní, dlhodobí prispievatelia, ktorí tvoria základ komunity a získali obmedzené moderátorské práva. Všetci členovia tejto skupiny sú zároveň členmi skupín trust_level_2, trust_level_1 a trust_level_0.
+            trust_level_4: Ručne povýšení členovia, ktorí boli ocenení svojimi príkladnými príspevkami a ktorým boli zverené ďalšie moderátorské práva. Všetci členovia tejto skupiny sú zároveň členmi skupín trust_level_3, trust_level_2, trust_level_1 a trust_level_0.
+        default_names:
+            admins: administrátori
+            everyone: všetci
+            moderators: moderátori
+            staff: personál
+            trust_level_0: stupen_dovery_0
+            trust_level_1: stupen_dovery_1
+            trust_level_2: stupen_dovery_2
+            trust_level_3: stupen_dovery_3
+            trust_level_4: stupen_dovery_4
     guidelines_topic:
         guidelines_title: Pokyny
     home_title: Domov

@@ -2,6 +2,57 @@ sr:
     archetypes:
         banner:
             title: Postavi temu kao banner
+    badges:
+        autobiographer:
+            name: Autobiograf
+        basic_user:
+            name: Osnovno
+        champion:
+            description: Pozovi 5 članova
+        editor:
+            description: Prva izmjena poruke
+            name: Urednik
+        first_flag:
+            description: Označio poruku
+            name: Prva Zastava
+        first_like:
+            description: Lajkovao poruku
+            name: Prvi Lajk
+        first_link:
+            name: Prvi Link
+        first_quote:
+            name: Prvi citat
+        first_share:
+            description: Podelio poruku
+            name: Prva Podela
+        good_share:
+            description: Podelio poruku sa 300 jedinstvenih posetioca.
+            name: Dobro Deljenje
+        good_topic:
+            name: Dobra Tema
+        great_share:
+            description: Podelio poruku s 1000 jedinstvenih posjetioca.
+            name: Odlično Deljenje
+        great_topic:
+            name: Odlična Tema
+        leader:
+            name: Vođa
+        member:
+            name: Član
+        nice_share:
+            description: Podijelio poruku sa 25 jedinstvenih posetioca.
+            name: Lepo Deljenje
+        nice_topic:
+            name: Lepa Tema
+        read_guidelines:
+            name: Pročitao Smernice
+        reader:
+            name: Čitač
+        regular:
+            name: Stalni član
+        welcome:
+            description: Primio lajk
+            name: Добро дошли
     date:
         month_names:
             - null
@@ -18,6 +69,24 @@ sr:
             - novembar
             - decembar
     excerpt_image: slika
+    groups:
+        default_descriptions:
+            admins: Odgovoran je za konfigurisanje i održavanje ovog sajta, sa pristupom svim podacima o članovima i aktivnostima
+            anonymous_users: Automatska pseudogrupa koja predstavlja neautentifikovane posetioce
+            logged_in_users: Automatska pseudogrupa koja uključuje svakog prijavljenog korisnika
+            moderators: Odgovoran je za odgovaranje na zastavice, moderiranje diskusija i pomaganje članovima sa njihovim nalozima
+            staff: Automatska grupa koja uključuje administratore i moderatore
+            trust_level_0: Novi članovi sa ograničenim sposobnostima, koji uče norme i funkcionalnost zajednice
+            trust_level_1: Članovi sa više poverenja, koji su pokazali početni angažman čitanjem i sada mogu da pristupe većem broju funkcija. Svi članovi ove grupe su takođe članovi grupe trust_level_0.
+            trust_level_2: Aktivni članovi koji su dosledno doprinosili prekovremeno i stekli pune privilegije državljanstva. Svi članovi ove grupe su takođe članovi trust_level_1 i trust_level_0 grupa.
+            trust_level_3: Veoma angažovani, dugoročni saradnici, koji čine okosnicu zajednice i stekli su ograničene privilegije umerenosti. Svi članovi ove grupe su takođe članovi trust_level_2, trust_level_1 i trust_level_0 grupa.
+            trust_level_4: Ručno unapređeni članovi, prepoznati po svojim primernim doprinosima i poverene im dodatne privilegije moderiranja. Svi članovi ove grupe su takođe članovi trust_level_3, trust_level_2, trust_level_1 i trust_level_0 grupa.
+        default_names:
+            admins: admini
+            everyone: svi
+            logged_in_users: prijavljeni_korisnici
+            moderators: moderatori
+            staff: osoblje
     guidelines_topic:
         guidelines_title: Smernice
     home_title: Home

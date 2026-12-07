@@ -7,6 +7,244 @@ gl:
             title: Tema da cabeceira
         regular:
             title: Tema normal
+    badges:
+        admired:
+            description: Recibiu 5 gústame en 300 publicacións
+            long_description: |
+                Esta insignia concédese cando recibe polo menos 5 gústame en 300 publicacións diferentes. A comunidade admira as súas achegas ás conversas pola súa frecuencia e tamén pola súa calidade.
+            name: Admirado
+        aficionado:
+            description: Visitounos 100 días seguidos
+            long_description: |
+                Esta insignia concédese por nos visitar durante 100 días seguidos. Máis de tres meses!
+            name: Seareiro
+        anniversary:
+            description: Membro activo durante un ano, publicou polo menos unha vez
+            long_description: |
+                Esta insignia concédese cando cumpre un ano como membro da comunidade se fixo polo menos unha publicación. Grazas por estar aí e contribuír á nosa comunidade. Isto non sería o mesmo sen vostede.
+            name: Aniversario
+        appreciated:
+            description: Recibiu 1 gústame en 20 publicacións
+            long_description: |
+                Esta insignia concédese cando recibe polo menos un gústame en 20 publicacións diferentes. A comunidade está a gozar das súas achegas ás conversas!
+            name: Apreciado
+        autobiographer:
+            description: Completou a información do <a href="%{base_uri}/my/preferences/profile">perfil</a>
+            long_description: |
+                Esta insignia concédese por encher <a href="%{base_uri}/my/preferences/profile">o seu perfil de usuario</a> e seleccionar unha imaxe. Ao contar máis sobre vostede e os seus intereses, contribúe a mellorar a comunidade e facela máis próxima. Anímese!
+            name: Autobiógrafo
+        badge_title_metadata: '%{display_name} insignia en %{site_title}'
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Acceso</a> a todas as funcións esenciais da comunidade
+            long_description: |
+                Esta insignia concédese cando alcanza o nivel de confianza 1. Grazas por permanecer e ler uns cantos temas e así coñecer mellor esta comunidade. Elimináronse as restricións do novo usuario; terá acceso ás funcionalidades básicas da comunidade, caso da mensaxaría privada a outras persoas, edición wiki e a opción de publicar múltiples imaxes e ligazóns.
+            name: Básico
+        campaigner:
+            description: Convidou a 3 usuarios básicos
+            long_description: |
+                Esta insignia concédese cando convida a tres persoas que neste sitio tempo abondo como para converterse en usuarios básicos. Unha comunidade viva precisa dun fluxo constante de voces que se sumen ás conversas.
+            name: Padriño
+        champion:
+            description: Convidou a 5 membros
+            long_description: |
+                Esta insignia concédese cando convida a cinco persoas que levan neste sitio o tempo suficiente como para se converteren membros de pleno dereito. Fantástico! Grazas por aumentar a diversidade da comunidade con novos membros!
+            name: Campión
+        crazy_in_love:
+            description: Utilizou 20 veces %{max_likes_per_day} gústame nun día
+            long_description: |
+                Esta insignia concédese canto utiliza todos os seus %{max_likes_per_day} gústame diarios durante 20 días. Fantástico! É vostede un exemplo por animar aos demais membros da comunidade!
+            name: Tolo de amor
+        devotee:
+            description: Visitounos 365 días seguidos
+            long_description: |
+                Esta insignia concédese por nos visitar durante 365 días consecutivos. Un ano enteiriño!
+            name: Devoto
+        editor:
+            description: Edición da publicación inicial
+            long_description: |
+                Esta insignia concédese a primeira vez que edita unha das súas publicacións. Aínda que non sempre o poderá facer, editar é unha boa idea; permítelle melloralas, amañar pequenos erros ou engadir algo que lle esquecera na publicación orixinal. Edite para mellorar as súas publicacións!
+            name: Editor
+        empathetic:
+            description: Recibiu 500 gústame en publicacións e deu 1000
+            long_description: |
+                Esta insignia concédese despois de recibir 500 gústame nas súas publicacións e dar 1000 ou máis de volta. Xenial! É un exemplo de xenerosidade e aprezo mutuo :two_hearts:.
+            name: Empático
+        enthusiast:
+            description: Visitounos 10 días seguidos
+            long_description: |
+                Esta insignia concédese por nos visitar durante 10 días seguidos. Grazas por ficar connosco máis dunha semana!
+            name: Seguidor
+        famous_link:
+            description: Publicou unha ligazón externa con 1000 clics
+            long_description: |
+                Esta insignia concédese cando a ligazón que compartiu alcanza os 1000 clics. Brutal! Publicou unha ligazón que mellorou significativamente a conversa ao engadir detalles esenciais, máis contexto e información. Bo traballo!
+            name: Ligazón famosa
+        first_emoji:
+            description: Utilizou un emoji nunha publicación
+            long_description: |
+                Esta insignia concédese a primeira vez que engade un emoji á súa publicación :thumbsup:. Os emojis permítenlle engadir emocións ás súas mensaxes, desde felicidade :smiley: ata tristeza :anguished: pasando por enfado :angry: ou calquera outra expresión :sunglasses:. Simplemente escriba dous puntos (:) ou prema no botón dos emojis na barra do editor para seleccionar entre centos de opcións :ok_hand:
+            name: Primeiro emoji
+        first_flag:
+            description: Denunciou unha publicación
+            long_description: |
+                Esta insignia concédese a primeira vez que denuncia unha publicación. Denunciar é a forma de axudar a facer da comunidade un lugar agradable para tod@s. Se advirte que por calquera razón unha publicación require a atención do moderador, non dubide en denunciala. Se ve un problema... :flag_black: denúncieo!
+            name: Primeira denuncia
+        first_like:
+            description: Premeu gústame nunha publicación
+            long_description: |
+                Esta insignia concédese a primeira vez que preme en gústame nunha publicación e usa o botón :heart:. Premer en gústame é un bo xeito de lles dicir aos membros da comunidade que publicaron algo interesante, útil, entretido ou divertido. Comparta o amor!
+            name: Primeiro gústame
+        first_link:
+            description: Engadiu unha ligazón a outro tema
+            long_description: |
+                Esta insignia concédese a primeira vez que engade unha ligazón a outro tema. Ligar con outros temas axuda ao resto de usuarios a atopar discusións do seu interese e amosa as conexións nos dous sentidos entre distintos temas. Achegue ligazóns!
+            name: Primeira ligazón
+        first_mention:
+            description: Mencionou a un usuario nunha publicación
+            long_description: |
+                Esta insignia concédese a primeira vez que menciona a un @usuario nunha publicación súa. Cada mención xera unha notificación á persoa en cuestión para que saiba que a está a mencionar. Simplemente comece escribindo con @ para mencionar a alguén ou, se está permitido, a un grupo; é unha forma apropiada para reclamar a atención.
+            name: Primeira mención
+        first_onebox:
+            description: Publicou unha ligazón que estaba en formato onebox
+            long_description: |
+                Esta insignia concédese a primeira vez que publica unha ligazón nunha liña que automaticamente se expande nunha caixa (onebox) cun título, resumo e, cando está dispoñible, unha imaxe.
+            name: Primeiro Onebox
+        first_quote:
+            description: Citou unha publicación
+            long_description: |
+                Esta insignia concédese a primeira vez que cita unha publicación nunha resposta súa. Citar partes relevantes de publicacións anteriores nas súas respostas axuda a manter conectada a conversa e a non saír do tema. O xeito máis fácil de citar é resaltar un fragmento concreto e despois premer no botón de Responder. Cite sen medo!
+            name: Primeira cita
+        first_reply_by_email:
+            description: Respondeu a unha publicación vía correo electrónico
+            long_description: |
+                Esta insignia concédese a primeira vez que responde a unha publicación vía correo electrónico :e-mail:.
+            name: Primeira resposta vía correo electrónico
+        first_share:
+            description: Compartiu unha publicación
+            long_description: |
+                Esta insignia concédese a primeira vez que comparte unha ligazón nunha resposta ou nun tema utilizando o botón de Compartir. Compartir ligazóns é un bo xeito de mostrar interese polas discusións co resto da comunidade e contribuír a facela medrar.
+            name: Primeira compartición
+        gives_back:
+            description: Recibiu 100 gústame en publicacións e deu 100
+            long_description: |
+                Esta insignia concédese despois de recibir 100 gústame nas súas publicacións e dar 100 ou máis de volta. Grazas por devolver o favor!
+            name: Recíproco
+        good_post:
+            description: Recibiu 25 gústame
+            long_description: |
+                Esta insignia concédese cando unha das súas respostas obtén 25 gústame. A súa resposta foi excepcional e fixo moito máis interesante a conversa.
+            name: Moi boa resposta
+        good_share:
+            description: Compartiu unha publicación con 300 visitantes únicos
+            name: Moi boa compartición
+        good_topic:
+            description: Recibiu 25 gústame
+            long_description: |
+                Esta insignia concédese cando un tema seu obtén 25 gústame. Iniciou unha conversa que coa que a comunidade gozou.
+            name: Moi bo tema
+        great_post:
+            description: Recibiu 50 gústame
+            long_description: |
+                Esta insignia concédese cando unha das súas respostas acada 50 gústame. Bravo! A súa resposta resultou inspiradora, graciosa ou moi precisa. O conto é que á comunidade encantoulle!
+            name: Excelente resposta
+        great_share:
+            description: Compartiu unha publicación con 1000 visitantes únicos
+            name: Gran compartición
+        great_topic:
+            description: Recibiu 50 gústame
+            long_description: |
+                Esta insignia concédese cando un tema seu obtén 50 gústame. Comezou un tema fascinante e á comunidade encantoulle a conversa que provocou!
+            name: Gran tema
+        higher_love:
+            description: Utilizou 5 veces %{max_likes_per_day} gústame nun día
+            long_description: |
+                Esta insignia concédese cando utiliza todos os seus %{max_likes_per_day} gústame diarios durante 5 días. Grazas por lle dedicar tempo a estimular e premiar as mellores conversas cada día!
+            name: Con moito amor
+        hot_link:
+            description: Publicou unha ligazón externa con 300 clics
+            long_description: |
+                Esta insignia concédese cando a ligazón que compartiu alcanza os 300 clics. Grazas por publicar unha ligazón fascinante que fixo avanzar a conversa e mellorou a discusión!
+            name: Ligazón moi popular
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Concedida</a> a edición global, fixar, pechar, arquivar, dividir e combinar, máis gústame
+            long_description: |
+                Esta insignia concédese cando alcanza o nivel de confianza 4. É un líder da comunidade, así elixido/a polos administradores e cos seus xestos e palabras serve de exemplo positivo para o resto de membros. Ten a posibilidade de editar todas as publicacións e realizar accións propias dun moderador, como salientar temas, pechalos, arquivalos, facelos invisíbei, dividilos ou fusionalos.
+            name: Líder
+        mass_award:
+            errors:
+                badge_disabled: Active a insignia %{badge_name} primeiro.
+                invalid_csv: Atopamos un erro na liña %{line_number}. Confirme que o CSV ten un único correo electrónico por liña.
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Acceso</a> a convites, mensaxaría de grupo, máis gústame
+            long_description: |
+                Esta insignia concédese cando alcanza o nivel de confianza 2. Grazas por participar durante estas semanas e unirse de verdade a esta comunidade. Agora pode enviar invitacións desde a súa páxina de usuario ou desde os propios temas, crear mensaxes persoais para grupos e ter máis gústame diarios.
+            name: Membro
+        new_user_of_the_month:
+            description: Contribucións destacadas no seu primeiro mes
+            long_description: |
+                Esta insignia concédese para felicitar a dous novos usuarios polas súas excelentes colaboracións en función da frecuencia con que reciben gústame e de quen proveñen.
+            name: Novo usuario do mes
+        nice_post:
+            description: Recibiu 10 gústame
+            long_description: |
+                Esta insignia concédese cando unha das súas respostas obtén 10 gústame. A súa resposta foi do gusto da comunidade e axudou a manter viva a conversa.
+            name: Boa resposta
+        nice_share:
+            description: Compartiu unha publicación con 25 visitantes únicos
+            name: Boa compartición
+        nice_topic:
+            description: Recibiu 10 gústame
+            long_description: |
+                Esta insignia concédese cando un tema seu obtén 10 gústame. Comezou unha conversa interesante que lle gustou á comunidade.
+            name: Bo tema
+        out_of_love:
+            description: Utilizou %{max_likes_per_day} gústame nun día
+            long_description: |
+                Esta insignia concédese canto utiliza todos os teus %{max_likes_per_day} gústame diarios. Lembre que dedicarlle tempo a valorar as publicacións que son do seu gusto anima os membros da comunidade a crear debates aínda mellores no futuro.
+            name: Con amor
+        popular_link:
+            description: Publicou unha ligazón externa con 50 clics
+            long_description: |
+                Esta insignia concédese cando a ligazón que compartiu alcanza os 50 clics. Grazas por publicar unha ligazón de utilidade que proporciona un contexto interesante á conversa!
+            name: Ligazón popular
+        promoter:
+            description: Convidou un usuario
+            long_description: |
+                Esta insignia concédese cando convida a alguén a se unir á comunidade mediante o botón de invitacións na súa páxina de perfil ou ao final dun tema. Convidar amizades que poden estar interesadas en debates específicos é un bo xeito de introducir novas persoas na comunidade. Grazas!
+            name: Promotor
+        read_guidelines:
+            description: Ler as <a href="%{base_uri}/guidelines">directrices da comunidade</a>
+            long_description: |
+                Esta insignia concédese por <a href="%{base_uri}/guidelines">ler as directrices da comunidade</a>. Con seguir e compartir estas simples pautas contribúe a facer unha comunidade segura, agradable e sustentable para tod@s. Lembre sempre que detrás dun usuario hai unha persoa coma vostede. Sexa agradábel!
+            name: Ler as directrices
+        reader:
+            description: Leu todas as respostas nun tema con máis de 100 respostas
+            long_description: |
+                Esta insignia concédese a primeira vez que le un tema longo que ten máis de 100 respostas. Ler unha conversa con atención axuda a seguir a discusión, entender os diferentes puntos de vista e suscitar argumentos máis interesantes. Canto máis le, mellor é a conversa. Como nos gusta dicir: Ler é fundamental! slight_smile:
+            name: Lector
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Concedido</a> recategorizar, renomear, seguimento de ligazóns, wiki, máis gústame
+            name: Normal
+        respected:
+            description: Recibiu 2 gústame en 100 publicacións
+            long_description: |
+                Esta insignia concédese cando recibe polo menos 2 gústame en 100 publicacións diferentes. A comunidade está a apreciar as súas numerosas achegas ás conversas.
+            name: Respectado
+        thank_you:
+            description: Recibiu 20 gústame en publicacións e deu 10
+            long_description: |
+                Esta insignia concédese despois de recibir 20 gústame nas súas publicacións e dar 10 ou máis de volta. Cando a alguén lle gusta o que publica, procura atopar tempo tamén para agradecer as publicacións dos demais.
+            name: Agradecido
+        welcome:
+            description: Recibiu un gústame
+            long_description: |
+                Esta insignia concédese cando recibe o seu primeiro gústame nunha publicación. Parabéns! Publicou algo que os demais membros da comunidade consideraron útil, interesante ou entretido!
+            name: Dámoslle a benvida
+        wiki_editor:
+            description: Primeira edición wiki
+            long_description: |
+                Esta insignia concédese a primeira vez que edita unha publicación wiki.
+            name: Editor wiki
     category:
         uncategorized_description: Temas que non teñen categoría ou non encaixan en ningunha das xa existentes.
     date:
@@ -29,6 +267,17 @@ gl:
         user_must_edit: <p>Esta publicación foi denunciada pola comunidade e permanecerá oculta temporalmente.</p>
         you_must_edit: <p>A súa publicación foi denunciada pola comunidade. Por favor, <a href="%{path}">revise as súas mensaxes</a>.</p>
     frequent_poster: Publicador frecuente
+    groups:
+        default_names:
+            admins: administradores
+            everyone: todos
+            moderators: moderadores
+            staff: equipo
+            trust_level_0: nivel_de_confianza_0
+            trust_level_1: nivel_de_confianza_1
+            trust_level_2: nivel_de_confianza_2
+            trust_level_3: nivel_de_confianza_3
+            trust_level_4: nivel_de_confianza_4
     guidelines_topic:
         guidelines_title: Directrices
     home_title: Inicio

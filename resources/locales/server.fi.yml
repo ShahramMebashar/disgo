@@ -7,6 +7,250 @@ fi:
             title: Banneriketju
         regular:
             title: Tavallinen ketju
+    badges:
+        admired:
+            description: 300 viestiä sai ainakin 5 tykkäystä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun olet saanut vähintään 5 tykkäystä 300 viestistä. Wow! Yhteisö ihailee toistuvaa korkealaatuista panostasi keskusteluun täällä!
+            name: Ihailtu
+        aficionado:
+            description: Vieraili 100 perättäisenä päivänä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun vierailet 100 peräkkäisenä päivänä. Sehän on yli kolme kuukautta!
+            name: Hullaantunut
+        anniversary:
+            description: Aktiivinen jäsen vuoden ajan, kirjoittanut ainakin yhden viestin
+            long_description: |
+                Tämä kunniamerkki myönnetään vuosittain jäsenyytesi vuosipäivän kunniaksi sillä ehdolla, että olet kirjoittanut vuoden aikana ainakin yhden viestin. Kiitos, kun olet yhä keskuudessamme ja antanut panoksesi yhteisön hyväksi. Emme pärjäisi ilman sinua.
+            name: Vuosipäivä
+        appreciated:
+            description: 20 viestiä sai tykkäyksen
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun olet saanut tykkäyksen vähintään 20 viestistä. Yhteisö nauttii panoksestasi keskusteluun täällä!
+            name: Arvostettu
+        autobiographer:
+            description: Täytti <a href="%{base_uri}/my/preferences/profile">käyttäjätiedot</a>
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun täytät <a href="%{base_uri}/my/preferences/profile">käyttäjäprofiilin</a> ja valitset profiilikuvan. Kertomalla hieman itsestäsi ja kiinnostuksen kohteistasi edistät yhteisöllisyyttä. Liity meihin!
+            name: Omaelämäkerta
+        badge_title_metadata: Kunniamerkki %{display_name} sivustolla %{site_title}
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Myönnetty</a> kaikki palstan välttämättömimmät toiminnot
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun nouset luottamustasolle 1. Kiitos siitä, että olet päättänyt antaa palstalle mahdollisuuden ja selvittänyt mistä yhteisössä on kyse lukemalla muutamaa ketjua. Uuden käyttäjän rajoituksia on nyt poistettu; sait käyttöösi välttämättömimmät palstan toiminnot, kuten yksityisviestit, liputukset, wiki-viestien muokkaamisen ja oikeuden lisätä viestiin useampia kuvia ja linkkejä.
+            name: Haastaja
+        campaigner:
+            description: Kutsui kolme haastajaa (luottamustaso 1)
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun 3 kutsumaasi ihmistä viettää sen verran aikaa palstalla, että heidän luottamustasonsa nousee ja heistä tulee "haastajia". Elinvoimainen yhteisö tarvitsee säännöllisesti uusia jäseniä tuomaan tuoreita näkökulmia keskusteluihin.
+            name: Kampanjoija
+        champion:
+            description: Kutsui viisi konkaria (luottamustaso 2)
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun 5 kutsumaasi ihmistä viettää sen verran aikaa palstalla, että heistä tulee yhteisön täysivaltaisia jäseniä. Vau! Kiitos, kun edistät yhteisömme monimuotoisuutta tuomalla uusia jäseniä!
+            name: Kampanjapäällikkö
+        crazy_in_love:
+            description: Käytti %{max_likes_per_day} tykkäystä päivässä 20 kertaa
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun olet käyttänyt kaikki %{max_likes_per_day} päivittäistä tykkäystäsi 20 päivänä. Vau! Esimerkillistä muiden palstan käyttäjien kannustamista!
+            name: Korviaan myöten rakastunut
+        devotee:
+            description: Vieraili 365 perättäisenä päivänä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun vierailet 365 peräkkäisenä päivänä. Vau, kokonainen vuosi!
+            name: Omistautunut
+        editor:
+            description: Ensimmäinen viestin muokkaus
+            long_description: |
+                Tämä ansiomerkki myönnetään, kun ensi kertaa muokkaat viestiäsi. Viestiä ei voi muokata kuin määrätyn ajan viestin lähettämisen jälkeen, mutta sinä aikana muokkaaminen on aina hyvä ajatus. Voit parannella muotoilua, korjata pieniä virheitä tai lisätä jotakin, mikä pääsi unohtumaan viestin kirjoittamisen hetkellä. Muokkaa viesteistäsi entistäkin parempia!
+            name: Muokkaaja
+        empathetic:
+            description: 500 viestistä on tykätty ja on tykännyt 1 000 viestistä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun sinulla on 500 tykättyä viestiä ja olet antanut vähintään 1 000 tykkäystä takaisin. Wow! Olet esimerkki avokätisyydestä ja keskinäisestä arvostuksesta :two_hearts:.
+            name: Empaattinen
+        enthusiast:
+            description: Vieraili 10 perättäisenä päivänä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun vierailet 10 peräkkäisenä päivänä. Kiitos kun olet ollut kanssamme yli viikon ajan!
+            name: Intoilija
+        famous_link:
+            description: Linkitti ulkoiselle sivustolle, ja linkkiä klikattiin 1 000 kertaa
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun jakamasi linkkisi saa 1 000 klikkausta. Vau! Sen sisältö paransi keskustelua merkittävästi. Hyvin tehty!
+            name: Kuuluisa linkki
+        first_emoji:
+            description: Käytti emojia viestissä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun ensi kerran lisäät emojin viestiin :thumbsup:. Emoji auttaa viestimään tunteista, ilosta :smiley: suruun :anguished: ja vihaan :angry: ja kaikkea siltä väliltä :sunglasses:. Näppäile : (kaksoispiste) tai paina viestikentän työkalupalkin emojipainiketta, niin pääset valitsemaan sadoista vaihtoehdoista :ok_hand:
+            name: Ensimmäinen emoji
+        first_flag:
+            description: Merkitsi viestin
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun ensi kertaa merkitset viestin. Merkitseminen on keino, jolla yhdessä pidämme mukavana paikkana. Jos huomaat viestin joka valvojien tulisi huomioida syystä tai toisesta, älä epäröi merkitä viestejä. Kun näet ongelman, :flag_black: merkitse se!
+            name: Ensimmäinen merkintä
+        first_like:
+            description: Tykkäsi viestistä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun ensi kertaa tykkäät viestistä käyttäen :heart: -painiketta. Viestistä tykkääminen on hyvä tapa viestiä yhteisön toiselle jäsenelle, että hänen viestinsä oli kiintoisa, hyödyllinen, osuva tai hauska. Jaa rakkautta!
+            name: Ensimmäinen tykkäys
+        first_link:
+            description: Linkitti toiseen ketjuun
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun ensi kerran linkität toiseen ketjuun. Linkittäminen auttaa kanssalukijoita löytämään kiintoisia asiaa sivuavia keskusteluita ja osoittaa yhteyksiä ketjujen välillä. Linkitä ahkerasti!
+            name: Ensimmäinen linkki
+        first_mention:
+            description: Mainitsi käyttäjän viestissä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun ensi kerran mainitset jonkun @käyttäjätunnuksen viestissäsi. Jokaisesta maininnasta sen kohde saa ilmoituksen, jotta tietää viestistäsi. Mainitse käyttäjä kirjoittamalla @ (at-merkki), tai voit mainita myös ryhmän, jos se on sallittua. Se on helppo tapa kiinnittää heidän huomionsa.
+            name: Ensimmäinen maininta
+        first_onebox:
+            description: Lähetti linkin, josta tehtiin onebox
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun ensi kertaa lisäät linkin omalle rivilleen, josta sitten automaattisesti tehdään onebox-esikatselu otsikolla, lyhyellä kuvauksella ja (jos saatavilla) kuvalla.
+            name: Ensimmäinen Onebox
+        first_quote:
+            description: Lainasi viestiä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun ensi kerran lainaat viestiä vastauksessasi. Edellisten viestien olennaisten osien lainaaminen auttaa pitämään keskustelun yhtenäisenä ja aiheen mukaisena. Helpoin tapa on maalata viestin osa ja sitten painaa vastauspainiketta. Muista lainata!
+            name: Ensimmäinen lainaus
+        first_reply_by_email:
+            description: Vastasi sähköpostilla
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun ensi kertaa vastaat viestiin sähköpostilla :e-mail:.
+            name: Ensimmäinen vastaus sähköpostilla
+        first_share:
+            description: Jakoi viestin
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun ensi kertaa jaat linkin vastaukseen tai ketjuun käyttämällä Jaa-nappia. Jakaminen on hyvä tapa esitellä kiintoisia keskusteluita muulle maailmalle ja siten kasvattaa yhteisöä.
+            name: Ensimmäinen jako
+        gives_back:
+            description: 100 viestistä on tykätty ja on tykännyt 100 viestistä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun sinulla on 100 tykättyä viestiä ja olet antanut vähintään 100 tykkäystä takaisin. Kiitos kun laitat hyvän kiertämään!
+            name: Vastavuoroinen
+        good_post:
+            description: Vastaus sai 25 tykkäystä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun vastauksesi saa 25 tykkäystä. Vastauksesi oli poikkeuksellinen ja teki keskustelusta paljon mielenkiintoisemman.
+            name: Erinomainen vastaus
+        good_share:
+            description: Jakoi viestin, ja linkin kautta saapui 300 vierailijaa
+            name: Erinomainen jako
+        good_topic:
+            description: Ketju sai 25 tykkäystä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun ketjusi saa 25 tykkäystä. Aloitit vilkkaan keskustelun, jonka ympärillä oli pöhinää.
+            name: Erinomainen ketju
+        great_post:
+            description: Vastaus sai 50 tykkäystä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun vastauksesi saa 50 tykkäystä. Vau! Vastauksesi oli innoittava, hulvaton tai oivaltava, ja yhteisö rakasti sitä!
+            name: Loistava vastaus
+        great_share:
+            description: Jakoi viestin, ja linkin kautta saapui 1 000 vierailijaa
+            name: Loistava jako
+        great_topic:
+            description: Ketju sai 50 tykkäystä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun ketjusi saa 50 tykkäystä. Aloitit kiehtovan keskustelun, jota yhteisö rakasti!
+            name: Loistava ketju
+        higher_love:
+            description: Käytti %{max_likes_per_day} tykkäystä päivässä viidesti
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun olet käyttänyt kaikki %{max_likes_per_day} päivittäistä tykkäystäsi viitenä päivänä. Kiitos kun vaivaudut aktiivisesti kannustamaan muita hyviin keskusteluihin joka päivä!
+            name: Lukkarinrakkautta
+        hot_link:
+            description: Linkitti ulkoiselle sivustolle, ja linkkiä klikattiin 300 kertaa
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun jakamaasi linkkiäsi klikataan 300 kertaa. Kiitos kun lisäsit kiehtovan linkin, joka vei keskustelua eteenpäin ja todella edisti keskustelua!
+            name: Kuuma linkki
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Myönnetty</a> minkä tahansa viestin muokkaaminen, kiinnittäminen, sulkeminen, arkistoiminen, pilkkominen ja yhdistäminen ja lisää tykkäyksiä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun nouset luottamustasolle 4. Palstan henkilökunta on valinnut sinut johtajaksi. Näytät muille hyvää esimerkkiä sanoin ja teoin. Voit nyt muokata mitä tahansa viestiä, ja käytössäsi on yleiset valvojatyökalut kuten kiinnittäminen, sulkeminen, listauksista poistaminen, arkistoiminen, pilkkominen ja yhdistäminen.
+            name: Johtaja
+        mass_award:
+            errors:
+                badge_disabled: Ota kunniamerkki %{badge_name} käyttöön ensin.
+                cant_grant_multiple_times: Kunniamerkkiä %{badge_name} ei voi myöntää useita kertoja yhdelle käyttäjälle.
+                invalid_csv: Rivillä %{line_number} havaittiin virhe. Varmista, että CSV:ssä on yksi sähköpostiosoite riviä kohden.
+                too_many_csv_entries:
+                    one: Liian monta merkintää CSV-tiedostossa. Anna CSV-tiedosto, jossa on enintään %{count} merkintä.
+                    other: Liian monta merkintää CSV-tiedostossa. Anna CSV-tiedosto, jossa on enintään %{count} merkintää.
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Myönnetty</a> kutsut, ryhmäviestit ja lisää tykkäyksiä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun nouset luottamustasolle 2. Kiitos siitä, että olet ollut keskuudessamme viikkojen ajan ja tullut osaksi yhteisöä. Voit nyt lähettää kutsuja käyttäjäsivultasi ja ketjuista, aloittaa yksityisiä ryhmäkeskusteluja ja käytössäsi on enemmän tykkäyksiä päivää kohden.
+            name: Konkari
+        new_user_of_the_month:
+            description: Erinomaista osallistumista ensimmäisen kuukauden aikana
+            long_description: |
+                Tämä kunniamerkki myönnetään kahdelle uudelle käyttäjälle joka kuukausi kiitoksena erinomaisesta osallistumisestaan. Mittari on tykkäykset: kuinka usein viesteistä tykätään ja kuka tykkää.
+            name: Kuukauden tulokas
+        nice_post:
+            description: Vastaus sai 10 tykkäystä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun vastauksesi saa 10 tykkäystä. Teit sillä vaikutuksen yhteisöön ja edistit keskustelua!
+            name: Hyvä vastaus
+        nice_share:
+            description: Jakoi viestin, ja linkin kautta saapui 25 vierailijaa
+            name: Hyvä jako
+        nice_topic:
+            description: Ketju sai 10 tykkäystä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun ketjusi saa 10 tykkäystä. Aloitit kiintoisan keskustelun, josta yhteisö nautti.
+            name: Hyvä ketju
+        out_of_love:
+            description: Käytti %{max_likes_per_day} tykkäystä päivässä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun olet käyttänyt kaikki %{max_likes_per_day} päivittäistä tykkäystäsi. Se, että muistaa pysähtyä hetkeksi tykkäämään arvostamastaan viestistä, kannustaa muita palstan kirjoittajia luomaan hienoja keskusteluja jatkossakin.
+            name: Rakkaudesta
+        popular_link:
+            description: Linkitti ulkoiselle sivustolle, ja linkkiä klikattiin 50 kertaa
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun jakamaasi linkkiäsi klikataan 50 kertaa. Kiitos kun lisäsit hyödyllisen linkin, joka toi mielenkiintoista sisältöä keskusteluun!
+            name: Suosittu linkki
+        promoter:
+            description: Kutsui käyttäjän
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun kutsut jonkun liittymään yhteisöön käyttäen kutsupainiketta joko käyttäjäsivullasi tai ketjun alaosassa. Joistain keskusteluista mahdollisesti kiinnostuneen ystävän kutsuminen on erinomainen tapa tuoda uusia ihmisiä yhteisöön, joten kiitos!
+            name: Markkinoija
+        read_guidelines:
+            description: Luki <a href="%{base_uri}/guidelines">yhteisön säännöt</a>
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun <a href="%{base_uri}/guidelines">luet yhteisön säännöt</a>. Noudattamalla ja jakamalla näitä yksinkertaisia ohjeita edistät yhteisön turvallisuutta, viihtyisyyttä ja jatkuvuutta. Muista aina, että toisessa päässä on toinen ihminen, hyvin itsesi kaltainen. Ole mukava toisille!
+            name: Luki ohjeet
+        reader:
+            description: Luki jokaisen viestin ketjusta, jossa on enemmän kuin 100 vastausta
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun ensi kerran luet pitkän, vähintään 100 vastauksen ketjun. Keskustelua huolellisesti lukemalla tiedät missä mennään ja ymmärrät eri näkökulmia, mikä johtaa mielenkiintoisempiin keskusteluihin. Mitä enemmän luet, sitä parempaa on vuoropuhelu. Kuten tapaamme sanoa, lukeminen on kaiken A ja O! :slight_smile:
+            name: Lukutoukka
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Myönnetty</a> ketjujen siirto toiselle alueelle ja uudelleennimeäminen, hakukoneiden seuraamat linkit, wiki-viestit ja lisää tykkäyksiä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun nouset luottamustasolle 3. Kiitos kun olet ollut tärkeä osa yhteisöä kuukausien ajan. Olet yksi innokkaimmista lukijoista ja luotettava sisällön tuottaja, ja olet tekemässä yhteisöstä niin hienoa kuin se on. Voit nyt siirtää ketjuja alueelta toiselle ja uudelleennimetä ketjuja, roskapostiliputuksesi ovat tehokkaampia ja käytössäsi on selvästi enemmän tykkäyksiä päivää kohden.
+            name: Mestari
+        respected:
+            description: 100 viestiä sai ainakin 2 tykkäystä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun olet saanut vähintään 2 tykkäystä 100 viestistä. Yhteisö alkaa arvostaa panostasi keskusteluihin täällä.
+            name: Kunnioitettu
+        thank_you:
+            description: 20 viestistä on tykätty ja on tykännyt 10 viestistä
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun olet sinulla on 20 tykättyä viestiä ja olet antanut 10 tykkäystä takaisin. Kun joku tykkää viestistäsi, löydät aikaa tykätä myös muiden viesteistä.
+            name: Kiitos
+        welcome:
+            description: Sai tykkäyksen
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun viestistäsi tykätään ensi kertaa. Onnittelut, olet tuottanut jotakin, mitä toinen käyttäjä on pitänyt mielenkiintoisena, hauskana tai hyödyllisenä!
+            name: Tervetuloa
+        wiki_editor:
+            description: Ensimmäinen wiki-muokkaus
+            long_description: |
+                Tämä kunniamerkki myönnetään, kun ensi kertaa muokkaat jotakin wiki-viestiä.
+            name: Wiki-muokkaaja
     category:
         uncategorized_description: Ketjut, jotka eivät tarvitse aluetta tai eivät sovi muihin alueisiin.
     crawler_content_hidden: HTML-sisältö on jätetty pois, koska olet kirjautunut sisään tai käytät nykyaikaista mobiililaitetta.
@@ -30,6 +274,27 @@ fi:
         user_must_edit: <p>Tämä viesti on liputettu ja on siksi piilotettu väliaikaisesti.</p>
         you_must_edit: <p>Muu yhteisö liputti viestisi. Käy lukemassa <a href="%{path}">saapuneet viestisi</a>.</p>
     frequent_poster: Usein kirjoittava
+    groups:
+        default_descriptions:
+            admins: Vastaa tämän sivuston määrittämisestä ja ylläpidosta, ja hänellä on pääsy kaikkiin jäsen- ja toimintatietoihin
+            everyone: Automaattinen ryhmä, joka sisältää kaikki jäsenet
+            moderators: Vastaa liputuksiin vastaamisesta, keskusteluiden valvomisesta ja jäsenten avustamisesta tilien kanssa
+            staff: Automaattinen ryhmä, joka sisältää ylläpitäjät ja valvojat
+            trust_level_0: Uudet jäsenet, joilla on rajalliset kyvyt ja jotka opettelevat yhteisön normeja ja toimintoja
+            trust_level_1: Jäsenet, joilla on enemmän luottamusta, jotka ovat osoittaneet alustavaa sitoutumista lukemalla ja jotka voivat nyt käyttää enemmän toimintoja. Kaikki tämän ryhmän jäsenet ovat myös trust_level_0-ryhmän jäseniä.
+            trust_level_2: Aktiiviset jäsenet, jotka ovat jatkuvasti tehneet ylitöitä ja saaneet täydet kansalaisoikeudet. Kaikki tämän ryhmän jäsenet ovat myös ryhmien trust_level_1 ja trust_level_0 jäseniä.
+            trust_level_3: Erittäin sitoutuneita, pitkäaikaisia aktiivisia jäseniä, jotka muodostavat yhteisön selkärangan ja ovat saaneet rajoitettuja valvontaoikeuksia. Kaikki tämän ryhmän jäsenet ovat myös ryhmien trust_level_2, trust_level_1 ja trust_level_0 jäseniä.
+            trust_level_4: Manuaalisesti ylennetyt jäsenet, jotka tunnustetaan esimerkillisestä panoksestaan ja joille on uskottu lisävalvontaoikeuksia. Kaikki tämän ryhmän jäsenet ovat myös ryhmien trust_level_3, trust_level_2, trust_level_1 ja trust_level_0 jäseniä.
+        default_names:
+            admins: ylläpitäjät
+            everyone: kaikki
+            moderators: valvojat
+            staff: henkilökunta
+            trust_level_0: luottamustaso_0
+            trust_level_1: luottamustaso_1
+            trust_level_2: luottamustaso_2
+            trust_level_3: luottamustaso_3
+            trust_level_4: luottamustaso_4
     guidelines_topic:
         guidelines_title: Ohjeet
     home_title: Aloitus

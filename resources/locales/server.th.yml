@@ -2,6 +2,17 @@ th:
     archetypes:
         banner:
             title: ป้ายหัวข้อ
+    badges:
+        famous_link:
+            name: ลิงค์ที่ได้รับความนิยม
+        first_link:
+            name: ลิงค์แรก
+        member:
+            name: สมาชิก
+        popular_link:
+            name: ลิงค์ที่ได้รับความนิยม
+        regular:
+            name: ทั่วไป
     date:
         month_names:
             - null
@@ -18,6 +29,12 @@ th:
             - พฤศจิกายน
             - ธันวาคม
     excerpt_image: รูปภาพ
+    groups:
+        default_names:
+            admins: ผู้ดูแลระบบ
+            everyone: ทุกคน
+            moderators: ผู้ดูแล
+            staff: ทีมงาน
     guidelines_topic:
         guidelines_title: คู่มือ
     home_title: หน้าแรก

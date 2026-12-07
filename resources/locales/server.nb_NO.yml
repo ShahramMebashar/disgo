@@ -7,6 +7,80 @@ nb_NO:
             title: Banneremne
         regular:
             title: Vanlig emne
+    badges:
+        anniversary:
+            description: Aktivt medlem i over ett år, postet minst en gang
+            name: Jubileum
+        appreciated:
+            name: Verdsatt
+        autobiographer:
+            name: Selvbiograf
+        badge_title_metadata: '%{display_name} merke på %{site_title}'
+        basic_user:
+            name: Basic
+        campaigner:
+            name: Campaigner
+        champion:
+            description: Inviterte fem medlemmer
+            name: Mester
+        editor:
+            description: Første redigering av innlegg
+            name: Tekstbehandler
+        famous_link:
+            name: Berømt lenke
+        first_flag:
+            description: Rapportert et innlegg
+            name: Første rapportering
+        first_like:
+            description: Likt et innlegg
+            name: Første liker
+        first_link:
+            name: Første lenke
+        first_quote:
+            description: Siterte et innlegg
+            name: Første sitering
+        first_share:
+            description: Delt et innlegg
+            name: Første deling
+        gives_back:
+            name: Gir tilbake
+        good_share:
+            description: Delt et innlegg med 300 unike besøkende
+            name: God deling
+        good_topic:
+            name: Bra emne
+        great_share:
+            description: Delt et innlegg med 1000 unike besøkende
+            name: Fantastisk Deling
+        great_topic:
+            name: Fantastisk emne
+        hot_link:
+            name: Populær lenke
+        leader:
+            name: Leder
+        member:
+            name: Medlem
+        nice_share:
+            description: Delt et innlegg med 25 unike besøkende
+            name: Fin deling
+        nice_topic:
+            name: Fint emne
+        out_of_love:
+            name: Ikke flere likes å gi
+        promoter:
+            description: Inviterte en bruker
+            name: Forfrem
+        read_guidelines:
+            name: Les retningslinjene
+        reader:
+            name: Leser
+        regular:
+            name: Aktivt medlem
+        thank_you:
+            name: Takk skal du ha
+        welcome:
+            description: Fått en liker
+            name: Velkommen
     category:
         uncategorized_description: Emne som ikke trenger en kategori eller som ikke passer i noen av de andre kategoriene.
     date:
@@ -28,6 +102,17 @@ nb_NO:
     flagging:
         user_must_edit: <p>Dette innlegget ble rapportert av gemenskapen og er midlertidig skjult.</p>
         you_must_edit: <p>Innlegget ditt ble flagget av samfunnet. Vennligst <a href="%{path}">sjekk meldingene dine</a>.</p>
+    groups:
+        default_names:
+            admins: administratorer
+            everyone: alle
+            moderators: moderatorer
+            staff: stab
+            trust_level_0: tillitsnivå_0
+            trust_level_1: tillitsnivå_1
+            trust_level_2: tillitsnivå_2
+            trust_level_3: tillitsnivå_3
+            trust_level_4: tillitsnivå_4
     guidelines_topic:
         guidelines_title: Retningslinjer
     home_title: Hjem

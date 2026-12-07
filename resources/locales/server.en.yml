@@ -7,6 +7,258 @@ en:
             title: Banner Topic
         regular:
             title: Regular Topic
+    badges:
+        admired:
+            description: Received 5 likes on 300 posts
+            long_description: |
+                This badge is granted when you receive at least 5 likes on 300 different posts. Wow! The community admires your frequent, high quality contributions to the conversations here.
+            name: Admired
+        aficionado:
+            description: Visited 100 consecutive days
+            long_description: |
+                This badge is granted for visiting 100 consecutive days. That’s more than three months!
+            name: Aficionado
+        anniversary:
+            description: Active member for a year, posted at least once
+            long_description: |
+                This badge is granted when you’ve been a member for a year with at least one post in that year. Thank you for sticking around and contributing to our community. We couldn’t do it without you.
+            name: Anniversary
+        appreciated:
+            description: Received 1 like on 20 posts
+            long_description: |
+                This badge is granted when you receive at least one like on 20 different posts. The community is enjoying your contributions to the conversations here!
+            name: Appreciated
+        autobiographer:
+            description: Filled out <a href="%{base_uri}/my/preferences/profile">profile</a> information
+            long_description: |
+                This badge is granted for filling out <a href="%{base_uri}/my/preferences/profile">your user profile</a> and selecting a profile picture. Letting the community know a bit more about who you are and what you’re interested in makes for a better, more connected community. Join us!
+            name: Autobiographer
+        badge_title_metadata: '%{display_name} badge on %{site_title}'
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Granted</a> all essential community functions
+            long_description: |
+                This badge is granted when you reach trust level 1. Thanks for sticking around and reading a few topics to learn what our community is about. New user restrictions have been lifted; you’ve been granted all essential community abilities, such as personal messaging, flagging, wiki editing, and the ability to post multiple images and links.
+            name: Basic
+        campaigner:
+            description: Invited 3 basic users
+            long_description: |
+                This badge is granted when you’ve invited 3 people who subsequently spent enough time on the site to become basic users. A vibrant community needs a regular infusion of newcomers who regularly participate and add new voices to the conversations.
+            name: Campaigner
+        champion:
+            description: Invited 5 members
+            long_description: |
+                This badge is granted when you’ve invited 5 people who subsequently spent enough time on the site to become full members. Wow! Thanks for expanding the diversity of our community with new members!
+            name: Champion
+        crazy_in_love:
+            description: Used %{max_likes_per_day} likes in a day 20 times
+            long_description: |
+                This badge is granted when you use all %{max_likes_per_day} of your daily likes for 20 days. Wow! You’re a role model for encouraging your fellow community members!
+            name: Crazy in Love
+        devotee:
+            description: Visited 365 consecutive days
+            long_description: |
+                This badge is granted for visiting 365 consecutive days. Wow, an entire year!
+            name: Devotee
+        editor:
+            description: First post edit
+            long_description: |
+                This badge is granted the first time you edit one of your posts. While you won’t be able to edit your posts forever, editing is encouraged — you can improve the formatting, fix small mistakes, or add anything you missed when you originally posted. Edit to make your posts even better!
+            name: Editor
+        empathetic:
+            description: Has 500 liked posts and gave 1000 likes
+            long_description: |
+                This badge is granted when you have 500 liked posts and give 1000 or more likes in return. Wow! You’re a model of generosity and mutual appreciation :two_hearts:.
+            name: Empathetic
+        enthusiast:
+            description: Visited 10 consecutive days
+            long_description: |
+                This badge is granted for visiting 10 consecutive days. Thanks for sticking with us for over a week!
+            name: Enthusiast
+        errors:
+            cant_delete_system_badge: System badges cannot be deleted.
+        famous_link:
+            description: Posted an external link with 1000 clicks
+            long_description: |
+                This badge is granted when a link you shared gets 1000 clicks. Wow! You posted a link that significantly improved the conversation by adding essential detail, context, and information. Great work!
+            name: Famous Link
+        first_emoji:
+            description: Used an Emoji in a Post
+            long_description: |
+                This badge is granted the first time you add an Emoji to your post :thumbsup:. Emoji let you convey emotion in your posts, from happiness :smiley: to sadness :anguished: to anger :angry: and everything in between :sunglasses:. Just type a : (colon) or press the Emoji toolbar button in the editor to select from hundreds of choices :ok_hand:
+            name: First Emoji
+        first_flag:
+            description: Flagged a post
+            long_description: |
+                This badge is granted the first time you flag a post. Flagging is how we all help keep this a nice place for everyone. If you notice any posts that require moderator attention for any reason please don’t hesitate to flag. If you see a problem, :flag_black: flag it!
+            name: First Flag
+        first_like:
+            description: Liked a post
+            long_description: |
+                This badge is granted the first time you like a post using the :heart: button. Liking posts is a great way to let your fellow community members know that what they posted was interesting, useful, cool, or fun. Share the love!
+            name: First Like
+        first_link:
+            description: Added a link to another topic
+            long_description: |
+                This badge is granted the first time you add a link to another topic. Linking topics helps fellow readers find interesting related conversations, by showing the connections between topics in both directions. Link freely!
+            name: First Link
+        first_mention:
+            description: Mentioned a user in a post
+            long_description: |
+                This badge is granted the first time you mention someone’s @username in your post. Each mention generates a notification to that person, so they know about your post. Just begin typing @ (at symbol) to mention any user or, if allowed, group – it’s a convenient way to bring something to their attention.
+            name: First Mention
+        first_onebox:
+            description: Posted a link that was oneboxed
+            long_description: |
+                This badge is granted the first time you post a link on a line by itself, which automatically expanded into a onebox with a summary, title, and (when available) picture.
+            name: First Onebox
+        first_quote:
+            description: Quoted a post
+            long_description: |
+                This badge is granted the first time you quote a post in your reply. Quoting relevant parts of earlier posts in your reply helps keep discussions connected together and on topic. The easiest way to quote is to highlight a section of a post, and then press any reply button. Quote generously!
+            name: First Quote
+        first_reply_by_email:
+            description: Replied to a post via email
+            long_description: |
+                This badge is granted the first time you reply to a post via email :e-mail:.
+            name: First Reply By Email
+        first_share:
+            description: Shared a post
+            long_description: |
+                This badge is granted the first time you share a link to a reply or topic using the share button. Sharing links is a great way to show off interesting discussions with the rest of the world and grow your community.
+            name: First Share
+        gives_back:
+            description: Has 100 liked posts and gave 100 likes
+            long_description: |
+                This badge is granted when you have 100 liked posts and give 100 or more likes in return. Thanks for paying it forward!
+            name: Gives Back
+        good_post:
+            description: Received 25 likes on a reply
+            long_description: |
+                This badge is granted when your reply gets 25 likes. Your reply was exceptional and made the conversation much more interesting.
+            name: Good Reply
+        good_share:
+            description: Shared a post with 300 unique visitors
+            long_description: |
+                This badge is granted for sharing a link that was clicked by 300 unique outside visitors. Good work! You’ve shown off a great discussion to a bunch of new people and helped this community grow.
+            name: Good Share
+        good_topic:
+            description: Received 25 likes on a topic
+            long_description: |
+                This badge is granted when your topic gets 25 likes. You launched a vibrant conversation that the community rallied around.
+            name: Good Topic
+        great_post:
+            description: Received 50 likes on a reply
+            long_description: |
+                This badge is granted when your reply gets 50 likes. Wow! Your reply was inspiring, fascinating, hilarious, or insightful and the community loved it!
+            name: Great Reply
+        great_share:
+            description: Shared a post with 1000 unique visitors
+            long_description: |
+                This badge is granted for sharing a link that was clicked by 1000 unique outside visitors. Wow! You’ve promoted an interesting discussion to a huge new audience, and helped us grow our community in a big way!
+            name: Great Share
+        great_topic:
+            description: Received 50 likes on a topic
+            long_description: |
+                This badge is granted when your topic gets 50 likes. You kicked off a fascinating conversation and the community loved the lively discussion that resulted!
+            name: Great Topic
+        higher_love:
+            description: Used %{max_likes_per_day} likes in a day 5 times
+            long_description: |
+                This badge is granted when you use all %{max_likes_per_day} of your daily likes for 5 days. Thanks for taking the time actively encouraging the best conversations every day!
+            name: Higher Love
+        hot_link:
+            description: Posted an external link with 300 clicks
+            long_description: |
+                This badge is granted when a link you shared gets 300 clicks. Thanks for posting a fascinating link that drove the conversation forward and illuminated the discussion!
+            name: Hot Link
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Granted</a> global edit, pin, close, archive, split and merge, more likes
+            long_description: |
+                This badge is granted when you reach trust level 4. You’re a leader in this community as selected by staff, and you set a positive example for the rest of the community in your actions and words here. You have the ability to edit all posts, take common topic moderator actions such as pin, close, unlist, archive, split, and merge.
+            name: Leader
+        mass_award:
+            errors:
+                badge_disabled: Please enable the %{badge_name} badge first.
+                cant_grant_multiple_times: Can't grant the %{badge_name} badge multiple times to a single user.
+                invalid_csv: We encountered an error on line %{line_number}. Please confirm the CSV has one email per line.
+                too_many_csv_entries:
+                    one: Too many entries in the CSV file. Please provide a CSV file with no more than %{count} entry.
+                    other: Too many entries in the CSV file. Please provide a CSV file with no more than %{count} entries.
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Granted</a> invitations, group messaging, more likes
+            long_description: |
+                This badge is granted when you reach trust level 2. Thanks for participating over a period of weeks to truly join our community. You can now send invitations from your user page or individual topics, create group personal messages, and have more likes per day.
+            name: Member
+        new_user_of_the_month:
+            description: Outstanding contributions in their first month
+            long_description: |
+                This badge is granted to congratulate two new users each month for their excellent overall contributions, as measured by how often their posts were liked, and by whom.
+            name: New User of the Month
+        nice_post:
+            description: Received 10 likes on a reply
+            long_description: |
+                This badge is granted when your reply gets 10 likes. Your reply made an impression on the community and helped move the conversation forward.
+            name: Nice Reply
+        nice_share:
+            description: Shared a post with 25 unique visitors
+            long_description: |
+                This badge is granted for sharing a link that was clicked by 25 unique outside visitors. Thanks for spreading the word about our discussions, and this community.
+            name: Nice Share
+        nice_topic:
+            description: Received 10 likes on a topic
+            long_description: |
+                This badge is granted when your topic gets 10 likes. You started an interesting conversation that the community enjoyed.
+            name: Nice Topic
+        out_of_love:
+            description: Used %{max_likes_per_day} likes in a day
+            long_description: |
+                This badge is granted when you use all %{max_likes_per_day} of your daily likes. Remembering to take a moment and like the posts you enjoy and appreciate encourages your fellow community members to create even more great discussions in the future.
+            name: Out of Love
+        popular_link:
+            description: Posted an external link with 50 clicks
+            long_description: |
+                This badge is granted when a link you shared gets 50 clicks. Thanks for posting a useful link that added interesting context to the conversation!
+            name: Popular Link
+        promoter:
+            description: Invited a user
+            long_description: |
+                This badge is granted when you invite someone to join the community via the invite button on your user page, or at the bottom of a topic. Inviting friends who might be interested in specific discussions is a great way to introduce new people to our community, so thanks!
+            name: Promoter
+        read_guidelines:
+            description: Read the <a href="%{base_uri}/guidelines">community guidelines</a>
+            long_description: |
+                This badge is granted for <a href="%{base_uri}/guidelines">reading the community guidelines</a>. Following and sharing these simple guidelines helps build a safe, fun, and sustainable community for everyone. Always remember there’s another human being, one very much like yourself, on the other side of that screen. Be nice!
+            name: Read Guidelines
+        reader:
+            description: Read every reply in a topic with more than 100 replies
+            long_description: |
+                This badge is granted the first time you read a long topic with more than 100 replies. Reading a conversation closely helps you follow the discussion, understand different viewpoints, and leads to more interesting conversations. The more you read, the better the conversation gets. As we like to say, Reading is Fundamental! :slight_smile:
+            name: Reader
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Granted</a> recategorize, rename, followed links, wiki, more likes
+            long_description: |
+                This badge is granted when you reach trust level 3. Thanks for being a regular part of our community over a period of months. You’re now one of the most active readers, and a reliable contributor that makes our community great. You can now recategorize and rename topics, take advantage of more powerful spam flags, and you’ll also get lots more likes per day.
+            name: Regular
+        respected:
+            description: Received 2 likes on 100 posts
+            long_description: |
+                This badge is granted when you receive at least 2 likes on 100 different posts. The community is growing to respect your many contributions to the conversations here.
+            name: Respected
+        thank_you:
+            description: Has 20 liked posts and gave 10 likes
+            long_description: |
+                This badge is granted when you have 20 liked posts and give 10 or more likes in return. When someone likes your posts, you find the time to like what others are posting, too.
+            name: Thank You
+        welcome:
+            description: Received a like
+            long_description: |
+                This badge is granted when you receive your first like on a post. Congratulations, you’ve posted something that your fellow community members found interesting, cool, or useful!
+            name: Welcome
+        wiki_editor:
+            description: First wiki edit
+            long_description: |
+                This badge is granted the first time you edit one wiki post.
+            name: Wiki Editor
     category:
         uncategorized_description: Topics that don't need a category, or don't fit into any other existing category.
     category_types:
@@ -37,6 +289,31 @@ en:
         user_must_edit: <p>This post was flagged by the community and is temporarily hidden.</p>
         you_must_edit: <p>Your post was flagged by the community. Please <a href="%{path}">see your messages</a>.</p>
     frequent_poster: Frequent Poster
+    groups:
+        default_descriptions:
+            admins: Responsible for configuring and maintaining this site, with access to all member and activity data
+            anonymous_users: Automatic pseudogroup representing unauthenticated visitors
+            everyone: Automatic group including all members
+            logged_in_users: Automatic pseudogroup including every logged-in user
+            moderators: Responsible for responding to flags, moderating discussions, and helping members with their accounts
+            staff: Automatic group including admins and moderators
+            trust_level_0: New members with limited abilities, who are learning community norms and functionality
+            trust_level_1: Members with more trust, who have shown initial engagement by reading and can now access more functions. All members of this group are also members of the trust_level_0 group.
+            trust_level_2: Active members who have consistently contributed overtime and gained full citizenship privileges. All members of this group are also members of the trust_level_1 and trust_level_0 groups.
+            trust_level_3: Highly engaged, long-term contributors, who form the backbone of the community and have gained limited moderation privileges. All members of this group are also members of the trust_level_2, trust_level_1 and trust_level_0 groups.
+            trust_level_4: Manually promoted members, recognized by their exemplary contributions and entrusted with additional moderation privileges. All members of this group are also members of the trust_level_3, trust_level_2, trust_level_1 and trust_level_0 groups.
+        default_names:
+            admins: admins
+            anonymous_users: anonymous_users
+            everyone: everyone
+            logged_in_users: logged_in_users
+            moderators: moderators
+            staff: staff
+            trust_level_0: trust_level_0
+            trust_level_1: trust_level_1
+            trust_level_2: trust_level_2
+            trust_level_3: trust_level_3
+            trust_level_4: trust_level_4
     guidelines_topic:
         guidelines_title: Guidelines
     home_title: Home

@@ -7,6 +7,237 @@ ca:
             title: Converteix el tema en bàner
         regular:
             title: Tema habitual
+    badges:
+        admired:
+            description: Ha rebut 5 'M'agrada' en 300 publicacions
+            long_description: |
+                Aquesta insígnia es concedeix quan rebeu 5 'M'agrada' en 300 publicacions diferents. Molt bé! La comunitat admira les vostres aportacions freqüents i d'alta gran qualitat a les converses!
+            name: Admirat
+        aficionado:
+            description: Visitat 100 dies consecutius
+            long_description: |
+                Aquesta insígnia es concedeix per visitar 100 dies consecutius. Són més de tres mesos!
+            name: Aficionat
+        anniversary:
+            description: Membre actiu des de fa un any, ha publicat almenys una vegada
+            long_description: |
+                Aquesta insígnia es concedeix quan heu estat membre durant un any amb almenys una publicació durant aquest any. Gràcies per continuar aquí i per contribuir a la comunitat. No podríem fer-ho sense la vostra presència.
+            name: Aniversari
+        appreciated:
+            description: Ha rebut 1 'M'agrada' en 20 publicacions
+            long_description: |
+                Aquesta insígnia es concedeix quan rebeu 20 'M'agrada' en diferents publicacions. La comunitat gaudeix amb les vostres aportacions a les converses!
+            name: Apreciat
+        autobiographer:
+            description: Informació del <a href="%{base_uri}/my/preferences/profile">perfil</a> emplenada
+            long_description: |
+                Aquesta insígnia és concedida per omplir <a href="%{base_uri}/my/preferences/profile">el perfil d'usuari</a> i seleccionar una foto de perfil. Permetre que la comunitat sàpiga una mica més sobre qui sou i el que us interessa contribueix a una comunitat millor i més connectada. Uniu-vos!
+            name: Autobiògraf
+        badge_title_metadata: '%{display_name} insígnia en %{site_title}'
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Concedides</a> totes les funcions essencials de la comunitat
+            long_description: |
+                Aquesta insígnia es concedeix quan arribeu al nivell de confiança 1. Gràcies per continuar per aquí i per llegir uns quants temes per a conèixer la comunitat. S'han aixecat les restriccions a usuaris nous, i se us han concedit totes les capacitats essencials de la comunitat, com ara la missatgeria personal, el marcatge amb banderes, l'edició de wiki i la possibilitat de publicar diverses imatges i enllaços.
+            name: Bàsic
+        campaigner:
+            description: Heu convidat 3 usuaris bàsics
+            long_description: |
+                Aquesta insígnia es concedeix quan heu convidat 3 persones que posteriorment han passat prou temps al lloc web per a convertir-se en usuaris bàsics. Una comunitat vibrant necessita una entrada regular de nouvinguts que hi participen habitualment i aporten veus noves a les converses.
+            name: Activista
+        champion:
+            description: S'han convidat 5 membres
+            long_description: |
+                Aquesta insígnia es concedeix quan heu convidat 5 persones que posteriorment han passat prou temps en el lloc web per a convertir-se en membres plens. Bé! Gràcies per ampliar la diversitat de la comunitat amb nous membres.
+            name: Campió
+        crazy_in_love:
+            long_description: |
+                Aquesta insígnia es concedeix quan utilitzeu tots els vostres %{max_likes_per_day} 'm'agrada' diaris durant vint dies. Oh! Sou un model per a animar els companys de comunitat!
+            name: Boig d'amor
+        devotee:
+            description: Heu visitat 365 dies consecutius
+            long_description: |
+                Aquesta insígnia es concedeix per visitar 365 dies consecutius. Caram, un any sencer!
+            name: Devot
+        editor:
+            description: Primera edició de publicació
+            long_description: |
+                Aquesta insígnia es concedeix la primera vegada que editeu una de les vostres publicacions. Tot i que no podreu editar les vostres publicacions per sempre, es recomana editar-les: podeu millorar el format, corregir petits errors o afegir qualsevol cosa que us vau descuidar de fer quan la vau fer la publicació original. Editeu per a millorar les vostres publicacions!
+            name: Editor
+        empathetic:
+            description: Té 500 publicacions amb 'm'agrada' i ha donat 1.000 'M'agrada'
+            long_description: |
+                Aquesta insígnia es concedeix quan teniu 500 publicacions amb 'M'agrada' i heu fet 1000 o més 'M'agrada' a canvi. Molt bé! Sou un model de generositat i apreciació mútua :two_hearts:.
+            name: Empàtic
+        enthusiast:
+            description: Ha visitat el lloc web 10 dies consecutius
+            long_description: |
+                Aquesta insígnia es concedeix per visitar 10 dies consecutius. Gràcies per mantenir-vos amb nosaltres durant més d'una setmana.
+            name: Entusiasta
+        famous_link:
+            description: Ha publicat un enllaç extern amb 1.000 clics
+            long_description: |
+                Aquesta insígnia es concedeix quan l'enllaç que heu compartit obté 1000 clics. Heu publicat un enllaç que ha millorat molt la conversa afegint detalls, context i informació essencials. Bona feina!
+            name: Enllaç famós
+        first_emoji:
+            description: Ha fet servir un emoji en una publicació
+            long_description: |
+                Aquesta insígnia es concedeix la primera vegada que afegiu un emoji a la vostra publicació :thumbsup:. Els emojis us permeten transmetre emocions en les vostres publicacions, des de  felicitat :smiley: fins a tristesa :anguished: o ira :angry: i qualsevol cosa entremig :sunglasses:.  Només cal que escriviu : (dos punts) o que premeu el botó de la barra d'eines d'emojis en l'editor per a seleccionar entre centenars d'opcions. :ok_hand:
+            name: Primer emoji
+        first_flag:
+            description: Ha marcat amb bandera una publicació
+            long_description: |
+                Aquesta insígnia es concedeix la primera vegada que marqueu amb bandera una publicació. El marcatge és la manera d'ajudar a mantenir aquest lloc web agradable per a tothom. Si observeu qualsevol publicació que requereixi atenció per qualsevol motiu, no dubteu a marcar-la amb bandera. Si veieu un problema, :flag_black: marqueu-lo!
+            name: Primera bandera
+        first_like:
+            description: Ha fet 'M'agrada' a una publicació
+            long_description: |
+                Aquesta insígnia es concedeix quan feu 'M'agrada' per primera vegada usant el botó de :heart:. Fer 'M'agrada' a les publicacions és una gran manera de fer saber als membres de la comunitat que el que han publicat us ha resultat interessant o divertit. Compartiu l'amor!
+            name: Primer 'M'agrada'
+        first_link:
+            description: S'ha afegit un enllaç a un altre tema
+            long_description: |
+                Aquesta insígnia es concedeix la primera vegada que afegiu un enllaç a un altre tema. Enllaçar temes ajuda la resta de lectors a trobar converses interessants mostrant connexions entre temes en totes dues direccions. Enllaceu a plaer!
+            name: Primer enllaç
+        first_mention:
+            description: S'ha mencionat un usuari en una publicació
+            long_description: |
+                Aquesta insígnia es concedeix la primera vegada que mencioneu el nom d'usuari d'algú en la vostra publicació. Cada menció genera una notificació a aquesta persona, de manera que estigui informat de la vostra publicació. Simplement comenceu a escriure @ per a mencionar qualsevol usuari o, si es pot, qualsevol grup. És una manera convenient de cridar l'atenció d'algú.
+            name: Primera menció
+        first_onebox:
+            description: Publicat un enllaç en onebox
+            long_description: |
+                Aquesta insígnia es concedeix la primera vegada que publiqueu un enllaç tot sol en una línia, que s'expandeix automàticament a onebox amb resum, títol i (quan estigui disponible) imatge.
+            name: Primer onebox
+        first_quote:
+            description: Ha citat una publicació
+            long_description: |
+                Aquesta insígnia es concedeix la primera vegada que citeu una publicació en la vostra resposta. Citar parts rellevants de les publicacions anteriors en la vostra resposta ajuda a mantenir les discussions connectades i dins del tema. La manera més fàcil de citar és ressaltar una secció d'una publicació i, tot seguit, prémer qualsevol botó de resposta. Citeu amb generositat!
+            name: Primera citació
+        first_reply_by_email:
+            description: S'ha respost a una publicació per correu
+            long_description: |
+                Aquesta insígnia es concedeix la primera vegada que responeu a una publicació per correu :e-mail:.
+            name: Primera resposta per correu
+        first_share:
+            description: Ha compartit una publicació
+            long_description: |
+                Aquesta insígnia es concedeix quan compartiu per primera vegada un enllaç a una resposta o a un tema usant el botó de compartir. Compartir enllaços és una gran manera de mostrar discussions interessants a la resta del món i així fer créixer la nostra comunitat.
+            name: Primera compartició
+        gives_back:
+            description: Té 100 publicacions amb 'm'agrada' i ha donat 100 'm'agrada'
+            long_description: |
+                Aquesta insígnia es concedeix quan teniu 100 publicacions amb 'm'agrada' i heu fet 100 o més 'm'agrada' a canvi. Gràcies per recompensar-ho!
+            name: Retorna a canvi
+        good_post:
+            description: Ha rebut 25 'M'agrada' en una resposta
+            long_description: |
+                Aquesta insígnia es concedeix quan la vostra resposta obté 25 'M'agrada'. La vostra resposta ha estat excepcional i ha fet que la conversa fos molt més interessant.
+            name: Bona resposta
+        good_share:
+            description: Publicació compartida amb 300 visitants únics
+            name: Bona compartició
+        good_topic:
+            description: Ha rebut 25 'M'agrada' en un tema
+            long_description: |
+                Aquesta insígnia es concedeix quan el vostre tema obté 25 'M'agrada'. Heu posat en marxa  una conversa vibrant al voltant de la qual s'ha aplegat la comunitat.
+            name: Bon tema
+        great_post:
+            description: Ha rebut 50 'M'agrada' en una resposta
+            long_description: |
+                Aquesta insígnia es concedeix quan la vostra resposta té 50 'M'agrada'. Molt bé! La vostra resposta ha estat inspiradora, fascinant, hilarant o perspicaç, i la comunitat n'està encantada!
+            name: Gran resposta
+        great_share:
+            description: Publicació compartida amb 1.000 visites úniques
+            name: Gran compartició
+        great_topic:
+            description: Ha rebut 50 'M'agrada' en un tema
+            long_description: |
+                Aquesta insígnia es concedeix quan el vostre tema obté 50 'M'agrada'. Heu posat en marxa una conversa fascinant i a la comunitat li ha agradat l'animada discussió que ha sorgit!
+            name: Gran tema
+        higher_love:
+            long_description: |
+                Aquesta insígnia es concedeix quan gasteu tots els %{max_likes_per_day} dels vostres 'M'agrada' diaris durant 5 dies. Gràcies per animar activament les millors converses cada dia.
+            name: Un amor més elevat
+        hot_link:
+            description: Ha publicat un enllaç extern amb 300 clics
+            long_description: |
+                Aquesta insígnia es concedeix quan un enllaç que heu compartit obté 300 clics. Gràcies per posar un enllaç tan interessant que ha il·luminat la discussió!
+            name: Enllaç popular
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">S'ha concedit</a> permís per a editar globalment, destacar, tancar, arxivar, dividir i combinar, més 'M'agrada'.
+            long_description: |
+                Aquesta insígnia es concedeix quan arribeu al nivell de confiança 4. Sou un líder d'aquesta comunitat seleccionat per l'equip responsable, i oferiu un exemple positiu per a la resta de la comunitat en les vostres accions i paraules. Teniu la possibilitat d'editar totes les publicacions, prendre accions habituals del moderador de tema com ara destacar temes, tancar-los, fer-los invisibles, arxivar-los, dividir-los i combinar-los.
+            name: Líder
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Accés concedit</a> a invitacions, missatgeria en grup, més 'M'agrada'
+            long_description: |
+                Aquesta insígnia es concedeix quan arribeu al nivell de confiança 2. Gràcies per participar durant unes quantes setmanes per a unir-vos veritablement a la comunitat. Ara podeu enviar invitacions des de la vostra pàgina d'usuari o de temes individuals, crear missatges personals de grup i tenir més 'M'agrada' per dia.
+            name: Membre
+        new_user_of_the_month:
+            description: Contribucions remarcables en el seu primer mes
+            long_description: |
+                Aquesta insígnia es concedeix per a felicitar dos usuaris nous cada mes per les seves excel·lents contribucions generals, mesurades per la freqüència amb què les seves publicacions han rebut 'm'agrada' i per qui.
+            name: Nou usuari del mes
+        nice_post:
+            description: Ha rebut 10 'M'agrada' en una resposta
+            long_description: |
+                Aquesta insígnia es concedeix quan la vostra resposta obté 10 'M'agrada'. La vostra resposta ha fet impressió en la comunitat i ha ajudat a fer avançar la conversa.
+            name: Bonica resposta
+        nice_share:
+            description: Ha compartit una publicació amb 25 visitants únics
+            name: Bonica compartició
+        nice_topic:
+            description: Ha rebut 10 'M'agrada' en un tema
+            long_description: |
+                Aquesta insígnia es concedeix quan el vostre tema obté 10 'M'agrada'. Heu començat una conversa interessant que la comunitat ha gaudit.
+            name: Bonic tema
+        out_of_love:
+            description: S'han fet servir %{max_likes_per_day} 'm'agrada' en un dia
+            long_description: |
+                Aquesta insígnia es concedeix quan gasteu tots els %{max_likes_per_day} dels vostres 'M'agrada' diaris. Dedicar un temps a mostrar estima per les publicacions que us han agradat encoratja els membres de la comunitat a crear discussions encara millors en el futur.
+            name: Sense amor
+        popular_link:
+            description: Heu publicat un enllaç extern amb 50 clics
+            long_description: |
+                Aquesta insígnia es concedeix quan l'enllaç que heu compartit obté 50 clics. Gràcies per publicar un enllaç útil que ha afegit context interessant a la conversa.
+            name: Enllaç popular
+        promoter:
+            description: S'ha convidat un usuari
+            long_description: |
+                Aquesta insígnia es concedeix quan convideu algú a unir-se a la comunitat mitjançant el botó d'invitació de la vostra pàgina d'usuari o a baix d'un tema. Convidar amics que estiguin interessats en debats específics és una gran manera d'introduir gent nova en la comunitat, així que gràcies!
+            name: Promotor
+        read_guidelines:
+            description: Ha llegit les <a href="%{base_uri}/guidelines">directrius de la comunitat</a>
+            long_description: |
+                Aquesta insígnia es concedeix per <a href="%{base_uri}/guidelines">llegir les directrius de la comunitat</a>. Seguir i compartir aquestes senzilles directrius permet construir una comunitat segura, divertida i sostenible per a tothom. Recordeu sempre que hi ha un altre ésser humà, molt semblant a vós, a l'altra banda d'aquesta pantalla. Sigueu agradable!
+            name: Ha llegit les directrius
+        reader:
+            description: Ha llegit totes les respostes en un tema amb més de 100 respostes
+            long_description: |
+                Aquesta insígnia es concedeix la primera vegada que llegiu un tema llarg amb més de 100 respostes. Llegir una conversa us ajuda a seguir la discussió, entendre diferents punts de vista, i porta a converses més interessants. Com més llegiu, millor es torna la conversa. Com ens agrada dir, llegir és fonamental! :slight_smile:
+            name: Lector
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Concedit permís</a> per a recategoritzar, reanomenar, enllaços seguits, wiki, més 'M'agrada'
+            name: Habitual
+        respected:
+            description: Ha rebut 2 'M'agrada' en 100 publicacions
+            long_description: |
+                Aquesta insígnia es concedeix quan reps almenys 2 'M'agrada' en 100 publicacions diferents. La comunitat comença a respectar les vostres nombroses aportacions a les converses!
+            name: Respectat
+        thank_you:
+            description: Té 20 publicacions amb 'm'agrada' i ha donat 10 'm'agrada'
+            long_description: "Aquesta insígnia es concedeix quan teniu 20 publicacions amb 'M'agrada' i heu fet 10 o més 'M'agrada' a canvi. Quan algú fa 'M'agrada' en les vostres publicacions, trobeu temps per a fer 'M'agrada' en les publicacions dels altres també. \n"
+            name: Gràcies
+        welcome:
+            description: Ha rebut un 'M'agrada'
+            long_description: |
+                Aquesta insígnia es concedeix quan rebeu el primer 'm'agrada' en una publicació. Enhorabona, heu publicat alguna cosa que els companys de comunitat troben interessant o útil!
+            name: Benvingut
+        wiki_editor:
+            description: Primera edició del wiki
+            long_description: |
+                Aquesta insígnia es concedeix la primera vegada que editeu una publicació wiki.
+            name: Editor wiki
     category:
         uncategorized_description: Temes que no necessiten una categoria o no encaixen a cap altra categoria existent.
     date:
@@ -29,6 +260,17 @@ ca:
         user_must_edit: <p>Aquesta publicació ha estat marcada amb bandera per la comunitat i temporalment és amagada.</p>
         you_must_edit: <p> La comunitat ha marcat la vostra publicació amb bandera. Consulteu <a href="%{path}">els vostres missatges</a> . </p>
     frequent_poster: Ha publicat amb freqüència
+    groups:
+        default_names:
+            admins: administradors
+            everyone: qualsevol
+            moderators: moderadors
+            staff: equip responsable
+            trust_level_0: trust_level_0
+            trust_level_1: trust_level_1
+            trust_level_2: trust_level_2
+            trust_level_3: trust_level_3
+            trust_level_4: trust_level_4
     guidelines_topic:
         guidelines_title: Directrius
     home_title: Pàgina principal

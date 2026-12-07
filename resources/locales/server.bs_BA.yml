@@ -7,6 +7,58 @@ bs_BA:
             title: Banner tema
         regular:
             title: Regular Topic
+    badges:
+        anniversary:
+            description: Aktivni član jednu godinu, postao najmanje jednom
+            name: Godišnjica
+        autobiographer:
+            name: Autobiografičar
+        basic_user:
+            name: Osnovni
+        editor:
+            description: Prvi post izmjenjen
+            name: Urednik
+        first_flag:
+            description: Opomenuo post
+            name: Prva Opomena
+        first_like:
+            description: Lajkovao post
+            name: Prvi Lajk
+        first_link:
+            name: Prvi Link
+        first_quote:
+            name: Prvo Citiranje
+        first_share:
+            description: Podijelio post
+            name: Prvi Share
+        good_share:
+            description: Shared a post with 300 unique visitors
+            name: Good Share
+        good_topic:
+            name: Odlična Tema
+        great_share:
+            description: Shared a post with 1000 unique visitors
+            name: Great Share
+        great_topic:
+            name: Super Tema
+        leader:
+            name: Vođa
+        member:
+            name: Član
+        nice_share:
+            description: Podijelio je post sa više od 25 posjetilaca
+            name: Dobar Share
+        nice_topic:
+            name: Dobra Tema
+        read_guidelines:
+            name: Pročitao Pravila
+        reader:
+            name: Čitač
+        regular:
+            name: Regularan
+        welcome:
+            description: Dobio Lajk
+            name: Dobrodošao
     date:
         month_names:
             - null
@@ -26,6 +78,17 @@ bs_BA:
     flagging:
         user_must_edit: <p>This post was flagged by the community and is temporarily hidden.</p>
     frequent_poster: Čest Autor
+    groups:
+        default_names:
+            admins: admins
+            everyone: everyone
+            moderators: moderators
+            staff: staff
+            trust_level_0: trust_level_0
+            trust_level_1: trust_level_1
+            trust_level_2: trust_level_2
+            trust_level_3: trust_level_3
+            trust_level_4: trust_level_4
     guidelines_topic:
         guidelines_title: Smjernice
     home_title: Naslovnica

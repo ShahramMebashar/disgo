@@ -7,6 +7,243 @@ da:
             title: Banneremne
         regular:
             title: Almindeligt emne
+    badges:
+        admired:
+            description: Modtog 5 likes på 300 indlæg
+            long_description: |
+                Dette emblem bliver tildelt, når du har modtaget mindst 5 'synes godt om' på 300 forskellige indlæg. Vildt! Fællesskabet beundrer din hyppige, gode bidrag til samtalerne.
+            name: Beundret
+        aficionado:
+            description: Besøgte 100 dage i træk
+            long_description: |
+                Dette emblem tildeles for at besøge webstedet 100 på hinanden følgende dage. Det er mere end tre måneder!
+        anniversary:
+            description: Aktivt medlem i et år, som har skrevet mindst et indlæg
+            long_description: |
+                Dette emblem tildeles, når du har været medlem i et år med mindst et indlæg i det år. Tak fordi du holder fast og bidrager til vores samfund. Vi kunne ikke gøre det uden dig.
+            name: Jubilæum
+        appreciated:
+            description: Modtog 1 'synes godt om' på 20 indlæg
+            long_description: |
+                Dette emblem bliver tildelt, når du har modtaget mindst ét 'synes godt om' på 20 forskellige indlæg. Fællesskabet sætter pris på dine bidrag til samtalerne.
+            name: Værdsat
+        autobiographer:
+            description: Udfyldte <a href="%{base_uri}/my/preferences/profile">profil</a> oplysninger
+            long_description: |
+                Dette emblem tildeles for at udfylde <a href="%{base_uri}/my/preferences/profile">din brugerprofil</a> og vælge et profilbillede. At lade samfundet vide lidt mere om, hvem du er, og hvad du er interesseret i, skaber et bedre og mere forbundet fællesskab. Kom med os!
+            name: Selvbiograf
+        badge_title_metadata: '%{display_name} emblem på %{site_title}'
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Tildelt</a> alle væsentlige fællesskabsfunktioner
+            long_description: |
+                Dette emblem tildeles, når du når tillidsniveau 1. Tak, fordi du bliver hængende og læser et par emner for at lære, hvad vores fællesskab handler om. Nye brugerrestriktioner er ophævet; du har fået alle væsentlige fællesskabsevner, såsom personlig besked, anmeldelse, wiki-redigering og muligheden for at sende flere billeder og links.
+            name: Basis
+        campaigner:
+            description: Inviterede 3 basis brugere
+            long_description: |
+                Dette emblem tildeles, når du har inviteret 3 personer, der efterfølgende tilbragte nok tid på webstedet til at blive grundlæggende brugere. Et levende samfund har brug for en regelmæssig infusion af nykommere, der regelmæssigt deltager og tilføjer nye stemmer til samtalerne.
+            name: Kampagnechef
+        champion:
+            description: Inviterede 5 medlemmer
+            long_description: |
+                Dette emblem tildeles, når du har inviteret 5 personer, der efterfølgende tilbragte nok tid på webstedet til at blive fulde medlemmer. Wow! Tak for at udvide mangfoldigheden i vores fællesskab med nye medlemmer!
+            name: Champion
+        crazy_in_love:
+            description: Brugte %{max_likes_per_day} synes godt om på en dag 20 gange
+            long_description: |
+                Dette emblem tildeles, når du bruger alle %{max_likes_per_day} af dine daglige 'Synes godt om' i 20 dage. Vildt! Du er en rollemodel til at opmuntre andre medlemmer!
+            name: Vildt forelsket
+        devotee:
+            description: Besøgte 365 dage i træk
+            long_description: |
+                Dette emblem tildeles for at besøge webstedet 365 på hinanden følgende dage. Wauw, det er mere end et helt år!
+            name: Dedikeret
+        editor:
+            description: Rettet første indlæg
+            long_description: |
+                Dette emblem tildeles første gang, du redigerer et af dine indlæg. Selvom du ikke vil være i stand til at redigere dine indlæg for evigt, opfordres du til at redigere dine indlæg — hvis du kan forbedre formateringen, rette små fejl eller tilføje noget du glemte, da du oprindeligt gemte. Rediger for at gøre dine indlæg endnu bedre!
+            name: Redaktør
+        empathetic:
+            description: Har 500 likede indlæg og givet 1000 likes
+            long_description: |
+                Dette emblem tildeles, når du har 500 indlæg, du 'Synes godt om', og giver 1000 eller flere 'Synes godt om' til gengæld. Vildt! Du er en model for generøsitet og gensidig påskønnelse :two_hearts:.
+            name: Empatisk
+        enthusiast:
+            description: Besøgte 10 dage i træk
+            long_description: |
+                Dette emblem gives for at besøge webstedet 10 på hinanden følgende dage. Tak for at holde fast i os i over en uge!
+            name: Entusiast
+        famous_link:
+            description: Delte et eksternt link med 1000 klik
+            long_description: |
+                Dette emblem gives, når et link, du har delt, får 1000 klik. Wow! Du indsendte et link, der forbedrede samtalen markant ved at tilføje vigtige detaljer, kontekst og information. Flot arbejde!
+            name: Berømt Link
+        first_emoji:
+            description: Brugte et humørikon i et indlæg
+            long_description: |
+                Dette emblem tildeles første gang du føjer et humørikon til dit indlæg :thumbsup:. Humørikoner giver dig mulighed for at formidle følelser i dine indlæg, fra lykke :smiley: til tristhed :anguished: til vrede :angry: og alt imellem :sunglasses:. Skriv bare et : (kolon) eller tryk på knappen Humørikoner-værktøjslinjen i editoren for at vælge blandt hundredvis af valg :ok_hand:
+            name: Første humørikon
+        first_flag:
+            description: Anmeldte et indlæg
+            long_description: |
+                Dette emblem tildeles første gang du anmelder et indlæg. Anmeldelser er, måden vi alle hjælper med at gøre og holde dette til et godt sted for alle. Hvis du bemærker nogle indlæg, der kræver opmærksomhed fra moderator af en eller anden grund, så tøv ikke med at anmelde. Hvis du ser et problem, skal du anmelde :flag_black: det!
+            name: Første Anmeldelse
+        first_like:
+            description: Synes om et indlæg
+            long_description: |
+                Dette emblem tildeles første gang du 'Synes godt om' et indlæg ved hjælp af :heart: knappen. Det at 'Synes godt om' indlæg er en fantastisk måde at fortælle andre medlemmer, at det, de skrev om, var interessant, nyttigt, sejt eller sjovt. Del kærligheden!
+            name: Første like
+        first_link:
+            description: Tilføjede et link til et andet emne
+            long_description: |
+                Dette emblem tildeles første gang du tilføjer et link til et andet emne. At linke emner hjælper medlæsere med at finde interessante relaterede samtaler ved at vise forbindelsen mellem emner i begge retninger. Link frit!
+            name: Første link
+        first_mention:
+            description: Nævnte en bruger i et indlæg
+            long_description: |
+                Dette emblem tildeles første gang du nævner andres @brugernavn i dit indlæg. Hver omtale genererer en meddelelse til den person, så de kender til dit indlæg. Bare start med at skrive @ (Snabel-A symbol) for at nævne enhver bruger eller, hvis det er tilladt, en gruppe - det er en bekvem måde at bringe noget til deres opmærksomhed.
+            name: Første Omtale
+        first_onebox:
+            description: Sendte et link, der blev "oneboxed"
+            long_description: |
+                Dette emblem tildeles første gang du udgiver et link på en linje i sig selv, som automatisk udvides til en onebox med et resumé, titel og (når tilgængeligt) billede.
+            name: Første "Onebox"
+        first_quote:
+            description: Citerede et indlæg
+            long_description: |
+                Dette emblem tildeles første gang du citerer et indlæg i dit svar. Citering af relevante dele af tidligere indlæg i dit svar hjælper med at holde sammen på diskussioner og fastholder emnet. Den nemmeste måde at citere er at fremhæve et afsnit i et indlæg og derefter trykke på en vilkårlig svarsknap. Citér generøst!
+            name: Første Citering
+        first_reply_by_email:
+            description: Besvaret et indlæg via e-mail
+            long_description: |
+                Dette emblem gives første gang du svarer til et indlæg via email :e-mail:.
+            name: Første svar via email
+        first_share:
+            description: Delte et indlæg
+            long_description: |
+                Dette emblem tildeles første gang du deler et link til et svar eller et emne ved hjælp af deleknappen. Deling af links er en fantastisk måde at dele interessante diskussioner med resten af verden og udvide dit fællesskab.
+            name: Første deling
+        gives_back:
+            description: Har 100 syntes godt om indlæg og synes selv godt om 100 indlæg
+            long_description: |
+                Dette emblem tildeles, når du har 100 indlæg, du 'Synes godt om', og giver 100 eller flere 'Synes godt om' til gengæld. Tak for at give det videre!
+            name: Giver tilbage
+        good_post:
+            description: Modtog 25 'synes godt om' på et svar
+            long_description: |
+                Dette emblem tildeles, når dit svar får 25 'Synes godt om'. Dit svar var usædvanligt og gjorde samtalen meget mere interessant.
+            name: Godt svar
+        good_share:
+            description: Delte et indlæg med 300 unikke besøgende
+            name: God deling
+        good_topic:
+            description: Modtog 25 'synes godt om' for et emne
+            long_description: |
+                Dette emblem tildeles, når dit emne får 25 'Synes godt om'. Du startede en levende samtale, som fællesskabet mødtes omkring.
+            name: Godt emne
+        great_post:
+            description: Modtog 50 'synes godt om' for et emne
+            long_description: |
+                Dette emblem tildeles, når dit svar får 50 'Synes godt om'. Wow! Dit svar var inspirerende, fascinerende, sjovt eller indsigtsfuldt, og fællesskabet elskede det!
+            name: Rigtigt godt svar
+        great_share:
+            description: Delt et indlæg med 1000 unikke besøgende
+            name: Fantastisk deling
+        great_topic:
+            description: Modtog 50 'synes godt om' for et emne
+            long_description: |
+                Dette emblem tildeles, når dit emne får 50 'Synes godt om'. Du startede en fascinerende samtale, og fællesskabet elskede den livlige diskussion, der resulterede!
+            name: Glimrende emne
+        higher_love:
+            description: Brugte %{max_likes_per_day} synes godt om på en dag 5 gange
+            long_description: |
+                Dette emblem tildeles, når du bruger alle %{max_likes_per_day} af dine daglige 'Synes godt om' i 5 dage. Tak, fordi du tog dig tid til aktivt at opmuntre de bedste samtaler hver dag!
+            name: Højere Kærlighed
+        hot_link:
+            description: Delte et eksternt link med 300 klik
+            long_description: |
+                Dette emblem tildeles, når et link, du har delt, får 300 klik. Tak for indlægget af et fascinerende link, der kørte samtalen frem og oplyste diskussionen!
+            name: Hot link
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Tildelt</a> global redigering, pin, luk, arkiv, split og flet, flere 'Synes godt om'
+            long_description: |
+                Dette emblem tildeles, når du når tillidsniveau 4. Du er en leder i dette fællesskab som valgt af personalet, og du er et positivt eksempel for resten af samfundet i dine handlinger og ord her. Du har evnen til at redigere alle indlæg, foretage almindelige emne-moderatorhandlinger såsom pin, luk, unlist, arkiv, split og flet.
+            name: Leder
+        mass_award:
+            errors:
+                badge_disabled: Aktiver venligst %{badge_name} emblemet først.
+                cant_grant_multiple_times: Kan ikke tildele %{badge_name} emblemet flere gange til en enkelt bruger.
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Tildelt</a> invitationer, gruppe meddelelser, flere 'Synes godt om'
+            long_description: |
+                Dette emblem gives, når du når tillidsniveau 2. Tak, fordi du har deltaget i en ugesperiode for virkelig at deltage i vores fællesskab. Du kan nu sende invitationer fra din brugerside eller individuelle emner, oprette personlige gruppemeddelelser og have flere 'Synes godt om' pr. dag.
+            name: Medlem
+        new_user_of_the_month:
+            description: Fremragende bidrag i sin første måned
+            long_description: |
+                Dette emblem tildeles for at lykønske to nye brugere hver måned for deres fremragende samlede bidrag, målt ved hvor ofte deres indlæg blev markeret med 'Synes godt om', og af hvem.
+            name: Månedens nye bruger
+        nice_post:
+            description: Modtog 10 'synes godt om' på et svar
+            long_description: |
+                Dette emblem tildeles, når dit svar får 10 'Synes godt om'. Dit svar gjorde et indtryk på fællesskabet og hjalp med at flytte samtalen fremad.
+            name: Fint svar
+        nice_share:
+            description: Delt et emne med 25 unikke besøgende
+            name: God deling
+        nice_topic:
+            description: Modtog 10 'synes godt om' på et emne
+            long_description: |
+                Dette emblem tildeles, når dit emne får 10 'Synes godt om'. Du startede en interessant samtale, som fællesskabet nød.
+            name: Fint emne
+        out_of_love:
+            description: Brugte %{max_likes_per_day} synes godt om på en dag
+            long_description: |
+                Dette emblem tildeles, når du bruger alle %{max_likes_per_day} af dine daglige 'Synes godt om'. At huske at tage et øjeblik og og trykke på 'Synes godt om' på de indlæg, du nyder og sætter pris på, opmuntrer andre medlemmer til at skabe endnu flere gode diskussioner i fremtiden.
+            name: Ud af kærlighed
+        popular_link:
+            description: Postede et eksternt link med 50 klik
+            long_description: |
+                Dette emblem bliver tildelt, når et link du har delt er blevet klikket på 50 gange. Tak fordi du delte et brugbart link, som tilføjede interessant indhold til samtalen.
+            name: Populært link
+        promoter:
+            description: Inviterede en bruger
+            long_description: |
+                Dette emblem tildeles, når du inviterer nogen til at deltage i fællesskabet via invitationsknappen på din brugerside eller nederst i et emne. At invitere venner, der måske er interesseret i specifikke diskussioner, er en fantastisk måde at introducere nye mennesker til vores fællesskab, så tak!
+            name: Promoter
+        read_guidelines:
+            description: Læste <a href="%{base_uri}/guidelines">retningslinjerne for fællesskabet</a>
+            long_description: |
+                Dette emblem tildes for at <a href="%{base_uri}/guidelines">læse fællesskabsretningslinjerne</a>. At følge og dele disse enkle retningslinjer hjælper med at opbygge et sikkert, sjovt og bæredygtigt samfund for alle. Husk altid, at der er et andet menneske, meget lig dig selv, på den anden side af skærmen. Vær sød!
+            name: Læste retningslinjerne
+        reader:
+            description: Har læst hvert eneste svar i et emne med mere end 100 svar
+            long_description: |
+                Dette emblem tildeles første gang du læser et langt emne med mere end 100 svar. At læse en samtale tæt hjælper dig med at følge diskussionen, forstå forskellige synspunkter og fører til mere interessante samtaler. Jo mere du læser, jo bedre bliver samtalen. Som vi kan lide at sige, Læsning er grundlæggende! :slight_smile:
+            name: Læser
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Tildelt</a> omklassificering, omdøbning, fulgte links, wiki, flere 'Synes godt om'
+            name: Regulær
+        respected:
+            description: Modtog 2 likes på 100 indlæg
+            long_description: |
+                Dette emblem bliver tildelt, når du har modtaget mindst 2 'synes godt om' på 100 forskellige indlæg. Fællesskabet har voksende respekt for dine mange bidrag til samtalerne.
+            name: Respekteret
+        thank_you:
+            description: Har 20 synes godt om indlæg og synes selv godt om 10 indlæg
+            long_description: |
+                Dette emblem tildeles, når du har 20 indlæg, du 'Synes godt om' og giver 10 eller flere 'Synes godt om' til gengæld. Når nogen kan lide dine indlæg, finder du også tid til at trykke på 'Synes godt om', om det andre skriver.
+            name: Tak
+        welcome:
+            description: Modtog et 'Synes godt om'
+            long_description: |
+                Dette emblem tildeles, når du modtager dit første 'Synes godt om' på et indlæg. Tillykke, du har sendt noget, som andre medlemmer har fundet interessant, sejt eller nyttigt!
+            name: Velkommen
+        wiki_editor:
+            description: Første wiki redigering
+            long_description: |
+                Dettee emblem tildeles første gang du redigerer et wiki-indlæg.
+            name: Wiki Redaktør
     category:
         uncategorized_description: Emner der ikke behøver kategori, eller ikke passer i eksisterende kategori.
     date:
@@ -29,6 +266,17 @@ da:
         user_must_edit: <p>Dette indlæg er blevet anmeldt af fællesskabet, og er midlertidigt skjult.</p>
         you_must_edit: <p>Dit indlæg blev anmeldt af fællesskabet. Venligst <a href="%{path}">se dine beskeder</a>.</p>
     frequent_poster: Hyppig forfatter
+    groups:
+        default_names:
+            admins: admins
+            everyone: Alle
+            moderators: moderatorer
+            staff: personale
+            trust_level_0: tillidsniveau_0
+            trust_level_1: tillidsniveau_1
+            trust_level_2: tillidsniveau_2
+            trust_level_3: tillidsniveau_3
+            trust_level_4: tillidsniveau_4
     guidelines_topic:
         guidelines_title: Retningslinjer
     home_title: Hjem

@@ -7,6 +7,257 @@ zh_TW:
             title: 橫幅主題
         regular:
             title: 常規主題
+    badges:
+        admired:
+            description: 有 300 個貼文都被贊了 5 次
+            long_description: |
+                您在 300 篇不同貼文中各獲得至少 5 個讚時會獲得此徽章。太棒了！社群非常欣賞您頻繁且高品質的對話貢獻。
+            name: 受人敬仰
+        aficionado:
+            description: 連續 100 天訪問
+            long_description: |
+                連續造訪 100 天時會獲得此徽章。這已超過三個月！
+            name: 百尺竿頭
+        anniversary:
+            description: 已成為活躍成員一年，并且至少發帖一次
+            long_description: |
+                成為成員滿一年，且該年內至少發佈一篇貼文時會獲得此徽章。感謝您長期參與並為社群貢獻；沒有您，我們無法做到這一切。
+            name: 周年紀念日
+        appreciated:
+            description: 有 20 個貼文都被贊了 1 次
+            long_description: |
+                您在 20 篇不同貼文中各獲得至少 1 個讚時會獲得此徽章。社群很喜歡您在這些對話中的貢獻！
+            name: 受到贊賞
+        autobiographer:
+            description: 填寫<a href="%{base_uri}/my/preferences/profile">個人資料</a>資訊
+            long_description: |
+                填寫<a href="%{base_uri}/my/preferences/profile">使用者個人資料</a>並選擇個人資料圖片時會獲得此徽章。讓社群多瞭解您的身分與興趣，有助於打造更完善、連結更緊密的社群。歡迎加入！
+            name: 自傳作者
+        badge_title_metadata: '%{site_title} 上的「%{display_name}」徽章'
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">授予</a>所有基礎社群功能
+            long_description: |
+                達到信任等級 1 時會獲得此徽章。感謝您留下來閱讀一些主題，瞭解我們的社群。新使用者限制已解除；您已獲得所有基本社群權限，例如傳送私人訊息、檢舉、編輯 Wiki，以及發佈多張圖片與多個連結。
+            name: 基本
+        campaigner:
+            description: 邀請了 3 個基本使用者
+            long_description: |
+                邀請 3 位使用者，且他們之後在網站上投入足夠時間成為基本使用者時，會獲得此徽章。充滿活力的社群需要持續迎接經常參與、為對話帶來新聲音的新成員。
+            name: 活動家
+        champion:
+            description: 邀請了 5 個成員
+            long_description: |
+                邀請 5 位使用者，且他們之後在網站上投入足夠時間成為正式成員時，會獲得此徽章。太棒了！感謝您透過新成員讓我們的社群更加多元！
+            name: 擁護者
+        crazy_in_love:
+            description: 有 20 天在一天內用完 %{max_likes_per_day} 個讚
+            long_description: |
+                當您有 20 天用完每天的 %{max_likes_per_day} 個讚時會授予此徽章。太棒了！您是鼓勵其他社群成員的最佳榜樣！
+            name: 狂熱
+        devotee:
+            description: 連續 365 天訪問
+            long_description: |
+                連續造訪 365 天時會獲得此徽章。太棒了，整整一年！
+            name: 全年不落
+        editor:
+            description: 首次編輯貼文
+            long_description: |
+                第一次編輯自己的貼文時會獲得此徽章。雖然您無法永久編輯貼文，但我們鼓勵您進行編輯——您可以改善格式、修正小錯誤，或補上原始發文時遺漏的內容。透過編輯，讓您的貼文更加完善！
+            name: 編輯者
+        empathetic:
+            description: 有 500 個被贊的貼文，并送出了 1000 個贊
+            long_description: |
+                當您有 500 篇獲讚的貼文，並回饋 1,000 個以上的讚時會獲得此徽章。太棒了！您是慷慨與彼此欣賞的典範 :two_hearts:。
+            name: 善解人意
+        enthusiast:
+            description: 連續 10 天訪問
+            long_description: |
+                連續造訪 10 天時會獲得此徽章。感謝您陪伴我們超過一週！
+            name: 愛好者
+        errors:
+            cant_delete_system_badge: 系統徽章無法刪除。
+        famous_link:
+            description: 分享的連結被點擊了 1000 次
+            long_description: |
+                您分享的連結獲得 1,000 次點擊時會獲得此徽章。太棒了！您發佈的連結加入了重要細節、脈絡和資訊，大幅提升了對話品質。做得好！
+            name: 著名連結
+        first_emoji:
+            description: 在貼文中使用表情符號
+            long_description: |
+                第一次在貼文中加入表情符號時會獲得此徽章 :thumbsup:。表情符號能讓您在貼文中表達各種情緒，從開心 :smiley:、難過 :anguished:、生氣 :angry: 到介於其間的任何心情 :sunglasses:。只要輸入 :（冒號），或按下編輯器工具列上的表情符號按鈕，就能從數百種選項中挑選 :ok_hand:
+            name: 第一個表情符號
+        first_flag:
+            description: 檢舉了一個貼文
+            long_description: |
+                第一次檢舉貼文時會獲得此徽章。檢舉能讓大家共同維護這個友善的空間。若您發現任何貼文因任何原因需要版主處理，請不要猶豫，立即檢舉。看到問題就用 :flag_black: 檢舉！
+            name: 首次檢舉
+        first_like:
+            description: 贊了一個貼文
+            long_description: |
+                第一次使用 :heart: 按鈕為貼文按讚時會獲得此徽章。按讚是讓其他社群成員知道其貼文有趣、實用、精彩或好玩的好方法。分享您的喜愛吧！
+            name: 第一個贊
+        first_link:
+            description: 添加了指向另一個主題的連結
+            long_description: |
+                第一次加入其他主題的連結時會獲得此徽章。連結主題可顯示主題之間的雙向關聯，協助讀者找到有趣的相關對話。盡情建立連結吧！
+            name: 首次連結
+        first_mention:
+            description: 在貼文中提及使用者
+            long_description: |
+                第一次在貼文中提及某人的 @username 時會獲得此徽章。每次提及都會向該使用者發出通知，讓對方知道您的貼文。只要開始輸入 @（小老鼠符號），即可提及任何使用者；若設定允許，也能提及群組。這是吸引對方注意某件事的便利方式。
+            name: 首次提及
+        first_onebox:
+            description: 發布了一個 Onebox 連結
+            long_description: |
+                第一次在獨立一行中發佈連結時會獲得此徽章；該連結會自動展開為包含摘要、標題，以及可用時顯示圖片的 Onebox 預覽。
+            name: 首個 Onebox
+        first_quote:
+            description: 引用了一個貼文
+            long_description: |
+                第一次在回覆中引用貼文時會獲得此徽章。在回覆中引用先前貼文的相關部分，有助於保持討論連貫且不偏離主題。最簡單的引用方式是反白貼文的一個段落，然後按下任一回覆按鈕。歡迎多加引用！
+            name: 首次引用
+        first_reply_by_email:
+            description: 通過電子郵件回復貼文
+            long_description: |
+                第一次透過電子郵件回覆貼文時會獲得此徽章 :e-mail:。
+            name: 第一次通過電子郵件回復
+        first_share:
+            description: 分享了一個貼文
+            long_description: |
+                第一次使用分享按鈕分享回覆或主題的連結時會獲得此徽章。分享連結是向全世界展示精彩討論並壯大社群的絕佳方式。
+            name: 首次分享
+        gives_back:
+            description: 有 100 個被贊的貼文，并送出了 100 個贊
+            long_description: |
+                當您有 100 篇獲讚的貼文，並回饋 100 個以上的讚時會獲得此徽章。感謝您將這份鼓勵傳遞下去！
+            name: 回饋
+        good_post:
+            description: 回復獲得 25 個贊
+            long_description: |
+                您的回覆獲得 25 個讚時會獲得此徽章。您的回覆非常出色，讓對話變得更加有趣。
+            name: 很棒的回復
+        good_share:
+            description: 與 300 個唯一身份訪客分享貼文
+            long_description: |
+                分享的連結獲 300 位不重複外部訪客按一下時會授予此徽章。做得好！您向許多新朋友展示了精彩討論，並協助此社群成長。
+            name: 很棒的分享
+        good_topic:
+            description: 主題獲得 25 個贊
+            long_description: |
+                您的主題獲得 25 個讚時會獲得此徽章。您發起了一場充滿活力、獲得社群熱烈響應的對話。
+            name: 很好的主題
+        great_post:
+            description: 回復獲得 50 個贊
+            long_description: |
+                您的回覆獲得 50 個讚時會獲得此徽章。太棒了！您的回覆啟發人心、引人入勝、幽默風趣或見解獨到，深受社群喜愛！
+            name: 精彩的回復
+        great_share:
+            description: 與 1000 個唯一身份訪客分享貼文
+            long_description: |
+                分享的連結獲 1,000 位不重複外部訪客按一下時會授予此徽章。太棒了！您向龐大的新受眾推廣了有趣討論，並大力協助我們的社群成長！
+            name: 精彩的分享
+        great_topic:
+            description: 主題獲得 50 個贊
+            long_description: |
+                您的主題獲得 50 個讚時會獲得此徽章。您發起了一場引人入勝的對話，而社群也非常喜愛由此展開的熱烈討論！
+            name: 精彩的主題
+        higher_love:
+            description: 有 5 天在一天內用完 %{max_likes_per_day} 個讚
+            long_description: |
+                當您有 5 天用完每天的 %{max_likes_per_day} 個讚時會授予此徽章。感謝您每天花時間積極鼓勵最優質的對話！
+            name: 更多的愛
+        hot_link:
+            description: 分享的連結被點擊了 300 次
+            long_description: |
+                您分享的連結獲得 300 次點擊時會獲得此徽章。感謝您發佈引人入勝的連結，推動對話並讓討論更加清晰！
+            name: 火熱連結
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">授予</a>全局編輯、置頂、關閉、歸檔、拆分與合并、更多贊
+            long_description: |
+                達到信任等級 4 時會獲得此徽章。您是由工作人員選出的社群領袖，並以言行為其他社群成員樹立正面榜樣。您可以編輯所有貼文，並執行常見的主題版主管理操作，例如置頂、關閉、取消列出、封存、拆分及合併。
+            name: 領袖
+        mass_award:
+            errors:
+                badge_disabled: 請先啟用 %{badge_name} 徽章。
+                cant_grant_multiple_times: 無法多次將 %{badge_name} 徽章授予同一位使用者。
+                invalid_csv: 第 %{line_number} 行發生錯誤。請確認 CSV 每行只有一個電子郵件地址。
+                too_many_csv_entries:
+                    other: CSV 檔案中的項目太多。請提供項目不超過 %{count} 筆的 CSV 檔案。
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">被授予</a>邀請、群組消息、更多贊
+            long_description: |
+                達到信任等級 2 時會獲得此徽章。感謝您持續參與數週，真正成為社群的一員。您現在可以從使用者頁面或個別主題傳送邀請、建立群組私人訊息，並且每天可按更多讚。
+            name: 成員
+        new_user_of_the_month:
+            description: 在注冊的第一個月做出杰出貢獻
+            long_description: |
+                此徽章每月頒發給兩位新使用者，以表揚其整體傑出貢獻；評選依據包括貼文獲讚的頻率，以及按讚者的身分。
+            name: 當月最佳新使用者
+        nice_post:
+            description: 回復獲得 10 個贊
+            long_description: |
+                您的回覆獲得 10 個讚時會獲得此徽章。您的回覆令社群印象深刻，也推動了對話。
+            name: 不錯的回復
+        nice_share:
+            description: 與 25 個唯一身份訪客分享貼文
+            long_description: |
+                分享的連結獲 25 位不重複外部訪客按一下時會授予此徽章。感謝您宣傳我們的討論與社群。
+            name: 不錯的分享
+        nice_topic:
+            description: 主題獲得 10 個贊
+            long_description: |
+                您的主題獲得 10 個讚時會獲得此徽章。您發起了一場社群喜愛的有趣對話。
+            name: 不錯的主題
+        out_of_love:
+            description: 一天內用完 %{max_likes_per_day} 個讚
+            long_description: |
+                當您用完每天的 %{max_likes_per_day} 個讚時會授予此徽章。花點時間為喜愛與欣賞的貼文按讚，能鼓勵社群成員日後創造更多精彩討論。
+            name: 出于愛
+        popular_link:
+            description: 分享的連結被點擊了 50 次
+            long_description: |
+                您分享的連結獲得 50 次點擊時會獲得此徽章。感謝您發佈實用連結，為對話增添有趣的脈絡！
+            name: 熱門連結
+        promoter:
+            description: 邀請了一個使用者
+            long_description: |
+                透過使用者頁面上的邀請按鈕，或主題底部的按鈕邀請他人加入社群時，會獲得此徽章。邀請可能對特定討論感興趣的朋友，是將新成員介紹給社群的絕佳方式，謝謝您！
+            name: 推廣者
+        read_guidelines:
+            description: 閱讀<a href="%{base_uri}/guidelines">社群準則</a>
+            long_description: |
+                <a href="%{base_uri}/guidelines">閱讀社群指南</a>後會獲得此徽章。遵循並分享這些簡單指南，有助於為所有人打造安全、有趣且永續的社群。請永遠記得，螢幕另一端也是一位與您非常相似的人。友善待人！
+            name: 閱讀準則
+        reader:
+            description: 閱讀超過 100 個回復的主題中的每個回復
+            long_description: |
+                第一次讀完超過 100 則回覆的長篇主題時會獲得此徽章。仔細閱讀對話有助於跟上討論、理解不同觀點，並促成更有趣的交流。讀得越多，對話就越精彩。正如我們常說的：閱讀是根本！:slight_smile:
+            name: 讀者
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">授予</a>重新分類、重命名、關注連結、Wiki、更多贊
+            long_description: |
+                達到信任等級 3 時會授予此徽章。感謝您數月來持續參與社群。您現在是最活躍的讀者之一，也是讓社群更加美好的可靠貢獻者。您現在可以重新分類及重新命名主題、使用更強大的垃圾內容檢舉功能，而且每天也能獲得更多可用的讚。
+            name: 常客
+        respected:
+            description: 有 100 個貼文都被贊了 2 次
+            long_description: |
+                您在 100 篇不同貼文中各獲得至少 2 個讚時會獲得此徽章。社群越來越肯定您為這些對話做出的眾多貢獻。
+            name: 受人尊敬
+        thank_you:
+            description: 有 20 個被贊的貼文，并送出了 10 個贊
+            long_description: |
+                當您有 20 篇獲讚的貼文，並回饋 10 個以上的讚時會獲得此徽章。別人為您的貼文按讚時，您也會抽空欣賞其他人的貼文。
+            name: 謝謝
+        welcome:
+            description: 收到一個贊
+            long_description: |
+                貼文第一次獲得讚時會獲得此徽章。恭喜，您發佈的內容讓其他社群成員覺得有趣、精彩或實用！
+            name: 歡迎
+        wiki_editor:
+            description: 首次編輯 Wiki
+            long_description: |
+                第一次編輯 Wiki 貼文時會獲得此徽章。
+            name: Wiki 編輯
     category:
         uncategorized_description: 不需要分類或不適合任何其他現有分類的主題。
     category_types:
@@ -37,6 +288,31 @@ zh_TW:
         user_must_edit: <p>此貼文已被社群檢舉，現已被臨時隱藏。</p>
         you_must_edit: <p>您的貼文已被社群檢舉。請<a href="%{path}">查看您的消息</a>。</p>
     frequent_poster: 頻繁發帖人
+    groups:
+        default_descriptions:
+            admins: 負責設定及維護此網站，並可存取所有成員與活動資料
+            anonymous_users: 代表未驗證訪客的自動虛擬群組
+            everyone: 包含所有成員的自動群組
+            logged_in_users: 包含每位已登入使用者的自動虛擬群組
+            moderators: 負責處理檢舉、管理討論，以及協助成員處理帳號問題
+            staff: 包含管理員與版主的自動群組
+            trust_level_0: 能力受限、正在學習社群規範與功能的新成員
+            trust_level_1: 已展現初步參與度、透過閱讀獲得較高信任並可使用更多功能的成員。此群組的所有成員也都是 trust_level_0 群組的成員。
+            trust_level_2: 長期持續貢獻並取得完整社群公民權限的活躍成員。此群組的所有成員也都是 trust_level_1 與 trust_level_0 群組的成員。
+            trust_level_3: 高度投入的長期貢獻者，是社群的骨幹，並已取得有限的管理權限。此群組的所有成員也都是 trust_level_2、trust_level_1 與 trust_level_0 群組的成員。
+            trust_level_4: 因傑出貢獻而獲肯定、由人工提升並受託額外管理權限的成員。此群組的所有成員也都是 trust_level_3、trust_level_2、trust_level_1 與 trust_level_0 群組的成員。
+        default_names:
+            admins: 管理員
+            anonymous_users: 匿名使用者
+            everyone: 所有人
+            logged_in_users: 已登入的使用者
+            moderators: 版主
+            staff: 管理人員
+            trust_level_0: trust_level_0
+            trust_level_1: trust_level_1
+            trust_level_2: trust_level_2
+            trust_level_3: trust_level_3
+            trust_level_4: trust_level_4
     guidelines_topic:
         guidelines_title: 準則
     home_title: 首頁

@@ -2,6 +2,13 @@ lv:
     archetypes:
         banner:
             title: Banera tēma
+    badges:
+        member:
+            name: Biedrs
+        regular:
+            name: Regulārs
+        welcome:
+            name: Sveicināti
     date:
         month_names:
             - null
@@ -18,6 +25,17 @@ lv:
             - Novembris
             - Decembris
     excerpt_image: bilde
+    groups:
+        default_names:
+            admins: administratori
+            everyone: ikviens
+            moderators: moderatori
+            staff: personāls
+            trust_level_0: trust_level_0
+            trust_level_1: trust_level_1
+            trust_level_2: trust_level_2
+            trust_level_3: trust_level_3
+            trust_level_4: trust_level_4
     guidelines_topic:
         guidelines_title: Vadlīnijas
     home_title: Mājas

@@ -7,6 +7,163 @@ sw:
             title: Mada ya Bango
         regular:
             title: Mada ya Kawaida
+    badges:
+        admired:
+            description: Umepata upendo 5 kwenye machapisho 300
+            long_description: |
+                Hii beji inatolewa ukipata upendo 5 au zaidi kwenye machapisho 300 tofauti. Jukwaa linasifu na kuheshimu mchango wako mkubwa kwenye majadiliano hapa!
+            name: Imesifiwa
+        aficionado:
+            name: Aficionado
+        anniversary:
+            description: Mwanachama kwa mwaka mmoja, amechapisha mara moja
+            name: Siku ya kumbukumbu
+        appreciated:
+            description: Umepata upendo mmoja 1 kwenye machapisho 20
+            long_description: |
+                Hii beji inatolewa ukipata upendo mmoja au zaidi kwenye machapisho 20 tofauti. Jukwaa linafurahia mchango wako kwenye majadiliano hapa!
+            name: Imepewa Shukuru
+        autobiographer:
+            description: Amejaza <a href="%{base_uri}/my/preferences/profile">maandishi mafupi</a>ya mtu
+            name: Muandishi wa maisha ya mtu
+        badge_title_metadata: 'beji %{display_name} kwenye %{site_title} '
+        basic_user:
+            name: Kawaida
+        campaigner:
+            description: Watumiaji 3 wa kawaida wamekaribishwa
+            name: Mwanaharakati
+        champion:
+            description: Wanachama 5 wamekaribishwa
+            name: Mshindi
+        crazy_in_love:
+            name: Imejaa Upendo
+        devotee:
+            name: Mshiriki
+        editor:
+            description: Uhariri wa chapisho la kwanza
+            name: Mhariri
+        empathetic:
+            description: ana upendo 500 kwenye machapisho na ametoa upendo 1000
+            name: Huruma na Uelewa
+        enthusiast:
+            name: Mwenye Motisha
+        famous_link:
+            description: Amechapisha kiungo cha nje kilichobonyezwa mara 1000
+            name: Kiungo Kinachojulikana Sana
+        first_emoji:
+            description: Umetumia Emoji kwenye Chapisho
+            long_description: |
+                Beji hii inatolewa mara ya kwanza ukiongeza Emoji kwenye chapisho lako :thumbsup:. Emoji inasaidia kuonyesha hisia kwenye machapisho yako, kuanzia furaha :smiley: mpaka huzuni :anguished: mpaka hasira :angry: na kila kitu katikati :sunglasses:. Andika tu : (nukta mbili) au bonyeza kitufe cha mwambaa zana za Emoji iliyopo kwenye sehemu ya kuhariri kuchagua kati ya machaguo mia moja na zaidi :ok_hand:
+            name: Emoji ya Kwanza
+        first_flag:
+            description: Chapisho limeripotiwa
+            name: Bendera ya Kwanza
+        first_like:
+            description: Amependa chapisho
+            long_description: |
+                Beji hii inatolewa ukipenda chapisho kwa kutumia kitufe cha :heart:. Kuonyesha upendo wa machapisho ni njia moja ya kuonyesha wanachama wenzako kuwa machapisho yao ni mazuri, muhimu, yanavutia, au yamekufurahisha. Endelea kutoa upendo!
+            name: Upendo wa Kwanza
+        first_link:
+            description: kiungo kimeongezwa kwenye mada nyingine
+            long_description: |
+                Beji hii inatolewa mara ya kwanza ukiongeza kiungo kwenye mada nyingine. Kitendo hicho kinasaidia wasomaji wengine waone mazungumzo ya kuvutia, kwa kuwaonyesha muunganisho kati ya mada kwenye njia zote. Endelea kuunga!
+            name: Kiungo cha Kwanza
+        first_mention:
+            description: Amemtaja mtumiaji ndani ya chapisho
+            name: Kutajwa kwa Mara ya Kwanza
+        first_onebox:
+            description: Chapisha kiungo kilichokuwa onebox
+            name: Onebox ya Kwanza
+        first_quote:
+            description: Chapisho lina nukulu
+            name: Nukulu ya Kwanza
+        first_reply_by_email:
+            description: Amejibu chapisho kupitia barua pepe
+            long_description: |
+                Beji hii inatolewa mara ya kwanza ukijibu chapisho kupitia barua pepe :barua pepe:
+            name: Jibu la Kwanza Kupitia Barua Pepe
+        first_share:
+            description: Chapisho lililogawizwa
+            long_description: |
+                Beji hii inatolewa mara ya kwanza ukisambaza kiungo chenye jibu au mada kwa kutumia kitufe cha kusambaza. Usambazaji wa viungo ni njia nzuri ya kuonyesha dunia majadiliano yanayovutia na kusaidia kwenye ukuzaji wa jumuiya.
+            name: Gawizo la Kwanza
+        gives_back:
+            description: ana upendo 100 kwenye machapisho na ametoa upendo 100
+            long_description: |
+                Beji hii inatolewa ukipata upendo 100 kwenye chapisho na ukitoa upendo 100 au zaidi. Asante kwa ushirikiano wako!
+            name: Toa Tena
+        good_post:
+            description: Umepokea upendo 25 kwenye jibu
+            name: Jibu Zuri
+        good_share:
+            description: Gawizo la chapisho kwa watu 300 wa kipekee
+            name: Gawizo Zuri
+        good_topic:
+            description: Umepokea upendo 25 kwenye mada
+            name: Mada Nzuri
+        great_post:
+            description: Umepokea upendo 50 kwenye jibu
+            name: Jibu Zuri
+        great_share:
+            description: Gawizo la chapisho kwa watu 1000 wa kipekee
+            name: Gawiza Zuri
+        great_topic:
+            description: Umepokea upendo 50 kwenye mada
+            name: Mada Nzuri
+        higher_love:
+            name: Upendo wa Hali ya Juu
+        hot_link:
+            description: Amechapisha kiungo cha nje chenye upendo 300
+            name: Kiungo Maarufu Sana
+        leader:
+            name: Kiongozi
+        member:
+            name: Mwanachama
+        new_user_of_the_month:
+            description: Mchango Bora Sana ndani ya mwezi wao wa kwanza
+            long_description: |
+                Beji hii inatolewa kwa watumiaji wawili wapya kila mwezi kuwapongeza kwa mchango wao, inapimwa kulingana na machapisho mangapi yalipendwa, na nani.
+            name: Mtumiaji Mpya wa Mwezi
+        nice_post:
+            description: Umepokea upendo 10 kwenye jibu
+            name: Jibu Zuri
+        nice_share:
+            description: Gawizo la chapisho kwa watumiaji 25 wa kipekee
+            name: Gawiza Zuri
+        nice_topic:
+            description: Umepokea upendo 10 kwenye mada
+            name: Mada Nzuri
+        out_of_love:
+            name: Haina Upendo
+        popular_link:
+            description: Amechapisha kiungo cha nje chenye upendo 50
+            name: Kiungo Maarufu
+        promoter:
+            description: Mtumiaji amekaribishwa
+            long_description: |
+                Beji hii inatolewa ukimkaribisha mtu ajiunge na jumuiya kupitia kitufe cha mualiko kwenye ukurasa wakoo, au chini ya mada. Ukaribishaji wa marafiki ambao wanaweza kuvutiwa na majadiliano ni njia nzuri ya kuwajulisha watu wapya kuhusu jumuiya yetu, kwa hiyo asante!
+            name: Mpambe
+        read_guidelines:
+            description: Soma <a href="%{base_uri}/guidelines">muongozo wa jumuiya</a>
+            name: Soma Muongozo
+        reader:
+            description: Soma kila jibu kwenye mada lenye majibu zaidi ya 100
+            name: Msomaji
+        regular:
+            name: Kawaida
+        respected:
+            description: Umepata upendo 2 kwenye machapisho 100
+            long_description: |
+                Hii beji inatolewa ukipata upendo 2 au zaidi kwenye machapisho 100 tofauti. Jukwaa linaanza kuheshimu mchango wako kwenye majadiliano hapa!
+            name: Imepewa Heshima
+        thank_you:
+            description: ana upendo 20 kwenye machapisho na ametoa upendo 10
+            long_description: |
+                Beji hii inatolewa ukipata upendo 20 kwenye chapisho na ukitoa upendo 10 au zaidi. Mtu akipenda machapisho yako, ni vizuri na wewe ukipenda machapisho yao pia.
+            name: Asante
+        welcome:
+            description: Pokea upendo
+            name: Karibu
     category:
         uncategorized_description: Mada ambazo hazina kategoria, au haziwezi kuwekwa kwenye kategoria zingine.
     date:
@@ -29,6 +186,17 @@ sw:
         user_must_edit: '<p>Chapisho lako limeripotiwa na jumuiya na limefichwa kwa sasa.</p> '
         you_must_edit: <p>Chapisho lako limeripotiwa na jumuiya. Tafadhali <a href="%{path}">ona ujumbe wako</a>.</p>
     frequent_poster: Mwandishi wa mara kwa mara
+    groups:
+        default_names:
+            admins: viongozi
+            everyone: kila mtu
+            moderators: wasimamizi
+            staff: wasaidizi
+            trust_level_0: kiwango_cha_uaminifu_0
+            trust_level_1: kiwango_cha_uaminifu_1
+            trust_level_2: kiwango_cha_uaminifu_2
+            trust_level_3: kiwango_cha_uaminifu_3
+            trust_level_4: kiwango_cha_uaminifu_4
     guidelines_topic:
         guidelines_title: Miongozo
     home_title: Nyumbani

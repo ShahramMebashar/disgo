@@ -7,6 +7,257 @@ zh_CN:
             title: 横幅话题
         regular:
             title: 常规话题
+    badges:
+        admired:
+            description: 有 300 个帖子都被赞了 5 次
+            long_description: |
+                当您在 300 个不同的帖子上至少获得 5 个赞时，将授予此徽章。哇！社区钦佩您对这里的对话频繁、高质量的贡献。
+            name: 受人敬仰
+        aficionado:
+            description: 连续 100 天访问
+            long_description: |
+                连续 100 天访问论坛会被授予此徽章。这可是超过三个月的时间！
+            name: 百尺竿头
+        anniversary:
+            description: 已成为活跃成员一年，并且至少发帖一次
+            long_description: |
+                当您成为成员一年并在此期间至少发布一个帖子时，将授予此徽章。感谢您坚持并为我们的社区做出贡献。没有您，我们做不到。
+            name: 周年纪念日
+        appreciated:
+            description: 有 20 个帖子都被赞了 1 次
+            long_description: |
+                当您在 20 个不同的帖子上至少获得一个赞时，将授予此徽章。社区正在享受您对这里的对话的贡献！
+            name: 受到赞赏
+        autobiographer:
+            description: 填写<a href="%{base_uri}/my/preferences/profile">个人资料</a>信息
+            long_description: |
+                当您填写<a href="%{base_uri}/my/preferences/profile">用户个人资料</a>并设置了个人资料照片时，将授予此徽章。让社区更多地了解您是谁以及您对什么感兴趣，这有助于建立一个更好、联系更紧密的社区。加入我们！
+            name: 自传作者
+        badge_title_metadata: '%{site_title}上的%{display_name}徽章'
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">授予</a>所有基础社区功能
+            long_description: |
+                当您达到信任级别 1 时，将授予此徽章。感谢您坚持阅读一些话题以了解我们社区的内容。新用户限制已被取消；您已被授予所有基础社区功能，例如个人消息、举报、Wiki 编辑以及发布多个图片和链接的权限。
+            name: 基本用户
+        campaigner:
+            description: 邀请了 3 个基本用户
+            long_description: |
+                当您邀请 3 位随后在网站上花费足够时间成为基本用户的人时，将授予此徽章。一个充满活力的社区需要定期注入新人，他们定期参与并在对话中添加新的声音。
+            name: 活动家
+        champion:
+            description: 邀请了 5 个成员
+            long_description: |
+                当您邀请 5 位随后在网站上花费足够时间成为正式会员的人时，将授予此徽章。哇！感谢您通过新成员扩大我们社区的多元化！
+            name: 拥护者
+        crazy_in_love:
+            description: 一天内顶额送出 %{max_likes_per_day} 个赞，并达到 20 次
+            long_description: |
+                当您在一天内顶额送出 %{max_likes_per_day} 个赞并达到 20 次时，将授予此徽章。哇！您是鼓励社区成员的榜样！
+            name: 狂热
+        devotee:
+            description: 连续 365 天访问
+            long_description: |
+                连续 365 天访问论坛会被授予此徽章。哇哦，一整年！
+            name: 全年不落
+        editor:
+            description: 首次编辑帖子
+            long_description: |
+                当您第一次编辑您的帖子时，将授予此徽章。虽然您无法永远编辑您的帖子，但我们鼓励您进行编辑 - 您可以改进格式，修正小错误或添加您最初发布时遗漏的任何内容。编辑以使您的帖子更出色！
+            name: 编辑者
+        empathetic:
+            description: 有 500 个被赞的帖子，并送出了 1000 个赞
+            long_description: |
+                当您拥有 500 个被赞的帖子并送出 1000 个或更多赞作为回报时，将授予此徽章。哇！您是一个慷慨且会换位思考的模范。:two_hearts:
+            name: 善解人意
+        enthusiast:
+            description: 连续 10 天访问
+            long_description: |
+                连续 10 天访问论坛会被授予此徽章。感谢与我们共度超过一周的时光！
+            name: 爱好者
+        errors:
+            cant_delete_system_badge: 系统徽章无法删除。
+        famous_link:
+            description: 分享的链接被点击了 1000 次
+            long_description: |
+                当您分享的链接获得 1000 次点击时，将授予此徽章。哇！您发布了一个链接，它通过添加基本细节、上下文和信息显著改善了对话。做得好！
+            name: 著名链接
+        first_emoji:
+            description: 在帖子中使用表情符号
+            long_description: |
+                当您首次在帖子中添加表情符号 :thumbsup: 时，将授予此徽章。表情符号让您可以在帖子中传达情感，从快乐 :smiley: 到悲伤 :anguished:，再到愤怒 :angry:，以及 :sunglasses: 之间的一切。只需输入 :（冒号）或按编辑器中的表情符号工具栏按钮即可从数百个选项中进行选择 :ok_hand:
+            name: 第一个表情符号
+        first_flag:
+            description: 举报了一个帖子
+            long_description: |
+                当您首次举报帖子时，将授予此徽章。举报是我们所有人帮助保持这里成为适合每个人的好地方的方式。如果您发现任何帖子因任何原因需要版主注意，请尽管举报。如果您看到一个问题，:flag_black: 举报它！
+            name: 首次举报
+        first_like:
+            description: 赞了一个帖子
+            long_description: |
+                当您首次使用 :heart: 按钮赞一个帖子时，将授予此徽章。点赞帖子是让社区成员知道他们所发布的内容有趣、实用、炫酷的绝佳方法。分享爱！
+            name: 第一个赞
+        first_link:
+            description: 添加了指向另一个话题的链接
+            long_description: |
+                当您第一次添加指向其他话题的链接时，将授予此徽章。通过在两个方向上显示话题之间的联系，链接话题可以帮助其他读者找到有趣的相关对话。多链接一些话题吧！
+            name: 首次链接
+        first_mention:
+            description: 在帖子中提及用户
+            long_description: |
+                当您第一次在帖子中提及 (@) 某人的用户名时，将授予此徽章。每次提及都会向此人发送通知，以便他们了解您的帖子。只需输入 @ 即可提及任何用户或群组（如果允许）- 这是一种引起他们注意的便捷方式。
+            name: 首次提及
+        first_onebox:
+            description: 发布了一个 Onebox 链接
+            long_description: |
+                当您第一次在一行上单独发布链接时，将授予此徽章。该链接会自动扩展为带有总结、标题和图片（如果可用）的 Onebox。
+            name: 首个 Onebox
+        first_quote:
+            description: 引用了一个帖子
+            long_description: |
+                当您首次在回复中引用帖子时，将授予此徽章。在您的回复中引用之前帖子的相关部分有助于将讨论联系在一起并围绕话题进行。最简单的引用方法是高亮显示帖子的某个部分，然后按任意回复按钮。慷慨地引用吧！
+            name: 首次引用
+        first_reply_by_email:
+            description: 通过电子邮件回复帖子
+            long_description: |
+                当您第一次通过电子邮件 :e-mail: 回复帖子时，将授予此徽章。
+            name: 第一次通过电子邮件回复
+        first_share:
+            description: 分享了一个帖子
+            long_description: |
+                当您第一次使用分享按钮分享回复或话题的链接时，将授予此徽章。分享链接是向世界其他地方展示有趣讨论和发展您的社区的绝佳方法。
+            name: 首次分享
+        gives_back:
+            description: 有 100 个被赞的帖子，并送出了 100 个赞
+            long_description: |
+                当您拥有 100 个被赞的帖子并送出 100 个或更多赞作为回报时，将授予此徽章。感谢您分享感激！
+            name: 回馈
+        good_post:
+            description: 回复获得 25 个赞
+            long_description: |
+                当您的回复获得 25 个赞时，将授予此徽章。您的回复很特别，让对话变得更有趣。
+            name: 很棒的回复
+        good_share:
+            description: 与 300 个唯一身份访客分享帖子
+            long_description: |
+                当您分享的链接被 300 个唯一身份外部访客点击时，将授予此徽章。干得漂亮！您向一群新人展示了一场精彩的讨论，并帮助这个社区成长。
+            name: 很棒的分享
+        good_topic:
+            description: 话题获得 25 个赞
+            long_description: |
+                当您的话题获得 25 个赞时，将授予此徽章。您发起了一场充满活力的对话，将社区团结起来。
+            name: 很好的话题
+        great_post:
+            description: 回复获得 50 个赞
+            long_description: |
+                当您的回复获得 50 个赞时，将授予此徽章。哇！您的回复鼓舞人心、引人入胜、风趣幽默或富有洞察力，社区都很喜欢！
+            name: 精彩的回复
+        great_share:
+            description: 与 1000 个唯一身份访客分享帖子
+            long_description: |
+                当您分享的链接被 1000 个唯一身份外部访客点击时，将授予此徽章。哇！您将一个有趣的讨论介绍给大量新受众，并帮助社区前进了一大步！
+            name: 精彩的分享
+        great_topic:
+            description: 话题获得 50 个赞
+            long_description: |
+                当您的话题获得 50 个赞时，将授予此徽章。您开启了一场引人入胜的对话，社区喜欢由此产生的热烈讨论！
+            name: 精彩的话题
+        higher_love:
+            description: 一天内顶额送出 %{max_likes_per_day} 个赞，并达到 5 次
+            long_description: |
+                当您在一天内顶额送出 %{max_likes_per_day} 个赞并达到 5 次时，将授予此徽章。感谢您抽出时间每天积极鼓励进行最佳对话！
+            name: 更多的爱
+        hot_link:
+            description: 分享的链接被点击了 300 次
+            long_description: |
+                当您分享的链接获得 300 次点击时，将授予此徽章。感谢您发布一个引人入胜的链接，推动对话向前发展并点亮了讨论！
+            name: 火热链接
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">授予</a>全局编辑、置顶、关闭、归档、拆分与合并、更多赞
+            long_description: |
+                当您达到信任级别 4 时，将授予此徽章。您被管理人员选为此社区的领导者，您在这里的言行为社区其他人树立了积极的榜样。您可以编辑所有帖子，执行常见的话题版主操作，例如置顶、关闭、取消公开、归档、拆分与合并。
+            name: 领导者
+        mass_award:
+            errors:
+                badge_disabled: 请先启用%{badge_name}徽章。
+                cant_grant_multiple_times: 无法多次向单个用户授予%{badge_name}徽章。
+                invalid_csv: 我们在第 %{line_number} 行遇到错误。请确认 CSV 每行有一个电子邮件。
+                too_many_csv_entries:
+                    other: CSV 文件中的条目过多。请提供包含不超过 %{count} 个条目的 CSV 文件。
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">被授予</a>邀请、群组消息、更多赞
+            long_description: |
+                当您达到信任级别 2 时，将授予此徽章。感谢您在几周内参与并真正加入我们的社区。您现在可以从您的用户页面或单个话题发送邀请，创建群组个人消息，以及每天获得更多赞。
+            name: 成员
+        new_user_of_the_month:
+            description: 在注册的第一个月做出杰出贡献
+            long_description: |
+                此徽章每个月被授予做出杰出贡献的两个新用户。整体贡献根据他们的帖子被赞的频率和被谁赞进行衡量。
+            name: 当月最佳新用户
+        nice_post:
+            description: 回复获得 10 个赞
+            long_description: |
+                当您的回复获得 10 个赞时，将授予此徽章。您的回复给社区留下了深刻印象，并帮助推动了对话。
+            name: 不错的回复
+        nice_share:
+            description: 与 25 个唯一身份访客分享帖子
+            long_description: |
+                当您分享的链接被 25 个唯一身份外部访客点击时，将授予此徽章。感谢您宣传我们的讨论和社区。
+            name: 不错的分享
+        nice_topic:
+            description: 话题获得 10 个赞
+            long_description: |
+                当您的话题获得 10 个赞时，将授予此徽章。您开始了一个社区喜欢的有趣对话。
+            name: 不错的话题
+        out_of_love:
+            description: 一天内顶额送出 %{max_likes_per_day} 个赞
+            long_description: |
+                当您一天内顶额送出 %{max_likes_per_day} 个赞时，将授予此徽章。记得花点时间点赞您喜欢和欣赏的帖子，这会鼓励您的社区成员在未来创造更多精彩讨论。
+            name: 出于爱
+        popular_link:
+            description: 分享的链接被点击了 50 次
+            long_description: |
+                当您分享的链接获得 50 次点击时，将授予此徽章。感谢您发布一个有用的链接，为对话添加了有趣的上下文！
+            name: 热门链接
+        promoter:
+            description: 邀请了一个用户
+            long_description: |
+                当您通过您的用户页面上或话题底部的邀请按钮邀请某人加入社区时，将授予此徽章。邀请可能对特定讨论感兴趣的朋友是向我们的社区介绍新人的绝佳方法，谢谢！
+            name: 推广者
+        read_guidelines:
+            description: 阅读<a href="%{base_uri}/guidelines">社区准则</a>
+            long_description: |
+                当您<a href="%{base_uri}/guidelines">阅读社区准则</a>后，将授予此徽章。遵守和分享简单的准则可以帮助我们打造一个稳定、有趣和可持续的社区。永远记住其他人，一个和您有很多共同点的人，就在屏幕的那一侧。友好一些！
+            name: 阅读准则
+        reader:
+            description: 阅读超过 100 个回复的话题中的每个回复
+            long_description: |
+                当您第一次阅读超过 100 个回复的长话题时，将授予此徽章。仔细阅读对话可以帮助您跟踪讨论，理解不同的观点，并推动更有趣的对话。您读得越多，对话就越好。正如我们常说的，阅读是基础！:slight_smile:
+            name: 读者
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">授予</a>重新分类、重命名、关注链接、Wiki、更多赞
+            long_description: |
+                当您达到信任级别 3 时，即可获得此徽章。感谢您在几个月的时间里成为我们社区的活跃用户。您现在是最活跃的读者之一，并且是使我们的社区变得伟大的可靠贡献者。现在，您可以对话题进行重新分类和重命名，利用更强大的垃圾信息举报功能，每天还会获得更多赞。
+            name: 活跃用户
+        respected:
+            description: 有 100 个帖子都被赞了 2 次
+            long_description: |
+                当您在 100 个不同的帖子上至少获得 2 个赞时，将授予此徽章。社区越来越尊重您对这里的许多对话的贡献。
+            name: 受人尊敬
+        thank_you:
+            description: 有 20 个被赞的帖子，并送出了 10 个赞
+            long_description: |
+                当您拥有 20 个被赞的帖子并送出 10 个或更多赞作为回报时，将授予此徽章。当有人赞您的帖子时，您也应当花时间去赞其他人的帖子。
+            name: 谢谢
+        welcome:
+            description: 收到一个赞
+            long_description: |
+                当您在帖子上收到第一个赞时，将授予此徽章。恭喜，您发布了一些社区成员认为有趣、酷或有用的内容！
+            name: 欢迎
+        wiki_editor:
+            description: 首次编辑 Wiki
+            long_description: |
+                当您第一次编辑 Wiki 帖子时，将授予此徽章。
+            name: Wiki 编辑
     category:
         uncategorized_description: 不需要类别或不适合任何其他现有类别的话题。
     category_types:
@@ -37,6 +288,31 @@ zh_CN:
         user_must_edit: <p>此帖子已被社区举报，现已被临时隐藏。</p>
         you_must_edit: <p>您的帖子已被社区举报。请<a href="%{path}">查看您的消息</a>。</p>
     frequent_poster: 频繁发帖人
+    groups:
+        default_descriptions:
+            admins: 负责配置和维护此站点，并有权访问所有成员和活动数据
+            anonymous_users: 代表未经身份验证访客的自动伪群组
+            everyone: 包括所有成员的自动群组
+            logged_in_users: 包含所有已登录用户的自动伪群组
+            moderators: 负责回应举报、主持讨论并帮助成员管理帐户
+            staff: 包括管理员和版主的自动群组
+            trust_level_0: 正在学习社区规范和功能的受限新成员
+            trust_level_1: 信任度较高的成员，通过阅读内容展示了初步参与度，现在可以使用更多功能。此群组的所有成员同时也属于 trust_level_0 群组。
+            trust_level_2: 在一段时间内持续做出贡献并获得完整公民权限的活跃成员。此群组的所有成员也是 trust_level_1 和 trust_level_0 群组的成员。
+            trust_level_3: 积极参与的长期贡献者，他们构成了社区的骨干力量，并获得有限的审核权限。此群组的所有成员也是 trust_level_2、trust_level_1 和 trust_level_0 群组的成员。
+            trust_level_4: 手动提升的成员，他们因杰出的贡献而获得认可并被赋予额外的审核权限。此群组的所有成员也是 trust_level_3、trust_level_2、trust_level_1 和 trust_level_0 群组的成员。
+        default_names:
+            admins: 管理员
+            anonymous_users: 匿名用户
+            everyone: 所有人
+            logged_in_users: 登录用户
+            moderators: 版主
+            staff: 管理人员
+            trust_level_0: trust_level_0
+            trust_level_1: trust_level_1
+            trust_level_2: trust_level_2
+            trust_level_3: trust_level_3
+            trust_level_4: trust_level_4
     guidelines_topic:
         guidelines_title: 准则
     home_title: 首页

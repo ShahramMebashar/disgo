@@ -7,6 +7,256 @@ nl:
             title: Bannertopic
         regular:
             title: Normaal topic
+    badges:
+        admired:
+            description: Heeft 5 likes op 300 berichten ontvangen
+            long_description: |
+                Deze badge wordt toegekend als je minimaal 5 likes hebt op 300 verschillende berichten. Wauw! De community bewondert je frequente bijdragen van hoge kwaliteit aan de gesprekken hier.
+            name: Bewonderd
+        aficionado:
+            description: Heeft 100 opeenvolgende dagen bezocht
+            long_description: |
+                Deze badge wordt toegekend als je 100 opeenvolgende dagen een bezoek brengt. Dat is meer dan drie maanden!
+            name: Aficionado
+        anniversary:
+            description: Actief lid sinds een jaar, heeft minstens eenmaal iets geplaatst
+            long_description: |
+                Deze badge wordt toegekend als je een jaar lang lid bent geweest met minstens één bericht in dat jaar. Bedankt dat je bent gebleven en voor je bijdragen aan onze community. We zouden het niet zonder jou kunnen.
+            name: Jubileum
+        appreciated:
+            description: Heeft 1 like op 20 berichten ontvangen
+            long_description: |
+                Deze badge wordt toegekend wanneer je minstens één like ontvangt op 20 verschillende berichten. De community geniet van je bijdragen aan de gesprekken hier!
+            name: Gewaardeerd
+        autobiographer:
+            description: Heeft <a href="%{base_uri}/my/preferences/profile">profiel</a>gegevens ingevuld
+            long_description: |
+                Deze badge wordt toegekend voor het invullen <a href="%{base_uri}/my/preferences/profile">van je gebruikersprofiel</a> en het selecteren van een profielfoto. Door de community wat meer te vertellen over wie je bent en waarin je geïnteresseerd bent, ontstaat een betere, meer verbonden community. Doe met ons mee!
+            name: Autobiograaf
+        badge_title_metadata: '%{display_name}-badge op %{site_title}'
+        basic_user:
+            description: Alle essentiële communityfuncties <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">toegekend</a>
+            long_description: |
+                Deze badge wordt toegekend wanneer je vertrouwensniveau 1 wordt. Bedankt dat je bent blijven hangen en een paar topics hebt gelezen om te leren waar onze community over gaat. De beperkingen voor nieuwe gebruikers zijn opgeheven; je hebt alle essentiële communitymogelijkheden gekregen, zoals privéberichten, markeren, wikibewerking en de mogelijkheid om meerdere afbeeldingen en links te plaatsen.
+            name: Basis
+        campaigner:
+            description: 3 basisgebruikers uitgenodigd
+            long_description: |
+                Deze badge wordt toegekend wanneer je 3 mensen hebt uitgenodigd die aansluitend genoeg tijd op deze website hebben doorgebracht om basisgebruiker te worden. Een levendige community heeft een regelmatige inbreng van nieuwkomers nodig die regelmatig deelnemen en nieuwe geluiden aan de conversaties toevoegen.
+            name: Campaigner
+        champion:
+            description: 5 leden uitgenodigd
+            long_description: |
+                Deze badge wordt toegekend wanneer je 5 mensen hebt uitgenodigd die vervolgens voldoende tijd op de site hebben doorgebracht om volwaardig lid te worden. Wauw! Bedankt voor het vergroten van de diversiteit van onze community met nieuwe leden!
+            name: Kampioen
+        crazy_in_love:
+            description: 20 keer %{max_likes_per_day} likes op een dag gebruikt
+            long_description: |
+                Deze badge wordt toegekend wanneer je 20 dagen lang alle %{max_likes_per_day} van je dagelijkse likes gebruikt. Wauw! Je bent een rolmodel voor het aanmoedigen van de andere communityladen!
+            name: Waanzinnige liefde
+        devotee:
+            description: Heeft 365 opeenvolgende dagen bezocht
+            long_description: |
+                Deze badge wordt toegekend voor het bezoeken op 365 opeenvolgende dagen. Wauw, een heel jaar!
+            name: Toegewijde
+        editor:
+            description: Eerste berichtbewerking
+            long_description: |
+                Deze badge wordt toegekend wanneer je voor het eerst een van je berichten bewerkt. Hoewel je je berichten niet eeuwig kunt bewerken, wordt bewerken aangemoedigd. Je kunt de opmaak verbeteren, kleine fouten corrigeren of iets toevoegen dat je hebt gemist toen je het oorspronkelijk plaatste. Bewerk om je berichten nog beter te maken!
+            name: Bewerker
+        empathetic:
+            description: Heeft 500 geliket en 1000 likes gegeven
+            long_description: |
+                Deze badge wordt toegekend wanneer je 500 gelikete berichten hebt en zelf 1000 of meer likes hebt gegeven. Wauw! Je bent een toonbeeld van vrijgevigheid en wederzijdse waardering :two_hearts:.
+            name: Empathisch
+        enthusiast:
+            description: Heeft 10 opeenvolgende dagen bezocht
+            long_description: |
+                Deze badge wordt toegekend als je 10 opeenvolgende dagen een bezoek brengt. Bedankt dat je meer dan een week bij ons bent gebleven!
+            name: Liefhebber
+        famous_link:
+            description: Heeft een externe klink met 1000 klikken geplaatst
+            long_description: |
+                Deze badge wordt toegekend wanneer 1000 keer op een door jou gedeelde link wordt geklikt. Wauw! Je hebt een link geplaatst die het gesprek aanzienlijk verbeterde door essentiële details, context en informatie toe te voegen. Goed gedaan!
+            name: Beroemde link
+        first_emoji:
+            description: Heeft een emoji in een bericht gebruikt
+            long_description: |
+                Deze badge wordt toegekend wanneer je voor het eerst een emoji toevoegt aan je bericht :thumbsup:. Met emoji kun je emotie overbrengen in je berichten, van blijdschap :smiley: tot verdriet :anguished: tot woede :angry: en alles daartussenin :sunglasses:. Typ een : (dubbele punt) of druk op de Emoji-werkbalkknop in de editor om uit honderden te kiezen :ok_hand:
+            name: Eerste emoji
+        first_flag:
+            description: Heeft een bericht gemarkeerd
+            long_description: |
+                Deze badge wordt toegekend wanneer je voor het eerst een bericht markeert. Door te markeren helpen we allemaal om dit een fijne plek te houden voor iedereen. Als je berichten opmerkt die om welke reden dan ook de aandacht van een moderator vereisen, aarzel dan niet om deze te markeren. Als je een probleem ziet, :flag_black: het dan!
+            name: Eerste markering
+        first_like:
+            description: Heeft een bericht geliket
+            long_description: |
+                Deze badge wordt toegekend als je voor het eerst een bericht liket met de :heart: knop. Berichten liken is een geweldige manier om andere communityleden te laten weten dat wat ze hebben geplaatst interessant, nuttig, cool of leuk was. Deel de liefde!
+            name: Eerste like
+        first_link:
+            description: Heeft een link naar een ander topic toegevoegd
+            long_description: |
+                Deze badge wordt toegekend wanneer je voor het eerst een link naar een ander topic toevoegt. Door topics te linken, kunnen andere lezers interessante gerelateerde gesprekken vinden door de verbanden tussen onderwerpen in beide richtingen aan te geven. Link gerust!
+            name: Eerste link
+        first_mention:
+            description: Heeft een gebruiker genoemd in een bericht
+            long_description: |
+                Deze badge wordt toegekend wanneer je voor het eerst iemands @gebruikersnaam vermeldt in een bericht. Elke vermelding genereert een melding voor die persoon, zodat deze op de hoogte is van je bericht. Typ @ (at-symbool) om een gebruiker of, indien toegestaan, groep te noemen. Het is een handige manier om iets onder de aandacht te brengen.
+            name: Eerste vermelding
+        first_onebox:
+            description: Link geplaatst die ge-oneboxd was
+            long_description: |
+                Deze badge wordt toegekend wanneer je voor het eerst een link op een afzonderlijke regel plaatst, die automatisch wordt uitgevouwen tot een onebox met een samenvatting, titel en (indien beschikbaar) afbeelding.
+            name: Eerste Onebox
+        first_quote:
+            description: Heeft een bericht geciteerd
+            long_description: |
+                Deze badge wordt toegekend wanneer je voor het eerst een bericht citeert in je antwoord. Het citeren van relevante delen van eerdere berichten in je antwoord helpt discussies met elkaar verbonden en on-topic te houden. De eenvoudigste manier om te citeren is door een gedeelte van een bericht te markeren en vervolgens op een willekeurige antwoordknop te drukken. Citeer royaal!
+            name: Eerste citaat
+        first_reply_by_email:
+            description: Bericht beantwoord via e-mail
+            long_description: |
+                Deze badge wordt toegekend wanneer je voor het eerst via e-mail op een bericht antwoordt :e-mail:.
+            name: Eerste antwoord via e-mail
+        first_share:
+            description: Heeft een bericht gedeeld
+            long_description: |
+                Deze badge wordt toegekend wanneer je voor het eerst een link naar een antwoord of topic deelt via de deelknop. Het delen van links is een geweldige manier om interessante discussies aan de rest van de wereld te laten zien en je community te laten groeien.
+            name: Eerste deelactie
+        gives_back:
+            description: Heeft 100 geliket en 100 likes gegeven
+            long_description: |
+                Deze badge wordt toegekend wanneer je 100 gelikete berichten hebt en zelf 100 of meer likes hebt gegeven. Bedankt dat je het voortouw neemt!
+            name: Geeft terug
+        good_post:
+            description: Heeft 25 likes op een antwoord ontvangen
+            long_description: |
+                Deze badge wordt toegekend wanneer je antwoord 25 likes krijgt. Je antwoord was uitzonderlijk en maakte het gesprek veel interessanter.
+            name: Goed antwoord
+        good_share:
+            description: Heeft een bericht met 300 unieke bezoekers gedeeld
+            long_description: |
+                Deze badge wordt toegekend voor het delen van een link waarop 300 unieke externe bezoekers hebben geklikt. Goed werk! Je hebt een geweldige discussie laten zien aan een aantal nieuwe mensen en deze community helpen groeien.
+            name: Goed gedeeld
+        good_topic:
+            description: Heeft 25 likes op een topic ontvangen
+            long_description: |
+                Deze badge wordt toegekend wanneer je topic 25 likes krijgt. Je startte een levendig gesprek waar de community zich omheen verzamelde.
+            name: Goed topic
+        great_post:
+            description: Heeft 50 likes op een antwoord ontvangen
+            long_description: |
+                Deze badge wordt toegekend wanneer je antwoord 50 likes heeft. Wauw! Je antwoord was inspirerend, fascinerend, hilarisch of verhelderend en de community vond het geweldig!
+            name: Geweldig antwoord
+        great_share:
+            description: Heeft een bericht met 1000 unieke bezoekers gedeeld
+            long_description: |
+                Deze badge wordt toegekend voor het delen van een link waarop 1000 unieke externe bezoekers hebben geklikt. Wauw! Je hebt een interessante discussie gepromoot voor een enorm nieuw publiek en ons geholpen onze community enorm te laten groeien!
+            name: Geweldig gedeeld
+        great_topic:
+            description: Heeft 50 likes op een topic ontvangen
+            long_description: |
+                Deze badge wordt toegekend wanneer je topic 50 likes krijgt. Je begon een fascinerend gesprek en de community hield van de levendige discussie die daaruit voortkwam!
+            name: Geweldig topic
+        higher_love:
+            description: 5 keer %{max_likes_per_day} likes op een dag gebruikt
+            long_description: |
+                Deze badge wordt toegekend wanneer je 5 dagen lang alle %{max_likes_per_day} van je dagelijkse likes gebruikt. Bedankt dat je de tijd neemt voor het dagelijks actief aanmoedigen van de beste conversaties!
+            name: Hogere liefde
+        hot_link:
+            description: Heeft een externe klink met 300 klikken geplaatst
+            long_description: |
+                Deze badge wordt toegekend wanneer 300 keer op een door jou gedeelde link wordt geklikt. Bedankt voor het plaatsen van een fascinerende link die het gesprek vooruit heeft geholpen en de discussie heeft verlicht!
+            name: Zeer populaire koppeling
+        leader:
+            description: Globaal bewerken, vastmaken, sluiten, archiveren, splitsen en samenvoegen, meer likes <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">toegekend</a>
+            long_description: |
+                Deze badge wordt toegekend wanneer je vertrouwensniveau 4 wordt. Je bent een leider in deze community zoals geselecteerd door de medewerkers en je stelt een positief voorbeeld voor de rest van de community met je acties en woorden hier. Je hebt de mogelijkheid om alle berichten te bewerken, veelvoorkomende moderatoracties voor topics uit te voeren, zoals vastmaken, sluiten, verbergen, archiveren, splitsen en samenvoegen.
+            name: Leider
+        mass_award:
+            errors:
+                badge_disabled: Schakel eerst de badge %{badge_name} in.
+                cant_grant_multiple_times: Kan de badge %{badge_name} niet meerdere keren aan één gebruiker toekennen.
+                invalid_csv: Er is een fout ontdekt op regel %{line_number}. Bevestig dat het CSV-bestand één e-mailadres per regel bevat.
+                too_many_csv_entries:
+                    one: Te veel vermeldingen in het CSV-bestand. Geef een CSV-bestand op met niet meer dan %{count} vermelding.
+                    other: Te veel vermeldingen in het CSV-bestand. Geef een CSV-bestand op met niet meer dan %{count} vermeldingen.
+        member:
+            description: Uitnodigingen, groepsberichten, meer likes <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">toegekend</a>
+            long_description: |
+                Deze badge wordt toegekend wanneer je vertrouwensniveau 2 wordt. Bedankt voor je deelname gedurende een periode van meerdere weken om echt lid te worden van onze community. Je kunt nu uitnodigingen sturen vanaf je gebruikerspagina of individuele topics, persoonlijke groepsberichten maken en je hebt meer likes per dag.
+            name: Lid
+        new_user_of_the_month:
+            description: Uitstekende bijdragen in hun eerste maand
+            long_description: |
+                Deze badge wordt elke maand aan twee nieuwe gebruikers toegekend om hen te feliciteren met hun uitstekende bijdragen, gemeten aan de hand van hoe vaak hun berichten werden gewaardeerd en door wie.
+            name: Nieuwe gebruiker van de maand
+        nice_post:
+            description: Heeft 10 likes op een antwoord ontvangen
+            long_description: |
+                Deze badge wordt toegekend wanneer je antwoord 10 likes krijgt. Je antwoord maakte indruk op de community en hielp het gesprek vooruit.
+            name: Leuk antwoord
+        nice_share:
+            description: Heeft een bericht met 25 unieke bezoekers gedeeld
+            long_description: |
+                Deze badge wordt toegekend voor het delen van een link waarop 25 unieke externe bezoekers hebben geklikt. Bedankt voor het verspreiden van het nieuws over onze discussies en deze community.
+            name: Leuk gedeeld
+        nice_topic:
+            description: Heeft 10 likes op een topic ontvangen
+            long_description: |
+                Deze badge wordt toegekend wanneer je topic 10 likes krijgt. Je begon een interessant gesprek waar de community van genoot.
+            name: Leuk topic
+        out_of_love:
+            description: '%{max_likes_per_day} likes op een dag gebruikt'
+            long_description: |
+                Deze badge wordt toegekend wanneer je alle %{max_likes_per_day} van je dagelijkse likes gebruikt. Door eraan te denken even de tijd te nemen en de berichten waar je plezier aan beleeft en die je waardeert te liken, worden je medecommunityleden aangemoedigd in de toekomst zelfs nog geweldigere discussies aan te maken.
+            name: Geen liefde meer
+        popular_link:
+            description: Heeft een externe klink met 50 klikken geplaatst
+            long_description: |
+                Deze badge wordt toegekend wanneer 50 keer op een door jou gedeelde link wordt aangeklikt. Bedankt voor het plaatsen van een nuttige link die een interessante context heeft toegevoegd aan het gesprek!
+            name: Populaire link
+        promoter:
+            description: Heeft een gebruiker uitgenodigd
+            long_description: |
+                Deze badge wordt toegekend wanneer je iemand uitnodigt om lid te worden van de community via de uitnodigingsknop op je gebruikerspagina of onderaan een topic. Het uitnodigen van vrienden die mogelijk geïnteresseerd zijn in specifieke discussies is een geweldige manier om nieuwe mensen kennis te laten maken met onze community, dus bedankt!
+            name: Promoter
+        read_guidelines:
+            description: Heeft de <a href="%{base_uri}/guidelines">communityrichtlijnen</a> gelezen
+            long_description: |
+                Deze badge wordt toegekend als je de <a href="%{base_uri}/guidelines">richtlijnen hebt gelezen</a>. Het opvolgen en delen van deze eenvoudige richtlijnen draagt bij aan een veilige, leuke en duurzame community voor iedereen. Bedenk altijd dat er een mens, net zoals u, aan de andere kant van het scherm zit. Wees aardig!
+            name: Richtlijnen gelezen
+        reader:
+            description: Heeft alle antwoorden in een topic met meer dan 100 antwoorden gelezen
+            long_description: |
+                Deze badge wordt toegekend wanneer je voor het eerst een topic met meer dan 100 antwoorden hebt gelezen. Als je een gesprek zorgvuldig volgt, kun je de discussie volgen en de verschillende standpunten begrijpen; dit leidt tot interessantere gesprekken. Hoe meer je leest, hoe beter het gesprek wordt. Zoals we zeggen, lezen is fundamenteel! :slight_smile:
+            name: Lezer
+        regular:
+            description: Hercategoriseren, hernoemen, gevolgde links, wiki, meer likes <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">toegekend</a>
+            long_description: |
+                Deze badge wordt toegekend wanneer je vertrouwensniveau 3 wordt. Bedankt dat je gedurende een periode van maanden regelmatig deel uitmaakt van onze community. Je bent nu een van de meest actieve lezers en een betrouwbare bijdrager die onze community geweldig maakt. Je kunt nu topics hercategoriseren en hernoemen, krachtigere spammarkeringen gebruiken en je krijgt ook veel meer likes per dag.
+            name: Normaal
+        respected:
+            description: Heeft 2 likes op 100 berichten ontvangen
+            long_description: |
+                Deze badge wordt toegekend je als je minimaal 2 likes hebt op 100 verschillende berichten. De community waardeert je vele bijdragen aan de gesprekken hier steeds meer.
+            name: Gerespecteerd
+        thank_you:
+            description: Heeft 20 geliket en 10 likes gegeven
+            long_description: |
+                Deze badge wordt toegekend wanneer je 20 gelikete berichten hebt en zelf 10 of meer likes hebt gegeven. Als iemand je berichten liket, neem dan even de tijd om ook te liken wat anderen plaatsen.
+            name: Bedankt
+        welcome:
+            description: Heeft een like ontvangen
+            long_description: |
+                Deze badge wordt toegekend wanneer je voor het eerst een bericht liket. Gefeliciteerd, je hebt iets geplaatst dat de andere communityleden interessant, cool of nuttig vonden!
+            name: Welkom
+        wiki_editor:
+            description: Eerste wikibewerking
+            long_description: |
+                Deze badge wordt toegekend als je voor het eerst een wikibericht bewerkt.
+            name: Wiki-editor
     category:
         uncategorized_description: Topics die geen categorie nodig hebben of niet in een andere bestaande categorie passen.
     category_types:
@@ -36,6 +286,27 @@ nl:
         user_must_edit: <p>Je bericht is gemarkeerd door de community en is tijdelijk verborgen.</p>
         you_must_edit: <p>Je bericht is gemarkeerd door de community. <a href="%{path}">Bekijk je berichten</a>.</p>
     frequent_poster: Frequente schrijver
+    groups:
+        default_descriptions:
+            admins: Verantwoordelijk voor het configureren en onderhouden van deze site, met toegang tot alle leden- en activiteitgegevens
+            everyone: Automatische groep inclusief alle leden
+            moderators: Verantwoordelijk voor het reageren op markeringen, het modereren van discussies en leden helpen met hun account
+            staff: Automatische groep inclusief beheerders en moderators
+            trust_level_0: Nieuwe leden met beperkte mogelijkheden, die de communitynormen en functionaliteit leren kennen
+            trust_level_1: Leden met meer vertrouwen, die een eerste betrokkenheid hebben getoond door te lezen en nu toegang hebben tot meer functies. Alle leden van deze groep zijn ook lid van de groep trust_level_0.
+            trust_level_2: Actieve leden die consistent veel bijdragen en volledige lidprivileges hebben gekregen. Alle leden van deze groep zijn ook lid van de groepen trust_level_1 en trust_level_0.
+            trust_level_3: Zeer betrokken, langdurige bijdragers, die de ruggengraat van de community vormen en beperkte moderatieprivileges hebben gekregen. Alle leden van deze groep zijn ook lid van de groepen trust_level_2, trust_level_1 en trust_level_0.
+            trust_level_4: Handmatig gepromoveerde leden, herkenbaar aan hun voorbeeldige bijdragen en belast met extra moderatieprivileges. Alle leden van deze groep zijn ook lid van de groepen trust_level_3, trust_level_2, trust_level_1 en trust_level_0.
+        default_names:
+            admins: beheerders
+            everyone: iedereen
+            moderators: moderators
+            staff: medewerkers
+            trust_level_0: vertrouwensniveau_0
+            trust_level_1: vertrouwensniveau_1
+            trust_level_2: vertrouwensniveau_2
+            trust_level_3: vertrouwensniveau_3
+            trust_level_4: vertrouwensniveau_4
     guidelines_topic:
         guidelines_title: Richtlijnen
     home_title: Start

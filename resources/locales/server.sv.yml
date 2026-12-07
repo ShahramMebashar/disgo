@@ -7,6 +7,258 @@ sv:
             title: Banderollämne
         regular:
             title: Vanligt ämne
+    badges:
+        admired:
+            description: Fick 5 gillningar på 300 inlägg
+            long_description: |
+                Den här utmärkelsen beviljas när du får minst 5 gillningar på 300 olika inlägg. Wow! Forumet beundrar dina frekventa, högkvalitativa bidrag till samtalen här.
+            name: Beundrad
+        aficionado:
+            description: Besökte 100 dagar i rad
+            long_description: |
+                Det här märket beviljas för besök 100 dagar i rad. Det är mer än tre månader!
+            name: Anhängare
+        anniversary:
+            description: Aktiv medlem ett år, har skrivit minst en gång
+            long_description: |
+                Den här utmärkelsen beviljas när du har varit medlem i ett år med åtminstone ett inlägg under året. Tack för att du har varit en del av och bidragit till forumet. Vi kunde inte ha gjort det utan dig.
+            name: Årsdag
+        appreciated:
+            description: Fick 1 gillning på 20 inlägg
+            long_description: |
+                Den här utmärkelsen beviljas när du får minst en gillning på 20 olika inlägg. Forumet uppskattar dina bidrag till samtalen här!
+            name: Uppskattad
+        autobiographer:
+            description: Fyllde i sin <a href="%{base_uri}/my/preferences/profile">profilinformation</a>
+            long_description: |
+                Den här utmärkelsen beviljas för att ha fyllt i din <a href="%{base_uri}/my/preferences/profile">profilinformation</a> och valt en profilbild. Genom att låta oss få lära känna dig bättre och vad du är intresserad av möjliggörs ett bättre, mer sammanhållet forum. Häng med oss!
+            name: Självbiografi
+        badge_title_metadata: '%{display_name} utmärkelse på %{site_title}'
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Beviljad</a> alla väsentliga forumfunktioner
+            long_description: |
+                Den här utmärkelsen beviljas när du uppnår förtroendenivå 1. Tack för att du har följt med ett tag och läst några ämnen för att lära dig vad vårt forum handlar om. Dina användarrestriktioner som ny användare har lyfts bort och du har nu tillgång till alla väsentliga forumfunktioner, bland annat personliga meddelanden, flaggningar, redigering av wikin och möjligheten att posta multipla bilder och länkar.
+            name: Grundläggande
+        campaigner:
+            description: Bjöd in 3 grundläggande användare
+            long_description: |
+                Den här utmärkelsen beviljas när du bjudit in 3 personer som sedan tillbringade tillräckligt mycket tid på webbplatsen för att bli grundläggande användare. Ett levande forum behöver ständig tillförsel av nykomlingar som regelbundet deltar och förnyar samtalen.
+            name: Förespråkare
+        champion:
+            description: Bjöd in 5 medlemmar
+            long_description: |
+                Den här utmärkelsen beviljas när du bjudit in 5 personer som sedan tillbringade tillräckligt mycket tid på webbplatsen för att bli fullvärdiga medlemmar. Wow! Tack för att du berikar mångfalden i vårt forum med nya medlemmar!
+            name: Förkämpe
+        crazy_in_love:
+            description: Använde %{max_likes_per_day} gillningar på en dag 20 gånger
+            long_description: |
+                Den här utmärkelsen beviljas när du använder alla dina %{max_likes_per_day} gillningar varje dag under 20 dagar. Wow! Du är en förebild som regelbundet uppmuntrar forumets medlemmar!
+            name: Galet kär
+        devotee:
+            description: Besökte 365 dagar i rad
+            long_description: |
+                Det här märket beviljas för besök 365 dagar i rad. Wow, ett helt år!
+            name: Fantast
+        editor:
+            description: Första inläggsredigeringen
+            long_description: |
+                Den här utmärkelsen beviljas första gången som du redigerar något av dina inlägg. Även om du inte kan fortsätta att redigera dina inlägg i all evighet så är redigering alltid en bra idé — du kan förbättra dina inlägg, fixa små misstag eller lägga till något som du missade när du först skrev inlägget. Redigera dina inlägg för att göra dem ännu bättre!
+            name: Redigerare
+        empathetic:
+            description: Har 500 gillade inlägg och gav 1000 gillningar
+            long_description: |
+                Den här utmärkelsen beviljas när du har 500 gillade inlägg och i gengäld har gillat 1000 eller fler inlägg tillbaka. Wow! Du är en förebild av generositet och ömsesidig uppskattning :two_hearts:.
+            name: Empatisk
+        enthusiast:
+            description: Besökte 10 dagar i rad
+            long_description: |
+                Det här märket beviljas för besök 10 dagar i rad. Tack för att du hängde med oss ​​i över en vecka!
+            name: Entusiast
+        errors:
+            cant_delete_system_badge: Systemutmärkelser kan inte tas bort.
+        famous_link:
+            description: Lade upp en extern länk med 1000 klickningar
+            long_description: |
+                Den här utmärkelsen beviljas när en länk som du har delat klickades 1000 gånger. Wow! Du delade en länk som förbättrade samtalet avsevärt genom att lägga till väsentlig(t) detalj, sammanhang och information. Bra jobbat!
+            name: Berömd länk
+        first_emoji:
+            description: Använde en emoji i ett inlägg
+            long_description: |
+                Den här utmärkelsen beviljas när du för första gången använder en emoji i ditt inlägg :thumbsup:. Emojier låter dig förmedla dina känslor i dina inlägg, från glädje :smiley: till sorgsenhet :anguished: till ilska :angry: och allt däremellan :sunglasses:. Skriv bara ett : (kolon) eller klicka på emoji-knappen i redigeraren för att välja mellan hundratals emojier :ok_hand:
+            name: Första emoji
+        first_flag:
+            description: Flaggade ett inlägg
+            long_description: |
+                Den här utmärkelsen beviljas första gången du flaggar ett inlägg. Flaggning är ett sätt för oss alla att hjälpas åt att hålla det här forumet trevligt för alla användare. Om du upptäcker något inlägg som av någon anledning bör granskas av moderatorer, så tveka inte att flagga det. Om du ser ett problem, :flag_black: flagga det!
+            name: Första flaggning
+        first_like:
+            description: Gillade ett inlägg
+            long_description: |
+                Den här utmärkelsen beviljas när du gillar ett inlägg med knappen :heart: för första gången. Att gilla ett inlägg är ett utmärkt sätt att visa för andra att du uppskattade deras inlägg, att det var intressant, användbart, coolt eller roligt. Sprid kärleken!
+            name: Första gillning
+        first_link:
+            description: Länkade till ett annat ämne
+            long_description: |
+                Den här utmärkelsen beviljas första gången du länkar till ett annat ämne. Att länka till ämnen hjälper andra läsare att hitta intressanta relaterade samtal genom att visa kopplingarna mellan ämnen åt båda hållen. Länka fritt!
+            name: Första länk
+        first_mention:
+            description: Omnämnde en användare i ett inlägg
+            long_description: |
+                Den här utmärkelsen beviljas när du nämner någons @användarnamn i ett inlägg. Varje omnämnande genererar en avisering till den personen, så att de blir varse om ditt inlägg. Börja skriva @ (snabel-a) för att nämna en användare, eller, om det tillåts, en grupp - det är ett smidigt sätt att uppmärksamma dem på något.
+            name: Första omnämnandet
+        first_onebox:
+            description: Lade upp en länk i onebox
+            long_description: |
+                Den här utmärkelsen beviljas när du för första gången lägger upp en länk på en rad för sig själv, som sedan automatiskt utvidgas och blir en onebox, d.v.s. en inramning med en kort sammanfattning, en titel och (när en sådan finns tillgänglig) en bild.
+            name: Första oneboxen
+        first_quote:
+            description: Citerade ett inlägg
+            long_description: |
+                Den här utmärkelsen beviljas första gången du citerar ett inlägg i ditt svar. Att citera relevanta delar av tidigare inlägg i ditt svar hjälper till att hålla diskussionen sammanhängande och relevant för ämnet. Det lättaste sättet att citera är att markera en del av ett inlägg och sedan klicka på svara-knappen. Citera generöst!
+            name: Första citatet
+        first_reply_by_email:
+            description: Svarade på ett inlägg via e-post
+            long_description: |
+                Den här utmärkelsen beviljas när du för första gången svarar på ett inlägg via e-post :e-mail:.
+            name: Första svaret via e-post
+        first_share:
+            description: Delade ett inlägg
+            long_description: |
+                Den här utmärkelsen beviljas när du delar en länk till ett inlägg eller ämne genom att använda dela-knappen. Att dela länkar är ett bra sätt att framhäva intressanta diskussioner för resten av världen och att få forumet att växa.
+            name: Första delning
+        gives_back:
+            description: Har 100 gillade inlägg och gav 100 gillningar
+            long_description: |
+                Den här utmärkelsen beviljas när du har 100 gillade inlägg och i gengäld har gillat 100 inlägg. Tack för att du skickar vidare!
+            name: Ger tillbaka
+        good_post:
+            description: Fick 25 gillningar på ett inlägg
+            long_description: |
+                Den här utmärkelsen beviljas när ett av dina svar får 25 gillningar. Ditt svar var exceptionellt och gjorde det här samtalet mycket mer intressant!
+            name: Jättebra svar
+        good_share:
+            description: Delade ett inlägg med 300 unika besökare
+            long_description: |
+                Du får det här märket när du delar en länk som klickas på av 300 unika besökare utanför forumet. Bra jobbat! Du har lyft fram en intressant diskussion för många nya personer och hjälpt vår gemenskap att växa.
+            name: Jättebra delning
+        good_topic:
+            description: Fick 25 gillningar på ett ämne
+            long_description: |
+                Den här utmärkelsen beviljas när ditt ämne får 25 gillningar. Du startade ett livligt samtal som forumet flockades kring!
+            name: Jättebra ämne
+        great_post:
+            description: Fick 50 gillningar på ett inlägg
+            long_description: |
+                Den här utmärkelsen beviljas när ditt svar får 50 gillningar. Wow! Ditt svar var inspirerande, fascinerande, superroligt eller insiktsfullt och forumet älskade det.
+            name: Fantastiskt svar
+        great_share:
+            description: Delade ett inlägg med 1000 unika besökare
+            long_description: |
+                Du får det här märket när du delar en länk som klickas på av 1000 unika besökare utanför forumet. Wow! Du har lyft fram en intressant diskussion för en stor ny publik och hjälpt vår gemenskap att växa rejält!
+            name: Fantastisk delning
+        great_topic:
+            description: Fick 50 gillningar på ett ämne
+            long_description: |
+                Den här utmärkelsen beviljas när ditt ämne får 50 gillningar. Du startade ett fascinerande samtal och forumet älskade den livliga diskussionen som följde!
+            name: Fantastiskt ämne
+        higher_love:
+            description: Använde %{max_likes_per_day} gillningar på en dag 5 gånger
+            long_description: |
+                Den här utmärkelsen beviljas när du använder alla dina %{max_likes_per_day} gillningar varje dag under 5 dagar. Tack för att du tar dig tiden att aktivt uppmuntra de bästa samtalen varje dag!
+            name: Mer kärlek
+        hot_link:
+            description: Lade upp en extern länk med 300 klickningar
+            long_description: |
+                Den här utmärkelsen beviljas när en länk som du delat klickas 300 gånger. Tack för din fascinerande länk som förde samtalet framåt och illuminerade diskussionen!
+            name: Het länk
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Beviljad</a> möjligheten att utföra globala redigeringar, klistra, stänga, arkivera, dela eller sammanfoga, samt fler gillningar
+            long_description: |
+                Den här utmärkelsen beviljas när du når förtroendenivå 4. Du är en ledare för det här forumet som särskilt utvald av personalen, och du utgör ett positivt exempel genom dina handlingar och ord här. Du har nu möjlighet att ändra alla inlägg, använda vanliga moderingsåtgärder för ämnen såsom att klistra, stänga, olista, arkivera, dela eller sammanfoga.
+            name: Ledare
+        mass_award:
+            errors:
+                badge_disabled: Aktivera först utmärkelsen %{badge_name}.
+                cant_grant_multiple_times: Det går inte att utfärda utmärkelsen %{badge_name} flera gånger till en enda användare.
+                invalid_csv: Vi stötte på ett fel på rad %{line_number}. Bekräfta att CSV har en e-postadress per rad.
+                too_many_csv_entries:
+                    one: För många rader i CSV-filen. Ange en CSV-fil med högst %{count} rad.
+                    other: För många rader i CSV-filen. Ange en CSV-fil med högst %{count} rader.
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Beviljad</a> inbjudningar, gruppmeddelanden, samt fler gillningar
+            long_description: |
+                Den här utmärkelsen beviljas när du når förtroendenivå 2. Tack för att du har varit en del av forumet de senaste veckorna. Du kan nu skicka inbjudningar från din användarsida eller från individuella ämnen, skicka personliga gruppmeddelanden och ge några fler gillningar varje dag.
+            name: Medlem
+        new_user_of_the_month:
+            description: Enastående bidrag under deras första månad
+            long_description: |
+                Detta märke ges för att gratulera två nya användare varje månad för deras utmärkta totala bidrag, mätt genom hur ofta deras inlägg gillades och av vem.
+            name: Månadens nya användare
+        nice_post:
+            description: Fick 10 gillningar på ett inlägg
+            long_description: |
+                Den här utmärkelsen beviljas när ett av dina svar får 10 gillningar. Ditt svar gjorde verkligen ett intryck på forumet och bidrog till att föra samtalet framåt!
+            name: Bra svar
+        nice_share:
+            description: Delade ett inlägg med 25 unika besökare
+            long_description: |
+                Du får det här märket när du delar en länk som klickas på av 25 unika besökare utanför forumet. Tack för att du hjälper fler att upptäcka våra diskussioner och vår gemenskap.
+            name: Bra delning
+        nice_topic:
+            description: Fick 10 gillningar på ett ämne
+            long_description: |
+                Den här utmärkelsen beviljas när ditt ämne får 10 gillningar. Du startade ett intressant samtal som forumet uppskattade!
+            name: Bra ämne
+        out_of_love:
+            description: Använde %{max_likes_per_day} gillningar på en dag
+            long_description: |
+                Den här utmärkelsen beviljas när du använder alla dina %{max_likes_per_day} gillningar under en dag. Att komma ihåg att ta ett ögonblick och gilla inläggen som du tycker om och uppskattar uppmuntrar forumets medlemmar till att skapa ännu fler intressanta diskussioner i framtiden.
+            name: Av kärlek
+        popular_link:
+            description: Lade upp extern länk med 50 klickningar
+            long_description: |
+                Den här utmärkelsen beviljas när en länk som du delat klickas 50 gånger. Tack för att du lagt upp en användbar länk som lade till intressant kontext till samtalet!
+            name: Populär länk
+        promoter:
+            description: Bjöd in en användare
+            long_description: |
+                Den här utmärkelsen beviljas när du bjuder in någon att delta i forumet med hjälp av inbjudningsknappen på användarsidan eller i slutet av ett ämne. Att bjuda in vänner som kan vara intresserade av specifika diskussioner är ett bra sätt att introducera nya personer till vårt forum, tack för det!
+            name: Främjare
+        read_guidelines:
+            description: Läs <a href="%{base_uri}/guidelines">forumets riktlinjer</a>
+            long_description: |
+                Den här utmärkelsen beviljas för <a href="%{base_uri}/guidelines">att ha läst forumets riktlinjer</a>. Att följa och dela de här enkla riktlinjerna hjälper oss att bygga en rolig, säker och hållbar sida för alla. Kom alltid ihåg att det finns en annan människa, inte helt olik dig själv, på andra sidan skärmen. Var hövlig!
+            name: Läst riktlinjer
+        reader:
+            description: Läst varje inlägg i ett ämne med över 100 svar
+            long_description: |
+                Den här utmärkelsen beviljas första gången du läst ett långt ämne med fler än 100 svar. Att läsa ett samtal hjälper dig att följa diskussionen, förstå olika synvinklar och leder till ett intressantare samtal. Ju mer du läser, desto bättre blir samtalet, eller som vi tycker om att påpeka, Reading is Fundamental! :slight_smile:
+            name: Läsare
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Beviljad</a> möjligheten att omkategorisera, döpa om, följda länkar, wiki, samt fler gillningar
+            long_description: |
+                Utmärkelsen Regelbunden får du när du når förtroendenivå 3. Tack för att du har varit en aktiv del av gemenskapen i flera månader. Du är nu en av de mest aktiva läsarna och en pålitlig deltagare som bidrar till gemenskapen. Nu kan du kategorisera om och döpa om ämnen, använda fler avancerade skräppostflaggor och ge många fler gilla-markeringar per dag.
+            name: Regelbunden
+        respected:
+            description: Fick 2 gillningar på 100 inlägg
+            long_description: |
+                Den här utmärkelsen beviljas när du får minst 2 gillningar på 100 olika inlägg. Forumets respekt för dig ökar med dina många bidrag till samtalen här.
+            name: Respekterad
+        thank_you:
+            description: Har 20 gillade inlägg och gav 10 gillningar
+            long_description: |
+                Den här utmärkelsen beviljas när du har 20 gillade inlägg och i gengäld har gillat 10 inlägg. När någon gillar dina inlägg så finner du tiden att gilla det som andra skriver också.
+            name: Tack
+        welcome:
+            description: Mottog en gillning
+            long_description: |
+                Den här utmärkelsen beviljas när du får din första gillning på ett inlägg. Grattis, du har skrivit något som en av medlemmarna på forumet tyckte var intressant, coolt eller användbart!
+            name: Välkommen
+        wiki_editor:
+            description: Första wikiredigeringen
+            long_description: |
+                Den här utmärkelsen beviljas första gången du redigerar en wikipost.
+            name: Wikiredigerare
     category:
         uncategorized_description: Ämnen som inte behöver en kategori, eller som inte passar in i någon annan befintlig kategori.
     category_types:
@@ -37,6 +289,31 @@ sv:
         user_must_edit: <p>Detta inlägg blev flaggat av andra medlemmar i forumet och är dolt för tillfället.</p>
         you_must_edit: <p>Ditt inlägg blev flaggat av andra medlemmar i forumet. <a href="%{path}">Se över dina meddelanden</a>.</p>
     frequent_poster: Flitig skribent
+    groups:
+        default_descriptions:
+            admins: Ansvarar för att konfigurera och underhålla webbplatsen och har tillgång till alla medlems- och aktivitetsuppgifter
+            anonymous_users: Automatisk specialgrupp för besökare som inte är inloggade
+            everyone: Automatisk grupp som omfattar alla medlemmar
+            logged_in_users: Automatisk virtuell grupp som omfattar alla inloggade användare
+            moderators: Ansvarar för att hantera anmälningar, moderera diskussioner och hjälpa medlemmar med deras konton
+            staff: Automatisk grupp som omfattar administratörer och moderatorer
+            trust_level_0: Nya medlemmar med begränsade behörigheter som lär sig gemenskapens normer och funktioner
+            trust_level_1: Medlemmar med högre förtroendenivå som har visat engagemang genom att läsa och som nu kan använda fler funktioner. Alla medlemmar i gruppen är också medlemmar i gruppen trust_level_0.
+            trust_level_2: Aktiva medlemmar som regelbundet har bidragit under lång tid och fått fullständiga medlemsrättigheter. Alla medlemmar i den här gruppen ingår också i grupperna trust_level_1 och trust_level_0.
+            trust_level_3: Engagerade medlemmar som bidragit under lång tid, utgör gemenskapens ryggrad och har fått begränsade modereringsbehörigheter. Alla medlemmar i den här gruppen ingår också i grupperna trust_level_2, trust_level_1 och trust_level_0.
+            trust_level_4: Medlemmar som har befordrats manuellt för sina föredömliga bidrag och fått förtroendet att ta på sig fler modereringsuppgifter. Alla medlemmar i den här gruppen ingår också i grupperna trust_level_3, trust_level_2, trust_level_1 och trust_level_0.
+        default_names:
+            admins: administratörer
+            anonymous_users: anonyma_besokare
+            everyone: alla
+            logged_in_users: logged_in_users
+            moderators: moderatorer
+            staff: personal
+            trust_level_0: trust_level_0
+            trust_level_1: trust_level_1
+            trust_level_2: trust_level_2
+            trust_level_3: trust_level_3
+            trust_level_4: trust_level_4
     guidelines_topic:
         guidelines_title: Riktlinjer
     home_title: Hem

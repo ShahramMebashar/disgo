@@ -7,6 +7,231 @@ vi:
             title: Banner chủ đề
         regular:
             title: Chủ đề thường
+    badges:
+        admired:
+            description: Nhận được 5 lượt thích khi đăng 300 tút
+            long_description: |
+                Huy hiệu này được trao khi bạn nhận được ít nhất 5 lượt thích trên 300 tút khác nhau. Tuyệt vời! Cộng đồng rất ngưỡng mộ những đóng góp thường xuyên và chất lượng cao của bạn vào các cuộc thảo luận ở đây.
+            name: Ngưỡng Mộ
+        aficionado:
+            description: Đã ghé thăm 100 ngày liên tiếp
+            long_description: |
+                Huy hiệu này được trao cho những người ghé thăm liên tục 100 ngày. Như vậy là hơn ba tháng rồi!
+            name: Đam Mê
+        anniversary:
+            description: Thành viên hoạt động trong một năm, đăng ít nhất một tút
+            long_description: |
+                Huy hiệu này được trao khi bạn đã là thành viên được một năm và có ít nhất một tút trong năm đó. Cảm ơn bạn đã đồng hành và đóng góp cho cộng đồng của chúng tôi. Chúng tôi không thể làm được điều này nếu không có bạn.
+            name: Kỷ Niệm
+        appreciated:
+            description: Nhận được 1 lượt thích khi đăng 20 tút
+            long_description: |
+                Huy hiệu này được trao khi bạn nhận được ít nhất một lượt thích trên 20 tút khác nhau. Cộng đồng rất thích những đóng góp của bạn vào các cuộc thảo luận ở đây!
+            name: Đánh Giá Cao
+        autobiographer:
+            description: Đã bổ sung <a href="%{base_uri}/my/preferences/profile">hồ sơ</a> thành viên
+            long_description: |
+                Huy hiệu này được trao khi bạn hoàn thành <a href="%{base_uri}/my/preferences/profile">hồ sơ người dùng</a> và chọn ảnh đại diện. Việc chia sẻ với cộng đồng về bản thân và sở thích của bạn sẽ giúp tạo nên một cộng đồng tốt hơn, gắn kết hơn. Hãy tham gia cùng chúng tôi!
+            name: Viết Tiểu Sử
+        badge_title_metadata: '%{display_name} huy hiệu trên %{site_title}'
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Được phép</a> dùng tất cả tính năng thiết yếu
+            name: Cơ Bản
+        campaigner:
+            description: Đã mời 3 thành viên
+            long_description: |
+                Huy hiệu này được trao khi bạn đã mời 3 người và những người này sau đó đã dành đủ thời gian trên trang web để trở thành thành viên cơ bản. Một cộng đồng sôi động cần có sự gia nhập đều đặn của những thành viên mới, những người thường xuyên tham gia và đóng góp những ý kiến mới vào các cuộc thảo luận.
+            name: Nhà Vận Động
+        champion:
+            description: Đã mời 5 thành viên
+            long_description: |
+                Huy hiệu này được trao khi bạn mời được 5 người và sau đó họ dành đủ thời gian trên trang web để trở thành thành viên chính thức. Tuyệt vời! Cảm ơn bạn đã góp phần làm phong phú thêm cộng đồng của chúng ta với những thành viên mới!
+            name: Nhà Vô Địch
+        crazy_in_love:
+            description: Đã thích %{max_likes_per_day} lần trong một ngày (20 ngày)
+            long_description: |
+                Huy hiệu này được trao khi bạn sử dụng hết %{max_likes_per_day} lượt thích hàng ngày của mình trong 20 ngày. Tuyệt vời! Bạn là một tấm gương sáng trong việc khuyến khích các thành viên khác trong cộng đồng!
+            name: Thích Điên Cuồng
+        devotee:
+            description: Đã ghé thăm 365 ngày liên tiếp
+            long_description: |
+                Huy hiệu này được trao cho những người ghé thăm liên tục 365 ngày. Wow, cả một năm!
+            name: Sùng Bái
+        editor:
+            description: Lần đầu tiên sửa tút
+            long_description: |
+                Huy hiệu này được trao cho lần đầu tiên khi bạn chỉnh sửa tút của mình. Mặc dù bạn không thể chỉnh sửa tút mãi mãi, nhưng việc chỉnh sửa được khuyến khích — bạn có thể cải thiện định dạng, sửa lỗi nhỏ hoặc thêm bất cứ điều gì bạn đã bỏ sót khi đăng tút lần đầu. Hãy chỉnh sửa để tút của bạn trở nên tốt hơn nữa!
+            name: Lần Đầu Sửa Tút
+        empathetic:
+            description: Nhận được 500 lượt thích và đã thích 1000 lần
+            long_description: |
+                Huy hiệu này được trao khi bạn có 500 tút được thích và đáp lại bằng 1000 lượt thích trở lên. Tuyệt vời! Bạn là một tấm gương về sự hào phóng và trân trọng lẫn nhau :two_hearts:.
+            name: Đồng Cảm
+        enthusiast:
+            description: Đã ghé thăm 10 ngày liên tiếp
+            long_description: |
+                Huy hiệu này được trao khi bạn ghé thăm liên tục 10 ngày. Cảm ơn bạn đã đồng hành cùng chúng tôi hơn một tuần!
+            name: Hăng Hái
+        famous_link:
+            description: Nhận được 1000 lượt click cho một link bên ngoài
+            long_description: |
+                Huy hiệu này được trao khi link bạn chia sẻ nhận được 1000 lượt xem. Wow! Bạn đã đăng một liên kết giúp cải thiện đáng kể cuộc thảo luận bằng cách bổ sung các chi tiết, ngữ cảnh và thông tin cần thiết. Làm tốt lắm!
+            name: Link Bá Đạo
+        first_emoji:
+            description: Lần đầu tiên sử dụng Emoji trong tút
+            long_description: |
+                Huy hiệu này được trao lần đầu tiên khi bạn thêm emoji vào tút của mình :thumbsup:. Emoji cho phép bạn truyền tải cảm xúc trong tút của mình, từ hạnh phúc :smiley: đến buồn bã :anguished: đến tức giận :angry: và tất cả mọi cảm xúc ở giữa :sunglasses:. Chỉ cần gõ dấu hai chấm (:) hoặc nhấn nút emoji trên thanh công cụ trong trình soạn thảo để chọn từ hàng trăm lựa chọn :ok_hand:
+            name: Lần Đầu Emoji
+        first_flag:
+            description: Lần đầu tiên báo cáo một tút
+            long_description: |
+                Huy hiệu này được trao cho lần đầu tiên khi bạn báo cáo một tút. Báo cáo là cách tất cả chúng ta cùng nhau giúp giữ cho diễn đàn này luôn thân thiện với mọi người. Nếu bạn nhận thấy bất kỳ tút nào cần sự chú ý của người kiểm duyệt vì bất kỳ lý do gì, vui lòng đừng ngần ngại báo cáo. Nếu bạn thấy có vấn đề, hãy :flag_black: báo cáo!
+            name: Lần Đầu Báo Cáo
+        first_like:
+            description: Lần đầu tiên thích một tút
+            long_description: |
+                Huy hiệu này được trao cho lần đầu tiên bạn dùng nút :heart: để thích một tút. Thích tút là một cách tuyệt vời để cho các thành viên cộng đồng biết rằng những gì họ đăng là thú vị, hữu ích, hoặc vui vẻ. Hãy chia sẻ tình yêu!
+            name: Lần Đầu Thích
+        first_link:
+            description: Lần đầu tiên thêm một liên kết tới chủ đề khác
+            long_description: |
+                Huy hiệu này được trao cho lần đầu tiên bạn thêm link đến một chủ đề khác. Việc liên kết các chủ đề giúp người đọc khác tìm thấy các cuộc thảo luận liên quan thú vị, bằng cách hiển thị các kết nối giữa các chủ đề theo cả hai chiều. Hãy thoải mái liên kết!
+            name: Lần Đầu Liên Kết
+        first_mention:
+            description: Lần đầu tiên nhắc đến một thành viên khác trong tút
+            long_description: |
+                Huy hiệu này được trao cho lần đầu tiên khi bạn nhắc đến ai đó (@username) trong tút của mình. Mỗi lần nhắc đến sẽ tạo ra một thông báo gửi đến người đó, để họ biết về tút của bạn. Chỉ cần bắt đầu bằng cách gõ ký hiệu @ để nhắc đến đến bất kỳ thành viên nào hoặc, nếu được cho phép, nhóm – đó là một cách thuận tiện để thu hút sự chú ý của họ.
+            name: Lần Đầu Nhắc Đến
+        first_onebox:
+            description: Lần đầu tiên đăng một link dạng onebox
+            long_description: |
+                Huy hiệu này được trao cho lần đầu tiên bạn đăng một link trên một dòng riêng biệt, link đó sẽ tự động mở rộng thành một hộp thông tin bao gồm tóm tắt, tiêu đề và (nếu có) hình ảnh.
+            name: Lần Đầu Onebox
+        first_quote:
+            description: Lần đầu tiên trích dẫn một tút
+            long_description: |
+                Huy hiệu này được trao cho lần đầu tiên bạn trích dẫn một tút trong câu trả lời của mình. Việc trích dẫn những phần liên quan từ các tút trước đó trong câu trả lời giúp duy trì sự liên kết giữa các cuộc thảo luận và giữ đúng chủ đề. Cách dễ nhất để trích dẫn là bôi đen một phần của tút, sau đó nhấn bất kỳ nút trả lời nào. Hãy trích dẫn thoải mái!
+            name: Lần Đầu Trích Dẫn
+        first_reply_by_email:
+            description: Lần đầu tiên trả lời một tút bằng email
+            long_description: |
+                Huy hiệu này được trao cho lần đầu tiên bạn trả lời tút qua email :e-mail:.
+            name: Lần Đầu Trả Lời Email
+        first_share:
+            description: Lần đầu tiên chia sẻ một tút
+            long_description: |
+                Huy hiệu này được trao cho lần đầu tiên khi bạn chia sẻ link đến một câu trả lời hoặc chủ đề bằng nút chia sẻ. Chia sẻ link là một cách tuyệt vời để giới thiệu những cuộc thảo luận thú vị với mọi người và phát triển cộng đồng của bạn.
+            name: Lần Đầu Chia Sẻ
+        gives_back:
+            description: Nhận được 100 lượt thích và đã thích 100 lần
+            long_description: |
+                Huy hiệu này được trao khi bạn có 100 tút được thích và đã thích 100 hoặc hơn tút khác. Cảm ơn bạn đã chia sẻ niềm vui!
+            name: Trả Ơn
+        good_post:
+            description: Nhận được 25 lượt thích cho một trả lời
+            long_description: |
+                Huy hiệu này được trao khi câu trả lời của bạn nhận được 25 lượt thích. Câu trả lời của bạn rất xuất sắc và đã làm cho cuộc trò chuyện trở nên thú vị hơn nhiều.
+            name: Trả Lời Xịn
+        good_share:
+            description: Chia sẻ một tút có 300 lượt truy cập
+            name: Chia Sẻ Tốt
+        good_topic:
+            description: Nhận được 25 lượt thích cho một chủ đề
+            long_description: |
+                Huy hiệu này được trao khi chủ đề của bạn nhận được 25 lượt thích. Bạn đã khởi xướng một cuộc thảo luận sôi nổi thu hút sự quan tâm của cộng đồng.
+            name: Chủ Đề Xịn
+        great_post:
+            description: Nhận được 50 lượt thích cho một trả lời
+            long_description: |
+                Huy hiệu này được trao khi câu trả lời của bạn nhận được 50 lượt thích. Tuyệt vời! Câu trả lời của bạn thật truyền cảm hứng, thú vị, hài hước hoặc sâu sắc và cộng đồng rất yêu thích nó!
+            name: Trả Lời Bá Đạo
+        great_share:
+            description: Chia sẻ một tút có 1000 lượt truy cập
+            name: Chia Sẻ Tuyệt Vời
+        great_topic:
+            description: Nhận được 50 lượt thích cho một chủ đề
+            long_description: |
+                Huy hiệu này được trao khi chủ đề của bạn nhận được 50 lượt thích. Bạn đã khởi xướng một cuộc thảo luận hấp dẫn và cộng đồng đã cực kỳ thích!
+            name: Chủ Đề Bá Đạo
+        higher_love:
+            description: Đã thích %{max_likes_per_day} lần trong một ngày (5 ngày)
+            long_description: |
+                Huy hiệu này được trao khi bạn sử dụng hết %{max_likes_per_day} lượt thích hàng ngày của mình trong 5 ngày. Cảm ơn bạn đã dành thời gian tích cực khuyến khích những cuộc trò chuyện hay nhất mỗi ngày!
+            name: Người Gieo Thích
+        hot_link:
+            description: Nhận được 300 lượt click cho một link bên ngoài
+            long_description: |
+                Huy hiệu này được trao khi link bạn chia sẻ nhận được 300 lượt xem. Cảm ơn bạn đã đăng một liên kết hữu ích, bổ sung thêm ngữ cảnh thú vị cho cuộc thảo luận và làm sáng tỏ vấn đề!
+            name: Link Xịn
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Được phép</a> chỉnh sửa toàn trang, ghim, đóng, lưu trữ, tách và gộp, thích nhiều hơn
+            name: Nhà Lãnh Đạo
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Được phép</a> mời, nhắn tin nhóm, thích nhiều hơn
+            name: Nâng Cao
+        new_user_of_the_month:
+            name: Thành Viên Mới Của Tháng
+        nice_post:
+            description: Nhận được 10 lượt thích cho một trả lời
+            long_description: |
+                Huy hiệu này được trao khi câu trả lời của bạn nhận được 10 lượt thích. Câu trả lời của bạn đã gây ấn tượng với cộng đồng và giúp thúc đẩy cuộc thảo luận.
+            name: Trả Lời Hay
+        nice_share:
+            description: Chia sẻ một tút có 25 lượt truy cập
+            name: Chia Sẻ Hay
+        nice_topic:
+            description: Nhận được 10 lượt thích cho một chủ đề
+            long_description: |
+                Huy hiệu này được trao khi chủ đề của bạn nhận được 10 lượt thích. Bạn đã khởi xướng một cuộc thảo luận thú vị mà cộng đồng yêu thích.
+            name: Chủ Đề Hay
+        out_of_love:
+            description: Đã thích %{max_likes_per_day} lần trong một ngày
+            long_description: |
+                Huy hiệu này được trao khi bạn sử dụng hết %{max_likes_per_day} lượt thích hàng ngày của mình. Việc dành chút thời gian để thích những tút mà bạn yêu thích và đánh giá cao sẽ khuyến khích các thành viên khác trong cộng đồng tạo ra nhiều cuộc thảo luận tuyệt vời hơn nữa trong tương lai.
+            name: Hết Lượt Thích
+        popular_link:
+            description: Nhận được 50 lượt click cho một link bên ngoài
+            long_description: |
+                Huy hiệu này được trao khi link bạn chia sẻ nhận được 50 lượt xem. Cảm ơn bạn đã đăng một liên kết hữu ích, bổ sung thêm ngữ cảnh thú vị cho cuộc thảo luận!
+            name: Link Hay
+        promoter:
+            description: Đã mời 1 thành viên
+            long_description: |
+                Huy hiệu này được trao khi bạn mời ai đó tham gia cộng đồng thông qua nút mời trên trang cá nhân của bạn hoặc ở cuối chủ đề. Mời bạn bè có thể quan tâm đến các cuộc thảo luận cụ thể là một cách tuyệt vời để giới thiệu những người mới đến với cộng đồng của chúng ta, vì vậy cảm ơn bạn!
+            name: Nhà Quảng Bá
+        read_guidelines:
+            description: Đã đọc <a href="%{base_uri}/guidelines">quy định cộng đồng</a>
+            long_description: |
+                Huy hiệu này được trao cho người <a href="%{base_uri}/guidelines">đã đọc hướng dẫn cộng đồng</a>. Tuân thủ và chia sẻ những hướng dẫn đơn giản này giúp xây dựng một cộng đồng an toàn, vui vẻ và bền vững cho tất cả mọi người. Luôn nhớ rằng có một người khác, rất giống bạn, ở phía bên kia màn hình. Hãy tử tế!
+            name: Đọc Hướng Dẫn
+        reader:
+            description: Đã đọc từng trả lời trong một chủ đề có hơn 100 trả lời
+            long_description: |
+                Huy hiệu này được trao cho lần đầu tiên bạn đọc một chủ đề dài với hơn 100 trả lời. Theo dõi sát sao một cuộc thảo luận giúp bạn hiểu được những quan điểm khác nhau, và giúp cho cuộc trò chuyện thú vị hơn. Bạn càng đọc, cuộc thảo luận càng tốt hơn. :slight_smile:
+            name: Ham Đọc
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Được phép</a> xếp lại chuyên mục, đổi tên, theo dõi các link wiki, thích nhiều hơn
+            name: Tích Cực
+        respected:
+            description: Nhận được 2 lượt thích khi đăng 100 tút
+            long_description: |
+                Huy hiệu này được trao khi bạn nhận được ít nhất 2 lượt thích trên 100 tút khác nhau. Cộng đồng bắt đầu tôn trọng những đóng góp của bạn vào các cuộc thảo luận ở đây.
+            name: Nể Trọng
+        thank_you:
+            description: Nhận được 20 lượt thích và đã thích 10 lần
+            long_description: |
+                Huy hiệu này được trao khi bạn có 20 tút được thích và đáp lại bằng 10 lượt thích trở lên. Khi ai đó thích tút của bạn, bạn cũng nên dành thời gian để thích những tút của người khác.
+            name: Cảm Ơn
+        welcome:
+            description: Lần đầu tiên được thích
+            long_description: |
+                Huy hiệu này được trao khi bạn nhận được lượt thích đầu tiên trên tút. Chúc mừng, bạn đã đăng tải nội dung mà các thành viên khác trong cộng đồng thấy thú vị, hay ho hoặc hữu ích!
+            name: Lần Đầu Được Thích
+        wiki_editor:
+            description: Lần đầu tiên chỉnh sửa một wiki
+            long_description: |
+                Huy hiệu này được trao khi lần đầu tiên bạn chỉnh sửa một bài viết wiki.
+            name: Lần Đầu Sửa Wiki
     category:
         uncategorized_description: Chủ đề không cần chuyên mục, hoặc không phù hợp với bất kỳ chuyên mục nào hiện có.
     date:
@@ -29,6 +254,17 @@ vi:
         user_must_edit: <p>Tút này đã bị báo cáo bởi cộng đồng và đang được ẩn tạm thời.</p>
         you_must_edit: <p>Tút của bạn đã báo cáo bởi cộng đồng. Vui lòng <a href="%{path}">xem tin nhắn của bạn</a>.</p>
     frequent_poster: Người Gửi Thường Xuyên
+    groups:
+        default_names:
+            admins: quản trị
+            everyone: Mọi người
+            moderators: điều hành
+            staff: nhân viên
+            trust_level_0: trust_level_0
+            trust_level_1: trust_level_1
+            trust_level_2: trust_level_2
+            trust_level_3: trust_level_3
+            trust_level_4: trust_level_4
     guidelines_topic:
         guidelines_title: Hướng dẫn
     home_title: Trang chủ

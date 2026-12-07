@@ -7,6 +7,151 @@ sq:
             title: Temë banderolë
         regular:
             title: Temë e zakonshme
+    badges:
+        admired:
+            description: Mori 5 pëlqime në 300 postime
+            long_description: |
+                Kjo stemë jepet kur merrni të paktën 5 pëlqime në 300 postime të ndryshme. Uau! Komuniteti e admiron mundin e shpeshtë dhe të një cilësie të lartë për bisedimet këtu.
+            name: I admiruar
+        anniversary:
+            description: Anëtar aktiv për një vit, postoi të paktën një herë
+            name: Përvjetor
+        appreciated:
+            description: Mori 1 pëlqim në 20 postime
+            long_description: |
+                Kjo stemë jepet kur merrni të paktën një pëlqim në 20 postime të ndryshme. Komunitetit i pëlqen mundi juaj nëpër bisedimet këtu!
+            name: I vlerësuar nga komuniteti
+        autobiographer:
+            name: Autobiograf
+        basic_user:
+            name: Anëtar i Thjeshtë
+        campaigner:
+            description: Ftoi 3 anëtarë të thjeshtë
+            name: Ambasador
+        champion:
+            description: Ftoi 5 anëtarë
+            name: Mega-ambasador
+        crazy_in_love:
+            name: Zemërluan
+        editor:
+            description: Redaktori i parë i postimit
+            name: Redaktor
+        empathetic:
+            description: Ka pëlqyer 500 postime dhe ka dhënë 1000 pëlqime
+            name: Empatik
+        famous_link:
+            description: Postoi një lidhje të jashtme që mori 1000 klikime
+            long_description: |
+                Kjo stemë jepet kur një lidhje që shpërndani merr 1000 klikime. Uau! Ju postuat një lidhje që ka përmirësuar bisedën duke shtuar detaje të rëndësishme, kontekst, dhe të dhëna. Punë e paqme!
+            name: Lidhje e famshme
+        first_emoji:
+            description: Përdori Emoji në një postim
+            name: Emoji i parë
+        first_flag:
+            description: Sinjalizoi një postim
+            name: Sinjalizimi i parë
+        first_like:
+            description: Pëlqeu një postim
+            long_description: |
+                Kjo stemë jepet kur për herë të parë ju pëlqeni një postim duke përdorur butonin :heart:. Të pëlqyerit e një postimi është një mënyrë shumë e mirë për t'u bërë të ditur anëtarëve të tjerë që postimi i tyre ishte interesant, i dobishëm, fantastik apo zbavitës. Shpërndaj dashuri!
+            name: Pëlqimi i Parë
+        first_link:
+            description: Shtoi një lidhje drejt një teme tjetër
+            long_description: |
+                Kjo stemë jepet kur për herë të parë shtoni një lidhje tek një temë tjetër. Duke lidhur tema ndihmoni lexuesit e tjerë të gjejnë biseda interesante që kanë lidhje, duke shfaqur lidhjen midisi temave nga të dyja anët. Shtoni lidhje lirisht!
+            name: Lidhja e parë
+        first_mention:
+            name: Përmendja e parë
+        first_onebox:
+            description: Postoi një lidhje në onebox
+            name: Onebox i Parë
+        first_quote:
+            description: Citoi një postim
+            name: Citimi i parë
+        first_reply_by_email:
+            long_description: |
+                Kjo stemë jepet herën e parë kur i përgjigjeni një postimi nëpërmjet email-it :e-mail:
+            name: Përgjigja e parë me email
+        first_share:
+            description: Shpërndau një postim
+            long_description: |
+                Kjo stemë jepet kur për herë të parë ju ndani një lidhje tek një përgjigje apo temë duke përdorur butonin e shpërndarjes. Të ndarët e lidhjeve është të tregosh biseda interesante me pjesën tjetër të botës dhe të rritësh komunitetitn tënd.
+            name: Shpërndarja e parë
+        gives_back:
+            description: Ka pëlqyer 100 postime dhe ka dhënë 100 pëlqime
+            long_description: |
+                Kjo stemë jepet kur keni 100 postime të pelqyera dhe jepni 100 apo më shumë pëlqime në këmbim. Faleminderit që parapaguani!
+            name: Jep e merr
+        good_post:
+            description: Mori 25 pëlqime në një përgjigje
+            name: Përgjigje goxha e mirë
+        good_share:
+            description: Ndau një postim me 300 vizitorë unikë
+            name: Shpërndarje goxha e mirë
+        good_topic:
+            description: Mori 25 pëlqime në një temë
+            name: Temë goxha e mirë
+        great_post:
+            description: Mori 50 pëlqime në një përgjigje
+            name: Përgjigje shumë e mirë
+        great_share:
+            description: Ndau një postim me 1000 vizitorë unikë
+            name: Shpërndarje shumë e mirë
+        great_topic:
+            description: Mori 50 pëlqime në një temë
+            name: Temë shumë e mirë
+        higher_love:
+            name: Zemërhapur
+        hot_link:
+            description: Postoi një lidhje të jashtme që mori 300 klikime
+            long_description: |
+                Kjo stemë jepet kur një lidhje që shpërndatë merr 300 klikime. Faleminderit që postuat një lidhje interesante që e shpuri bisedën përpara dhe ndezi diskutimin!
+            name: Lidhje shumë popullore
+        leader:
+            name: Udhëheqës
+        member:
+            name: Anëtar
+        nice_post:
+            description: Mori 10 pëlqime në një përgjigje
+            name: Përgjigje e mirë
+        nice_share:
+            description: Ndau një postim me 25 vizitorë unikë
+            name: Shpërndarje e mirë
+        nice_topic:
+            description: Mori 10 pëlqime në një temë
+            name: Temë e mirë
+        out_of_love:
+            name: Me zemër të zbrazur
+        popular_link:
+            description: Postoi një lidhje të jashtme që mori 50 klikime
+            long_description: |
+                Kjo stemë jepet kur një lidhje që ndatë merr 50 klikime. Faleminderit që postuat një lidhje të dobishme që rriti intersimin në bisedë.
+            name: Lidhje popullore
+        promoter:
+            description: Ftoi një anëtar të ri në faqe
+            name: Promotor
+        read_guidelines:
+            name: Lexoi Udhëzimet
+        reader:
+            description: Lexoi çdo përgjigje në një temë me mbi 100 përgjigje
+            long_description: |
+                Kjo stemë jepet për herën e parë kur lexoni një temë të gjatë me më tepër se 100 përgjigje. Kur lexon një bisedë ndihmon në ndjekjen e diskutimit, kupton këndvështrimet e ndryshme, dhe çon në biseda më interesante. Sa më shumë lexon, aq më e mirë bëhet biseda. Siç na pëlqen ta themi, të Lexuarit është Themelore! :slight_smile:
+            name: Lexues
+        regular:
+            name: I zakonshëm
+        respected:
+            description: Mori 2 pëlqime në 100 postime
+            long_description: |
+                Kjo stemë jepet kur merrni të paktën 2 pëlqime në 100 postime të ndryshme. Po fitoni respektin e komunitetit për mundin e shumtë nëpër bisedimet këtu.
+            name: I respektuar
+        thank_you:
+            description: Ka pëlqyer 20 postime dhe ka dhënë 10 pëlqime
+            long_description: |
+                Kjo stemë jepet kur keni 20 postime të pelqyera dhe jepni 10 apo më shumë pëlqime në këmbim. Kur dikush pëlqen postimet tuaja, ju gjeni kohën të pëlqeni çfarë të tjerët postojnë, gjithashtu.
+            name: Faleminderit
+        welcome:
+            description: Mori një pëlqim
+            name: Mirë se vini
     date:
         month_names:
             - null
@@ -26,6 +171,17 @@ sq:
     flagging:
         user_must_edit: <p>Kjo temë u sinjalizua nga komuniteti dhe është fshehur përkohësisht.</p>
     frequent_poster: Postues i shpeshtë
+    groups:
+        default_names:
+            admins: admins
+            everyone: të gjithë
+            moderators: moderatorët
+            staff: stafi
+            trust_level_0: trust_level_0
+            trust_level_1: trust_level_1
+            trust_level_2: trust_level_2
+            trust_level_3: trust_level_3
+            trust_level_4: trust_level_4
     guidelines_topic:
         guidelines_title: Udhëzimet
     home_title: Kryefaqja

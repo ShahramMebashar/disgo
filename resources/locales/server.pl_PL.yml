@@ -7,6 +7,261 @@ pl_PL:
             title: Ustaw jako baner
         regular:
             title: Zwykły temat
+    badges:
+        admired:
+            description: Otrzymano 5 polubień w 300 wpisach
+            long_description: |
+                Ta odznaka jest przyznawana, gdy otrzymasz przynajmniej 5 polubień na 300 różnych wpisach. Wow! Społeczność docenia twój częsty i wysokiej jakości wkład w konwersacje.
+            name: Podziwiany
+        aficionado:
+            description: Odwiedziono 100 kolejnych dni
+            long_description: |
+                Ta odznaka jest przyznawana za odwiedzanie forum przez 100 kolejnych dni. To więcej niż trzy miesiące!
+            name: Miłośnik
+        anniversary:
+            description: Aktywność przez rok, co najmniej jeden wpis
+            long_description: |
+                Ta odznaka jest przyznawana, gdy jesteś członkiem od roku i masz co najmniej jeden post w tym roku. Dziękujemy za pozostawanie w pobliżu i wkład w naszą społeczność. Nie moglibyśmy tego zrobić bez Ciebie.
+            name: Rocznica
+        appreciated:
+            description: Otrzymano 1 polubienie w 20 wpisach
+            long_description: |
+                Ta odznaka jest przyznawana, gdy otrzymasz przynajmniej 20 polubień różnych wpisów. Społeczność lubi twój wkład do konwersacji!
+            name: Doceniony
+        autobiographer:
+            description: Wypełniono<a href="%{base_uri}/my/preferences/profile">profil</a>użytkownika
+            long_description: |
+                Ta odznaka jest przyznawana za wypełnienie <a href="%{base_uri}/my/preferences/profile">profilu użytkownika</a>i wybranie zdjęcia profilowego. Dając się lepiej poznać i pokazując swoje zainteresowania czynisz społeczność lepszą i silniej związaną. Dołącz do nas!
+            name: Autobiograf
+        badge_title_metadata: '%{display_name} odznaka na %{site_title}'
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Otrzymano</a> wszystkie niezbędne funkcje społeczności.
+            long_description: |
+                Ta odznaka jest przyznawana za zdobycie 1. poziomu zaufania. Dziękujemy, że jesteś z nami i czytasz różne tematy, aby poznać naszą społeczność. Ograniczenia nałożone na Ciebie jako na nowego użytkownika / nową użytkowniczkę zostały zniesione i otrzymujesz dostęp do wszystkich niezbędnych funkcji społecznościowych, takich jak wysyłanie wiadomości prywatnych, flagowanie wpisów, edytowanie wiki czy możliwość dodawania wielu obrazków i linków we wpisach.
+            name: Podstawowy
+        campaigner:
+            description: Zaproszenie 3 użytkowników
+            long_description: |
+                Ta odznaka jest przyznawana, gdy zaprosiłeś/łaś 3 osoby, które następnie spędziły wystarczająco dużo czasu na stronie, aby stać się regularnymi użytkownikami. Żywa społeczność potrzebuje regularnego napływu nowych osób, które regularnie uczestniczą i dodają swoje opinie do dyskusji.
+            name: Działacz
+        champion:
+            description: Zaproszono 5 użytkowników
+            long_description: |
+                Ta odznaka jest przyznawana, gdy zaprosisz 5 osób, które następnie spędziły w witrynie wystarczająco dużo czasu, aby zostać pełnoprawnymi użytkownikami. Wow! Dziękujemy za rozszerzenie różnorodności naszej społeczności o nowe osoby!
+            name: Mistrz
+        crazy_in_love:
+            description: Użyto %{max_likes_per_day} polubień w ciągu dnia 20 razy
+            long_description: |
+                Ta odznaka jest przyznawana, gdy wykorzystasz wszystkie %{max_likes_per_day} swoich codziennych polubień przez 20 dni. Wow! Jesteś wzorem do naśladowania, jeśli chodzi o zachęcanie do dyskusji innych członków naszej społeczności!
+            name: Szaleńczo zakochany
+        devotee:
+            description: Odwiedziono 365 kolejnych dni
+            long_description: |
+                Ta odznaka jest przyznawana za odwiedzanie forum przez 365 kolejnych dni. Wow, to cały rok!
+            name: Wielbiciel
+        editor:
+            description: Pierwsza edycja
+            long_description: |
+                Ta odznaka jest przyznawana, gdy po raz pierwszy edytujesz jeden ze swoich postów. Chociaż nie będziesz mógł/mogła edytować swoich postów na zawsze, zachęcamy do edycji - możesz poprawić formatowanie, naprawić drobne błędy lub dodać wszystko, co przegapiłeś, gdy pisałeś/łaś swój post po raz pierwszy. Edytuj, aby Twoje posty były jeszcze lepsze!
+            name: Edytor
+        empathetic:
+            description: Ma 500 polubionych wpisów i dał 1000 polubień
+            long_description: |
+                Ta odznaka jest przyznawana, gdy posiadasz 500 polubionych postów i oddałeś/łaś 1000 lub więcej polubień w zamian. Wow! Jesteś wzorem hojności i wzajemnego uznania :two_hearts:.
+            name: Empatyczny
+        enthusiast:
+            description: Odwiedziono 10 kolejnych dni
+            long_description: |
+                Ta odznaka jest przydzielana za odwiedzanie 10 dni pod rząd.
+                Dziękujemy za bycie z nami przez ponad tydzień!
+            name: Entuzjasta
+        errors:
+            cant_delete_system_badge: Odznak systemowych nie można usunąć.
+        famous_link:
+            description: Opublikowanie zewnętrznego linku, który otrzymał co najmniej 1000 kliknięć
+            long_description: |
+                Ta odznaka jest przyznawana, gdy link, który udostępniłeś/łaś zostanie otwarty przynajmniej 1000 razy. Wow! Udostępniłeś/łaś link, który wyraźnie przyczynił się do ulepszenia konwersacji poprzez dodanie niezbędnych szczegółów, zawartości i informacji. Dobra robota!
+            name: Popularny link
+        first_emoji:
+            description: Użyto emotikony we wpisie
+            long_description: |
+                Ta odznaka jest przyznawana za pierwszym razem, gdy dodasz Emoji do swojego posta :thumbsup:. Emoji pozwalają wyrazić emocje w swoich wypowiedziach, od szczęścia :smiley: przez smutek :anguished: po złość :angry: i wszystko pomiędzy :sunglasses:. Po prostu wpisz : (dwukropek) lub naciśnij przycisk Emoji na pasku narzędzi w edytorze, aby wybrać spośród setek opcji do wyboru :ok_hand:
+            name: Pierwsze Emoji
+        first_flag:
+            description: Oflagowano wpis
+            long_description: |
+                Ta odznaka jest przyznawana za pierwszym oflagowaniem posta. Dzięki flagowaniu wszyscy pomagamy utrzymać to miejsce przyjaznym dla wszystkich. Jeśli zauważysz jakiekolwiek posty, które z jakiegokolwiek powodu wymagają uwagi moderatora, nie wahaj się ich oflagować. Jeśli widzisz problem, :flag_black: oflaguj go!
+            name: Pierwsza flaga
+        first_like:
+            description: Polubiono wpis
+            long_description: |
+                Ta odznaka jest przyznawana, gdy po raz pierwszy polubisz wpis poprzez przycisk :heart:. Dokonywanie polubień jest świetnym sposobem aby poinformować członków społeczności, że ich wpis jest naprawdę interesujący, przydatny, fajny, zabawny. Dziel się miłością!
+            name: Pierwsze polubienie
+        first_link:
+            description: Dodano wewnętrzny link do innego tematu
+            long_description: |
+                Ta odznaka jest przyznawana, kiedy po raz pierwszy podajesz link do innego tematu w odpowiedzi. Udostępnianie tematów pomaga innym czytającym w odnalezieniu powiązanych interesujących dyskusji, pokazując związki między tematami w obydwu kierunkach.
+            name: Pierwszy link
+        first_mention:
+            description: Wspomniano o użytkowniku we wpisie
+            long_description: |
+                Ta plakietka jest przyznawana, gdy po raz pierwszy wspomnisz czyjąś @nazwę użytkownika w swoim poście. Każda wzmianka generuje powiadomienie do tej osoby, aby ta wiedziała o Twoim poście. Po prostu zacznij wpisywać @ (w symbolu), aby wspomnieć o dowolnym użytkowniku lub, jeśli jest to dozwolone, grupie - jest to wygodny sposób zwrócenia uwagi.
+            name: Pierwsze Wspomnienie
+        first_onebox:
+            description: Dodany link został poddany funkcji oneboxe
+            long_description: |
+                Ta odznaka jest przyznawana za pierwszym razem, gdy publikujesz link w osobnym wierszu, który automatycznie rozwija się w ramkę z podsumowaniem, tytułem i (jeśli jest dostępne) zdjęciem.
+            name: Pierwszy Onebox
+        first_quote:
+            description: Zacytowano wpis
+            long_description: |
+                Ta odznaka jest przyznawana, gdy po raz pierwszy zacytujesz post w swojej odpowiedzi. Cytowanie w odpowiedzi odpowiednich fragmentów wcześniejszych postów pomaga utrzymać dyskusję na temat. Najłatwiejszym sposobem cytowania jest zaznaczenie fragmentu wpisu, a następnie naciśnięcie dowolnego przycisku odpowiedzi. Cytuj hojnie!
+            name: Pierwszy cytat
+        first_reply_by_email:
+            description: Odpowiedział na wpis poprzez email
+            long_description: |
+                Ta odznaka jest przyznawana kiedy pierwszy raz odpowiesz na post przez e-mail. :e-mail:
+            name: Pierwsza Odpowiedz przez Email
+        first_share:
+            description: Udostępniono wpis
+            long_description: |
+                Ta odznaka jest przyznawana, kiedy po raz pierwszy dzielisz się linkiem odpowiedzi albo tematu, posługując się przyciskiem "Prześlij". Dzielenie się linkami to znakomity sposób na pokazanie ciekawej dyskusji innym i na powiększenie grona znajomych.
+            name: Pierwsze udostępnienie
+        gives_back:
+            description: Ma 100 polubionych wpisów i dał 100 polubień
+            long_description: |
+                Ta odznaka jest przyznawana, gdy masz co najmniej 100 polubionych wpisów i dałeś/łaś w zamian 100 lub więcej polubień. Dziękujemy za twoją aktywność!
+            name: Daje coś od siebie
+        good_post:
+            description: Otrzymano 25 polubień w odpowiedzi
+            long_description: |
+                Ta odznaka jest przyznawana, gdy Twoja odpowiedź otrzyma 25 polubień. Twoja odpowiedź była wyjątkowa i uczyniła rozmowę o wiele bardziej interesującą.
+            name: Dobra odpowiedź
+        good_share:
+            description: Udostępniono wpis z 300 unikalnymi odwiedzającymi.
+            long_description: |
+                Ta odznaka jest przyznawana za udostępnienie linku, który kliknęło 300 unikalnych użytkowników z zewnątrz. Dobra robota! Udało Ci się zaprezentować grupie nowych osób świetną dyskusję i pomóc tej społeczności się rozwinąć.
+            name: Dobre udostępnienie
+        good_topic:
+            description: Otrzymano 25 polubień w temacie.
+            long_description: |
+                Ta odznaka jest przyznawana, gdy Twój temat uzyska 25 polubień. Rozpocząłeś/łaś ożywioną rozmowę, wokół której zebrała się społeczność.
+            name: Dobry Temat
+        great_post:
+            description: Otrzymano 50 polubień w odpowiedzi
+            long_description: |
+                Ta odznaka jest przyznawana, gdy Twoja odpowiedź otrzyma 50 polubień. Wow! Twoja odpowiedź była inspirująca, fascynująca, zabawna lub wnikliwa, a społeczność ją pokochała!
+            name: Świetna odpowiedź
+        great_share:
+            description: Udostępniono wpis z 1000 unikalnych odwiedzających.
+            long_description: |
+                Ta odznaka jest przyznawana za udostępnienie linku, który kliknęło 1000 unikalnych użytkowników z zewnątrz. Wow! Udało Ci się dotrzeć z ciekawą dyskusją do ogromnej, nowej publiczności i znacząco pomóc nam w rozwoju naszej społeczności!
+            name: Świetne udostępnienie
+        great_topic:
+            description: Otrzymano 50 polubień w temacie.
+            long_description: |
+                Ta odznaka jest przyznawana, gdy Twój temat uzyska 50 polubień. Rozpocząłeś/łaś fascynującą rozmowę, a społeczność pokochała ożywioną dyskusję, która zaowocowała w dobry temat!
+            name: Świetny Temat
+        higher_love:
+            description: Użyto %{max_likes_per_day} polubień w ciągu dnia 5 razy
+            long_description: |
+                Ta odznaka jest przyznawana, gdy wykorzystasz wszystkie %{max_likes_per_day} swoich codziennych polubień przez 5 dni. Dziękujemy za poświęcenie czasu na aktywne zachęcanie użytkowników do nowych rozmów każdego dnia!
+            name: Wyższa miłość
+        hot_link:
+            description: Opublikowanie zewnętrznego linku, który otrzymał co najmniej 300 kliknięć
+            long_description: |
+                Ta odznaka jest przyznawana, gdy link, który udostępniłeś/łaś zostanie otwarty przynajmniej 300 razy. Dziękujemy za udostępnienie ciekawe linku, który pozwolił rozwinąć konwersację i dodać nowy punkt widzenia dyskusji!
+            name: Gorący link
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Przyznano</a> możliwość globalnej edycji, przypinania, zamykania, archiwizacji, dzielenia i scalania tematów oraz więcej polubień
+            long_description: |
+                Ta odznaka jest przyznawana za zdobycie 4. poziomu zaufania. Jesteś wybranym przez zespół administracyjny weteranem i stawiasz dobry przykład reszcie społeczności poprzez swoje akcje i wypowiedzi. Możesz edytować wszystkie wpisy i dokonywać akcji typowych dla moderatorów: przypinania, zamykania, zastrzeżenia, archiwizowania, dzielenia i scalania tematów.
+            name: Weteran
+        mass_award:
+            errors:
+                badge_disabled: Najpierw włącz odznakę %{badge_name}.
+                cant_grant_multiple_times: Nie można wielokrotnie przyznać odznaki %{badge_name} pojedynczemu użytkownikowi.
+                invalid_csv: Natrafiliśmy na błąd w linii %{line_number}. Upewnij się, że plik CSV zawiera jeden adres w każdej linii.
+                too_many_csv_entries:
+                    few: Za dużo wpisów w pliku CSV. Podaj plik CSV zawierający nie więcej niż %{count} wpisów.
+                    many: Za dużo wpisów w pliku CSV. Podaj plik CSV zawierający nie więcej niż %{count} wpisów.
+                    one: Za dużo wpisów w pliku CSV. Podaj plik CSV zawierający nie więcej niż %{count} wpis.
+                    other: Za dużo wpisów w pliku CSV. Podaj plik CSV zawierający nie więcej niż %{count} wpisów.
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Przyznano</a> możliwość zapraszania, wysyłania wiadomości grupowych, więcej polubień
+            long_description: |
+                Ta odznaka jest przyznawana za zdobycie 2. poziomu zaufania. Dziękujemy za prawdziwe włączenie się w naszą społeczeność poprzez udzielanie się przez ostatnich kilka tygodni. Możesz teraz wysyłać zaproszenia ze swojej strony użytkownika lub z tematów, tworzyć konwersacje grupowe i otrzymywać dziennie więcej polubień.
+            name: Uczestnik
+        new_user_of_the_month:
+            description: Wybitny wkład w pierwszym miesiącu
+            long_description: |
+                Ta odznaka jest przyznawana, aby pogratulować dwóm użytkownikom każdego miesiąca za ich wkład w rozwój; mierzone na podstawie tego jak często ich wpisy dostawały polubienia i przez kogo.
+            name: Nowy Użytkownik Miesiąca
+        nice_post:
+            description: Otrzymano 10 polubień w odpowiedzi
+            long_description: |
+                Ta odznaka jest przyznawana, gdy Twoja odpowiedź otrzyma 10 polubień. Twoja odpowiedź wywarła wrażenie na społeczności i pomogła posunąć rozmowę do przodu.
+            name: Niezła odpowiedź
+        nice_share:
+            description: Udostępniono wpis z 25 unikalnymi odwiedzającymi.
+            long_description: |
+                Ta odznaka jest przyznawana za udostępnienie linku, który kliknęło 25 unikalnych użytkowników z zewnątrz. Dziękujemy za dzielenie się informacjami o naszych dyskusjach i o tej społeczności.
+            name: Niezłe udostępnienie
+        nice_topic:
+            description: Otrzymano 10 polubień w temacie.
+            long_description: |
+                Ta odznaka jest przyznawana, gdy Twój temat uzyska 10 polubień. Rozpocząłeś/łaś interesującą rozmowę, która spodobała się społeczności.
+            name: Niezły Temat
+        out_of_love:
+            description: Wykorzystano %{max_likes_per_day} polubień w ciągu dnia
+            long_description: |
+                Ta odznaka jest przyznawana, gdy wykorzystasz wszystkie %{max_likes_per_day} swoich codziennych polubień. Pamiętając o tym, aby poświęcić chwilę i polubić posty, które lubisz i cenisz, zachęcasz innych członków społeczności do tworzenia jeszcze lepszych dyskusji w przyszłości.
+            name: Z miłości
+        popular_link:
+            description: Opublikowanie zewnętrznego linku, który otrzymał co najmniej 50 kliknięć
+            long_description: |
+                Ta odznaka jest przyznawana, gdy link, który udostępniłeś/łaś zostanie otwarty przynajmniej 50 razy. Dziękujemy za dodawanie przydatnych linków, które mają wyraźny wkład w zawartość konwersacji!
+            name: Popularny link
+        promoter:
+            description: Zaproszenie użytkownika
+            long_description: |
+                Ta odznaka jest przyznawana, gdy zaprosisz kogoś do społeczności za pomocą przycisku zapraszania na stronie użytkownika lub w dolnej części tematu. Zapraszanie znajomych, którzy mogą być zainteresowani konkretnymi dyskusjami, to świetny sposób na wprowadzenie nowych osób do naszej społeczności, więc dzięki!
+            name: Promotor
+        read_guidelines:
+            description: Przeczytaj <a href="%{base_uri}/guidelines">wytyczne dla społeczności</a>
+            long_description: |
+                Ta odznaka jest przyznana za przeczytanie <a href="%{base_uri}/guidelines">wytycznych społeczności</a>. Przestrzeganie tych prostych zasad i dzielenie się nimi pomaga zbudować bezpieczną, zabawną i zrównoważoną społeczność dla wszystkich użytkowników. Zawsze pamiętaj, że po drugiej stronie ekranu jest inny człowiek, bardzo podobny do Ciebie. Bądź miły!
+            name: Przeczytany przewodnik
+        reader:
+            description: Przeczytanie każdego odpowiedzi w temacie z ponad 100 wpisami
+            long_description: |
+                Ta odznaka jest przyznawana, gdy po raz pierwszy przeczytasz dłuższy temat z więcej niż 100 wpisami. Dokładne czytanie konwersacji pozwala na śledzenie dyskusji, zrozumienie różnych punktów widzenia i prowadzi do bardziej interesującej konwersacji. Im więcej czytasz, tym lepsza staję się konwersacja. Lubimy powtarzać, że czytanie to właśnie fundament! :slight_smile:
+            name: Czytelnik
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Przyznano</a>możliwość zmiany kategorii i nazwy, tworzenie linków dofollow, wiki, więcej polubień
+            long_description: |
+                Ta odznaka jest przyznawana, gdy osiągniesz poziom zaufania 3. Dziękujemy za regularny udział w naszej społeczności przez okres kilku miesięcy. Jesteś teraz jednym z najbardziej aktywnych czytelników i wiarygodnym współtwórcą, który sprawia, że nasza społeczność jest wspaniała. Możesz teraz zmieniać kategorie i nazwy tematów, korzystać z potężniejszych flag spamu, a także otrzymasz znacznie więcej polubień dziennie.
+            name: Stały bywalec
+        respected:
+            description: Otrzymano 2 polubienia w 100 wpisach
+            long_description: |
+                Ta odznaka jest przyznawana, gdy otrzymasz przynajmniej 2 polubienia na 100 różnych wpisach. Społeczność zaczyna szanować twój wkład do konwersacji.
+            name: Szanowany
+        thank_you:
+            description: Ma 20 polubionych wpisów i dał 10 polubień
+            long_description: |
+                Ta odznaka jest przyznawana, gdy masz co najmniej 20 polubionych wpisów i dałeś/łaś w zamian 10 lub więcej polubień. Gdy ktoś polubi twój wpis, znajdź czas, by polubić również wpisy innych użytkowników.
+            name: Dziękuje
+        welcome:
+            description: Otrzymano polubienie
+            long_description: |
+                Ta odznaka jest przyznawana za otrzymanie pierwszego polubienia przy wpisie. Gratulacje, napisałeś/napisałaś coś, co inni użytkownicy uznali za interesujące, fajne lub użyteczne!
+            name: Powitanie
+        wiki_editor:
+            description: Pierwsza edycja Wiki
+            long_description: |
+                Ta odznaka jest przyznawana za pierwszą edycję wpisu na wiki.
+            name: Redaktor Wiki
     category:
         uncategorized_description: Tematy które nie potrzebują kategorii, albo nie nadają się do żadnej innej.
     category_types:
@@ -37,6 +292,31 @@ pl_PL:
         user_must_edit: <p>Ten wpis został oflagowany przez społeczność i został tymczasowo ukryty.</p>
         you_must_edit: <p>Twój wpis został oflagowany przez społeczność. Sprawdź <a href="%{path}">swoje prywatne wiadomości</a>.</p>
     frequent_poster: Aktywny uczestnik
+    groups:
+        default_descriptions:
+            admins: Odpowiedzialny za konfigurację i utrzymanie tej strony, z dostępem do wszystkich danych członków i aktywności.
+            anonymous_users: Automatyczna pseudogrupa reprezentująca niezweryfikowanych gości
+            everyone: Automatyczna grupa obejmująca wszystkich członków
+            logged_in_users: Automatyczna pseudogrupa obejmująca każdego zalogowanego użytkownika
+            moderators: Odpowiada za reagowanie na flagi, moderowanie dyskusji i pomaganie członkom w obsłudze ich kont.
+            staff: Automatyczna grupa zawierająca administratorów i moderatorów
+            trust_level_0: Nowi członkowie o ograniczonych możliwościach, którzy uczą się norm i funkcjonalności społeczności.
+            trust_level_1: Członkowie z większym zaufaniem, którzy wykazali początkowe zaangażowanie poprzez czytanie i mogą teraz uzyskać dostęp do większej liczby funkcji. Wszyscy członkowie tej grupy są również członkami grupy trust_level_0.
+            trust_level_2: Aktywni członkowie, którzy konsekwentnie wnosili wkład i uzyskali pełne przywileje. Wszyscy członkowie tej grupy są również członkami grup trust_level_1 i trust_level_0.
+            trust_level_3: Wysoce zaangażowani, długoterminowi współtwórcy, którzy stanowią trzon społeczności i uzyskali ograniczone uprawnienia moderacyjne. Wszyscy członkowie tej grupy są również członkami grup trust_level_2, trust_level_1 i trust_level_0.
+            trust_level_4: Ręcznie awansowani członkowie, uznani za wzorowy wkład i którym powierzono dodatkowe przywileje moderacyjne. Wszyscy członkowie tej grupy są również członkami grup trust_level_3, trust_level_2, trust_level_1 i trust_level_0.
+        default_names:
+            admins: administratorzy
+            anonymous_users: anonimowi_użytkownicy
+            everyone: wszyscy
+            logged_in_users: zalogowani_użytkownicy
+            moderators: moderatorzy
+            staff: zespół
+            trust_level_0: poziom_zaufania_0
+            trust_level_1: poziom_zaufania_1
+            trust_level_2: poziom_zaufania_2
+            trust_level_3: poziom_zaufania_3
+            trust_level_4: poziom_zaufania_4
     guidelines_topic:
         guidelines_title: Wytyczne
     home_title: Strona główna

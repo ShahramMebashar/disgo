@@ -7,6 +7,112 @@ bg:
             title: Банер тема
         regular:
             title: Редовна Тема
+    badges:
+        admired:
+            description: Получил 5 харесвания за 300 публикации
+        aficionado:
+            name: Любител
+        anniversary:
+            description: Активен потребител на една година с поне една публикация
+            name: Годишнина
+        appreciated:
+            description: Получено 1 харесване на 20 публикации
+            long_description: |
+                Тази значка се връчва, когато получавате поне едно харесване на 20 различни публикации. Общността се радва на вашия принос към разговорите тук!
+            name: Оценено
+        autobiographer:
+            name: Автобиограф
+        basic_user:
+            name: Основно
+        campaigner:
+            name: Участник в кампанията
+        champion:
+            description: Поканени са 5 члена
+            name: Шампион
+        crazy_in_love:
+            name: Луди от любов
+        devotee:
+            name: Отдаден
+        editor:
+            description: ' Редактиране на първа публикация'
+            name: Редактор
+        enthusiast:
+            name: Ентусиаст
+        famous_link:
+            long_description: |
+                Тази значка се предоставя, когато споделена от вас връзка получи 1000 кликвания. Еха! Публикувахте връзка, която значително подобри разговора чрез добавяне на основни детайли, контекст и информация. Чудесна работа!
+            name: Известена връзка
+        first_emoji:
+            name: Първа емотикона
+        first_flag:
+            description: Сигнализирал за публикация
+            name: Първи сигнал
+        first_like:
+            description: Вие сте харесали тази публикация
+            name: Първо харесване
+        first_link:
+            description: Добавена връзка към друга тема.
+            name: Първа връзка
+        first_mention:
+            name: Първо споменаване
+        first_quote:
+            description: Цитирана публикация
+            name: Първи цитат
+        first_reply_by_email:
+            description: Отговорено на публикация по имейл
+            name: Първи отговор по имейл
+        first_share:
+            description: Споделена публикация
+            name: Първо споделяне
+        good_share:
+            description: Споделена публикация с 300 уникални посетители
+            name: Добро споделяне
+        good_topic:
+            description: Получени 25 харесвания за една тема
+            name: Добра Тема
+        great_share:
+            description: Споделена публикация с 1000 уникални посещения
+            name: Велико споделяне
+        great_topic:
+            description: Получени 50 харесвания за една тема
+            name: Чудесна тема
+        hot_link:
+            name: Гореща връзка
+        leader:
+            name: лидер
+        member:
+            name: Член
+        new_user_of_the_month:
+            name: Нов потребител на месеца
+        nice_share:
+            description: Споделена публикация с 25 уникални посетители
+            name: Добро споделяне
+        nice_topic:
+            description: Получени 10 харесвания за една тема
+            name: Приятна тема
+        out_of_love:
+            name: От любов
+        popular_link:
+            name: Популярна връзка
+        promoter:
+            description: Покани потребител
+            long_description: |
+                Тази значка се предоставя, когато каните някого да се присъедини към общността чрез бутона за покани на потребителската ви страница или под тема. Поканването на приятели, които биха могли да се интересуват от конкретни дискусии, е чудесен начин да въведете нови хора в нашата общност, така че благодарим!
+            name: Промотър
+        read_guidelines:
+            name: Прочетени напътствия
+        reader:
+            name: Прочел
+        regular:
+            name: Редовен
+        respected:
+            description: Получени 2 харесвания на 100 публикации
+            name: Уважаван
+        thank_you:
+            name: Благодарим ти
+        welcome:
+            description: Получил харесване
+            name: Добре дошли
     date:
         month_names:
             - null
@@ -26,6 +132,17 @@ bg:
     flagging:
         user_must_edit: <p> За тази публикация беше сигнализирано от общността и е временно скрита. .</p>
     frequent_poster: Частен Автор
+    groups:
+        default_names:
+            admins: админи
+            everyone: всички
+            moderators: модератори
+            staff: персонал
+            trust_level_0: 'trust_level_0 '
+            trust_level_1: 'trust_level_1 '
+            trust_level_2: 'trust_level_2 '
+            trust_level_3: 'trust_level_3 '
+            trust_level_4: 'trust_level_4 '
     guidelines_topic:
         guidelines_title: Насоки
     home_title: Начало

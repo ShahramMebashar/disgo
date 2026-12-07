@@ -7,6 +7,256 @@ es:
             title: Tema de banner
         regular:
             title: Tema normal
+    badges:
+        admired:
+            description: Recibió 5 me gusta en 300 publicaciones
+            long_description: |
+                Esta medalla se concede cuando recibes al menos 5 me gusta en 300 publicaciones distintas. ¡Bravo! ¡La comunidad admira tus aportes frecuentes y de gran calidad!
+            name: Admirado
+        aficionado:
+            description: Visitó 100 días consecutivos
+            long_description: |
+                Esta medalla se concede por visitarnos durante 100 días consecutivos. ¡Eso es más de tres meses!
+            name: Aficionado
+        anniversary:
+            description: Miembro activo desde hace un año y que ha publicado al menos una vez
+            long_description: |
+                Esta medalla se concede cuando has sido miembro durante un año y has publicado al menos una vez durante este tiempo. Gracias por seguir con nosotros y contribuir con nuestra comunidad. ¡No sería lo mismo sin ti!
+            name: Aniversario
+        appreciated:
+            description: Recibió 1 me gusta en 20 publicaciones
+            long_description: |
+                Esta medalla se concede cuando recibes al menos un me gusta en 20 publicaciones distintas. ¡La comunidad está disfrutando tus contribuciones a las conversaciones!
+            name: Apreciado
+        autobiographer:
+            description: Detalló información en su <a href="%{base_uri}/my/preferences/profile">perfil</a> de usuario
+            long_description: |
+                Esta medalla se concede por rellenar <a href="%{base_uri}/my/preferences/profile">tu perfil de usuario</a> y seleccionar una foto de perfil. Al contar más sobre ti y lo que te interesa, la comunidad es más cercana y está más conectada. ¡Anímate!
+            name: Autobiógrafo
+        badge_title_metadata: '%{display_name} medalla en %{site_title}'
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Acceso</a> a todas las funciones esenciales de la comunidad
+            long_description: |
+                Esta medalla se concede cuando alcanzas el nivel de confianza 1. Gracias por quedarte y leer unos cuantos temas para aprender acerca de qué es esta comunidad. Las restricciones de usuario nuevo se han eliminado; podrás usar las funcionalidades esenciales como enviar mensajes privados a otras personas, reportar publicaciones, editar publicaciones wiki y publicar con múltiples imágenes y enlaces.
+            name: Básico
+        campaigner:
+            description: Invitó a 3 usuarios
+            long_description: |
+                Esta medalla se concede cuando has invitado a 3 personas que han pasado tiempo en el sitio y se han convertido en usuarios básicos. Una comunidad vibrante necesita de un flujo constante de nuevas voces que participen en las conversaciones.
+            name: Activista
+        champion:
+            description: Invitó a 5 miembros
+            long_description: |
+                Esta medalla se concede cuando has invitado a 5 personas que han pasado el suficiente tiempo en el sitio como para convertirse en miembros de pleno derecho. ¡Bravo! ¡Gracias por enriquecer la diversidad de la comunidad con nuevos miembros!
+            name: Campeón
+        crazy_in_love:
+            description: Por usar %{max_likes_per_day} me gusta en un día 20 veces
+            long_description: |
+                Esta medalla se concede cuando usas todos los %{max_likes_per_day}de tus me gusta diarios por 20 días. ¡Guau! ¡Eres un modelo a seguir por animar a los demás miembros de la comunidad!
+            name: Magnánimo
+        devotee:
+            description: Visitó 365 días consecutivos
+            long_description: |
+                Esta medalla se concede por visitarnos durante 365 días consecutivos. ¡Guau, un año entero!
+            name: Devoto
+        editor:
+            description: Primera edición de una publicación
+            long_description: |
+                Esta medalla se concede la primera vez que editas una de tus publicaciones. Aunque no siempre podrás editar tus publicaciones, editar es una buena idea ya que te permite mejorar tus publicaciones, corregir pequeños errores o añadir algo que se te había pasado. ¡Edita para hacer mejores a tus publicaciones!
+            name: Editor
+        empathetic:
+            description: Ha recibido me gusta en 500 publicaciones y dado 1000 me gusta
+            long_description: |
+                Esta medalla se concede cuando has recibido 500 me gusta y le has dado me gusta a otros 1000 mensajes. Eres un modelo de generosidad y apreciación mutua :two_hearts:.
+            name: Empático
+        enthusiast:
+            description: Visitó el sitio 10 días consecutivos
+            long_description: |
+                Esta medalla se concede por visitarnos durante 10 días consecutivos. ¡Gracias por quedarte con nosotros más de una semana!
+            name: Entusiasta
+        famous_link:
+            description: Publicó un enlace externo con al menos 1000 clics
+            long_description: |
+                Esta medalla se concede cuando un enlace que compartiste llega a 1000 clics. ¡Vaya! Publicaste un enlace que mejoró significativamente la conversación al añadir un detalle esencial, contextual e informativo. ¡Gran trabajo!
+            name: Enlace famoso
+        first_emoji:
+            description: Utilizó un emoji en una publicación
+            long_description: |
+                Esta medalla se concede la primera vez que añades un emoji a tu publicación :thumbsup:. Los emoji te permiten añadir emociones a tu publicación, desde felicidad :smiley: a tristeza :anguished: pasando por enfado :angry: o cualquier otra expresión :sunglasses:. Comienza escribiendo : (dos puntos) o haz clic en el botón emoji de la barra del editor para seleccionar entre cientos de opciones. :ok_hand:
+            name: Primer emoji
+        first_flag:
+            description: Reportó una publicación
+            long_description: |
+                Esta medalla se concede la primera vez que denuncias algo. Denunciar es la manera en la que mantenemos el foro en buen estado. Si ves algo que deba ser revisado por un moderador por cualquier motivo, no dudes en denunciarlo. Si ves un problema... ¡:flag_black: denúncialo!
+            name: Primera denuncia
+        first_like:
+            description: Le dio a me gusta a una publicación
+            long_description: |
+                Esta medalla se otorga la primera vez que le das me gusta a una publicación usando el botón :heart:. Darle me gusta a publicaciones es una manera estupenda de hacer saber al resto de los miembros de la comunidad que lo que han publicado te ha parecido interesante, útil, entretenido o divertido. ¡Comparte el amor!
+            name: Primer me gusta
+        first_link:
+            description: Añadió un enlace a otro tema
+            long_description: |
+                Esta medalla se otorga la primera vez que incluyes un enlace a otro tema. Enlazar temas ayuda al resto de lectores a encontrar conversaciones interesantes. ¡Enlaza libremente!
+            name: Primer enlace
+        first_mention:
+            description: Mencionó a un usuario en una publicación
+            long_description: |
+                Esta medalla se concede la primera vez que mencionas a un @usuario en una publicación. Las menciones generan notificaciones a la persona mencionada para que sepan que les estás mencionando. Simplemente empieza escribiendo @ (arroba) para mencionar a alguien o, si está permitido, a un grupo – es una forma conveniente de captar la atención de alguien.
+            name: Primera mención
+        first_onebox:
+            description: Publicó un enlace expandido vía onebox
+            long_description: |
+                Esta medalla se concede la primera vez que publicas un enlace solo en una línea, que se expande automáticamente en un onebox con un resumen, título y (cuando esté disponible) imagen.
+            name: Primer onebox
+        first_quote:
+            description: Citó una publicación
+            long_description: |
+                Esta medalla se concede la primera vez que citas algo en una respuesta. Citar las partes relevantes de mensajes anteriores ayuda a mantener la conversación conectada y sin salirse del tema. La manera más fácil de citar es seleccionando una parte de un mensaje y luego pulsar el botón de responder. ¡No dejes de citar!
+            name: Primera cita
+        first_reply_by_email:
+            description: Respondió a una publicación por correo electrónico
+            long_description: |
+                Esta medalla se concede la primera vez que respondes a una publicación por correo electrónico :e-mail:.
+            name: Primera respuesta por correo electrónico
+        first_share:
+            description: Compartió una publicación
+            long_description: |
+                Esta medalla se otorga la primera vez que compartes un enlace a una respuesta o tema usando el botón de compartir. Compartir enlaces es una excelente manera de mostrar discusiones interesantes con el resto del mundo y hacer crecer la comunidad.
+            name: Primera vez que comparte
+        gives_back:
+            description: Ha recibido me gusta en 100 publicaciones y dado 100 me gusta
+            long_description: |
+                Esta medalla se concede cuando has recibido 100 me gusta en tus publicaciones y has dado 100 o más de vuelta. ¡Gracias por dar tanto y agradecer de vuelta!
+            name: Cómplice
+        good_post:
+            description: Recibió 25 me gusta en una respuesta
+            long_description: |
+                Esta medalla se concede cuando una de tus respuestas consigue 25 me gusta. Tu respuesta ha sido excepcional y ha conseguido hacer la conversación mucho más interesante.
+            name: Muy buena respuesta
+        good_share:
+            description: Compartió una publicación con 300 visitantes únicos
+            long_description: |
+                Esta medalla se concede por compartir un enlace en el que 300 visitantes externos únicos han hecho clic. Gracias por correr la voz sobre nuestras conversaciones y esta comunidad.
+            name: Muy buena contribución
+        good_topic:
+            description: Recibió 25 me gusta en un tema
+            long_description: |
+                Esta medalla se concede cuando un tema tuyo consigue 25 me gusta. Iniciaste una conversación que la comunidad ha disfrutado mucho.
+            name: Muy buen tema
+        great_post:
+            description: Recibió 50 me gusta en una respuesta
+            long_description: |
+                Esta medalla se concede cuando una de tus respuestas consigue 50 me gusta. ¡Wow! ¡Tu respuesta ha sido fascinante, inspiradora muy graciosa o muy bien pensada y le ha encantado a la comunidad!
+            name: Excelente respuesta
+        great_share:
+            description: Compartió una publicación con 1000 visitantes únicos
+            long_description: |
+                Esta medalla se concede por compartir un enlace en el que 1000 visitantes externos únicos han hecho clic. ¡Increíble! ¡Has promovido un debate muy interesante a una gran audiencia y has ayudado a que la comunidad crezca!
+            name: Excelente contribución
+        great_topic:
+            description: Recibió 50 me gusta en un tema
+            long_description: |
+                Esta medalla se concede cuando un tema tuyo consigue 50 me gusta. ¡Comenzaste un tema fascinante cuya discusión le ha encantado a la comunidad!
+            name: Excelente tema
+        higher_love:
+            description: Utilizó %{max_likes_per_day} me gusta en un día 5 veces
+            long_description: |
+                Esta medalla se concede cuando usas todos los %{max_likes_per_day} me gusta diarios por 5 días. ¡Gracias por tomarte tiempo en incentivar y premiar las mejores conversaciones cada día!
+            name: Generoso
+        hot_link:
+            description: Publicó un enlace externo con al menos 300 clics
+            long_description: |
+                Esta medalla se concede cuando el enlace que has compartido alcanza los 300 clics. ¡Gracias por publicar un enlace que impulsó la conversación e ilustró el debate!
+            name: Enlace muy popular
+        leader:
+            description: '<a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Acceso</a> a las funciones: editar, destacar, cerrar, archivar, dividir y combinar temas globalmente'
+            long_description: |
+                Esta medalla se concede cuando alcanzas el nivel de confianza 4. Eres un líder de la comunidad elegido por los administradores, constituyes un ejemplo positivo para los demás mediante tus hechos y palabras. Ahora puedes editar todas las publicaciones y realizar acciones de moderador como anclar temas, cerrarlos, archivarlos, hacerlos invisibles, dividirlos o fusionarlos.
+            name: Líder
+        mass_award:
+            errors:
+                badge_disabled: Activa primero la medalla %{badge_name}.
+                cant_grant_multiple_times: No es posible conceder más de una vez a la misma cuenta la medalla %{badge_name}.
+                invalid_csv: Encontramos un error en la línea %{line_number}. Asegúrate de que el CSV tiene un solo correo electrónico por línea.
+                too_many_csv_entries:
+                    one: El archivo CSV tiene demasiadas líneas. Incluye un archivo CSV con no más de %{count} línea.
+                    other: El archivo CSV tiene demasiadas líneas. Incluye un archivo CSV con no más de %{count} líneas.
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Acceso</a> a invitaciones, mensajes grupales y más me gusta
+            long_description: |
+                Esta medalla se concede al llegar a nivel de confianza 2. Gracias por participar durante estas semanas y unirte de verdad a nuestra comunidad. Ahora puedes enviar invitaciones desde tu página de usuario o desde los temas, crear mensajes personales grupales y dar más me gusta por día.
+            name: Miembro
+        new_user_of_the_month:
+            description: Contribuciones excepcionales en su primer mes
+            long_description: |
+                Esta medalla se otorga para felicitar a dos nuevos usuarios cada mes por sus excelentes colaboraciones de acuerdo a la frecuencia con las que sus publicaciones reciben me gusta y quiénes se lo dan.
+            name: Usuario nuevo del mes
+        nice_post:
+            description: Recibió 10 me gusta en una respuesta
+            long_description: |
+                Esta medalla se concede cuando una de tus respuestas consigue 10 me gusta. Tus respuestas han gustado a la comunidad y han ayudado a mantener viva la conversación.
+            name: Buena respuesta
+        nice_share:
+            description: Compartió una publicación con 25 visitantes únicos
+            long_description: |
+                Esta medalla se concede por compartir un enlace en el que 25 visitantes externos únicos han hecho clic. Gracias por correr la voz sobre nuestras conversaciones y esta comunidad.
+            name: Buena contribución
+        nice_topic:
+            description: Recibió 10 me gusta en un tema
+            long_description: |
+                Esta medalla se concede cuando un tema tuyo recibe 10 me gusta. Iniciaste una conversación interesante que le ha gustado a la comunidad.
+            name: Buen tema
+        out_of_love:
+            description: Por usar %{max_likes_per_day} me gusta en un día.
+            long_description: |
+                Esta medalla se concede cuando usas todos los %{max_likes_per_day}de tus me gusta diarios. Recuerda tomar un momento y dar me gusta a las publicaciones que disfrutas, así incentivas a los demás miembros a crear aún mejores debates en el futuro.
+            name: Dadivoso
+        popular_link:
+            description: Publicó un enlace externo con al menos 50 clics
+            long_description: |
+                Esta medalla se concede cuando el enlace que has compartido alcanza los 50 clics. ¡Gracias por publicar un enlace útil que añade un contexto interesante a la conversación!
+            name: Enlace popular
+        promoter:
+            description: Invitó a un usuario
+            long_description: |
+                Esta medalla se concede cuando invitas a alguien a unirse a la comunidad a través del botón de invitación en tu página del perfil o al final de un tema. Invitar a amigos que puedan estar interesados en debates específicos es una excelente manera para integrar personas nuevas a la comunidad, ¡gracias!
+            name: Promotor
+        read_guidelines:
+            description: Leyó las <a href="%{base_uri}/guidelines">directrices de la comunidad</a>
+            long_description: |
+                Esta medalla se concede por <a href="%{base_uri}/guidelines">leer las directrices de la comunidad</a>. Con seguir y compartir estas simples pautas, nos ayudarás a construir un foro más seguro, divertido y sostenible. Acuérdate de que detrás de cada usuario hay un ser humano muy parecido a ti. ¡Sé amable!
+            name: Preguntas frecuentes leídas
+        reader:
+            description: Leyó todas las respuestas en un tema con más de 100 respuestas
+            long_description: |
+                Esta medalla se concede la primera vez que lees un tema largo, uno con más de 100 respuestas. Leer una conversación con atención te ayuda a seguir el debate, entender los diferentes puntos de vista y llevar a conversaciones más interesantes. Cuanto más lees, mejor es la conversación. Como nos gusta decir: ¡la lectura es fundamental! :slight_smile:
+            name: Lector
+        regular:
+            description: '<a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Acceso</a> a las funciones: recategorizar, renombrar, publicar enlaces sin el tag no-follow y dar más me gusta'
+            long_description: |
+                Esta medalla se concede al llegar al nivel 3 de confianza. Gracias por ser una parte constante de nuestra comunidad durante estos meses. Ahora eres uno de los lectores más activos y una fuente de confianza que hace nuestra comunidad mejor. Ahora puedes recategorizar y renombrar temas, tus denuncias tienen más peso y podrás dar muchos más me gusta al día.
+            name: Habitual
+        respected:
+            description: Recibió 2 me gusta en 100 publicaciones
+            long_description: |
+                Esta medalla se concede cuando recibes al menos 2 me gusta en 100 publicaciones distintas. ¡La comunidad está apreciando tus numerosas aportaciones a las conversación!
+            name: Respetado
+        thank_you:
+            description: Ha recibido me gusta en 20 publicaciones y dado 10 me gusta
+            long_description: |
+                Esta medalla se concede cuando has recibido 20 me gusta en tus publicaciones y has dado 10 o más de vuelta. Cuando a alguien le gustan tus publicaciones, también encuentras el tiempo para agradecer las publicaciones de otras personas.
+            name: Gracias
+        welcome:
+            description: Recibió un me gusta
+            long_description: |
+                Esta medalla se concede al recibir tu primer me gusta en una publicación. ¡Enhorabuena! Publicaste algo que los demás miembros de la comunidad han considerado útil, interesante o entretenido.
+            name: ¡Bienvenido/a!
+        wiki_editor:
+            description: Primera edición de un tema wiki
+            long_description: |
+                Esta medalla se concede la primera vez que editas una publicación de tipo wiki.
+            name: Editor de wiki
     category:
         uncategorized_description: Temas que no necesitan una categoría o no encajan en ninguna de las categorías existentes.
     category_types:
@@ -36,6 +286,27 @@ es:
         user_must_edit: <p>Esta publicación fue denunciada por la comunidad y se encuentra oculta temporalmente.</p>
         you_must_edit: <p>Tu publicación fue denunciada por la comunidad. Por favor, <a href="%{path}">revisa tus mensajes</a>.</p>
     frequent_poster: Autor frecuente
+    groups:
+        default_descriptions:
+            admins: Responsable de configurar y mantener este sitio, con acceso a todos los datos de miembros y actividades.
+            everyone: Grupo automático que incluye a todos los miembros
+            moderators: Responsable de responder a los avisos, moderar los debates y ayudar a los miembros con sus cuentas
+            staff: Grupo automático que incluye administradores y moderadores
+            trust_level_0: Nuevos miembros con capacidades limitadas, que están aprendiendo las normas y la funcionalidad de la comunidad
+            trust_level_1: Miembros con más confianza, que han mostrado un compromiso inicial leyendo y ahora pueden acceder a más funciones. Todos los miembros de este grupo son también miembros del grupo trust_level_0.
+            trust_level_2: Miembros activos que han contribuido consistentemente con el tiempo y han ganado privilegios completos de ciudadanía. Todos los miembros de este grupo también son miembros de los grupos trust_level_1 y trust_level_0.
+            trust_level_3: Contribuyentes altamente comprometidos y de largo plazo, que forman la columna vertebral de la comunidad y han obtenido privilegios limitados de moderación. Todos los miembros de este grupo también son miembros de los grupos trust_level_2, trust_level_1 y trust_level_0.
+            trust_level_4: Miembros promocionados manualmente, reconocidos por sus contribuciones ejemplares y a quienes se les han confiado privilegios adicionales de moderación. Todos los miembros de este grupo también son miembros de los grupos trust_level_3, trust_level_2, trust_level_1 y trust_level_0.
+        default_names:
+            admins: administradores
+            everyone: todos
+            moderators: moderadores
+            staff: personal
+            trust_level_0: nivel_de_confianza_0
+            trust_level_1: nivel_de_confianza_1
+            trust_level_2: nivel_de_confianza_2
+            trust_level_3: nivel_de_confianza_3
+            trust_level_4: nivel_de_confianza_4
     guidelines_topic:
         guidelines_title: Directrices
     home_title: Inicio

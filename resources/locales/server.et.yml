@@ -4,6 +4,117 @@ et:
             title: Teema Bänneriks
         regular:
             title: Tavaline teema
+    badges:
+        admired:
+            name: Imetletud
+        anniversary:
+            description: Olnud aktiivne kasutaja vähemalt aasta, postitanud vähemalt ühe korra
+            name: Tähtpäev
+        appreciated:
+            name: Hinnatud
+        autobiographer:
+            name: Autobiograaf
+        basic_user:
+            name: Tavakasutaja
+        campaigner:
+            description: Kutsus 3 tavakasutajat
+            name: Aktiivne promootor
+        champion:
+            description: Kutsus 5 liiget
+            name: Tšempion
+        crazy_in_love:
+            name: Hullult armunud
+        editor:
+            description: Esimene redigeerimine
+        empathetic:
+            description: Omab 500 laigitud postitust ja laikis 1000 postitust
+            name: Empaatiline
+        famous_link:
+            description: Postitas välise lingi, millel 1000 klikki
+            name: Kuulus viide
+        first_emoji:
+            description: Kasutasid postituses emotikoni
+            name: Esimene emotikon
+        first_flag:
+            description: Teatas lipuga postitusest
+            name: Esimene tähis
+        first_like:
+            description: Laikis postitust
+            name: Esimene meeldimine
+        first_link:
+            description: Lisas teise postituse viite
+            name: Esimene viide
+        first_mention:
+            name: Esimene mainimine
+        first_quote:
+            description: Tsiteeris postitust
+            name: Esimene tsitaat
+        first_reply_by_email:
+            name: Esimene vastamine meiliga
+        first_share:
+            description: Jagas postitust
+            name: Esimene jagamine
+        gives_back:
+            description: Omab 100 laigitud postitust ja laikis 100 postitust
+            name: Annab tagasi
+        good_post:
+            description: Kogus vastusele 25 like'i
+            name: Hea vastus
+        good_share:
+            description: Jagas postitust 300 unikaalse külastajaga
+            name: Hea jagamine
+        good_topic:
+            description: Kogus teemale 25 like'i
+            name: Hea teema
+        great_post:
+            description: Kogus vastusele 50 like'i
+            name: Suurepärane vastus
+        great_share:
+            description: Jagas postitust 1000 unikaalse külastajaga
+            name: Suurepärane jagamine
+        great_topic:
+            description: Kogus teemale 50 like'i
+            name: Suurepärane teema
+        higher_love:
+            name: Suurem armastus
+        hot_link:
+            description: Postitas välise lingi, millel 300 klikki
+            name: Kuum viide
+        leader:
+            name: Vedaja
+        member:
+            name: Liige
+        nice_post:
+            description: Kogus vastusele 10 like'i
+            name: Mõnus vastus
+        nice_share:
+            description: Jagas postitust 25 unikaalse kasutajaga
+            name: Mõnus jagamine
+        nice_topic:
+            description: Kogus teemale 10 like'i
+            name: Mõnus teema
+        out_of_love:
+            name: Armastus on otsas
+        popular_link:
+            description: Postitas välise lingi, millel 50 klikki
+            name: Populaarne viide
+        promoter:
+            description: Kutsus kasutaja
+            name: Promootor
+        read_guidelines:
+            name: Luges juhiseid
+        reader:
+            name: Lugeja
+        regular:
+            name: Püsiliige
+        respected:
+            name: Respekteeritud
+        thank_you:
+            description: Omab 20 laigitud postitust ja laikis 10 postitust
+            name: Tänud
+        welcome:
+            description: Sai like'i
+            name: Tere tulemast
     category:
         uncategorized_description: Teemad, mis ei vaja või mida ei saa liigitada ühegi olemasoleva foorumi alla.
     date:
@@ -23,6 +134,17 @@ et:
             - detsember
     excerpt_image: pilt
     frequent_poster: Tihedam postitaja
+    groups:
+        default_names:
+            admins: adminid
+            everyone: kõik
+            moderators: moderaatorid
+            staff: meeskond
+            trust_level_0: usaldustase_0
+            trust_level_1: usaldustase_1
+            trust_level_2: usaldustase_2
+            trust_level_3: usaldustase_3
+            trust_level_4: usaldustase_4
     guidelines_topic:
         guidelines_title: Juhised
     home_title: Avaleht

@@ -7,6 +7,26 @@ id:
             title: Topik Spanduk
         regular:
             title: Topik Reguler
+    badges:
+        badge_title_metadata: '%{display_name} badge pada %{site_title}'
+        editor:
+            name: Editor
+        famous_link:
+            name: Tautan terkenal
+        first_quote:
+            name: Kutipan Pertama
+        hot_link:
+            name: Tautan
+        member:
+            name: Anggota
+        popular_link:
+            name: Tautan Populer
+        read_guidelines:
+            name: Baca Pedoman
+        reader:
+            name: Pembaca
+        regular:
+            name: Umum
     category:
         uncategorized_description: Topik yang tidak membutuhkan kategori, atau tidak masuk dalam kategori yang ada.
     date:
@@ -25,6 +45,17 @@ id:
             - November
             - Desember
     excerpt_image: gambar
+    groups:
+        default_names:
+            admins: admin
+            everyone: setiap orang
+            moderators: moderator
+            staff: staff
+            trust_level_0: trust_level_0
+            trust_level_1: trust_level_1
+            trust_level_2: trust_level_2
+            trust_level_3: trust_level_3
+            trust_level_4: trust_level_4
     guidelines_topic:
         guidelines_title: Panduan
     home_title: Beranda

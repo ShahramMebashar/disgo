@@ -7,6 +7,256 @@ hu:
             title: Kiemelt téma
         regular:
             title: Általános téma
+    badges:
+        admired:
+            description: 5 kedvelést kaptál egy válaszra
+            long_description: |
+                Ezt a jelvényt akkor kapjod meg, ha legalább 5 kedvelést kapsz 300 különböző bejegyzésről. Azta! A közösség csodálja, hogy gyakran, magas színvonalon működsz közre a beszélgetésekben.
+            name: Csodált
+        aficionado:
+            description: 100 egymást követő napon járt nálunk
+            long_description: |
+                Ezt a jelvényt azok kapják, akik 100 egymást követő napon látogatják meg a fórumunkat. Wow, egy több, mint három hónap!
+            name: Rajongó
+        anniversary:
+            description: Egy éve aktív tag, legalább egyszer bejegyzést tett közzé
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha egy éve a fórum tagja vagy, és abban az évben legalább egy bejegyzést írtál. Köszönjük, hogy kitartottál és hozzájárultál közösségünkhöz. Nélküled nem tudtuk volna megcsinálni.
+            name: Évforduló
+        appreciated:
+            description: 1 kedvelést kaptál egy válaszra
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha legalább egy kedvelést kapsz 20 különböző bejegyzésben. A közösség élvezi az itteni beszélgetésekhez való hozzájárulásodat!
+            name: Kedvelt
+        autobiographer:
+            description: Kitöltötte a <a href="%{base_uri}/my/preferences/profile">profilinformációit</a>
+            long_description: |
+                Ezt a jelvényt <a href="%{base_uri}/my/preferences/profile">a felhasználói profil</a> kitöltése és a profilkped kiválasztása után kapod. Ha a közösségnek egy kicsit többet szeretnél megtudni arról, hogy ki vagy és mi érdekel, egy jobb, összetartóbb közösséggé válhatunk. Csatlakozz hozzánk!
+            name: Életrajzíró
+        badge_title_metadata: '%{display_name} jelvény itt: %{site_title}'
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Tapasztalt felhasználó</a>, ismer minden alapvető közösségi funkciót
+            long_description: |
+                Ezt a jelvényt akkor kapja meg, amikor eléri az 1. bizalmi szintet. Köszönjük, hogy kitartott és elolvasott néhány témát, hogy megtudja, miről szól a közösségünk. Több felhasználói funkció életbe lépett: megkapta az összes alapvető közösségi képességet, például a személyes üzenetküldést, a megjelölést, a wiki szerkesztését, valamint több kép és hivatkozás közzétételének lehetőségét.
+            name: Alapvető
+        campaigner:
+            description: Meghívott 3 alapfelhasználót
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha meghívtál 3 embert, akik később elegendő időt töltöttek a webhelyen ahhoz, hogy alapvető felhasználók legyenek. Az élettel teli közösségnek rendszeresen szüksége van újonnan érkezőkre, akik rendszeresen részt vesznek és új hangokat adnak a beszélgetésekhez.
+            name: Kampányoló
+        champion:
+            description: Meghívott 5 tagot
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha meghívsz 5 embert, akik később elegendő időt töltöttek a webhelyen, hogy teljes jogú tagokká váljanak. Köszönjük, hogy új tagokkal bővítetted közösségünk sokszínűségét!
+            name: Bajnok
+        crazy_in_love:
+            description: 20 %{max_likes_per_day} lájkot használtál el egy nap alatt
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha 20 napig az összes %{max_likes_per_day} kedvelésedet felhasználod. Példakép vagy a közösség tagjai ösztönzésére!
+            name: Őrült szeretet
+        devotee:
+            description: 365 egymást követő napon járt nálunk
+            long_description: |
+                Ezt a jelvényt azok kapják, akik 365 egymást követő napon látogatják meg a fórumunkat. Wow, egy egész év!
+            name: Elkötelezett
+        editor:
+            description: Első bejegyzés szerkesztése
+            long_description: |
+                Ezt a jelvényt akkor kapja meg, amikor először újraszerkeszt egy saját bejegyzést. Noha örökké nem tudja szerkeszteni a bejegyzéseit, az utólagos szerkesztés mégis javasolt - javíthatja a formázást, az apróbb hibákat, vagy hozzáadhat bármit, amit az eredetileg közzétett üzenetnél kihagyott. Szerkesszen, hogy a bejegyzései még jobbak legyenek!
+            name: Szerkesztő
+        empathetic:
+            description: 500 kedvelt hozzászólásod és 1000 kedvelésed van
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha 500 kedvelt bejegyzésed van, és 1000 vagy több kedvelést adsz cserébe. Azta! A nagylelkűség és a kölcsönös megbecsülés :two_hearts:példaképe vagy.
+            name: Empatikus
+        enthusiast:
+            description: 10 egymást követő napon járt nálunk
+            long_description: |
+                Ezt a jelvényt 10 egymást követő nap meglátogatására kapod meg. Köszönjük, hogy több mint egy hétig velünk tartottál!
+            name: Lelkes
+        famous_link:
+            description: Külső linket tett közzé 1000 kattintással
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha egy megosztott linked 1000 kattintást kap. Azta! Olyan linket tettél közzé, amely jelentős részleteket, kontextust és információkat adott hozzá, ami javítva a beszélgetést. Nagyszerű munkát végeztél!
+            name: Híres hivatkozás
+        first_emoji:
+            description: Egy emodzsit használt egy bejegyzésben
+            long_description: |
+                Ezt a jelvényt akkor kapja, amikor először ad hozzá egy emodzsit a hozzászólásához :thumbsup:. Az emodzsik segítségével érzelmeket közvetíthet a hozzászólásaiban, a boldogságtól :smiley: a szomorúságon :anguished: és a haragon :angry: át bármeddig :sunglasses:. Csak írjon be egy kettőspontot, vagy nyomja meg az Emodzsi eszköztár gombját a szerkesztőben, hogy több száz lehetőség közül választhasson :ok_hand:
+            name: Első emodzsi
+        first_flag:
+            description: Megjelölt egy bejegyzést
+            long_description: |
+                Ezt a jelvényt akkor kapja meg, amikor először jelöl meg egy bejegyzést. A megjelöléssel segíthet, hogy mindenki számára kellemes hely maradjon a fórum. Ha bármi olyan bejegyzést észlel, amely valamilyen okból moderátori figyelmet igényel, ne habozzon megjelölni. Ha problémát lát, :flag_black: jelölje meg!
+            name: Első megjelölés
+        first_like:
+            description: Tetszett egy bejegyzés
+            long_description: |
+                Ezt a jelvényt akkor kapja meg, amikor először kedvel egy bejegyzést a :heart: gombbal. A bejegyzések kedvelése nagyszerű módja annak, hogy a közösség tagjai tudják, hogy amit közzé tettek, érdekesek, hasznosak, jók vagy szórakoztatók voltak az Ön számára. Oszza meg a szeretetet!
+            name: Első kedvelés
+        first_link:
+            description: Hozzáadott egy linket egy másik témához
+            long_description: |
+                Ezt a jelvényt akkor kapja meg, amikor először ad linket egy másik témához. A témák összekapcsolása segít az olvasótársaknak érdekes kapcsolódó beszélgetéseket találni, megmutatva a témák közötti összefüggéseket mindkét irányba. Linkeljünk szabadon!
+            name: Első hivatkozás
+        first_mention:
+            description: Megemlített egy felhasználót egy bejegyzésben
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, amikor először említesz meg valakit a @felhasználónév használatával a bejegyzésedben. Minden említés értesítést küld az adott személynek, így tudni fog a bejegyzésedről. Egyszerűen kezdd el gépelni a @ (kukac) jelet bármely felhasználó vagy - ha engedélyezett - csoport említéséhez. Ez egy kényelmes módja annak, hogy felhívd valamire a figyelmüket.
+            name: Első megemlítés
+        first_onebox:
+            description: Egy linket tettek közzé, amely egy onebox volt
+            long_description: |
+                Ez a jelvény akkor jár, amikor először tesz közzé egy linket önmagában egy sorban, ami automatikusan kibővül egy oneboxszá, amely tartalmaz egy összefoglalót, címet és (ha elérhető) képet.
+            name: Első Onebox
+        first_quote:
+            description: Idézett egy bejegyzést
+            long_description: |
+                Ezt a jelvényt akkor kapja meg, amikor első alkalommal idéz egy bejegyzést a válaszában. A válaszban a korábbi bejegyzések releváns részeinek idézése segít a megbeszélések és témák összekapcsolásában. Az idézés legegyszerűbb módja, ha kiemeli a bejegyzés egy részét, majd megnyomja bármelyik válasz gombot. Idézzen gyakran!
+            name: Első idézet
+        first_reply_by_email:
+            description: E-mailben válaszolt egy hozzászólásra
+            long_description: |
+                Ezt a jelvényt akkor kapja meg, amikor először válaszol egy bejegyzésre :e-mail: e-mailben.
+            name: Első e-mail válasz
+        first_share:
+            description: Megosztott egy bejegyzést
+            long_description: |
+                Ezt a jelvényt akkor kapja meg, amikor először megoszt egy válaszra vagy témára mutató linket a megosztás gomb használatával. A linkek megosztása nagyszerű módja annak, hogy érdekes beszélgetéseket mutassunk be és gyarapítsuk a közösséget.
+            name: Első megosztás
+        gives_back:
+            description: 100 kedvelt hozzászólásod és 100 kedvelésed van
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha 100 kedvelt bejegyzésed van, és 100 vagy több kedevelést adtál cserébe.
+            name: Viszonzás
+        good_post:
+            description: 25 kedvelést kaptál egy válaszra
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha a válaszodra 25 kedvelést kaptál. Válaszod kivételes volt, és sokkal érdekesebbé tette a beszélgetést.
+            name: Jó válasz
+        good_share:
+            description: A megosztásod 300 felhasználót ért el.
+            long_description: |
+                Ezt a jelvényt egy olyan link megosztásáért kapod, amelyre 300 egyedi külső látogató kattintott. Szép munka! Nagyszerű beszélgetést mutattál be egy csomó új embernek, és segítettél a közösség növekedésében.
+            name: Jó megosztás
+        good_topic:
+            description: 25 kedvelést kaptál egy válaszra
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha a témád 25 lájkot kap. Érdekes beszélgetést indítottál, amelyet a közösség élvezett.
+            name: Jó téma
+        great_post:
+            description: 50 kedvelést kaptál egy válaszra
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha a válaszodra 25 kedvelést kaptál. Azta! Válaszod inspiráló, lenyűgöző, vidám vagy éleslátó volt, és ezt a közösség szerette!
+            name: Nagyszerű válasz
+        great_share:
+            description: A megosztásod 1000 felhasználót ért el.
+            long_description: |
+                Ezt a jelvényt egy olyan link megosztásáért kapod, amelyre 1000 egyedi külső látogató kattintott. Hűha! Érdekes beszélgetést mutattál be egy hatalmas új közönségnek, és jelentősen hozzájárultál közösségünk növekedéséhez!
+            name: Nagyszerű megosztás
+        great_topic:
+            description: 50 kedvelést kaptál egy válaszra
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha a témád 50 lájkot kap. Lenyűgöző beszélgetést indítottál, és a közösség szerette az élénk vitát!
+            name: Nagyszerű téma
+        higher_love:
+            description: 5 %{max_likes_per_day} lájkot használtál el egy nap alatt
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha 5 napig az összes %{max_likes_per_day} napi lájkodat felhasználod. Köszönjük, hogy minden nap aktívan ösztönzöd a legjobb beszélgetéseket!
+            name: Felsőbbrendű szeretet
+        hot_link:
+            description: Külső linket tett közzé 300 kattintással
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha egy megosztott linked 300 kattintást kap. Köszönjük, hogy egy szuper linket tettél közzé, amely elősegítette a beszélgetést és megvilágítottad a vitát!
+            name: Forró hivatkozás
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Engedélyezve</a> globális szerkesztés, kitűzés, lezárás, archiválás, szétválasztás és összevonás, több kedvelés
+            long_description: |
+                Ezt a jelvényt akkor kapja meg, amikor eléri a 4. bizalmi szintet. A közösség egyik vezetője, akit a többi tag választott ki, és itt bemutatott aktivitásával és szavaival pozitív példát mutat a közösség többi tagjának. Már képes szerkeszteni az összes bejegyzést, elvégezheti a témakör moderátorának olyan műveleteit, mint a rögzítés, bezárás, kilistázás, archiválás, felosztás és egyesítés.
+            name: Vezető
+        mass_award:
+            errors:
+                badge_disabled: Kérjük, először engedélyezze a %{badge_name} jelvényt.
+                cant_grant_multiple_times: A %{badge_name} jelvényt nem lehet többször is megadni egy felhasználónak.
+                invalid_csv: Hibát észleltünk a %{line_number}sorban. Kérjük, ellenőrizze, hogy a CSV-fájl soronként egy e-mailt tartalmaz.
+                too_many_csv_entries:
+                    one: Túl sok bejegyzés a CSV-fájlban. Kérjük, adjon meg egy CSV-fájlt, amely legfeljebb %{count} bejegyzést tartalmaz.
+                    other: Túl sok bejegyzés a CSV-fájlban. Kérjük, adjon meg egy CSV-fájlt, amely legfeljebb %{count} bejegyzést tartalmaz.
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Engedélyezett</a> meghívók, csoportos üzenetküldés, több kedvelés
+            long_description: |
+                Ezt a jelvényt akkor kapja meg, amikor eléri a 2. bizalmi szintet. Köszönjük, hogy heteken át részt vett a közösségünk építésében. Mostantól küldhet meghívókat a felhasználói oldalról vagy az egyes témákról, csoportos személyes üzeneteket hozhat létre, és naponta több lájkot szerezhet.
+            name: Tag
+        new_user_of_the_month:
+            description: Kiemelkedő hozzájárulások az első hónapban
+            long_description: |
+                Ez a jelvény minden hónapban két új felhasználónak jár, a fórumhoz való hozzáállásukért annak mérésével, hogy kiknek és milyen gyakran kedvelték a bejegyzéseiket.
+            name: A hónap új felhasználója
+        nice_post:
+            description: 10 kedvelést kapott egy válaszra
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha a válaszodra 10 kedvelést kaptál. Válaszod hatással volt a közösségre és elősegítette a beszélgetés előrehaladását.
+            name: Szép válasz
+        nice_share:
+            description: A megosztásod 25 felhasználót ért el.
+            long_description: |
+                Ezt a jelvényt egy olyan link megosztásáért kapod, amelyre 25 egyedi külső látogató kattintott. Köszönjük, hogy hírt adsz a beszélgetéseinkről és erről a közösségről.
+            name: Szép megosztás
+        nice_topic:
+            description: 10 kedvelést kaptál egy válaszra
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha a témád 10 lájkot kap. Érdekes beszélgetést indítottál, amelyet a közösség élvezett.
+            name: Szép téma
+        out_of_love:
+            description: '%{max_likes_per_day} lájkot használtál el egy nap alatt'
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha a maximális %{max_likes_per_day} napi kedvelésedet felhasználod. Kedveld a posztokat, amiket élveztél olvasni. A számodra kedves és értékes bejegyzések kedvelésével arra ösztönzöd a közösség tagjait, hogy a jövőben még több nagyszerű vitát hozzanak létre.
+            name: Szeretetből
+        popular_link:
+            description: Külső linket tett közzé 50 kattintással
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha egy megosztott linked 50 kattintást kap. Köszönjük, hogy közzétettél egy hasznos linket, amely érdekes kontextust adott a beszélgetéshez!
+            name: Népszerű hivatkozás
+        promoter:
+            description: Meghívott egy felhasználót
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha valakit meghívsz a közösségbe a felhasználói oldal meghívó gombjával vagy egy téma alján. Olyan barátok meghívása, akik érdeklődhetnek konkrét beszélgetések iránt, nagyszerű módja annak, hogy új embereket mutass be közösségünknek. Köszönjük!
+            name: Népszerűsítő
+        read_guidelines:
+            description: Elolvasta a <a href="%{base_uri}/guidelines">közösségi útmutatókat</a>
+            long_description: |
+                Ezt a jelvényt <a href="%{base_uri}/guidelines">adjuk, ha elolvasod a közösségi irányelveket</a>. Ezen egyszerű irányelvek betartása és megosztása biztonságos, szórakoztató és fenntartható közösséget kínál mindenki számára. Mindig emlékezz arra, hogy van egy másik ember a képernyő másik oldalán. Kedvesnek lenni menő!
+            name: Irányelvek elolvasva
+        reader:
+            description: Elolvasva minden válasz egy több mint 100 választ tartalmazó témában
+            long_description: |
+                Ezt a jelvényt akkor kapja meg, amikor először olvas el egy hosszú témát, amely több mint 100 választ tartalmaz. A beszélgetések olvasása segít a téma nyomon követésében, a különböző nézőpontok megértésében, és érdekesebb beszélgetésekhez vezet. Minél többet olvas, annál jobb a beszélgetés. Ahogy mondani szoktuk, az olvasás alapvető! :slight_smile:
+            name: Olvasó
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Engedélyezve</a> átsorolás, átnevezés, követett linkek, wiki, több kedvelés
+            long_description: |
+                Ezt a jelvényt akkor kapja meg, amikor eléri a 3. bizalmi szintet. Köszönjük, hogy hónapok óta rendszeresen részt vesz a közösségünk építésében. Az egyik legaktívabb olvasónk és megbízható közreműködő, aki nagyszerűvé teszi közösségünket. Mostantól kategorizálhatja és átnevezheti a témákat, használhatja az erősebb spamzászlókat és naponta sokkal több kedvelést szerezhet.
+            name: Rendes tag
+        respected:
+            description: 2 kedvelést kaptál egy válaszra
+            long_description: |
+                Ezt a jelvényt akkor kapjod meg, ha legalább 2 kedvelést kapsz 100 különböző bejegyzésről. Azta! A közösség csodálja, hogy gyakran, magas színvonalon működsz közre az itteni beszélgetésekben.
+            name: Tisztelt
+        thank_you:
+            description: 20 kedvelt hozzászólásod és 10 kedvelésed van
+            long_description: |
+                Ezt a jelvényt akkor kapod meg, ha 20 kedvelt bejegyzésed van, és 10 vagy több kedvelést adtál cserébe. Ha valakinek tetszenek a bejegyzéseid, cserébe kövesd és kedveld mások által közzétett posztokat is!
+            name: Köszönöm
+        welcome:
+            description: Kedvelést kapott
+            long_description: |
+                Ez a jelvény akkor jár, ha megkapod az első lájkolást egy bejegyzésed után. Gratulálunk, közzétettél valamit, amit a közösség tagjai érdekesnek, jónak vagy hasznosnak találtak!
+            name: Üdvözöljük
+        wiki_editor:
+            description: Első wikiszerkesztés
+            long_description: |
+                Ezt a jelvényt akkor kapja meg, amikor először válaszol egy bejegyzésre e-mailben.
+            name: Wikiszerkesztő
     category:
         uncategorized_description: Témák, amelyeknek nincs szükségük kategóriára, vagy nem férnek bele semmilyen más létező kategóriába.
     category_types:
@@ -34,6 +284,27 @@ hu:
         user_must_edit: <p>Ezt a bejegyzést a közösség megjelölte, és ideiglenesen el van rejtve.</p>
         you_must_edit: <p>A bejegyzésedet megjelölte a közösség. Kérjük, <a href="%{path}">tekintse meg üzeneteit</a>.</p>
     frequent_poster: Gyakori szerzők
+    groups:
+        default_descriptions:
+            admins: Felelős az oldal konfigurálásért és karbantartásáért, hozzáfér minden taghoz és tevékenységi adathoz.
+            everyone: Automatikus csoport, beleértve az összes tagot
+            moderators: A megjelölések megválaszolásáért, a beszélgetések moderálásáért és a tagok fiókjaival kapcsolatos segítségnyújtásért felelős.
+            staff: Automatikus csoport, beleértve az adminokat és moderátorokat
+            trust_level_0: Korlátozott képességekkel rendelkező új tagok, akik tanulják a közösségi normákat és funkciókat.
+            trust_level_1: A nagyobb bizalommal rendelkező tagok, akik kezdeti elkötelezettséget mutattak olvasásukkal most több funkcióhoz férhetnek hozzá. E csoport minden tagja egyben a bizalmi_szint_0 csoport tagja is.
+            trust_level_2: Aktív tagok, akik folyamatos hozzájárulásaik révén teljes állampolgári jogokat szereztek. Ennek a csoportnak minden tagja a bizalmi_szint_1 és a bizalmi_szint_0 csoportok tagja is.
+            trust_level_3: Magasan elkötelezett, hosszú távú hozzájárulók, akik a közösség gerincét alkotják, és korlátozott moderátori jogosultságokat szereztek. Ennek a csoportnak minden tagja a bizalmi_szint_2, bizalmi_szint_1 és bizalmi_szint_0 csoportok tagja is.
+            trust_level_4: Manuálisan előléptetett tagok, akiket példamutató hozzájárulásaik alapján ismertek el, és további moderátori jogosultságokkal ruháztak fel. Ennek a csoportnak minden tagja a bizalmi_szint_3, bizalmi_szint_2, bizalmi_szint_1 és bizalmi_szint_0 csoportok tagja is.
+        default_names:
+            admins: adminisztrátorok
+            everyone: mindenki
+            moderators: moderátorok
+            staff: stáb
+            trust_level_0: bizalmi_szint_0
+            trust_level_1: bizalmi_szint_1
+            trust_level_2: bizalmi_szint_2
+            trust_level_3: bizalmi_szint_3
+            trust_level_4: bizalmi_szint_4
     guidelines_topic:
         guidelines_title: Irányelvek
     home_title: Kezdőlap

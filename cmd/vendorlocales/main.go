@@ -149,7 +149,7 @@ var (
 		"rss_topics_in_category", "posts", "views", "time.formats", "date.month_names",
 		"rate_limiter", "search.keyword_search_timeout", "flagging", "post.has_likes", "show_post_in_topic",
 		"rss_posts_in_topic", "reading_time", "reading_time_minutes", "likes", "likes_count", "inline_oneboxer",
-		"excerpt_image",
+		"excerpt_image", "badges", "groups.default_names", "groups.default_descriptions",
 	}
 	clientKeys = []string{
 		"filters", "browser_update", "user.profile", "user.messages.inbox", "user.bookmarks",

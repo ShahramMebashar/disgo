@@ -7,6 +7,256 @@ fr:
             title: Sujet à la une
         regular:
             title: Sujet normal
+    badges:
+        admired:
+            description: A reçu 5 « J'aime » sur 300 messages
+            long_description: |
+                Ce badge est accordé lorsque vous recevez au moins 5 « J'aime » sur 300 messages différents. Ouah ! La communauté admire vos fréquentes contributions de grande qualité.
+            name: Admiré(e)
+        aficionado:
+            description: A visité 100 jours consécutifs
+            long_description: |
+                Ce badge est attribué lorsque vous vous connectez 100 jours de suite. Plus de trois mois !
+            name: Aficionado
+        anniversary:
+            description: Membre actif depuis un an, avec au moins un message
+            long_description: |
+                Ce badge est accordé après avoir été membre du site pendant une année, avec au moins un message créé durant cette année. Merci d'être resté(e) avec nous et de contribuer ainsi à notre communauté ! Nous n'aurions pas pu le faire sans vous.
+            name: Jubilaire
+        appreciated:
+            description: A reçu 1 « J'aime » sur 20 messages
+            long_description: |
+                Ce badge est accordé lorsque vous recevez au moins un « J'aime » sur 20 messages différents. La communauté apprécie vos contributions aux conversations !
+            name: Apprécié(e)
+        autobiographer:
+            description: A complété les informations de son <a href="%{base_uri}/my/preferences/profile">profil</a>
+            long_description: |
+                Ce badge est accordé pour avoir complété <a href="%{base_uri}/my/preferences/profile">votre profil utilisateur</a> et choisi une photo de profil. Dites-en plus sur vous et sur vos intérêts à la communauté pour la rendre plus agréable et plus connectée. Rejoignez-nous !
+            name: Autobiographe
+        badge_title_metadata: Badge %{display_name} sur %{site_title}
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Accès accordé</a> à toutes les fonctions communautaires essentielles
+            long_description: |
+                Ce badge est accordé lorsque vous atteignez le niveau de confiance 1. Merci d'être resté(e) sur le forum et d'avoir lu quelques sujets pour en apprendre plus sur notre communauté. Les restrictions liées au nouveaux utilisateurs ont été levées et vous avez accès aux fonctionnalités essentielles telles que la messagerie personnelle, le signalement, l'édition des wikis et la possibilité de publier plusieurs images et liens.
+            name: Basique
+        campaigner:
+            description: A invité 3 utilisateurs basiques
+            long_description: |
+                Ce badge est accordé lorsque vous avez invité 3 personnes qui ont ensuite passé assez de temps sur le site pour devenir des utilisateurs de base. Une communauté dynamique a besoin d'un apport régulier de nouveaux arrivants qui participent régulièrement et ajoutent de nouvelles voix aux conversations.
+            name: Militant
+        champion:
+            description: A invité 5 membres
+            long_description: |
+                Ce badge est accordé lorsque vous avez invité 5 personnes qui ont ensuite passé assez de temps sur le site pour devenir des membres à part entière. Ouah ! Merci d'élargir la diversité de notre communauté avec de nouveaux membres !
+            name: Champion
+        crazy_in_love:
+            description: A utilisé %{max_likes_per_day} « J'aime » en un jour à 20 reprises
+            long_description: |
+                Ce badge est accordé lorsque vous utilisez la totalité vos %{max_likes_per_day} « J'aime » quotidiens pendant 20 jours. Ouah ! Vous êtes un modèle d'encouragement pour les membres de la communauté !
+            name: Fou d'amour
+        devotee:
+            description: A visité 365 jours consécutifs
+            long_description: |
+                Ce badge est attribué lorsque vous vous connectez 365 jours de suite. Ouah ! Une année entière !
+            name: Adepte
+        editor:
+            description: Première modification d'un message
+            long_description: |
+                Ce badge est accordé après la première modification d'un de vos messages. Bien que la possibilité de modifier un message soit limitée dans le temps, la modification est toujours encouragée. Vous pouvez améliorer les messages, corriger des petites erreurs ou ajouter des éléments que vous avez oubliés lors de la rédaction. Modifiez vos messages pour améliorer !
+            name: Éditeur
+        empathetic:
+            description: A 500 messages ayant reçu un « J'aime » et a donné 1000 « J'aime »
+            long_description: |
+                Ce badge est accordé quand vous avez reçu 500 « J'aime » et en avez donné 1000 ou plus en retour. Ouah ! Vous êtes un modèle de générosité et d'amour mutuel :two_hearts:.
+            name: Empathique
+        enthusiast:
+            description: A visité 10 jours consécutifs
+            long_description: |
+                Ce badge est attribué lorsque vous vous connectez 10 jours de suite. Merci de nous avoir accompagnés pendant plus d'une semaine !
+            name: Passionné(e)
+        famous_link:
+            description: A publié un lien externe avec 1000 clic
+            long_description: |
+                Ce badge est accordé quand un lien que vous avez partagé obtient 1000 clics. Ouah ! Vous avez publié un lien qui a notablement amélioré la discussion en ajoutant des détails et des informations essentielles. Bon travail !
+            name: Lien célèbre
+        first_emoji:
+            description: A utilisé un émoji dans un message
+            long_description: |
+                Ce badge est accordé la première fois que vous ajoutez un émoji à votre message :thumbsup:. Les émojis vous permettent de transmettre de l'émotion dans vos messages, du bonheur :smiley: à la tristesse :anguished: en passant par la colère :angry: et tout le reste :sunglasses:. Il suffit de saisir « : » (deux-points) ou d'appuyer sur le bouton de la barre d'outils Émoji dans l'éditeur et de choisir parmi les centaines de choix :ok_hand:
+            name: Premier émoji
+        first_flag:
+            description: A signalé un message
+            long_description: |
+                Ce badge est accordé la première fois que vous signalez un message. Les signalements sont essentiels à la santé de la communauté. Si vous remarquez des messages nécessitant l'intervention d'un modérateur, n'hésitez pas à les signaler. Si vous voyez un problème, :flag_black: signalez-le !
+            name: Premier signalement
+        first_like:
+            description: A aimé un message
+            long_description: |
+                Ce badge est accordé la première fois que vous aimez un message en utilisant le bouton :heart:. Aimer des messages est le moyen parfait pour dire aux autres membres de la communauté que ce qu'ils ont publié était intéressant, utile, sympa ou amusant !
+            name: Premier « J'aime »
+        first_link:
+            description: A ajouté un lien vers un autre sujet
+            long_description: |
+                Ce badge est accordé la première fois que vous ajoutez un lien vers un autre sujet. Avec l'affichage des relations entre les sujets, les liens vers les sujets aident les autres lecteurs à trouver des conversations intéressantes. Ajoutez des liens librement !
+            name: Premier lien
+        first_mention:
+            description: A mentionné un utilisateur dans un message
+            long_description: |
+                Ce badge est accordé la première fois que vous mentionnez un nom d'utilisateur dans votre message. Chaque mention génère une notification envoyée à cette personne pour qu'elle soit informée de votre message. Il suffit de commencer à saisir @ (arobase) pour mentionner un utilisateur ou, si cela est autorisé, un groupe. Il s'agit d'un moyen pratique de porter quelque chose à leur attention.
+            name: Première mention
+        first_onebox:
+            description: A inséré un lien qui a été transformé en Onebox
+            long_description: |
+                Ce badge est accordé la première fois que vous publiez un lien seul sur une ligne, qui a été développé automatiquement en une Onebox avec un bref résumé, un titre et (le cas échéant) une image.
+            name: Première Onebox
+        first_quote:
+            description: A cité un message
+            long_description: |
+                Ce badge est accordé la première fois que vous citez un message dans votre réponse. La citation des sections pertinentes des messages précédents dans votre réponse permet de maintenir les discussions reliées entre elles et reliées au sujet. La meilleure façon de citer est de sélectionner une section d'un message, puis d'appuyer sur le bouton de réponse. Citez généreusement !
+            name: Première citation
+        first_reply_by_email:
+            description: A répondu à un message par e-mail
+            long_description: |
+                Ce badge est accordé la première fois que vous répondez à un message par e-mail :e-mail:.
+            name: Première réponse par e-mail
+        first_share:
+            description: A partagé un message
+            long_description: |
+                Ce badge est accordé la première fois que vous partagez un lien vers une réponse ou un sujet en utilisant le bouton de partage. Le partage de liens est une excellente façon de montrer des discussions intéressantes au reste du monde et de faire grandir votre communauté.
+            name: Premier partage
+        gives_back:
+            description: A 100 messages ayant reçu un « J'aime » et a attribué 100 « J'aime »
+            long_description: |
+                Ce badge est accordé quand vous avez reçu 100 « J'aime » et en avez attribué 100 ou plus en retour. Ouah ! Merci de rendre ce lieu meilleur !
+            name: Donne en retour
+        good_post:
+            description: A reçu 25 « J'aime » sur une réponse
+            long_description: |
+                Ce badge est accordé quand votre réponse obtient 25 « J'aime ». Votre réponse était exceptionnelle et a rendu la conversation beaucoup plus intéressante !
+            name: Bonne réponse
+        good_share:
+            description: Message partagé avec 300 visiteurs uniques
+            long_description: |
+                Ce badge est attribué lorsque vous partagez un lien sur lequel 300 visiteurs externes uniques ont cliqué. Bravo ! Vous avez fait découvrir une excellente discussion à de nombreuses nouvelles personnes et contribué à faire grandir cette communauté.
+            name: Bon partage
+        good_topic:
+            description: A reçu 25 « J'aime » sur un sujet
+            long_description: |
+                Ce badge est accordé quand votre sujet obtient 25 « J'aime ». Vous avez lancé une conversation vibrante autour de laquelle la communauté s'est ralliée !
+            name: Bon sujet
+        great_post:
+            description: A reçu 50 « J'aime » sur une réponse
+            long_description: |
+                Ce badge est accordé quand votre réponse obtient 50 « J'aime ». Votre réponse était inspirante, fascinante, hilarante ou pertinente et la communauté l'a adorée !
+            name: Super réponse
+        great_share:
+            description: Message partagé avec 1000 visiteurs uniques
+            long_description: |
+                Ce badge est attribué lorsque vous partagez un lien sur lequel 1 000 visiteurs externes uniques ont cliqué. Impressionnant ! Vous avez fait connaître une discussion intéressante à un très vaste nouveau public et largement contribué à développer notre communauté !
+            name: Super partage
+        great_topic:
+            description: A reçu 50 « J'aime » sur un sujet
+            long_description: |
+                Ce badge est accordé quand votre sujet obtient 50 « J'aime ». Vous avez initié une conversation fascinante et la communauté a apprécié la discussion dynamique à laquelle elle a donné lieu !
+            name: Super sujet
+        higher_love:
+            description: A utilisé %{max_likes_per_day} « J'aime » en un jour à 5 reprises
+            long_description: |
+                Ce badge est accordé lorsque vous utilisez la totalité de vos %{max_likes_per_day} « J'aime » quotidiens pendant 5 jours. Merci de prendre le temps d'encourager activement les meilleures conversations au quotidien !
+            name: Amour supérieur
+        hot_link:
+            description: A publié un lien externe avec au moins 300 clics
+            long_description: |
+                Ce badge est accordé quand un lien que vous avez partagé obtient 300 clics. Merci d'avoir publié un lien fascinant qui a fait avancer la conversation et a éclairé la discussion !
+            name: Lien tendance
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Accès accordé</a> à l'édition globale, l'épinglage, la fermeture, l'archivage, la séparation et la fusion de sujets, et toujours plus de « J'aime »
+            long_description: |
+                Ce badge est accordé lorsque vous atteignez le niveau de confiance 4. Vous avez le statut de meneur au sein de cette communauté, tel que décidé par les responsables, et vous montrez l'exemple dans vos actions et vos propos. Vous avez la possibilité de modifier tous les messages, utiliser les actions de modérations telles qu'épingler, fermer, masquer, archiver, scinder et fusionner les sujets.
+            name: Meneur
+        mass_award:
+            errors:
+                badge_disabled: Veuillez préalablement activer le badge %{badge_name}.
+                cant_grant_multiple_times: Impossible d'attribuer le badge %{badge_name} plusieurs fois à un même utilisateur.
+                invalid_csv: Une erreur s'est produite à la ligne %{line_number}. Veuillez confirmer que le fichier CSV contient une adresse e-mail par ligne.
+                too_many_csv_entries:
+                    one: Trop de lignes dans le fichier CSV. Veuillez fournir un fichier CSV contenant un maximum de %{count} entrée.
+                    other: Trop de lignes dans le fichier CSV. Veuillez fournir un fichier CSV contenant un maximum de %{count} entrées.
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Accès accordé</a> aux invitations, aux messages de groupe et à plus de « J'aime »
+            long_description: |
+                Ce badge est accordé lorsque vous atteignez le niveau de confiance 2. Merci d'avoir participé durant plusieurs semaines à notre communauté. Vous pouvez désormais envoyer des invitations personnelles depuis votre page utilisateur ou un sujet, envoyer des messages groupés et vous bénéficiez de « J'aime » supplémentaires à attribuer chaque jour.
+            name: Membre
+        new_user_of_the_month:
+            description: Contributions remarquables durant le premier mois
+            long_description: |
+                Ce badge est accordé pour féliciter deux nouveaux utilisateurs chaque mois pour leur excellente contribution mesurée par la fréquence à laquelle leurs messages reçoivent des « J'aime » et par qui.
+            name: Nouvel utilisateur du mois
+        nice_post:
+            description: A reçu 10 « J'aime » sur une réponse
+            long_description: |
+                Ce badge est accordé quand votre réponse obtient 10 « J'aime ». Votre réponse a fait bonne impression auprès de la communauté et a aidé la conversation à progresser.
+            name: Jolie réponse
+        nice_share:
+            description: Message partagé avec 25 visiteurs uniques
+            long_description: |
+                Ce badge est attribué lorsque vous partagez un lien sur lequel 25 visiteurs externes uniques ont cliqué. Merci de faire connaître nos discussions et notre communauté.
+            name: Partage sympa
+        nice_topic:
+            description: A reçu 10 « J'aime » sur un sujet
+            long_description: |
+                Ce badge est accordé quand votre sujet obtient 10 « J'aime ». Vous avez commencé une conversation intéressante que la communauté a apprécié !
+            name: Sujet intéressant
+        out_of_love:
+            description: A utilisé %{max_likes_per_day} « J'aime » en une journée
+            long_description: |
+                Ce badge est accordé lorsque vous utilisez la totalité de vos %{max_likes_per_day} « J'aime » quotidiens. Rappelez-vous de prendre un moment pour aimer les messages qui vous plaisent et que vous appréciez. Cela encouragera les autres membres de la communauté à créer encore plus de discussions de qualité à l'avenir.
+            name: Trop d'amour
+        popular_link:
+            description: A publié un lien externe avec au moins 50 clics
+            long_description: |
+                Ce badge est accordé quand un lien que vous avez partagé obtient 50 clics. Merci d'avoir publié un lien utile qui a ajouté un contexte intéressant à la conversation !
+            name: Lien populaire
+        promoter:
+            description: A invité un utilisateur
+            long_description: |
+                Ce badge est accordé quand vous invitez quelqu'un à rejoindre la communauté via le bouton d'invitation de la page utilisateur ou à la fin d'un sujet. L'invitation d'amis susceptibles d'être intéressés par des discussions spécifiques est un bonne manière d'introduire de nouvelles personnes dans la communauté, nous vous en remercions !
+            name: Ambassadeur
+        read_guidelines:
+            description: Lisez les <a href="%{base_uri}/guidelines">règles de la communauté</a>
+            long_description: |
+                Ce badge est accordé après <a href="%{base_uri}/guidelines">la lecture des règles de la communauté</a>. Le respect et le partage de ces règles simples permettent de construire une communauté sûre, agréable et durable. Souvenez-vous toujours qu'il y a une autre personne, tout comme vous, de l'autre côté de l'écran. Faites preuve de courtoisie !
+            name: Règlement lu
+        reader:
+            description: A lu tous les messages d'un sujet contenant plus de 100 messages
+            long_description: |
+                Ce badge est accordé la première fois que vous lisez un sujet avec plus de 100 réponses. La lecture attentive d'une conversation vous aide à suivre la discussion, comprendre les différents points de vue et donne lieu à des conversations plus intéressantes. Plus vous lisez, meilleure sera la conversation. La lecture est fondamentale ! :slight_smile:
+            name: Lecteur
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Accès accordé</a> à la recatégorisation, au renommage, au suivi de liens, au wiki et à plus de « J'aime »
+            long_description: |
+                Ce badge est accordé lorsque vous atteignez le niveau de confiance 3. Merci d'avoir contribué régulièrement à notre communauté pendant ces quelques mois. Vous faites désormais partie de nos lecteurs et lectrices les plus actifs et vos contributions contribuent à l'excellence de notre communauté. Vous pouvez désormais recatégoriser et renommer les sujets, profiter de signalements de contenus indésirables plus efficaces et vous obtiendrez également davantage de mentions « J'aime » chaque jour.
+            name: Habitué
+        respected:
+            description: A reçu 2 « J'aime » sur 100 messages
+            long_description: |
+                Ce badge est accordé lorsque vous recevez au moins 2 « J'aime » sur 100 messages différents. La communauté a de plus en plus de respect à l'égard de vos nombreuses contributions aux conversations.
+            name: Respecté(e)
+        thank_you:
+            description: A 20 messages ayant reçu un « J'aime » et a attribué 10 « J'aime »
+            long_description: |
+                Ce badge est accordé quand vous avez reçu 20 « J'aime » sur vos messages et en avez attribué 10 ou plus en retour. Quand quelqu'un aime vos messages, vous trouvez le temps d'aimer ce que les autres publient à leur tour.
+            name: Merci
+        welcome:
+            description: A reçu un « J'aime »
+            long_description: |
+                Ce badge est accordé lorsque vous recevez votre premier « J'aime » sur un de vos messages. Félicitations, vous avez écrit quelque chose que les membres de votre communauté ont trouvé intéressant, sympa ou utile !
+            name: Bienvenue
+        wiki_editor:
+            description: Première modification d'un wiki
+            long_description: |
+                Ce badge est accordé la première fois que vous modifiez un message wiki.
+            name: Éditeur wiki
     category:
         uncategorized_description: Les sujets qui n'ont pas besoin d'une catégorie ou qui ne correspondent à aucune catégorie existante.
     category_types:
@@ -37,6 +287,31 @@ fr:
         user_must_edit: <p>Ce message est provisoirement masqué suite à des signalements de la communauté.</p>
         you_must_edit: <p>Votre message a été signalé par la communauté. Veuillez <a href="%{path}">consulter vos messages directs</a>.</p>
     frequent_poster: Auteur fréquent
+    groups:
+        default_descriptions:
+            admins: Responsable de la configuration et de la maintenance de ce site, avec accès à toutes les données des membres et des activités
+            anonymous_users: Pseudo-groupe automatique représentant les visiteurs non authentifiés
+            everyone: Groupe automatique comprenant tous les membres
+            logged_in_users: Pseudo-groupe automatique incluant tous les utilisateurs connectés
+            moderators: Responsable de répondre aux signalements, de modérer les discussions et d'aider les membres avec leurs comptes
+            staff: Groupe automatique comprenant les administrateurs et les modérateurs
+            trust_level_0: Nouveaux membres aux capacités limitées, qui apprennent les normes et les fonctionnalités de la communauté
+            trust_level_1: Les membres bénéficiant d'une plus grande confiance, qui ont fait preuve d'un engagement initial en lisant, peuvent maintenant accéder à davantage de fonctions. Tous les membres de ce groupe sont également membres du groupe de niveau de confiance 0.
+            trust_level_2: Membres actifs qui ont régulièrement fait des heures supplémentaires et obtenu tous les privilèges de citoyenneté. Tous les membres de ce groupe sont également membres des groupes trust_level_1 et trust_level_0.
+            trust_level_3: Contributeurs très engagés et de longue date, qui constituent l'épine dorsale de la communauté et qui ont obtenu des privilèges de modération limités. Tous les membres de ce groupe sont également membres des groupes trust_level_2, trust_level_1 et trust_level_0.
+            trust_level_4: Membres promus manuellement, reconnus pour leurs contributions exemplaires et dotés de privilèges de modération supplémentaires. Tous les membres de ce groupe sont également membres des groupes trust_level_3, trust_level_2, trust_level_1 et trust_level_0.
+        default_names:
+            admins: administrateurs
+            anonymous_users: anonymous_users
+            everyone: tous
+            logged_in_users: logged_in_users
+            moderators: modérateurs
+            staff: responsables
+            trust_level_0: niveau_confiance_0
+            trust_level_1: niveau_confiance_1
+            trust_level_2: niveau_confiance_2
+            trust_level_3: niveau_confiance_3
+            trust_level_4: niveau_confiance_4
     guidelines_topic:
         guidelines_title: Lignes directrices
     home_title: Accueil

@@ -7,6 +7,159 @@ pt:
             title: Tópico de Faixa
         regular:
             title: Tópico Habitual
+    badges:
+        admired:
+            description: Recebeu 5 gostos em 300 publicações
+            long_description: |4
+                Este distintivo é concedido quando recebe pelo menos 5 gostos em 300 publicações diferentes. Uau! Aqui a comunidade admira as suas frequentes contribuições de alta qualidade para as conversas.
+            name: Admirado
+        anniversary:
+            description: Membro ativo há um ano, publicou pelo menos uma vez
+            name: Aniversário
+        appreciated:
+            description: Recebeu 1 gosto em 20 publicações
+            long_description: |4
+                Este distintivo é concedido quando recebe pelo menos um gosto em 20 publicações diferentes. Aqui comunidade gosta das suas contribuições para as conversas!
+            name: Apreciado
+        autobiographer:
+            name: Autobiógrafo
+        badge_title_metadata: Emblema %{display_name} em %{site_title}
+        basic_user:
+            name: Básico
+        campaigner:
+            description: Convidou 3 utilizadores básicos
+            name: Ativista
+        champion:
+            description: Convidou 5 membros
+            name: Campeão
+        crazy_in_love:
+            name: Amando Loucamente
+        editor:
+            description: Primeira edição de publicação
+            name: Editor
+        empathetic:
+            description: Tem 500 publicações gostadas e deu 1000 gostos
+            name: Empático
+        famous_link:
+            description: Publicou uma ligação externa com 1000 cliques
+            long_description: |4
+                Este distintivo é concedido quando uma ligação que partilhou obtém 1000 cliques. Uau! Publicou uma ligação que significativamente melhorou a conversa ao adicionar detalhe, contexto e informação essencial. Óptimo trabalho!
+            name: Ligação Famosa
+        first_emoji:
+            description: Usou um Emoji numa Publicação
+            name: Primeiro Emoji
+        first_flag:
+            description: Denunciou uma publicação
+            name: Primeira Denúncia
+        first_like:
+            description: Gostou de uma publicação
+            long_description: |4
+                Este distintivo é concedido pela primeira vez que gosta de uma publicação utilizando o botão :heart: . Gostar de mensagens é uma excelente maneira de deixar os seus companheiros membros da comunidade saberem que o que eles postaram foi interessante, útil, giro, ou divertido. Partilhe o amor!
+            name: Primeiro Gosto
+        first_link:
+            description: Adicionou uma ligação para outro tópico
+            long_description: |4
+                Este distintivo é concedido pela primeira vez que coloca uma ligação para outro tópico. Ligar tópicos ajuda os leitores a encontrarem conversas relacionadas interessantes, ao exibir as conexões entre tópicos em ambas as direcções. Ligue à vontade!
+            name: Primeira Ligação
+        first_mention:
+            name: Primeira Menção
+        first_onebox:
+            description: Publicou uma ligação que foi pré-visualizada
+            name: Primeira Pré-visualização
+        first_quote:
+            description: Citou uma publicação
+            name: Primeira Citação
+        first_reply_by_email:
+            long_description: |4
+                Este distintivo é concedido pela primeira vez que responde a uma publicação por email :e-mail:.
+            name: Primeira Resposta por Email
+        first_share:
+            description: Partilhou uma publicação
+            long_description: |4
+                Este distintivo é concedido pela primeira vez que partilha uma ligação a uma publicação ou tópico utilizando o botão de partilha. Partilhar ligações é uma excelente maneira de mostrar discussões interessantes ao resto do mundo e de fazer crescer a sua comunidade.
+            name: Primeira Partilha
+        gives_back:
+            description: Tem 100 publicações gostadas e deu 100 gostos
+            long_description: |4
+                Este distintivo é concedido quando tem 100 publicações gostadas e deu 100 ou mais gostos de volta. Obrigado por retribuir!
+            name: Retribui
+        good_post:
+            description: Recebeu 25 gostos numa resposta
+            name: Boa Resposta
+        good_share:
+            description: Partilhou uma publicação com 300 visitantes únicos
+            name: Boa Partilha
+        good_topic:
+            description: Recebeu 25 gostos num tópico
+            name: Bom Tópico
+        great_post:
+            description: Recebeu 50 gostos numa resposta
+            name: Excelente Resposta
+        great_share:
+            description: Partilhou uma publicação com 1000 visitantes únicos
+            name: Excelente Partilha
+        great_topic:
+            description: Recebeu 50 gostos num tópico
+            name: Excelente Tópico
+        higher_love:
+            name: Amor superior
+        hot_link:
+            description: Publicou uma ligação externa com 300 cliques
+            long_description: |
+                Este distintivo é concedido quando uma ligação que partilhou obtém 300 cliques. Obrigado por publicar uma ligação fascinante que empurrou a conversa para a frente e iluminou a discussão!
+            name: Ligação Quente
+        leader:
+            name: Líder
+        mass_award:
+            errors:
+                badge_disabled: Por favor, ative o distintivo %{badge_name} primeiro.
+        member:
+            name: Membro
+        nice_post:
+            description: Recebeu 10 gostos numa resposta
+            long_description: |
+                Este distintivo é concedido ao criar uma resposta que obtém 10 gostos. A sua resposta causou uma boa impressão na comunidade e ajudou a comunidade a seguir em frente.
+            name: Boa Resposta
+        nice_share:
+            description: Partilhou uma publicação com 25 visitantes únicos
+            name: Boa Partilha
+        nice_topic:
+            description: Recebeu 10 gostos num tópico
+            long_description: |
+                Este distintivo é concedido ao criar um tópico que obtém 10 gostos. Iniciou uma discussão interessante que a comunidade gostou.
+            name: Bom Tópico
+        out_of_love:
+            name: Amor esgotado
+        popular_link:
+            description: Publicou uma ligação externa com 50 cliques
+            long_description: |4
+                Este distintivo é concedido quando uma ligação que partilhou obtém 50 cliques. Obrigado por publicar uma ligação útil que adicionou conteúdo interessante à conversa!
+            name: Ligação Popular
+        promoter:
+            description: Convidou um utilizador
+            name: Promotor
+        read_guidelines:
+            name: Ler Orientações
+        reader:
+            description: Ler todas as respostas num tópico com mais de 100 respostas
+            long_description: |
+                Este distintivo é concedido pela primeira vez que lê um tópico alongado com mais de 100 respostas. Ler uma discussão atentamente ajuda-o a acompanhar uma discussão, compreender diferentes pontos de vista, e leva a discussões mais interessantes. Quanto mais lê, melhor fica a discussão. Como costumamos dizer, Ler é Fundamental! :slight_smile:
+            name: Leitor
+        regular:
+            name: Regular
+        respected:
+            description: Recebeu 2 gostos em 100 publicações
+            long_description: |4
+                Este distintivo é concedido quando recebe pelo menos 2 gostos em 100 publicações diferentes. Aqui a comunidade gosta das suas contribuições para as conversas!
+            name: Respeitado
+        thank_you:
+            description: Tem 20 publicações gostadas e deu 10 gostos
+            long_description: |4
+                Este distintivo é concedido quando tem 20 publicações suas gostadas e deu em troca 10 ou mais gostos. Quando alguém gosta das suas publicações, você encontra o tempo para gostar do que os outros estão a publicar, também.
+            name: Obrigado
+        welcome:
+            description: Recebeu um gosto
+            name: Bem-vindo
     category:
         uncategorized_description: Tópicos que não precisam de uma categoria ou que não se encaixam em nenhuma outra categoria existente.
     date:
@@ -28,6 +181,17 @@ pt:
     flagging:
         user_must_edit: <p>Esta mensagem foi sinalizada pela comunidade e está temporariamente oculta.</p>
     frequent_poster: Participante Frequente
+    groups:
+        default_names:
+            admins: administradores
+            everyone: todos
+            moderators: moderadores
+            staff: pessoal
+            trust_level_0: nivel_de_confianca_0
+            trust_level_1: nivel_de_confianca_1
+            trust_level_2: nivel_de_confianca_2
+            trust_level_3: nivel_de_confianca_3
+            trust_level_4: nivel_de_confianca_4
     guidelines_topic:
         guidelines_title: Orientações
     home_title: Início

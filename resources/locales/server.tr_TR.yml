@@ -7,6 +7,256 @@ tr_TR:
             title: Banner Konusu
         regular:
             title: Standart Konu
+    badges:
+        admired:
+            description: 300 gönderiye 5 beğeni aldı
+            long_description: |
+                Bu rozet, 300 farklı gönderiye en az 5 beğeni aldığınızda verilir. Vay canına! Topluluk, buradaki konuşmalara yaptığınız sık ve yüksek kaliteli katkılara hayran.
+            name: Hayran Olunan
+        aficionado:
+            description: 100 gün üst üste ziyaret etti
+            long_description: |
+                Bu rozet, 100 gün üst üste ziyaret ettiğinizde verilir. Bu, üç aydan uzun bir süre!
+            name: Tutkun
+        anniversary:
+            description: Bir yıldır aktif üye, en az bir kez gönderi yapmış
+            long_description: |
+                Bu rozet, bir yıldır üye olduğunuzda ve o yıl içinde en az bir gönderi paylaştığınızda verilir. Burada kaldığınız ve topluluğumuza katkıda bulunduğunuz için teşekkür ederiz. Bunu siz olmadan yapamazdık.
+            name: Yıl dönümü
+        appreciated:
+            description: 20 gönderide 1 beğeni aldı
+            long_description: |
+                Bu rozet, 20 farklı gönderiye en az bir beğeni aldığınızda verilir. Topluluk, buradaki konuşmalara yaptığınız katkılardan keyif alıyor!
+            name: Takdir Edilen
+        autobiographer:
+            description: <a href="%{base_uri}/my/preferences/profile">Profil</a> bilgilerini doldurdu
+            long_description: |
+                Bu rozet <a href="%{base_uri}/my/preferences/profile">kullanıcı profilinizi</a> doldurduğunuz ve bir profil resmi seçtiğiniz için verilir. Topluluğun kim olduğunuz ve neyle ilgilendiğiniz hakkında biraz daha fazla bilgi sahibi olmasını sağlamak daha iyi, daha bağlantılı bir topluluk sağlar. Bize katılın!
+            name: Otobiyografi Yazarı
+        badge_title_metadata: '%{site_title}''da %{display_name} rozeti'
+        basic_user:
+            description: Tüm temel topluluk işlevlerine erişim <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">verildi</a>
+            long_description: |
+                Bu rozet, güven seviyesi 1'e ulaştığınızda verilir. Burada takılıp topluluğumuzun ne hakkında olduğunu öğrenmek için birkaç konuyu okuduğunuz için teşekkür ederiz. Yeni kullanıcı kısıtlamaları kaldırıldı; kişisel mesajlaşma, bayrak ekleme, wiki düzenleme ve birden fazla görüntü ve bağlantı gönderme gibi tüm temel topluluk becerileri size verildi.
+            name: Temel
+        campaigner:
+            description: 3 temel kullanıcı davet etti
+            long_description: |
+                Bu rozet, daha sonra sitede temel kullanıcı olacak kadar zaman geçiren 3 kişiyi davet ettiğinizde verilir. Canlı bir topluluk, düzenli olarak katılan ve konuşmalara yeni sesler ekleyen yeni gelenlerin düzenli olarak karışmasına ihtiyaç duyar.
+            name: Kampanyacı
+        champion:
+            description: 5 üye davet etti
+            long_description: |
+                Bu rozet, daha sonra sitede yeterince zaman geçirip tam üye olan 5 kişiyi davet ettiğinizde verilir. Vay canına! Topluluğumuzun çeşitliliğini yeni üyelerle genişlettiğiniz için teşekkürler!
+            name: Şampiyon
+        crazy_in_love:
+            description: 20 defa, bir günde %{max_likes_per_day} beğeni kullandı
+            long_description: |
+                Bu rozet, 20 gün boyunca günlük %{max_likes_per_day} beğeninizin tamamını kullandığınızda verilir. Vay canına! Topluluk üyelerinizi cesaretlendirmek için gerçek bir rol modelsiniz!
+            name: Delice Aşık
+        devotee:
+            description: 365 gün üst üste ziyaret etti
+            long_description: |
+                Bu rozet, 365 gün üst üste ziyaret ettiğinizde verilir. Vay canına, koca bir yıl!
+            name: Fanatik
+        editor:
+            description: İlk gönderi düzenlemesi
+            long_description: |
+                Bu rozet, gönderilerinizden birini ilk kez düzenlediğinizde verilir. Gönderilerinizi sonsuza kadar düzenleyemeyecek olsanız da düzenleme teşvik edilir; biçimlendirmeyi iyileştirebilir, küçük hataları düzeltebilir veya ilk gönderdiğinizde gözden kaçırdığınız herhangi bir şeyi ekleyebilirsiniz. Gönderilerinizi daha da iyi hale getirmek için düzenleyin!
+            name: Düzenleyici
+        empathetic:
+            description: 500 beğeni aldı ve 1000 beğeni yaptı
+            long_description: |
+                Bu rozet, 500 beğenilen gönderiniz olduğunda ve karşılığında 1000 veya daha fazla beğeni yaptığınızda verilir. Vay canına! Tam bir cömertlik ve karşılıklı takdir örneğisiniz :two_hearts:.
+            name: Empatik
+        enthusiast:
+            description: 10 gün üst üste ziyaret etti
+            long_description: |
+                Bu rozet 10 gün üst üste ziyaret ettiğinizde verilir. Bir hafta boyunca bizimle kaldığınız için teşekkürler!
+            name: Meraklı
+        famous_link:
+            description: 1000 tıklamalı harici bir bağlantı paylaştı
+            long_description: |
+                Bu rozet, paylaştığınız bir bağlantı 1000 tıklama aldığında verilir. Vay canına! Önemli ayrıntılar, bağlam ve bilgiler ekleyerek konuşmayı önemli ölçüde geliştiren bir bağlantı paylaştınız. Bravo!
+            name: Ünlü Bağlantı
+        first_emoji:
+            description: Bir Gönderide Emoji Kullandı
+            long_description: |
+                Bu rozet, gönderinize ilk kez bir Emoji eklediğinizde verilir :thumbsup:. Emoji, gönderilerinizde mutluluktan :smiley: üzüntüye :anguished: öfkeye :angry: ve aradaki her şeye :sunglasses:, duyguları aktarmanızı sağlar. Yüzlerce seçenek arasından seçim yapmak için sadece bir : (iki nokta üst üste) yazın veya editördeki Emoji araç çubuğu düğmesine basın :ok_hand:
+            name: İlk Emoji
+        first_flag:
+            description: Bir gönderiye bayrak ekledi
+            long_description: |
+                Bu rozet, bir gönderiye ilk kez bayrak eklediğinizde verilir. Bayrak ekleme, hepimizin burayı herkes için güzel bir yer olarak tutmaya yardımcı olma şeklidir. Herhangi bir nedenle moderatörün dikkatini gerektiren herhangi bir gönderi fark ederseniz lütfen bayrak eklemekten çekinmeyin. Bir sorun görürseniz :flag_black: bayrak ekleyin!
+            name: İlk Bayrak
+        first_like:
+            description: Bir gönderiyi beğendi
+            long_description: |
+                Bu rozet, :heart: düğmesini kullanarak bir gönderiyi ilk kez beğendiğinizde verilir. Gönderileri beğenmek, topluluk üyesi arkadaşlarınıza gönderdikleri şeyin ilginç, faydalı, havalı veya eğlenceli olduğunu bildirmenin harika bir yoludur. Sevginizi paylaşın!
+            name: İlk Beğeni
+        first_link:
+            description: Başka bir konuya bağlantı eklendi
+            long_description: |
+                Bu rozet, başka bir konuya ilk kez bağlantı eklediğinizde verilir. Konulara bağlantı vermek, konular arasındaki bağlantıları her iki yönde de göstererek diğer okuyucuların ilgili ilginç konuşmaları bulmasına yardımcı olur. Dilediğiniz gibi bağlantı verin!
+            name: İlk Bağlantı
+        first_mention:
+            description: Bir gönderide bir kullanıcıdan bahsetti
+            long_description: |
+                Bu rozet, gönderinizde birinin @kullanıcıadından ilk kez bahsettiğinizde verilir. Her bahsetme o kişi için bir bildirim oluşturur, böylece gönderinizden haberdar olurlar. Herhangi bir kullanıcıdan veya izin veriliyorsa gruptan bahsetmek için @ yazmaya başlamanız yeterli. Bu, bir şeyi o kişi veya grubun dikkatine sunmanın kullanışlı bir yolu.
+            name: İlk Bahsetme
+        first_onebox:
+            description: Onebox yapılmış bir bağlantı paylaştı
+            long_description: |
+                Bu rozet, özet, başlık ve (varsa) görüntüyle birlikte bir onebox'a otomatik olarak genişletilen kendi başına bir satıra ilk kez bir bağlantı gönderdiğinizde verilir.
+            name: İlk Onebox
+        first_quote:
+            description: Bir gönderiyi alıntıladı
+            long_description: |
+                Bu rozet, yanıtınızda bir gönderiden ilk kez alıntı yaptığınızda verilir. Yanıtınızda önceki gönderilerin ilgili bölümlerinden alıntı yapmak, tartışmaların birbirine bağlı ve konuyla ilgili kalmasına yardımcı olur. Alıntı yapmanın en kolay yolu, bir gönderinin bir bölümünü vurgulamak ve ardından herhangi bir yanıt düğmesine basmaktır. Cömertçe alıntı yapın!
+            name: İlk Alıntı
+        first_reply_by_email:
+            description: Bir gönderiye e-posta yoluyla yanıt verdi
+            long_description: |
+                Bu rozet, bir gönderiye e-posta :e-mail: yoluyla ilk kez yanıt verdiğinizde verilir.
+            name: E-posta yoluyla İlk Yanıt
+        first_share:
+            description: Bir gönderi paylaştı
+            long_description: |
+                Bu rozet, paylaş düğmesini kullanarak bir yanıtın veya konunun bağlantısını ilk kez paylaştığınızda verilir. Bağlantıları paylaşmak, ilginç tartışmaları dünyanın geri kalanıyla paylaşmanın ve topluluğunuzu büyütmenin harika bir yoludur.
+            name: İlk Paylaşım
+        gives_back:
+            description: 100 beğeni aldı ve 100 beğeni yaptı
+            long_description: |
+                Bu rozet, 100 beğeni aldığınızda ve karşılığında 100 veya daha fazla beğeni yaptığınızda verilir. Karşılık verdiğiniz için teşekkürler!
+            name: Karşılık Verir
+        good_post:
+            description: Bir yanıta 25 beğeni aldı
+            long_description: |
+                Bu rozet, yanıtınız 25 beğeni aldığında verilir. Yanıtınız olağanüstüydü ve konuşmayı çok daha ilginç hale getirdi.
+            name: İyi Yanıt
+        good_share:
+            description: 300 benzersiz ziyaretçili bir gönderi paylaştı
+            long_description: |
+                Bu rozet, 300 farklı dış ziyaretçi tarafından tıklanan bir bağlantıyı paylaştığınız için verilir. Aferin! Bir grup yeni insana harika bir tartışma sergilediniz ve bu topluluğun büyümesine katkıda bulundunuz.
+            name: İyi Paylaşım
+        good_topic:
+            description: Bir konuya 25 beğeni aldı
+            long_description: |
+                Bu rozet, konunuz 25 beğeni aldığında verilir. Topluluğun etrafında toplandığı canlı bir konuşma başlattınız.
+            name: İyi Konu
+        great_post:
+            description: Bir yanıta 50 beğeni aldı
+            long_description: |
+                Bu rozet, yanıtınız 50 beğeni aldığında verilir. Vay canına! Yanıtınız ilham verici, büyüleyici, komik veya anlayışlıydı ve topluluk buna bayıldı!
+            name: Harika Yanıt
+        great_share:
+            description: 1000 benzersiz ziyaretçili bir gönderi paylaştı
+            long_description: |
+                Bu rozet, 1000 farklı dış ziyaretçi tarafından tıklanan bir bağlantıyı paylaştığınız için verilir. Vay canına! İlginç bir tartışmayı büyük bir yeni kitleye tanıttınız ve topluluğumuzun büyük ölçüde büyümesine yardımcı oldunuz!
+            name: Harika Paylaşım
+        great_topic:
+            description: Bir konuya 50 beğeni aldı
+            long_description: |
+                Bu rozet, konunuz 50 beğeni aldığında verilir. Büyüleyici bir konuşma başlattınız ve topluluk ortaya çıkan canlı tartışmayı çok sevdi!
+            name: Harika Konu
+        higher_love:
+            description: 5 defa, bir günde %{max_likes_per_day} beğeni kullandı
+            long_description: |
+                Bu rozet, 5 gün boyunca günlük %{max_likes_per_day} beğeninizin tamamını kullandığınızda verilir. Her gün en iyi konuşmaları aktif olarak teşvik etmeye zaman ayırdığınız için teşekkür ederiz!
+            name: Yüksek Sevgi
+        hot_link:
+            description: 300 tıklamalı harici bir bağlantı paylaştı
+            long_description: |
+                Bu rozet, paylaştığınız bir bağlantı 300 tıklama aldığında verilir. Konuşmayı ilerleten ve tartışmayı aydınlatan etkileyici bir bağlantı paylaştığınız için teşekkürler!
+            name: İçeriğe Bağlantı
+        leader:
+            description: Global düzenleme, sabitleme, kapatma, arşivleme, bölme ve birleştirme, daha fazla beğeni <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">verildi</a>
+            long_description: |
+                Bu rozet güven seviyesi 4'e ulaştığınızda verilir. Bu toplulukta personel tarafından seçilen bir lidersiniz ve buradaki eylemleriniz ve sözlerinizle topluluğun geri kalanı için olumlu bir örnek oluşturuyorsunuz. Tüm gönderileri düzenleme, sabitleme, kapatma, listeden çıkarma, arşivleme, bölme ve birleştirme gibi yaygın konu moderatörü eylemlerini gerçekleştirebilirsiniz.
+            name: Lider
+        mass_award:
+            errors:
+                badge_disabled: Lütfen önce %{badge_name} rozetini etkinleştirin.
+                cant_grant_multiple_times: '%{badge_name} rozeti bir kullanıcıya birden çok kez verilemez.'
+                invalid_csv: '%{line_number}. satırda bir hatayla karşılaştık. Lütfen CSV''de her satırda bir e-posta olduğunu onaylayın.'
+                too_many_csv_entries:
+                    one: CSV dosyasında çok fazla girdi var. Lütfen en fazla %{count} girdi içeren bir CSV dosyası sağlayın.
+                    other: CSV dosyasında çok fazla girdi var. Lütfen en fazla %{count} girdi içeren bir CSV dosyası sağlayın.
+        member:
+            description: Davetiyeler, grup mesajlaşması, daha fazla beğeni <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">verildi</a>
+            long_description: |
+                Bu rozet, güven seviyesi 2'ye ulaştığınızda verilir. Topluluğumuza gerçek anlamda katılmak için haftalar boyunca katılım gösterdiğiniz için teşekkür ederiz. Artık kullanıcı sayfanızdan veya bireysel konulardan davet gönderebilir, grup kişisel mesajları oluşturabilir ve günlük daha fazla beğeniye sahip olabilirsiniz.
+            name: Üye
+        new_user_of_the_month:
+            description: İlk aylarında üstün katkılar
+            long_description: |
+                Bu rozet, her ay iki yeni kullanıcıya, gönderilerinin ne sıklıkta ve kimler tarafından beğenildiği ile ölçülen mükemmel genel katkılarından dolayı tebrik etmek için verilir.
+            name: Ayın Yeni Kullanıcısı
+        nice_post:
+            description: Bir yanıta 10 beğeni aldı
+            long_description: |
+                Bu rozet, yanıtınız 10 beğeni aldığında verilir. Yanıtınız topluluk üzerinde bir etki yarattı ve konuşmanın ilerlemesine yardımcı oldu.
+            name: Hoş Yanıt
+        nice_share:
+            description: 25 benzersiz ziyaretçili bir gönderi paylaştı
+            long_description: |
+                Bu rozet, 25 farklı dış ziyaretçi tarafından tıklanan bir bağlantıyı paylaştığınız için verilir. Tartışmalarımızı ve bu topluluğu duyurduğunuz için teşekkür ederiz.
+            name: Hoş Paylaşım
+        nice_topic:
+            description: Bir konuya 10 beğeni aldı
+            long_description: |
+                Bu rozet, konunuz 10 beğeni aldığında verilir. Topluluğun hoşuna giden ilginç bir konuşma başlattınız.
+            name: Hoş Konu
+        out_of_love:
+            description: Bir günde %{max_likes_per_day} beğeni kullandı
+            long_description: |
+                Bu rozet, günlük %{max_likes_per_day} beğenizin tamamını kullandığınızda verilir. Bir dakikanızı ayırıp hoşunuza giden ve takdir ettiğiniz gönderileri beğenmeyi unutmamak, topluluk üyelerinizi gelecekte daha da harika tartışmalar yaratmaya teşvik eder.
+            name: Sevgi Tükendi
+        popular_link:
+            description: 50 tıklamalı harici bir bağlantı paylaştı
+            long_description: |
+                Bu rozet, paylaştığınız bir bağlantı 50 tıklama aldığında verilir. Konuşmaya ilginç bir bağlam katan faydalı bir bağlantı paylaştığınız için teşekkürler!
+            name: Popüler Bağlantı
+        promoter:
+            description: Bir kullanıcı davet etti
+            long_description: |
+                Bu rozet, kullanıcı sayfanızdaki veya bir konunun altındaki davet düğmesi aracılığıyla birini topluluğa katılmaya davet ettiğinizde verilir. Belirli tartışmalarla ilgilenebilecek arkadaşlarınızı davet etmek, topluluğumuza yeni insanlar kazandırmak için harika bir yoldur, dolayısıyla teşekkürler!
+            name: Tanıtımcı
+        read_guidelines:
+            description: <a href="%{base_uri}/guidelines">Topluluk kılavuzunu</a> okudu
+            long_description: |
+                Bu rozet <a href="%{base_uri}/guidelines">topluluk kılazunu okuğunuz</a> için verilir. Bu basit kılavuza uymak ve paylaşmak herkes için güvenli, eğlenceli ve sürdürülebilir bir topluluk oluşturmaya yardımcı olur. Her zaman ekranın diğer tarafında sizin gibi başka bir insan olduğunu unutmayın. Kibar olun!
+            name: Kılavuzu Okudu
+        reader:
+            description: 100'den fazla yanıt içeren bir konudaki her yanıtı okudu
+            long_description: |
+                Bu rozet, 100'den fazla yanıt içeren uzun bir konuyu ilk kez okuduğunuzda verilir. Bir sohbeti ilgiyle okumak, tartışmayı takip etmenize, farklı bakış açılarını anlamanıza yardımcı olur ve daha ilginç konuşmalar sağlar. Ne kadar çok okursanız konuşma o kadar iyi olur. Söylediğimiz gibi, Okumak bu işin temelidir! :slight_smile:
+            name: Okuyucu
+        regular:
+            description: Yeniden kategorize etme, yeniden adlandırma, takip edilen bağlantılar, wiki, daha fazla beğeni <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">verildi</a>
+            long_description: |
+                Bu rozet, güven seviyesi 3'e ulaştığınızda verilir. Aylar boyunca topluluğumuzun düzenli bir parçası olduğunuz için teşekkür ederiz. Artık en aktif okuyuculardan biri ve topluluğumuzu harika kılan güvenilir bir katılımcısınız. Artık konuları yeniden kategorize edebilir ve yeniden adlandırabilir, daha güçlü istenmeyen içerik bayraklarından yararlanabilir ve ayrıca günde çok daha fazla beğeni alabilirsiniz.
+            name: Normal
+        respected:
+            description: 100 gönderiye 2 beğeni aldı
+            long_description: |
+                Bu rozet, 100 farklı gönderiye en az 2 beğeni aldığınızda verilir. Topluluk, buradaki konuşmalara yaptığınız birçok katkıya saygı duymaya başlıyor.
+            name: Saygıdeğer
+        thank_you:
+            description: 20 beğeni aldı ve 10 beğeni yaptı
+            long_description: |
+                Bu rozet, 20 beğenilen gönderiniz olduğunda ve karşılığında 10 veya daha fazla beğeni yaptığınızda verilir. Biri sizin gönderilerinizi beğendiğinde, siz de başkalarının gönderilerini beğenmek için zaman buluyorsunuz.
+            name: Teşekkürler
+        welcome:
+            description: Bir beğeni aldı
+            long_description: |
+                Bu rozet, bir gönderiye ilk beğeninizi aldığınızda verilir. Tebrikler, topluluk üyelerinizin ilginç, havalı veya yararlı bulduğu bir şey yayınladınız!
+            name: Hoş geldiniz
+        wiki_editor:
+            description: İlk wiki düzenlemesi
+            long_description: |
+                Bu rozet, bir wiki gönderisini ilk kez düzenlediğinizde verilir.
+            name: Wiki Düzenleyici
     category:
         uncategorized_description: Kategoriye ihtiyaç duymayan veya mevcut başka bir kategoriye uymayan konular.
     category_types:
@@ -36,6 +286,27 @@ tr_TR:
         user_must_edit: <p>Bu gönderiye topluluk tarafından bayrak eklendi ve gönderi geçici olarak gizlendi.</p>
         you_must_edit: <p>Gönderinize topluluk tarafından bayrak eklendi. Lütfen <a href="%{path}">mesajlarınıza bakın</a>.</p>
     frequent_poster: Sık Gönderi Sahibi
+    groups:
+        default_descriptions:
+            admins: Tüm üye ve aktivite verilerine erişimle, bu sitenin yapılandırılması ve bakımından sorumludur
+            everyone: Tüm üyeleri içeren otomatik grup
+            moderators: Bayraklara yanıt vermekten, tartışmaları yönetmekten ve üyelere hesaplarında yardımcı olmaktan sorumludur
+            staff: Yöneticiler ve moderatörler dâhil otomatik grup
+            trust_level_0: Topluluk normlarını ve işlevselliği öğrenmekte olan sınırlı yeteneklere sahip yeni üyeler
+            trust_level_1: Okuyarak ilk etkileşimi gösteren ve artık daha fazla işleve erişebilen daha fazla güvene sahip üyeler. Bu grubun tüm üyeleri aynı zamanda trust_level_0 grubunun da üyeleridir.
+            trust_level_2: Sürekli olarak fazla mesaiyle katkıda bulunan ve tam vatandaşlık ayrıcalıkları kazanan aktif üyeler. Bu grubun tüm üyeleri aynı zamanda trust_level_1 ve trust_level_0 gruplarının da üyesidir.
+            trust_level_3: Topluluğun bel kemiğini oluşturan ve sınırlı moderasyon ayrıcalıkları kazanmış, yüksek katılımlı, uzun vadeli katkıda bulunanlar. Bu grubun tüm üyeleri aynı zamanda trust_level_2, trust_level_1 ve trust_level_0 gruplarının da üyesidir.
+            trust_level_4: Örnek katkılarıyla tanınan ve ek moderasyon ayrıcalıklarıyla görevlendirilen, manuel olarak seviyesi yükseltilen üyeler. Bu grubun tüm üyeleri aynı zamanda trust_level_3, trust_level_2, trust_level_1 ve trust_level_0 gruplarının da üyesidir.
+        default_names:
+            admins: yöneticiler
+            everyone: herkes
+            moderators: moderatörler
+            staff: personel
+            trust_level_0: güven_seviyesi_0
+            trust_level_1: güven_seviyesi_1
+            trust_level_2: güven_seviyesi_2
+            trust_level_3: güven_seviyesi_3
+            trust_level_4: güven_seviyesi_4
     guidelines_topic:
         guidelines_title: Kılavuz
     home_title: Ana Sayfa

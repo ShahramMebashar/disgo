@@ -7,6 +7,256 @@ de:
             title: Thema des Ankündigungsbanners
         regular:
             title: Normales Thema
+    badges:
+        admired:
+            description: Hat je 5 „Gefällt mir“ auf 300 Beiträge erhalten
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du mindestens 5 „Gefällt mir“ auf 300 verschiedene Beiträge erhältst. Wow! Die Community bewundert deine regelmäßigen, hochwertigen Beiträge zu den Unterhaltungen!
+            name: Bewundert
+        aficionado:
+            description: Hat das Forum an 100 aufeinanderfolgenden Tagen besucht
+            long_description: |
+                Dieses Abzeichen wird verliehen für Besuche an 100 aufeinanderfolgenden Tagen. Das sind mehr als drei Monate!
+            name: Begeisterter Anhänger
+        anniversary:
+            description: Ist ein aktives Mitglied für ein Jahr und hat mindestens einen Beitrag verfasst
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du ein Jahr lang Mitglied warst und in diesem Jahr mindestens einen Beitrag geschrieben hast. Danke, dass du geblieben bist und zu unserer Community beiträgst. Ohne dich würde uns etwas fehlen.
+            name: Jubiläum
+        appreciated:
+            description: Hat je ein „Gefällt mir“ auf 20 Beiträge erhalten
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du mindestens ein „Gefällt mir“ auf 20 verschiedene Beiträge erhältst. Die Community genießt deine Beiträge zu den Unterhaltungen!
+            name: Geschätzt
+        autobiographer:
+            description: Hat <a href="%{base_uri}/my/preferences/profile">Benutzerprofil</a> ausgefüllt
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du dein <a href="%{base_uri}/my/preferences/profile">Benutzerprofil</a> ausfüllst und ein Profilbild auswählst. Die Community ein bisschen mehr wissen zu lassen über dich und darüber, was du gerne tust, macht die gesamte Community besser. Mach mit!
+            name: Autobiograf
+        badge_title_metadata: „%{display_name}“-Abzeichen auf %{site_title}
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Ermöglicht</a> das Nutzen aller wesentlichen Community-Funktionen
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du Vertrauensstufe 1 erreichst. Danke, dass du dabeigeblieben bist und ein paar Themen gelesen hast, um zu lernen, worum es in unserer Community geht. Für dich gelten die Einschränkungen für neue Benutzer nicht mehr und du hast nun Zugriff auf alle wichtigen Funktionen, beispielsweise persönliche Nachrichten, die Melden-Funktion, das Bearbeiten von Wiki-Beiträgen und die Fähigkeit, mehrere Bilder und Links in Beiträgen zu verwenden.
+            name: Anwärter
+        campaigner:
+            description: Hat 3 Anwärter eingeladen
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du 3 Leute eingeladen hast, die daraufhin genug Zeit auf der Website verbracht haben, um Anwärter zu werden. Eine lebendige Community benötigt eine regelmäßige Infusion mit Neulingen, die sich regelmäßig beteiligen und neue Stimmen zum Dialog ergänzen.
+            name: Aktivist
+        champion:
+            description: Hat 5 Mitglieder eingeladen
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du 5 Leute eingeladen hast, die daraufhin genug Zeit auf der Website verbracht haben, um vollwertige Mitglieder zu werden. Wow! Danke dafür, dass du die Vielfalt unserer Community mit neuen Mitgliedern erweiterst!
+            name: Verfechter
+        crazy_in_love:
+            description: Hat 20 Mal an einem Tag %{max_likes_per_day} „Gefällt mir“ verwendet
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du alle %{max_likes_per_day} deiner täglichen „Gefällt mir“ an 20 Tagen verwendest. Wahnsinn! Du bist ein Vorbild darin, deine Community-Mitglieder zu ermutigen!
+            name: Crazy in Love
+        devotee:
+            description: Hat das Forum an 365 aufeinanderfolgenden Tagen besucht
+            long_description: |
+                Dieses Abzeichen wird verliehen für Besuche an 365 aufeinanderfolgenden Tagen. Wow, ein ganzes Jahr!
+            name: Verehrer
+        editor:
+            description: Hat den ersten Beitrag bearbeitet
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du das erste Mal einen deiner Beiträge bearbeitest. Auch wenn du deine Beiträge nicht unbegrenzt ändern können wirst, sind Bearbeitungen willkommen – du kannst die Formatierung verbessern, kleine Fehler korrigieren oder irgendetwas ergänzen, was du bei deinem ursprünglichen Beitrag vergessen hast. Bearbeite, um deine Beiträge noch besser zu machen!
+            name: Bearbeiter
+        empathetic:
+            description: Hat 500 „Gefällt mir“ für Beiträge erhalten und 1000 „Gefällt mir“ vergeben
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du für 500 Beiträge ein „Gefällt mir“ erhalten und im Gegenzug mindestens 1000 „Gefällt mir“ vergeben hast. Wow! Du bist ein Vorbild für Großzügigkeit und gegenseitige Wertschätzung :two_hearts:.
+            name: Empathisch
+        enthusiast:
+            description: Hat das Forum an 10 aufeinanderfolgenden Tagen besucht
+            long_description: |
+                Dieses Abzeichen wird verliehen für Besuche an 10 aufeinanderfolgenden Tagen. Danke, dass du über eine Woche bei uns geblieben bist!
+            name: Enthusiast
+        famous_link:
+            description: Hat einen externen Link geteilt, welcher mindestens 1000 Klicks erhalten hat
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn ein von dir geteilter Link 1000 Klicks erhält. Wow! Du hast einen Link geteilt, der die Unterhaltung signifikant verbessert hat, indem er ein wesentliches Detail, Kontext und Informationen geliefert hat. Großartige Arbeit!
+            name: Berühmter Link
+        first_emoji:
+            description: Hat ein Emoji in einem Beitrag verwendet
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du das erste Mal ein Emoji zu deinem Beitrag hinzufügst. :thumbsup: Emojis lassen dich Emotionen in deinen Beiträgen vermitteln, von Glück :smiley: zu Trauer :anguished: zu Wut :angry: und allem dazwischen :sunglasses:. Gib einfach einen : (Doppelpunkt) ein oder drücke die Emoji-Schaltfläche im Editor, um aus Hunderten Auswahlmöglichkeiten zu wählen :ok_hand:
+            name: Erstes Emoji
+        first_flag:
+            description: Hat einen Beitrag gemeldet
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du das erste Mal einen Beitrag meldest. Mit Meldungen bewahren wir dies als netten Platz für alle. Wenn du einen Beitrag bemerkst, der aus irgendeinem Grund die Aufmerksamkeit eines Moderators erfordert, so zögere bitte nicht, ihn zu melden. Wenn du ein Problem siehst, :flag_black: melde es!
+            name: Erste Meldung
+        first_like:
+            description: Hat einen Beitrag mit „Gefällt mir“ markiert
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du das erste Mal auf die :heart:-Schaltfläche unter einem Beitrag klickst. Beiträge mit „Gefällt mir“ zu markieren ist eine tolle Art, um Mitglieder wissen zu lassen, dass ihr Beitrag interessant, nützlich, cool oder witzig war. Teile die Liebe!
+            name: Erstes „Gefällt mir“
+        first_link:
+            description: Hat einen Link auf einen anderen Beitrag geteilt
+            long_description: |
+                Das Abzeichen wird verliehen, wenn du das erste Mal einen Link zu einem anderen Thema hinzufügst. Das Verknüpfen von Themen hilft Mitgliedern, interessante verwandte Dialoge zu finden, indem die Verbindung zwischen Themen in beiden Richtungen angezeigt wird. Verknüpfe munter weiter!
+            name: Erster Link
+        first_mention:
+            description: Hat einen Benutzer in einem Beitrag erwähnt
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du das erste Mal den Benutzernamen von jemandem mit @ in deinem Beitrag erwähnst. Jede Erwähnung erzeugt eine Benachrichtigung an die Person, sodass sie über deinen Beitrag informiert wird. Gib einfach ein @ (At-Zeichen) ein und erwähne einen beliebigen Benutzer oder, sofern erlaubt, eine Gruppe – es ist ein komfortabler Weg, die Aufmerksamkeit von jemandem auf etwas zu lenken.
+            name: Erste Erwähnung
+        first_onebox:
+            description: Hat einen Link geteilt, der in eine Onebox umgewandelt wurde
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du das erste Mal einen Link in eine eigene Zeile einfügst, der automatisch in eine Onebox umgewandelt wird – mit Zusammenfassung, Titel und Bild (falls verfügbar).
+            name: Erste Onebox
+        first_quote:
+            description: Hat einen Beitrag zitiert
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du das erste Mal einen Beitrag in deiner Antwort zitierst. Das Zitieren relevanter Teile früherer Beiträge in deiner Antwort hilft dabei, Diskussionen verbunden zu halten und beim Thema zu bleiben. Der einfachste Weg zu zitieren besteht darin, den Abschnitt eines Beitrags zu markieren und dann die Antwort-Schaltfläche zu drücken. Zitiere weiter großzügig!
+            name: Erstes Zitat
+        first_reply_by_email:
+            description: Hat auf einen Beitrag per E-Mail geantwortet
+            long_description: |
+                Das Abzeichen wird verliehen, wenn du das erste Mal per E-Mail :e-mail: auf einen Beitrag antwortest.
+            name: Erste Antwort per E-Mail
+        first_share:
+            description: Hat einen Beitrag geteilt
+            long_description: |
+                Das Abzeichen wird verliehen, wenn du das erste Mal einen Link zu einer Antwort oder einem Thema mit der „Teilen“-Schaltfläche teilst. Das Teilen von Links ist ein großartiger Weg, um interessanten Diskussionen dem Rest der Welt zur Schau zu stellen und die Community wachsen zu lassen.
+            name: Erste Verbreitung
+        gives_back:
+            description: Hat 100 „Gefällt mir“ für Beiträge erhalten und 100 „Gefällt mir“ vergeben
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du für 100 Beiträge ein „Gefällt mir“ erhalten und im Gegenzug mindestens 100 „Gefällt mir“ vergeben hast. Danke für deine Selbstlosigkeit!
+            name: Geben und nehmen
+        good_post:
+            description: Hat 25 „Gefällt mir“ für eine Antwort erhalten
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn eine deiner Antworten 25 „Gefällt mir“-Angaben erhält. Deine Antwort war außergewöhnlich und hat den Dialog viel interessanter gemacht.
+            name: Gute Antwort
+        good_share:
+            description: Hat einen Beitrag mit 300 Besuchern geteilt
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du einen Link teilst, der von 300 Besuchern angeklickt wurde. Gute Arbeit! Du hast eine großartige Diskussion einer ganzen Reihe neuer Leute zur Schau gestellt und dieser Community geholfen zu wachsen.
+            name: Gut geteilt
+        good_topic:
+            description: Hat 25 „Gefällt mir“ für ein Thema erhalten
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn eines deiner Themen 25 „Gefällt mir“-Angaben erhält. Du hast einen lebendigen Dialog gestartet, die die Community versammelt hat.
+            name: Gutes Thema
+        great_post:
+            description: Hat 50 „Gefällt mir“ für eine Antwort erhalten
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn eine deiner Antworten 50 „Gefällt mir“-Angaben erhält. Wow! Deine Antwort war inspirierend, faszinierend, wahnsinnig komisch oder aufschlussreich und die Community hat sie geliebt.
+            name: Großartige Antwort
+        great_share:
+            description: Hat einen Beitrag mit 1000 Besuchern geteilt
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du einen Link teilst, der von 1000 Besuchern angeklickt wurde. Wow! Du hast eine interessante Diskussion einer riesigen Leserschaft nähergebracht und unserer Community sehr geholfen zu wachsen!
+            name: Großartig geteilt
+        great_topic:
+            description: Hat 50 „Gefällt mir“ für ein Thema erhalten
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn eines deiner Themen 50 „Gefällt mir“-Angaben erhält. Du hast einen faszinierenden Dialog losgetreten und die Community hat die daraus entstandene, lebhafte Diskussion geliebt!
+            name: Großartiges Thema
+        higher_love:
+            description: Hat 5 Mal an einem Tag %{max_likes_per_day} „Gefällt mir“ verwendet
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du alle %{max_likes_per_day} deiner täglichen „Gefällt mir“ an 5 Tagen verwendest. Danke, dass du dir die Zeit nimmst, jeden Tag aktiv die besten Unterhaltungen zu fördern!
+            name: Higher Love
+        hot_link:
+            description: Hat einen externen Link geteilt, welcher mindestens 300 Klicks erhalten hat
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn ein von dir geteilter Link 300 Klicks erhält. Danke, dass du einen faszinierenden Link geteilt hast, der die Unterhaltung vorwärtsgebracht und die Diskussion bereichert hat!
+            name: Angesagter Link
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Ermöglicht</a> das Bearbeiten aller Beiträge, das Anheften, Schließen, Archivieren, Aufteilen und Zusammenfügen von Themen sowie die Vergabe von mehr „Gefällt mir“
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du Vertrauensstufe 4 erreichst. Du bist ein vom Team ausgezeichneter Anführer und hast durch deine Aktivität und Worte ein positives Beispiel für die übrige Community abgegeben. Du kannst alle Beiträge bearbeiten und Moderator-Aktionen wie das Anheften, Schließen, Ausblenden, Archivieren, Teilen und Zusammenführen von Themen durchführen.
+            name: Anführer
+        mass_award:
+            errors:
+                badge_disabled: Bitte aktiviere zunächst das Abzeichen „%{badge_name}“.
+                cant_grant_multiple_times: Das %{badge_name}-Abzeichen kann einem einzelnen Benutzer nicht mehrfach verliehen werden.
+                invalid_csv: Wir haben einen Fehler in Zeile %{line_number} festgestellt. Bitte stelle sicher, dass die CSV-Datei eine E-Mail-Adresse pro Zeile enthält.
+                too_many_csv_entries:
+                    one: Zu viele Einträge in der CSV-Datei. Bitte stelle eine CSV-Datei mit nicht mehr als %{count} Eintrag bereit.
+                    other: Zu viele Einträge in der CSV-Datei. Bitte stelle eine CSV-Datei mit nicht mehr als %{count} Einträgen bereit.
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Ermöglicht</a> den Versand von Einladungen und Gruppen-Nachrichten sowie die Vergabe von mehr „Gefällt mir“
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du Vertrauensstufe 2 erreichst. Danke, dass du einige Wochen mitgemacht hast, um unserer Community richtig beizutreten. Du kannst nun von deiner Benutzerseite und einzelnen Themen-Seiten aus Einladungen versenden, Gruppen-Nachrichten erstellen und mehr „Gefällt mir“ pro Tag vergeben.
+            name: Mitglied
+        new_user_of_the_month:
+            description: Herausragende Beiträge im ersten Monat
+            long_description: |
+                Dieses Abzeichen wird verliehen, um monatlich zwei neuen Benutzern zu ihren insgesamt exzellenten Beiträgen zu gratulieren, was dadurch ermittelt wird, wie viele „Gefällt mir“ ihre Beiträge erhalten und von wem.
+            name: Neuer Benutzer des Monats
+        nice_post:
+            description: Hat 10 „Gefällt mir“ für eine Antwort erhalten
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn eine deiner Antworten 10 „Gefällt mir“ erhält. Deine Antwort hat die Community beeindruckt und dabei geholfen, den Dialog voranzubringen!
+            name: Schöne Antwort
+        nice_share:
+            description: Hat einen Beitrag mit 25 Besuchern geteilt
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du einen Link teilst, der von 25 Besuchern angeklickt wurde. Danke, dass du dazu beigetragen hast, unsere Diskussionen und diese Community bekannt zu machen!
+            name: Schön geteilt
+        nice_topic:
+            description: Hat 10 „Gefällt mir“ für ein Thema erhalten
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn eines deiner Themen 10 „Gefällt mir“-Angaben erhält. Du hast einen interessanten Dialog begonnen, den die Community genossen hat!
+            name: Schönes Thema
+        out_of_love:
+            description: Hat an einem Tag %{max_likes_per_day} „Gefällt mir“ verwendet
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du alle %{max_likes_per_day} deiner täglichen „Gefällt mir“ verwendest. Wenn du dir einen Moment Zeit nimmst und die Beiträge likest, die dir gefallen und die du schätzt, ermutigst du deine Community-Mitglieder, in Zukunft noch mehr tolle Diskussionen zu führen.
+            name: Out of Love
+        popular_link:
+            description: Hat einen externen Link geteilt, welcher mindestens 50 Klicks erhalten hat
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn ein von dir geteilter Link 50 Klicks erhält. Danke, dass du einen nützlichen Link geteilt hast, der der Unterhaltung einen interessanten Kontext geliefert hat!
+            name: Beliebter Link
+        promoter:
+            description: Hat einen Benutzer eingeladen
+            long_description: |
+                Das Abzeichen wird verliehen, wenn du jemanden mit der „Einladen“-Schaltfläche auf deiner Benutzerseite dazu einlädst, der Community beizutreten. Freunde einzuladen, die an bestimmten Diskussionen interessiert sind, ist eine großartige Art, neue Leute mit unserer Community vertraut zu machen, also danke!
+            name: Werber
+        read_guidelines:
+            description: Hat die <a href="%{base_uri}/guidelines">Community-Richtlinien</a> gelesen
+            long_description: |
+                Dieses Abzeichen wird verliehen für das <a href="%{base_uri}/guidelines">Lesen der Community-Richtlinien</a>. Ein Befolgen und Teilen dieser einfachen Richtlinien hilft uns dabei, eine sichere, lustige und nachhaltige Gemeinschaft für alle zu schaffen. Denke immer daran, dass dort ein anderer Mensch, genauso wie du, auf der anderen Seite des Bildschirms ist. Sei nett!
+            name: Richtlinien gelesen
+        reader:
+            description: Hat in einem Thema mit mehr als 100 Beiträgen jeden Beitrag gelesen
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du das erste Mal ein langes Thema mit mehr als 100 Antworten liest. Eine Unterhaltung genau zu lesen, hilft dir dabei, der Diskussion zu folgen sowie die verschiedenen Standpunkte zu verstehen und führt zu interessanteren Dialogen. Je mehr du liest, desto besser wird die Unterhaltung. Wie wir zu sagen pflegen: Lesen ist grundlegend! :slight_smile:
+            name: Leser
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Ermöglicht</a> das Verschieben und Umbenennen von Themen, die Veröffentlichung verfolgbarer Links, die Umwandlung eines Beitrags in ein Wiki sowie die Vergabe von mehr „Gefällt mir“
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du Vertrauensstufe 3 erreichst. Danke, dass du für mehrere Monate regelmäßig in unserer Community aktiv warst. Du gehörst nun zu unseren aktivsten Lesern und trägst als zuverlässiges Mitglied dazu bei, unsere Community großartig zu machen. Du kannst nun Themen neu kategorisieren und umbenennen, mächtigere Spam-Meldungen nutzen und noch mehr „Gefällt mir“-Angaben pro Tag vergeben.
+            name: Stammgast
+        respected:
+            description: Hat je 2 „Gefällt mir“ auf 100 Beiträge erhalten
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du mindestens 2 „Gefällt mir“-Angaben auf 100 verschiedene Beiträge erhältst. Die Community respektiert deine zahlreichen Beiträge zu den Unterhaltungen zunehmend!
+            name: Respektiert
+        thank_you:
+            description: Hat 20 „Gefällt mir“ für Beiträge erhalten und 10 „Gefällt mir“ vergeben
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du für 20 Beiträge ein „Gefällt mir“ erhalten und im Gegenzug mindestens 10 „Gefällt mir“ vergeben hast. Wenn jemand deine Beiträge mit „Gefällt mir“ markiert, findest du auch die Zeit, mit „Gefällt mir“ zu markieren, was andere schreiben.
+            name: Dankeschön
+        welcome:
+            description: Hat ein „Gefällt mir“ erhalten
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du das erste „Gefällt mir“ bei einem Beitrag erhältst. Glückwunsch, du hast einen Beitrag geschrieben, den deine Mitbenutzer interessant, cool oder nützlich finden!
+            name: Willkommen
+        wiki_editor:
+            description: Erste Wiki-Bearbeitung
+            long_description: |
+                Dieses Abzeichen wird verliehen, wenn du das erste Mal einen Wiki-Beitrag bearbeitest.
+            name: Wiki-Editor
     category:
         uncategorized_description: Themen, welche keine Kategorie benötigen oder in keine existierende Kategorie passen.
     category_types:
@@ -37,6 +287,31 @@ de:
         user_must_edit: <p>Dieser Beitrag wurde von der Community gemeldet und ist vorübergehend ausgeblendet.</p>
         you_must_edit: <p>Dein Beitrag wurde von der Community gemeldet. Bitte <a href="%{path}">überprüfe deine Nachrichten</a>.</p>
     frequent_poster: Autor vieler Beiträge
+    groups:
+        default_descriptions:
+            admins: Verantwortlich für die Konfiguration und Pflege dieser Website mit Zugriff auf alle Mitglieder- und Aktivitätsdaten
+            anonymous_users: Automatische Pseudogruppe, die nicht authentifizierte Besucher repräsentiert
+            everyone: Automatische Gruppe mit allen Mitgliedern
+            logged_in_users: Automatische Pseudogruppe, die alle angemeldeten Benutzer umfasst
+            moderators: Verantwortlich für die Beantwortung von Meldungen, die Moderation von Diskussionen und die Unterstützung von Mitgliedern bei ihren Konten
+            staff: Automatische Gruppe mit Administratoren und Moderatoren
+            trust_level_0: Neue Mitglieder mit eingeschränkten Fähigkeiten, welche die Normen und Funktionen der Community erlernen
+            trust_level_1: Mitglieder mit mehr Vertrauen, die ein erstes Engagement durch Lesen gezeigt haben, können nun auf mehr Funktionen zugreifen. Alle Mitglieder dieser Gruppe sind auch Mitglieder der Gruppe trust_level_0.
+            trust_level_2: Aktive Mitglieder, die regelmäßig Zeit investiert und volle Rechte erworben haben. Alle Mitglieder dieser Gruppe sind auch Mitglieder der Gruppen trust_level_1 und trust_level_0.
+            trust_level_3: Über längere Zeit sehr engagierte Mitwirkende, die das Rückgrat der Community bilden und begrenzte Moderationsrechte erlangt haben. Alle Mitglieder dieser Gruppe sind auch Mitglieder der Gruppen trust_level_2, trust_level_1 und trust_level_0.
+            trust_level_4: Manuell beförderte Mitglieder, die durch ihre vorbildlichen Beiträge anerkannt und mit zusätzlichen Moderationsprivilegien betraut wurden. Alle Mitglieder dieser Gruppe sind auch Mitglieder der Gruppen trust_level_3, trust_level_2, trust_level_1 und trust_level_0.
+        default_names:
+            admins: Administratoren
+            anonymous_users: anonyme_benutzer
+            everyone: jeder
+            logged_in_users: angemeldete_benutzer
+            moderators: Moderatoren
+            staff: Team
+            trust_level_0: Vertrauensstufe_0
+            trust_level_1: Vertrauensstufe_1
+            trust_level_2: Vertrauensstufe_2
+            trust_level_3: Vertrauensstufe_3
+            trust_level_4: Vertrauensstufe_4
     guidelines_topic:
         guidelines_title: Richtlinien
     home_title: Startseite

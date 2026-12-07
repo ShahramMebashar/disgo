@@ -7,6 +7,256 @@ pt_BR:
             title: Tópico de banner
         regular:
             title: Tópico regular
+    badges:
+        admired:
+            description: Recebeu cinco curtidas em 300 postagens
+            long_description: |
+                Este emblema é concedido quando você recebe pelo menos cinco curtidas em 300 postagens diferentes. Uau! A comunidade admira suas contribuições frequentes e de alta qualidade para as conversas aqui.
+            name: Admirado(a)
+        aficionado:
+            description: Acessou durante 100 dias consecutivos
+            long_description: |
+                Este distintivo é concedido por acessar durante 100 dias consecutivos. Isso é mais do que três meses!
+            name: Aficionado(a)
+        anniversary:
+            description: Membro ativo por um ano, postou ao menos uma vez
+            long_description: |
+                Este emblema é concedido quando você é membro por um ano com pelo menos uma postagem neste ano. Obrigado por ficar e contribuir para a nossa comunidade. Nosso trabalho não seria possível sem você.
+            name: Aniversário
+        appreciated:
+            description: Recebeu uma curtida em 20 postagens
+            long_description: |
+                Este emblema é concedido quando você recebe ao menos uma curtida em 20 postagens diferentes. A comunidade está gostando das suas contribuições para as conversas!
+            name: Apreciado
+        autobiographer:
+            description: Preencheu informações de <a href="%{base_uri}/my/preferences/profile">Perfil</a>
+            long_description: |
+                Este emblema é concedido por preencher <a href="%{base_uri}/my/preferences/profile">seu perfil de usuário(a)</a> e selecionar uma foto de perfil. Permitir que saibam um pouco mais sobre quem você é e sobre os seus interesses contribui para uma comunidade melhor e mais conectada. Junte-se a nós!
+            name: Autobiógrafo
+        badge_title_metadata: '%{display_name} emblema em %{site_title}'
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Concedido</a> uso de todas as funções essenciais da comunidade
+            long_description: |
+                Este emblema é concedido quando você atinge o nível de confiança 1. Obrigado por acompanhar o fórum e ler alguns tópicos para aprender o que é a nossa comunidade. As restrições de novo(a) usuário(a) foram removidas. Você recebeu todos os recursos essenciais, como mensagens pessoais, sinalizadores, edição de wiki e capacidade de postar várias imagens e links.
+            name: Básico
+        campaigner:
+            description: Convidou três usuários(as) básicos(as)
+            long_description: |
+                Este emblema é concedido quando você tiver convidado três pessoas que, posteriormente, passaram tempo suficiente no site para se tornarem usuários(as) básicos(as). Uma comunidade vibrante precisa de um fluxo constante de recém-chegados que participam regularmente e contribuem para as conversas.
+            name: Ativista
+        champion:
+            description: Convidou cinco membros
+            long_description: |
+                Este emblema é concedido quando você tiver convidado cinco pessoas que, posteriormente, passaram tempo suficiente no site para se tornarem membros plenos. Uau! Obrigado por expandir a diversidade da nossa comunidade com novos membros!
+            name: Campeão(ã)
+        crazy_in_love:
+            description: Usou %{max_likes_per_day} curtidas no mesmo dia 20 vezes
+            long_description: |
+                Este emblema é concedido quando você usa todas as suas %{max_likes_per_day} curtidas diárias durante 20 dias. Uau! Você é um exemplo para incentivar os membros da comunidade!
+            name: Apaixonado(a)
+        devotee:
+            description: Acessou 365 dias consecutivos
+            long_description: |
+                Este emblema é concedido por ter acessado 365 dias consecutivos. Uau, um ano inteiro!
+            name: Devoto(a)
+        editor:
+            description: Primeira edição de postagem
+            long_description: |
+                Este emblema é concedido na primeira vez que você edita uma de suas postagens. Embora não possa editar suas postagens depois de muito tempo, incentivamos a edição. Você pode melhorar a formatação, corrigir pequenos erros ou adicionar alguma coisa que tenha esquecido quando postou pela primeira vez. Faça edições para tornar suas postagens ainda melhores!
+            name: Editor(a)
+        empathetic:
+            description: Curtiu 1.000 mensagens e recebeu 500 curtidas
+            long_description: |
+                Este emblema é concedido quando você tem 500 postagens e recebe 1.000 curtidas ou mais em troca. Uau! Você é um modelo de generosidade e apreciação mútua :two_hearts:.
+            name: Empático(a)
+        enthusiast:
+            description: Acessou durante dez dias consecutivos
+            long_description: |
+                Este emblema é concedido ao acessar durante dez dias consecutivos. Obrigado por ficar com a gente por mais de uma semana!
+            name: Entusiasta
+        famous_link:
+            description: Postou um link externo com 1.000 cliques
+            long_description: |
+                Este emblema é concedido quando um link compartilhado recebe mil cliques. Uau! Você postou um link que melhorou consideravelmente a conversa adicionando detalhes, contexto e informações essenciais. Ótimo trabalho!
+            name: Link famoso
+        first_emoji:
+            description: Utilizou um emoji em uma postagem
+            long_description: |
+                Este emblema é concedido na primeira vez que você adicionar um Emoji à sua postagem :thumbsup:. Emojis permitem que você transmita emoção em suas postagens, de felicidade :smiley: até tristeza :anguished:, raiva :angry: e todo o resto :sunglasses:. Basta digitar um : (dois pontos) ou pressionar o botão de emoji na barra de ferramentas do editor para selecionar uma das centenas de opções :ok_hand:
+            name: Primeiro emoji
+        first_flag:
+            description: Sinalizou uma postagem
+            long_description: |
+                Este emblema é concedido na primeira vez que você sinaliza uma postagem. Sinalizar é uma forma de ajudar a manter este local agradável para todos. Se você perceber qualquer postagem que exija atenção de moderadores(as) por qualquer motivo, não hesite em sinalizar. Se encontrar um problema, :flag_black: sinalize!
+            name: Primeiro sinalizador
+        first_like:
+            description: Curtiu uma postagem
+            long_description: |
+                Este emblema é concedido na primeira vez que você curtir uma postagem usando o botão :heart:. Curtir postagens é uma ótima maneira de mostrar aos outros membros da comunidade que o que postaram era interessante, útil, legal ou divertido. Compartilhe o amor!
+            name: Primeira curtida
+        first_link:
+            description: Adicionou um link para outro tópico
+            long_description: |
+                Este emblema é concedido na primeira vez que você vincula outro tópico. Vincular tópicos ajuda colegas leitores(as) a encontrar conversas relacionadas interessantes, mostrando as conexões entre os tópicos. Sinta-se livre para adicionar links!
+            name: Primeiro link
+        first_mention:
+            description: Mencionou um(a) usuário(a) em uma postagem
+            long_description: |
+                Este emblema é concedido na primeira vez em que você menciona o @nome_de_usuário de alguém na sua postagem. Cada menção gera uma notificação para essa pessoa, para que saiba sobre sua postagem. Basta começar a digitar @ (arroba) para mencionar qualquer usuário(a) ou, se permitido, um grupo. É uma maneira conveniente de chamar a atenção de outros(as) usuários(as) para algo.
+            name: Primeira menção
+        first_onebox:
+            description: Postou um link que foi acrescentado ao Onebox
+            long_description: |
+                Este emblema é concedido na primeira vez em que você publica um link em uma linha sozinho, que é automaticamente expandido para um Onebox com um resumo, título e (quando disponível) imagem.
+            name: Primeiro Onebox
+        first_quote:
+            description: Citou uma postagem
+            long_description: |
+                Esse emblema é concedido na primeira vez que você citar uma postagem em uma resposta. Citar partes relevantes de postagens anteriores na sua resposta ajuda a manter as discussões conectadas e a não sair do tópico. A maneira mais fácil de citar é selecionar uma parte de uma postagem e, em seguida, pressionar qualquer botão de resposta. Cite à vontade!
+            name: Primeira citação
+        first_reply_by_email:
+            description: Respondeu a uma postagem por e-mail
+            long_description: |
+                Este emblema é concedido na primeira vez que você responder a uma postagem por e-mail :e-mail:.
+            name: Primeira resposta por e-mail
+        first_share:
+            description: Compartilhou uma postagem
+            long_description: |
+                Este emblema é concedido na primeira vez que você compartilha um link para uma resposta ou um tópico usando o botão de compartilhamento. Compartilhar links é uma ótima maneira de mostrar discussões interessantes com o resto do mundo e aumentar sua comunidade.
+            name: Primeiro compartilhamento
+        gives_back:
+            description: Curtiu 100 postagens e teve 100 postagens curtidas
+            long_description: |
+                Este emblema é concedido quando você tem 100 postagens curtidas e dá 100 curtidas ou mais em troca. Obrigado por passar para frente!
+            name: Retribuidor(a)
+        good_post:
+            description: Recebeu 25 curtidas em uma resposta
+            long_description: |
+                Este emblema é concedido quando sua resposta recebe 25 curtidas. Sua resposta foi excepcional e tornou a conversa muito mais interessante.
+            name: Resposta boa
+        good_share:
+            description: Compartilhou uma postagem com 300 visitantes exclusivos
+            long_description: |
+                Este emblema é concedido quando um link compartilhado recebe 300 cliques. Bom trabalho! Você apresentou uma ótima discussão e ajudou esta comunidade a crescer.
+            name: Compartilhamento bom
+        good_topic:
+            description: Recebeu 25 curtidas em um tópico
+            long_description: |
+                Este emblema é concedido quando seu tópico recebe 25 curtidas. Você começou uma conversa eletrizante que movimentou a comunidade.
+            name: Bom tópico
+        great_post:
+            description: Recebeu 50 curtidas em uma resposta
+            long_description: |
+                Este emblema é concedido quando sua resposta recebe 50 curtidas. Uau! Sua resposta foi inspiradora, fascinante, hilária ou perspicaz, e a comunidade adorou!
+            name: Resposta excelente
+        great_share:
+            description: Compartilhou uma postagem com 1.000 visitantes exclusivos
+            long_description: |
+                Este emblema é concedido quando um link compartilhado recebe 1000 cliques. Uau! Você promoveu uma discussão interessante para um grande público e ajudou a expandir significativamente a nossa comunidade.
+            name: Compartilhamento excelente
+        great_topic:
+            description: Recebeu 50 curtidas em um tópico
+            long_description: |
+                Este emblema é concedido quando seu tópico recebe 50 curtidas. Você começou uma conversa fascinante e a comunidade amou a discussão toda a discussão que gerou!
+            name: Tópico excelente
+        higher_love:
+            description: Usou %{max_likes_per_day} curtidas no mesmo dia cinco vezes
+            long_description: |
+                Este emblema é concedido quando você usa todas as suas %{max_likes_per_day} curtidas diárias durante cinco dias. Agradecemos por dedicar um tempo para incentivar ativamente as melhores conversas todos os dias!
+            name: Amor maior
+        hot_link:
+            description: Postou um link externo com 300 cliques
+            long_description: |
+                Este emblema é concedido quando um link compartilhado recebe 300 cliques. Agradecemos por postar um link fascinante que levou a conversa adiante e iluminou a discussão!
+            name: Link muito acessado
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Concedido(s)</a> editar globalmente, fixar, fechar, arquivar, dividir e mesclar, mais curtidas
+            long_description: |
+                Este emblema é concedido ao alcançar o nível de confiança 4. Você é um(a) líder desta comunidade, conforme selecionado(a) pela equipe, e dá um exemplo positivo para o restante dos integrantes com suas ações e palavras. Você pode editar todas as postagens e realizar ações típicas de moderador de tópicos, como fixar, fechar, retirar de listagem, arquivar, dividir e mesclar.
+            name: Líder
+        mass_award:
+            errors:
+                badge_disabled: Ative o emblema %{badge_name} primeiro.
+                cant_grant_multiple_times: Não é possível conceder o emblema %{badge_name} várias vezes a um único(a) usuário(a)
+                invalid_csv: Encontramos um erro na linha %{line_number}. Confirme se o CSV possui um e-mail por linha.
+                too_many_csv_entries:
+                    one: Muitas entradas para o arquivo CSV. Forneça um arquivo CSV com no máximo %{count} entrada.
+                    other: Muitas entradas para o arquivo CSV. Forneça um arquivo CSV com no máximo %{count} entradas.
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Concedido</a> uso de convites, mensagens de grupo, mais curtidas
+            long_description: |
+                Este emblema é concedido quando você atinge o nível de confiança 2. Obrigado por participar durante semanas para se juntar à nossa comunidade. Agora você pode enviar convites pela sua página de usuário(a) ou tópicos individuais, criar mensagens pessoais de grupo e ter mais curtidas por dia.
+            name: Membro
+        new_user_of_the_month:
+            description: Contribuições pendentes no primeiro mês
+            long_description: |
+                Este emblema é concedido para parabenizar dois(duas) novos(as) usuários(as) a cada mês por suas excelentes contribuições gerais, de acordo com quantas e quais pessoas curtiram suas postagens.
+            name: Novo(a) usuário(a) do mês
+        nice_post:
+            description: Recebeu dez curtidas em uma resposta
+            long_description: |
+                Este emblema é concedido quando sua resposta recebe dez curtidas. Sua resposta causou uma boa impressão na comunidade e ajudou a levar a conversa adiante.
+            name: Resposta interessante
+        nice_share:
+            description: Compartilhou uma postagem com 25 visitantes exclusivos
+            long_description: |
+                Este emblema é concedido quando um link compartilhado recebe 25 cliques. Obrigado por divulgar nossas discussões e esta comunidade.
+            name: Compartilhamento interessante
+        nice_topic:
+            description: Recebeu 10 curtidas em um tópico
+            long_description: |
+                Este emblema é concedido quando seu tópico recebe 10 curtidas. Você começou uma conversa interessante que a comunidade gostou.
+            name: Tópico Interessante
+        out_of_love:
+            description: Usou %{max_likes_per_day} curtidas no mesmo dia
+            long_description: |
+                Este emblema é concedido quando você usa todas as suas %{max_likes_per_day} curtidas diárias. Lembre-se de que curtir as suas postagens favoritas incentiva seus colegas da comunidade a criar ainda mais discussões de qualidade no futuro.
+            name: Por amor
+        popular_link:
+            description: Postou um link externo com 50 cliques
+            long_description: |
+                Este emblema é concedido quando um link que você compartilhou recebe 50 cliques. Agradecemos por postar um link que contribuiu para a discussão!
+            name: Link mais acessado
+        promoter:
+            description: Convidou um(a) usuário(a)
+            long_description: |
+                Este emblema é concedido quando você convida alguém para participar da comunidade pelo botão de convite na sua página de usuário(a) ou na parte inferior de um tópico. Convidar amigos(as) que possam ter interesse em discussões específicas é uma ótima maneira de apresentar novas pessoas à nossa comunidade. Muito obrigado!
+            name: Promotor(a)
+        read_guidelines:
+            description: Leia as <a href="%{base_uri}/guidelines">diretrizes da comunidade</a>
+            long_description: |
+                Este emblema é concedido por <a href="%{base_uri}/guidelines">ter lido as diretrizes da comunidade</a>. Seguir e compartilhar essas diretrizes simples ajuda a criar uma comunidade segura, divertida e sustentável para todos. Sempre Lembre que há outro ser humano muito parecido com você no outro lado da tela. Seja legal!
+            name: Leu as regras
+        reader:
+            description: Leu todas as respostas em um tópico com mais de 100 respostas
+            long_description: |
+                Este emblema é concedido na primeira vez que você lê um tópico longo com mais de 100 respostas. Ler uma conversa atentamente ajuda a acompanhar a discussão, entender diferentes pontos de vista, além de levar a assuntos mais interessantes. Quanto mais você lê, melhor a conversa fica. Como gostamos de dizer, leitura é fundamental! :slight_smile:
+            name: Leitor(a)
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Concedido(s)</a> recategorizar, renomear, links seguidos, wiki, mais curtidas
+            long_description: |
+                Este emblema é concedido quando você atinge o nível de confiança 3. Obrigado por ser uma parte constante de nossa comunidade há meses. Agora você é um dos leitores(as) mais ativos(as) e um(a) colaborador(a) confiável que torna a nossa comunidade excelente. Já é possível recategorizar e renomear tópicos, utilizar os sinalizadores de spam mais eficientes e também aproveitar muito mais curtidas por dia.
+            name: Regular
+        respected:
+            description: Recebeu 2 curtidas em 100 postagens
+            long_description: |
+                Este emblema é concedido quando você recebe ao menos duas curtidas em 100 postagens diferentes. A comunidade está desenvolvendo respeito por suas várias contribuições e conversas aqui.
+            name: Respeitado(a)
+        thank_you:
+            description: Teve 20 postagens curtidas e curtiu dez postagens
+            long_description: |
+                Este emblema é concedido quando você tem 20 postagens curtidas e dá 10 curtidas ou mais em troca. Quando alguém curte suas postagens, você dedica tempo para curtir o que os(as) outros(as) estão postando também.
+            name: Obrigado
+        welcome:
+            description: Recebeu uma curtida
+            long_description: |
+                Este emblema é concedido quando você recebe sua primeira curtida em uma postagem. Parabéns, você postou algo que sua comunidade achou interessante, legal ou útil!
+            name: Boas-vindas
+        wiki_editor:
+            description: Primeira edição de wiki
+            long_description: |
+                Este emblema é concedido na primeira vez que você edita uma postagem wiki.
+            name: Editor de Wiki
     category:
         uncategorized_description: Tópicos que não precisam de uma categoria ou que não se encaixam em nenhuma outra categoria existente.
     crawler_content_hidden: Conteúdo HTML omitido porque você não acessou ou está usando um dispositivo móvel moderno.
@@ -30,6 +280,27 @@ pt_BR:
         user_must_edit: <p>Esta postagem foi sinalizada pela comunidade e está oculta temporariamente.</p>
         you_must_edit: <p>Sua postagem foi sinalizada pela comunidade. <a href="%{path}">Veja suas mensagens</a>.</p>
     frequent_poster: Autor(a) frequente
+    groups:
+        default_descriptions:
+            admins: Responsável pela configuração e manutenção do site, com acesso a todos os membros e dados de atividades
+            everyone: Grupo automático incluindo todos os membros
+            moderators: Responsável pelas respostas às sinalizações, moderação de discussões e ajuda aos membros com suas contas
+            staff: Grupo automático incluindo a moderação e a administração
+            trust_level_0: Novos membros com capacidades limitadas, que estão aprendendo as funcionalidades e as regras da comunidade
+            trust_level_1: Membros com mais confiança, que mostraram envolvimento inicial fazendo a leitura manual, podem acessar mais funções. Todos os membros deste grupo também são membros do grupo trust_level_0.
+            trust_level_2: Membros ativos com contribuição constante ao longo do tempo que obtiveram privilégios completos de cidadania. Todos os membros deste grupo também são membro dos grupos trust_level_1 e trust_level_0
+            trust_level_3: Contribuidores de longa data com alto nível de envolvimento, que formam os pilares da comunidade e receberam privilégios de moderação. Todos os membros deste grupo também são membros dos grupos trust_level_2, trust_level_1 e trust_level_0.
+            trust_level_4: Membros promovidos manualmente, com reconhecimento por suas contribuições exemplares e com privilégios de moderação adicionais. Todos os membros deste grupo também são membros dos grupos trust_level_3, trust_level_2, trust_level_1 e trust_level_0
+        default_names:
+            admins: administração
+            everyone: todos(as)
+            moderators: moderadores(as)
+            staff: equipe
+            trust_level_0: nivel_de_confianca_0
+            trust_level_1: nivel_de_confianca_1
+            trust_level_2: nivel_de_confianca_2
+            trust_level_3: nivel_de_confianca_3
+            trust_level_4: nivel_de_confianca_4
     guidelines_topic:
         guidelines_title: Diretrizes
     home_title: Início

@@ -6,6 +6,228 @@ lt:
             title: Paryškinta Tema
         regular:
             title: Įprastinė tema
+    badges:
+        admired:
+            description: 300 įrašų sulaukė 5 „patinka“
+            long_description: |
+                Šis ženklelis suteikiamas, kai sulaukiate bent 5 „patinka“ paspaudimų ant 300 skirtingų įrašų. Oho! Bendruomenė žavisi jūsų dažnu, kokybišku indėliu į čia vykstančius pokalbius.
+            name: Žavisi
+        aficionado:
+            description: Lankomiausi 100 dienų iš eilės
+            long_description: |
+                Šis ženklelis suteikiamas už apsilankymą 100 dienų iš eilės. Tai daugiau nei trys mėnesiai!
+        anniversary:
+            description: Aktyvus narys metus laiko, skelbė pranešimą bent vieną kartą
+            long_description: |
+                Šis ženklelis suteikiamas, kai esate narys metus ir tais metais turite bent vieną įrašą. Dėkojame, kad esate šalia ir prisidedate prie mūsų bendruomenės. Mes negalėtume to padaryti be jūsų.
+            name: Jubiliejus
+        appreciated:
+            long_description: |
+                Šis ženklelis suteikiamas, kai 20 skirtingų įrašų sulaukia bent vieną paspaudimą „patinka“. Bendruomenė džiaugiasi jūsų indėliu į čia vykstančius pokalbius!
+            name: Vertinama
+        autobiographer:
+            description: Užpildėte <a href="%{base_uri}/my/preferences/profile">profilio</a> informaciją
+            long_description: |
+                Šis ženklelis suteikiamas užpildžius <a href="%{base_uri}/my/preferences/profile">savo vartotojo profilį</a> ir pasirinkus profilio nuotrauką. Leisdami bendruomenei sužinoti daugiau apie tai, kas jūs esate ir kuo domitės, sukuriate geresnę, labiau susietą bendruomenę. Prisijunk prie mūsų!
+            name: Autobiografas
+        badge_title_metadata: '%{display_name} ženklelis puslapyje %{site_title}'
+        basic_user:
+            long_description: |
+                Šis ženklelis suteikiamas, kai pasiekiate 1 patikimumo lygį. Dėkojame, kad pasilikote ir perskaitėte kelias temas, kad sužinotumėte apie mūsų bendruomenę. Nauji naudotojų apribojimai panaikinti; jums buvo suteikti visi esminiai bendruomenės sugebėjimai, tokie kaip asmeniniai pranešimai, žymėjimas, „Wiki“ redagavimas ir galimybė paskelbti kelis vaizdus ir nuorodas.
+            name: Pagrindinis
+        campaigner:
+            description: Pakviesti 3 pagrindiniai vartotojai
+            long_description: |
+                Šis ženklelis suteikiamas pakvietus 3 žmones, kurie vėliau svetainėje praleido pakankamai laiko tapti pagrindiniais vartotojais. Gyvybingai bendruomenei reikia naujokų, kurie reguliariai dalyvauja ir prideda naujų balsų pokalbiams.
+            name: Kampanijos narys
+        champion:
+            description: Pakvietė 5 narius
+            long_description: |
+                Šis ženklelis suteikiamas, kai pakvietėte 5 žmones, kurie vėliau praleido pakankamai laiko svetainėje, kad taptų visateisiais nariais. Oho! Dėkojame, kad plečiate mūsų bendruomenės įvairovę naujais nariais!
+            name: Čempionas
+        crazy_in_love:
+            long_description: |
+                Šis ženklelis suteikiamas, kai 20 dienų naudojate visus %{max_likes_per_day} savo dienos "patinka" paspaudimus. Oho! Jūs esate sektinas pavyzdys, skatinantis savo kolegas, bendruomenės narius!
+            name: Įsimylėjęs
+        devotee:
+            description: Lankomiausi 365 dienų iš eilės
+            long_description: |
+                Šis ženklelis suteikiamas už apsilankymą 365 dienas iš eilės. Oho, visus metus!
+        editor:
+            description: Pirmasis pranešimo redagavimas
+            long_description: |
+                Šis ženklelis suteikiamas pirmą kartą redaguojant vieną iš jūsų įrašų. Nors jūs negalėsite redaguoti savo įrašų amžinai, redagavimas yra skatinamas - galite pagerinti formatavimą, ištaisyti mažas klaidas arba pridėti viską, ką praleidote, kai iš pradžių paskelbėte. Redaguokite, kad jūsų pranešimai būtų dar geresni!
+            name: Redaguotojas
+        empathetic:
+            description: Turi 500 teigiamų įvertinimų ir davė 1000 teigiamų įvertinimų
+            long_description: |
+                Šis ženklelis suteikiamas, kai turite 500 patinkančių įrašų ir mainais suteikia 1000 ar daugiau "patinka" paspaudimų. Oho! Jūs esate dosnumo ir abipusio dėkingumo pavyzdys :two_hearts:.
+            name: Empatiškas
+        enthusiast:
+            description: Lankomiausi 10 dienų iš eilės
+            long_description: |
+                Šis ženklelis suteikiamas apsilankius 10 dienų iš eilės. Ačiū, kad buvote su mumis daugiau nei savaitę!
+            name: Entuziastas
+        famous_link:
+            description: Įkėlei nuorodą, kurią paspaudė mažiausiai 1000 kartų
+            long_description: |
+                Šis ženklelis suteikiamas, kai jūsų bendrinama nuoroda sulaukia 1000 paspaudimų. Oho! Paskelbėte nuorodą, kuri žymiai pagerino pokalbį, pridėdama esminės informacijos, konteksto ir informacijos. Puikus darbas!
+            name: Įžymi Nuoroda
+        first_emoji:
+            description: panaudotas jaustukas įraše
+            long_description: |
+                Šis ženklelis suteikiamas pirmą kartą pridedant jaustuką prie savo įrašo :thumbsup:. Jaustukai leidžia savo įrašuose perteikti emocijas - nuo laimės :smiley: iki liūdesio :anguished: iki pykčio :angry: ir visko, kas yra tarp :sunglasses:. Tiesiog įveskite: (dvitaškis) arba paspauskite „Emoji“ įrankių juostos mygtuką redaktoriuje, kad pasirinktumėte iš šimtų pasirinkimų :ok_hand:
+            name: Pirmasis Emoji
+        first_flag:
+            description: Pranešei apie įrašą
+            long_description: |
+                Šis ženklelis suteikiamas pirmą kartą pažymėjus įrašą. Žymėjimas skirtas tam, kad mes visi padėtume išlaikyti šią vietą gražią visiems. Jei pastebėjote įrašus, kuriems dėl kokios nors priežasties reikia moderatoriaus dėmesio, nedvejodami pažymėkite. Jei matote problemą, pažymėkite ją :flag_black:
+            name: Pirmasis pranešimas
+        first_like:
+            description: Mėgstate įrašą
+            long_description: |
+                Šis ženklelis suteikiamas pirmą kartą, kai jums patinka įrašas naudojant mygtuką :heart: Įrašų pamėgimas yra puikus būdas pranešti kolegoms bendruomenės nariams, kad tai, ką jie paskelbė, buvo įdomu, naudinga, šaunu ar smagu. Pasidalink meile!
+            name: Pirmasis įvertinimas
+        first_link:
+            description: Pridėjai nuorodą prie įrašo
+            long_description: |
+                Šis ženklelis suteikiamas pirmą kartą pridėjus nuorodą į kitą temą. Temų susiejimas padeda kolegoms skaitytojams rasti įdomių susijusių pokalbių.
+            name: Pirmoji nuoroda
+        first_mention:
+            description: Įraše paminėjo vartotoją
+            long_description: |
+                Šis ženklelis suteikiamas pirmą kartą paminėjus kažkieno @naudotojo vardą savo įraše. Kiekvienas paminėjimas generuoja pranešimą tam asmeniui, kad jis žinotų apie jūsų įrašą. Tiesiog pradėkite rašyti @ (prie simbolio), norėdami paminėti bet kurį vartotoją arba, jei leidžiama, grupę – tai patogus būdas atkreipti jų dėmesį.
+            name: Pirmasis paminėjimas
+        first_onebox:
+            long_description: |
+                Šis ženklelis suteikiamas pirmą kartą paskelbus nuorodą pačioje eilutėje, kuri automatiškai išsiskleidžia į vieną langelį su santrauka, pavadinimu ir (jei įmanoma) paveikslėliu.
+            name: Pirmasis įterpimas
+        first_quote:
+            description: Citavai įrašą
+            long_description: |
+                Šis ženklelis suteikiamas, kai pirmą kartą cituojate pranešimą savo atsakyme. Atsakyme cituodami atitinkamas ankstesnių įrašų dalis, diskusijos bus susietos ir susijusios su tema. Lengviausias būdas cituoti – pažymėti įrašo skiltį ir paspausti bet kurį atsakymo mygtuką. Cituokite dosniai!
+            name: Pirmoji citata
+        first_reply_by_email:
+            description: Atsakė į įrašą el. paštu
+            long_description: |
+                Šis ženklelis suteikiamas pirmą kartą atsakius į įrašą el. paštu :e-mail:
+            name: Pirmasis atsakymas per e-paštą
+        first_share:
+            description: Pasidalinai įrašą
+            long_description: |
+                Šis ženklelis suteikiamas pirmą kartą bendrinant nuorodą į atsakymą ar temą naudojant bendrinimo mygtuką. Dalijimasis nuorodomis yra puikus būdas parodyti įdomias diskusijas likusiam pasauliui ir plėsti savo bendruomenę.
+            name: Pirmasis pasidalinimas
+        gives_back:
+            description: Turi 100 teigiamų įvertinimų ir davė 100 teigiamų įvertinimų
+            long_description: |
+                Šis ženklelis suteikiamas, kai turite 100 patinkančių įrašų ir mainais suteikiate 100 ar daugiau paspaudimų.
+        good_post:
+            description: Atsakymas gavo 25 įvertinimus
+            long_description: |
+                Šis ženklelis suteikiamas, kai jūsų atsakymas sulaukia 25 teigiamų įvertinimų. Jūsų atsakymas buvo išskirtinis ir padarė pokalbį daug įdomesnį.
+            name: Geras atsakymas
+        good_share:
+            description: Pasidalintas pranešimas su 300 unikaliais lankytojais
+            name: Geras pasidalinimas
+        good_topic:
+            long_description: |
+                Šis ženklelis suteikiamas, kai jūsų tema sulaukia 25 teigiamų įvertinimų. Pradėjote įdomų pokalbį, kuris patiko visuomenei.
+            name: Gera tema
+        great_post:
+            description: Atsakymas sulaukė 50 teigiamų įvertinimų
+            long_description: |
+                Šis ženklelis suteikiamas, kai jūsų atsakymas sulaukia 50 teigiamų įvertinimų. Oho! Jūsų atsakymas buvo įkvepiantis, žavus, linksmas ar įžvalgus, o bendruomenei tai patiko!
+            name: Puikus atsakymas
+        great_share:
+            description: Pasidalintas pranešimas su 1000 unikalių lankytojų
+            name: Puikus pasidalinimas
+        great_topic:
+            long_description: |
+                Šis ženklelis suteikiamas, kai jūsų tema sulaukia 50 įvertinimų. Jūs pradėjote įdomų pokalbį, o bendruomenei patiko dėl to kilusi gyva diskusija!
+            name: Puiki tema
+        higher_love:
+            long_description: |
+                Šis ženklelis suteikiamas, kai 5 dienas naudojate visus %{max_likes_per_day} savo dienos "patinka" paspaudimus. Dėkojame, kad skyrėte laiko aktyviai skatinant geriausius pokalbius kiekvieną dieną!
+            name: Aukštesnė meilė
+        hot_link:
+            description: Įkėlei nuorodą, kurią paspaudė mažiausiai 300 kartų
+            long_description: |
+                Šis ženklelis suteikiamas, kai jūsų bendrinama nuoroda sulaukia 300 paspaudimų. Dėkojame, kad paskelbėte įdomią nuorodą, kuri paskatino pokalbį ir nušvietė diskusiją!
+            name: Karšta Nuoroda
+        leader:
+            long_description: |
+                Šis ženklelis suteikiamas pasiekus 4 patikimumo lygį. Esate šios bendruomenės lyderis, kurį pasirinko darbuotojai, ir savo veiksmais bei žodžiais rodote teigiamą pavyzdį likusiai bendruomenei. Turite galimybę redaguoti visus įrašus, atlikti įprastus temos moderatoriaus veiksmus, pvz., Prisegti, uždaryti, išvardyti, archyvuoti, padalyti ir sujungti.
+            name: Lyderis
+        mass_award:
+            errors:
+                cant_grant_multiple_times: Negalima suteikti %{badge_name} ženklelio kelis kartus vienam vartotojui.
+                invalid_csv: Mes susidūrėme su klaida %{line_number} eilutėje. Prašome patvirtinti, kad CSV turi vieną el. laišką, vienoje eilutėje
+        member:
+            long_description: |
+                Šis ženklelis suteikiamas pasiekus 2 pasitikėjimo lygį. Dėkojame, kad dalyvavote kelias savaites ir tikrai prisijungėte prie mūsų bendruomenės. Dabar galite siųsti kvietimus iš savo vartotojo puslapio ar atskirų temų, kurti asmenines grupės žinutes ir sulaukti daugiau patikimų per dieną.
+            name: Narys
+        new_user_of_the_month:
+            description: Neįvykdyti įnašai per pirmąjį mėnesį
+            long_description: |
+                Šis ženklelis suteikiamas norint pasveikinti du naujus vartotojus kiekvieną mėnesį už puikų bendrą indėlį, įvertinant tai, kaip dažnai ir kam patiko jų įrašai.
+            name: Naujas mėnesio vartotojas
+        nice_post:
+            description: Atsakymas gavo 10 įvertinimų
+            long_description: |
+                Šis ženklelis suteikiamas, kai jūsų atsakymas sulaukia 10 teigiamų įvertinimų. Jūsų atsakymas padarė įspūdį bendruomenei ir padėjo judėti į priekį.
+            name: Gražus atsakymas
+        nice_share:
+            description: Pasidalintas pranešimas su 25 unikaliais lankytojais
+            name: Gražus pasidalinimas
+        nice_topic:
+            long_description: |
+                Šis ženklelis suteikiamas, kai jūsų tema sulaukia 10 teigiamų įvertinimų. Pradėjote įdomų pokalbį, kuris patiko visuomenei.
+            name: Graži tema
+        out_of_love:
+            long_description: |
+                Šis ženklelis suteikiamas, kai panaudojate visus %{max_likes_per_day} kasdienių "patinka" paspaudimų. Prisimindami skirti šiek tiek laiko ir pamėgti įrašus, kurie jums patinka ir kuriuos vertinate, paskatinsite bendruomenės narius ateityje kurti dar daugiau puikių diskusijų.
+            name: Nebeliko meilės
+        popular_link:
+            description: Įkėlei nuorodą, kurią paspaudė mažiausiai 50 kartų
+            long_description: |
+                Šis ženklelis suteikiamas, kai jūsų bendrinama nuoroda gauna 50 paspaudimų. Ačiū, kad paskelbėte naudingą nuorodą, kuri papildė įdomų kontekstą pokalbiui!
+            name: Populiari nuoroda
+        promoter:
+            description: Pakvietei narį
+            long_description: |
+                Šis ženklelis suteikiamas, kai pakviečiate ką nors prisijungti prie bendruomenės naudodami vartotojo puslapio arba temos apačioje esantį kvietimo mygtuką. Pakviesti draugų, kuriems gali būti įdomios konkrečios diskusijos, yra puikus būdas pristatyti naujus žmones mūsų bendruomenei, todėl ačiū!
+            name: Reklameris
+        read_guidelines:
+            description: Skaitė <a href="%{base_uri}/guidelines">bendruomenės taisykles ir instrukcijas</a>
+            long_description: |
+                Šis ženklelis suteikiamas <a href="%{base_uri}/guidelines">perskaičius bendruomenės gaires</a>. Šių paprastų gairių laikymasis ir bendrinimas padeda sukurti saugią, linksmą ir tvarią bendruomenę visiems. Visada atminkite, kad kitoje ekrano pusėje yra kitas žmogus, labai panašus į jus. Būkite malonus!
+            name: Susipažinęs su gairėmis
+        reader:
+            long_description: |
+                Šis ženklelis suteikiamas pirmą kartą perskaičius ilgą temą su daugiau nei 100 atsakymų. Atidžiai skaitydami pokalbį galėsite sekti diskusiją, suprasti skirtingus požiūrius ir paskatinti įdomesnius pokalbius. Kuo daugiau skaitai, tuo geresnis pokalbis. Kaip mes mėgstame sakyti, skaitymas yra esminis dalykas! :slight_smile:
+            name: Skaitytojas
+        regular:
+            name: Nuolatinės
+        respected:
+            description: 100 įrašų sulaukė 2 „patinka“
+            long_description: |
+                Šis ženklelis suteikiamas, kai 100 skirtingų įrašų sulaukia bent 2 paspaudimus „Patinka“. Bendruomenė auga ir gerbia jūsų indėlį į pokalbius čia.
+            name: Gerbiamas
+        thank_you:
+            description: Turi 20 teigiamų įvertinimų ir davė 10 teigiamų įvertinimų
+            long_description: |
+                Šis ženklelis suteikiamas, kai turite 20 patinkančių įrašų ir mainais skiriate 10 ar daugiau paspaudimų "patinka". Kai kam nors patinka jūsų įrašai, randate laiko pamėgti ir tai, ką skelbia kiti.
+            name: Ačiū
+        welcome:
+            description: Gavote patikimą
+            long_description: |
+                Šis ženklelis suteikiamas, kai pirmą kartą kam nors patinka Jūsų įrašas. Sveikiname, paskelbėte kažką, kas jūsų kolegoms bendruomenės nariams buvo įdomu, šaunu ar naudinga!
+            name: Sveiki
+        wiki_editor:
+            description: Pirmasis wiki redagavimas
+            long_description: |
+                Šis ženklelis suteikiamas pirmą kartą redaguojant vieną „Wiki“ įrašą.
+            name: Wiki redaktorius
     category:
         uncategorized_description: Temos, kurioms nereikia kategorijos arba kurios netelpa į jokią kitą esamą kategoriją.
     date:
@@ -27,6 +249,17 @@ lt:
     flagging:
         user_must_edit: <p>Šis įrašas buvo pažymėtas bendruomenės ir yra laikinai paslėptas.</p>
         you_must_edit: <p>Jūsų įrašą pažymėjo bendruomenė. Prašome <a href="%{path}">pamatyti savo pranešimus</a>.</p>
+    groups:
+        default_names:
+            admins: administratoriai
+            everyone: visi
+            moderators: moderatoriai
+            staff: personalas
+            trust_level_0: pasitikėjimo_lygis_0
+            trust_level_1: pasitikėjimo_lygis_1
+            trust_level_2: pasitikėjimo_lygis_2
+            trust_level_3: pasitikėjimo_lygis_3
+            trust_level_4: pasitikėjimo_lygis_4
     guidelines_topic:
         guidelines_title: Instrukcijos
     home_title: Pradinis

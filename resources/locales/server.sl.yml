@@ -5,6 +5,230 @@ sl:
                 make: Ta tema je sedaj na oglasnem traku. Pojavila se bo na vrhu vsake strani dokler jo uporabnik ne zapre.
                 remove: Ta tema ni več na oglasnem traku. Ne bo se več pojavljala na vrhu strani.
             title: Tema na oglasnem traku
+    badges:
+        admired:
+            description: Prejeli ste 5 všečkov na 300 prispevkih
+            long_description: |
+                Ta značka vam je podeljena, ker ste prejeli vsaj 5 všečkov na 300 različnih prispevkih. Neverjetno! Skupnost občuduje vaše pogoste in zelo kvalitetne prispevke v pogovorih!
+            name: Občudovani
+        aficionado:
+            description: Obiskal 100 zaporednih dni
+            long_description: |
+                Ta značka vam je podeljena za obiskovanje 100 zaporednih dni. To je več kot tri mesece!
+            name: Ljubitelj
+        anniversary:
+            description: Aktiven uporabnik že eno leto, objavil vsaj en prispevek
+            long_description: |
+                Ta značka vam je podeljena, ker ste uporabnik že eno leto in ste objavili vsaj en prispevek v tem letu. Hvala, ker ostajate z nami in prispevate skupnosti. Ne bi mogli brez vas.
+            name: Obletnica
+        appreciated:
+            description: Prejeli ste 1 všeček na 20 prispevkih
+            long_description: |
+                Ta značka vam je podeljena, ker ste prejeli vsaj en všeček na 20 različnih prispevkih. Skupnost uživa v vaših prispevkih in pogovorih!
+            name: Cenjeni
+        autobiographer:
+            description: Izpolnili ste podatke v svojem <a href="%{base_uri}/my/preferences/profile">uporabniškem profilu</a>
+            long_description: |
+                Ta značka vam je podeljena, ker ste izpolnili podatke v <a href="%{base_uri}/my/preferences/profile">svojem uporabniškem profilu</a> in ste izbrali profilno sliko. Tako ste omogočili skupnosti, da bolje spozna kdo ste in kaj so vas zanima, kar omogoča bolj povezano skupnost. Pridruži se!
+            name: Avtobiograf
+        badge_title_metadata: '%{display_name} značka na %{site_title}'
+        basic_user:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Dodeljene</a> vse osnovne funkcije skupnosti
+            long_description: |
+                Ta značka vam je podeljena, ko dosežete nivo zaupanja 1. Hvala, ker ste vztrajali in prebrali nekaj tem in tako spoznali kaj sploh je naša skupnost. Omejitve za nove uporabnike so umaknjene: omogočeni so vam vsi pomembni mehanizmi, kot so zasebna sporočila, prijave, urejanje wiki in možnost objave več slik in povezav.
+            name: Osnovni uporabnik
+        campaigner:
+            description: Povabili ste 3 osnovne uporabnike
+            long_description: |
+                Ta značka vam je podeljena, ker ste povabili 3 osebe, ki so ostali z nami dovolj časa, da so postali osnovni uporabniki. Živahna skupnost potrebuje reden dotok novih uporabnikov, ki redno sodelujejo in dodajo svoj glas v pogovorih.
+            name: Aktivist
+        champion:
+            description: Povabili ste 3 člane
+            long_description: |
+                Ta značka vam je podeljena, ker ste povabili 5 oseb, ki so z nami ostali tako dolgo, da so postali polnopravni člani. Hvala, ker ste obogatili našo skupnost z novimi člani!
+            name: Šampion
+        crazy_in_love:
+            name: Trapasto zaljubljen
+        devotee:
+            description: Obiskal 365 zaporednih dni
+            long_description: |
+                Ta značka vam je podeljena za obiskovanje 365 zaporednih dni. Neverjetno, celo leto!
+            name: Privrženec
+        editor:
+            description: Prvič uredili prispevek
+            long_description: |
+                Ta značka vam je podeljena, ko prvič uredite enega od vaših prispevkov. Čeprav vam ne bo omogočeno urejanje prispevkov v nedogled je urejanje zaželjeno - tako lahko popravite oblikovanje, popravite manjše napake ali dodate kar ste pozabili v prvotnem prispevku. Urejajte prispevke, da bodo še boljši!
+            name: Urednik
+        empathetic:
+            description: Imate 500 prispevkov z všečki in všečkali ste 1000 prispevkov
+            long_description: |
+                Ta značka vam je podeljena, ker imate 500 prispevkov z všečki in ste podelili 1000 ali več všečkov drugim. Ste vzgled za radodarnost in obojestransko hvaležnost :two_hearts:.
+            name: Empatični prvak
+        enthusiast:
+            description: Obiskal 10 zaporednih dni
+            long_description: |
+                Ta značka vam je podeljena za obiskovanje 10 zaporednih dni. Hvala, ker ste ostali z nami več kot en teden!
+            name: Navdušenec
+        famous_link:
+            description: Objavili ste zunanjo povezavo z več kot 1000 kliki
+            long_description: |
+                Ta značka je podeljena, ker ste objavili zunanjo povezavo, ki je prejela 1000 klikov. Hvala za povezavo, ki je zelo ponesla pogovor in je dodala ključne podrobnosti, kontekst in informacije.
+            name: Slavna povezava
+        first_emoji:
+            description: Uporabili prvi emoji v prispevku
+            long_description: |
+                Ta značka vam je podeljena, ker ste prvič uporabili emoji v vašem prispevku :thumbsup:. Emoji vam omogoča da sporočite emocije v svojih prispevkih, od sreče :smiley:, žalosti :anguished: jeze :angry: in vsega vmes :sunglasses:. V urejevalniku samo vnesite : (dvopičje) ali kliknite emoji gumb na orodni vrstici za izbiro med stotinami emoji :ok_hand:
+            name: Prvi emoji
+        first_flag:
+            description: Prijavili prvi prispevek
+            long_description: |
+                Ta značka vam je bila podeljena, ker ste prvič prijavili prispevek. Prijava je način, kako mi vsi skupaj skrbimo, da tu ostane prijazno okolje za vse. Če opazite prispevek, ki bi potreboval pregled s strani moderatorja, ne oklevajte in ga enostavno :flag_black: prijavite.
+            name: Prva prijava
+        first_like:
+            description: Všečkali prvi prispevek
+            long_description: |
+                Ta značka vam je bila podeljena, ker ste prvič všečkali prispevek z :heart: gumbom. Všečkanje prispevkov je dober način, da sporočite ostalim v skupnosti, da je bil njihov prispevek zanimiv, uporaben ali zabaven. Delite ljubezen!
+            name: Prvi všeček
+        first_link:
+            description: Dodali ste povezavo na drugo temo
+            long_description: |
+                Ta značka vam je podeljena, ker ste prvič dodali povezavo na drugo temo. Povezovanje tem pomaga ostalim bralcem, da najdejo zanimive pogovore in povezujejo v obe smeri. Preprosto povezujte!
+            name: Prva povezava teme
+        first_mention:
+            description: Omenili ste uporabnika v prispevku
+            long_description: |
+                Ta značka vam je podeljena, ker ste prvič omenili od nekoga @ime v svojem prispevku. Vsaka omemba sproži obvestilo tej osebi, tako da vedo za vaš prispevek. Vnesite @ (afna) da omenite kateregakoli uporabnika ali skupino (če to omogoča) – to je priročen način, da nekoga opozorite na pogovor.
+            name: Prva omemba
+        first_onebox:
+            description: Povezava je bila dana v škatlo
+            long_description: |
+                Ta značka vam je podeljena, ker ste prvič objavili povezavo v nazivu teme, kar je samodejno naredilo škatlo s povzetkom, naslovom in sliko (kjer je na voljo).
+            name: Prva povezava v škatli
+        first_quote:
+            description: Prvič ste citirali prispevek
+            long_description: |
+                Ta značka vam je podeljena, ker ste prvič citirali prispevek v svojem odgovoru. Citiranje bistvenih delov prejšnih prispevkov v svojem odgovoru pomaga ohranjati pogovor povezan in znotraj teme. Najlažji način za citiranje je da označite del besedila in potem pritisnete gumb Odgovori. Citirajte velikodušno!
+            name: Prvo citiranje
+        first_reply_by_email:
+            description: Odgovorili ste na prispevek preko e-sporočila
+            long_description: |
+                Ta značka je podeljena, ker ste prvič odgovorili na prispevek preko e-sporočila :e-mail:.
+            name: Prvi odgovor preko e-sporočila
+        first_share:
+            description: Delili ste prispevek
+            long_description: |
+                Ta značka vam je podeljena, ker ste prvič delili povezavo na prispevek ali temo s uporabo gumba Deli. Deljenje povezav je dober način, da se pokažejo zanimivi pogovori zunanjemu svetu in omogoča rast skupnosti.
+            name: Prva souporaba prispevka
+        gives_back:
+            description: Prejeli všečke na 100 prispevkih in podelili 100 všečkov
+            long_description: |
+                Ta značka vam je podeljena, ker ste prejeli všečke na 100 prispevkih in podelili 100 ali več všečkov. Hvala, ker delite naprej.
+            name: Vračate ljubezen
+        good_post:
+            description: Prejeli 25 všečkov na odgovor
+            long_description: |
+                Ta značka vam je podeljena, ker je vaš odgovor prejel 25 všečkov. Vaš odgovor je izjemen in je naredil pogovor bolj zanimiv.
+            name: Dober odgovor
+        good_share:
+            description: Delili ste povezavo na prispevek s 300 edinstvenimi obiskovalci
+            name: Dobra souporaba
+        good_topic:
+            description: Prejeli 25 všečkov na temi
+            long_description: |
+                Ta značka vam je podeljena, ker je vaša tema prejela 25 všečkov. Ustvarili ste živahno temo okoli katere se je zbrala skupnost.
+            name: Dobra tema
+        great_post:
+            description: Prejeli 50 všečkov na odgovor
+            long_description: |
+                Ta značka vam je podeljena, ker je vaš odgovor prejel 50 všečkov. Neverjetno! Vaš odgovor je bil navdušujoč, zelo zabaven ali pronicljiv in skupnost ga je z navdušenjem sprejela.
+            name: Odličen odgovor
+        great_share:
+            description: Delili ste povezavo na prispevek s 1000 edinstvenimi obiskovalci
+            name: Odlična souporaba
+        great_topic:
+            description: Prejeli 50 všečkov na temi
+            long_description: |
+                Ta značka vam je podeljena, ker je vaša tema prejela 50 všečkov. Ustvarili ste navdušujočo temo in skupnosti je bil všeč živahen pogovor, ki ga je sprožila.
+            name: Odlična tema
+        higher_love:
+            name: Radodarni v ljubezni
+        hot_link:
+            description: Objavili ste zunanjo povezavo z več kot 300 kliki
+            long_description: |
+                Ta značka je podeljena, ker ste objavili zunanjo povezavo, ki je prejela 300 klikov. Hvala za navdušujočo povezavo, ki je nesla pogovor in je marsikaj razjasnila.
+            name: Vroča povezava
+        leader:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Dodeljena</a> možnost globalnega urejanja, pripenjanja, zapiranja, arhiviranja, razdruževanja in združevanja ter več všečkov
+            long_description: |
+                Ta značka vam je podeljena, ko dosežete nivo zaupanja 4. Ste eden od vodilnih v skupnosti, izbran s strani osebja, ker z svojimi dejanji in besedami dajete pozitiven zgled ostalim v skupnosti. Sedaj lahko urejate vse prispevke in uporabljate osnovne mooderatorska dejanja kot so globalno pripenjanje, zapiranje, skrivanje, izločevanje, arhiviranje, razdruževanje in združevanje tem.
+            name: Vodja
+        member:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Dodeljena</a> povabila, skupinska zasebna sporočila, več všečkov
+            long_description: |
+                Ta značka vam je podeljena, ko dosežete nivo zaupanja 2. Hvala, ker ste sodelovali nekaj tednov in tako resnično postali član skupnosti. Sedaj lahko pošiljate povabila novim uporabnikom na svoji uporabniški strani, ustvarite skupinska zasebna sporočila in lahko podelite več všečkov vsak dan.
+            name: Polnopraven član
+        new_user_of_the_month:
+            description: Izjemni prispevki v prvem mesecu
+            long_description: |
+                Ta značka vam je podeljena dvema novima uporabnikoma vsak mesec za njune prispevke. Merjeno po številu všečkov in po tem od koga so jih prejeli.
+            name: Nov uporabnik meseca
+        nice_post:
+            description: Prejeli 10 všečkov na odgovor
+            long_description: |
+                Ta značka vam je podeljena, ker je vaš odgovor prejel 10 všečkov. Vaš odgovor je naredil vtis na skupnost in je pomagal da je pogovor stekel naprej.
+            name: Zanimiv odgovor
+        nice_share:
+            description: Delili ste povezavo na prispevek s 25 edinstvenimi obiskovalci
+            name: Zanimiva souporaba
+        nice_topic:
+            description: Prejeli 10 všečkov na temi
+            long_description: |
+                Ta značka vam je podeljena, ker je vaša tema prejela 10 všečkov. Ustvarili ste zanimivo temo in skupnost je v njej uživala.
+            name: Zanimiva tema
+        out_of_love:
+            name: Zmanjkalo ljubezni
+        popular_link:
+            description: Objavili ste zunanjo povezavo z več kot 50 kliki
+            long_description: |
+                Ta značka je podeljena, ker ste objavili zunanjo povezavo, ki je prejela 50 klikov. Hvala za uporabno povezavo, ki je dodala zanimiv kontekst k pogovoru.
+            name: Zanimiva povezava
+        promoter:
+            description: Povabili ste uporabnika
+            long_description: "Ta značka vam je podeljena, ko povabite nekoga da se pridruži skupnosti preko uporabniške strani ali na dnu posamezne teme. Povabiti prijatelje, ki bi jih določen pogovor zanimal, je dober način predstavitve naše skupnosti novim ljudem. \n"
+            name: Zagovornik
+        read_guidelines:
+            description: Prebrali <a href="%{base_uri}/guidelines">pravila skupnosti</a>
+            long_description: |
+                Ta značka je podeljena, ker ste <a href="%{base_uri}/guidelines">prebrali pravila skupnosti</a>. Sledenje in deljenje teh enostavnih pravil omogoča, da zgradimo varno, zabavno in obstojno skupnost za vse. Vedno imejte v mislih, da je na drugi strani zaslona človek, podoben kot ste sami. Bodite prijazni!
+            name: Prebrali pravila skupnosti
+        reader:
+            description: Prebrali ste vse odgovore v temi z več kot 100 odgovori
+            long_description: |
+                Ta značka vam je dodeljena, ker ste prvič prebrali dolgo temo z več kot 100 odgovori. Natančno branje pogovora omogoča, da sledite pogovoru, zastopite različne poglede in vodi do zanimivih izmenjav mnenj. Več kot preberete, bolj zanimiv bo pogovor. Kot pravijo: branje je ključno! :slight_smile:
+            name: Bralec
+        regular:
+            description: <a href="https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/">Dodeljena</a> možnost menjave kategorije, preimenovanja, sledenja povezav, wiki, več všečkov
+            name: Redni član
+        respected:
+            description: Prejeli ste 2 všečka na 100 prispevkih
+            long_description: |
+                Ta značka vam je podeljena, ker ste prejeli vsaj dva všečka na 100 različnih prispevkih. Skupnost vedno bolj spoštuje mnoge vaše prispevke v pogovorih!
+            name: Spoštovani
+        thank_you:
+            description: Za 20 prispevkov ste prejeli všečke in podelili ste 10 všečkov.
+            long_description: |
+                Ta značka vam je podeljena, ker imate 20 prispevkov z všečki in ste jih 10 ali več podelili drugim. Ko nekdo všečka vaše prispevke, tudi vi najdete čas da všečkate prispevke drugih.
+            name: Zahvala
+        welcome:
+            description: Prejeli ste všeček
+            long_description: |
+                Ta značka vam je podeljena, ko vaš prispevek prejme prvi všeček. Čestitamo, prispevali ste nekaj, kar ostali člani skupnosti ocenjujejo kot zanimivo, uporabno ali zabavno!
+            name: Dobrodošli
+        wiki_editor:
+            description: Prvič uredili wiki prispevek
+            long_description: |
+                Ta značka vam je podeljena, ko prvič uredite en wiki prispevek.
+            name: Wiki urednik
     category:
         uncategorized_description: Teme, ki ne potrebujejo kategorije ali ne sodijo v nobeno obstoječo kategorijo.
     date:
@@ -27,6 +251,12 @@ sl:
         user_must_edit: <p>Ta prispevek je bil prijavljen s strani skupnosti in je začasno skrit.</p>
         you_must_edit: <p>Vaš prispevek je bil prijavljen s strani skupnosti. <a href="%{path}">Preverite vaša sporočila</a>.</p>
     frequent_poster: Pogosto odgovarja
+    groups:
+        default_names:
+            admins: administratorji
+            everyone: vsi
+            moderators: moderatorji
+            staff: osebje
     guidelines_topic:
         guidelines_title: Navodila
     home_title: Domov
