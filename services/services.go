@@ -25,6 +25,10 @@ type Services struct {
 	// (GlobalSetting.long_polling_interval, 25 s): how long a poll with
 	// nothing to deliver stays open. DISGO_LONG_POLLING_INTERVAL in ms.
 	LongPollingInterval time.Duration
+	// MessageBusMaxHeld caps the polls held open at once
+	// (DISGO_MESSAGE_BUS_MAX_HELD, default 10000); beyond it a poll is
+	// answered at once, as with Dont-Chunk.
+	MessageBusMaxHeld int64
 }
 
 // New builds Services from the environment.
@@ -45,6 +49,7 @@ func New(env *config.Env, app *laravel.App) Services {
 		BaseURL:             env.String("DISGO_BASE_URL", "http://localhost"),
 		SMTPAddress:         env.String("DISCOURSE_SMTP_ADDRESS", ""),
 		LongPollingInterval: time.Duration(env.Int("DISGO_LONG_POLLING_INTERVAL", 25000)) * time.Millisecond,
+		MessageBusMaxHeld:   int64(env.Int("DISGO_MESSAGE_BUS_MAX_HELD", 10000)),
 	}
 }
 

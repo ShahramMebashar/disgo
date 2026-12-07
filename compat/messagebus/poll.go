@@ -10,12 +10,14 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"log/slog"
 	"net/http"
 	"net/url"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"go.laravel.com/routing"
@@ -73,6 +75,11 @@ func poll(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	subs, err := subscriptions(ctx, r)
+	if errors.Is(err, errTooManyParams) {
+		w.Header().Del("Content-Type")
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
 	if err != nil {
 		slog.ErrorContext(ctx, "reading a MessageBus poll failed", "error", err)
 		w.WriteHeader(http.StatusInternalServerError)
@@ -84,13 +91,39 @@ func poll(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		return
 	}
-	hold := services.From(ctx).LongPollingInterval
-	if r.Header.Get("Dont-Chunk") != "" || r.ProtoMajor != 1 || r.ProtoMinor != 1 {
+	cfg := services.From(ctx)
+	hold := cfg.LongPollingInterval
+	whole := r.Header.Get("Dont-Chunk") != "" || r.ProtoMajor != 1 || r.ProtoMinor != 1
+	if hold > 0 && (backlog == nil || !whole) { // the poll will be held open
+		if !acquire(cfg.MessageBusMaxHeld) { // too many held polls: answer now, as Dont-Chunk would
+			respondWhole(w, r, backlog, 0)
+			return
+		}
+		defer release()
+	}
+	if whole {
 		respondWhole(w, r, backlog, hold)
 		return
 	}
 	respondChunked(w, r, backlog, hold)
 }
+
+// held counts the polls being held open.
+var held atomic.Int64
+
+// acquire takes a held-poll slot unless max are taken.
+func acquire(max int64) bool {
+	if held.Add(1) > max {
+		held.Add(-1)
+		return false
+	}
+	return true
+}
+
+func release() { held.Add(-1) }
+
+// Held is the number of polls being held open.
+func Held() int64 { return held.Load() }
 
 // setHeaders are the middleware's headers plus the extra headers
 // 004-message_bus.rb adds (CORS for the site's own origin).
@@ -105,44 +138,64 @@ func setHeaders(h http.Header, baseURL string) {
 	h.Set("Access-Control-Max-Age", "7200")
 }
 
+// maxParams is Rack::QueryParser's params_limit: a body with more pairs
+// is refused (the reference answers 500 with an empty body).
+const maxParams = 4096
+
+// errTooManyParams is Rack's QueryLimitError.
+var errTooManyParams = errors.New("too many parameters")
+
 // subscriptions reads the channel=last_id pairs, form-encoded or JSON, in
 // request order; __seq is the client's connection sequence, unused here.
-// MessageBus::Client#subscribe: a blank id means the channel's last id.
+// A repeated channel keeps its first position and its last value (Rack's
+// params). MessageBus::Client#subscribe: a blank id means the channel's
+// last id, read for all such channels in one batch.
 func subscriptions(ctx context.Context, r *http.Request) ([]subscription, error) {
 	body, err := io.ReadAll(io.LimitReader(r.Body, maxBody))
 	if err != nil {
 		return nil, err
 	}
 	pairs, err := pairsOf(r.Header.Get("Content-Type"), body)
+	if errors.Is(err, errTooManyParams) {
+		return nil, err
+	}
 	if err != nil {
 		return nil, nil //nolint:nilerr // Rack answers an unparsable body as no subscriptions
 	}
+	index := make(map[string]int, len(pairs))
 	var subs []subscription
+	var values []string
 	for _, p := range pairs {
 		if p[0] == "__seq" {
 			continue
 		}
-		id := rubyToI(p[1])
-		if p[1] == "" {
-			if id, err = store.LastID(ctx, p[0]); err != nil {
-				return nil, err
-			}
+		if i, ok := index[p[0]]; ok {
+			values[i] = p[1]
+			continue
 		}
-		subs = setSubscription(subs, p[0], id)
+		index[p[0]] = len(subs)
+		subs = append(subs, subscription{channel: p[0]})
+		values = append(values, p[1])
+	}
+	var blank []int
+	var channels []string
+	for i, v := range values {
+		subs[i].lastID = rubyToI(v)
+		if v == "" {
+			blank, channels = append(blank, i), append(channels, subs[i].channel)
+		}
+	}
+	if len(blank) == 0 {
+		return subs, nil
+	}
+	ids, err := store.LastIDs(ctx, channels...)
+	if err != nil {
+		return nil, err
+	}
+	for j, i := range blank {
+		subs[i].lastID = ids[j]
 	}
 	return subs, nil
-}
-
-// setSubscription is @subscriptions[channel] = id: a repeated channel keeps
-// its first position.
-func setSubscription(subs []subscription, channel string, id int64) []subscription {
-	for i := range subs {
-		if subs[i].channel == channel {
-			subs[i].lastID = id
-			return subs
-		}
-	}
-	return append(subs, subscription{channel, id})
 }
 
 // pairsOf decodes a form body (Rack's request.POST, last value wins per key
@@ -155,6 +208,9 @@ func pairsOf(contentType string, body []byte) ([][2]string, error) {
 	for _, part := range strings.Split(string(body), "&") {
 		if part == "" {
 			continue
+		}
+		if len(pairs) == maxParams {
+			return nil, errTooManyParams
 		}
 		k, v, _ := strings.Cut(part, "=")
 		key, err := url.QueryUnescape(k)
@@ -177,6 +233,9 @@ func jsonPairs(body []byte) ([][2]string, error) {
 	}
 	var pairs [][2]string
 	for dec.More() {
+		if len(pairs) == maxParams {
+			return nil, errTooManyParams
+		}
 		t, err := dec.Token()
 		if err != nil {
 			return nil, err
