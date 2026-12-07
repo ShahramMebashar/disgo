@@ -7,6 +7,7 @@ _reference
 node_modules
 e2e
 oracle
+!oracle/bench
 docs
 **/.env*
 !.env.example
