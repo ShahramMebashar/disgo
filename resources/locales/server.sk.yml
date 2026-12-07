@@ -10,8 +10,16 @@ sk:
     category:
         uncategorized_description: Témy, ktoré nepotrebujú kategóriu, alebo sa do žiadnej existujúcej nehodia.
     frequent_poster: Častý prispievateľ
+    guidelines_topic:
+        guidelines_title: Pokyny
+    home_title: Domov
     js:
+        about:
+            simple_title: O fóre
         browser_update: Bohužiaľ, <a href="https://discourse.org/about#browser">váš prehliadač nie je podporovaný</a>. Pre zobrazenie bohatého obsahu <a href="https://browsehappy.com">prepnite na podporovaný prehliadač</a> , prihláste sa a odpovedzte.
+        errors:
+            reasons:
+                forbidden: Prístup zamietnutý
         filters:
             bookmarks:
                 help: témy, ktoré máte v záložkách
@@ -130,6 +138,8 @@ sk:
     not_found: Požadovaná URL alebo zdroj sa nenašiel
     not_logged_in: K tejto akcii musíte byť prihlásený.
     original_poster: Pôvodný autor
+    page_forbidden:
+        title: Ups! Táto stránka je súkromná.
     page_not_found:
         page_title: Stránka nenájdená
         search_button: Hľadať
@@ -190,6 +200,8 @@ sk:
             title: Spam
     poster_description_joiner: ', '
     powered_by_html: Beží na <a href="https://www.discourse.org">Discourse</a>, najlepšie so zapnutým JavaScriptom
+    privacy_topic:
+        title: Ochrana súkromia
     rss_description:
         badge: '%{display_name} odznak na stránke %{site_title}'
         group_mentions: Najnovšie zmienky od %{group_name}
@@ -208,6 +220,7 @@ sk:
         top_yearly: Ročné top témy
         user_posts: Najnovšie príspevky od @%{username}
         user_topics: Najnovšie témy od @%{username}
+    sign_up: Registrovať sa
     topic_flag_types:
         illegal:
             description: Táto téma si vyžaduje pozornosť personálu, pretože sa domnievam, že obsahuje nezákonný obsah.
@@ -239,4 +252,6 @@ sk:
             short_description: Toto je reklama
             title: Spam
     topics_in_category: ' ''%{category}'' tém v tejto kategórii'
+    tos_topic:
+        title: Podmienky používania
     uncategorized_category_name: Nezaradené do kategórie

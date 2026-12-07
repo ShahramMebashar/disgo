@@ -121,10 +121,12 @@ var (
 		"original_poster", "most_recent_poster", "frequent_poster", "recent_poster", "poster_description_joiner",
 		"rss_description", "page_not_found", "topics_in_category", "category.uncategorized_description",
 		"uncategorized_category_name", "post_action_types", "topic_flag_types", "archetypes", "category_types",
+		"home_title", "guidelines_topic.guidelines_title", "tos_topic.title", "privacy_topic.title", "sign_up",
+		"page_forbidden",
 	}
 	clientKeys = []string{
 		"filters", "browser_update", "user.profile", "user.messages.inbox", "user.bookmarks",
-		"topic.create", "topic.create_long",
+		"topic.create", "topic.create_long", "about.simple_title", "errors.reasons.forbidden",
 	}
 )
 

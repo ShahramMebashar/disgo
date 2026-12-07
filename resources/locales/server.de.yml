@@ -17,8 +17,16 @@ de:
         not_available: Der Kategorietyp '%{type_name}' ist nicht verfügbar.
         requires_plugin: Für den Kategorietyp „%{type_name}“ muss das Plug-in „%{plugin_name}“ aktiviert sein. Bitte einen Administrator, es zu aktivieren, oder erstelle diese Kategorie.
     frequent_poster: Autor vieler Beiträge
+    guidelines_topic:
+        guidelines_title: Richtlinien
+    home_title: Startseite
     js:
+        about:
+            simple_title: Über uns
         browser_update: Leider wird <a href="https://discourse.org/about#browser">dein Browser nicht unterstützt</a>. Bitte <a href="https://browsehappy.com">wechsle zu einem unterstützten Browser</a>, um die Inhalte in vollem Umfang zu sehen, dich anzumelden und zu antworten.
+        errors:
+            reasons:
+                forbidden: Zugriff verweigert
         filters:
             bookmarks:
                 help: Themen, die du mit einem Lesezeichen versehen hast.
@@ -125,6 +133,8 @@ de:
     not_found: Die angeforderte URL oder Ressource konnte nicht gefunden werden.
     not_logged_in: Dazu musst du angemeldet sein.
     original_poster: Autor des ersten Beitrags
+    page_forbidden:
+        title: Hoppla! Diese Seite ist privat.
     page_not_found:
         home: Zurück zur Startseite
         page_title: Seite nicht gefunden
@@ -191,6 +201,8 @@ de:
             title: Spam
     poster_description_joiner: ', '
     powered_by_html: Angetrieben von <a href="https://www.discourse.org">Discourse</a>, beste Erfahrung mit aktiviertem JavaScript
+    privacy_topic:
+        title: Datenschutzerklärung
     recent_poster: Autor aktueller Beiträge
     rss_description:
         badge: „%{display_name}“-Abzeichen auf %{site_title}
@@ -210,6 +222,7 @@ de:
         top_yearly: Angesagte Themen (Jahr)
         user_posts: Neueste Beiträge von @%{username}
         user_topics: Neueste Themen von @%{username}
+    sign_up: Registrieren
     topic_flag_types:
         illegal:
             description: Dieses Thema erfordert die Aufmerksamkeit des Teams, da es meiner Meinung nach rechtswidrige Inhalte enthält.
@@ -241,4 +254,6 @@ de:
             short_description: Dies ist Werbung
             title: Spam
     topics_in_category: Themen in der Kategorie „%{category}“
+    tos_topic:
+        title: Nutzungsbedingungen
     uncategorized_category_name: Nicht kategorisiert

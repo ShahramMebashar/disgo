@@ -10,7 +10,15 @@ be:
     category:
         uncategorized_description: Тэмы, якія не маюць патрэбы ў катэгорыі, ці не ўпісваюцца ў любой іншай існуючай катэгорыі.
     frequent_poster: Актыўны аўтар
+    guidelines_topic:
+        guidelines_title: інструкцыі
+    home_title: дома
     js:
+        about:
+            simple_title: Пра сайт
+        errors:
+            reasons:
+                forbidden: Доступ забаронены
         filters:
             bookmarks:
                 title: Закладкі
@@ -126,6 +134,8 @@ be:
             short_description: Гэта рэклама або вандалізм
             title: Спам
     powered_by_html: Працуе на <a href="https://www.discourse.org">Discourse</a>. Не выключай JavaScript, боўдзіла.
+    privacy_topic:
+        title: Палітыка прыватнасці
     rss_description:
         badge: '%{display_name} значок на %{site_title}'
         group_mentions: Апошнія згадкі у %{group_name}
@@ -143,6 +153,7 @@ be:
         top_yearly: Штогадовыя папулярныя тэмы
         user_posts: Апошнія паведамленні ад @%{username}
         user_topics: Апошнія тэмы на @%{username}
+    sign_up: рэгістрацыя
     topic_flag_types:
         illegal:
             email_body: |-
@@ -167,4 +178,6 @@ be:
             short_description: Гэта рэклама
             title: Спам
     topics_in_category: Тэмы ў '%{category}' катэгорыі
+    tos_topic:
+        title: Ўмовы абслугоўвання
     uncategorized_category_name: без

@@ -17,8 +17,16 @@ pl_PL:
         not_available: Typ kategorii „%{type_name}” jest niedostępny
         requires_plugin: Kategoria typu „%{type_name}” wymaga włączenia wtyczki „%{plugin_name}”. Poproś administratora o jej włączenie lub utwórz tę kategorię.
     frequent_poster: Aktywny uczestnik
+    guidelines_topic:
+        guidelines_title: Wytyczne
+    home_title: Strona główna
     js:
+        about:
+            simple_title: O stronie
         browser_update: Niestety, <a href="https://discourse.org/about#browser">Twoja przeglądarka nie jest obsługiwana</a>. Proszę <a href="https://browsehappy.com">przełączyć się na obsługiwaną przeglądarkę</a>, aby wyświetlać pełną zawartość, zalogować się i odpowiedzieć.
+        errors:
+            reasons:
+                forbidden: Brak dostępu
         filters:
             bookmarks:
                 help: tematy dodane do zakładek
@@ -138,6 +146,8 @@ pl_PL:
     not_found: Żądany URL lub źródło nie mógł/mogła zostać znaleziony.
     not_logged_in: Aby to zrobić musisz się zalogować.
     original_poster: Autor pierwszego wpisu
+    page_forbidden:
+        title: Ups! Ta strona jest prywatna.
     page_not_found:
         home: Wróć do strony głównej
         page_title: Nie znaleziono strony
@@ -204,6 +214,8 @@ pl_PL:
             title: Spam
     poster_description_joiner: ', '
     powered_by_html: Oparte na <a href="https://www.discourse.org">Discourse</a>, najlepiej oglądać z włączonym JavaScriptem
+    privacy_topic:
+        title: Polityka prywatności
     recent_poster: Autor ostatniego wpisu
     rss_description:
         badge: '%{display_name}odznaka na%{site_title}'
@@ -223,6 +235,7 @@ pl_PL:
         top_yearly: Popularnie tematy w tym roku
         user_posts: Ostatnie wpisy @%{username}
         user_topics: Ostatnie tematy @%{username}
+    sign_up: Rejestracja
     topic_flag_types:
         illegal:
             description: Ten temat wymaga uwagi personelu, ponieważ uważam, że zawiera treści niezgodne z prawem.
@@ -254,4 +267,6 @@ pl_PL:
             short_description: To jest reklama
             title: Spam
     topics_in_category: Tematy w kategorii '%{category}'
+    tos_topic:
+        title: Warunki użytkowania
     uncategorized_category_name: Bez kategorii

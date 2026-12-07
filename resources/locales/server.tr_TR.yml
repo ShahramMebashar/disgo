@@ -16,8 +16,16 @@ tr_TR:
             title: tartışma
         not_available: '''%{type_name}'' kategori türü mevcut değil'
     frequent_poster: Sık Gönderi Sahibi
+    guidelines_topic:
+        guidelines_title: Kılavuz
+    home_title: Ana Sayfa
     js:
+        about:
+            simple_title: Hakkında
         browser_update: Ne yazık ki <a href="https://discourse.org/about#browser">tarayıcınız desteklenmiyor</a>. Lütfen zengin içeriği görüntülemek, giriş yapmak ve yanıtlamak için <a href="https://browsehappy.com">desteklenen bir tarayıcıya geçin.</a>
+        errors:
+            reasons:
+                forbidden: Erişim Reddedildi
         filters:
             bookmarks:
                 help: yer imlerine eklediğiniz konular
@@ -124,6 +132,8 @@ tr_TR:
     not_found: İstenen URL veya kaynak bulunamadı.
     not_logged_in: Bunu yapmak için giriş yapmanız gerekiyor.
     original_poster: Orijinal Gönderi Sahibi
+    page_forbidden:
+        title: Hay aksi! O sayfa özel.
     page_not_found:
         home: Beni eve götür
         page_title: Sayfa Bulunamadı
@@ -190,6 +200,8 @@ tr_TR:
             title: İstenmeyen İçerik
     poster_description_joiner: ', '
     powered_by_html: <a href="https://www.discourse.org">Discourse</a>tarafından destekleniyor, JavaScript etkinleştirildiğinde en iyi şekilde görüntülenebilir
+    privacy_topic:
+        title: Gizlilik Politikası
     rss_description:
         badge: '%{site_title}''da %{display_name} rozeti'
         group_mentions: '%{group_name} adlı gruptan en son bahsetmeler'
@@ -208,6 +220,7 @@ tr_TR:
         top_yearly: Yıllık en popüler konular
         user_posts: '@%{username} adlı kullanıcının en son gönderileri'
         user_topics: '@%{username} adlı kullanıcının en son konuları'
+    sign_up: Kaydol
     topic_flag_types:
         illegal:
             description: Bu konu, personelin dikkatini gerektiriyor çünkü yasa dışı içerikler barındırıyor.
@@ -239,4 +252,6 @@ tr_TR:
             short_description: Bu bir reklam
             title: İstenmeyen İçerik
     topics_in_category: '"%{category}" kategorisindeki konular'
+    tos_topic:
+        title: Hizmet Şartları
     uncategorized_category_name: Kategorize edilmemiş

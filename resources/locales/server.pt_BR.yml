@@ -10,8 +10,16 @@ pt_BR:
     category:
         uncategorized_description: Tópicos que não precisam de uma categoria ou que não se encaixam em nenhuma outra categoria existente.
     frequent_poster: Autor(a) frequente
+    guidelines_topic:
+        guidelines_title: Diretrizes
+    home_title: Início
     js:
+        about:
+            simple_title: Sobre
         browser_update: Infelizmente, <a href="https://discourse.org/about#browser">seu navegador não é compatível</a>. <a href="https://browsehappy.com">Mude para um navegador compatível</a> para visualizar o conteúdo avançado, fazer login e responder.
+        errors:
+            reasons:
+                forbidden: Acesso negado
         filters:
             bookmarks:
                 help: tópicos que você adicionou aos favoritos
@@ -118,6 +126,8 @@ pt_BR:
     not_found: A URL ou recurso pedido não pôde ser encontrada.
     not_logged_in: Você precisa entrar com sua conta para fazer isto.
     original_poster: Autor(a) original
+    page_forbidden:
+        title: Ops! Essa página é privada.
     page_not_found:
         home: Voltar para o início
         page_title: Página não encontrada
@@ -184,6 +194,8 @@ pt_BR:
             title: Spam
     poster_description_joiner: ', '
     powered_by_html: Desenvolvido por <a href="https://www.discourse.org">Discourse</a>, melhor visualizado com o JavaScript ativado
+    privacy_topic:
+        title: Política de Privacidade
     rss_description:
         badge: '%{display_name} emblema em %{site_title}'
         group_mentions: Últimas citações de %{group_name}
@@ -202,6 +214,7 @@ pt_BR:
         top_yearly: Tópicos principais anuais
         user_posts: Últimas postagens de @%{username}
         user_topics: Últimos tópicos de @%{username}
+    sign_up: Cadastrar-se
     topic_flag_types:
         illegal:
             description: Este tópico requer atenção da equipe porque acredito que tenha conteúdo ilegal.
@@ -233,4 +246,6 @@ pt_BR:
             short_description: Isto é um anúncio
             title: Spam
     topics_in_category: Tópicos na categoria "%{category}"
+    tos_topic:
+        title: Termos de Serviço
     uncategorized_category_name: Sem categoria

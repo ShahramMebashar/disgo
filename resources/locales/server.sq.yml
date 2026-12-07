@@ -8,7 +8,15 @@ sq:
         regular:
             title: Temë e zakonshme
     frequent_poster: Postues i shpeshtë
+    guidelines_topic:
+        guidelines_title: Udhëzimet
+    home_title: Kryefaqja
     js:
+        about:
+            simple_title: Rreth Faqes
+        errors:
+            reasons:
+                forbidden: Ndalohet hyrja
         filters:
             bookmarks:
                 help: tema që keni preferuar
@@ -142,9 +150,12 @@ sq:
             email_title: '"%{title}" u sinjalizua si spam'
             title: Spam
     powered_by_html: Mundësuar nga <a href="https://www.discourse.org">Discourse</a>, shikohet më së miri me JavaScript të aktivizuar
+    privacy_topic:
+        title: Politika e Privatësisë
     rss_description:
         latest: Temat e fundit
         posts: Postimet e fundit
+    sign_up: Regjistrohu
     topic_flag_types:
         illegal:
             email_body: |-
@@ -167,3 +178,5 @@ sq:
             long_form: sinjalizoi këtë postim si spam
             title: Spam
     topics_in_category: Topics in the '%{category}' category
+    tos_topic:
+        title: 'Termat e Shërbimit '

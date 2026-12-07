@@ -8,7 +8,15 @@ te:
         regular:
             title: రెగ్యులర్ విషయం
     frequent_poster: తరచూ వచ్చే పోస్టర్
+    guidelines_topic:
+        guidelines_title: మార్గదర్శకాలు
+    home_title: మొదటి పేజీ
     js:
+        about:
+            simple_title: మా సంఘం గురించి
+        errors:
+            reasons:
+                forbidden: అనుమతి నిరాకరించబడింది
         filters:
             bookmarks:
                 help: మీరు బుక్మార్క్ చేసిన విషయాలు
@@ -156,6 +164,8 @@ te:
             title: స్పాము
     poster_description_joiner: ', '
     powered_by_html: <a href="https://www.discourse.org">డిస్కోర్స్</a> ద్వారా ఆధారితం. జావాస్క్రిప్ట్ తో ఉత్తమంగా పనిచేస్తుంది
+    privacy_topic:
+        title: ప్రైవసీ పోలసీ
     rss_description:
         badge: '%{site_title} లో %{display_name} బ్యాడ్జ్'
         group_mentions: '%{group_name} నుండి తాజా ప్రస్తావనలు'
@@ -171,6 +181,7 @@ te:
         top_quarterly: త్రైమాసిక అగ్ర విషయాలు
         top_weekly: వారపు అగ్ర విషయాలు
         top_yearly: వార్షిక అగ్ర విషయాలు
+    sign_up: సైన్ అప్
     topic_flag_types:
         illegal:
             email_body: |-
@@ -196,4 +207,6 @@ te:
             short_description: ఇది ఒక ప్రకటన
             title: స్పాము
     topics_in_category: '''%{category}'' వర్గంలోని విషయాలు'
+    tos_topic:
+        title: సేవా నిబంధనలు
     uncategorized_category_name: వర్గీకరించని

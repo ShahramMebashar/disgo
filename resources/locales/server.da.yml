@@ -10,7 +10,15 @@ da:
     category:
         uncategorized_description: Emner der ikke behøver kategori, eller ikke passer i eksisterende kategori.
     frequent_poster: Hyppig forfatter
+    guidelines_topic:
+        guidelines_title: Retningslinjer
+    home_title: Hjem
     js:
+        about:
+            simple_title: Om
+        errors:
+            reasons:
+                forbidden: Adgang nægtet
         filters:
             bookmarks:
                 help: emner du har bogmærket
@@ -165,6 +173,8 @@ da:
             title: Spam
     poster_description_joiner: ', '
     powered_by_html: Drivet af <a href="https://www.discourse.org">Discourse</a>, ses bedst med JavaScript slået til
+    privacy_topic:
+        title: Privatlivspolitik
     rss_description:
         badge: '%{display_name} emblem på %{site_title}'
         group_mentions: Seneste nævnelser fra %{group_name}
@@ -182,6 +192,7 @@ da:
         top_yearly: Top-emner per år
         user_posts: Seneste indlæg af @%{username}
         user_topics: Sidste emner af @%{username}
+    sign_up: Tilmeld dig
     topic_flag_types:
         illegal:
             email_body: |-
@@ -211,4 +222,6 @@ da:
             short_description: Dette er en annonce
             title: Spam
     topics_in_category: Emner i kategorien '%{category}'
+    tos_topic:
+        title: Vilkår
     uncategorized_category_name: Ukategoriseret

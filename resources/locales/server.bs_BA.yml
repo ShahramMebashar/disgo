@@ -8,7 +8,15 @@ bs_BA:
         regular:
             title: Regular Topic
     frequent_poster: Čest Autor
+    guidelines_topic:
+        guidelines_title: Smjernice
+    home_title: Naslovnica
     js:
+        about:
+            simple_title: O nama
+        errors:
+            reasons:
+                forbidden: Pristup Nedostupan
         filters:
             bookmarks:
                 help: teme koje ste zabilježili
@@ -140,8 +148,11 @@ bs_BA:
                 %{message}
             title: Spam
     powered_by_html: Pokretano sa <a href="https://www.discourse.org">Discourse</a>, za najbolje sučelje uključiti JavaScript
+    privacy_topic:
+        title: Privacy Policy
     rss_description:
         latest: Latest topics
+    sign_up: Registruj se
     topic_flag_types:
         illegal:
             email_body: |-
@@ -165,3 +176,5 @@ bs_BA:
             long_form: opomenuo kao spam
             title: Spam
     topics_in_category: Topics in the '%{category}' category
+    tos_topic:
+        title: Terms of Service

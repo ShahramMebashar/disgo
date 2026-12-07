@@ -8,7 +8,15 @@ bg:
         regular:
             title: Редовна Тема
     frequent_poster: Частен Автор
+    guidelines_topic:
+        guidelines_title: Насоки
+    home_title: Начало
     js:
+        about:
+            simple_title: Относно
+        errors:
+            reasons:
+                forbidden: Достъпът е ограничен
         filters:
             bookmarks:
                 help: теми, които сте отбелязали в Отметки
@@ -141,6 +149,8 @@ bg:
                 %{message}
             email_title: '"%{title}" беше маркиран като спам'
             title: Спам
+    privacy_topic:
+        title: Декларация за поверителност
     rss_description:
         group_mentions: Последни споменавания от %{group_name}
         group_posts: Последни публикации от @%{group_name}
@@ -156,6 +166,7 @@ bg:
         top_yearly: Годишни топ теми
         user_posts: Последни публикации от @%{username}
         user_topics: Последни теми от @%{username}
+    sign_up: Регистрирай се
     topic_flag_types:
         illegal:
             email_body: |-
@@ -179,3 +190,5 @@ bg:
             long_form: маркирахте това като спам
             title: Спам
     topics_in_category: Теми в '%{category}' група
+    tos_topic:
+        title: Правила за ползване

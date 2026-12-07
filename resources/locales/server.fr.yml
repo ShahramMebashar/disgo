@@ -17,8 +17,16 @@ fr:
         not_available: Le type de catégorie « %{type_name} » n'est pas disponible
         requires_plugin: La catégorie de type « %{type_name} » nécessite l'activation de l'extension « %{plugin_name} ». Veuillez demander à un administrateur de l'activer ou de créer cette catégorie.
     frequent_poster: Auteur fréquent
+    guidelines_topic:
+        guidelines_title: Lignes directrices
+    home_title: Accueil
     js:
+        about:
+            simple_title: À propos
         browser_update: Malheureusement, <a href="https://discourse.org/about#browser">votre navigateur n'est pas pris en charge</a>. Merci de <a href="https://browsehappy.com">mettre à jour votre navigateur</a> pour afficher le contenu enrichi, vous connecter et répondre.
+        errors:
+            reasons:
+                forbidden: Accès refusé
         filters:
             bookmarks:
                 help: sujets auxquels vous avez mis un signet
@@ -125,6 +133,8 @@ fr:
     not_found: L'URL ou la ressource demandée n'a pas été retrouvée.
     not_logged_in: Vous devez être connecté(e) pour effectuer cette opération.
     original_poster: Créateur du sujet
+    page_forbidden:
+        title: Oups ! Cette page est privée.
     page_not_found:
         home: Me ramener à l'accueil
         page_title: Page introuvable
@@ -191,6 +201,8 @@ fr:
             title: Contenu indésirable
     poster_description_joiner: ', '
     powered_by_html: Optimisé par <a href="https://www.discourse.org">Discourse</a>, le rendu est meilleur quand JavaScript est activé.
+    privacy_topic:
+        title: Politique de confidentialité
     recent_poster: Auteur récent
     rss_description:
         badge: Badge %{display_name} sur %{site_title}
@@ -210,6 +222,7 @@ fr:
         top_yearly: Meilleurs sujets de l'année
         user_posts: Derniers messages de @%{username}
         user_topics: Derniers sujets de @%{username}
+    sign_up: S'inscrire
     topic_flag_types:
         illegal:
             description: Ce sujet requiert l'attention des responsables, car je pense qu'elle contient du contenu illégal.
@@ -241,4 +254,6 @@ fr:
             short_description: Ceci est une publicité
             title: Contenu indésirable
     topics_in_category: Sujets dans la catégorie « %{category} »
+    tos_topic:
+        title: Conditions générales d'utilisation
     uncategorized_category_name: Sans catégorie

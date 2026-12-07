@@ -9,7 +9,15 @@ id:
             title: Topik Reguler
     category:
         uncategorized_description: Topik yang tidak membutuhkan kategori, atau tidak masuk dalam kategori yang ada.
+    guidelines_topic:
+        guidelines_title: Panduan
+    home_title: Beranda
     js:
+        about:
+            simple_title: Tentang
+        errors:
+            reasons:
+                forbidden: Akses ditolak
         filters:
             bookmarks:
                 title: Markah
@@ -117,6 +125,8 @@ id:
             short_description: Ini adalah iklan atau vandalisme
             title: Spam
     powered_by_html: Didukung oleh <a href="https://www.discourse.org">Discourse</a>, paling baik dilihat dengan JavaScript diaktifkan
+    privacy_topic:
+        title: Kebijakan Privasi
     rss_description:
         badge: '%{display_name} badge pada %{site_title}'
         group_mentions: Mention terkini dari %{group_name}
@@ -135,6 +145,7 @@ id:
         top_yearly: Topik teratas tahunan
         user_posts: Post terbaru oleh @%{username}
         user_topics: Topik terakhir oleh @%{username}
+    sign_up: Mendaftar
     topic_flag_types:
         illegal:
             email_body: |-
@@ -163,4 +174,6 @@ id:
             short_description: Ini adalah iklan
             title: Spam
     topics_in_category: Topik dalam kategori '%{category}'
+    tos_topic:
+        title: Ketentuan Layanan
     uncategorized_category_name: Tidak dikategorikan

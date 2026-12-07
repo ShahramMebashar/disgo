@@ -10,7 +10,15 @@ el:
     category:
         uncategorized_description: Νήματα που δεν χρειάζονται κατηγορία ή που δεν ταιριάζουν σε καμία άλλη από τις υπάρχουσες κατηγορίες.
     frequent_poster: Συχνός Αναρτητής
+    guidelines_topic:
+        guidelines_title: Οδηγίες
+    home_title: Αρχική Σελίδα
     js:
+        about:
+            simple_title: Σχετικά
+        errors:
+            reasons:
+                forbidden: Άρνηση Πρόσβασης
         filters:
             bookmarks:
                 help: θέματα στα οποία έχεις βάλει σελιδοδείκτη
@@ -176,6 +184,8 @@ el:
             title: Ανεπιθύμητα
     poster_description_joiner: ', '
     powered_by_html: Βασισμένο στο <a href="https://www.discourse.org">Discourse</a>, καλύτερη προβολή με ενεργοποιημένη την JavaScript
+    privacy_topic:
+        title: Πολιτική Ιδιωτικότητας
     rss_description:
         badge: '%{display_name} παράσημο στην %{site_title}'
         group_mentions: Τελευταίες επισημάνσεις από %{group_name}
@@ -194,6 +204,7 @@ el:
         top_yearly: Ετήσια κορυφαία θέματα
         user_posts: Τελευταίες αναρτήσεις από @%{username}
         user_topics: Τελευταία θέματα από @%{username}
+    sign_up: Εγγραφείτε
     topic_flag_types:
         illegal:
             description: Αυτό το θέμα χρειάζεται έλεγχο από το προσωπικό, επειδή πιστεύω ότι περιέχει παράνομο περιεχόμενο.
@@ -222,4 +233,6 @@ el:
             short_description: Αυτό είναι διαφήμιση
             title: Ανεπιθύμητα
     topics_in_category: Θέματα στην κατηγορία '%{category}'
+    tos_topic:
+        title: Όροι Χρήσης
     uncategorized_category_name: Χωρίς κατηγορία

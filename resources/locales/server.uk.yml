@@ -17,8 +17,16 @@ uk:
         not_available: Тип категорії '%{type_name}' недоступний
         requires_plugin: Для категорії типу «%{type_name}» необхідно, щоб був увімкнений плагін «%{plugin_name}». Попросіть адміністратора увімкнути його або створити цю категорію.
     frequent_poster: Частий дописувач
+    guidelines_topic:
+        guidelines_title: Настанови
+    home_title: Головна
     js:
+        about:
+            simple_title: Інформація
         browser_update: На жаль, <a href="https://discourse.org/about#browser">ваш браузер не підтримується</a>. Будь ласка, <a href="https://browsehappy.com">перейдіть на підтримуваний браузер</a> , щоб повноцінно переглянути вміст, увійти та відповісти.
+        errors:
+            reasons:
+                forbidden: Відмовлено в доступі
         filters:
             bookmarks:
                 help: теми, які ви додали в закладки
@@ -138,6 +146,8 @@ uk:
     not_found: Потрібну URL-адресу або ресурс не знайдено.
     not_logged_in: Для цього вам потрібно увійти в систему.
     original_poster: Перший дописувач
+    page_forbidden:
+        title: Ой! Це приватна сторінка.
     page_not_found:
         home: Перейти на домашню сторінку
         page_title: Сторінку не знайдено
@@ -204,6 +214,8 @@ uk:
             title: Спам
     poster_description_joiner: ', '
     powered_by_html: Працює на <a href="https://www.discourse.org">Discourse</a>, найкраще переглядати з увімкненим JavaScript
+    privacy_topic:
+        title: Політика конфіденційності
     recent_poster: Нещодавній автор публікації
     rss_description:
         badge: '%{display_name} нагорода на %{site_title}'
@@ -223,6 +235,7 @@ uk:
         top_yearly: Кращі теми за рік
         user_posts: Останні дописи @%{username}
         user_topics: Останні теми @%{username}
+    sign_up: Зареєструватись
     topic_flag_types:
         illegal:
             description: Ця тема вимагає уваги персоналу, оскільки я вважаю, що вона містить незаконний контент.
@@ -254,4 +267,6 @@ uk:
             short_description: Це реклама
             title: Спам
     topics_in_category: Теми в розділі '%{category}'
+    tos_topic:
+        title: Умови Використання
     uncategorized_category_name: Без розділу

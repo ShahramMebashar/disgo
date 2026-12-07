@@ -17,8 +17,16 @@ en:
         not_available: Category type '%{type_name}' is not available
         requires_plugin: Category type '%{type_name}' requires the '%{plugin_name}' plugin to be enabled. Ask an administrator to enable it or create this category.
     frequent_poster: Frequent Poster
+    guidelines_topic:
+        guidelines_title: Guidelines
+    home_title: Home
     js:
+        about:
+            simple_title: About
         browser_update: Unfortunately, <a href="https://discourse.org/about#browser">your browser is unsupported</a>. Please <a href="https://browsehappy.com">switch to a supported browser</a> to view rich content, log in and reply.
+        errors:
+            reasons:
+                forbidden: Access denied
         filters:
             bookmarks:
                 help: topics you have bookmarked
@@ -126,6 +134,8 @@ en:
     not_found: The requested URL or resource could not be found.
     not_logged_in: You need to be logged in to do that.
     original_poster: Original Poster
+    page_forbidden:
+        title: Oops! That page is private.
     page_not_found:
         home: Take me home
         page_title: Page Not Found
@@ -192,6 +202,8 @@ en:
             title: Spam
     poster_description_joiner: ', '
     powered_by_html: Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled
+    privacy_topic:
+        title: Privacy Policy
     recent_poster: Recent Poster
     rss_description:
         badge: '%{display_name} badge on %{site_title}'
@@ -211,6 +223,7 @@ en:
         top_yearly: Yearly top topics
         user_posts: Latest posts by @%{username}
         user_topics: Latest topics by @%{username}
+    sign_up: Sign Up
     topic_flag_types:
         illegal:
             description: This topic requires staff attention because I believe it contains content that is illegal.
@@ -242,4 +255,6 @@ en:
             short_description: This is an advertisement
             title: Spam
     topics_in_category: Topics in the '%{category}' category
+    tos_topic:
+        title: Terms of Service
     uncategorized_category_name: Uncategorized

@@ -10,8 +10,16 @@ ug:
     category:
         uncategorized_description: سەھىپە لازىم بولمايدىغان ياكى مەۋجۇت ھېچقانداق سەھىپىگە ماس كەلمەيدىغان تېما.
     frequent_poster: كۆپ يازما يوللىغۇچى
+    guidelines_topic:
+        guidelines_title: كۆرسەتمە
+    home_title: باش بەت
     js:
+        about:
+            simple_title: ھەققىدە
         browser_update: ئەپسۇس، <a href="https://discourse.org/about#browser">تور كۆرگۈڭىزنى قوللىمايدۇ</a>. مەزمۇننى كۆرۈش ئۈچۈن <a href="https://browsehappy.com">قوللايدىغان تور كۆرگۈگە ئالماشتۇرۇپ</a>، تىزىمغا كىرىپ ئاندىن ئىنكاس قايتۇرۇڭ.
+        errors:
+            reasons:
+                forbidden: زىيارەت رەت قىلىندى
         filters:
             bookmarks:
                 help: سىز خەتكۈچلىگەن تېما
@@ -118,6 +126,8 @@ ug:
     not_found: ئىلتىماس قىلىنغان تور ئادرېسى ياكى مەنبە تېپىلمىدى.
     not_logged_in: بۇنى قىلىش ئۈچۈن تىزىمغا كىرىشىڭىز كېرەك.
     original_poster: ئەسلى يازما يوللىغۇچى
+    page_forbidden:
+        title: ئاپلا! ئۇ شەخسىي بەت.
     page_not_found:
         page_title: بەت تېپىلمىدى
         popular_topics: ئالقىشلىق تېما
@@ -180,6 +190,8 @@ ug:
             title: ئەخلەت خەت
     poster_description_joiner: '، '
     powered_by_html: <a href="https://www.discourse.org">Discourse</a> قوللايدۇ، JavaScript قوزغىتىلسا كۆرۈنۈشى تېخىمۇ ياخشى.
+    privacy_topic:
+        title: شەخسىيەت تۈزۈمى
     rss_description:
         badge: '%{site_title} دىكى %{display_name} تارتۇق'
         group_mentions: '%{group_name} نىڭ ئاخىرقى ئاتىشى'
@@ -198,6 +210,7 @@ ug:
         top_yearly: يىللىق قىزغىن تېما
         user_posts: '@%{username} نىڭ ئاخىرقى يازمىسى'
         user_topics: '@%{username} نىڭ ئاخىرقى تېمىسى'
+    sign_up: تىزىملىتىڭ
     topic_flag_types:
         illegal:
             description: بۇ تېمىغا باشقۇرغۇچى دىققەت قىلىشى زۆرۈر چۈنكى ئۇنىڭدا قانۇنسىز مەزمۇن بارلىقىغا ئىشىنىمەن.
@@ -229,4 +242,6 @@ ug:
             short_description: بۇ بىر ئېلان
             title: ئەخلەت خەت
     topics_in_category: «%{category}» سەھىپىدىكى تېما
+    tos_topic:
+        title: مۇلازىمەت شەرتلىرى
     uncategorized_category_name: تۈرگە ئايرىلمىغان

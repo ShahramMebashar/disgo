@@ -10,7 +10,15 @@ fa_IR:
     category:
         uncategorized_description: موضوعاتی که نیاز به دسته‌بندی ندارند، یا قابل دسته‌بندی نیستند.
     frequent_poster: نویسنده مکرر
+    guidelines_topic:
+        guidelines_title: راهنماها
+    home_title: خانه
     js:
+        about:
+            simple_title: درباره
+        errors:
+            reasons:
+                forbidden: دسترسی قطع شده است
         filters:
             bookmarks:
                 help: موضوعاتی که نشانک زده‌اید
@@ -165,6 +173,8 @@ fa_IR:
             title: هرزنامه
     poster_description_joiner: '، '
     powered_by_html: قدرت گرفته از <a href="https://www.discourse.org">دیسکورس</a>، بهترین نمایش با جاوا اسکریپت فعال.
+    privacy_topic:
+        title: سیاست حفظ حریم خصوصی
     rss_description:
         badge: نشان %{display_name} در %{site_title}
         group_mentions: آخرین اشاره‌ها از %{group_name}
@@ -183,6 +193,7 @@ fa_IR:
         top_yearly: برترین موضوعات سالانه
         user_posts: آخرین فرسته‌ها از @%{username}
         user_topics: آخرین موضوعات توسط @%{username}
+    sign_up: ثبت نام
     topic_flag_types:
         illegal:
             description: این موضوع به توجه کارکنان نیاز دارد زیرا معتقدم حاوی محتوای غیرقانونی است.
@@ -214,4 +225,6 @@ fa_IR:
             short_description: این یک تبلیغ است
             title: هرز‌نامه
     topics_in_category: موضوعات دسته‌بندی '%{category}'
+    tos_topic:
+        title: شرایط استفاده از خدمات
     uncategorized_category_name: دسته‌بندی‌نشده

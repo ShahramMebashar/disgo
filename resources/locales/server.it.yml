@@ -10,8 +10,16 @@ it:
     category:
         uncategorized_description: Argomenti che non necessitano di una categoria, o che non ricadono in nessuna categoria esistente.
     frequent_poster: Autore Assiduo
+    guidelines_topic:
+        guidelines_title: Linee Guida
+    home_title: Home
     js:
+        about:
+            simple_title: Informazioni
         browser_update: Purtroppo, <a href="https://discourse.org/about#browser">il tuo browser non è supportato</a>. <a href="https://browsehappy.com">Passa a un browser supportato</a> per visualizzare contenuti avanzati, accedere e rispondere.
+        errors:
+            reasons:
+                forbidden: Accesso Negato
         filters:
             bookmarks:
                 help: argomenti che hai aggiunto ai segnalibri
@@ -118,6 +126,8 @@ it:
     not_found: L'URL o la risorsa richiesta non sono stati trovati.
     not_logged_in: Devi effettuare l'accesso per questo.
     original_poster: Autore iniziale
+    page_forbidden:
+        title: Ops! Quella pagina è privata.
     page_not_found:
         page_title: Pagina Non Trovata
         search_button: Cerca
@@ -178,6 +188,8 @@ it:
             title: Spam
     poster_description_joiner: ', '
     powered_by_html: Fornito da <a href="https://www.discourse.org">Discourse</a>, si consiglia di abilitare JavaScript
+    privacy_topic:
+        title: Informativa sulla privacy
     rss_description:
         badge: distintivo %{display_name} su %{site_title}
         group_mentions: Ultime menzioni da %{group_name}
@@ -196,6 +208,7 @@ it:
         top_yearly: Argomenti di punta annuali
         user_posts: Ultimi messaggi di @%{username}
         user_topics: Ultimi argomenti di @%{username}
+    sign_up: Iscriviti
     topic_flag_types:
         illegal:
             description: Ho portato questo argomento all'attenzione dello staff perché ritengo che il suo contenuto sia illegale.
@@ -227,4 +240,6 @@ it:
             short_description: Questo è un annuncio pubblicitario
             title: Spam
     topics_in_category: Argomenti nella categoria '%{category}'
+    tos_topic:
+        title: Termini del Servizio
     uncategorized_category_name: Senza categoria

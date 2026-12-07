@@ -14,8 +14,16 @@ he:
             name: דיון
             title: דיון
     frequent_poster: מפרסם תכוף
+    guidelines_topic:
+        guidelines_title: הנחיות
+    home_title: בית
     js:
+        about:
+            simple_title: על אודות
         browser_update: אתרע מזלך וכי <a href="https://discourse.org/about#browser">דפדפנך אינו נתמך עוד</a>. נא <a href="https://browsehappy.com">לעבור לדפדפן נתמך</a> כדי לצפות בתוכן עשיר, להיכנס ולהגיב.
+        errors:
+            reasons:
+                forbidden: גישה נדחתה
         filters:
             bookmarks:
                 help: נושאים עבורם יצרתם סימניות
@@ -128,6 +136,8 @@ he:
     not_found: המשאב או הכתובת שביקשת לא נמצאים.
     not_logged_in: עליך להיכנס למערכת כדי לבצע פעולה זו.
     original_poster: מפרסמים מקוריים
+    page_forbidden:
+        title: אופס! זה עמוד פרטי.
     page_not_found:
         home: אני רוצה הביתה
         page_title: העמוד לא נמצא
@@ -193,6 +203,8 @@ he:
             title: ספאם
     poster_description_joiner: ', '
     powered_by_html: מופעל על גבי <a href="https://www.discourse.org">Discourse</a>, לצפייה מיטבית יש להפעיל JavaScript
+    privacy_topic:
+        title: מדיניות פרטיות
     rss_description:
         badge: עיטור %{display_name} באתר %{site_title}
         group_mentions: אזכורים אחרונים ב%{group_name}
@@ -211,6 +223,7 @@ he:
         top_yearly: הנושאים המובילים השנתיים
         user_posts: פוסטים אחרונים מאת ‎@%{username}‎
         user_topics: נושאים אחרונים מאת ‎@%{username}‎
+    sign_up: הרשמה
     topic_flag_types:
         illegal:
             description: הנושא הזה דורש את תשומת לב הסגל כיוון שלהבנתי הוא מכיל תוכן לא חוקי.
@@ -242,4 +255,6 @@ he:
             short_description: זו פרסומת
             title: ספאם
     topics_in_category: נושאים בקטגוריה ‚%{category}’
+    tos_topic:
+        title: תנאי השימוש
     uncategorized_category_name: מחוץ לקטגוריה

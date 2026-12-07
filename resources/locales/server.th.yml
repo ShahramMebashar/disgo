@@ -2,7 +2,15 @@ th:
     archetypes:
         banner:
             title: ป้ายหัวข้อ
+    guidelines_topic:
+        guidelines_title: คู่มือ
+    home_title: หน้าแรก
     js:
+        about:
+            simple_title: เกี่ยวกับ
+        errors:
+            reasons:
+                forbidden: การเข้าถึงถูกปฏิเสธ
         filters:
             bookmarks:
                 help: กระทู้ที่คุณได้บุ๊กมาร์ก
@@ -83,9 +91,14 @@ th:
         spam:
             title: ขยะ
     powered_by_html: บอร์ดนี้ใช้<a href="https://www.discourse.org">Discourse</a> จะแสดงได้สมบูรณ์เมื่อเปิดการใช้งาน JavaScript
+    privacy_topic:
+        title: นโยบายความเป็นส่วนตัว
+    sign_up: สมัคร
     topic_flag_types:
         inappropriate:
             long_form: ปักธงไว้ว่าไม่เหมาะสม
         spam:
             long_form: ปักธงไว้ว่าเป็นสแปม
             title: ขยะ
+    tos_topic:
+        title: เงื่อนไขการบริการ

@@ -2,7 +2,15 @@ sr:
     archetypes:
         banner:
             title: Postavi temu kao banner
+    guidelines_topic:
+        guidelines_title: Smernice
+    home_title: Home
     js:
+        about:
+            simple_title: O nama
+        errors:
+            reasons:
+                forbidden: Pristup odbijen
         filters:
             bookmarks:
                 help: teme koje ste markirali
@@ -98,13 +106,18 @@ sr:
             title: Markiraj
         spam:
             title: Nepoželjno
+    privacy_topic:
+        title: Politika Privatnosti
     rss_description:
         latest: Poslednje teme
         tag: Označene teme
         top: Top teme
         user_posts: Poslednji postovi autora @%{username}
         user_topics: Poslednje teme autora @%{username}
+    sign_up: Registruj se
     topic_flag_types:
         spam:
             title: Nepoželjno
     topics_in_category: Teme u '%{category}' kategoriji
+    tos_topic:
+        title: Uslovi Korišćenja

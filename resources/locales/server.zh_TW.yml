@@ -17,8 +17,16 @@ zh_TW:
         not_available: 無法使用分類類型「%{type_name}」
         requires_plugin: 分類類型「%{type_name}」需要啟用「%{plugin_name}」外掛程式。請要求管理員啟用此外掛程式，或建立此分類。
     frequent_poster: 頻繁發帖人
+    guidelines_topic:
+        guidelines_title: 準則
+    home_title: 首頁
     js:
+        about:
+            simple_title: 關於
         browser_update: 很抱歉，<a href="https://discourse.org/about#browser">你的瀏覽器不受支援</a>。請<a href="https://browsehappy.com">切換至受支援的瀏覽器</a>，以檢視豐富內容、登入及回覆。
+        errors:
+            reasons:
+                forbidden: 拒絕存取
         filters:
             bookmarks:
                 help: 你加進書籤的話題
@@ -120,6 +128,8 @@ zh_TW:
     not_found: 找不到請求的 URL 或資源。
     not_logged_in: 您需要登錄才能執行此操作。
     original_poster: 原始發帖人
+    page_forbidden:
+        title: 糟糕！該頁面是私人頁面。
     page_not_found:
         home: 帶我回首頁
         page_title: 找不到頁面
@@ -186,6 +196,8 @@ zh_TW:
             title: 垃圾訊息
     poster_description_joiner: 、
     powered_by_html: 由 <a href="https://www.discourse.org">Discourse</a> 提供技術支持，啟用 JavaScript 以獲得最佳體驗
+    privacy_topic:
+        title: 隱私權政策
     recent_poster: 最近發文者
     rss_description:
         badge: '%{site_title} 上的「%{display_name}」徽章'
@@ -205,6 +217,7 @@ zh_TW:
         top_yearly: 年度熱門主題
         user_posts: '%{username} 的最新貼文'
         user_topics: '%{username} 的最新主題'
+    sign_up: 注冊
     topic_flag_types:
         illegal:
             description: 我認為此主題包含違法內容，因此需要工作人員處理。
@@ -236,4 +249,6 @@ zh_TW:
             short_description: 這是廣告
             title: 垃圾訊息
     topics_in_category: '''%{category}'' 分類中的主題'
+    tos_topic:
+        title: 服務條款
     uncategorized_category_name: 未分類

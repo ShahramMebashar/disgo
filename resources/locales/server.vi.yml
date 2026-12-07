@@ -10,8 +10,16 @@ vi:
     category:
         uncategorized_description: Chủ đề không cần chuyên mục, hoặc không phù hợp với bất kỳ chuyên mục nào hiện có.
     frequent_poster: Người Gửi Thường Xuyên
+    guidelines_topic:
+        guidelines_title: Hướng dẫn
+    home_title: Trang chủ
     js:
+        about:
+            simple_title: Giới thiệu
         browser_update: Rất tiếc, <a href="https://discourse.org/about#browser">trình duyệt của bạn không được hỗ trợ</a>. Vui lòng <a href="https://browsehappy.com">chuyển sang trình duyệt được hỗ trợ</a> để xem nội dung phong phú, đăng nhập và trả lời.
+        errors:
+            reasons:
+                forbidden: Bạn không thể xem được
         filters:
             bookmarks:
                 help: chủ để mà bạn đã đánh dấu
@@ -171,6 +179,8 @@ vi:
             short_description: Đây là quảng cáo hoặc hành vi phá hoại
             title: Spam
     powered_by_html: Được hỗ trợ bởi <a href="https://www.discourse.org">Discourse</a>, được xem tốt nhất khi bật JavaScript
+    privacy_topic:
+        title: Chính sách Riêng tư
     recent_poster: Người bình luận gần đây
     rss_description:
         badge: '%{display_name} huy hiệu trên %{site_title}'
@@ -189,6 +199,7 @@ vi:
         top_yearly: Các chủ đề hàng đầu hàng năm
         user_posts: Tút mới của @%{username}
         user_topics: Chủ đề mới của @%{username}
+    sign_up: Đăng ký
     topic_flag_types:
         illegal:
             description: Chủ đề này cần được BQT xem xét vì tôi cho rằng nó chứa nội dung bất hợp pháp.
@@ -220,4 +231,6 @@ vi:
             short_description: Đây là quảng cáo
             title: Rác
     topics_in_category: Các chủ đề ở chuyên '%{category}'
+    tos_topic:
+        title: Điều khoản Dịch vụ
     uncategorized_category_name: Chưa phân loại

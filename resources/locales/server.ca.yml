@@ -10,7 +10,15 @@ ca:
     category:
         uncategorized_description: Temes que no necessiten una categoria o no encaixen a cap altra categoria existent.
     frequent_poster: Ha publicat amb freqüència
+    guidelines_topic:
+        guidelines_title: Directrius
+    home_title: Pàgina principal
     js:
+        about:
+            simple_title: Quant a
+        errors:
+            reasons:
+                forbidden: Accés denegat
         filters:
             bookmarks:
                 help: temes que heu marcat com a preferits
@@ -150,6 +158,8 @@ ca:
             short_description: És un anunci o vandalisme.
             title: Brossa
     powered_by_html: Funciona gràcies a <a href="https://www.discourse.org">Discourse</a>. Per a una millor experiència visiteu-nos amb JavaScript activat.
+    privacy_topic:
+        title: Política de privacitat
     rss_description:
         badge: '%{display_name}insígnia en %{site_title}'
         group_mentions: Mencions més recents de %{group_name}
@@ -167,6 +177,7 @@ ca:
         top_yearly: Temes principals de l'any
         user_posts: Publicacions més recents per @%{username}
         user_topics: Temes més recents per @%{username}
+    sign_up: Registre
     topic_flag_types:
         illegal:
             email_body: |-
@@ -194,4 +205,6 @@ ca:
             short_description: És un anunci.
             title: Brossa
     topics_in_category: 'Temes en la categoria ''%{category}'' '
+    tos_topic:
+        title: Condicions del servei
     uncategorized_category_name: Sense categoria

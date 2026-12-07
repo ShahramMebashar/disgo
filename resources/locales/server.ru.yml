@@ -16,8 +16,16 @@ ru:
             title: обсуждение
         not_available: Категория типа '%{type_name}' недоступна
     frequent_poster: Частый автор
+    guidelines_topic:
+        guidelines_title: Рекомендации
+    home_title: Главная
     js:
+        about:
+            simple_title: О форуме
         browser_update: К сожалению,<a href="https://discourse.org/about#browser">ваш браузер не поддерживается</a>. <a href="https://browsehappy.com">Обновите его</a> для полноценной работы с сайтом.
+        errors:
+            reasons:
+                forbidden: Доступ закрыт
         filters:
             bookmarks:
                 help: темы, которые вы добавили в закладки
@@ -136,6 +144,8 @@ ru:
     not_found: Запрашиваемый URL-адрес или ресурс не найден.
     not_logged_in: Для этого действия необходимо авторизоваться.
     original_poster: Исходный автор
+    page_forbidden:
+        title: Ошибка. Эта страница скрыта от публичного просмотра.
     page_not_found:
         home: Вернуть меня домой
         page_title: Страница не обнаружена
@@ -202,6 +212,8 @@ ru:
             title: Спам
     poster_description_joiner: ', '
     powered_by_html: На платформе <a href="http://www.discourse.org">Discourse</a>, рекомендуется включить JavaScript
+    privacy_topic:
+        title: Политика конфиденциальности
     rss_description:
         badge: Награда «%{display_name}» на сайте %{site_title}
         group_mentions: Последние упоминания в группе «%{group_name}»
@@ -220,6 +232,7 @@ ru:
         top_yearly: Лучшие темы за год
         user_posts: Последние сообщения от пользователя @%{username}
         user_topics: Последние темы от пользователя @%{username}
+    sign_up: Зарегистрироваться
     topic_flag_types:
         illegal:
             description: Эта тема требует внимания персонала — я считаю, что она содержит незаконный контент.
@@ -251,4 +264,6 @@ ru:
             short_description: Это реклама
             title: Спам
     topics_in_category: Темы в категории «%{category}»
+    tos_topic:
+        title: Условия использования
     uncategorized_category_name: Без категории

@@ -9,7 +9,15 @@ nb_NO:
             title: Vanlig emne
     category:
         uncategorized_description: Emne som ikke trenger en kategori eller som ikke passer i noen av de andre kategoriene.
+    guidelines_topic:
+        guidelines_title: Retningslinjer
+    home_title: Hjem
     js:
+        about:
+            simple_title: Om
+        errors:
+            reasons:
+                forbidden: Tilgang avslått
         filters:
             bookmarks:
                 help: emner du har bokmerket
@@ -154,6 +162,8 @@ nb_NO:
             short_description: Dette er reklame eller vandalisme
             title: Spam
     powered_by_html: Drives av <a href="https://www.discourse.org">Discourse</a>, og ser best ut med JavaScript aktivert
+    privacy_topic:
+        title: Personvernserklæring
     rss_description:
         badge: '%{display_name} merke på %{site_title}'
         group_mentions: Siste omtalelser %{group_name}
@@ -171,6 +181,7 @@ nb_NO:
         top_yearly: Årets mest populære emner
         user_posts: Siste innlegg av @%{username}
         user_topics: Siste emner av @%{username}
+    sign_up: Registrer deg
     topic_flag_types:
         illegal:
             email_body: |-
@@ -196,4 +207,6 @@ nb_NO:
             short_description: Dette er en reklame
             title: Spam
     topics_in_category: Emner i '%{category}'-kategorien
+    tos_topic:
+        title: Bruksvilkår
     uncategorized_category_name: Ukategorisert

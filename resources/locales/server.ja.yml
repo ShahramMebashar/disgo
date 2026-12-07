@@ -10,8 +10,16 @@ ja:
     category:
         uncategorized_description: カテゴリが不要なトピック、または既存のカテゴリに当てはまらないトピックです。
     frequent_poster: 頻繁な投稿者
+    guidelines_topic:
+        guidelines_title: ガイドライン
+    home_title: ホーム
     js:
+        about:
+            simple_title: サイト情報
         browser_update: 残念ながら、<a href="https://discourse.org/about#browser">あなたのブラウザはサポートされていません</a>。リッチコンテンツを表示するには<a href="https://browsehappy.com">サポートされているブラウザに切り替え</a>てから、ログインして返信してください。
+        errors:
+            reasons:
+                forbidden: アクセス拒否
         filters:
             bookmarks:
                 help: ブックマークしたトピック
@@ -112,6 +120,8 @@ ja:
     not_found: リクエストされた URL またはリソースは見つかりませんでした。
     not_logged_in: この操作を行うにはログインしてください。
     original_poster: 元の投稿者
+    page_forbidden:
+        title: おっとっと！そのページは非公開です。
     page_not_found:
         home: ホームに移動
         page_title: ページが見つかりません
@@ -178,6 +188,8 @@ ja:
             title: 迷惑
     poster_description_joiner: 、
     powered_by_html: <a href="https://www.discourse.org">Discourse</a> により提供されています。最適な表示のために、Javascript を有効にしてください。
+    privacy_topic:
+        title: プライバシーポリシー
     rss_description:
         badge: '%{site_title} の %{display_name} バッジ'
         group_mentions: '%{group_name} の最新のメンション'
@@ -196,6 +208,7 @@ ja:
         top_yearly: 年間の人気のトピック
         user_posts: '@%{username} の最新の投稿'
         user_topics: '@%{username} の最新のトピック'
+    sign_up: アカウントを登録
     topic_flag_types:
         illegal:
             description: このトピックには違法なコンテンツが含まれていると思われるため、スタッフの注意が必要です。
@@ -227,4 +240,6 @@ ja:
             short_description: これは広告です
             title: 迷惑
     topics_in_category: '''%{category}'' カテゴリ内のトピック'
+    tos_topic:
+        title: 利用規約
     uncategorized_category_name: 未分類

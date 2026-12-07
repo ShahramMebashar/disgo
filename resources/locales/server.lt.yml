@@ -8,8 +8,16 @@ lt:
             title: Įprastinė tema
     category:
         uncategorized_description: Temos, kurioms nereikia kategorijos arba kurios netelpa į jokią kitą esamą kategoriją.
+    guidelines_topic:
+        guidelines_title: Instrukcijos
+    home_title: Pradinis
     js:
+        about:
+            simple_title: Apie
         browser_update: Deja, <a href="https://discourse.org/about#browser">jūsų naršyklė nėra palaikoma</a>. Norėdami peržiūrėti išsamų turinį, prisijungti ir atsakyti, prašome <a href="https://browsehappy.com">pereiti prie palaikomos naršyklės</a>.
+        errors:
+            reasons:
+                forbidden: Nėra Teisių
         filters:
             bookmarks:
                 help: Temos, kurias pažymėjai
@@ -127,6 +135,8 @@ lt:
     log_in: Prisijungti
     not_found: Nepavyko rasti prašomo URL ar šaltinio.
     not_logged_in: Norint tęsti, jums reikia būti prisijungusiam.
+    page_forbidden:
+        title: Oi! Šis puslapis yra privatus.
     page_not_found:
         page_title: Puslapis nerastas
         search_button: Paieška
@@ -182,6 +192,8 @@ lt:
             title: Šlamštas
     poster_description_joiner: ', '
     powered_by_html: Veikia  <a href="https://www.discourse.org">Discourse</a> pagrindu; geriausiai veikia įjungus „JavaScript“
+    privacy_topic:
+        title: Privatumo politika
     rss_description:
         badge: '%{display_name} ženklelis puslapyje %{site_title}'
         group_mentions: Naujausi minėjimai iš %{group_name}
@@ -200,6 +212,7 @@ lt:
         top_yearly: Metų Top temos
         user_posts: Naujausi įrašai nario@%{username}
         user_topics: Naujausios temos nario @%{username}
+    sign_up: Registruotis
     topic_flag_types:
         illegal:
             email_body: |-
@@ -225,4 +238,6 @@ lt:
             short_description: Tai reklama
             title: Šlamštas
     topics_in_category: Temos kategorijoje '%{category}'
+    tos_topic:
+        title: Paslaugų teikimo sąlygos
     uncategorized_category_name: Neklasifikuota

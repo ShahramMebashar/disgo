@@ -2,7 +2,15 @@ lv:
     archetypes:
         banner:
             title: Banera tēma
+    guidelines_topic:
+        guidelines_title: Vadlīnijas
+    home_title: Mājas
     js:
+        about:
+            simple_title: Par
+        errors:
+            reasons:
+                forbidden: Piekļuve liegta
         filters:
             bookmarks:
                 help: tēmas, kurās esat veicis grāmatzīmes
@@ -101,11 +109,16 @@ lv:
         spam:
             title: Spams
     powered_by_html: Powered by <a href="https://www.discourse.org">Discourse</a>, vislabāk skatāms ar iespējotu JavaScript
+    privacy_topic:
+        title: Privātuma politika
     rss_description:
         latest: Jaunākās tēmas
+    sign_up: Reģistrēties
     topic_flag_types:
         inappropriate:
             long_form: ziņot par šo kā nepiedienīgu
         spam:
             long_form: ziņot par šo kā spamu
             title: Spams
+    tos_topic:
+        title: Pakalpojuma noteikumi

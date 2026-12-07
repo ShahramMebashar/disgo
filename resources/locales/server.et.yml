@@ -7,7 +7,15 @@ et:
     category:
         uncategorized_description: Teemad, mis ei vaja või mida ei saa liigitada ühegi olemasoleva foorumi alla.
     frequent_poster: Tihedam postitaja
+    guidelines_topic:
+        guidelines_title: Juhised
+    home_title: Avaleht
     js:
+        about:
+            simple_title: Teave
+        errors:
+            reasons:
+                forbidden: Juurdepääsust keelduti
         filters:
             bookmarks:
                 help: järjehoidjatega teemad
@@ -142,6 +150,8 @@ et:
                 %{message}
             email_title: '"%{title}" tähistati spämmina'
             title: Spämm
+    privacy_topic:
+        title: Puutumatusnormid
     rss_description:
         group_mentions: Viimati mainitud grupis %{group_name}
         group_posts: Viimased postitused grupilt %{group_name}
@@ -151,6 +161,7 @@ et:
         top: Parimad teemad
         user_posts: Viimased postitused kasutajalt @%{username}
         user_topics: Viimased teemad kasutajalt @%{username}
+    sign_up: Liitu
     topic_flag_types:
         illegal:
             email_body: |-
@@ -175,3 +186,5 @@ et:
             short_description: See on reklaam
             title: Spämm
     topics_in_category: Teemad '%{category}' liigis
+    tos_topic:
+        title: Teenuse tingimused

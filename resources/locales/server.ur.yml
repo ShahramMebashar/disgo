@@ -10,8 +10,16 @@ ur:
     category:
         uncategorized_description: وہ ٹاپک جنہیں کسی زُمرہ کی ضرورت نہیں، یا جو کسی اور موجودہ زُمرہ میں فِٹ نہیں ہوتے۔
     frequent_poster: اکثر پوسٹ کرنے والا
+    guidelines_topic:
+        guidelines_title: ہدایات
+    home_title: ہَوم
     js:
+        about:
+            simple_title: بارے میں
         browser_update: بدقسمتی سے، <a href="https://discourse.org/about#browser">آپ کا براؤزر غیر تعاون یافتہ ہے</a>۔ بھرپور مواد دیکھنے، لاگ ان کرنے اور جواب دینے کے لیے براہ کرم <a href="https://browsehappy.com">معاون براؤزر</a> پر سوئچ کریں۔
+        errors:
+            reasons:
+                forbidden: رسائی سے اِنکار کر دیا گیا
         filters:
             bookmarks:
                 help: ٹاپک جن کو آپ نے بُک مارک کیا ہے
@@ -179,6 +187,8 @@ ur:
             title: سپَیم
     poster_description_joiner: '، '
     powered_by_html: تقویت بذریعہ <a href="https://www.discourse.org">ڈِسکورس</a>، جاوااسکرپٹ کے ساتھ بہترین نظر آئے گا
+    privacy_topic:
+        title: راز داری کی پالیسی
     rss_description:
         badge: '%{display_name} تمغہ %{site_title} پر'
         group_mentions: '%{group_name} کی طرف سے تازہ ترین ذکر'
@@ -197,6 +207,7 @@ ur:
         top_yearly: سالانہ ٹاپ ٹاپک
         user_posts: '@%{username} کی طرف سے تازہ ترین پوسٹس'
         user_topics: '@%{username} کی طرف سے تازہ ترین ٹاپک'
+    sign_up: سائن اپ
     topic_flag_types:
         illegal:
             description: یہ موضوع عملے کی توجہ کا متقاضی ہے کیونکہ مجھے یقین ہے کہ اس میں ایسا مواد ہے جو غیر قانونی ہے۔
@@ -227,4 +238,6 @@ ur:
             short_description: یہ ایک اشتہار ہے
             title: سپَیم
     topics_in_category: '''%{category}'' زُمرہ میں ٹاپک'
+    tos_topic:
+        title: سروس کی شرائط
     uncategorized_category_name: بِلا زُمرہ والے

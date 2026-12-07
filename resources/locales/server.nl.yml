@@ -16,8 +16,16 @@ nl:
             title: discussie
         not_available: Categorietype '%{type_name}' is niet beschikbaar
     frequent_poster: Frequente schrijver
+    guidelines_topic:
+        guidelines_title: Richtlijnen
+    home_title: Start
     js:
+        about:
+            simple_title: Over
         browser_update: <a href="https://discourse.org/about#browser">Je browser wordt helaas niet ondersteund</a>. <a href="https://browsehappy.com">Schakel over naar een ondersteunde browser</a> om rijke inhoud te bekijken, je aan te melden en te antwoorden.
+        errors:
+            reasons:
+                forbidden: Toegang geweigerd
         filters:
             bookmarks:
                 help: topics waarvoor je een bladwijzer hebt
@@ -124,6 +132,8 @@ nl:
     not_found: De opgevraagde URL of bron kon niet worden gevonden.
     not_logged_in: Je moet aangemeld zijn om dat te doen.
     original_poster: Oorspronkelijk geplaatst door
+    page_forbidden:
+        title: Oeps! Die pagina is privé.
     page_not_found:
         home: Naar de startpagina
         page_title: Pagina niet gevonden
@@ -190,6 +200,8 @@ nl:
             title: Spam
     poster_description_joiner: ', '
     powered_by_html: Mogelijk gemaakt door <a href="https://www.discourse.org">Discourse</a>, best bekeken met JavaScript ingeschakeld
+    privacy_topic:
+        title: Privacybeleid
     rss_description:
         badge: '%{display_name}-badge op %{site_title}'
         group_mentions: Nieuwste vermeldingen van %{group_name}
@@ -208,6 +220,7 @@ nl:
         top_yearly: Jaarlijkse toptopics
         user_posts: Nieuwste berichten van @%{username}
         user_topics: Nieuwste topics van @%{username}
+    sign_up: Registreren
     topic_flag_types:
         illegal:
             description: Dit topic vereist de aandacht van het personeel omdat ik van mening ben dat het inhoud bevat die illegaal is.
@@ -239,4 +252,6 @@ nl:
             short_description: Dit is een advertentie
             title: Spam
     topics_in_category: Topics in de categorie '%{category}'
+    tos_topic:
+        title: Gebruiksvoorwaarden
     uncategorized_category_name: Ongecategoriseerd

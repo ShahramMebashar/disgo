@@ -10,8 +10,16 @@ cs:
     category:
         uncategorized_description: Témata bez kategorií, případně která nepasují do stávajících kategorií.
     frequent_poster: Častý přispěvatel
+    guidelines_topic:
+        guidelines_title: Pokyny
+    home_title: Domů
     js:
+        about:
+            simple_title: O tomto webu
         browser_update: Bohužel, <a href="https://discourse.org/about#browser">váš prohlížeč není podporován</a>. Pro zobrazení bohatého obsahu prosím <a href="https://browsehappy.com">přepněte na podporovaný prohlížeč</a>, přihlaste se a odpovězte.
+        errors:
+            reasons:
+                forbidden: Přístup zamítnut
         filters:
             bookmarks:
                 help: témata, do kterých jste si vložili záložku
@@ -130,6 +138,8 @@ cs:
     not_found: Požadovanou adresu URL nebo prostředek se nepodařilo najít.
     not_logged_in: Na tuto akci musíte být přihlášení.
     original_poster: Autor tématu
+    page_forbidden:
+        title: Jejda! Tato stránka je soukromá.
     page_not_found:
         home: Pojďme domů
         page_title: Stránka nenalezena
@@ -189,6 +199,8 @@ cs:
             short_description: Jedná se o reklamu nebo vandalismus
             title: Spam
     powered_by_html: Systém běží na <a href="https://www.discourse.org">Discourse</a>, nejlépe funguje se zapnutým JavaScriptem
+    privacy_topic:
+        title: Ochrana soukromí
     rss_description:
         badge: '%{display_name} odznak na %{site_title}'
         group_mentions: Nejnovější zmínky z %{group_name}
@@ -207,6 +219,7 @@ cs:
         top_yearly: Roční nejlepší témata
         user_posts: Nejnovější příspěvky od @%{username}
         user_topics: Nejnovější témata od @%{username}
+    sign_up: Zaregistrujte se
     topic_flag_types:
         illegal:
             description: Toto téma vyžaduje pozornost redakce, protože se domnívám, že obsahuje nezákonný obsah.
@@ -234,4 +247,6 @@ cs:
             short_description: Toto je reklama
             title: Spam
     topics_in_category: Témata v kategorii '%{category}'
+    tos_topic:
+        title: Podmínky služby
     uncategorized_category_name: Nezařazené

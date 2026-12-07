@@ -17,8 +17,16 @@ ar:
         not_available: نوع الفئة '%{type_name}' غير متاح
         requires_plugin: نوع الفئة "%{type_name}" يتطلَّب تفعيل المكوِّن الإضافي "%{plugin_name}". اطلب من مسؤول تفعيله أو إنشاء هذه الفئة.
     frequent_poster: ناشر متكرر
+    guidelines_topic:
+        guidelines_title: الإرشادات
+    home_title: الصفحة الرئيسية
     js:
+        about:
+            simple_title: نبذة
         browser_update: للأسف، <a href="https://discourse.org/about#browser">متصفحك غير مدعوم</a>. يُرجى <a href="https://browsehappy.com">التبديل إلى متصفح مدعوم</a> لعرض المحتوى الغني، وتسجيل الدخول والرد.
+        errors:
+            reasons:
+                forbidden: تم رفض الوصول
         filters:
             bookmarks:
                 help: الموضوعات التي وضعت عليها إشارة مرجعية
@@ -149,6 +157,8 @@ ar:
     not_found: تعذَّر العثور على عنوان URL أو المورد المطلوب.
     not_logged_in: عليك تسجيل الدخول لإجراء ذلك.
     original_poster: كاتب المنشور الأصلي
+    page_forbidden:
+        title: عذرًا! هذه الصفحة خاصة.
     page_not_found:
         home: الانتقال إلى الصفحة الرئيسية
         page_title: الصفحة غير موجودة
@@ -215,6 +225,8 @@ ar:
             title: غير مرغوب فيه
     poster_description_joiner: '، '
     powered_by_html: بدعم من <a href="http://www.discourse.org">Discourse</a>، يُفضَّل عرضه مع تفعيل JavaScript
+    privacy_topic:
+        title: سياسة الخصوصية
     recent_poster: ناشر حديث
     rss_description:
         badge: الشارة %{display_name} على %{site_title}
@@ -234,6 +246,7 @@ ar:
         top_yearly: الموضوعات الأكثر نشاطًا سنويًا
         user_posts: آخر المنشورات من @%{username}
         user_topics: أحدث الموضوعات من @%{username}
+    sign_up: الاشتراك
     topic_flag_types:
         illegal:
             description: يتطلَّب هذا الموضوع اهتمام الموظفين لأنني أعتقد أنه يتضمَّن محتوًى غير قانوني.
@@ -265,4 +278,6 @@ ar:
             short_description: هذا إعلان
             title: غير مرغوب فيه
     topics_in_category: الموضوعات في الفئة "%{category}"
+    tos_topic:
+        title: شروط الخدمة
     uncategorized_category_name: غير مصنَّف

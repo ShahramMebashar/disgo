@@ -16,8 +16,16 @@ es:
             title: discusión
         not_available: El tipo de categoría «%{type_name}» no está disponible
     frequent_poster: Autor frecuente
+    guidelines_topic:
+        guidelines_title: Directrices
+    home_title: Inicio
     js:
+        about:
+            simple_title: Acerca de
         browser_update: Por desgracia, <a href="https://discourse.org/about#browser">tu navegador no es compatible</a>. Por favor, <a href="https://browsehappy.com">usa otro navegador</a> para ver el contenido completo, iniciar sesión y responder.
+        errors:
+            reasons:
+                forbidden: Acceso denegado
         filters:
             bookmarks:
                 help: temas que has guardado en marcadores
@@ -124,6 +132,8 @@ es:
     not_found: No se pudo encontrar la URL o recurso solicitado.
     not_logged_in: Tienes que iniciar sesión para hacer eso.
     original_poster: Autor original
+    page_forbidden:
+        title: ¡Ups! Esa página es privada.
     page_not_found:
         home: Ir a Inicio
         page_title: Página no encontrada
@@ -190,6 +200,8 @@ es:
             title: Spam
     poster_description_joiner: ', '
     powered_by_html: Creado con <a href="https://www.discourse.org">Discourse</a>, se ve mejor con JavaScript activado
+    privacy_topic:
+        title: Política de privacidad
     rss_description:
         badge: '%{display_name} medalla en %{site_title}'
         group_mentions: Últimas menciones en %{group_name}
@@ -208,6 +220,7 @@ es:
         top_yearly: Temas destacados del año
         user_posts: Publicaciones recientes de @%{username}
         user_topics: Temas recientes de @%{username}
+    sign_up: Registrarse
     topic_flag_types:
         illegal:
             description: Este tema requiere la atención del personal porque creo que contiene contenido ilegal.
@@ -239,4 +252,6 @@ es:
             short_description: Esto es un anuncio
             title: Spam
     topics_in_category: Temas en la categoría «%{category}»
+    tos_topic:
+        title: Términos del servicio
     uncategorized_category_name: Sin categoría

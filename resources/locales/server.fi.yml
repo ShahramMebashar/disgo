@@ -10,8 +10,16 @@ fi:
     category:
         uncategorized_description: Ketjut, jotka eivät tarvitse aluetta tai eivät sovi muihin alueisiin.
     frequent_poster: Usein kirjoittava
+    guidelines_topic:
+        guidelines_title: Ohjeet
+    home_title: Aloitus
     js:
+        about:
+            simple_title: Tietoa
         browser_update: Valitettavasti <a href="https://discourse.org/about#browser">selaintasi ei tueta</a>. <a href="https://browsehappy.com">Vaihda tuettuun selaimeen</a>, niin voit katsella monipuolista sisältöä, kirjautua sisään ja vastata.
+        errors:
+            reasons:
+                forbidden: Pääsy estetty
         filters:
             bookmarks:
                 help: ketjut, jotka olet lisännyt kirjanmerkkeihin
@@ -118,6 +126,8 @@ fi:
     not_found: Pyydettyä URL-osoitetta tai resurssia ei löytynyt.
     not_logged_in: Sinun täytyy kirjautua sisään ensin.
     original_poster: Alkuperäinen kirjoittaja
+    page_forbidden:
+        title: Hups! Tämä sivu on yksityinen.
     page_not_found:
         page_title: Sivua ei löytynyt
         search_button: Haku
@@ -178,6 +188,8 @@ fi:
             title: Roskaposti
     poster_description_joiner: ', '
     powered_by_html: Palvelun tarjoaa <a href="https://www.discourse.org">Discourse</a>, toimii parhaiten, kun JavaScript on käytössä
+    privacy_topic:
+        title: Tietosuojaseloste
     rss_description:
         badge: Kunniamerkki %{display_name} sivustolla %{site_title}
         group_mentions: Uusimmat maininnat ryhmässä %{group_name}
@@ -196,6 +208,7 @@ fi:
         top_yearly: Vuoden parhaat ketjut
         user_posts: Viimeisimmät viestit käyttäjältä @%{username}
         user_topics: Viimeisimmät ketjut käyttäjältä @%{username}
+    sign_up: Rekisteröidy
     topic_flag_types:
         illegal:
             description: Tämä ketju vaatii henkilökunnan huomiota, koska uskon, että se sisältää laitonta sisältöä.
@@ -227,4 +240,6 @@ fi:
             short_description: Tämä on mainos
             title: Roskaposti
     topics_in_category: Ketjut alueella '%{category}'
+    tos_topic:
+        title: Käyttöehdot
     uncategorized_category_name: Luokittelematon

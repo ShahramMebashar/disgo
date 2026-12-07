@@ -10,7 +10,15 @@ gl:
     category:
         uncategorized_description: Temas que non teñen categoría ou non encaixan en ningunha das xa existentes.
     frequent_poster: Publicador frecuente
+    guidelines_topic:
+        guidelines_title: Directrices
+    home_title: Inicio
     js:
+        about:
+            simple_title: Verbo de
+        errors:
+            reasons:
+                forbidden: Acceso denegado
         filters:
             bookmarks:
                 help: temas que marcou
@@ -95,6 +103,8 @@ gl:
     not_found: Non foi posible atopar o recurso ou o URL solicitado.
     not_logged_in: Debe iniciar sesión para facer iso.
     original_poster: Publicador orixinal
+    page_forbidden:
+        title: Oopa! Esta páxina é privada.
     page_not_found:
         page_title: Páxina non atopada
         search_button: Buscar
@@ -151,6 +161,8 @@ gl:
             title: Correo lixo
     poster_description_joiner: ', '
     powered_by_html: Con tecnoloxía de <a href="https://www.discourse.org">Discourse</a>, vese mellor con Java activado
+    privacy_topic:
+        title: Política de privacidade
     rss_description:
         badge: '%{display_name} insignia en %{site_title}'
         group_mentions: Últimas mencións de %{group_name}
@@ -168,6 +180,7 @@ gl:
         top_yearly: Temas destacados do ano
         user_posts: Últimas publicacións de @%{username}
         user_topics: Últimos temas de @%{username}
+    sign_up: Crear conta
     topic_flag_types:
         illegal:
             email_body: |-
@@ -195,4 +208,6 @@ gl:
             short_description: Isto é publicidade
             title: Correo lixo
     topics_in_category: Temas na categoría '%{category}'
+    tos_topic:
+        title: Termos do servizo
     uncategorized_category_name: Sen categoría

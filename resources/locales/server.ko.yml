@@ -10,7 +10,15 @@ ko:
     category:
         uncategorized_description: 카테고리가 필요 없는 주제이거나, 주제에 부합하는 카테고리가 없습니다.
     frequent_poster: 자주 게시하는 사용자
+    guidelines_topic:
+        guidelines_title: 가이드라인
+    home_title: 홈
     js:
+        about:
+            simple_title: 정보
+        errors:
+            reasons:
+                forbidden: 액세스 거부됨
         filters:
             bookmarks:
                 help: 내가 북마크한 글
@@ -102,6 +110,8 @@ ko:
     not_found: 요청한 URL 또는 리소스를 찾을 수 없습니다.
     not_logged_in: 이 작업을 하려면 로그인이 필요합니다.
     original_poster: 원본 게시자
+    page_forbidden:
+        title: 비공개 페이지입니다.
     page_not_found:
         page_title: 페이지를 찾을 수 없음
         search_button: 검색
@@ -158,6 +168,8 @@ ko:
             title: 스팸
     poster_description_joiner: ', '
     powered_by_html: <a href="https://www.discourse.org">Discourse</a>를 사용합니다. JavaScript가 활성화된 상태에서 가장 잘 보입니다.
+    privacy_topic:
+        title: 개인정보 취급방침
     rss_description:
         badge: '%{site_title}의 %{display_name} 배지'
         group_mentions: '%{group_name}의 최신 멘션'
@@ -176,6 +188,7 @@ ko:
         top_yearly: 연간 주요 주제
         user_posts: '@%{username} 님의 최신 게시물'
         user_topics: '@%{username} 님의 최신 주제'
+    sign_up: 회원가입
     topic_flag_types:
         illegal:
             email_body: |-
@@ -203,4 +216,6 @@ ko:
             short_description: 광고입니다
             title: 스팸
     topics_in_category: '''%{category}'' 카테고리의 주제'
+    tos_topic:
+        title: 이용약관
     uncategorized_category_name: 미분류

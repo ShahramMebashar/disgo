@@ -17,8 +17,16 @@ zh_CN:
         not_available: 类别类型 '%{type_name}' 不可用
         requires_plugin: 要使用类别类型 '%{type_name}'，需要启用 '%{plugin_name}' 插件。请联系管理员启用该插件或创建此类别。
     frequent_poster: 频繁发帖人
+    guidelines_topic:
+        guidelines_title: 准则
+    home_title: 首页
     js:
+        about:
+            simple_title: 关于
         browser_update: 很抱歉，<a href="https://discourse.org/about#browser">您的浏览器不受支持</a>。请<a href="https://browsehappy.com">切换到支持的浏览器</a>以查看富内容、登录并回复。
+        errors:
+            reasons:
+                forbidden: 访问被拒绝
         filters:
             bookmarks:
                 help: 您已添加书签的话题
@@ -120,6 +128,8 @@ zh_CN:
     not_found: 找不到请求的 URL 或资源。
     not_logged_in: 您需要登录才能执行此操作。
     original_poster: 原始发帖人
+    page_forbidden:
+        title: 糟糕！该页面是一个不公开页面。
     page_not_found:
         home: 返回首页
         page_title: 找不到页面
@@ -186,6 +196,8 @@ zh_CN:
             title: 垃圾信息
     poster_description_joiner: 、
     powered_by_html: 由 <a href="https://www.discourse.org">Discourse</a> 提供技术支持，启用 JavaScript 以获得最佳体验
+    privacy_topic:
+        title: 隐私政策
     recent_poster: 最近的发帖人
     rss_description:
         badge: '%{site_title}上的%{display_name}徽章'
@@ -205,6 +217,7 @@ zh_CN:
         top_yearly: 年度热门话题
         user_posts: '%{username} 的最新帖子'
         user_topics: '%{username} 的最新话题'
+    sign_up: 注册
     topic_flag_types:
         illegal:
             description: 此话题需要管理人员关注，因为我认为其中包含非法内容。
@@ -236,4 +249,6 @@ zh_CN:
             short_description: 这是广告
             title: 垃圾信息
     topics_in_category: '''%{category}'' 类别中的话题'
+    tos_topic:
+        title: 服务条款
     uncategorized_category_name: 未分类

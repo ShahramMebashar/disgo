@@ -10,8 +10,16 @@ hr:
     category:
         uncategorized_description: Teme za koje nije potrebna kategorija ili koje se ne uklapaju ni u jednu postojeću kategoriju.
     frequent_poster: Česti poster
+    guidelines_topic:
+        guidelines_title: Vodić za uporabu
+    home_title: Naslovnica
     js:
+        about:
+            simple_title: O nama
         browser_update: Nažalost, <a href="https://discourse.org/about#browser">vaš preglednik nije podržan</a>. Molimo <a href="https://browsehappy.com">prebacite se na podržani preglednik</a> kako biste pregledali bogati sadržaj, prijavili se i odgovorili.
+        errors:
+            reasons:
+                forbidden: Pristup odbijen
         filters:
             bookmarks:
                 help: teme koje ste zabilježili
@@ -182,6 +190,8 @@ hr:
             title: Nepoželjno
     poster_description_joiner: ', '
     powered_by_html: Pogonjeno <a href="https://www.discourse.org">Discourse</a> platformom, preporučen pregled uz omogućen JavaScript
+    privacy_topic:
+        title: Izjava o privatnosti
     rss_description:
         badge: '%{display_name} značka na %{site_title}'
         group_mentions: Najnovije spominjanje od grupe %{group_name}
@@ -199,6 +209,7 @@ hr:
         top_yearly: Top teme godine
         user_posts: Najnovije objave @%{username}
         user_topics: Najnovije teme @%{username}
+    sign_up: Registriraj se
     topic_flag_types:
         illegal:
             description: Ova tema zahtijeva pažnju osoblja jer vjerujem da sadrži sadržaj koji je nezakonit.
@@ -230,4 +241,6 @@ hr:
             short_description: Ovo je oglas
             title: Nepoželjno
     topics_in_category: Teme u '%{category}' kategoriji.
+    tos_topic:
+        title: Uvjeti korištenja
     uncategorized_category_name: Nekategorizirano

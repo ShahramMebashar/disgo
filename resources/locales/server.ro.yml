@@ -13,8 +13,16 @@ ro:
         discussion:
             title: discuție
     frequent_poster: Autor prodigios
+    guidelines_topic:
+        guidelines_title: Reguli generale
+    home_title: Acasă
     js:
+        about:
+            simple_title: Despre
         browser_update: Din păcate, <a href="https://discourse.org/about#browser">navigatorul tău nu este acceptat</a>. Te rugăm să <a href="https://browsehappy.com">treci la un navigator compatibil</a> pentru a vizualiza conținutul bogat, a te conecta și a răspunde.
+        errors:
+            reasons:
+                forbidden: Acces refuzat
         filters:
             bookmarks:
                 help: subiecte cu semne de carte
@@ -166,6 +174,8 @@ ro:
                 %{message}
             email_title: '"%{title}" a fost marcat cu marcaj de avertizare spam'
             title: Spam
+    privacy_topic:
+        title: Politica de confidențialitate
     rss_description:
         group_mentions: Ultimele menționări de la %{group_name}
         group_posts: Ultimele postări de la %{group_name}
@@ -175,6 +185,7 @@ ro:
         top: Subiecte fierbinți
         user_posts: Ultimele postări ale lui @%{username}
         user_topics: Ultimele subiecte ale lui @%{username}
+    sign_up: Înregistrare
     topic_flag_types:
         illegal:
             description: Acest subiect necesită atenția echipei, deoarece cred că are conținut care este ilegal.
@@ -202,4 +213,6 @@ ro:
             long_form: Marchează ca spam
             title: Spam
     topics_in_category: Subiecte în categoria '%{category}'
+    tos_topic:
+        title: Condiții generale de utilizare
     uncategorized_category_name: Necategorisite

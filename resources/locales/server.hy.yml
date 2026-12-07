@@ -10,7 +10,15 @@ hy:
     category:
         uncategorized_description: 'Թեմաներ, որոնք կատեգորիայի կարիք չունեն կամ չեն համապատասխանում ցանկացած այլ գոյություն ունեցող կատեգորիայի:'
     frequent_poster: Հաճախ Հրապարակող
+    guidelines_topic:
+        guidelines_title: Ուղեցույց
+    home_title: Գլխավոր էջ
     js:
+        about:
+            simple_title: Մեր Մասին
+        errors:
+            reasons:
+                forbidden: Մուտքը մերժված է
         filters:
             bookmarks:
                 help: թեմաները, որոնք Դուք էջանշել եք
@@ -161,6 +169,8 @@ hy:
             short_description: 'Սա գովազդ է կամ վայրագություն:'
             title: Սպամ
     powered_by_html: Գործարկված է <a href="https://www.discourse.org">Discourse</a>-ի կողմից, լավագույնս աշխատում է, երբ JavaScript-ը միացված է
+    privacy_topic:
+        title: Գաղտնիության Քաղաքականություն
     rss_description:
         badge: '%{display_name} կրծքանշան %{site_title} -ում'
         group_mentions: ' %{group_name} -ի վերջին թեմաները'
@@ -178,6 +188,7 @@ hy:
         top_yearly: Տարեկան թոփ թեմաներ
         user_posts: '@%{username}-ի վերջին գրառումները '
         user_topics: '@%{username}-ի վերջին թեմաները '
+    sign_up: Գրանցվել
     topic_flag_types:
         illegal:
             description: 'Այս թեման պահանջում է անձնակազմի ուշադրությունը, քանի որ կարծում եմ, որ այն պարունակում է նյութ, որն անօրինական է:'
@@ -207,4 +218,6 @@ hy:
             short_description: 'Սա գովազդ է:'
             title: Սպամ
     topics_in_category: '''%{category}'' կատեգորիայի թեմաները'
+    tos_topic:
+        title: Օգտագործման Պայմաններ
     uncategorized_category_name: Չդասակարգված

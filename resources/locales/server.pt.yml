@@ -10,7 +10,15 @@ pt:
     category:
         uncategorized_description: Tópicos que não precisam de uma categoria ou que não se encaixam em nenhuma outra categoria existente.
     frequent_poster: Participante Frequente
+    guidelines_topic:
+        guidelines_title: Orientações
+    home_title: Início
     js:
+        about:
+            simple_title: Acerca
+        errors:
+            reasons:
+                forbidden: Acesso Negado
         filters:
             bookmarks:
                 help: tópicos que marcou
@@ -154,6 +162,8 @@ pt:
             short_description: É um anúncio ou vandalismo
             title: Spam
     powered_by_html: Desenvolvido por <a href="https://www.discourse.org">Discourse</a>, e melhor visualização com o JavaScript ativado
+    privacy_topic:
+        title: Política de Privacidade
     rss_description:
         badge: Emblema %{display_name} em %{site_title}
         group_mentions: Menções recentes em %{group_name}
@@ -171,6 +181,7 @@ pt:
         top_yearly: Melhores tópicos do ano
         user_posts: Mensagens recentes criadas por @%{username}
         user_topics: Tópicos recentes criados por @%{username}
+    sign_up: Inscrever-se
     topic_flag_types:
         illegal:
             email_body: |-
@@ -196,4 +207,6 @@ pt:
             long_form: sinalizou isto como spam
             title: Spam
     topics_in_category: Tópicos na categoria '%{category}'
+    tos_topic:
+        title: Termos de Serviço
     uncategorized_category_name: Sem categoria

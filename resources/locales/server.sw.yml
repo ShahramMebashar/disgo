@@ -10,7 +10,15 @@ sw:
     category:
         uncategorized_description: Mada ambazo hazina kategoria, au haziwezi kuwekwa kwenye kategoria zingine.
     frequent_poster: Mwandishi wa mara kwa mara
+    guidelines_topic:
+        guidelines_title: Miongozo
+    home_title: Nyumbani
     js:
+        about:
+            simple_title: 'Kuhusu '
+        errors:
+            reasons:
+                forbidden: Ufikivu Umekataliwa
         filters:
             bookmarks:
                 help: mada zenye alamisho
@@ -142,6 +150,8 @@ sw:
             short_description: Hili ni tangazo au uharibifu
             title: Barua Taka
     powered_by_html: Imetengenezwa na <a href="https://www.discourse.org">Discourse</a>, inaonekana vizuri ukiruhusu JavaScript
+    privacy_topic:
+        title: Sera ya Faragha
     rss_description:
         badge: '%{display_name} beji kwenye %{site_title}'
         group_mentions: '%{group_name}imetaja hivi karibuni'
@@ -159,6 +169,7 @@ sw:
         top_yearly: Mada za Juu za Kila Mwaka
         user_posts: Machapisho mapya kutoka kwa @%{username}
         user_topics: Mada za hivi karibuni za @%{username}
+    sign_up: Jiunge
     topic_flag_types:
         illegal:
             email_body: |-
@@ -183,3 +194,5 @@ sw:
             long_form: imeripotiwa kama barua taka
             title: Barua Taka
     topics_in_category: Mada ndani ya kategoria '%{category}'
+    tos_topic:
+        title: Masharti ya Huduma

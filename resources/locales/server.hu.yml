@@ -14,8 +14,16 @@ hu:
             name: Beszélgetés
             title: beszélgetés
     frequent_poster: Gyakori szerzők
+    guidelines_topic:
+        guidelines_title: Irányelvek
+    home_title: Kezdőlap
     js:
+        about:
+            simple_title: Névjegy
         browser_update: Sajnos <a href="https://discourse.org/about#browser">a böngésződ nem támogatott</a>. Kérlek, <a href="https://browsehappy.com">válts támogatott böngészőre</a> a tartalmak megtekintéséhez, a bejelentkezéshez és a válaszadáshoz.
+        errors:
+            reasons:
+                forbidden: Hozzáférés megtagadva
         filters:
             bookmarks:
                 help: Témakörök, amiket könyvjelzővel láttál el
@@ -122,6 +130,8 @@ hu:
     not_found: A kért URL vagy erőforrás nem található.
     not_logged_in: Ehhez be kell jelentkeznie.
     original_poster: Eredeti szerző
+    page_forbidden:
+        title: Hoppá! Az az oldal magánjellegű.
     page_not_found:
         home: Vigyél haza
         page_title: Az oldal nem található
@@ -188,6 +198,8 @@ hu:
             title: Szemét
     poster_description_joiner: ', '
     powered_by_html: 'A motorháztető alatt: <a href="https://www.discourse.org">Discourse</a>, a megtekintése JavaScript engedélyezésével ajánlott'
+    privacy_topic:
+        title: Adatvédelmi szabályzat
     rss_description:
         badge: '%{display_name} jelvény itt: %{site_title}'
         group_mentions: Legújabb megemlítések a(z) %{group_name} csoportból
@@ -206,6 +218,7 @@ hu:
         top_yearly: Éves top témák
         user_posts: Legújabb bejegyzések @%{username} felhasználótól
         user_topics: Legújabb témák @%{username} felhasználótól
+    sign_up: Regisztráció
     topic_flag_types:
         illegal:
             description: Ez a téma egy stábtag figyelmét igényli, mert úgy gondolom, hogy a tartalma illegális.
@@ -237,4 +250,6 @@ hu:
             short_description: Ez egy hirdetés
             title: Szemét
     topics_in_category: Témák a(z) „%{category}” kategóriában
+    tos_topic:
+        title: Szolgáltatási feltételek
     uncategorized_category_name: Nincs kategorizálva

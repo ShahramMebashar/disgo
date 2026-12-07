@@ -17,8 +17,16 @@ sv:
         not_available: Kategoritypen %{type_name} är inte tillgänglig
         requires_plugin: Kategoritypen '%{type_name}' kräver att insticksmodulen '%{plugin_name}' är aktiverad. Be en administratör att aktivera den eller skapa kategorin.
     frequent_poster: Flitig skribent
+    guidelines_topic:
+        guidelines_title: Riktlinjer
+    home_title: Hem
     js:
+        about:
+            simple_title: Om
         browser_update: Tyvärr stöds inte <a href="https://discourse.org/about#browser">din webbläsare</a>. Byt till en <a href="https://browsehappy.com">webbläsare som stöds</a> om du vill visa rikt innehåll, logga in och svara.
+        errors:
+            reasons:
+                forbidden: Åtkomst nekad
         filters:
             bookmarks:
                 help: Ämnen du har bokmärkt
@@ -126,6 +134,8 @@ sv:
     not_found: Den efterfrågade URL:en eller resursen kan inte hittas.
     not_logged_in: Du måste vara inloggad för att göra detta.
     original_poster: Ursprunglig skribent
+    page_forbidden:
+        title: Hoppsan! Den sidan är privat.
     page_not_found:
         home: Gå till startsidan
         page_title: Sidan hittades inte
@@ -192,6 +202,8 @@ sv:
             title: Skräppost
     poster_description_joiner: ', '
     powered_by_html: Drivs av <a href="https://www.discourse.org">Discourse</a>, visas bäst med JavaScript aktiverat
+    privacy_topic:
+        title: Integritetspolicy
     recent_poster: En av de senaste deltagarna
     rss_description:
         badge: '%{display_name}-utmärkelse på %{site_title}'
@@ -211,6 +223,7 @@ sv:
         top_yearly: Toppämnen per år
         user_posts: Senaste inläggen av @%{username}
         user_topics: Senaste ämnena av @%{username}
+    sign_up: Registrera dig
     topic_flag_types:
         illegal:
             description: Det här ämnet kräver personalens uppmärksamhet eftersom jag tror att det innehåller innehåll som är olagligt.
@@ -242,4 +255,6 @@ sv:
             short_description: Detta är en annons
             title: Skräppost
     topics_in_category: Ämnen i kategorin '%{category}'
+    tos_topic:
+        title: Villkor
     uncategorized_category_name: Ej kategoriserad
