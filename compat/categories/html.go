@@ -17,42 +17,53 @@ import (
 	"app/domain/rbjson"
 )
 
-// respondHTML is index's HTML branch: the application layout with the
-// categories_list preload (and the page style's topic_list), and
-// categories/index.html.erb in the noscript.
+// respondHTML is index's HTML branch: categories/index.html.erb in the
+// crawler layout, else in the application layout's noscript with the
+// categories_list preload (and the page style's topic_list).
 func (h *handler) respondHTML(l *categorylist.List) *web.Response {
-	z, err := h.serializer(l)
-	if err != nil {
-		return web.Fail(err)
-	}
-	body, err := rbjson.Encode(rbjson.Object{{Key: "category_list", Val: z.categoryList(l)}}, false)
-	if err != nil {
-		return web.Fail(err)
-	}
-	preload := []layout.PreloadEntry{{Key: "categories_list", JSON: string(body)}}
-	// preload_topic_list; the crawler layout (Task 13) would skip it.
-	t, res := h.topicList(h.s.String("desktop_category_page_style"))
-	if res != nil {
-		return res
-	}
-	if t != nil && !t.Empty() {
-		js, err := t.JSON()
-		if err != nil {
-			return web.Fail(err)
-		}
-		preload = append(preload, layout.PreloadEntry{Key: "topic_list", JSON: string(js)})
-	}
 	sh, err := layout.Load(h.r)
 	if err != nil {
 		return web.Fail(err)
 	}
 	page := layout.Page{
-		Route: h.route, Title: h.title(sh), Content: h.content(sh, l), Preload: preload,
+		Route: h.route, Title: h.title(sh), Content: h.content(sh, l),
 		Head: sh.CrawlableMeta(layout.CrawlableMeta{Title: sh.Settings.String("title"),
 			Description: sh.Settings.String("site_description")}) + "\n",
 		MarkdownAlternate: h.markdownAlternate(sh.BaseURL),
 	}
+	if !sh.CrawlerLayout() {
+		var res *web.Response
+		if page.Preload, res = h.preload(l, sh.Crawler); res != nil {
+			return res
+		}
+	}
 	return sh.Respond(page)
+}
+
+// preload is the categories_list preload and preload_topic_list's
+// topic_list, which a crawler (use_crawler_layout?) skips.
+func (h *handler) preload(l *categorylist.List, crawler bool) ([]layout.PreloadEntry, *web.Response) {
+	z, err := h.serializer(l)
+	if err != nil {
+		return nil, web.Fail(err)
+	}
+	body, err := rbjson.Encode(rbjson.Object{{Key: "category_list", Val: z.categoryList(l)}}, false)
+	if err != nil {
+		return nil, web.Fail(err)
+	}
+	preload := []layout.PreloadEntry{{Key: "categories_list", JSON: string(body)}}
+	if crawler {
+		return preload, nil
+	}
+	t, res := h.topicList(h.s.String("desktop_category_page_style"))
+	if res != nil || t == nil || t.Empty() {
+		return preload, res
+	}
+	js, err := t.JSON()
+	if err != nil {
+		return nil, web.Fail(err)
+	}
+	return append(preload, layout.PreloadEntry{Key: "topic_list", JSON: string(js)}), nil
 }
 
 // title is index's @title.

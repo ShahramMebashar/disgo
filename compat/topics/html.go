@@ -5,6 +5,7 @@ package topics
 import (
 	"log/slog"
 	"math"
+	"net/http"
 	"regexp"
 	"strconv"
 	"strings"
@@ -27,20 +28,16 @@ import (
 // minPostReadTime is TopicView::MIN_POST_READ_TIME.
 const minPostReadTime = 4.0
 
-// respondHTML is show's HTML branch: the application layout with the
-// topic_<id> preload and topics/show.html.erb in the noscript.
+// respondHTML is show's HTML branch: topics/show.html.erb in the crawler
+// layout, else in the application layout's noscript with the topic_<id>
+// preload.
 func (h *handler) respondHTML(v *topicView) *web.Response {
-	o, err := v.json()
-	if err != nil {
-		return web.Fail(err)
-	}
-	body, err := rbjson.Encode(o, false) // MultiJson.dump
-	if err != nil {
-		return web.Fail(err)
-	}
 	sh, err := layout.Load(h.r)
 	if err != nil {
 		return web.Fail(err)
+	}
+	if h.p.print {
+		sh.WithRouteParam("print") // the print route's defaults
 	}
 	title, err := v.pageTitle(sh)
 	if err != nil {
@@ -51,10 +48,41 @@ func (h *handler) respondHTML(v *topicView) *web.Response {
 			" - " + sh.Settings.String("title")),
 		Description: v.descriptionMeta(), Canonical: sh.BaseURL + v.currentPagePath(),
 		Head: v.head(sh), Content: v.content(sh), MarkdownAlternate: h.markdownAlternate(),
-		Preload: []layout.PreloadEntry{{Key: "topic_" + itoa(v.topic.ID), JSON: string(body)}},
 		Headers: v.noindexHeader(),
 	}
+	if sh.Crawler {
+		page.Headers = append(page.Headers, v.lastModified()...)
+	}
+	if v.opts.print {
+		page.AfterBody = layout.HTML("\n        " + sh.PreloadScript("js/print-page", false) + "    ")
+	}
+	if !sh.CrawlerLayout() {
+		o, err := v.json()
+		if err != nil {
+			return web.Fail(err)
+		}
+		body, err := rbjson.Encode(o, false) // MultiJson.dump
+		if err != nil {
+			return web.Fail(err)
+		}
+		page.Preload = []layout.PreloadEntry{{Key: "topic_" + itoa(v.topic.ID), JSON: string(body)}}
+	}
 	return sh.Respond(page)
+}
+
+// lastModified is the Last-Modified hint show gives crawlers: the newest
+// updated_at of the page's posts.
+func (v *topicView) lastModified() [][2]string {
+	var last time.Time
+	for i := range v.posts {
+		if p := v.posts[i].UpdatedAt; p.After(last) {
+			last = p
+		}
+	}
+	if last.IsZero() {
+		return nil
+	}
+	return [][2]string{{"Last-Modified", last.UTC().Format(http.TimeFormat)}}
 }
 
 var topicMarkdownRe = regexp.MustCompile(`\A/t/(?:[^/]+/)?\d+(?:/\d+)?(?:\.rss)?\z`)
@@ -225,10 +253,14 @@ func mimeType(ext string) string {
 }
 
 // includeCrawlerContent is include_crawler_content? for an anonymous
-// browser: not when login is required, nor on a modern mobile device.
+// visitor: not when login is required; always for a crawler, else not on a
+// modern mobile device.
 func (v *topicView) includeCrawlerContent(sh *layout.Shell) bool {
 	if sh.Settings.Bool("login_required") {
 		return false
+	}
+	if sh.Crawler {
+		return true
 	}
 	ua := v.h.r.Header.Get("User-Agent")
 	return !crawler.MobileDevice(ua) || !crawler.ModernMobileDevice(ua)

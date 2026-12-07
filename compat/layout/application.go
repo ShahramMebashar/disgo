@@ -52,6 +52,12 @@ type Page struct {
 	// MarkdownAlternate is markdown_alternate_url: the page's Markdown
 	// version, linked from the head and the Link header; "" for none.
 	MarkdownAlternate string
+	// AfterBody is content_for(:after_body), which only the crawler layout
+	// yields.
+	AfterBody HTML
+	// RenderEmpty marks check_xhr's RenderEmpty page: raised before
+	// set_crawler_header, so it never says X-Discourse-Crawler-View.
+	RenderEmpty bool
 }
 
 // Respond renders page in the application layout as an HTML response.
@@ -71,7 +77,11 @@ func RespondWith(r *web.Request, build func(sh *Shell) Page) *web.Response {
 // Respond renders page in the application layout as an HTML response.
 func (sh *Shell) Respond(page Page) *web.Response {
 	var b strings.Builder
-	if err := sh.Render(&b, page); err != nil {
+	render := sh.Render
+	if sh.crawlerLayout {
+		render = sh.RenderCrawler
+	}
+	if err := render(&b, page); err != nil {
 		return web.Fail(err)
 	}
 	status := page.Status
@@ -79,7 +89,7 @@ func (sh *Shell) Respond(page Page) *web.Response {
 		status = http.StatusOK
 	}
 	res := web.HTML(b.String()).WithStatus(status)
-	for _, h := range sh.ControllerHeaders(page.Route) {
+	for _, h := range sh.controllerHeaders(page.Route, !page.RenderEmpty) {
 		res = res.WithHeader(h[0], h[1])
 	}
 	for _, h := range page.Headers {
@@ -132,14 +142,25 @@ func (sh *Shell) NonceHeaders() [][2]string {
 }
 
 // ControllerHeaders are the headers an action sends with an HTML page
-// (research §3): the default headers, the content negotiation Vary, no
-// caching and the CSP with this request's nonce.
+// (research §3): the default headers, X-Discourse-Crawler-View, the content
+// negotiation Vary, no caching and the CSP with this request's nonce.
 func (sh *Shell) ControllerHeaders(route string) [][2]string {
+	return sh.controllerHeaders(route, true)
+}
+
+// controllerHeaders is ControllerHeaders; crawlerView false is a page
+// raised before set_crawler_header ran. A routing error (route "") never
+// reaches the controller's filters.
+func (sh *Shell) controllerHeaders(route string, crawlerView bool) [][2]string {
 	h := []([2]string){{anoncache.TrackViewPlaceholderHeader, sh.trackView}}
 	if sh.noncePlaceholder {
 		h = append(h, [2]string{anoncache.NoncePlaceholderHeader, sh.Nonce})
 	}
-	return append(append(h, DefaultHeaders(route)...),
+	h = append(h, DefaultHeaders(route)...)
+	if crawlerView && route != "" && sh.Crawler {
+		h = append(h, [2]string{"X-Discourse-Crawler-View", "true"})
+	}
+	return append(h,
 		[2]string{"Content-Type", "text/html; charset=utf-8"},
 		[2]string{"Vary", request.Vary},
 		[2]string{"Cross-Origin-Opener-Policy", "same-origin-allow-popups"},

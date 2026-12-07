@@ -1,0 +1,31 @@
+{{/* Derived from Discourse app/views/layouts/crawler.html.erb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07. Anonymous visitors only: no hreflang tags (content localization), theme head/header/footer/body tags, analytics code or plugin outlets. */ -}}
+<!DOCTYPE html>
+<html lang="{{.Lang}}">
+  <head>
+    <meta charset="utf-8">
+    <title>{{.Title}}</title>
+    <meta name="description" content="{{.Description}}">
+    {{.HeadPartial}}
+    
+    {{.Stylesheets}}
+    
+    
+    {{.Head}}
+    {{.MarkdownAlternate}}
+    
+  </head>
+  <body class="crawler {{if .BrowserUpdate}}browser-update{{end}}">
+    
+    {{.NoscriptHeader}}
+    <div id="main-outlet" class="wrap" role="main">
+      {{.Content}}
+    </div>
+    {{.NoscriptFooter}}
+    
+    
+{{- if .BrowserUpdate}}
+      <div class="buorg"><div>{{.BrowserUpdate}}</div></div>
+{{- end}}
+  </body>
+  {{.AfterBody}}
+</html>

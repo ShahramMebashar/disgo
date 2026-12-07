@@ -29,6 +29,11 @@ type Shell struct {
 	Settings *settings.Settings
 	snap     *storesettings.Snapshot
 	Guardian *guardian.Guardian
+	// Crawler is use_crawler_layout?: actions render their crawler
+	// branches and the response says X-Discourse-Crawler-View.
+	Crawler bool
+	// crawlerLayout is set_layout == "crawler".
+	crawlerLayout bool
 	// BaseURL is Discourse.base_url (no subfolder support).
 	BaseURL string
 	// Hostname is Discourse.current_hostname.
@@ -76,6 +81,8 @@ func Load(r *web.Request) (*Shell, error) {
 		BaseURL: base, Hostname: hostname(s, base), Locale: s.String("default_locale"), Nonce: nonce,
 		noncePlaceholder: placeholder, trackView: trackView,
 		lightID: -1, darkID: -1, Assets: a}
+	sh.Crawler = request.Crawler(r, s)
+	sh.crawlerLayout = request.CrawlerLayout(r, sh.Crawler)
 	return sh, sh.loadTheme()
 }
 

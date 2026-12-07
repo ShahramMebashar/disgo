@@ -57,6 +57,9 @@ type Options struct {
 	// MarkdownAlternate is the raising action's markdown_alternate_url,
 	// linked from the error page's head.
 	MarkdownAlternate string
+	// Canonical is the page's canonical URL when the raising action
+	// changed params[:page] first; "" is default_canonical.
+	Canonical string
 }
 
 // NotFound answers a request no route matches (ExceptionsController#not_found).
@@ -116,7 +119,7 @@ func html(sh *layout.Shell, o Options) *web.Response {
 		Title:   layout.Escape(pageTitle(sh, o.Status)) + " - " + layout.Escape(sh.Settings.String("title")),
 		Content: body, ContainerClass: "wrap not-found-container",
 		Head:              "  <meta id=\"discourse-error\" data-discourse-error=\"true\">\n",
-		MarkdownAlternate: o.MarkdownAlternate,
+		MarkdownAlternate: o.MarkdownAlternate, Canonical: o.Canonical,
 	}
 	if o.Route == "" { // the exceptions app renders a routing error at /404
 		page.Canonical, page.Path = sh.BaseURL+"/404", "/404"

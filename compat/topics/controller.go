@@ -163,6 +163,9 @@ func (h *handler) fail(f failure) *web.Response {
 	}
 	if h.p.action == "show" {
 		o.MarkdownAlternate = h.markdownAlternate()
+		// show sets params[:page] to an integer before it can raise, so
+		// default_canonical keeps it.
+		o.Canonical = h.base + h.r.URL.Path + "?page=" + strconv.FormatInt(toI(h.r.URL.Query().Get("page")), 10)
 		if h.p.slug != "" {
 			o.Slug = strings.ReplaceAll(h.p.slug, "-", " ")
 		} else if h.p.id != "" {

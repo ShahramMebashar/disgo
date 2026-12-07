@@ -43,8 +43,9 @@ func (h *handler) respondJSON(l *topicList) (*web.Response, error) {
 	return request.Finish(res, h.s), nil
 }
 
-// respondHTML is the HTML branch of respond_with_list: the application
-// layout with the topic_list preload and list/list.erb in the noscript.
+// respondHTML is the HTML branch of respond_with_list: list/list.erb in the
+// crawler layout, else in the application layout's noscript with the
+// topic_list preload.
 func (h *handler) respondHTML(l *topicList) (*web.Response, error) {
 	sh, err := layout.Load(h.r)
 	if err != nil {
@@ -52,14 +53,16 @@ func (h *handler) respondHTML(l *topicList) (*web.Response, error) {
 	}
 	x := &listContext{s: sh.Settings, avatar: user.Context{Settings: sh.Settings, Hostname: sh.Hostname},
 		baseURL: sh.BaseURL, locale: sh.Locale}
-	body, err := l.JSON(x)
-	if err != nil {
-		return nil, err
-	}
 	page := layout.Page{
 		Route: h.a.route(), Title: h.title(sh), Description: h.description(sh), Canonical: h.canonical(sh),
 		Head: h.head(sh, l), Content: h.content(sh, x, l), MarkdownAlternate: h.markdownAlternate(sh.BaseURL),
-		Preload: []layout.PreloadEntry{{Key: "topic_list", JSON: string(body)}},
+	}
+	if !sh.CrawlerLayout() {
+		body, err := l.JSON(x)
+		if err != nil {
+			return nil, err
+		}
+		page.Preload = []layout.PreloadEntry{{Key: "topic_list", JSON: string(body)}}
 	}
 	return sh.Respond(page), nil
 }
@@ -69,8 +72,15 @@ func (h *handler) respondHTML(l *topicList) (*web.Response, error) {
 func (h *handler) title(sh *layout.Shell) layout.HTML {
 	site := sh.Settings.String("title")
 	short := sh.Settings.String("short_site_description")
+	homepage := compatsite.AnonymousHomepage(sh.Settings)
 	switch {
-	case h.a.filter == "latest" && h.category == nil && compatsite.AnonymousHomepage(sh.Settings) == "latest" && strings.TrimSpace(short) != "":
+	case sh.Crawler && h.a.filter == "latest" && homepage != "latest":
+		f := i18n.T(sh.Locale, "js.filters.latest.title", map[string]any{"count": 0})
+		if h.category != nil {
+			return layout.Escape(i18n.T(sh.Locale, "js.filters.with_category", map[string]any{"filter": f, "category": h.category.Name}) + " - " + site)
+		}
+		return layout.Escape(i18n.T(sh.Locale, "js.filters.with_topics", map[string]any{"filter": f}) + " - " + site)
+	case h.a.filter == "latest" && h.category == nil && homepage == "latest" && strings.TrimSpace(short) != "":
 		return layout.Escape(site + " - " + short)
 	case h.category != nil:
 		return layout.Escape(h.category.Name) + " - " + layout.Escape(site)

@@ -3,6 +3,8 @@
 package list
 
 import (
+	"cmp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -10,6 +12,7 @@ import (
 	"app/compat/layout"
 	"app/domain/i18n"
 	"app/domain/user"
+	"app/store/categories"
 )
 
 // content is list/list.erb for a browser (include_crawler_content?). Line
@@ -26,6 +29,7 @@ func (h *handler) content(sh *layout.Shell, x *listContext, l *topicList) layout
 			w(`<a itemprop="item" href="`+e(h.categoryURL(p))+`">`, "<span itemprop='name'>"+e(p.Name)+"</span>", "</a>", "&nbsp;")
 		}
 		w(`<a itemprop="item" href="`+e(h.categoryURL(c))+`">`, "<span itemprop='name'>"+e(c.Name)+"</span>", "</a>", "</h1>", "<br/>")
+		h.subcategories(w, sh)
 	}
 	w(`<div class="topic-list-container" itemscope itemtype='http://schema.org/ItemList'>`,
 		`<meta itemprop='itemListOrder' content='http://schema.org/ItemListOrderDescending'>`,
@@ -48,6 +52,33 @@ func (h *handler) content(sh *layout.Shell, x *listContext, l *topicList) layout
 	}
 	w(" <!-- include_crawler_content? -->")
 	return layout.HTML(b.String())
+}
+
+// subcategories is list.erb's @subcategories on a category's first page:
+// set_category loads the ones the visitor can see for the crawler layout.
+func (h *handler) subcategories(w func(...string), sh *layout.Shell) {
+	if !sh.Crawler || h.opts.Page != 0 {
+		return
+	}
+	var subs []*categories.ListCategory
+	for i := range h.cats.All {
+		if c := &h.cats.All[i]; c.ParentCategoryID == h.category.ID && h.g.CanSeeCategory(c.Category) {
+			subs = append(subs, c)
+		}
+	}
+	if len(subs) == 0 {
+		return
+	}
+	// has_many :subcategories has no order: the table's, by id here.
+	slices.SortFunc(subs, func(a, b *categories.ListCategory) int { return cmp.Compare(a.ID, b.ID) })
+	e := func(s string) string { return string(layout.Escape(s)) }
+	for _, c := range subs {
+		w("<a href='"+e(h.categoryURL(c))+"'>", "<span itemprop='name'>"+e(c.Name)+"</span>", "</a>")
+		if c.Description != nil && strings.TrimSpace(*c.Description) != "" {
+			w("<span itemprop='description'>" + *c.DescriptionText() + "</span>") // description_text is escaped
+		}
+	}
+	w("<br/>")
 }
 
 // row is one topic-list-item of list.erb.

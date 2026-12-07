@@ -102,7 +102,7 @@ func (h *handler) loginRequired() *web.Response {
 // renderEmpty is check_xhr's RenderEmpty: a browser asking an XHR-only
 // action for HTML gets the application shell.
 func (h *handler) renderEmpty() *web.Response {
-	return layout.Respond(h.r, layout.Page{Route: h.route, Content: "empty\n", Headers: h.noindex()})
+	return layout.Respond(h.r, layout.Page{Route: h.route, Content: "empty\n", Headers: h.noindex(), RenderEmpty: true})
 }
 
 // fetchUser is fetch_user_from_params; nil (after answering 404) when

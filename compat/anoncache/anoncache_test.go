@@ -49,7 +49,7 @@ func header(name, value string) func(*http.Request) {
 // Every segment of Helper#cache_key splits the cache by what it describes.
 func TestCacheKeySegments(t *testing.T) {
 	def := settings.New(settings.Defs, settings.MapValues{}, nil)
-	const base = "default:ANON_CACHE_f__http_localhost/latest.json|m=false|c=false|o=false|d=true|b=false|t=|ca=false|l=en|lat=true|cm=|cs=|ds="
+	const base = "default:ANON_CACHE_f__http_localhost/latest.json|m=false|c=false|o=false|d=true|b=false|t=|ca=false|l=en|lat=true|cm=|cs=|ds=|cl=false"
 	if got := anoncache.KeyFor(get("/latest.json", nil), def); got != base {
 		t.Fatalf("base key\n got %s\nwant %s", got, base)
 	}
@@ -75,7 +75,16 @@ func TestCacheKeySegments(t *testing.T) {
 		{"bad theme cookie", "/latest.json", cookie("theme_ids", "x"), nil, []string{"|t=|"}},
 		{"color scheme", "/latest.json", cookie("color_scheme_id", "3"), nil, []string{"|cs=3|"}},
 		{"bad color scheme", "/latest.json", cookie("color_scheme_id", "3x"), nil, []string{"|cs=|"}},
-		{"dark scheme", "/latest.json", cookie("dark_scheme_id", "4"), nil, []string{"|ds=4"}},
+		{"dark scheme", "/latest.json", cookie("dark_scheme_id", "4"), nil, []string{"|ds=4|"}},
+		// Disgo's layout segment: is_crawler? alone lets a crawler and the
+		// "discourse" app or a Discourse-Render: desktop request share a page.
+		{"crawler layout", "/latest", header("User-Agent", "Mozilla/5.0 (compatible; Googlebot/2.1)"), nil, []string{"|c=true|", "|cl=true"}},
+		{"discourse app", "/latest", header("User-Agent", "Mozilla/5.0 Discourse Hub"), nil, []string{"|c=true|", "|cl=false"}},
+		{"desktop render", "/latest", func(r *http.Request) {
+			r.Header.Set("User-Agent", "Mozilla/5.0 (compatible; Googlebot/2.1)")
+			r.Header.Set("Discourse-Render", "desktop")
+		}, nil, []string{"|c=true|", "|cl=false"}},
+		{"print", "/latest?print=true", nil, nil, []string{"|cl=true"}},
 		{"forced color mode", "/latest.json", cookie("forced_color_mode", "dark"), nil, []string{"|cm=dark|"}},
 		{"translate off", "/latest.json", cookie("automatically_translate", "false"), nil, []string{"|lat=false|"}},
 		{"locale cookie honoured", "/latest.json", cookie("locale", "fr"), localeCookie, []string{"|l=fr|"}},

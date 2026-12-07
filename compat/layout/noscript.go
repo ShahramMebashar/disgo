@@ -16,9 +16,14 @@ func scriptAssetPath(logical string) string { return assets.ScriptPath(logical) 
 // homepage is current_homepage for an anonymous visitor.
 func (sh *Shell) homepage() string { return compatsite.AnonymousHomepage(sh.Settings) }
 
-// noscriptHeader is layouts/_noscript_header outside the crawler layout.
+// noscriptHeader is layouts/_noscript_header: the crawler homepage adds
+// the site description.
 func (sh *Shell) noscriptHeader() string {
-	return "<header>\n  <a href=\"/\">" + esc(sh.Settings.String("title")) + "</a>\n</header>\n"
+	b := "<header>\n  <a href=\"/\">" + esc(sh.Settings.String("title")) + "</a>\n"
+	if sh.crawlerHomepage() {
+		b += "    <p>" + esc(sh.Settings.String("site_description")) + "</p>\n"
+	}
+	return b + "</header>\n"
 }
 
 // itemIndent is the indentation of the footer's list items.

@@ -75,6 +75,10 @@ func (h *helper) keyFor(s *settings.Settings) string {
 		{"cm", h.forcedColorMode()},
 		{"cs", validID(r.CookieValue("color_scheme_id"))},
 		{"ds", validID(r.CookieValue("dark_scheme_id"))},
+		// Not in the reference's key: is_crawler? is not the layout choice
+		// (a "discourse" user agent, Discourse-Render: desktop), and a
+		// crawler page must never reach a browser or the reverse.
+		{"cl", strconv.FormatBool(request.CrawlerLayout(r, request.Crawler(r, s)))},
 	} {
 		b.WriteString("|" + seg[0] + "=" + seg[1])
 	}

@@ -29,7 +29,7 @@ const cookieName = "_forum_session"
 func CSRF(r *web.Request) *web.Response {
 	if !request.JSONFormat(r) && !request.XHR(r) {
 		// check_xhr: a browser gets the Ember shell (default/empty).
-		return layout.Respond(r, layout.Page{Route: "session/csrf", Content: "empty\n"})
+		return layout.Respond(r, layout.Page{Route: "session/csrf", Content: "empty\n", RenderEmpty: true})
 	}
 	ctx := r.Context()
 	s, err := request.Settings(ctx)
