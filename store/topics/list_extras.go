@@ -2,9 +2,6 @@ package topics
 
 import (
 	"context"
-	"time"
-
-	"go.laravel.com/cache"
 	"go.laravel.com/db"
 )
 
@@ -118,22 +115,9 @@ func Groups(ctx context.Context, ids []int64) (map[int64]Group, error) {
 	return out, nil
 }
 
-// topPeriodTTL is how long a period's check is reused. The reference counts
-// on every request, but serves its anonymous lists from a cache that lives
-// as long (discourse_expires_in 1.minute), and top_topics only changes when
-// TopTopic.refresh! runs.
-const topPeriodTTL = time.Minute
-
 // TopPeriodFull is best_period_with_topics_for's test: the period has a
 // page of topics with a positive score (in the category when given).
 func TopPeriodFull(ctx context.Context, period string, categoryID int64, perPage int) (bool, error) {
-	key := "top_period_full_" + period + "_" + itoa(categoryID) + "_" + itoa(int64(perPage))
-	return cache.Remember(ctx, key, topPeriodTTL, func(ctx context.Context) (bool, error) {
-		return topPeriodFull(ctx, period, categoryID, perPage)
-	})
-}
-
-func topPeriodFull(ctx context.Context, period string, categoryID int64, perPage int) (bool, error) {
 	join, where := "", ""
 	if categoryID != 0 {
 		join = ` inner join "topics" on "topics"."id" = "top_topics"."topic_id" and "topics"."deleted_at" is null`
