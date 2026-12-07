@@ -1,0 +1,912 @@
+{
+  "entrypoints": {
+    "app-workers-media-optimization-entrypoint": "assets/js/app-workers-media-optimization-entrypoint-byu75eze.digested.js",
+    "discourse": "assets/js/discourse-b1w9vrqr.digested.js"
+  },
+  "dynamicEntrypoints": {
+    "app/static/ace-editor-bundle.js": "assets/js/ace-editor-bundle-mn6xkmky.digested.js",
+    "admin/compat-modules.js": "assets/js/admin-eojijsrt.digested.js",
+    "app/static/chart-js-bundle.js": "assets/js/chart-js-bundle-d8p3b9r6.digested.js",
+    "app/static/codemirror/components/codemirror-editor.gts": "assets/js/codemirror-editor-ong8q06s.digested.js",
+    "app/static/codemirror/languages/css.js": "assets/js/css-md4wu1lu.digested.js",
+    "app/static/dev-tools/entrypoint.ts": "assets/js/dev-tools-k0i69p0q.digested.js",
+    "app/static/full-calendar-bundle.js": "assets/js/full-calendar-bundle-ikp3a121.digested.js",
+    "app/static/codemirror/languages/html.js": "assets/js/html-gpjwz912.digested.js",
+    "app/static/codemirror/languages/javascript.js": "assets/js/javascript-dw1jsbub.digested.js",
+    "app/static/codemirror/languages/json.js": "assets/js/json-onws6ffj.digested.js",
+    "app/static/prosemirror/components/prosemirror-editor.gts": "assets/js/prosemirror-editor-icjsv8qo.digested.js",
+    "app/static/prosemirror/extensions/register-default.ts": "assets/js/prosemirror-extensions-mbkdz7em.digested.js",
+    "app/static/rete-bundle.js": "assets/js/rete-bundle-koo792cz.digested.js",
+    "app/-embroider-route-entrypoint.js:route=wizard.js": "assets/js/route-wizard-js-hdlktc8u.digested.js",
+    "app/static/codemirror/languages/scss.js": "assets/js/scss-le85jnbv.digested.js",
+    "app/static/codemirror/languages/sql.js": "assets/js/sql-c1gdq7fn.digested.js",
+    "admin/components/tags-admin-dropdown.js": "assets/js/tags-admin-dropdown-da7ytmnd.digested.js",
+    "app/static/codemirror/languages/text.js": "assets/js/text-c20pw7on.digested.js",
+    "app/static/prosemirror/to-markdown.js": "assets/js/to-markdown-lluxljc1.digested.js",
+    "app/static/codemirror/languages/yaml.js": "assets/js/yaml-ggeqnw4o.digested.js"
+  },
+  "chunks": {
+    "assets/js/app-workers-media-optimization-entrypoint-byu75eze.digested.js": {
+      "file": "assets/js/app-workers-media-optimization-entrypoint-byu75eze.digested.js",
+      "facadeModuleId": "app/workers/media-optimization/entrypoint.js",
+      "name": "app-workers-media-optimization-entrypoint",
+      "isEntry": true,
+      "isDynamicEntry": false,
+      "imports": []
+    },
+    "assets/js/discourse-b1w9vrqr.digested.js": {
+      "file": "assets/js/discourse-b1w9vrqr.digested.js",
+      "facadeModuleId": "discourse.js",
+      "name": "discourse",
+      "isEntry": true,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-bvw0pxne.digested.js",
+        "assets/js/chunk-d9oq8lwy.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/chunk-mrdqk0re.digested.js",
+        "assets/js/chunk-l4a8y5ko.digested.js",
+        "assets/js/chunk-abe491nr.digested.js",
+        "assets/js/chunk-juqoksaw.digested.js",
+        "assets/js/chunk-ijoyl76d.digested.js",
+        "assets/js/chunk-0nk97b1p.digested.js",
+        "assets/js/chunk-etnbx1o5.digested.js",
+        "assets/js/chunk-d9q8eoxe.digested.js",
+        "assets/js/chunk-eky906mv.digested.js",
+        "assets/js/chunk-jumm3ehq.digested.js",
+        "assets/js/chunk-gc64aevx.digested.js",
+        "assets/js/chunk-gu5bx66n.digested.js",
+        "assets/js/chunk-gviz8klq.digested.js",
+        "assets/js/chunk-blhg1o24.digested.js",
+        "assets/js/chunk-d5m7k797.digested.js"
+      ]
+    },
+    "assets/js/ace-editor-bundle-mn6xkmky.digested.js": {
+      "file": "assets/js/ace-editor-bundle-mn6xkmky.digested.js",
+      "facadeModuleId": "app/static/ace-editor-bundle.js",
+      "name": "ace-editor-bundle",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js"
+      ]
+    },
+    "assets/js/admin-eojijsrt.digested.js": {
+      "file": "assets/js/admin-eojijsrt.digested.js",
+      "facadeModuleId": "admin/compat-modules.js",
+      "name": "compat-modules",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-gu5bx66n.digested.js",
+        "assets/js/chunk-l4a8y5ko.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-d9q8eoxe.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-abe491nr.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/chunk-etnbx1o5.digested.js",
+        "assets/js/chunk-mrdqk0re.digested.js",
+        "assets/js/chunk-d9oq8lwy.digested.js",
+        "assets/js/chunk-gviz8klq.digested.js",
+        "assets/js/discourse-b1w9vrqr.digested.js",
+        "assets/js/chunk-jumm3ehq.digested.js",
+        "assets/js/chunk-eky906mv.digested.js",
+        "assets/js/chunk-bvw0pxne.digested.js",
+        "assets/js/tags-admin-dropdown-da7ytmnd.digested.js"
+      ]
+    },
+    "assets/js/chart-js-bundle-d8p3b9r6.digested.js": {
+      "file": "assets/js/chart-js-bundle-d8p3b9r6.digested.js",
+      "facadeModuleId": "app/static/chart-js-bundle.js",
+      "name": "chart-js-bundle",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-bvw0pxne.digested.js"
+      ]
+    },
+    "assets/js/chunk-0nk97b1p.digested.js": {
+      "file": "assets/js/chunk-0nk97b1p.digested.js",
+      "facadeModuleId": null,
+      "name": "modifier",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js"
+      ]
+    },
+    "assets/js/chunk-abe491nr.digested.js": {
+      "file": "assets/js/chunk-abe491nr.digested.js",
+      "facadeModuleId": null,
+      "name": "select-kit-header",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-d9oq8lwy.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/chunk-l4a8y5ko.digested.js",
+        "assets/js/chunk-jb0sxrk5.digested.js",
+        "assets/js/chunk-0nk97b1p.digested.js"
+      ]
+    },
+    "assets/js/chunk-bf5h0tz1.digested.js": {
+      "file": "assets/js/chunk-bf5h0tz1.digested.js",
+      "facadeModuleId": null,
+      "name": "dist",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-ewjttrcb.digested.js"
+      ]
+    },
+    "assets/js/chunk-blhg1o24.digested.js": {
+      "file": "assets/js/chunk-blhg1o24.digested.js",
+      "facadeModuleId": null,
+      "name": "defineProperty",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": []
+    },
+    "assets/js/chunk-bvw0pxne.digested.js": {
+      "file": "assets/js/chunk-bvw0pxne.digested.js",
+      "facadeModuleId": null,
+      "name": "moment",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js"
+      ]
+    },
+    "assets/js/chunk-ckq90vid.digested.js": {
+      "file": "assets/js/chunk-ckq90vid.digested.js",
+      "facadeModuleId": null,
+      "name": "serializer",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/prosemirror-extensions-mbkdz7em.digested.js"
+      ]
+    },
+    "assets/js/chunk-cq10vfez.digested.js": {
+      "file": "assets/js/chunk-cq10vfez.digested.js",
+      "facadeModuleId": null,
+      "name": "dist",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-bf5h0tz1.digested.js"
+      ]
+    },
+    "assets/js/chunk-cyzirivz.digested.js": {
+      "file": "assets/js/chunk-cyzirivz.digested.js",
+      "facadeModuleId": null,
+      "name": "dist",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-bf5h0tz1.digested.js",
+        "assets/js/chunk-cq10vfez.digested.js"
+      ]
+    },
+    "assets/js/chunk-d5m7k797.digested.js": {
+      "file": "assets/js/chunk-d5m7k797.digested.js",
+      "facadeModuleId": null,
+      "name": "single-select",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-abe491nr.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js"
+      ]
+    },
+    "assets/js/chunk-d9oq8lwy.digested.js": {
+      "file": "assets/js/chunk-d9oq8lwy.digested.js",
+      "facadeModuleId": null,
+      "name": "utilities",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js"
+      ]
+    },
+    "assets/js/chunk-d9q8eoxe.digested.js": {
+      "file": "assets/js/chunk-d9q8eoxe.digested.js",
+      "facadeModuleId": null,
+      "name": "dom-from-string",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-0nk97b1p.digested.js"
+      ]
+    },
+    "assets/js/chunk-eky906mv.digested.js": {
+      "file": "assets/js/chunk-eky906mv.digested.js",
+      "facadeModuleId": null,
+      "name": "uppy-upload",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-d9oq8lwy.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/chunk-l4a8y5ko.digested.js",
+        "assets/js/chunk-abe491nr.digested.js",
+        "assets/js/chunk-ijoyl76d.digested.js",
+        "assets/js/chunk-etnbx1o5.digested.js"
+      ]
+    },
+    "assets/js/chunk-etnbx1o5.digested.js": {
+      "file": "assets/js/chunk-etnbx1o5.digested.js",
+      "facadeModuleId": null,
+      "name": "will-destroy",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-0nk97b1p.digested.js"
+      ]
+    },
+    "assets/js/chunk-ewjttrcb.digested.js": {
+      "file": "assets/js/chunk-ewjttrcb.digested.js",
+      "facadeModuleId": null,
+      "name": "w3c-keyname",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": []
+    },
+    "assets/js/chunk-gbfcjdoa.digested.js": {
+      "file": "assets/js/chunk-gbfcjdoa.digested.js",
+      "facadeModuleId": null,
+      "name": "src",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js"
+      ]
+    },
+    "assets/js/chunk-gc64aevx.digested.js": {
+      "file": "assets/js/chunk-gc64aevx.digested.js",
+      "facadeModuleId": null,
+      "name": "oneboxer-cache",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js"
+      ]
+    },
+    "assets/js/chunk-gu5bx66n.digested.js": {
+      "file": "assets/js/chunk-gu5bx66n.digested.js",
+      "facadeModuleId": null,
+      "name": "d-segmented-control",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-d9oq8lwy.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/chunk-mrdqk0re.digested.js",
+        "assets/js/chunk-l4a8y5ko.digested.js",
+        "assets/js/chunk-abe491nr.digested.js",
+        "assets/js/chunk-ijoyl76d.digested.js",
+        "assets/js/chunk-etnbx1o5.digested.js",
+        "assets/js/chunk-d9q8eoxe.digested.js",
+        "assets/js/chunk-eky906mv.digested.js",
+        "assets/js/chunk-jumm3ehq.digested.js",
+        "assets/js/chunk-gc64aevx.digested.js",
+        "assets/js/chunk-gviz8klq.digested.js",
+        "assets/js/chunk-blhg1o24.digested.js"
+      ]
+    },
+    "assets/js/chunk-gviz8klq.digested.js": {
+      "file": "assets/js/chunk-gviz8klq.digested.js",
+      "facadeModuleId": null,
+      "name": "discourse",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-d9oq8lwy.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/chunk-abe491nr.digested.js",
+        "assets/js/chunk-d5m7k797.digested.js"
+      ]
+    },
+    "assets/js/chunk-ijoyl76d.digested.js": {
+      "file": "assets/js/chunk-ijoyl76d.digested.js",
+      "facadeModuleId": null,
+      "name": "destroyable",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js"
+      ]
+    },
+    "assets/js/chunk-jb0sxrk5.digested.js": {
+      "file": "assets/js/chunk-jb0sxrk5.digested.js",
+      "facadeModuleId": null,
+      "name": "not-DOTpWiG3",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js"
+      ]
+    },
+    "assets/js/chunk-jumm3ehq.digested.js": {
+      "file": "assets/js/chunk-jumm3ehq.digested.js",
+      "facadeModuleId": null,
+      "name": "with-event-value",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-d9oq8lwy.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/chunk-l4a8y5ko.digested.js",
+        "assets/js/chunk-abe491nr.digested.js"
+      ]
+    },
+    "assets/js/chunk-juqoksaw.digested.js": {
+      "file": "assets/js/chunk-juqoksaw.digested.js",
+      "facadeModuleId": null,
+      "name": "debug",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js"
+      ]
+    },
+    "assets/js/chunk-k6tll9u2.digested.js": {
+      "file": "assets/js/chunk-k6tll9u2.digested.js",
+      "facadeModuleId": null,
+      "name": "dist",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-bf5h0tz1.digested.js"
+      ]
+    },
+    "assets/js/chunk-kfw24a1s.digested.js": {
+      "file": "assets/js/chunk-kfw24a1s.digested.js",
+      "facadeModuleId": null,
+      "name": "rolldown-runtime",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": []
+    },
+    "assets/js/chunk-kq0u1cap.digested.js": {
+      "file": "assets/js/chunk-kq0u1cap.digested.js",
+      "facadeModuleId": null,
+      "name": "api-B_poQGXS",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js"
+      ]
+    },
+    "assets/js/chunk-l4a8y5ko.digested.js": {
+      "file": "assets/js/chunk-l4a8y5ko.digested.js",
+      "facadeModuleId": null,
+      "name": "prod",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js"
+      ]
+    },
+    "assets/js/chunk-mrdqk0re.digested.js": {
+      "file": "assets/js/chunk-mrdqk0re.digested.js",
+      "facadeModuleId": null,
+      "name": "highlight-syntax",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-bvw0pxne.digested.js",
+        "assets/js/chunk-d9oq8lwy.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/chunk-l4a8y5ko.digested.js",
+        "assets/js/chunk-abe491nr.digested.js",
+        "assets/js/chunk-ijoyl76d.digested.js",
+        "assets/js/chunk-etnbx1o5.digested.js",
+        "assets/js/chunk-d9q8eoxe.digested.js",
+        "assets/js/chunk-eky906mv.digested.js",
+        "assets/js/chunk-jumm3ehq.digested.js",
+        "assets/js/chunk-gc64aevx.digested.js"
+      ]
+    },
+    "assets/js/chunk-nqq9v65e.digested.js": {
+      "file": "assets/js/chunk-nqq9v65e.digested.js",
+      "facadeModuleId": null,
+      "name": "promise-proxy-mixin",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js"
+      ]
+    },
+    "assets/js/chunk-oi4uog2i.digested.js": {
+      "file": "assets/js/chunk-oi4uog2i.digested.js",
+      "facadeModuleId": null,
+      "name": "markdown-it",
+      "isEntry": false,
+      "isDynamicEntry": false,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-d9oq8lwy.digested.js",
+        "assets/js/discourse-b1w9vrqr.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/chunk-gc64aevx.digested.js"
+      ]
+    },
+    "assets/js/codemirror-editor-ong8q06s.digested.js": {
+      "file": "assets/js/codemirror-editor-ong8q06s.digested.js",
+      "facadeModuleId": "app/static/codemirror/components/codemirror-editor.gts",
+      "name": "codemirror-editor",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-l4a8y5ko.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-etnbx1o5.digested.js",
+        "assets/js/chunk-d9q8eoxe.digested.js",
+        "assets/js/chunk-cq10vfez.digested.js",
+        "assets/js/chunk-bf5h0tz1.digested.js",
+        "assets/js/discourse-b1w9vrqr.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/chunk-cyzirivz.digested.js"
+      ]
+    },
+    "assets/js/css-md4wu1lu.digested.js": {
+      "file": "assets/js/css-md4wu1lu.digested.js",
+      "facadeModuleId": "app/static/codemirror/languages/css.js",
+      "name": "css",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-k6tll9u2.digested.js"
+      ]
+    },
+    "assets/js/dev-tools-k0i69p0q.digested.js": {
+      "file": "assets/js/dev-tools-k0i69p0q.digested.js",
+      "facadeModuleId": "app/static/dev-tools/entrypoint.ts",
+      "name": "entrypoint",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/discourse-b1w9vrqr.digested.js",
+        "assets/js/chunk-jumm3ehq.digested.js",
+        "assets/js/chunk-d9oq8lwy.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/chunk-l4a8y5ko.digested.js",
+        "assets/js/chunk-abe491nr.digested.js",
+        "assets/js/chunk-mrdqk0re.digested.js",
+        "assets/js/chunk-etnbx1o5.digested.js",
+        "assets/js/chunk-gu5bx66n.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-eky906mv.digested.js"
+      ]
+    },
+    "assets/js/diff-coh9ktks.digested.js": {
+      "file": "assets/js/diff-coh9ktks.digested.js",
+      "facadeModuleId": "../../node_modules/.pnpm/diff@9.0.0/node_modules/diff/libesm/index.js",
+      "name": "libesm",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": []
+    },
+    "assets/js/dist-nc1fsyrm.digested.js": {
+      "file": "assets/js/dist-nc1fsyrm.digested.js",
+      "facadeModuleId": "../../node_modules/.pnpm/dom-accessibility-api@0.7.1/node_modules/dom-accessibility-api/dist/index.mjs",
+      "name": "dist",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": []
+    },
+    "assets/js/ember-inspector-support-n6az1pvg.digested.js": {
+      "file": "assets/js/ember-inspector-support-n6az1pvg.digested.js",
+      "facadeModuleId": "../../node_modules/.pnpm/@embroider+legacy-inspector-support@0.1.3_supports-color@10.2.2/node_modules/@embroider/legacy-inspector-support/src/modules-4-12.js",
+      "name": "modules-4-12",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-l4a8y5ko.digested.js",
+        "assets/js/chunk-juqoksaw.digested.js",
+        "assets/js/chunk-ijoyl76d.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/discourse-b1w9vrqr.digested.js",
+        "assets/js/chunk-jb0sxrk5.digested.js"
+      ]
+    },
+    "assets/js/faker-ohalt1du.digested.js": {
+      "file": "assets/js/faker-ohalt1du.digested.js",
+      "facadeModuleId": "../../node_modules/.pnpm/@faker-js+faker@10.6.0/node_modules/@faker-js/faker/dist/index.js",
+      "name": "dist",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": []
+    },
+    "assets/js/full-calendar-bundle-ikp3a121.digested.js": {
+      "file": "assets/js/full-calendar-bundle-ikp3a121.digested.js",
+      "facadeModuleId": "app/static/full-calendar-bundle.js",
+      "name": "full-calendar-bundle",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-bvw0pxne.digested.js"
+      ]
+    },
+    "assets/js/highlightjs-msl35dwp.digested.js": {
+      "file": "assets/js/highlightjs-msl35dwp.digested.js",
+      "facadeModuleId": "../../node_modules/.pnpm/highlight.js@11.12.0/node_modules/highlight.js/es/core.js",
+      "name": "core",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js"
+      ]
+    },
+    "assets/js/html-gpjwz912.digested.js": {
+      "file": "assets/js/html-gpjwz912.digested.js",
+      "facadeModuleId": "app/static/codemirror/languages/html.js",
+      "name": "html",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-bf5h0tz1.digested.js",
+        "assets/js/chunk-k6tll9u2.digested.js",
+        "assets/js/chunk-cyzirivz.digested.js"
+      ]
+    },
+    "assets/js/javascript-dw1jsbub.digested.js": {
+      "file": "assets/js/javascript-dw1jsbub.digested.js",
+      "facadeModuleId": "app/static/codemirror/languages/javascript.js",
+      "name": "javascript",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-cyzirivz.digested.js"
+      ]
+    },
+    "assets/js/js-yaml-no84rq06.digested.js": {
+      "file": "assets/js/js-yaml-no84rq06.digested.js",
+      "facadeModuleId": "../../node_modules/.pnpm/js-yaml@5.5.0/node_modules/js-yaml/dist/js-yaml.mjs",
+      "name": "js-yaml",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": []
+    },
+    "assets/js/json-onws6ffj.digested.js": {
+      "file": "assets/js/json-onws6ffj.digested.js",
+      "facadeModuleId": "app/static/codemirror/languages/json.js",
+      "name": "json",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-bf5h0tz1.digested.js"
+      ]
+    },
+    "assets/js/jsoneditor-iwlplqc1.digested.js": {
+      "file": "assets/js/jsoneditor-iwlplqc1.digested.js",
+      "facadeModuleId": "../../node_modules/.pnpm/@json-editor+json-editor@2.17.4/node_modules/@json-editor/json-editor/dist/jsoneditor.js",
+      "name": "jsoneditor",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js"
+      ]
+    },
+    "assets/js/minimasonry-ntbhnuu7.digested.js": {
+      "file": "assets/js/minimasonry-ntbhnuu7.digested.js",
+      "facadeModuleId": "../../node_modules/.pnpm/minimasonry@1.3.2/node_modules/minimasonry/build/minimasonry.esm.js",
+      "name": "minimasonry.esm",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": []
+    },
+    "assets/js/morphlex-ebmtxxq4.digested.js": {
+      "file": "assets/js/morphlex-ebmtxxq4.digested.js",
+      "facadeModuleId": "../../node_modules/.pnpm/morphlex@2.0.0/node_modules/morphlex/dist/morphlex.js",
+      "name": "morphlex",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": []
+    },
+    "assets/js/photoswipe-f5xwezwx.digested.js": {
+      "file": "assets/js/photoswipe-f5xwezwx.digested.js",
+      "facadeModuleId": "../../node_modules/.pnpm/photoswipe@5.4.4/node_modules/photoswipe/dist/photoswipe.esm.js",
+      "name": "photoswipe.esm",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": []
+    },
+    "assets/js/photoswipe-lightbox-jo1k33nk.digested.js": {
+      "file": "assets/js/photoswipe-lightbox-jo1k33nk.digested.js",
+      "facadeModuleId": "../../node_modules/.pnpm/photoswipe@5.4.4/node_modules/photoswipe/dist/photoswipe-lightbox.esm.js",
+      "name": "photoswipe-lightbox.esm",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": []
+    },
+    "assets/js/pikaday-crp0vn3i.digested.js": {
+      "file": "assets/js/pikaday-crp0vn3i.digested.js",
+      "facadeModuleId": "../../node_modules/.pnpm/pikaday@1.8.2_patch_hash=ab597bca99e3c8cc091cd804d003516de8a3744472e0a4b881e598a38b51dc83/node_modules/pikaday/pikaday.js",
+      "name": "pikaday",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js"
+      ]
+    },
+    "assets/js/prosemirror-editor-icjsv8qo.digested.js": {
+      "file": "assets/js/prosemirror-editor-icjsv8qo.digested.js",
+      "facadeModuleId": "app/static/prosemirror/components/prosemirror-editor.gts",
+      "name": "prosemirror-editor",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-l4a8y5ko.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-etnbx1o5.digested.js",
+        "assets/js/chunk-d9q8eoxe.digested.js",
+        "assets/js/prosemirror-extensions-mbkdz7em.digested.js",
+        "assets/js/chunk-ewjttrcb.digested.js",
+        "assets/js/discourse-b1w9vrqr.digested.js",
+        "assets/js/chunk-d9oq8lwy.digested.js",
+        "assets/js/chunk-mrdqk0re.digested.js",
+        "assets/js/chunk-eky906mv.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/chunk-ckq90vid.digested.js"
+      ]
+    },
+    "assets/js/prosemirror-extensions-mbkdz7em.digested.js": {
+      "file": "assets/js/prosemirror-extensions-mbkdz7em.digested.js",
+      "facadeModuleId": "app/static/prosemirror/extensions/register-default.ts",
+      "name": "register-default",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/discourse-b1w9vrqr.digested.js",
+        "assets/js/chunk-oi4uog2i.digested.js",
+        "assets/js/chunk-d9oq8lwy.digested.js",
+        "assets/js/chunk-mrdqk0re.digested.js",
+        "assets/js/chunk-l4a8y5ko.digested.js",
+        "assets/js/chunk-abe491nr.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/chunk-eky906mv.digested.js",
+        "assets/js/chunk-etnbx1o5.digested.js",
+        "assets/js/chunk-gc64aevx.digested.js"
+      ]
+    },
+    "assets/js/rete-bundle-koo792cz.digested.js": {
+      "file": "assets/js/rete-bundle-koo792cz.digested.js",
+      "facadeModuleId": "app/static/rete-bundle.js",
+      "name": "rete-bundle",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-blhg1o24.digested.js"
+      ]
+    },
+    "assets/js/route-wizard-js-hdlktc8u.digested.js": {
+      "file": "assets/js/route-wizard-js-hdlktc8u.digested.js",
+      "facadeModuleId": "app/-embroider-route-entrypoint.js:route=wizard.js",
+      "name": "-embroider-route-entrypoint.js_route_wizard",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/discourse-b1w9vrqr.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-abe491nr.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-d9oq8lwy.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/chunk-gviz8klq.digested.js",
+        "assets/js/chunk-l4a8y5ko.digested.js",
+        "assets/js/chunk-jumm3ehq.digested.js"
+      ]
+    },
+    "assets/js/scss-le85jnbv.digested.js": {
+      "file": "assets/js/scss-le85jnbv.digested.js",
+      "facadeModuleId": "app/static/codemirror/languages/scss.js",
+      "name": "scss",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-bf5h0tz1.digested.js",
+        "assets/js/chunk-k6tll9u2.digested.js"
+      ]
+    },
+    "assets/js/sql-c1gdq7fn.digested.js": {
+      "file": "assets/js/sql-c1gdq7fn.digested.js",
+      "facadeModuleId": "app/static/codemirror/languages/sql.js",
+      "name": "sql",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-bf5h0tz1.digested.js",
+        "assets/js/chunk-cq10vfez.digested.js"
+      ]
+    },
+    "assets/js/tags-admin-dropdown-da7ytmnd.digested.js": {
+      "file": "assets/js/tags-admin-dropdown-da7ytmnd.digested.js",
+      "facadeModuleId": "admin/components/tags-admin-dropdown.js",
+      "name": "tags-admin-dropdown",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-kfw24a1s.digested.js",
+        "assets/js/chunk-kq0u1cap.digested.js",
+        "assets/js/chunk-nqq9v65e.digested.js",
+        "assets/js/chunk-abe491nr.digested.js",
+        "assets/js/chunk-l4a8y5ko.digested.js",
+        "assets/js/chunk-etnbx1o5.digested.js",
+        "assets/js/chunk-eky906mv.digested.js",
+        "assets/js/chunk-gbfcjdoa.digested.js",
+        "assets/js/discourse-b1w9vrqr.digested.js",
+        "assets/js/chunk-d9oq8lwy.digested.js"
+      ]
+    },
+    "assets/js/text-c20pw7on.digested.js": {
+      "file": "assets/js/text-c20pw7on.digested.js",
+      "facadeModuleId": "app/static/codemirror/languages/text.js",
+      "name": "text",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": []
+    },
+    "assets/js/to-markdown-lluxljc1.digested.js": {
+      "file": "assets/js/to-markdown-lluxljc1.digested.js",
+      "facadeModuleId": "app/static/prosemirror/to-markdown.js",
+      "name": "to-markdown",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/prosemirror-extensions-mbkdz7em.digested.js",
+        "assets/js/discourse-b1w9vrqr.digested.js",
+        "assets/js/chunk-ckq90vid.digested.js"
+      ]
+    },
+    "assets/js/webp_enc-i45n2gfa.digested.js": {
+      "file": "assets/js/webp_enc-i45n2gfa.digested.js",
+      "facadeModuleId": "../../node_modules/.pnpm/@discourse+webp@1.5.0/node_modules/@discourse/webp/codec/enc/webp_enc.js",
+      "name": "webp_enc",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": []
+    },
+    "assets/js/webp_enc_simd-hg9rvrtt.digested.js": {
+      "file": "assets/js/webp_enc_simd-hg9rvrtt.digested.js",
+      "facadeModuleId": "../../node_modules/.pnpm/@discourse+webp@1.5.0/node_modules/@discourse/webp/codec/enc/webp_enc_simd.js",
+      "name": "webp_enc_simd",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": []
+    },
+    "assets/js/yaml-ggeqnw4o.digested.js": {
+      "file": "assets/js/yaml-ggeqnw4o.digested.js",
+      "facadeModuleId": "app/static/codemirror/languages/yaml.js",
+      "name": "yaml",
+      "isEntry": false,
+      "isDynamicEntry": true,
+      "imports": [
+        "assets/js/chunk-bf5h0tz1.digested.js"
+      ]
+    }
+  },
+  "importMap": {
+    "assets/js/app-workers-media-optimization-entrypoint-1skjmstn.digested.js": "assets/js/app-workers-media-optimization-entrypoint-byu75eze.digested.js",
+    "assets/js/discourse-16vfrns5.digested.js": "assets/js/discourse-b1w9vrqr.digested.js",
+    "assets/js/ace-editor-bundle-1ln0ydgd.digested.js": "assets/js/ace-editor-bundle-mn6xkmky.digested.js",
+    "assets/js/admin-1iofa06q.digested.js": "assets/js/admin-eojijsrt.digested.js",
+    "assets/js/chart-js-bundle-17t0ihjq.digested.js": "assets/js/chart-js-bundle-d8p3b9r6.digested.js",
+    "assets/js/chunk-2ykihvyr.digested.js": "assets/js/chunk-0nk97b1p.digested.js",
+    "assets/js/chunk-11tpravv.digested.js": "assets/js/chunk-abe491nr.digested.js",
+    "assets/js/chunk-u9mf8ssl.digested.js": "assets/js/chunk-bf5h0tz1.digested.js",
+    "assets/js/chunk-4l3g0811.digested.js": "assets/js/chunk-blhg1o24.digested.js",
+    "assets/js/chunk-4i6ase0o.digested.js": "assets/js/chunk-bvw0pxne.digested.js",
+    "assets/js/chunk-4zspfum6.digested.js": "assets/js/chunk-ckq90vid.digested.js",
+    "assets/js/chunk-3ezjzfwf.digested.js": "assets/js/chunk-cq10vfez.digested.js",
+    "assets/js/chunk-2965wnlb.digested.js": "assets/js/chunk-cyzirivz.digested.js",
+    "assets/js/chunk-5t4y9ihs.digested.js": "assets/js/chunk-d5m7k797.digested.js",
+    "assets/js/chunk-63c302gt.digested.js": "assets/js/chunk-d9oq8lwy.digested.js",
+    "assets/js/chunk-oe3m7ghc.digested.js": "assets/js/chunk-d9q8eoxe.digested.js",
+    "assets/js/chunk-25boyeqz.digested.js": "assets/js/chunk-eky906mv.digested.js",
+    "assets/js/chunk-39nvp8h8.digested.js": "assets/js/chunk-etnbx1o5.digested.js",
+    "assets/js/chunk-4nzn6y4l.digested.js": "assets/js/chunk-ewjttrcb.digested.js",
+    "assets/js/chunk-11n2dj65.digested.js": "assets/js/chunk-gbfcjdoa.digested.js",
+    "assets/js/chunk-62qscbrs.digested.js": "assets/js/chunk-gc64aevx.digested.js",
+    "assets/js/chunk-57dy8f9e.digested.js": "assets/js/chunk-gu5bx66n.digested.js",
+    "assets/js/chunk-6cdqcmou.digested.js": "assets/js/chunk-gviz8klq.digested.js",
+    "assets/js/chunk-3mls3pnm.digested.js": "assets/js/chunk-ijoyl76d.digested.js",
+    "assets/js/chunk-5xp13xt0.digested.js": "assets/js/chunk-jb0sxrk5.digested.js",
+    "assets/js/chunk-4o5u717n.digested.js": "assets/js/chunk-jumm3ehq.digested.js",
+    "assets/js/chunk-3i92vfnn.digested.js": "assets/js/chunk-juqoksaw.digested.js",
+    "assets/js/chunk-25wcrdt3.digested.js": "assets/js/chunk-k6tll9u2.digested.js",
+    "assets/js/chunk-9r56unok.digested.js": "assets/js/chunk-kfw24a1s.digested.js",
+    "assets/js/chunk-6bi88x8f.digested.js": "assets/js/chunk-kq0u1cap.digested.js",
+    "assets/js/chunk-5ms7sj4b.digested.js": "assets/js/chunk-l4a8y5ko.digested.js",
+    "assets/js/chunk-5n9hc094.digested.js": "assets/js/chunk-mrdqk0re.digested.js",
+    "assets/js/chunk-2983xwoy.digested.js": "assets/js/chunk-nqq9v65e.digested.js",
+    "assets/js/chunk-67shm75r.digested.js": "assets/js/chunk-oi4uog2i.digested.js",
+    "assets/js/codemirror-editor-4309nz0q.digested.js": "assets/js/codemirror-editor-ong8q06s.digested.js",
+    "assets/js/css-1pchp1pa.digested.js": "assets/js/css-md4wu1lu.digested.js",
+    "assets/js/dev-tools-2ckrw9i6.digested.js": "assets/js/dev-tools-k0i69p0q.digested.js",
+    "assets/js/diff-26302727.digested.js": "assets/js/diff-coh9ktks.digested.js",
+    "assets/js/dist-4z8kb594.digested.js": "assets/js/dist-nc1fsyrm.digested.js",
+    "assets/js/ember-inspector-support-2i29fx6a.digested.js": "assets/js/ember-inspector-support-n6az1pvg.digested.js",
+    "assets/js/faker-qccr27so.digested.js": "assets/js/faker-ohalt1du.digested.js",
+    "assets/js/full-calendar-bundle-3hf37gw5.digested.js": "assets/js/full-calendar-bundle-ikp3a121.digested.js",
+    "assets/js/highlightjs-1ri37umz.digested.js": "assets/js/highlightjs-msl35dwp.digested.js",
+    "assets/js/html-1rxwzt3l.digested.js": "assets/js/html-gpjwz912.digested.js",
+    "assets/js/javascript-3vl1n8xd.digested.js": "assets/js/javascript-dw1jsbub.digested.js",
+    "assets/js/js-yaml-1m56isu9.digested.js": "assets/js/js-yaml-no84rq06.digested.js",
+    "assets/js/json-52b1vpie.digested.js": "assets/js/json-onws6ffj.digested.js",
+    "assets/js/jsoneditor-5e4ucl2k.digested.js": "assets/js/jsoneditor-iwlplqc1.digested.js",
+    "assets/js/minimasonry-4m2y1ofd.digested.js": "assets/js/minimasonry-ntbhnuu7.digested.js",
+    "assets/js/morphlex-1i5ma6st.digested.js": "assets/js/morphlex-ebmtxxq4.digested.js",
+    "assets/js/photoswipe-4u4yxvqn.digested.js": "assets/js/photoswipe-f5xwezwx.digested.js",
+    "assets/js/photoswipe-lightbox-32d44b2q.digested.js": "assets/js/photoswipe-lightbox-jo1k33nk.digested.js",
+    "assets/js/pikaday-2q0pkcji.digested.js": "assets/js/pikaday-crp0vn3i.digested.js",
+    "assets/js/prosemirror-editor-2pls5k5x.digested.js": "assets/js/prosemirror-editor-icjsv8qo.digested.js",
+    "assets/js/prosemirror-extensions-2l406lqi.digested.js": "assets/js/prosemirror-extensions-mbkdz7em.digested.js",
+    "assets/js/rete-bundle-5l057ed9.digested.js": "assets/js/rete-bundle-koo792cz.digested.js",
+    "assets/js/route-wizard-js-11691yub.digested.js": "assets/js/route-wizard-js-hdlktc8u.digested.js",
+    "assets/js/scss-6cfqe8zu.digested.js": "assets/js/scss-le85jnbv.digested.js",
+    "assets/js/sql-14mdxjc4.digested.js": "assets/js/sql-c1gdq7fn.digested.js",
+    "assets/js/tags-admin-dropdown-4smh3z3v.digested.js": "assets/js/tags-admin-dropdown-da7ytmnd.digested.js",
+    "assets/js/text-5ype8o3a.digested.js": "assets/js/text-c20pw7on.digested.js",
+    "assets/js/to-markdown-14j82ui3.digested.js": "assets/js/to-markdown-lluxljc1.digested.js",
+    "assets/js/webp_enc-2f1xb7e6.digested.js": "assets/js/webp_enc-i45n2gfa.digested.js",
+    "assets/js/webp_enc_simd-5zjca1nu.digested.js": "assets/js/webp_enc_simd-hg9rvrtt.digested.js",
+    "assets/js/yaml-60hpcurx.digested.js": "assets/js/yaml-ggeqnw4o.digested.js"
+  }
+}

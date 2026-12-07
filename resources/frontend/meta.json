@@ -1,0 +1,21 @@
+{
+  "core_tree_hash": "b3ee70c4f746ce562914ba7ecd8541ca6fc9719f",
+  "vendored_at": "Mon, 07 Dec 2026 07:33:51 GMT",
+  "theme_last_modified": {
+    "8f64b71e16c278147124e28b7dc38680958002ba": "Sat, 05 Dec 2026 17:30:27 GMT"
+  },
+  "svg_sprite_version": "dc2dd4eaa439850f8ee2230822503185642e3ae2",
+  "highlight_js_version": "d125c3422119592da271b68fa9500c957dd748c0",
+  "stylesheets": [
+    "color_definitions_light-default_-1_-1_4ad52fe68aeaf4a880ec1dd78bf8183725641869",
+    "color_definitions_dark_13_-1_baa1da3e80856e02ae14183990a7660821da7c08",
+    "common_bd55f06ac9a032e20d2d9e8bb01a84aab86845b5"
+  ],
+  "rebranded": [],
+  "brand_images": [
+    "images/discourse-logo-sketch.png",
+    "images/discourse-logo-sketch-small.png",
+    "images/d-logo-sketch.png",
+    "images/d-logo-sketch-small.png"
+  ]
+}

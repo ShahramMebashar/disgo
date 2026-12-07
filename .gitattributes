@@ -1,1 +1,3 @@
 resources/locales/** linguist-generated=true -diff
+resources/frontend/** linguist-generated=true -diff
+resources/frontend/frontend.go -linguist-generated diff
