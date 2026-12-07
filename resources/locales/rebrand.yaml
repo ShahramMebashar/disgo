@@ -17,6 +17,18 @@
   "to": "<Tags>disgo forum</Tags>"
  },
  {
+  "from": "focus/open a standalone Discourse window",
+  "to": "focus/open a standalone Disgo window"
+ },
+ {
+  "from": "var SHARE_TARGET_CACHE = 'discourse-share-target';",
+  "to": "var SHARE_TARGET_CACHE = 'disgo-share-target';"
+ },
+ {
+  "from": "var SHARE_TARGET_KEY_PREFIX = '/__discourse_share_target__/';",
+  "to": "var SHARE_TARGET_KEY_PREFIX = '/__disgo_share_target__/';"
+ },
+ {
   "from": "<ShortName>Discourse Search</ShortName>",
   "to": "<ShortName>Disgo Search</ShortName>"
  },
@@ -95,6 +107,10 @@
  {
   "from": "\\\"default_locale\\\":\\\"en\\\",\\\"title\\\":\\\"Discourse\\\"",
   "to": "\\\"default_locale\\\":\\\"en\\\",\\\"title\\\":\\\"Disgo\\\""
+ },
+ {
+  "from": "https://discourse.org/about#browser",
+  "to": "https://github.com/disgo/disgo#supported-browsers"
  },
  {
   "from": "Discourse.Formatter",
