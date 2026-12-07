@@ -8,11 +8,15 @@ module ::DisgoOracle
   # subcategories and badges link stale slugs. Clearing them with Rails.cache
   # keeps plugin.rb unchanged: its bytes feed every stylesheet digest
   # (Stylesheet::Manager.fs_assets_hash), which Disgo vendors.
+  # ApplicationSerializer's fragment cache (SiteSerializer's group names
+  # among others) is a per-process DistributedCache too: a fixture's public
+  # groups would otherwise show in the next fixture's site preload.
   module ClearCategoryCaches
     def clear(*args, **kwargs)
       Category.clear_subcategory_ids
       Category.class_variable_get(:@@url_cache).clear
       Category.reset_topic_ids_cache
+      ApplicationSerializer.fragment_cache.clear
       super
     end
   end

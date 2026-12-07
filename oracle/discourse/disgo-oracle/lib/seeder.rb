@@ -16,6 +16,7 @@ module ::DisgoOracle
       @users = {}
       @categories = {}
       @topics = {}
+      @suspensions = []
       @counts = { users: 0, categories: 0, topics: 0, posts: 0, likes: 0 }
     end
 
@@ -29,9 +30,13 @@ module ::DisgoOracle
       # reset from the template.
       ActiveRecord::Base.transaction do
         seed_users
+        seed_groups
         seed_categories
         seed_topics
         seed_likes
+        seed_badges
+        # Last: a suspended user cannot post, so their posts come first.
+        @suspensions.each { |user, u| seed_suspension(user, u) }
       end
       @counts
     ensure
@@ -84,8 +89,11 @@ module ::DisgoOracle
         user.primary_email =
           UserEmail.new(email: fetch!(u, "email", "user #{username}"), primary: true)
         user.password = u["password"] if u["password"].present?
+        user.staged = true if u["staged"]
         user.save!
         user.user_option.update!(hide_profile: true) if u["hide_profile"]
+        seed_profile(user, u)
+        @suspensions << [user, u] if u["suspended_till"].present?
         @users[username] = user
         @counts[:users] += 1
       end
@@ -93,6 +101,73 @@ module ::DisgoOracle
       # behind; read_restricted staff categories check it.
       if @users.values.any?(&:staff?)
         Group.refresh_automatic_groups!(:admins, :moderators, :staff)
+      end
+    end
+
+    # Profile fields go through UserProfile, which cooks the bio.
+    def seed_profile(user, u)
+      attrs = u.slice("location", "website")
+      attrs["bio_raw"] = u["bio"] if u["bio"].present?
+      user.user_profile.update!(attrs) if attrs.any?
+    end
+
+    # A suspension as UserSuspender leaves it: the columns and the
+    # suspend_user log entry whose details are the reason.
+    def seed_suspension(user, u)
+      user.update_columns(suspended_at: Time.zone.now, suspended_till: Time.zone.parse(u["suspended_till"]))
+      UserHistory.create!(
+        action: UserHistory.actions[:suspend_user],
+        acting_user_id: Discourse.system_user.id,
+        target_user_id: user.id,
+        details: u["suspend_reason"],
+      )
+    end
+
+    VISIBILITY = { nil => :public, "public" => :public, "members" => :members, "staff" => :staff }.freeze
+
+    # Custom groups with members; primary_for and flair_for make the group a
+    # member's primary or flair group (and its title the member's title).
+    def seed_groups
+      list("groups").each do |g|
+        name = fetch!(g, "name", "group")
+        ctx = "group #{name}"
+        vis = ->(key) do
+          Group.visibility_levels.fetch(VISIBILITY.fetch(g[key]) { raise Error, "#{ctx}: bad #{key}" })
+        end
+        group =
+          Group.create!(
+            name: name,
+            full_name: g["full_name"],
+            title: g["title"],
+            bio_raw: g["bio"],
+            flair_icon: g["flair_icon"],
+            flair_bg_color: g["flair_bg_color"],
+            flair_color: g["flair_color"],
+            visibility_level: vis.call("visibility"),
+            members_visibility_level: vis.call("members_visibility"),
+          )
+        Array(g["users"]).each { |u| group.add(user!(u, ctx)) }
+        Array(g["primary_for"]).each do |u|
+          user!(u, ctx).update_columns(primary_group_id: group.id, title: group.title)
+        end
+        Array(g["flair_for"]).each { |u| user!(u, ctx).update_columns(flair_group_id: group.id) }
+      end
+    end
+
+    # Badges through BadgeGranter (which ranks the featured badges); a topic
+    # and post_number tie the grant to a post.
+    def seed_badges
+      list("badges").each do |b|
+        ctx = "badge #{b.inspect}"
+        badge = Badge.find_by(name: fetch!(b, "badge", ctx)) || raise(Error, "#{ctx}: unknown badge")
+        opts = {}
+        if b["topic"].present?
+          topic = @topics[b["topic"]] || raise(Error, "#{ctx}: unknown topic")
+          opts[:post_id] = topic.posts.find_by(post_number: b["post_number"] || 1)&.id ||
+            raise(Error, "#{ctx}: no such post")
+        end
+        BadgeGranter.grant(badge, user!(fetch!(b, "user", ctx), ctx), opts) ||
+          raise(Error, "#{ctx}: not granted")
       end
     end
 
@@ -139,6 +214,10 @@ module ::DisgoOracle
         ctx = "topic #{title.inspect}"
         opts = { title: title, raw: fetch!(t, "raw", ctx), skip_validations: false }
         opts[:category] = category!(t["category"], ctx).id if t["category"].present?
+        if (to = t["private_message_to"]).present?
+          opts[:archetype] = Archetype.private_message
+          opts[:target_usernames] = Array(to).join(",")
+        end
         first = PostCreator.create!(user!(fetch!(t, "user", ctx), ctx), opts)
         topic = first.topic
         @topics[title] = topic

@@ -12,6 +12,39 @@ users:
   - { username: newbie,   email: newbie@disgo.test,   trust_level: 0 }
   # Inactive: users#show 404 unless show_inactive_accounts.
   - { username: inactive_ivy, email: ivy@disgo.test,  trust_level: 1, active: false }
+  # Profile edge cases (Task 12). A staged user (created by email-in): the
+  # email stays hidden from anonymous visitors.
+  - { username: staged_stan, email: stan@disgo.test, trust_level: 0, staged: true }
+  # Suspended until 2099 with a logged reason.
+  - { username: suspended_sam, email: sam@disgo.test, trust_level: 1, suspended_till: "2099-01-01T00:00:00Z", suspend_reason: "Posting spam links" }
+  # A moderator whose every post is in a staff-only category or a private
+  # message: nothing of it may reach an anonymous visitor's activity or summary.
+  - { username: secret_sue, email: sue@disgo.test, moderator: true, trust_level: 2 }
+  # Non-ASCII and HTML-special name, bio and location.
+  - username: zoe_hostile
+    email: zoe@disgo.test
+    trust_level: 1
+    name: "Zoë \"<b>Bold</b>\" & <script>alert('name')</script>"
+    bio: "**Hello** from Zoë <script>alert('bio')</script> & <b>friends</b> — see https://example.com"
+    location: "<i>Zürich</i> & \"Bern\""
+    website: "https://www.example.com/zoe"
+# A public group zoe_hostile wears as primary and flair group, and a group
+# whose membership anonymous visitors may not see.
+groups:
+  - name: hostile_crew
+    full_name: "Crew <b>&</b> Co"
+    title: "Crew <i>member</i>"
+    bio: "The <b>crew</b> & friends."
+    flair_icon: "far-face-smile"
+    flair_bg_color: "CC0000"
+    flair_color: "FFFFFF"
+    users: [zoe_hostile, bob]
+    primary_for: [zoe_hostile]
+    flair_for: [zoe_hostile]
+  - name: secret_circle
+    visibility: members
+    members_visibility: members
+    users: [zoe_hostile]
 categories:
   - { name: General, slug: general, color: "0088CC" }
   - { name: General Sub, slug: general-sub, color: "25AAE2", parent: general, description: "A public subcategory." }
@@ -87,8 +120,38 @@ topics:
     category: public-under-staff
     user: alice
     raw: "This topic sits in a public subcategory of a staff-only category."
+  - title: "Staff only follow up by a moderator"
+    category: staff-only
+    user: secret_sue
+    raw: "A second restricted topic, written by the moderator whose activity stays private."
+    replies:
+      - { user: secret_sue, raw: "A restricted reply by the same moderator." }
+  - title: "A private message between two members"
+    user: secret_sue
+    private_message_to: [alice]
+    raw: "This private message never shows in anyone's public activity."
+    replies:
+      - { user: alice, raw: "A reply inside the private message." }
+  - title: "Profiles test thread with several authors"
+    category: general
+    user: alice
+    raw: "A public topic where the profile edge case users reply."
+    replies:
+      - { user: zoe_hostile, raw: "A reply by the user with the hostile name, replying <b>here</b> & there." }
+      - { user: staged_stan, raw: "A reply posted by a staged user through email." }
+      - { user: suspended_sam, raw: "A reply posted before the suspension started." }
+      - { user: bob, raw: "Bob answers zoe in the profiles thread." }
 likes:
   - { user: bob, topic: "Topic with every kind of reply edge case", post_number: 1 }
   - { user: hidden_hank, topic: "Topic with every kind of reply edge case", post_number: 1 }
   - { user: alice, topic: "Topic with every kind of reply edge case", post_number: 2 }
   - { user: bob, topic: "Globally pinned announcement for everyone", post_number: 1 }
+  - { user: secret_sue, topic: "Staff only discussion about moderation", post_number: 1 }
+  - { user: alice, topic: "Profiles test thread with several authors", post_number: 2 }
+  - { user: bob, topic: "Profiles test thread with several authors", post_number: 2 }
+  - { user: zoe_hostile, topic: "Profiles test thread with several authors", post_number: 1 }
+# Featured badges: one for a public post, one tied to a staff-only post.
+badges:
+  - { user: zoe_hostile, badge: "Basic User" }
+  - { user: zoe_hostile, badge: "First Like", topic: "Profiles test thread with several authors", post_number: 1 }
+  - { user: secret_sue, badge: "First Like", topic: "Staff only discussion about moderation", post_number: 1 }
