@@ -17,6 +17,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/compat/exceptions"
+	"app/store/categories"
 	storesettings "app/store/settings"
 )
 
@@ -71,6 +72,7 @@ func Reset(r *web.Request) *web.Response {
 // reference's reset flushes its Redis (Discourse.redis.flushdb).
 func flush(r *web.Request) error {
 	storesettings.Forget()
+	categories.ForgetLists()
 	if err := cache.Flush(r.Context()); err != nil {
 		return err
 	}

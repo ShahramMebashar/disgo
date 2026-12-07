@@ -146,6 +146,12 @@ func writeObject(b *bytes.Buffer, o Object, escapeHTML bool) error {
 }
 
 func writeString(b *bytes.Buffer, s string, escapeHTML bool) {
+	if !needsEscape(s, escapeHTML) {
+		b.WriteByte('"')
+		b.WriteString(s)
+		b.WriteByte('"')
+		return
+	}
 	if escapeHTML {
 		b.Write(goString(s, true))
 		return
@@ -166,6 +172,24 @@ func writeString(b *bytes.Buffer, s string, escapeHTML bool) {
 	}
 	seg := goString(s, false)
 	b.Write(seg[1:])
+}
+
+// needsEscape reports whether Go's encoder would change s: a control
+// character, quote, backslash, invalid UTF-8, U+2028 or U+2029, or with
+// escapeHTML one of <, > and &. Most strings are written as they are.
+func needsEscape(s string, escapeHTML bool) bool {
+	ascii := true
+	for i := 0; i < len(s); i++ {
+		switch c := s[i]; {
+		case c < 0x20 || c == '"' || c == '\\':
+			return true
+		case escapeHTML && (c == '<' || c == '>' || c == '&'):
+			return true
+		case c >= utf8.RuneSelf:
+			ascii = false
+		}
+	}
+	return !ascii && (!utf8.ValidString(s) || strings.ContainsAny(s, "\u2028\u2029"))
 }
 
 // goString is s as Go's encoder writes it, quotes included.

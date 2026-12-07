@@ -38,7 +38,9 @@ func TestAnonymousCacheBypasses(t *testing.T) {
 		{"bypass cookie", func() string {
 			return c.WithCookie("_bypass_cache", "1").Get("/latest.json").Header.Get("X-Discourse-Cached")
 		}},
-		{"api key", func() string { return c.WithHeader("Api-Key", "k").Get("/latest.json").Header.Get("X-Discourse-Cached") }},
+		{"api key", func() string {
+			return c.WithHeader("Api-Key", "k").Get("/latest.json").Header.Get("X-Discourse-Cached")
+		}},
 		{"head", func() string { return c.Head("/latest.json").Header.Get("X-Discourse-Cached") }},
 		{"error", func() string { return c.Get("/latest.json?page=x").Header.Get("X-Discourse-Cached") }},
 		{"authentication data", func() string {

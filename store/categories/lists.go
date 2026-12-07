@@ -2,6 +2,8 @@ package categories
 
 import (
 	"context"
+	"sync"
+	"sync/atomic"
 
 	"go.laravel.com/db"
 
@@ -33,9 +35,75 @@ type listRow struct {
 	LogoExtension *string `db:"logo_extension"`
 }
 
-// ForLists reads every category with the columns topic lists use, in one
-// uncached query: lists are not cached, so neither is what filters them.
-func ForLists(ctx context.Context) ([]ListCategory, error) {
+// listsVersionSQL fingerprints what ForLists reads: the categories rows
+// hashed whole (a raw UPDATE need not touch updated_at) and their logos.
+const listsVersionSQL = `select md5(coalesce(string_agg(c::text, ',' order by c.id), '')) ||
+	(select md5(coalesce(string_agg(u.id || ':' || u.url || ':' || coalesce(u.width, 0) || 'x' || coalesce(u.height, 0) ||
+		':' || coalesce(u.extension, ''), ',' order by u.id), ''))
+		from uploads u where u.id in (select uploaded_logo_id from categories))
+	from categories c`
+
+// Lists is every category as topic lists read it, ordered by position, with
+// its lookups. It is shared between requests: callers must not modify it.
+type Lists struct {
+	All []ListCategory
+	// Map is every category by id, for category URLs.
+	Map   map[int64]category.Category
+	plain []category.Category
+	index map[int64]int
+}
+
+// ByID is the category with id, nil without one.
+func (l *Lists) ByID(id int64) *ListCategory {
+	if i, ok := l.index[id]; ok {
+		return &l.All[i]
+	}
+	return nil
+}
+
+// Categories is All without the list extras.
+func (l *Lists) Categories() []category.Category { return l.plain }
+
+type cachedLists struct {
+	version string
+	lists   *Lists
+}
+
+var (
+	listsCache  atomic.Pointer[cachedLists]
+	listsReload sync.Mutex
+)
+
+// ForLists is every category with the columns topic lists use, shared
+// between requests and reloaded when their fingerprint changes (the
+// reference reads them per request; Disgo caches them as Site does).
+func ForLists(ctx context.Context) (*Lists, error) {
+	version, err := db.SelectOne[string](ctx, listsVersionSQL)
+	if err != nil {
+		return nil, err
+	}
+	if c := listsCache.Load(); c != nil && c.version == version {
+		return c.lists, nil
+	}
+	listsReload.Lock()
+	defer listsReload.Unlock()
+	if c := listsCache.Load(); c != nil && c.version == version {
+		return c.lists, nil
+	}
+	l, err := loadLists(ctx)
+	if err != nil {
+		return nil, err
+	}
+	// The version was read before the load: a write racing it leaves a
+	// stale version the next request notices.
+	listsCache.Store(&cachedLists{version: version, lists: l})
+	return l, nil
+}
+
+// ForgetLists drops the shared categories, so the next list loads them afresh.
+func ForgetLists() { listsCache.Store(nil) }
+
+func loadLists(ctx context.Context) (*Lists, error) {
 	rows, err := db.Select[listRow](ctx, forListsSQL)
 	if err != nil {
 		return nil, err
@@ -57,5 +125,10 @@ func ForLists(ctx context.Context) ([]ListCategory, error) {
 		}
 		out[i] = c
 	}
-	return out, nil
+	l := &Lists{All: out, Map: make(map[int64]category.Category, len(out)), plain: make([]category.Category, len(out)),
+		index: make(map[int64]int, len(out))}
+	for i, c := range out {
+		l.Map[c.ID], l.plain[i], l.index[c.ID] = c.Category, c.Category, i
+	}
+	return l, nil
 }

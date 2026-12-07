@@ -84,7 +84,7 @@ func replacementCode(code string) string {
 }
 
 // HasCode is include_unicode_title?: the text holds a :code:.
-func HasCode(s string) bool { return titleCodeRe.MatchString(s) }
+func HasCode(s string) bool { return strings.Count(s, ":") >= 2 && titleCodeRe.MatchString(s) }
 
 // GsubToUnicode is Emoji.gsub_emoji_to_unicode: each :code: of a standard
 // emoji becomes its Unicode; a code on denyList (emoji_deny_list, pipe

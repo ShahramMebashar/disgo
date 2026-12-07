@@ -54,7 +54,8 @@ type handler struct {
 	s        *settings.Settings
 	g        *guardian.Guardian
 	json     bool
-	cats     []categories.ListCategory
+	cats     *categories.Lists
+	urls     map[int64]string
 	category *categories.ListCategory
 	opts     topicquery.Options
 }

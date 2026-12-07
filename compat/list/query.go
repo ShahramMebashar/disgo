@@ -68,7 +68,7 @@ func (h *handler) listCategoryID(opts urlOptions) int64 {
 	if id := topicquery.ToI(v); id != 0 {
 		return id
 	}
-	for _, c := range h.cats {
+	for _, c := range h.cats.All {
 		if c.Slug == v && c.ParentCategoryID == 0 {
 			return c.ID
 		}
@@ -231,7 +231,7 @@ func (h *handler) respond(q topics.ListQuery, opts urlOptions, filter, period st
 // visible drops any topic the guardian would not list. The SQL already
 // applies the reference's filters; this keeps a gap in them from leaking.
 func (h *handler) visible(list []topics.ListTopic) []topics.ListTopic {
-	byID := h.categoryMap()
+	byID := h.cats.Map
 	out := list[:0]
 	for i := range list {
 		var c *category.Category

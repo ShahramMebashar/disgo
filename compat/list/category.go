@@ -15,7 +15,6 @@ import (
 	compatcategory "app/compat/category"
 	"app/compat/exceptions"
 	"app/compat/layout"
-	"app/domain/category"
 	"app/store/categories"
 )
 
@@ -149,8 +148,8 @@ func (h *handler) findBySlugPathWithID(path string) *categories.ListCategory {
 	for _, slug := range parts {
 		slug = url.QueryEscape(strings.ToLower(slug))
 		found = nil
-		for i := range h.cats {
-			c := &h.cats[i]
+		for i := range h.cats.All {
+			c := &h.cats.All[i]
 			if c.ParentCategoryID != parent {
 				continue
 			}
@@ -167,26 +166,19 @@ func (h *handler) findBySlugPathWithID(path string) *categories.ListCategory {
 	return found
 }
 
-func (h *handler) byID(id int64) *categories.ListCategory {
-	for i := range h.cats {
-		if h.cats[i].ID == id {
-			return &h.cats[i]
-		}
-	}
-	return nil
-}
+func (h *handler) byID(id int64) *categories.ListCategory { return h.cats.ByID(id) }
 
-func (h *handler) categoryMap() map[int64]category.Category {
-	m := make(map[int64]category.Category, len(h.cats))
-	for _, c := range h.cats {
-		m[c.ID] = c.Category
-	}
-	return m
-}
-
-// categoryURL is Category#url.
+// categoryURL is Category#url, memoized for the request.
 func (h *handler) categoryURL(c *categories.ListCategory) string {
-	return compatcategory.URL(c.Category, h.categoryMap())
+	if u, ok := h.urls[c.ID]; ok {
+		return u
+	}
+	if h.urls == nil {
+		h.urls = map[int64]string{}
+	}
+	u := compatcategory.URL(c.Category, h.cats.Map)
+	h.urls[c.ID] = u
+	return u
 }
 
 // subcategoryIDs is Category.subcategory_ids: the category and its
@@ -196,7 +188,7 @@ func (h *handler) subcategoryIDs(id int64) []int64 {
 	level := []int64{id}
 	for depth := 1; depth < int(h.s.Int("max_category_nesting")) && len(level) > 0; depth++ {
 		var next []int64
-		for _, c := range h.cats {
+		for _, c := range h.cats.All {
 			if slices.Contains(level, c.ParentCategoryID) && c.ParentCategoryID != 0 && !slices.Contains(ids, c.ID) {
 				next = append(next, c.ID)
 			}
@@ -208,11 +200,7 @@ func (h *handler) subcategoryIDs(id int64) []int64 {
 
 // allowedCategoryIDs is guardian.allowed_category_ids.
 func (h *handler) allowedCategoryIDs() []int64 {
-	all := make([]category.Category, len(h.cats))
-	for i, c := range h.cats {
-		all[i] = c.Category
-	}
-	return h.g.AllowedCategoryIDs(all)
+	return h.g.AllowedCategoryIDs(h.cats.Categories())
 }
 
 // ensureCategories loads the categories for an uncategorized list.
