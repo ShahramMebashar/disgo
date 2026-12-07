@@ -151,4 +151,8 @@ func TestLocaleBundleDigestIsNormalized(t *testing.T) {
 	if got != `<script src="/extra-locales/<digest>/en/main.js">` {
 		t.Fatalf("got %s", got)
 	}
+	mf := `<script src="/extra-locales/0ffe7a21317d2af4f704e60d5a6802a6b9fa84f4/en/mf.js?__ws=localhost">`
+	if got := string(normalizeVolatileBody([]byte(mf))); got != mf {
+		t.Fatalf("mf digest normalized: %s", got)
+	}
 }
