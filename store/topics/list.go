@@ -160,7 +160,7 @@ func List(ctx context.Context, q ListQuery) ([]ListTopic, error) {
 	if q.Search == "" {
 		return list(ctx, q)
 	}
-	return withKeywordSearchTimeout(ctx, func(ctx context.Context) ([]ListTopic, error) { return list(ctx, q) })
+	return WithKeywordSearchTimeout(ctx, func(ctx context.Context) ([]ListTopic, error) { return list(ctx, q) })
 }
 
 // keywordSearchTimeout is Topic::KeywordSearch::STATEMENT_TIMEOUT_MS.
@@ -170,9 +170,9 @@ const keywordSearchTimeout = 10_000
 // statement timeout; the action answers it as invalid parameters.
 var ErrKeywordSearchTimeout = errors.New("keyword search timed out")
 
-// withKeywordSearchTimeout is Topic::KeywordSearch#with_keyword_search_timeout:
-// the queries run in a transaction whose statement timeout is at most 10s.
-func withKeywordSearchTimeout(ctx context.Context, fn func(ctx context.Context) ([]ListTopic, error)) ([]ListTopic, error) {
+// WithKeywordSearchTimeout is Topic::KeywordSearch#with_keyword_search_timeout:
+// fn's queries run in a transaction whose statement timeout is at most 10s.
+func WithKeywordSearchTimeout(ctx context.Context, fn func(ctx context.Context) ([]ListTopic, error)) ([]ListTopic, error) {
 	out, err := db.TransactionValue(ctx, func(ctx context.Context) ([]ListTopic, error) {
 		if _, err := db.Exec(ctx, `SELECT set_config('statement_timeout', LEAST(NULLIF(setting::int, 0), ?)::text, true)
 			FROM pg_settings WHERE name = 'statement_timeout'`, keywordSearchTimeout); err != nil {
