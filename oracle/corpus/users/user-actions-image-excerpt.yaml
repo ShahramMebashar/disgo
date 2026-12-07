@@ -1,0 +1,13 @@
+# A reply with an uploaded image: the activity excerpt drops the lightbox
+# meta and keeps the lightbox link with its attributes as written.
+id: user-actions-image-excerpt
+units: ["route:GET /user_actions", "action:user_actions#index", "serializer:user_action_serializer"]
+fixture: anon
+request:
+  path: "/user_actions.json?offset=0&username=zoe_hostile&filter=5&limit=1"
+  headers:
+    Accept: "application/json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json

@@ -9,12 +9,16 @@ import (
 
 	"app/domain/excerpt"
 	"app/domain/guardian"
+	"app/domain/rburi"
 	"app/domain/topicquery"
 )
 
 // WebsiteName is UserCardSerializer#website_name: the website's host
-// without www. and its path; "" when it has no host.
+// without www. and its path; "" when URI() raises or finds no host.
 func WebsiteName(website string) string {
+	if !rburi.Valid(website) {
+		return ""
+	}
 	u, err := url.Parse(website)
 	if err != nil || u.Host == "" {
 		return ""

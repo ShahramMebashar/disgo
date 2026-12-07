@@ -61,7 +61,9 @@ func show(r *web.Request, card bool) *web.Response {
 	} else {
 		res = h.profilePage(p, []layout.PreloadEntry{{Key: "user_" + p.Username, JSON: encodePreload(root)}})
 	}
-	h.trackVisit(p)
+	if !r.URL.Query().Has("skip_track_visit") { // !params[:skip_track_visit]: any value skips
+		h.trackVisit(p)
+	}
 	return res
 }
 

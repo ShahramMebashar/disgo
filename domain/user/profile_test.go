@@ -9,10 +9,14 @@ import (
 
 func TestWebsiteName(t *testing.T) {
 	for in, want := range map[string]string{
-		"https://www.example.com/zoe": "example.com/zoe",
-		"http://example.org":          "example.org",
-		"example.com":                 "", // no host
-		"":                            "",
+		"https://www.example.com/zoe":   "example.com/zoe",
+		"http://example.org":            "example.org",
+		"example.com":                   "", // no host
+		"https://exämple.com/x":         "", // URI() raises: non-ASCII
+		"https://example.com/a b":       "", // URI() raises: a space
+		"https://example.com/<x>":       "",
+		"https://example.com/%E2%9C%93": "example.com/%E2%9C%93",
+		"":                              "",
 	} {
 		if got := user.WebsiteName(in); got != want {
 			t.Errorf("WebsiteName(%q) = %q, want %q", in, got, want)

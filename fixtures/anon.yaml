@@ -141,6 +141,11 @@ topics:
       - { user: staged_stan, raw: "A reply posted by a staged user through email." }
       - { user: suspended_sam, raw: "A reply posted before the suspension started." }
       - { user: bob, raw: "Bob answers zoe in the profiles thread." }
+      # An uploaded image as the cooker wraps it: the excerpt drops the
+      # lightbox meta and keeps the link's attributes in order.
+      - user: zoe_hostile
+        raw: "An image post with an uploaded sunset picture."
+        cooked: '<p>An image post:</p><p><div class="lightbox-wrapper"><a class="lightbox" href="/uploads/default/original/1X/abc.png" data-download-href="/uploads/default/abc" title="sunset"><img src="/uploads/default/optimized/1X/abc_2_690x388.png" alt="sunset" data-base62-sha1="abc" width="690" height="388"><div class="meta"><svg class="fa d-icon d-icon-far-image svg-icon" aria-hidden="true"><use href="#far-image"></use></svg><span class="filename">sunset</span><span class="informations">1920×1080 120 KB</span><svg class="fa d-icon d-icon-discourse-expand svg-icon" aria-hidden="true"><use href="#discourse-expand"></use></svg></div></a></div></p>'
 likes:
   - { user: bob, topic: "Topic with every kind of reply edge case", post_number: 1 }
   - { user: hidden_hank, topic: "Topic with every kind of reply edge case", post_number: 1 }

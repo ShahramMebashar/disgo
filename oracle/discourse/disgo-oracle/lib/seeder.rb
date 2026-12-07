@@ -249,6 +249,9 @@ module ::DisgoOracle
           )
         end
       raise Error, "#{ctx}: post not created" if !post&.persisted?
+      # cooked stands in for what the cook pipeline makes of an upload (a
+      # lightboxed image) without seeding the upload itself.
+      post.update_columns(cooked: r["cooked"]) if r["cooked"].present?
       @counts[:posts] += 1
       post.hide!(PostActionType.types[:inappropriate]) if r["hidden"]
       PostDestroyer.new(Discourse.system_user, post).destroy if r["deleted"]

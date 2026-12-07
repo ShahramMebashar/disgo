@@ -52,6 +52,22 @@ func TestExcerptKeepsAttributeOrder(t *testing.T) {
 	}
 }
 
+// An uploaded image: the lightbox meta goes (strip_image_wrapping), the
+// lightbox link keeps its attributes as written, media and video oneboxes
+// go too, whatever the tag's case.
+func TestExcerptStripsLightboxMetaAndMedia(t *testing.T) {
+	in := `<p>Look:</p><div class="lightbox-wrapper"><a class="lightbox" href="/o.png" data-download-href="/d" title="pic"><img src="/s.png" alt="pic" width="690"><div class="meta"><span class="filename">pic</span><span class="informations">1920×1080</span></div></a></div>` +
+		`<p>x<VIDEO src="/v.mp4"><source src="/v.mp4"></VIDEO>y<audio controls><source src="/a.mp3"></audio>z</p><div class="video-onebox"><p>gone</p></div><p class="meta">kept</p>`
+	want := `Look: <a class="lightbox" href="/o.png" data-download-href="/d" title="pic">[pic]</a>xyz kept`
+	// <p><div> closes the paragraph (an empty one), as Nokogiri's HTML5 parse does.
+	if got := excerpt.Of(`<p>Look:</p><p><div class="x"><a class="l" href="/o">pic</a></div></p>`, 300, excerpt.Options{}); got != `Look:  <a class="l" href="/o">pic</a>` {
+		t.Errorf("implied tags = %q", got)
+	}
+	if got := excerpt.Of(in, 300, excerpt.Options{KeepEmojiImages: true}); got != want {
+		t.Errorf("Of = %q\nwant %q", got, want)
+	}
+}
+
 // PrettyText.strip_links: anchors replaced by their content.
 func TestStripLinks(t *testing.T) {
 	if got := excerpt.StripLinks(`<p>see <a href="/x">the <b>site</b></a> &amp; more</p>`); got != `<p>see the <b>site</b> &amp; more</p>` {

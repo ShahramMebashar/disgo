@@ -1,0 +1,12 @@
+# skip_track_visit: the profile view is not recorded (users_controller.rb:162).
+id: u-skip-track-visit
+units: ["route:GET /u/:username.json", "action:users#show", "model:user_profile_view"]
+fixture: vol_small
+request:
+  path: "/u/user1.json?skip_track_visit=true"
+  headers:
+    Accept: "application/json"
+    X-Forwarded-For: "203.0.113.9"
+compare:
+  status: true
+  db: true

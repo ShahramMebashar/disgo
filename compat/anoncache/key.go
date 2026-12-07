@@ -112,11 +112,15 @@ func (h *helper) forcedColorMode() string {
 }
 
 // automaticallyTranslate is ContentLocalization.automatically_translate_anonymously?.
-func (h *helper) automaticallyTranslate() bool {
-	if len(h.r.Cookies()) == 0 {
+func (h *helper) automaticallyTranslate() bool { return AutomaticallyTranslate(h.r) }
+
+// AutomaticallyTranslate is ContentLocalization.automatically_translate_anonymously?:
+// true unless the visitor's automatically_translate cookie says false.
+func AutomaticallyTranslate(r *web.Request) bool {
+	if len(r.Cookies()) == 0 {
 		return true
 	}
-	return h.r.CookieValue("automatically_translate") != "false"
+	return r.CookieValue("automatically_translate") != "false"
 }
 
 // localeParam is Discourse::LOCALE_PARAM.

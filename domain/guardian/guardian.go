@@ -92,6 +92,9 @@ func New(user Principal, s *settings.Settings) *Guardian { return &Guardian{user
 // IsAdmin is Guardian#is_admin?.
 func (g *Guardian) IsAdmin() bool { return g.user.Admin() }
 
+// CurrentUserID is current_user&.id.to_i: 0 for an anonymous visitor.
+func (g *Guardian) CurrentUserID() int64 { return 0 }
+
 // IsStaff is Guardian#is_staff?.
 func (g *Guardian) IsStaff() bool { return g.user.Staff() }
 

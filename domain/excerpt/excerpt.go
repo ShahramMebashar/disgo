@@ -8,6 +8,7 @@ package excerpt
 import (
 	"html"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode/utf8"
 
@@ -58,17 +59,16 @@ func PlainText(s string) string {
 
 var tagRe = regexp.MustCompile(`<[^>]*>`)
 
-// clean is PrettyText.excerpt's fragment pass: lightbox meta, audio and
-// video removed, serialized back to HTML.
+// clean is PrettyText.excerpt's fragment pass: the fragment parsed as
+// HTML5 (Nokogiri::HTML5.fragment, so implied tags are as the reference's),
+// lightbox metadata (strip_image_wrapping), audio, video and video
+// oneboxes (strip_oneboxed_media) removed, serialized back. x/net/html
+// sorts a formatting element's attributes while building the tree (its
+// Noah's Ark search); Nokogiri keeps them as written, so the written order
+// is put back before serializing.
 func clean(s string) string {
-	// x/net/html sorts a formatting element's attributes when it parses
-	// them (its Noah's Ark search); Nokogiri keeps them as written. Only
-	// round-trip the fragment when there is something to remove.
-	if !strings.Contains(s, "<audio") && !strings.Contains(s, "<video") && !strings.Contains(s, "video-onebox") &&
-		!strings.Contains(s, "lightbox-wrapper") {
-		return s
-	}
 	body := &xhtml.Node{Type: xhtml.ElementNode, Data: "body", DataAtom: atom.Body}
+	written := writtenAttrOrder(s)
 	nodes, err := xhtml.ParseFragment(strings.NewReader(s), body)
 	if err != nil {
 		return s
@@ -79,19 +79,60 @@ func clean(s string) string {
 		if drop(n) {
 			continue
 		}
+		restoreAttrOrder(n, written)
 		_ = xhtml.Render(&b, n)
 	}
 	return b.String()
 }
 
-func hasClass(n *xhtml.Node, class string) bool {
-	for _, a := range n.Attr {
-		if a.Key == "class" {
-			for _, c := range strings.Fields(a.Val) {
-				if c == class {
-					return true
+// writtenAttrOrder maps each start tag's attributes, keyed by the tag and
+// its sorted attributes, to the order they were written in.
+func writtenAttrOrder(s string) map[string][]xhtml.Attribute {
+	out := map[string][]xhtml.Attribute{}
+	z := xhtml.NewTokenizer(strings.NewReader(s))
+	for {
+		switch z.Next() {
+		case xhtml.ErrorToken:
+			return out
+		case xhtml.StartTagToken, xhtml.SelfClosingTagToken:
+			t := z.Token()
+			if len(t.Attr) > 1 {
+				if k := attrKey(t.Data, t.Attr); out[k] == nil {
+					out[k] = t.Attr
 				}
 			}
+		}
+	}
+}
+
+func attrKey(tag string, attrs []xhtml.Attribute) string {
+	sorted := slices.Clone(attrs)
+	slices.SortFunc(sorted, func(a, b xhtml.Attribute) int {
+		return strings.Compare(a.Namespace+":"+a.Key+"="+a.Val, b.Namespace+":"+b.Key+"="+b.Val)
+	})
+	var k strings.Builder
+	k.WriteString(tag)
+	for _, a := range sorted {
+		k.WriteString("\x00" + a.Namespace + ":" + a.Key + "=" + a.Val)
+	}
+	return k.String()
+}
+
+func restoreAttrOrder(n *xhtml.Node, written map[string][]xhtml.Attribute) {
+	if n.Type == xhtml.ElementNode && len(n.Attr) > 1 {
+		if attrs, ok := written[attrKey(n.Data, n.Attr)]; ok {
+			n.Attr = slices.Clone(attrs)
+		}
+	}
+	for c := n.FirstChild; c != nil; c = c.NextSibling {
+		restoreAttrOrder(c, written)
+	}
+}
+
+func hasClass(n *xhtml.Node, class string) bool {
+	for _, a := range n.Attr {
+		if a.Key == "class" && slices.Contains(strings.Fields(a.Val), class) {
+			return true
 		}
 	}
 	return false

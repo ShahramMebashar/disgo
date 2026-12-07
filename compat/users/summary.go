@@ -6,11 +6,13 @@ import (
 	"context"
 	"sort"
 	"strconv"
+	"strings"
 	"time"
 
 	"go.laravel.com/cache"
 	"go.laravel.com/web"
 
+	"app/compat/anoncache"
 	compatposts "app/compat/posts"
 	"app/compat/request"
 	"app/domain/category"
@@ -52,8 +54,7 @@ func Summary(r *web.Request) *web.Response {
 	if !h.json && !request.XHR(r) {
 		return h.profilePage(p, nil)
 	}
-	locale := h.s.String("default_locale")
-	key := "user_summary:" + strconv.FormatInt(p.ID, 10) + ":0:" + locale + ":false" // summary_cache_key
+	key := h.summaryCacheKey(p)
 	body, err := cache.Remember(r.Context(), key, summaryTTL, func(ctx context.Context) (string, error) {
 		o, err := h.summaryJSON(ctx, p)
 		if err != nil {
@@ -66,6 +67,13 @@ func Summary(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	return h.jsonBody(body, 200)
+}
+
+// summaryCacheKey is summary_cache_key: the user, the visitor (the
+// guardian's current user), the locale and whether content is translated.
+func (h *handler) summaryCacheKey(p *users.Profile) string {
+	return strings.Join([]string{"user_summary", strconv.FormatInt(p.ID, 10), strconv.FormatInt(h.g.CurrentUserID(), 10),
+		h.s.String("default_locale"), strconv.FormatBool(anoncache.AutomaticallyTranslate(h.r))}, ":")
 }
 
 // summaryJSON is UserSummarySerializer with its root: the topics the

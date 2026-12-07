@@ -144,6 +144,14 @@ func TestUserShowJSON(t *testing.T) {
 		t.Errorf("a second view the same day counts again: %d rows, %d views", rows, views)
 	}
 	c.Get("/u/nobody.json").AssertStatus(http.StatusNotFound)
+	// skip_track_visit (any value) records nothing.
+	for _, q := range []string{"1", "false", ""} {
+		c.WithHeader("X-Forwarded-For", "203.0.113.8").Get("/u/bob.json?skip_track_visit=" + q).AssertOK()
+		c.WithHeader("X-Forwarded-For", "203.0.113.8").Get("/u/bob/card.json?skip_track_visit=" + q).AssertOK()
+	}
+	if rows, views := profileViews(t, c.Context(), 3); rows != 0 || views != 0 {
+		t.Errorf("skip_track_visit: %d rows, %d views; want none", rows, views)
+	}
 	// The Ember app's XHR names JSON first in a browser-like Accept.
 	xhr := c.WithHeader("X-Requested-With", "XMLHttpRequest").WithHeader("Accept", "application/json, text/javascript, */*; q=0.01")
 	if r := xhr.Get("/u/alice").AssertOK(); !strings.HasPrefix(r.Body, `{"user_badges":`) {
