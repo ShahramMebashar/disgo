@@ -1,0 +1,17 @@
+# A topic titled with a script tag: escaped in the title, the noscript and
+# the meta tags, raw in the preload JSON (suggested_topics: 7, see
+# t-whisper-hidden).
+id: html-topic-hostile-title
+units: ["route:GET /t/:slug/:topic_id", "action:topics#show", "serializer:topic_view_serializer"]
+fixture: anon
+settings:
+  suggested_topics: 7
+request:
+  path: "/t/script-alert-title-script-escaping-in-titles/17"
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-XSS-Protection, X-Content-Type-Options, X-Permitted-Cross-Domain-Policies, Referrer-Policy, X-Discourse-Route, Content-Type, Vary, Cross-Origin-Opener-Policy, Cache-Control, Content-Security-Policy, X-Discourse-TrackView, Link]
+  body: html+preload

@@ -3,7 +3,6 @@
 package topics
 
 import (
-	"net"
 	"net/url"
 	"strconv"
 	"strings"
@@ -24,7 +23,8 @@ func addIncomingLink(h *handler, v *topicView, referer, username string) error {
 		}
 	}
 	host, parsed, referer := parseReferer(referer)
-	if host == requestHost(h) || (userID == nil && referer == "") {
+	// Hostname has the trusted X-Forwarded-Host applied, as request.host.
+	if host == h.r.Hostname() || (userID == nil && referer == "") {
 		return nil
 	}
 	postNumber := 1
@@ -59,7 +59,7 @@ func parseReferer(referer string) (host string, parsed *url.URL, kept string) {
 		return "", nil, ""
 	}
 	u, err := url.Parse(referer)
-	if err != nil {
+	if err != nil || !rfc3986(referer) {
 		return "", nil, ""
 	}
 	kept = truncateChars(referer, 1000)
@@ -69,14 +69,26 @@ func parseReferer(referer string) (host string, parsed *url.URL, kept string) {
 	return u.Hostname(), u, kept
 }
 
-// requestHost is request.host.
-func requestHost(h *handler) string {
-	host := h.r.Host
-	if hn, _, err := net.SplitHostPort(host); err == nil {
-		return hn
+// rfc3986 is whether URI.parse (Ruby's RFC 3986 parser) accepts the
+// characters of s: unreserved and reserved characters and well-formed
+// percent escapes only. Anything else (non-ASCII, spaces) raises
+// URI::InvalidURIError, which IncomingLink.add rescues by writing nothing.
+func rfc3986(s string) bool {
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		switch {
+		case c >= 'a' && c <= 'z', c >= 'A' && c <= 'Z', c >= '0' && c <= '9':
+		case strings.IndexByte("-._~:/?#[]@!$&'()*+,;=", c) >= 0:
+		case c == '%' && i+2 < len(s) && isHex(s[i+1]) && isHex(s[i+2]):
+			i += 2
+		default:
+			return false
+		}
 	}
-	return host
+	return true
 }
+
+func isHex(c byte) bool { return c >= '0' && c <= '9' || c >= 'a' && c <= 'f' || c >= 'A' && c <= 'F' }
 
 // defaultPort is URI#port: the explicit port, else the scheme's.
 func defaultPort(u *url.URL) int {

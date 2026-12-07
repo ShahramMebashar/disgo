@@ -1,0 +1,12 @@
+# The hostile-title topic as JSON: title raw, fancy_title escaped.
+id: t-hostile-title-json
+units: ["route:GET /t/:slug/:topic_id.:format", "action:topics#show", "serializer:topic_view_serializer", "serializer:concerns/localized_fancy_topic_title_mixin"]
+fixture: anon
+settings:
+  suggested_topics: 7
+request:
+  path: "/t/script-alert-title-script-escaping-in-titles/17.json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

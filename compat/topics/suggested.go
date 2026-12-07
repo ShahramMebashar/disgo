@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"app/compat/list"
+	"app/domain/category"
 	"app/domain/rbjson"
 	"app/domain/topicquery"
 	"app/domain/topicview"
@@ -31,6 +32,7 @@ func (v *topicView) suggested() ([]rbjson.Object, error) {
 		if rows, err = v.randomSuggested(b.Left(), b.Excluded(), categoryTopicIDs); err != nil {
 			return nil, err
 		}
+		rows = v.discoverable(rows)
 		cands := make([]topicview.Candidate, len(rows))
 		for i := range rows {
 			cands[i] = topicview.Candidate{ID: rows[i].ID, CategoryID: rows[i].CategoryID, Visible: rows[i].Visible}
@@ -50,6 +52,23 @@ func (v *topicView) suggested() ([]rbjson.Object, error) {
 		return []rbjson.Object{}, nil
 	}
 	return list.Suggested(v.ctx, s, user.Context{Settings: s, Hostname: v.px.Avatar.Hostname}, v.h.base, picked)
+}
+
+// discoverable drops any row the guardian would not list. The SQL already
+// secures the rows; the pool comes from the system guardian, so a gap in
+// it must not leak a restricted topic.
+func (v *topicView) discoverable(rows []storetopics.ListTopic) []storetopics.ListTopic {
+	out := rows[:0]
+	for i := range rows {
+		var c *category.Category
+		if rows[i].CategoryID != nil {
+			c = v.cats.Full(*rows[i].CategoryID)
+		}
+		if v.h.g.CanDiscoverTopic(rows[i].Facts(c)) {
+			out = append(out, rows[i])
+		}
+	}
+	return out
 }
 
 // categoryTopicIDs is Category.topic_ids.

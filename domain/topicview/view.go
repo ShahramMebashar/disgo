@@ -26,6 +26,7 @@ type StreamPost struct {
 	DaysAgo    int   `db:"days_ago"`
 	PostType   int   `db:"post_type"`
 	Deleted    bool  `db:"deleted"`
+	Hidden     bool  `db:"hidden"`
 	UserID     int64 `db:"user_id"`
 }
 

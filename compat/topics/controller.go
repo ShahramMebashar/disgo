@@ -8,6 +8,7 @@ package topics
 import (
 	"net/http"
 	"net/url"
+	"path"
 	"regexp"
 	"slices"
 	"strconv"
@@ -128,7 +129,7 @@ func Route(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	h := &handler{r: r, p: p, s: s, g: guardian.New(guardian.Anonymous(s), s),
-		json: p.json || request.JSONFormat(r) || request.XHR(r),
+		json: p.json || jsonFormat(r),
 		base: strings.TrimSuffix(services.From(r.Context()).BaseURL, "/")}
 	if h.g.LoginRequired() { // redirect_to_login_if_required
 		if h.json || p.action != "show" {
@@ -168,7 +169,7 @@ func (h *handler) fail(f failure) *web.Response {
 			o.Slug = strings.ReplaceAll(h.p.id, "-", " ")
 		}
 	}
-	if h.json {
+	if h.json || request.XHR(h.r) { // show_json_errors
 		return exceptions.JSON(h.r, o, f.extras && !f.notLoggedIn)
 	}
 	return exceptions.HTML(h.r, o)
@@ -176,6 +177,26 @@ func (h *handler) fail(f failure) *web.Response {
 
 // notFound is Discourse::NotFound for the action.
 func (h *handler) notFound() *web.Response { return h.fail(failure{extras: h.p.action == "show"}) }
+
+// jsonFormat is request.format.json? as Rails resolves it: the extension,
+// else the Accept header's first type, which an XHR request is trusted
+// with even when it looks like a browser's (valid_accept_header).
+func jsonFormat(r *web.Request) bool {
+	if ext := path.Ext(r.URL.Path); ext != "" {
+		return ext == ".json"
+	}
+	accept := r.Header.Get("Accept")
+	if !request.XHR(r) || accept == "" {
+		return request.AcceptsJSON(r)
+	}
+	first, _, _ := strings.Cut(accept, ",")
+	first, _, _ = strings.Cut(first, ";")
+	switch strings.TrimSpace(first) {
+	case "application/json", "text/x-json", "application/jsonrequest":
+		return true
+	}
+	return false
+}
 
 // redirect is redirect_to with a path: an empty 301 to the absolute URL.
 func (h *handler) redirect(path string) *web.Response {
@@ -225,7 +246,7 @@ func (h *handler) showView(page int64) (*topicView, *web.Response) {
 	}
 	printing := h.p.print || q.Get("print") == "true"
 	if printing && h.s.Int("max_prints_per_hour_per_user") == 0 {
-		return nil, h.fail(failure{extras: true}) // InvalidAccess, hidden as NotFound
+		return nil, h.fail(failure{forbidden: true, extras: true}) // InvalidAccess, raised before TopicView
 	}
 	opts := viewOptions{postNumber: h.postNumberParam(), page: page, print: printing, filters: h.filters(),
 		includeSuggested: true}
@@ -250,9 +271,7 @@ func (h *handler) showView(page int64) (*topicView, *web.Response) {
 func (h *handler) perform(v *topicView) *web.Response {
 	q := h.r.URL.Query()
 	if !h.json {
-		if err := h.trackVisit(v); err != nil {
-			return web.Fail(err)
-		}
+		h.trackVisit(v)
 	}
 	if q.Has("replies_to_post_number") || q.Has("filter_upwards_post_id") || q.Has("filter_top_level_replies") || v.nextPage() > 0 {
 		v.includeSuggested = false

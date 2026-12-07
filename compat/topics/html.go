@@ -3,6 +3,7 @@
 package topics
 
 import (
+	"log/slog"
 	"math"
 	"regexp"
 	"strconv"
@@ -445,11 +446,15 @@ func present(s *string) bool { return s != nil && strings.TrimSpace(*s) != "" }
 
 // trackVisit is track_visit_to_topic's IncomingLink.add for an anonymous
 // HTML visit with a referer or ?u=.
-func (h *handler) trackVisit(v *topicView) error {
+func (h *handler) trackVisit(v *topicView) {
 	username := h.r.URL.Query().Get("u")
 	if strings.Contains(username, "\x00") {
 		username = ""
 	}
 	referer := h.r.Header.Get("Referer")
-	return addIncomingLink(h, v, referer, username)
+	if err := addIncomingLink(h, v, referer, username); err != nil {
+		// The reference writes the link in Scheduler::Defer: a failed write
+		// never fails the page.
+		slog.WarnContext(h.r.Context(), "adding an incoming link failed", "topic_id", v.topic.ID, "error", err)
+	}
 }

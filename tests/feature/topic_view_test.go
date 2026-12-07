@@ -10,6 +10,7 @@ import (
 
 	"go.laravel.com/db"
 	"go.laravel.com/laraveltest"
+	"go.laravel.com/redis"
 )
 
 // seedTopicView is the list forum plus a 25-post topic (20) in General:
@@ -323,5 +324,82 @@ func TestTopicHTMLVisitFromAnotherSiteAddsIncomingLink(t *testing.T) {
 	counts, err := db.SelectOne[int](c.Context(), `select incoming_link_count from topics where id = 20`)
 	if err != nil || counts != 1 {
 		t.Fatalf("topic incoming_link_count %d (%v)", counts, err)
+	}
+}
+
+// A referer Ruby's URI.parse refuses (non-ASCII, spaces) writes nothing,
+// and one whose host does not fit incoming_domains fails the deferred
+// write in the reference: neither ever fails the page.
+func TestTopicHTMLCraftedReferersNeverFailThePage(t *testing.T) {
+	c := topicClient(t)
+	browser := c.WithHeader("User-Agent", browserUA).WithHeader("Accept", "text/html")
+	for _, ref := range []string{
+		"https://" + strings.Repeat("a", 150) + ".example.com/x",
+		"https://www.example.com/" + strings.Repeat("é", 900),
+		"https://www.example.com/a b",
+	} {
+		browser.WithHeader("Referer", ref).Get("/t/long-topic/20").AssertStatus(http.StatusOK)
+	}
+	for _, table := range []string{"incoming_links", "incoming_referers", "incoming_domains"} {
+		c.AssertDatabaseCount(table, 0)
+	}
+}
+
+func TestTopicSuggestedNeverOffersRestrictedTopics(t *testing.T) {
+	c := topicClient(t)
+	ctx := c.Context()
+	mustExec(t, ctx, `insert into categories (id, name, name_lower, slug, user_id, position, color, parent_category_id, read_restricted, created_at, updated_at)
+		values (7, 'Secret Sub', 'secret sub', 'secret-sub', -1, 6, 'E45735', 4, true, now(), now())`)
+	mustExec(t, ctx, `insert into category_groups (category_id, group_id, permission_type, created_at, updated_at) values (7, 3, 1, now(), now())`)
+	mustExec(t, ctx, `insert into topics (id, title, fancy_title, slug, user_id, last_post_user_id, category_id, archetype, posts_count,
+			created_at, updated_at, bumped_at, last_posted_at, visible) values
+		(22, 'Secret topic', 'Secret topic', 'secret', 1, 1, 7, 'regular', 1, now(), now(), now(), now(), true)`)
+	mustExec(t, ctx, `insert into posts (id, user_id, topic_id, post_number, raw, cooked, created_at, updated_at, sort_order, last_version_at)
+		values (400, 1, 22, 1, 'raw', '<p>secret</p>', now(), now(), 1, now())`)
+	// The cached random pools name the restricted topics too.
+	if err := redis.From(ctx).RPush(ctx, "default:random_topic_cache_", 22, 15, 17).Err(); err != nil {
+		t.Fatal(err)
+	}
+	if err := redis.From(ctx).RPush(ctx, "default:random_topic_cache_4", 22, 15, 17).Err(); err != nil {
+		t.Fatal(err)
+	}
+	body := c.Get("/t/21.json").Body
+	var v struct {
+		Suggested []struct{ ID int64 } `json:"suggested_topics"`
+	}
+	if err := json.Unmarshal([]byte(body), &v); err != nil {
+		t.Fatal(err)
+	}
+	if len(v.Suggested) == 0 {
+		t.Fatalf("no suggested topics: %s", body)
+	}
+	for _, s := range v.Suggested {
+		if s.ID == 22 || s.ID == 15 {
+			t.Fatalf("restricted topic %d suggested", s.ID)
+		}
+	}
+}
+
+func TestTopicPrintDisabledIsForbidden(t *testing.T) {
+	c := topicClient(t)
+	mustExec(t, c.Context(), `insert into site_settings (name, data_type, value, created_at, updated_at) values
+		('max_prints_per_hour_per_user', 3, '0', now(), now())`)
+	r := c.Get("/t/long-topic/20.json?print=true")
+	r.AssertStatus(http.StatusForbidden)
+	if !strings.Contains(r.Body, `"error_type":"invalid_access"`) {
+		t.Fatalf("print: %s", r.Body)
+	}
+}
+
+func TestTopicXHRAskingForHTMLGetsHTML(t *testing.T) {
+	c := topicClient(t)
+	r := c.WithHeader("X-Requested-With", "XMLHttpRequest").WithHeader("Accept", "text/html").Get("/t/long-topic/20")
+	r.AssertStatus(http.StatusOK)
+	if !strings.HasPrefix(r.Header.Get("Content-Type"), "text/html") {
+		t.Fatalf("content type %q", r.Header.Get("Content-Type"))
+	}
+	r = c.WithHeader("X-Requested-With", "XMLHttpRequest").WithHeader("Accept", "application/json").Get("/t/long-topic/20")
+	if !strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
+		t.Fatalf("XHR JSON content type %q", r.Header.Get("Content-Type"))
 	}
 }

@@ -140,9 +140,11 @@ func (x *Context) Load(ctx context.Context, list []store.Post, extraUsers []int6
 }
 
 func unique(ids []int64) []int64 {
+	seen := make(map[int64]bool, len(ids))
 	var out []int64
 	for _, id := range ids {
-		if !slices.Contains(out, id) {
+		if !seen[id] {
+			seen[id] = true
 			out = append(out, id)
 		}
 	}

@@ -67,7 +67,7 @@ func unfiltered(topicID int64, g *guardian.Guardian) (string, []any) {
 
 const streamColumns = `select posts.id, posts.post_number, posts.sort_order,
 	(EXTRACT(EPOCH FROM CURRENT_TIMESTAMP - posts.created_at) / 86400)::INT as days_ago, posts.post_type,
-	posts.deleted_at is not null as deleted, coalesce(posts.user_id, 0) as user_id from posts`
+	posts.deleted_at is not null as deleted, posts.hidden, coalesce(posts.user_id, 0) as user_id from posts`
 
 // Stream is filtered_post_stream: the visible posts in sort order with
 // their age in days, narrowed by the filters. topic is the topic's
@@ -85,7 +85,8 @@ func Stream(ctx context.Context, topic *guardian.TopicFacts, g *guardian.Guardia
 	}
 	out := rows[:0]
 	for _, p := range rows {
-		if g.CanSeeStreamPost(guardian.PostFacts{ID: p.ID, UserID: p.UserID, Topic: topic, PostType: p.PostType, Deleted: p.Deleted}) {
+		if g.CanSeeStreamPost(guardian.PostFacts{ID: p.ID, UserID: p.UserID, Topic: topic, PostType: p.PostType, Deleted: p.Deleted,
+			Hidden: p.Hidden}) {
 			out = append(out, p)
 		}
 	}

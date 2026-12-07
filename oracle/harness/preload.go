@@ -184,12 +184,17 @@ func orAbsent(v string, ok bool) string {
 
 // Per-request values both apps randomize (research §3).
 var (
-	nonceAttrRe = regexp.MustCompile(`(\s)nonce="[^"]*"`)
-	nonceCSPRe  = regexp.MustCompile(`'nonce-[^']*'`)
+	// Nonces are SecureRandom.alphanumeric(25); anything else (an
+	// unreplaced placeholder) stays in the body and is compared.
+	nonceAttrRe = regexp.MustCompile(`(\s)nonce="[A-Za-z0-9]{25}"`)
+	nonceCSPRe  = regexp.MustCompile(`'nonce-[A-Za-z0-9]{25}'`)
 	// A page embedded in a JSON string (extras.html) escapes its quotes.
-	nonceJSONRe = regexp.MustCompile(`(\s)nonce=\\"[^"\\]*\\"`)
-	trackViewRe = regexp.MustCompile(`(<meta name="discourse-track-view-session-id" content=")[^"]*"`)
-	csrfRe      = regexp.MustCompile(`("csrf":")([^"]*)"`)
+	nonceJSONRe = regexp.MustCompile(`(\s)nonce=\\"[A-Za-z0-9]{25}\\"`)
+	// placeholderRe is a placeholder the Injector should have replaced
+	// (CSP nonce, track-view session id).
+	placeholderRe = regexp.MustCompile(`\[\[[a-z_]+_placeholder_[0-9a-f]*\]\]`)
+	trackViewRe   = regexp.MustCompile(`(<meta name="discourse-track-view-session-id" content=")[^"]*"`)
+	csrfRe        = regexp.MustCompile(`("csrf":")([^"]*)"`)
 	// The layout links the locale bundles by content digest. Disgo's main
 	// bundle is the reference's rebranded (ADR 0007), so its digest differs
 	// by design; the other bundles' digests match and stay compared.
@@ -216,4 +221,21 @@ func normalizeVolatileHeader(name, v string) string {
 	}
 	v = sessionRe.ReplaceAllString(v, "${1}${2}<session>")
 	return nonceCSPRe.ReplaceAllString(v, "'nonce-<nonce>'")
+}
+
+// placeholderLeaks reports any unreplaced placeholder in Disgo's body or
+// headers: whatever the reference sends, Disgo must never ship one.
+func placeholderLeaks(body []byte, headers http.Header) []Difference {
+	var out []Difference
+	if m := placeholderRe.Find(body); m != nil {
+		out = append(out, Difference{"leak:body", absent, string(m)})
+	}
+	for name, vals := range headers {
+		for _, v := range vals {
+			if m := placeholderRe.FindString(v); m != "" {
+				out = append(out, Difference{"leak:header:" + name, absent, m})
+			}
+		}
+	}
+	return out
 }

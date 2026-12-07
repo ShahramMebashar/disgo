@@ -103,11 +103,11 @@ func TestPreloadModeReportsMissingKeysOrderAndScript(t *testing.T) {
 }
 
 func TestVolatileNormalizersApplyToBothSides(t *testing.T) {
-	ref := doc(`{}`, `<meta name="discourse-track-view-session-id" content="AAAA"><script nonce="n1">x</script>`)
-	dis := doc(`{}`, `<meta name="discourse-track-view-session-id" content="BBBB"><script nonce="n2">x</script>`)
+	ref := doc(`{}`, `<meta name="discourse-track-view-session-id" content="AAAA"><script nonce="k4NLyuNgfYtSWJ801JSyPtQlE">x</script>`)
+	dis := doc(`{}`, `<meta name="discourse-track-view-session-id" content="BBBB"><script nonce="OxMuCO4yFzhkdaBLZNYiD8S9j">x</script>`)
 	s := sidesWith(ref, dis)
-	s[0].resp.headers.Set("Content-Security-Policy", "script-src 'nonce-abc' 'strict-dynamic'")
-	s[1].resp.headers.Set("Content-Security-Policy", "script-src 'nonce-xyz' 'strict-dynamic'")
+	s[0].resp.headers.Set("Content-Security-Policy", "script-src 'nonce-k4NLyuNgfYtSWJ801JSyPtQlE' 'strict-dynamic'")
+	s[1].resp.headers.Set("Content-Security-Policy", "script-src 'nonce-OxMuCO4yFzhkdaBLZNYiD8S9j' 'strict-dynamic'")
 	s[0].resp.headers.Set("X-Request-Id", "1")
 	s[1].resp.headers.Set("X-Request-Id", "2")
 	s[0].resp.headers.Set("X-Runtime", "0.1")
@@ -124,8 +124,8 @@ func TestVolatileNormalizersApplyToBothSides(t *testing.T) {
 }
 
 func TestNonceNormalizerIgnoresOtherAttributes(t *testing.T) {
-	got := string(normalizeVolatileBody([]byte(`<script nonce="a" data-nonce="b">`)))
-	if got != `<script nonce="<nonce>" data-nonce="b">` {
+	got := string(normalizeVolatileBody([]byte(`<script nonce="k4NLyuNgfYtSWJ801JSyPtQlE" data-nonce="OxMuCO4yFzhkdaBLZNYiD8S9j">`)))
+	if got != `<script nonce="<nonce>" data-nonce="OxMuCO4yFzhkdaBLZNYiD8S9j">` {
 		t.Fatalf("got %s", got)
 	}
 }
@@ -158,9 +158,35 @@ func TestLocaleBundleDigestIsNormalized(t *testing.T) {
 }
 
 func TestJSONEscapedNonceNormalized(t *testing.T) {
-	a := normalizeVolatileBody([]byte(`{"html":"<script src=\"x\" nonce=\"abc123\"></script>"}`))
-	b := normalizeVolatileBody([]byte(`{"html":"<script src=\"x\" nonce=\"zzz999\"></script>"}`))
+	a := normalizeVolatileBody([]byte(`{"html":"<script src=\"x\" nonce=\"k4NLyuNgfYtSWJ801JSyPtQlE\"></script>"}`))
+	b := normalizeVolatileBody([]byte(`{"html":"<script src=\"x\" nonce=\"OxMuCO4yFzhkdaBLZNYiD8S9j\"></script>"}`))
 	if string(a) != string(b) {
 		t.Fatalf("escaped nonces differ after normalization: %s vs %s", a, b)
+	}
+}
+
+func TestPlaceholderNoncesAreNotNormalized(t *testing.T) {
+	ph := "[[csp_nonce_placeholder_18c31c080824006b5719ea477af4b361]]"
+	for _, body := range []string{
+		`<script nonce="` + ph + `"></script>`,
+		`{"html":"<script nonce=\"` + ph + `\"></script>"}`,
+	} {
+		if got := string(normalizeVolatileBody([]byte(body))); !strings.Contains(got, ph) {
+			t.Errorf("a placeholder was normalized away: %s", got)
+		}
+	}
+	if got := normalizeVolatileHeader("Content-Security-Policy", "script-src 'nonce-"+ph+"'"); !strings.Contains(got, ph) {
+		t.Errorf("a placeholder nonce in the CSP was normalized away: %s", got)
+	}
+}
+
+func TestPlaceholderLeaksFailTheComparison(t *testing.T) {
+	h := http.Header{"Content-Security-Policy": {"script-src 'nonce-[[csp_nonce_placeholder_ab12]]'"}}
+	d := placeholderLeaks([]byte(`<meta content="[[track_view_session_id_placeholder_ff00]]">`), h)
+	if len(d) != 2 {
+		t.Fatalf("leaks = %+v, want the body and the header", d)
+	}
+	if d := placeholderLeaks([]byte(`<script nonce="k4NLyuNgfYtSWJ801JSyPtQlE">`), http.Header{}); len(d) != 0 {
+		t.Fatalf("no leak expected: %+v", d)
 	}
 }

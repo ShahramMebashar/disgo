@@ -317,6 +317,7 @@ func dbDiffs(ctx context.Context, cfg Config, sides []*side) ([]Difference, erro
 func responseDiffs(cfg Config, c Case, sides []*side) []Difference {
 	var diffs []Difference
 	ref, dis := sides[0].resp, sides[1].resp
+	diffs = append(diffs, placeholderLeaks(dis.body, dis.headers)...)
 	if c.Compare.Status && ref.status != dis.status {
 		diffs = append(diffs, Difference{"status", fmt.Sprint(ref.status), fmt.Sprint(dis.status)})
 	}
