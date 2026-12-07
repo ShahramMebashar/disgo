@@ -31,6 +31,11 @@ type meta struct {
 	SVGSpriteVersion   string            `json:"svg_sprite_version"`
 	HighlightJSVersion string            `json:"highlight_js_version"`
 	Stylesheets        []string          `json:"stylesheets"`
+	// AssetVersion is Discourse.assets_digest and LetterAvatarVersion
+	// LetterAvatar.version, both computed at runtime by the reference and
+	// read off its layout when vendoring.
+	AssetVersion        string `json:"asset_version"`
+	LetterAvatarVersion string `json:"letter_avatar_version"`
 }
 
 var (

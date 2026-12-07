@@ -92,13 +92,42 @@ var (
 	defaultServerOnce sync.Once
 )
 
+func defaultLocales() (*Server, error) {
+	defaultServerOnce.Do(func() { defaultServer, defaultServerErr = NewServer(resources.Locales) })
+	return defaultServer, defaultServerErr
+}
+
+// URL is ExtraLocalesController.url(bundle, locale:) without a CDN or base
+// path: the bundle's digest path, with ?__ws=<hostname> for the
+// site-specific bundles (mf, overrides).
+func URL(bundle, locale, hostname string) (string, error) {
+	s, err := defaultLocales()
+	if err != nil {
+		return "", err
+	}
+	b := s.locales[locale][bundle]
+	if b == nil {
+		return "", fs.ErrNotExist
+	}
+	if bundle != overridesBundle {
+		if err := b.load(s.fsys, locale+"/"+bundle+".js"); err != nil {
+			return "", err
+		}
+	}
+	u := "/extra-locales/" + b.digest + "/" + locale + "/" + bundle + ".js"
+	if bundle == overridesBundle || bundle == "mf" {
+		u += "?__ws=" + hostname
+	}
+	return u, nil
+}
+
 // Show ports ExtraLocalesController#show (extra_locales_controller.rb:98-114).
 func Show(r *web.Request) *web.Response {
-	defaultServerOnce.Do(func() { defaultServer, defaultServerErr = NewServer(resources.Locales) })
-	if defaultServerErr != nil {
+	s, err := defaultLocales()
+	if err != nil {
 		return web.Text("locale bundles unavailable").WithStatus(500)
 	}
-	return defaultServer.Show(r.PathValue("digest"), r.PathValue("locale"), r.PathValue("bundle"))
+	return s.Show(r.PathValue("digest"), r.PathValue("locale"), r.PathValue("bundle"))
 }
 
 // Show answers a bundle request. The bundle name may carry the .js format

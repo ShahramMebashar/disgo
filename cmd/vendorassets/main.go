@@ -71,8 +71,12 @@ type Meta struct {
 	SVGSpriteVersion   string            `json:"svg_sprite_version"`
 	HighlightJSVersion string            `json:"highlight_js_version"`
 	Stylesheets        []string          `json:"stylesheets"`
-	Rebranded          []string          `json:"rebranded"`    // files the asset rebrand pass changed
-	BrandImages        []string          `json:"brand_images"` // placeholder Disgo images over kept paths
+	// AssetVersion (Discourse.assets_digest) and LetterAvatarVersion
+	// (LetterAvatar.version) are runtime values the layout's setup data carries.
+	AssetVersion        string   `json:"asset_version"`
+	LetterAvatarVersion string   `json:"letter_avatar_version"`
+	Rebranded           []string `json:"rebranded"`    // files the asset rebrand pass changed
+	BrandImages         []string `json:"brand_images"` // placeholder Disgo images over kept paths
 }
 
 func vendor(o options) error {
@@ -229,6 +233,8 @@ var (
 	themeJSRe    = regexp.MustCompile(`src="(/theme-javascripts/([0-9a-f]{40})\.js)\?__ws=[^"]*"`)
 	svgSpriteRe  = regexp.MustCompile(`data-svg-sprite-path="(/svg-sprite/[^/"]+/svg--1-([0-9a-f]{40})\.js)"`)
 	highlightRe  = regexp.MustCompile(`data-highlight-js-path="(/highlight-js/[^/"]+/([0-9a-f]{40})\.js)"`)
+	assetVerRe   = regexp.MustCompile(`data-asset-version="([0-9a-f]+)"`)
+	letterVerRe  = regexp.MustCompile(`data-letter-avatar-version="([^"]+)"`)
 )
 
 // fetchDynamic reads the asset URLs off a baseline home page (as a browser:
@@ -243,9 +249,12 @@ func fetchDynamic(o options, meta *Meta) error {
 	themes := themeJSRe.FindAllStringSubmatch(string(home), -1)
 	svg := svgSpriteRe.FindStringSubmatch(string(home))
 	hl := highlightRe.FindStringSubmatch(string(home))
-	if len(css) == 0 || len(themes) == 0 || svg == nil || hl == nil {
-		return errors.New("home page lacks stylesheet, theme, sprite or highlight.js links (is the oracle up and at the basic fixture?)")
+	assetVer := assetVerRe.FindStringSubmatch(string(home))
+	letterVer := letterVerRe.FindStringSubmatch(string(home))
+	if len(css) == 0 || len(themes) == 0 || svg == nil || hl == nil || assetVer == nil || letterVer == nil {
+		return errors.New("home page lacks stylesheet, theme, sprite, highlight.js links or setup data (is the oracle up and at the basic fixture?)")
 	}
+	meta.AssetVersion, meta.LetterAvatarVersion = assetVer[1], letterVer[1]
 	for _, m := range css {
 		if err := fetchTo(o, m[1], filepath.Join("css", m[2]+".css")); err != nil {
 			return err

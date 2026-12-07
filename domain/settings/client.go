@@ -111,6 +111,11 @@ func (l localeValue) object() object {
 	return object{{Key: "native_name", Val: native}, {Key: "value", Val: l.value}, {Key: "name", Val: "languages." + l.value + ".name"}}
 }
 
+// UploadOf is the upload an upload setting points at (SiteSetting.<name>).
+func (s *Settings) UploadOf(name string) (Upload, bool) {
+	return s.upload(s.Value(name))
+}
+
 // UploadURL is the URL of the upload an upload setting points at (SiteSetting.<name>.url).
 func (s *Settings) UploadURL(name string) (string, bool) {
 	u, ok := s.upload(s.Value(name))

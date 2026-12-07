@@ -8,10 +8,12 @@
 package assets
 
 import (
+	"bytes"
 	"encoding/json"
 	"io/fs"
 	"maps"
 	"os"
+	"slices"
 	"strings"
 	"sync"
 
@@ -26,6 +28,9 @@ const manifestPath = "ember/manifest/manifest.json"
 type Ember struct {
 	chunks    map[string][]string
 	importMap map[string]string
+	// importOrder is the manifest's importMap pairs in file order, the
+	// order generate_import_map writes them.
+	importOrder [][2]string
 }
 
 type manifest struct {
@@ -89,7 +94,42 @@ func parseEmber(raw []byte) (*Ember, error) {
 	for stable, real := range m.ImportMap {
 		e.importMap[logicalName(stable)] = logicalName(real)
 	}
+	order, err := importMapOrder(raw)
+	if err != nil {
+		return nil, err
+	}
+	e.importOrder = order
 	return e, nil
+}
+
+// importMapOrder reads the manifest's importMap pairs in file order.
+func importMapOrder(raw []byte) ([][2]string, error) {
+	var top map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &top); err != nil {
+		return nil, err
+	}
+	im, ok := top["importMap"]
+	if !ok {
+		return nil, nil
+	}
+	dec := json.NewDecoder(bytes.NewReader(im))
+	if _, err := dec.Token(); err != nil {
+		return nil, err
+	}
+	var out [][2]string
+	for dec.More() {
+		k, err := dec.Token()
+		if err != nil {
+			return nil, err
+		}
+		var v string
+		if err := dec.Decode(&v); err != nil {
+			return nil, err
+		}
+		key, _ := k.(string)
+		out = append(out, [2]string{logicalName(key), logicalName(v)})
+	}
+	return out, nil
 }
 
 // deepImports is EmberAssets.deep_imports_for: the chunk, then depth first
@@ -121,6 +161,12 @@ func (e *Ember) ScriptChunks(entry string) []string {
 // content-hashed ones (a copy).
 func (e *Ember) ImportMap() map[string]string {
 	return maps.Clone(e.importMap)
+}
+
+// ImportMapOrdered is EmberAssets.import_map in manifest order: pairs of
+// stable and content-hashed logical names.
+func (e *Ember) ImportMapOrdered() [][2]string {
+	return slices.Clone(e.importOrder)
 }
 
 // AssetPath is script_asset_path without a CDN: the URL a logical chunk

@@ -2,35 +2,26 @@ package site
 
 import (
 	"context"
-	"errors"
 	"strconv"
 	"time"
 
 	"go.laravel.com/redis"
+
+	"app/store/messagebus"
 )
 
 // Redis keys of Site.json_for's anonymous cache (app/models/site.rb:275-304).
-// Discourse.redis namespaces keys with the site name ("default:"); the
-// MessageBus backlog id key is message_bus's redis backend format
-// ("__mb_backlog_id_n_<channel>$|$<site id>").
+// Discourse.redis namespaces keys with the site name ("default:").
 const (
 	jsonKey      = "default:site_json"
 	seqKey       = "default:site_json_seq"
 	versionKey   = "default:site_json_version"
-	siteJSONSeq  = "__mb_backlog_id_n_/site_json$|$default"
 	anonCacheTTL = 1800 * time.Second
 )
 
 // SiteJSONSeq is MessageBus.last_id("/site_json"): 0 without a backlog.
 func SiteJSONSeq(ctx context.Context) (int64, error) {
-	v, err := redis.From(ctx).Get(ctx, siteJSONSeq).Result()
-	if errors.Is(err, redis.Nil) {
-		return 0, nil
-	}
-	if err != nil {
-		return 0, err
-	}
-	return strconv.ParseInt(v, 10, 64)
+	return messagebus.LastID(ctx, "/site_json")
 }
 
 // CachedSiteJSON returns the cached anonymous JSON when it was stored for

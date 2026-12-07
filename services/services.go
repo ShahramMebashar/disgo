@@ -2,6 +2,7 @@ package services
 
 import (
 	"context"
+	"time"
 
 	laravel "go.laravel.com"
 	"go.laravel.com/config"
@@ -20,6 +21,10 @@ type Services struct {
 	SMTPAddress string
 	// Revision identifies the build (Discourse.git_version): buildinfo.Revision.
 	Revision string
+	// LongPollingInterval is MessageBus.long_polling_interval
+	// (GlobalSetting.long_polling_interval, 25 s): how long a poll with
+	// nothing to deliver stays open. DISGO_LONG_POLLING_INTERVAL in ms.
+	LongPollingInterval time.Duration
 }
 
 // New builds Services from the environment.
@@ -35,10 +40,11 @@ func New(env *config.Env, app *laravel.App) Services {
 		revision = "dev"
 	}
 	return Services{
-		Revision:    revision,
-		ClusterName: env.String("DISGO_CLUSTER_NAME", ""),
-		BaseURL:     env.String("DISGO_BASE_URL", "http://localhost"),
-		SMTPAddress: env.String("DISCOURSE_SMTP_ADDRESS", ""),
+		Revision:            revision,
+		ClusterName:         env.String("DISGO_CLUSTER_NAME", ""),
+		BaseURL:             env.String("DISGO_BASE_URL", "http://localhost"),
+		SMTPAddress:         env.String("DISCOURSE_SMTP_ADDRESS", ""),
+		LongPollingInterval: time.Duration(env.Int("DISGO_LONG_POLLING_INTERVAL", 25000)) * time.Millisecond,
 	}
 }
 
