@@ -30,3 +30,21 @@ func TestExcerptText(t *testing.T) {
 		t.Errorf("PlainText = %q", got)
 	}
 }
+
+// UserProfile#bio_excerpt's options: links kept, paragraphs as <br> and
+// emoji images kept (keep_newlines, keep_emoji_images).
+func TestExcerptKeepNewlinesAndEmojiImages(t *testing.T) {
+	o := excerpt.Options{KeepNewlines: true, KeepEmojiImages: true}
+	in := `<p><strong>Hi</strong> &amp; <a href="https://example.com" rel="nofollow">site</a></p><p>two <img src="/e.png" class="emoji" alt=":wave:"></p>`
+	want := `Hi &amp; <a href="https://example.com" rel="nofollow">site</a><br>two <img src="/e.png" class="emoji" alt=":wave:"><br>`
+	if got := excerpt.Of(in, 350, o); got != want {
+		t.Errorf("Of = %q\nwant %q", got, want)
+	}
+}
+
+// PrettyText.strip_links: anchors replaced by their content.
+func TestStripLinks(t *testing.T) {
+	if got := excerpt.StripLinks(`<p>see <a href="/x">the <b>site</b></a> &amp; more</p>`); got != `<p>see the <b>site</b> &amp; more</p>` {
+		t.Errorf("StripLinks = %q", got)
+	}
+}

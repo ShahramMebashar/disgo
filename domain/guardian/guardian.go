@@ -285,12 +285,44 @@ func (g *Guardian) newUserProfileVisible(u UserFacts, hidden bool) (visible, dec
 // staged users count as every level.
 func hasTrustLevel(u UserFacts, level int) bool { return u.Staff || u.Staged || u.TrustLevel >= level }
 
-// CanSeeUserActions is user_guardian.rb:312-316 with no private action types requested.
-func (g *Guardian) CanSeeUserActions(UserFacts) bool {
+// privateActionTypes is UserAction.private_types: was_liked, response,
+// mention, quote and edit.
+var privateActionTypes = []int{2, 6, 7, 9, 11}
+
+// PrivateActionTypes is UserAction.private_types.
+func PrivateActionTypes() []int { return slices.Clone(privateActionTypes) }
+
+// CanSeeUserActions is user_guardian.rb:312-316 (is_me? needs an
+// authenticated principal): no private action type among actionTypes.
+func (g *Guardian) CanSeeUserActions(_ UserFacts, actionTypes []int) bool {
 	if !g.user.Anonymous() && g.user.Admin() {
 		return true
 	}
-	return !g.s.Bool("hide_user_activity_tab")
+	if g.s.Bool("hide_user_activity_tab") {
+		return false
+	}
+	for _, t := range actionTypes {
+		if slices.Contains(privateActionTypes, t) {
+			return false
+		}
+	}
+	return true
+}
+
+// RestrictUserFields is restrict_user_fields? (user_guardian.rb:170-172).
+func (g *Guardian) RestrictUserFields(u UserFacts) bool {
+	return (u.TrustLevel == 0 && g.user.Anonymous()) || !g.CanSeeProfile(u)
+}
+
+// CanSeeSuspensionReason is can_see_suspension_reason? (is_me? needs an
+// authenticated principal).
+func (g *Guardian) CanSeeSuspensionReason() bool {
+	return !g.s.Bool("hide_suspension_reasons") || g.user.Staff()
+}
+
+// CanSeeSilencingReason is can_see_silencing_reason?.
+func (g *Guardian) CanSeeSilencingReason() bool {
+	return !g.s.Bool("hide_silencing_reasons") || g.user.Staff()
 }
 
 // CanCreateTag is tag_guardian.rb:11-13.

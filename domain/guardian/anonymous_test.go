@@ -116,14 +116,14 @@ func TestHideNewUserProfilesHidesTL0WithoutPosts(t *testing.T) {
 
 func TestAnonSiteWideRules(t *testing.T) {
 	g := anon(t, nil)
-	if !g.CanSearch() || g.LoginRequired() || !g.PublicCanSeeProfiles() || !g.CanSeeUserActions(guardian.UserFacts{ID: 1}) {
+	if !g.CanSearch() || g.LoginRequired() || !g.PublicCanSeeProfiles() || !g.CanSeeUserActions(guardian.UserFacts{ID: 1}, nil) {
 		t.Error("defaults: anon can search, see profiles and activity; login not required")
 	}
 	if g.CanLazyLoadCategories() || g.CanCreateTag() || g.CanTagTopics() || g.CanTagPMs() || g.CanSeeWhispers() || g.IsAdmin() {
 		t.Error("anon has no staff, tagging or lazy-load abilities")
 	}
 	g = anon(t, settings.MapValues{"allow_anonymous_search": "f", "login_required": "t", "hide_user_activity_tab": "t"})
-	if g.CanSearch() || !g.LoginRequired() || g.CanSeeUserActions(guardian.UserFacts{ID: 1}) {
+	if g.CanSearch() || !g.LoginRequired() || g.CanSeeUserActions(guardian.UserFacts{ID: 1}, nil) {
 		t.Error("allow_anonymous_search, login_required and hide_user_activity_tab apply")
 	}
 }
@@ -145,5 +145,24 @@ func TestStagedUserCountsAsTrusted(t *testing.T) {
 	g := anon(t, nil)
 	if !g.CanSeeProfile(guardian.UserFacts{ID: 9, Staged: true}) {
 		t.Error("a staged user without posts passes the new-user profile rule")
+	}
+}
+
+// can_see_user_actions? (user_guardian.rb:312-316): anonymous visitors never
+// see the private action types; restrict_user_fields? (:170-172) hides a
+// new user's profile details.
+func TestAnonUserActionsAndRestrictedFields(t *testing.T) {
+	g := anon(t, nil)
+	u := guardian.UserFacts{ID: 3, TrustLevel: 1, PostCount: 2}
+	if !g.CanSeeUserActions(u, []int{4, 5}) || g.CanSeeUserActions(u, []int{4, 2}) || g.CanSeeUserActions(u, []int{6}) {
+		t.Error("public types are visible, any private type (2, 6, 7, 9, 11) is not")
+	}
+	if g.RestrictUserFields(u) || !g.RestrictUserFields(guardian.UserFacts{ID: 4, TrustLevel: 0, PostCount: 3}) ||
+		!g.RestrictUserFields(guardian.UserFacts{ID: 5, TrustLevel: 2, HideProfile: true}) {
+		t.Error("restrict_user_fields?: TL0 or a profile anon cannot see")
+	}
+	if !anon(t, settings.MapValues{"hide_suspension_reasons": "f"}).CanSeeSuspensionReason() ||
+		anon(t, settings.MapValues{"hide_suspension_reasons": "t"}).CanSeeSuspensionReason() {
+		t.Error("hide_suspension_reasons hides the reason from anon")
 	}
 }

@@ -20,6 +20,10 @@ type Options struct {
 	StripLinks   bool
 	TextEntities bool
 	StripImages  bool
+	// KeepNewlines writes a paragraph or line break as <br>.
+	KeepNewlines bool
+	// KeepEmojiImages keeps an emoji's img tag instead of its alt text.
+	KeepEmojiImages bool
 }
 
 var (
@@ -57,6 +61,13 @@ var tagRe = regexp.MustCompile(`<[^>]*>`)
 // clean is PrettyText.excerpt's fragment pass: lightbox meta, audio and
 // video removed, serialized back to HTML.
 func clean(s string) string {
+	// x/net/html sorts a formatting element's attributes when it parses
+	// them (its Noah's Ark search); Nokogiri keeps them as written. Only
+	// round-trip the fragment when there is something to remove.
+	if !strings.Contains(s, "<audio") && !strings.Contains(s, "<video") && !strings.Contains(s, "video-onebox") &&
+		!strings.Contains(s, "lightbox-wrapper") {
+		return s
+	}
 	body := &xhtml.Node{Type: xhtml.ElementNode, Data: "body", DataAtom: atom.Body}
 	nodes, err := xhtml.ParseFragment(strings.NewReader(s), body)
 	if err != nil {
@@ -219,6 +230,10 @@ func (p *parser) block(t xhtml.Token, class string) {
 func (p *parser) image(t xhtml.Token, class string) {
 	alt, _ := attr(t, "alt")
 	if strings.Contains(class, "emoji") {
+		if p.o.KeepEmojiImages {
+			p.includeTag(t)
+			return
+		}
 		p.characters(alt, true, true, true)
 		return
 	}
@@ -241,6 +256,10 @@ func (p *parser) end(name string) {
 	case "a":
 		p.closeLink()
 	case "p", "br":
+		if p.o.KeepNewlines {
+			p.characters("<br>", false, false, false)
+			return
+		}
 		p.characters(" ", true, true, true)
 	case "aside":
 		p.inQuote = false
@@ -321,4 +340,27 @@ func (p *parser) closeLink() {
 // escape is ERB::Util.html_escape.
 func escape(s string) string {
 	return strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;", "'", "&#39;").Replace(s)
+}
+
+// StripLinks is PrettyText.strip_links: every anchor replaced by its
+// content. The rest of the HTML is kept as written (Nokogiri's fragment
+// round trip leaves well-formed cooked HTML as it is).
+func StripLinks(s string) string {
+	if strings.TrimSpace(s) == "" {
+		return s
+	}
+	var b strings.Builder
+	z := xhtml.NewTokenizer(strings.NewReader(s))
+	for {
+		tt := z.Next()
+		if tt == xhtml.ErrorToken {
+			return b.String()
+		}
+		if tt == xhtml.StartTagToken || tt == xhtml.EndTagToken || tt == xhtml.SelfClosingTagToken {
+			if name, _ := z.TagName(); string(name) == "a" {
+				continue
+			}
+		}
+		b.Write(z.Raw())
+	}
 }
