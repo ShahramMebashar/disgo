@@ -39,8 +39,15 @@ func main() {
 	oracle := flag.String("oracle", "http://localhost:9292", "reference oracle base URL")
 	rebrandPath := flag.String("rebrand", "oracle/rebrand.yaml", "rebrand map")
 	out := flag.String("out", "resources/locales", "output directory")
+	serverOnly := flag.Bool("server-only", false, "only rewrite the server.<locale>.yml strings (no oracle needed)")
 	flag.Parse()
-	if err := run(*ref, *oracle, *rebrandPath, *out); err != nil {
+	var err error
+	if *serverOnly {
+		err = runServerOnly(*ref, *out)
+	} else {
+		err = run(*ref, *oracle, *rebrandPath, *out)
+	}
+	if err != nil {
 		fmt.Fprintln(os.Stderr, "vendorlocales:", err)
 		os.Exit(1)
 	}
@@ -87,6 +94,22 @@ func run(ref, oracle, rebrandPath, out string) error {
 	return nil
 }
 
+// runServerOnly rewrites the server strings of every vendored locale,
+// keeping the client bundles.
+func runServerOnly(ref, out string) error {
+	locales, err := clientLocales(ref)
+	if err != nil {
+		return err
+	}
+	for _, l := range locales {
+		if err := writeServerStrings(ref, l, out); err != nil {
+			return err
+		}
+	}
+	fmt.Printf("rewrote the server strings of %d locales\n", len(locales))
+	return nil
+}
+
 func clientLocales(ref string) ([]string, error) {
 	files, err := filepath.Glob(filepath.Join(ref, "config/locales/client.*.yml"))
 	if err != nil {
@@ -124,6 +147,7 @@ var (
 		"home_title", "guidelines_topic.guidelines_title", "tos_topic.title", "privacy_topic.title", "sign_up",
 		"page_forbidden", "invalid_params", "next_page", "prev_page", "page_num", "crawler_content_hidden",
 		"rss_topics_in_category", "posts", "views", "time.formats", "date.month_names",
+		"rate_limiter", "search.keyword_search_timeout",
 	}
 	clientKeys = []string{
 		"filters", "browser_update", "user.profile", "user.messages.inbox", "user.bookmarks",

@@ -192,6 +192,17 @@ te:
     prev_page: ← గత పుట
     privacy_topic:
         title: ప్రైవసీ పోలసీ
+    rate_limiter:
+        hours:
+            one: ఒక గంట
+            other: '%{count} గంటలు'
+        minutes:
+            one: ఒక నిమిషం
+            other: '%{count} నిమిషాలు'
+        seconds:
+            one: ఒక సెకను
+            other: '%{count} సెకన్లు'
+        short_time: కొన్ని సెకన్లు
     rss_description:
         badge: '%{site_title} లో %{display_name} బ్యాడ్జ్'
         group_mentions: '%{group_name} నుండి తాజా ప్రస్తావనలు'

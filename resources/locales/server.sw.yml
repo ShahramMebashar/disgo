@@ -177,6 +177,15 @@ sw:
     prev_page: ← ukurasa uliopita
     privacy_topic:
         title: Sera ya Faragha
+    rate_limiter:
+        by_type:
+            live_post_counts: Unaomba idadi ya chapisho zilizo hewani kwa haraka sana. Tafadhali subiri %{time_left} kabla ya kujaribu tena.
+            unsubscribe_via_email: Umefika kiwango cha juu cha kujitoa kupitia barua pepe. Tafadhali subiri %{time_left} kabla ya kujaribu tena.
+        hours:
+            one: saa %{count}
+            other: masaa %{count}
+        slow_down: Umefanya kitendo hiki mara nyingi sana, tafadhali jaribu tena baadae.
+        too_many_requests: Umefanya kitendo hiki mara nyingi sana. Tafadhali subiri %{time_left} kabla ya kujaribu tena.
     rss_description:
         badge: '%{display_name} beji kwenye %{site_title}'
         group_mentions: '%{group_name}imetaja hivi karibuni'

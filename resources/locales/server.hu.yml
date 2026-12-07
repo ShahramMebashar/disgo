@@ -228,6 +228,34 @@ hu:
     prev_page: ← előző oldal
     privacy_topic:
         title: Adatvédelmi szabályzat
+    rate_limiter:
+        by_type:
+            create_bookmark: Elérte a napi könyvjelzők maximális számát. További könyvjelzőket hozhat létre %{time_left} múlva.
+            create_like: Hűha! Nagyon sok szeretetet osztottál meg! Elérted a maximális lájkszámot 24 órán belül, de ahogy egyre magasabb bizalmi szintre teszel szert, naponta több lájkot oszthatsz ki. A hozzászólásokat %{time_left} múlva újra lájkolhatod.
+            create_post: Túl gyorsan válaszol. Kérjük, várjon %{time_left} , mielőtt újra próbálkozna.
+            create_topic: Túl gyorsan hoz létre témákat. Kérjük, várjon %{time_left}, mielőtt újra próbálkozna.
+            delete_post: Túl gyorsan törli a bejegyzéseket. Kérjük, várjon %{time_left} , mielőtt újra próbálkozna.
+            edit_post: Elérte a napi szerkesztések maximális számát. További szerkesztéseket küldhet be %{time_left} múlva.
+            first_day_replies_per_day: Nagyra értékeljük lelkesedését, csak így tovább! Ennek ellenére közösségünk biztonsága érdekében Ön elérte az új felhasználók által az első napon létrehozható válaszok maximális számát. Kérjük, várjon %{time_left} , mielőtt további válaszokat hozna létre.
+            first_day_topics_per_day: Nagyra értékeljük lelkesedését! Ennek ellenére közösségünk biztonsága érdekében Ön elérte az új felhasználók által az első napon létrehozható témák maximális számát. Kérjük, várjon %{time_left} mielőtt további új témákat hozna létre.
+            live_post_counts: Túl gyorsan kéri le az élő bejegyzések számát. Várjon %{time_left}, mielőtt újra próbálkozna.
+            pms_per_day: Elérte a naponta engedélyezett üzenetek maximális számát. További új üzeneteket hozhat létre %{time_left} múlva.
+            public_group_membership: Túl gyakran csatlakozik/kilép csoportokból. Kérjük, várjon %{time_left} , mielőtt újra próbálkozna.
+            topic_invitations_per_day: Elérte a témameghívások maximális számát. További meghívókat %{time_left} múlva küldhet.
+            topics_per_day: Elérte a naponta engedélyezett maximális új témák számát. További új témákat hozhat létre %{time_left} múlva.
+            unsubscribe_via_email: 'Elérte az e-mailben történő leiratkozások legnagyobb számát. Az újrapróbálkozás előtt várjon ennyi időt: %{time_left}.'
+        hours:
+            one: '%{count} óra'
+            other: '%{count} óra'
+        minutes:
+            one: '%{count} perc'
+            other: '%{count} perc'
+        seconds:
+            one: '%{count} másodperc'
+            other: '%{count} másodperc'
+        short_time: néhány másodperc
+        slow_down: Túl sokszor hajtotta végre ezt a műveletet, próbálja újra később.
+        too_many_requests: 'Túl sokszor hajtotta végre ezt a műveletet. Az újrapróbálkozás előtt várjon ennyi időt: %{time_left}.'
     rss_description:
         badge: '%{display_name} jelvény itt: %{site_title}'
         group_mentions: Legújabb megemlítések a(z) %{group_name} csoportból

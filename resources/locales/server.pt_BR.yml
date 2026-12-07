@@ -224,6 +224,34 @@ pt_BR:
     prev_page: ← página anterior
     privacy_topic:
         title: Política de Privacidade
+    rate_limiter:
+        by_type:
+            create_bookmark: Você alcançou a quantidade máxima de favoritos por dia. Crie mais favoritos em %{time_left}.
+            create_like: Uau! Você tem compartilhado muito amor! Você atingiu o número máximo de curtidas em um período de 24 horas. Mas, à medida que ganha níveis de confiança, você ganha mais curtidas diárias. Você poderá curtir as postagens novamente em %{time_left}.
+            create_post: Você está respondendo muito rápido. Aguarde %{time_left} antes de tentar novamente.
+            create_topic: Você está criando tópicos muito rápido. Aguarde %{time_left} antes de tentar novamente.
+            delete_post: Você está excluindo as postagens muito rápido. Aguarde %{time_left} antes de tentar novamente.
+            edit_post: Você alcançou a quantidade máxima de edições por dia. Envie mais edições em %{time_left}.
+            first_day_replies_per_day: Agradecemos o seu entusiasmo, continue assim! Dito isso, para a segurança da nossa comunidade, você alcançou a quantidade máxima de respostas que um(a) novo(a) usuário(a) pode criar no primeiro dia. Aguarde %{time_left} e você poderá criar mais respostas.
+            first_day_topics_per_day: Agradecemos o seu entusiasmo! Dito isso, para a segurança da nossa comunidade, você alcançou a quantidade máxima de tópicos que um(a) novo(a) usuário(a) pode criar no primeiro dia. Aguarde %{time_left} e você poderá criar mais tópicos.
+            live_post_counts: Você está pedindo contagens de postagens em tempo real muito rápido. Espere %{time_left} antes de tentar novamente.
+            pms_per_day: Você alcançou a quantidade máxima de mensagens novas permitidas por dia. Crie mais mensagens novas em %{time_left}.
+            public_group_membership: Você está entrando/saindo de grupos com frequência. Aguarde %{time_left} antes de tentar novamente.
+            topic_invitations_per_day: Você alcançou a quantidade máxima de convites para tópicos. Envie mais convites em %{time_left}.
+            topics_per_day: Você alcançou a quantidade máxima de novos tópicos permitidos por dia. Crie mais tópicos novos em %{time_left}.
+            unsubscribe_via_email: Você atingiu o número máximo de cancelamentos de associação por e-mail. Espere %{time_left} antes de tentar novamente.
+        hours:
+            one: '%{count} hora'
+            other: '%{count} horas'
+        minutes:
+            one: '%{count} minuto'
+            other: '%{count} minutos'
+        seconds:
+            one: '%{count} segundo'
+            other: '%{count} segundos'
+        short_time: alguns segundos
+        slow_down: Você executou esta ação muitas vezes. Tente novamente mais tarde.
+        too_many_requests: Você já executou esta ação muitas vezes. Espere%{time_left} antes de tentar novamente.
     rss_description:
         badge: '%{display_name} emblema em %{site_title}'
         group_mentions: Últimas citações de %{group_name}

@@ -219,6 +219,37 @@ hr:
     prev_page: ← prethodna stranica
     privacy_topic:
         title: Izjava o privatnosti
+    rate_limiter:
+        by_type:
+            create_bookmark: Dosegli ste maksimalan broj dnevnih oznaka. Možete stvoriti više oznaka u %{time_left}.
+            create_like: Wow! Dijelili ste puno ljubavi! Dosegli ste maksimalni broj lajkova unutar razdoblja od 24 sata, ali kako budete stjecali razinu povjerenja, zarađivat ćete više dnevnih lajkova. Ponovno ćete moći označiti da vam se objave sviđaju za %{time_left}.
+            create_post: Malo prebrzo odgovaraš. Molimo pričekajte %{time_left} prije ponovnog pokušaja.
+            create_topic: Malo prebrzo stvaraš teme. Molimo pričekajte %{time_left} prije ponovnog pokušaja.
+            delete_post: Malo prebrzo brišete postove. Molimo pričekajte %{time_left} prije ponovnog pokušaja.
+            edit_post: Dosegli ste najveći broj dnevnih uređivanja. Možete podnijeti više izmjena u %{time_left}.
+            first_day_replies_per_day: Cijenimo vaš entuzijazam, samo tako nastavite! Ipak, radi sigurnosti naše zajednice, dosegli ste najveći broj odgovora koje novi korisnik može stvoriti prvog dana. Molimo pričekajte %{time_left} i moći ćete stvoriti više odgovora.
+            first_day_topics_per_day: Cijenimo vaš entuzijazam! Ipak, radi sigurnosti naše zajednice, dosegli ste najveći broj tema koje novi korisnik može stvoriti prvog dana. Molimo pričekajte %{time_left} i moći ćete stvoriti više novih tema.
+            live_post_counts: Prebrzo tražite brojanje postova uživo. Molimo pričekajte %{time_left} prije ponovnog pokušaja.
+            pms_per_day: Dosegli ste maksimalan broj dopuštenih poruka po danu. Možete stvoriti više novih poruka u %{time_left}.
+            public_group_membership: Prečesto se pridružujete/napuštate grupe. Molimo pričekajte %{time_left} prije ponovnog pokušaja.
+            topic_invitations_per_day: Dosegli ste najveći broj pozivnica za teme. Više pozivnica možete poslati u %{time_left}.
+            topics_per_day: Dosegli ste maksimalni dopušteni broj novih tema po danu. Možete stvoriti više novih tema u %{time_left}.
+            unsubscribe_via_email: Dosegli ste maksimalni broj odjava putem e-pošte. Molimo pričekajte %{time_left} prije ponovnog pokušaja.
+        hours:
+            few: '%{count} sati'
+            one: '%{count} sat'
+            other: '%{count} sati'
+        minutes:
+            few: '%{count} minuta'
+            one: '%{count} minuta'
+            other: '%{count} minuta'
+        seconds:
+            few: '%{count} sekundi'
+            one: '%{count} sekunda'
+            other: '%{count} sekundi'
+        short_time: nekoliko sekundi
+        slow_down: Izveli ste ovu radnju previše puta, pokušajte ponovno kasnije.
+        too_many_requests: Izveli ste ovu radnju previše puta. Molimo pričekajte %{time_left} prije ponovnog pokušaja.
     rss_description:
         badge: '%{display_name} značka na %{site_title}'
         group_mentions: Najnovije spominjanje od grupe %{group_name}

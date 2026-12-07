@@ -230,6 +230,40 @@ sk:
     prev_page: ← predchádzajúca stránka
     privacy_topic:
         title: Ochrana súkromia
+    rate_limiter:
+        by_type:
+            create_bookmark: Dosiahli ste maximálny počet denných záložiek. Ďalšie záložky môžete vytvoriť na stránke za %{time_left}.
+            create_like: Wow! Zdieľali ste veľa lásky! Dosiahli ste maximálny počet lajkov v priebehu 24 hodín, ale keď získate úrovne dôvery, budete získavať ďalšie denné lajky. Príspevky sa vám budú môcť opäť páčiť na stránke %{time_left}.
+            create_post: Odpovedáš príliš rýchlo. Pred opätovným pokusom počkajte %{time_left} .
+            create_topic: Témy vytvárate príliš rýchlo. Pred ďalším pokusom počkajte %{time_left} .
+            delete_post: Príliš rýchlo odstraňujete príspevky. Pred opätovným pokusom počkajte %{time_left} .
+            edit_post: Dosiahli ste maximálny počet denných úprav. Ďalšie úpravy môžete odoslať na stránke za %{time_left}.
+            first_day_replies_per_day: Vážime si tvoje nadšenie, len tak ďalej! Pre bezpečnosť našej komunity si však dosiahol maximálny počet odpovedí, ktoré môže nový používateľ vytvoriť počas prvého dňa. Prosím, počkaj %{time_left} a budeš môcť vytvoriť ďalšie odpovede.
+            first_day_topics_per_day: Vážime si váš entuziazmus! Avšak, pre bezpečnosť našej komunity ste dosiahli maximálny počet tém, ktoré môže nový používateľ vytvoriť v prvý deň. Prosím, počkajte %{time_left} a budete môcť vytvoriť viac nových tém.
+            live_post_counts: Žiadate o počet príspevkov príliš rýchlo. Prosím, počkajte %{time_left}, než to skúsite znova.
+            pms_per_day: Dosiahli ste maximálny povolený počet správ za deň. Ďalšie nové správy môžete vytvárať na stránke %{time_left}.
+            public_group_membership: Príliš často sa pripájate/odchádzate zo skupín. Pred opätovným pokusom počkajte %{time_left} .
+            topic_invitations_per_day: Dosiahli ste maximálny počet pozvánok na tému. Ďalšie pozvánky môžete posielať na stránke %{time_left}.
+            topics_per_day: Dosiahli ste maximálny povolený počet nových tém za deň. Ďalšie nové témy môžete vytvoriť za %{time_left}.
+            unsubscribe_via_email: Dosiahli ste maximálny počet odhlásení prostredníctvom e-mailu. Pred opätovným pokusom počkajte %{time_left} .
+        hours:
+            few: '%{count} hodiny'
+            many: '%{count} hodín'
+            one: '%{count} hodina'
+            other: '%{count} hodín'
+        minutes:
+            few: '%{count} minúty'
+            many: '%{count} minút'
+            one: '%{count} minútu'
+            other: '%{count} minút'
+        seconds:
+            few: '%{count} sekundy'
+            many: '%{count} sekúnd'
+            one: ' %{count} sekundu'
+            other: '%{count} sekúnd'
+        short_time: pár sekúnd
+        slow_down: Túto akciu ste vykonali príliš veľakrát, skúste to znova neskôr.
+        too_many_requests: Túto akciu ste vykonali príliš veľakrát. Pred opätovným pokusom počkajte %{time_left} .
     rss_description:
         badge: '%{display_name} odznak na stránke %{site_title}'
         group_mentions: Najnovšie zmienky od %{group_name}

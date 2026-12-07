@@ -178,6 +178,16 @@ sq:
     prev_page: ← faqe mëparshme
     privacy_topic:
         title: Politika e Privatësisë
+    rate_limiter:
+        hours:
+            one: '%{count} orë'
+            other: '%{count} orë'
+        minutes:
+            one: '%{count} minutë'
+            other: '%{count} minuta'
+        seconds:
+            one: '%{count} sekondë'
+            other: '%{count} sekonda'
     rss_description:
         latest: Temat e fundit
         posts: Postimet e fundit

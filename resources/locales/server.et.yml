@@ -176,6 +176,16 @@ et:
     prev_page: ← eelmine leht
     privacy_topic:
         title: Puutumatusnormid
+    rate_limiter:
+        hours:
+            one: '%{count} tund'
+            other: '%{count} tundi'
+        minutes:
+            one: '%{count} minut'
+            other: '%{count} minutit'
+        seconds:
+            one: '%{count} sekund'
+            other: '%{count} sekundit'
     rss_description:
         group_mentions: Viimati mainitud grupis %{group_name}
         group_posts: Viimased postitused grupilt %{group_name}

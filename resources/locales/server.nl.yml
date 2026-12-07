@@ -230,6 +230,34 @@ nl:
     prev_page: ← vorige pagina
     privacy_topic:
         title: Privacybeleid
+    rate_limiter:
+        by_type:
+            create_bookmark: Je hebt het maximum aantal dagelijkse bladwijzers bereikt. Je kunt meer bladwijzers maken over %{time_left}.
+            create_like: Wauw! Je hebt veel liefde gegeven! Je hebt het maximale aantal likes binnen een periode van 24 uur bereikt, maar naarmate je meer vertrouwen krijgt, kun je meer dagelijkse likes geven. Over %{time_left} kun je berichten weer liken.
+            create_post: Je antwoordt te snel. Wacht %{time_left} voordat je het opnieuw probeert.
+            create_topic: Je maakt te snel topics. Wacht %{time_left} voordat je het opnieuw probeert.
+            delete_post: Je verwijdert te snel berichten. Wacht %{time_left} voordat je het opnieuw probeert.
+            edit_post: Je hebt het maximum aantal dagelijkse bewerkingen bereikt. Je kunt verdere bewerkingen indienen over %{time_left}.
+            first_day_replies_per_day: We waarderen je enthousiasme, ga zo door! Dat gezegd hebbende, voor de veiligheid van onze community heb je het maximale aantal antwoorden bereikt dat een nieuwe gebruiker op de eerste dag kan geven. Wacht %{time_left}, daarna kun je meer antwoorden toevoegen.
+            first_day_topics_per_day: We waarderen je enthousiasme! Dat gezegd hebbende, voor de veiligheid van onze community heb je het maximale aantal topics bereikt dat een nieuwe gebruiker op de eerste dag kan maken. Wacht %{time_left}, daarna kun je meer topics maken.
+            live_post_counts: U vraagt te snel om het live-aantal berichten. Wacht %{time_left} voordat je het opnieuw probeert.
+            pms_per_day: Je hebt het maximale aantal nieuwe berichten per dag bereikt. Je kunt nieuwe berichten maken over %{time_left}.
+            public_group_membership: Je verlaat of sluit je te snel aan bij groepen. Wacht %{time_left} voordat je het opnieuw probeert.
+            topic_invitations_per_day: Je hebt het maximale aantal topicuitnodigingen bereikt. Je kunt meer uitnodigingen sturen over %{time_left}.
+            topics_per_day: Je hebt het maximale aantal nieuwe topics per dag bereikt. Je kunt nieuwe topics maken over %{time_left}.
+            unsubscribe_via_email: Je hebt het maximale aantal uitschrijvingen via e-mail bereikt. Wacht %{time_left} voordat je het opnieuw probeert.
+        hours:
+            one: '%{count} uur'
+            other: '%{count} uur'
+        minutes:
+            one: '%{count} minuut'
+            other: '%{count} minuten'
+        seconds:
+            one: '%{count} seconde'
+            other: '%{count} seconden'
+        short_time: een paar seconden
+        slow_down: Je hebt deze actie te vaak uitgevoerd; probeer het later opnieuw.
+        too_many_requests: Je hebt deze actie te vaak uitgevoerd. Wacht %{time_left} voordat je het opnieuw probeert.
     rss_description:
         badge: '%{display_name}-badge op %{site_title}'
         group_mentions: Nieuwste vermeldingen van %{group_name}

@@ -130,6 +130,9 @@ func serve(r *web.Request, a action) *web.Response {
 		return h.fail(exceptions.Options{NotLoggedIn: true})
 	}
 	res, err := h.list()
+	if res, ok := h.listError(err); ok {
+		return res
+	}
 	var invalid *topicquery.InvalidParameters
 	if errors.As(err, &invalid) {
 		return h.fail(exceptions.Options{InvalidParameters: invalid.Message})

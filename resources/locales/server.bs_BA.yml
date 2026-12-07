@@ -173,6 +173,11 @@ bs_BA:
     prev_page: ← previous page
     privacy_topic:
         title: Privacy Policy
+    rate_limiter:
+        hours:
+            few: Par sati
+            one: '%{count} sat'
+            other: '%{count} sati'
     rss_description:
         latest: Latest topics
     rss_topics_in_category: RSS feed of topics in the '%{category}' category

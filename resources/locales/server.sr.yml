@@ -131,6 +131,11 @@ sr:
     prev_page: ← prethodna strana
     privacy_topic:
         title: Politika Privatnosti
+    rate_limiter:
+        hours:
+            few: '%{count} sata'
+            one: '%{count} sat'
+            other: '%{count} sati'
     rss_description:
         latest: Poslednje teme
         tag: Označene teme

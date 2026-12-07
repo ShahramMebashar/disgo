@@ -116,6 +116,9 @@ th:
     prev_page: ← หน้าก่อนหน้า
     privacy_topic:
         title: นโยบายความเป็นส่วนตัว
+    rate_limiter:
+        hours:
+            other: '%{count} ชั่วโมง'
     sign_up: สมัคร
     time:
         formats:

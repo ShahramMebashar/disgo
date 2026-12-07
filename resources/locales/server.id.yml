@@ -151,6 +151,14 @@ id:
     prev_page: ← halaman sebelumnya
     privacy_topic:
         title: Kebijakan Privasi
+    rate_limiter:
+        hours:
+            other: '%{count} jam'
+        minutes:
+            other: '%{count} menit'
+        seconds:
+            other: '%{count} detik'
+        short_time: beberapa detik
     rss_description:
         badge: '%{display_name} badge pada %{site_title}'
         group_mentions: Mention terkini dari %{group_name}

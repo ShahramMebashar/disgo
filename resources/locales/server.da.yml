@@ -202,6 +202,24 @@ da:
     prev_page: ← forrige side
     privacy_topic:
         title: Privatlivspolitik
+    rate_limiter:
+        by_type:
+            create_post: Du svarer lidt for hurtigt. Vent venligst %{time_left} før du prøver igen.
+            create_topic: Du opretter emner lidt for hurtigt. Vent venligst %{time_left} før du prøver igen.
+            first_day_replies_per_day: Vi sætter pris på din entusiasme, bliv ved med det! Når det er sagt, så har du af hensyn til vores fællesskab nået det maksimale antal svar, som en ny bruger kan oprette på sin første dag. Vent venligst %{time_left} og du vil kunne oprette flere svar.
+            topics_per_day: Du har nået det maksimale antal nye emner pr. dag. Du kan oprette flere nye emner om %{time_left}.
+        hours:
+            one: '%{count} time'
+            other: '%{count} timer'
+        minutes:
+            one: '%{count} minut'
+            other: '%{count} minutter'
+        seconds:
+            one: '%{count} sekund'
+            other: '%{count} sekunder'
+        short_time: et par sekunder
+        slow_down: Du har udført denne handling for mange gange, prøv venligst igen senere.
+        too_many_requests: Du har udført denne handling for mange gange. Vent venligst %{time_left} før du prøver igen.
     rss_description:
         badge: '%{display_name} emblem på %{site_title}'
         group_mentions: Seneste nævnelser fra %{group_name}

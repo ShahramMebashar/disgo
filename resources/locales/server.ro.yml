@@ -201,6 +201,21 @@ ro:
     prev_page: ← pagina precedentă
     privacy_topic:
         title: Politica de confidențialitate
+    rate_limiter:
+        by_type:
+            create_bookmark: Ați atins numărul maxim de semne de carde zilnice. Puteți crea mai multe în %{time_left}.
+        hours:
+            few: '%{count} ore'
+            one: o oră
+            other: '%{count} de ore'
+        minutes:
+            few: '%{count} minute'
+            one: un minut
+            other: '%{count} de minute'
+        seconds:
+            few: '%{count} secunde'
+            one: o secundă
+            other: '%{count} de secunde'
     rss_description:
         group_mentions: Ultimele menționări de la %{group_name}
         group_posts: Ultimele postări de la %{group_name}

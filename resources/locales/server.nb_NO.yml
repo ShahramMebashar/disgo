@@ -191,6 +191,22 @@ nb_NO:
     prev_page: ← forrige side
     privacy_topic:
         title: Personvernserklæring
+    rate_limiter:
+        by_type:
+            live_post_counts: Du ber om oppdateringer av antall innlegg for ofte. Vennligst vent %{time_left} før du prøver igjen.
+            unsubscribe_via_email: Du har nådd grensen for antall avmeldinger via e-post. Vennligst vent %{time_left} før du prøver igjen.
+        hours:
+            one: '%{count} time'
+            other: '%{count} timer'
+        minutes:
+            one: '%{count} minutt'
+            other: '%{count} minutter'
+        seconds:
+            one: '%{count} sekund'
+            other: '%{count} sekunder'
+        short_time: noen få sekunder
+        slow_down: Du har utført denne handlingen for mange ganger, vennligst prøv igjen senere.
+        too_many_requests: Du har utført denne handlingen for mange ganger. Vennligst vent %{time_left} før du prøver igjen.
     rss_description:
         badge: '%{display_name} merke på %{site_title}'
         group_mentions: Siste omtalelser %{group_name}

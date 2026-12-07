@@ -231,6 +231,34 @@ fr:
     prev_page: ← page précédente
     privacy_topic:
         title: Politique de confidentialité
+    rate_limiter:
+        by_type:
+            create_bookmark: Vous avez atteint la limite quotidienne du nombre de signets qu'il vous est possible de créer. Vous pourrez créer de nouveaux signets d'ici %{time_left}.
+            create_like: Ouah ! Vous avez beaucoup d'amour à partager ! Vous avez atteint la limite quotidienne du nombre de « J'aime » qu'ils vous est possible d'attribuer. Cependant, vous aurez le droit d'en attribuer davantage à mesure que votre niveau de confiance augmentera. Vous pourrez à nouveau laisser des « J'aime » d'ici %{time_left}.
+            create_post: Vous publiez des réponses à un rythme un peu trop élevé. Nous vous invitons à patienter %{time_left} avant de réessayer.
+            create_topic: Vous créez de nouveaux sujets à un rythme un peu trop élevé. Nous vous invitons à patienter %{time_left} avant de réessayer.
+            delete_post: Vous supprimez des messages à un rythme un peu trop élevé. Nous vous invitons à patienter %{time_left} avant de réessayer.
+            edit_post: Vous avez atteint la limite quotidienne du nombre de modifications qu'il vous est possible d'apporter à des messages. Vous pourrez faire de nouvelles modifications d'ici %{time_left}.
+            first_day_replies_per_day: Votre enthousiasme est très apprécié, nous espérons qu'il va perdurer ! Cependant, par mesure de sécurité, afin de protéger notre communauté, nous avons défini une limite au nombre de réponses qu'il vous est possible de publier le jour de votre inscription. Nous vous invitons à patienter %{time_left}, après quoi vous serez en mesure de publier de nouvelles réponses.
+            first_day_topics_per_day: Votre enthousiasme est très apprécié, nous espérons qu'il va perdurer ! Cependant, par mesure de sécurité, afin de protéger notre communauté, nous avons défini une limite au nombre de nouveaux sujets qu'il vous est possible de créer le jour de votre inscription. Nous vous invitons à patienter %{time_left}, après quoi vous serez en mesure de créer de nouveaux sujets.
+            live_post_counts: Vous demandez le nombre de messages en activité trop rapidement. Veuillez patienter %{time_left} avant de réessayer.
+            pms_per_day: Vous avez atteint la limite quotidienne de messages qu'il vous est possible de publier. Vous pourrez publier de nouveaux messages d'ici %{time_left}.
+            public_group_membership: Vous rejoignez ou quittez des groupes à rythme un peu trop élevé. Nous vous invitons à patienter %{time_left} avant de réessayer.
+            topic_invitations_per_day: Vous avez atteint la limite quotidienne du nombre d'invitations qu'il vous est possible d'envoyer. Vous pourrez envoyer de nouvelles invitations d'ici %{time_left}.
+            topics_per_day: Vous avez atteint la limite quotidienne de nouveaux sujets qu'il vous est possible de créer. Vous pourrez créer de nouveaux sujets d'ici %{time_left}.
+            unsubscribe_via_email: Vous avez atteint la limite quotidienne du nombre de désinscriptions par e-mail. Veuillez patienter %{time_left} avant de réessayer.
+        hours:
+            one: '%{count} heure'
+            other: '%{count} heures'
+        minutes:
+            one: '%{count} minute'
+            other: '%{count} minutes'
+        seconds:
+            one: '%{count} seconde'
+            other: '%{count} secondes'
+        short_time: quelques secondes
+        slow_down: Vous avez réalisé cette action un trop grand nombre de fois, veuillez réessayer plus tard.
+        too_many_requests: Vous avez effectué cette action un trop grand nombre de fois. Veuillez attendre %{time_left} avant de réessayer.
     recent_poster: Auteur récent
     rss_description:
         badge: Badge %{display_name} sur %{site_title}

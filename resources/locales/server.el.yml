@@ -214,6 +214,21 @@ el:
     prev_page: ← προηγούμενη σελίδα
     privacy_topic:
         title: Πολιτική Ιδιωτικότητας
+    rate_limiter:
+        by_type:
+            public_group_membership: Συμμετέχετε/αποχωρείτε από ομάδες λίγο πολύ συχνά. Παρακαλούμε περιμένετε %{time_left} πριν προσπαθήσετε ξανά.
+        hours:
+            one: '%{count} ώρα'
+            other: '%{count} ώρες'
+        minutes:
+            one: '%{count} λεπτό'
+            other: '%{count} λεπτά'
+        seconds:
+            one: '%{count} δευτερόλεπτο'
+            other: '%{count} δευτερόλεπτα'
+        short_time: λίγα δευτερόλεπτα
+        slow_down: Έχεις εκτελέσει αυτήν την ενέργεια πάρα πολλές φορές, δοκίμασε ξανά αργότερα.
+        too_many_requests: Έχεις εκτελέσει αυτήν την ενέργεια πάρα πολλές φορές. Περίμενε %{time_left} πριν δοκιμάσεις ξανά.
     rss_description:
         badge: '%{display_name} παράσημο στην %{site_title}'
         group_mentions: Τελευταίες επισημάνσεις από %{group_name}

@@ -208,6 +208,22 @@ vi:
     prev_page: ← trang trước
     privacy_topic:
         title: Chính sách Riêng tư
+    rate_limiter:
+        by_type:
+            create_bookmark: Bạn đã đạt đến số lượng đánh dấu tối đa mỗi ngày. Bạn có thể tiếp tục đánh dấu trang sau %{time_left}.
+            create_like: Ồ! Bạn đã chia sẻ rất nhiều yêu thương! Bạn đã đạt đến số lượt thích tối đa trong khoảng thời gian 24 giờ, nhưng khi bạn đạt được độ tin cậy, bạn sẽ được phép gửi nhiều lượt thích hàng ngày hơn. Bạn sẽ có thể thích tiếp các tút sau %{time_left}.
+            first_day_replies_per_day: Chúng tôi đánh giá cao sự nhiệt tình của bạn, hãy duy trì nó! Điều đó có nghĩa là, vì sự an toàn của cộng đồng của chúng tôi, bạn đã đạt đến số lượng câu trả lời tối đa mà người dùng mới có thể tạo vào ngày đầu tiên của họ. Vui lòng đợi %{time_left} và bạn sẽ có thể tạo thêm câu trả lời.
+            live_post_counts: Bạn đang yêu cầu số lượng tút trực tiếp quá nhanh. Vui lòng đợi %{time_left} trước khi thử lại.
+            unsubscribe_via_email: Bạn đã đạt đến số lượng người hủy đăng ký tối đa qua email. Vui lòng đợi %{time_left} trước khi thử lại.
+        hours:
+            other: '%{count} giờ'
+        minutes:
+            other: '%{count} phút'
+        seconds:
+            other: '%{count} giây'
+        short_time: một vài giây
+        slow_down: Bạn đã thực hiện hành động này quá nhiều lần, vui lòng thử lại sau.
+        too_many_requests: Bạn đã thực hiện hành động này quá nhiều lần. Vui lòng đợi %{time_left} trước khi thử lại.
     recent_poster: Người bình luận gần đây
     rss_description:
         badge: '%{display_name} huy hiệu trên %{site_title}'

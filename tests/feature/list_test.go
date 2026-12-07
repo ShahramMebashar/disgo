@@ -316,6 +316,8 @@ func TestLatestSearchFiltersByPostKeywords(t *testing.T) {
 	c := listClient(t)
 	mustExec(t, c.Context(), `insert into post_search_data (post_id, search_data, raw_data, locale, version, private_message)
 		select id, to_tsvector('english', case when id = 16 then 'zebra crossing' else 'ordinary words' end), '', 'en', 1, false from posts`)
+	// rate_limit_search! would refuse the third search within a second.
+	mustExec(t, c.Context(), `insert into site_settings (name, data_type, value, created_at, updated_at) values ('rate_limit_search_anon_user_per_second', 3, '100', now(), now())`)
 	if got := topicIDs(getList(t, c, "/latest.json?search=zebra")); !slices.Equal(got, []int64{16}) {
 		t.Fatalf("search=zebra %v", got)
 	}
@@ -351,4 +353,38 @@ func TestCategoryWrongSlugRestrictedIs404(t *testing.T) {
 	if loc := r.Header.Get("Location"); loc != "" {
 		t.Fatalf("Location %q leaks the restricted slug", loc)
 	}
+}
+
+// parity:action:list#latest
+// rate_limit_search!: an anonymous visitor's keyword searches are limited
+// per IP; the refusal is the rate_limit JSON error with Retry-After.
+func TestLatestSearchRateLimited(t *testing.T) {
+	c := listClient(t)
+	mustExec(t, c.Context(), `insert into site_settings (name, data_type, value, created_at, updated_at) values
+		('rate_limit_search_anon_user_per_minute', 3, '2', now(), now()), ('rate_limit_search_anon_user_per_second', 3, '10', now(), now())`)
+	c.Get("/latest.json?search=pinned").AssertOK()
+	c.Get("/latest.json?search=topic").AssertOK()
+	c.Get("/latest.json").AssertOK() // no keyword search, no limit
+	r := c.Get("/latest.json?search=general").AssertStatus(http.StatusTooManyRequests).
+		AssertHeader("Content-Type", "application/json; charset=utf-8").AssertHeader("X-Discourse-Route", "list/latest")
+	if ra := r.Header.Get("Retry-After"); ra == "" || ra == "0" {
+		t.Fatalf("Retry-After %q", ra)
+	}
+	var body struct {
+		Errors    []string `json:"errors"`
+		ErrorType string   `json:"error_type"`
+		Extras    struct {
+			WaitSeconds int    `json:"wait_seconds"`
+			TimeLeft    string `json:"time_left"`
+		} `json:"extras"`
+	}
+	if err := json.Unmarshal([]byte(r.Body), &body); err != nil {
+		t.Fatal(err)
+	}
+	if body.ErrorType != "rate_limit" || len(body.Errors) != 1 || !strings.Contains(body.Errors[0], "too many times") ||
+		body.Extras.WaitSeconds < 55 || body.Extras.TimeLeft == "" {
+		t.Fatalf("body %s", r.Body)
+	}
+	// A short search term is no keyword search, so it is not limited.
+	c.Get("/latest.json?search=a").AssertOK()
 }

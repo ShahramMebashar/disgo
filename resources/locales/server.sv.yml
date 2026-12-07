@@ -232,6 +232,34 @@ sv:
     prev_page: ← föregående sida
     privacy_topic:
         title: Integritetspolicy
+    rate_limiter:
+        by_type:
+            create_bookmark: Du har uppnått det maximala antalet dagliga bokmärken. Du kan skapa fler bokmärken om %{time_left}.
+            create_like: Wow! Du har delat med dig av mycket kärlek! Du har nått det maximala antalet gilla-markeringar inom en 24-timmarsperiod, men när du får ökat förtroende kommer du att få fler gilla-markeringar per dag. Du kommer att kunna gilla inlägg igen om %{time_left}.
+            create_post: Du svarar lite för snabbt. Vi ber dig vänta %{time_left} innan du försöker igen.
+            create_topic: Du skapar nya ämnen lite för snabbt. Vi ber dig vänta %{time_left} innan du försöker igen.
+            delete_post: Du raderar inlägg lite för snabbt. Vi ber dig vänta %{time_left} innan du försöker igen.
+            edit_post: Du har uppnått det maximala antalet dagliga redigeringar. Du kan göra fler redigeringar om %{time_left}.
+            first_day_replies_per_day: Vi uppskattar din entusiasm, fortsätt så! Med detta sagt, för säkerheten för vårt forum har du nått det maximala antalet svar som en ny användare kan skapa den första dagen. Vänta %{time_left}, så kan du skapa fler svar.
+            first_day_topics_per_day: Vi uppskattar din entusiasm! Med detta sagt, för säkerheten för vårt forum har du nått det maximala antalet ämnen som en ny användare kan skapa den första dagen. Vänta %{time_left}, så kan du skapa fler ämnen.
+            live_post_counts: Du ber om beräkning av live-inlägg för ofta. Var god vänta %{time_left} innan du försöker igen.
+            pms_per_day: Du har uppnått det maximala antalet meddelanden per dag. Du kan skapa fler nya meddelanden om %{time_left}.
+            public_group_membership: Du går med i/lämnar grupper lite för ofta. Vi ber dig vänta %{time_left} innan du försöker igen.
+            topic_invitations_per_day: Du har uppnått det maximala antalet ämnesinbjudningar. Du kan skicka fler inbjudningar om %{time_left}.
+            topics_per_day: Du har uppnått det högsta tillåtna antalet nya ämnen per dag. Du kan skapa fler nya ämnen om %{time_left}.
+            unsubscribe_via_email: Du har uppnått maximalt antal avregistreringar via e-post. Var god vänta %{time_left} innan du försöker igen.
+        hours:
+            one: '%{count} timme'
+            other: '%{count} timmar'
+        minutes:
+            one: '%{count} minut'
+            other: '%{count} minuter'
+        seconds:
+            one: '%{count} sekund'
+            other: '%{count} sekunder'
+        short_time: ett par sekunder
+        slow_down: Du har utfört den här åtgärden för många gånger, försök igen senare.
+        too_many_requests: Du har utfört den här åtgärden för många gånger. Vänta %{time_left} innan du försöker igen.
     recent_poster: En av de senaste deltagarna
     rss_description:
         badge: '%{display_name}-utmärkelse på %{site_title}'
@@ -252,6 +280,8 @@ sv:
         user_posts: Senaste inläggen av @%{username}
         user_topics: Senaste ämnena av @%{username}
     rss_topics_in_category: RSS-flöde för ämnen i kategorin '%{category}'
+    search:
+        keyword_search_timeout: Sökningen tog för lång tid. Försök med mer specifika sökord.
     sign_up: Registrera dig
     time:
         formats:

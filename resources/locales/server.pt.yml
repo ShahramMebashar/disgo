@@ -191,6 +191,23 @@ pt:
     prev_page: ← página anterior
     privacy_topic:
         title: Política de Privacidade
+    rate_limiter:
+        by_type:
+            create_post: Você está respondendo um pouco rápido demais. Aguarde %{time_left} antes de tentar novamente.
+            create_topic: Você está criando tópicos um pouco rápido demais. Aguarde %{time_left} antes de tentar novamente.
+            first_day_replies_per_day: Agradecemos seu entusiasmo, continue assim! Dito isso, para a segurança de nossa comunidade, você atingiu o número máximo de respostas que um novo usuário pode criar no primeiro dia. Aguarde %{time_left} e você poderá criar mais respostas.
+            first_day_topics_per_day: Agradecemos seu entusiasmo! Dito isso, para a segurança de nossa comunidade, você atingiu o número máximo de tópicos que um novo usuário pode criar no primeiro dia. Aguarde %{time_left} e você poderá criar mais tópicos.
+        hours:
+            one: '%{count} hora'
+            other: '%{count} horas'
+        minutes:
+            one: '%{count} minuto'
+            other: '%{count} minutos'
+        seconds:
+            one: '%{count} segundo'
+            other: '%{count} segundos'
+        slow_down: Você executou esta ação muitas vezes, tente novamente mais tarde.
+        too_many_requests: Você executou esta ação muitas vezes. Aguarde %{time_left} antes de tentar novamente.
     rss_description:
         badge: Emblema %{display_name} em %{site_title}
         group_mentions: Menções recentes em %{group_name}

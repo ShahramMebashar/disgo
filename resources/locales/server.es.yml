@@ -230,6 +230,34 @@ es:
     prev_page: ← página anterior
     privacy_topic:
         title: Política de privacidad
+    rate_limiter:
+        by_type:
+            create_bookmark: Has llegado al límite de nuevos marcadores al día. Podrás añadir más cosas a marcadores en %{time_left}.
+            create_like: ¡Guau! ¡Has estado dándole mucho a me gusta! Has llegado al límite diario, pero conforme vayas subiendo de nivel de confianza, tu límite aumentará. Podrás seguir dándole a me gusta en %{time_left}.
+            create_post: Estás respondiendo un poco rápido. Espera %{time_left} antes de intentarlo de nuevo.
+            create_topic: Estás creando temas un poco rápido. Espera %{time_left} antes de intentarlo de nuevo.
+            delete_post: Estás eliminando publicaciones un poco rápido. Espera %{time_left} antes de intentarlo de nuevo.
+            edit_post: Has llegado al límite de ediciones en un día. Podrás seguir editando en %{time_left}.
+            first_day_replies_per_day: Te agradecemos el entusiasmo, ¡sigue así! Dicho esto, has llegado al límite máximo de respuestas que, por seguridad, un usuario nuevo puede publicar en su primer día. Espera %{time_left} para seguir respondiendo.
+            first_day_topics_per_day: ¡Te agradecemos el entusiasmo! Dicho esto, has llegado al límite de temas que los usuarios nuevos pueden, por seguridad, crear en su primer día. Espera %{time_left}, y podrás seguir creando nuevos temas.
+            live_post_counts: Estás pidiendo recuentos de publicaciones en vivo muy rápido. Espera %{time_left} antes de intentarlo de nuevo.
+            pms_per_day: Has llegado al máximo de mensajes permitidos al día. Podrás publicar más en %{time_left}.
+            public_group_membership: Estás uniéndote o saliendo de grupos con mucha frecuencia. Espera %{time_left} antes de intentarlo de nuevo.
+            topic_invitations_per_day: Has llegado al límite de invitaciones a temas. Podrás enviar más invitaciones en %{time_left}.
+            topics_per_day: Has llegado al límite de nuevos temas permitidos al día. Podrás crear más en %{time_left}.
+            unsubscribe_via_email: Has alcanzado el número máximo de cancelaciones de subscripción por correo electrónico. Espera %{time_left} antes de intentarlo de nuevo.
+        hours:
+            one: '%{count} hora'
+            other: '%{count} horas'
+        minutes:
+            one: '%{count} minuto'
+            other: '%{count} minutos'
+        seconds:
+            one: '%{count} segundo'
+            other: '%{count} segundos'
+        short_time: unos pocos segundos
+        slow_down: Has realizado esta acción demasiadas veces. Inténtalo de nuevo más tarde.
+        too_many_requests: Has realizado esta acción demasiadas veces. Espera %{time_left} antes de intentarlo de nuevo.
     rss_description:
         badge: '%{display_name} medalla en %{site_title}'
         group_mentions: Últimas menciones en %{group_name}

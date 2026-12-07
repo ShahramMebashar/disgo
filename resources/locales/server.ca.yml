@@ -185,6 +185,22 @@ ca:
     prev_page: ← pàgina anterior
     privacy_topic:
         title: Política de privacitat
+    rate_limiter:
+        by_type:
+            live_post_counts: Sol·liciteu recomptes de publicacions en directe massa de pressa. Espereu %{time_left} abans de tornar-ho a provar.
+            unsubscribe_via_email: Heu arribat al nombre màxim de cancel·lacions de subscripcions per correu electrònic. Espereu %{time_left} abans de tornar-ho a provar.
+        hours:
+            one: '%{count} hora'
+            other: '%{count} hores'
+        minutes:
+            one: '%{count} minut'
+            other: '%{count} minuts'
+        seconds:
+            one: '%{count} segon'
+            other: '%{count} segons'
+        short_time: uns quants segons
+        slow_down: Heu fet aquesta acció moltes vegades. Torneu-ho a provar més tard.
+        too_many_requests: Heu fet aquesta acció moltes vegades. Espereu %{time_left} abans de tornar-ho a provar.
     rss_description:
         badge: '%{display_name}insígnia en %{site_title}'
         group_mentions: Mencions més recents de %{group_name}

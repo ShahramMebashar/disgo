@@ -226,6 +226,31 @@ zh_CN:
     prev_page: ← 上一页
     privacy_topic:
         title: 隐私政策
+    rate_limiter:
+        by_type:
+            create_bookmark: 您已经达到每日书签的最大数量。您可以在 %{time_left}后创建更多书签。
+            create_like: 哇！您一直在分享很多爱！今天您已经达到 24 小时点赞上限，不过，随着您的信任级别提升，您将获得更高的每日点赞上限。您可以在 %{time_left}后再次点赞。
+            create_post: 您回复的频率太快了。请等待 %{time_left}后再试。
+            create_topic: 您创建话题的频率太快了。请等待 %{time_left}后再试。
+            delete_post: 您删除帖子的频率太快了。请等待 %{time_left}后再试。
+            edit_post: 您已经达到每日编辑的最大数量。您可以在 %{time_left}后提交更多编辑。
+            first_day_replies_per_day: 我们赞赏您的热情，请保持下去！话虽如此，为了社区的安全，您已达到新用户第一天可以创建的最大回复数量。请等待 %{time_left}，之后您可以创建更多新回复。
+            first_day_topics_per_day: 我们赞赏您的热情！话虽如此，为了社区的安全，您已达到新用户第一天可以创建的最大话题数量。请等待 %{time_left}，之后您可以创建更多新话题。
+            live_post_counts: 您请求实时帖子数量的频率太快了。请等待 %{time_left}后再试。
+            pms_per_day: 您已经达到每天允许的最大消息数。您可以在 %{time_left}后创建更多新消息。
+            public_group_membership: 您加入/离开群组的频率太快了。请等待 %{time_left}后再试。
+            topic_invitations_per_day: 您已经达到话题邀请的最大数量。您可以在 %{time_left}后发送更多邀请。
+            topics_per_day: 您已经达到每天允许的最大新话题数。您可以在 %{time_left}后创建更多新话题。
+            unsubscribe_via_email: 您已经达到通过电子邮件退订的最大次数。请等待 %{time_left}后再试。
+        hours:
+            other: '%{count} 小时'
+        minutes:
+            other: '%{count} 分钟'
+        seconds:
+            other: '%{count} 秒'
+        short_time: 几秒
+        slow_down: 您执行此操作的次数过多，请稍后再试。
+        too_many_requests: 您执行此操作的次数过多。请等待 %{time_left}后再试。
     recent_poster: 最近的发帖人
     rss_description:
         badge: '%{site_title}上的%{display_name}徽章'

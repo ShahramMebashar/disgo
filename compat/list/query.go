@@ -204,6 +204,11 @@ func (h *handler) top(period string) (*web.Response, error) {
 func (h *handler) respond(q topics.ListQuery, opts urlOptions, filter, period string) (*web.Response, error) {
 	anoncache.ExpiresIn(h.r, time.Minute)
 	ctx := h.r.Context()
+	if q.Search != "" { // TopicQuery's before_first_keyword_search
+		if err := h.rateLimitSearch(); err != nil {
+			return nil, err
+		}
+	}
 	rows, err := topics.List(ctx, q)
 	if err != nil {
 		return nil, err

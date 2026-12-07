@@ -136,6 +136,11 @@ lv:
     prev_page: ← iepriekšējo lapu
     privacy_topic:
         title: Privātuma politika
+    rate_limiter:
+        hours:
+            one: '%{count} stunda'
+            other: '%{count} stundas'
+            zero: '%{count} stundas'
     rss_description:
         latest: Jaunākās tēmas
     sign_up: Reģistrēties

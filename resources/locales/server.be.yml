@@ -161,6 +161,25 @@ be:
     prev_page: здаецца незразумелым, ці сапраўды гэта закончаны прапанову?......
     privacy_topic:
         title: Палітыка прыватнасці
+    rate_limiter:
+        hours:
+            few: '%{count}гадзін'
+            many: '%{count}гадзіны'
+            one: '%{count} гадзіну'
+            other: '%{count} гадізн'
+        minutes:
+            few: '%{count}хвілін'
+            many: '%{count}хвіліны'
+            one: '%{count} хвіліну'
+            other: '%{count}хвілін'
+        seconds:
+            few: '%{count}секунд'
+            many: '%{count}секунды'
+            one: '%{count} секунду'
+            other: '%{count}секунд'
+        short_time: праз некалькі секунд
+        slow_down: Вы выканалі гэтае дзеянне занадта шмат разоў, калі ласка паспрабуйце яшчэ раз пазней.
+        too_many_requests: Вы выканалі гэта дзеянне занадта шмат разоў. Калі ласка, пачакайце%{time_left}, затым паўтарыце спробу.
     rss_description:
         badge: '%{display_name} значок на %{site_title}'
         group_mentions: Апошнія згадкі у %{group_name}

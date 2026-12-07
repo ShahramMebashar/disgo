@@ -244,6 +244,42 @@ pl_PL:
     prev_page: ← poprzednia strona
     privacy_topic:
         title: Polityka prywatności
+    rate_limiter:
+        by_type:
+            create_bookmark: Osiągnąłeś maksymalną liczbę zakładek na dziś. Możesz utworzyć więcej zakładek za %{time_left}.
+            create_interactive_bot_post: Ten bot publikuje posty zbyt szybko. Poczekaj chwilę %{time_left} i spróbuj ponownie.
+            create_like: Wow! Dzielisz się wielką miłością! Osiągnąłeś maksymalną liczbę polubień w ciągu 24 godzin, ale w miarę zdobywania poziomów zaufania będziesz zdobywał więcej dziennych polubień. Będziesz mógł ponownie polubić posty za %{time_left}.
+            create_post: Odpisujesz trochę za szybko. Zaczekaj %{time_left} , zanim spróbujesz ponownie.
+            create_topic: Tworzysz tematy zbyt szybko. Zaczekaj %{time_left} , zanim spróbujesz ponownie.
+            delete_post: Za szybko usuwasz posty. Zaczekaj %{time_left} , zanim spróbujesz ponownie.
+            edit_post: Osiągnąłeś maksymalną liczbę edycji na dziś. Możesz przesłać więcej edycji za %{time_left}.
+            first_day_replies_per_day: Doceniamy twój entuzjazm, tak trzymaj! Dla bezpieczeństwa naszej społeczności osiągnąłeś maksymalną liczbę odpowiedzi, które nowy użytkownik może utworzyć w pierwszym dniu. Poczekaj %{time_left}, a będziesz mógł utworzyć więcej odpowiedzi.
+            first_day_topics_per_day: Doceniamy twój entuzjazm! Dla bezpieczeństwa naszej społeczności osiągnąłeś maksymalną liczbę tematów, które nowy użytkownik może stworzyć w pierwszym dniu. Poczekaj %{time_left}, a będziesz mógł utworzyć więcej tematów.
+            interactive_bot_posts_per_day: Ten bot osiągnął dzienny limit wpisów. Odczekaj %{time_left} przed ponowną próbą.
+            live_post_counts: Zbyt szybko prosisz o bieżące zliczanie wpisów. Spróbuj ponownie za %{time_left}.
+            pms_per_day: Osiągnąłeś maksymalną liczbę dozwolonych wiadomości dziennie. Możesz utworzyć więcej nowych wiadomości za %{time_left}.
+            public_group_membership: Dołączasz/opuszczasz grupy zbyt często. Zaczekaj %{time_left} , zanim spróbujesz ponownie.
+            topic_invitations_per_day: Osiągnąłeś maksymalną liczbę zaproszeń do tematów. Możesz wysłać więcej zaproszeń za %{time_left}.
+            topics_per_day: Osiągnąłeś maksymalną liczbę nowych tematów dziennie. Możesz utworzyć więcej tematów w %{time_left}.
+            unsubscribe_via_email: Osiągnięto limit wypisań przez e-mail. Spróbuj ponownie za %{time_left}.
+        hours:
+            few: '%{count} godziny'
+            many: '%{count} godzin'
+            one: '%{count} godzina'
+            other: '%{count} godzin'
+        minutes:
+            few: '%{count} minuty'
+            many: '%{count} minut'
+            one: '%{count} minuta'
+            other: '%{count} minut'
+        seconds:
+            few: '%{count} sekundy'
+            many: '%{count} sekund'
+            one: '%{count} sekunda'
+            other: '%{count} sekund'
+        short_time: kilka sekund
+        slow_down: Wykonałeś/łaś tę akcję zbyt wiele razy, spróbuj ponownie później.
+        too_many_requests: Wykonałeś/łaś tę akcję zbyt wiele razy, spróbuj ponownie za %{time_left}.
     recent_poster: Autor ostatniego wpisu
     rss_description:
         badge: '%{display_name}odznaka na%{site_title}'
@@ -264,6 +300,8 @@ pl_PL:
         user_posts: Ostatnie wpisy @%{username}
         user_topics: Ostatnie tematy @%{username}
     rss_topics_in_category: Kanał RSS tematów z kategorii '%{category}'
+    search:
+        keyword_search_timeout: Wyszukiwanie trwało zbyt długo. Wypróbuj bardziej szczegółowe słowa kluczowe.
     sign_up: Rejestracja
     time:
         formats:

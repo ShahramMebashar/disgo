@@ -2,10 +2,12 @@ package topics
 
 import (
 	"context"
+	"errors"
 	"strconv"
 	"strings"
 	"time"
 
+	"github.com/jackc/pgx/v5/pgconn"
 	"go.laravel.com/db"
 
 	"app/domain/category"
@@ -155,6 +157,37 @@ type ListQuery struct {
 // List runs the list query and prioritize_pinned_topics: the topics of
 // the requested page.
 func List(ctx context.Context, q ListQuery) ([]ListTopic, error) {
+	if q.Search == "" {
+		return list(ctx, q)
+	}
+	return withKeywordSearchTimeout(ctx, func(ctx context.Context) ([]ListTopic, error) { return list(ctx, q) })
+}
+
+// keywordSearchTimeout is Topic::KeywordSearch::STATEMENT_TIMEOUT_MS.
+const keywordSearchTimeout = 10_000
+
+// ErrKeywordSearchTimeout is a keyword search Postgres cancelled at its
+// statement timeout; the action answers it as invalid parameters.
+var ErrKeywordSearchTimeout = errors.New("keyword search timed out")
+
+// withKeywordSearchTimeout is Topic::KeywordSearch#with_keyword_search_timeout:
+// the queries run in a transaction whose statement timeout is at most 10s.
+func withKeywordSearchTimeout(ctx context.Context, fn func(ctx context.Context) ([]ListTopic, error)) ([]ListTopic, error) {
+	out, err := db.TransactionValue(ctx, func(ctx context.Context) ([]ListTopic, error) {
+		if _, err := db.Exec(ctx, `SELECT set_config('statement_timeout', LEAST(NULLIF(setting::int, 0), ?)::text, true)
+			FROM pg_settings WHERE name = 'statement_timeout'`, keywordSearchTimeout); err != nil {
+			return nil, err
+		}
+		return fn(ctx)
+	})
+	var pgErr *pgconn.PgError
+	if errors.As(err, &pgErr) && pgErr.Code == "57014" { // query_canceled
+		return nil, ErrKeywordSearchTimeout
+	}
+	return out, err
+}
+
+func list(ctx context.Context, q ListQuery) ([]ListTopic, error) {
 	from, where, args := q.from(), q.where(), q.args()
 	limit := " limit " + itoa(int64(q.PerPage))
 	if !q.Pinning {

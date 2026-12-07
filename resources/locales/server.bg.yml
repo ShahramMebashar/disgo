@@ -177,6 +177,19 @@ bg:
     prev_page: ← предишна страница
     privacy_topic:
         title: Декларация за поверителност
+    rate_limiter:
+        by_type:
+            live_post_counts: Вие изисквате преброяване на постовете на живо твърде бързо. Моля, изчакайте %{time_left}, преди да опитате отново.
+            unsubscribe_via_email: Достигнахте максималния брой отписвания по имейл. Моля, изчакайте %{time_left}, преди да опитате отново.
+        hours:
+            one: '%{count} час'
+            other: '%{count} часове '
+        minutes:
+            one: '%{count} минута'
+            other: '%{count} минути '
+        seconds:
+            one: '%{count} секунда'
+            other: '%{count} секунди '
     rss_description:
         group_mentions: Последни споменавания от %{group_name}
         group_posts: Последни публикации от @%{group_name}

@@ -226,6 +226,31 @@ zh_TW:
     prev_page: ← 上一頁
     privacy_topic:
         title: 隱私權政策
+    rate_limiter:
+        by_type:
+            create_bookmark: 您已達到每日書籤數量上限。%{time_left} 後便能建立更多書籤。
+            create_like: 哇！您分享了很多喜愛！您已達到 24 小時內的按讚數量上限，但隨著信任等級提升，每日可用的讚也會增加。%{time_left} 後便能再次為貼文按讚。
+            create_post: 您回覆的速度有點太快。請等待 %{time_left} 後再試。
+            create_topic: 您建立主題的速度有點太快。請等待 %{time_left} 後再試。
+            delete_post: 您刪除貼文的速度有點太快。請等待 %{time_left} 後再試。
+            edit_post: 您已達到每日編輯次數上限。%{time_left} 後便能提交更多編輯。
+            first_day_replies_per_day: 我們很欣賞您的熱情，請繼續保持！不過，為了社群安全，您已達到新使用者第一天可建立的回覆數量上限。請等待 %{time_left}，之後便能建立更多回覆。
+            first_day_topics_per_day: 我們很欣賞您的熱情！不過，為了社群安全，您已達到新使用者第一天可建立的主題數量上限。請等待 %{time_left}，之後便能建立更多新主題。
+            live_post_counts: 您請求實時貼文數量的頻率太快了。請等待 %{time_left}后再試。
+            pms_per_day: 您已達到每日允許傳送的訊息數量上限。%{time_left} 後便能建立更多新訊息。
+            public_group_membership: 您加入／離開群組的頻率有點太高。請等待 %{time_left} 後再試。
+            topic_invitations_per_day: 您已達到主題邀請數量上限。%{time_left} 後便能傳送更多邀請。
+            topics_per_day: 您已達到每日允許建立的新主題數量上限。%{time_left} 後便能建立更多新主題。
+            unsubscribe_via_email: 您已經達到通過電子郵件退訂的最大次數。請等待 %{time_left}后再試。
+        hours:
+            other: '%{count} 小時'
+        minutes:
+            other: '%{count} 分鐘'
+        seconds:
+            other: '%{count} 秒'
+        short_time: 幾秒
+        slow_down: 您執行此操作的次數過多，請稍后再試。
+        too_many_requests: 您執行此操作的次數過多。請等待 %{time_left}后再試。
     recent_poster: 最近發文者
     rss_description:
         badge: '%{site_title} 上的「%{display_name}」徽章'

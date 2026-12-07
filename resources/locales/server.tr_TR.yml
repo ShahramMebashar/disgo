@@ -230,6 +230,34 @@ tr_TR:
     prev_page: ← önceki sayfa
     privacy_topic:
         title: Gizlilik Politikası
+    rate_limiter:
+        by_type:
+            create_bookmark: Günlük maksimum yer imi sayısına ulaştınız. %{time_left} içinde daha fazla yer imi oluşturabilirsiniz.
+            create_like: Vay canına! Epey beğeni dağıttınız! 24 saatlik süre içinde maksimum beğeni sayısına ulaştınız, ancak güven seviyeleri kazandıkça, daha fazla günlük beğeni kazanacaksınız. Gönderileri %{time_left} içinde tekrar beğenebileceksiniz.
+            create_post: Biraz fazla hızlı yanıt veriyorsunuz. Lütfen tekrar denemeden önce %{time_left} bekleyin.
+            create_topic: Konuları biraz fazla hızlı oluşturuyorsunuz. Lütfen tekrar denemeden önce %{time_left} bekleyin.
+            delete_post: Gönderileri biraz fazla hızlı siliyorsunuz. Lütfen tekrar denemeden önce %{time_left} bekleyin.
+            edit_post: Maksimum günlük düzenleme sayısına ulaştınız. %{time_left} içinde daha fazla düzenleme gönderebilirsiniz.
+            first_day_replies_per_day: Heyecanınızı takdir ediyoruz, böyle devam edin! Bununla birlikte, topluluğumuzun güvenliği için yeni bir kullanıcının ilk gününde oluşturabileceği maksimum yanıt sayısına ulaştınız. Lütfen daha fazla yanıt oluşturabilmek için %{time_left} bekleyin.
+            first_day_topics_per_day: Heyecanınızı takdir ediyoruz! Bununla birlikte, topluluğumuzun güvenliği için yeni bir kullanıcının ilk gününde oluşturabileceği maksimum konu sayısına ulaştınız. Lütfen daha fazla yeni konu oluşturabilmek için %{time_left} bekleyin.
+            live_post_counts: Canlı gönderi sayılarını çok hızlı soruyorsunuz. Lütfen tekrar denemeden önce %{time_left} bekleyin.
+            pms_per_day: Günlük izin verilen maksimum mesaj sayısına ulaştınız. %{time_left} içinde daha fazla yeni mesaj oluşturabilirsiniz.
+            public_group_membership: Gruplara çok sık katılıyor/ayrılıyorsunuz. Lütfen tekrar denemeden önce %{time_left} bekleyin.
+            topic_invitations_per_day: Maksimum konu daveti sayısına ulaştınız. %{time_left} içinde daha fazla davet gönderebilirsiniz.
+            topics_per_day: Günlük izin verilen maksimum yeni konu sayısına ulaştınız. %{time_left} içinde daha fazla yeni konu oluşturabilirsiniz.
+            unsubscribe_via_email: E-posta yoluyla maksimum abonelikten çıkma sayısına ulaştınız. Lütfen tekrar denemeden önce %{time_left} bekleyin.
+        hours:
+            one: '%{count} saat'
+            other: '%{count} saat'
+        minutes:
+            one: '%{count} dakika'
+            other: '%{count} dakika'
+        seconds:
+            one: '%{count} saniye'
+            other: '%{count} saniye'
+        short_time: birkaç saniye
+        slow_down: Bu eylemi çok fazla gerçekleştirdiniz, lütfen daha sonra tekrar deneyin.
+        too_many_requests: Bu eylemi çok fazla kez gerçekleştirdiniz. Lütfen tekrar denemeden önce %{time_left} bekleyin.
     rss_description:
         badge: '%{site_title}''da %{display_name} rozeti'
         group_mentions: '%{group_name} adlı gruptan en son bahsetmeler'

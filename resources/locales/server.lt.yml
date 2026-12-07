@@ -221,6 +221,39 @@ lt:
     prev_page: ← praeitas puslapis
     privacy_topic:
         title: Privatumo politika
+    rate_limiter:
+        by_type:
+            create_bookmark: Pasiekėte maksimalų dienos žymių skaičių. Galite sukurti daugiau žymių po %{time_left}.
+            create_post: Jūs atsakote šiek tiek per greitai. Prašome palaukti %{time_left} prieš bandant dar kartą.
+            create_topic: Jūs kuriate temas šiek tiek per greitai. Prieš bandydami dar kartą, palaukite %{time_left}
+            delete_post: Jūs ištrinate pranešimus šiek tiek per greitai. Prašome palaukti %{time_left} prieš bandant dar kartą.
+            edit_post: Pasiekėte maksimalų kasdienių redagavimų skaičių. Daugiau pakeitimų galite pateikti po %{time_left}.
+            first_day_replies_per_day: Mes vertiname jūsų entuziazmą, taip ir toliau! Tai reiškia, kad dėl mūsų bendruomenės saugumo pasiekėte maksimalų atsakymų, kuriuos naujas vartotojas gali sukurti pirmą dieną, skaičių. Palaukite %{time_left} ir galėsite sukurti daugiau atsakymų.
+            first_day_topics_per_day: Vertiname jūsų entuziazmą! Tai reiškia, kad dėl mūsų bendruomenės saugumo pasiekėte maksimalų temų, kurias naujas vartotojas gali sukurti pirmą dieną, skaičių. Palaukite %{time_left} ir galėsite sukurti daugiau naujų temų.
+            live_post_counts: Jūs prašote tiesioginių įrašų skaičiavimo per greitai. Prieš bandydami dar kartą, palaukite %{time_left}
+            pms_per_day: Jūs pasiekėte maksimalius pranešimus, leidžiamus per dieną. Galite sukurti daugiau naujų pranešimų po %{time_left}.
+            public_group_membership: Prie grupių prisijungiate/išeinate šiek tiek per dažnai. Prieš bandydami dar kartą, palaukite %{time_left}
+            topic_invitations_per_day: Pasiekėte maksimalų kvietimų į temą skaičių. Daugiau kvietimų galite siųsti po %{time_left}.
+            topics_per_day: Pasiekėte didžiausią leidžiamą naujų temų skaičių per dieną. Galite sukurti daugiau naujų temų %{time_left}.
+            unsubscribe_via_email: El. Paštu pasiekėte maksimalų prenumeratos atsisakymo skaičių. Prieš bandydami dar kartą, palaukite %{time_left}
+        hours:
+            few: '%{count} valandos'
+            many: '%{count} valandų'
+            one: '%{count} valanda'
+            other: '%{count} valandų'
+        minutes:
+            few: '%{count} minutės'
+            many: '%{count} minučių'
+            one: '%{count} minutė'
+            other: '%{count} minučių'
+        seconds:
+            few: '%{count} sekundės'
+            many: '%{count} sekundžių'
+            one: '%{count} sekundė'
+            other: '%{count} sekundžių'
+        short_time: kelios sekundės
+        slow_down: Šį veiksmą atlikote per daug kartų, vėliau bandykite dar kartą.
+        too_many_requests: Jūs atlikote šį veiksmą per daug kartų. Prašome palaukti %{time_left} prieš bandant dar kartą.
     rss_description:
         badge: '%{display_name} ženklelis puslapyje %{site_title}'
         group_mentions: Naujausi minėjimai iš %{group_name}
