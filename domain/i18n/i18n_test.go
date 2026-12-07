@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 	"testing/fstest"
+	"time"
 
 	"app/buildinfo"
 )
@@ -105,5 +106,27 @@ func TestRebrandTreePreservesNonStringValues(t *testing.T) {
 	list, _ := m["list"].([]any)
 	if len(list) != 3 || list[0] != "Disgo one" || list[1] != 2 || list[2].(map[string]any)["sub"] != "Disgo two" {
 		t.Fatalf("list: %#v", m["list"])
+	}
+}
+
+// I18n.l(time, format: :date_only) in the list's activity column.
+func TestLocalizeDateOnly(t *testing.T) {
+	b, err := Load(fstest.MapFS{"server.en.yml": {Data: []byte(`en:
+  date:
+    month_names: [~, January, February, March, April, May, June, July, August, September, October, November, December]
+  time:
+    formats:
+      date_only: "%B %-d, %Y"
+      short: "%m-%d-%Y"
+`)}}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	at := time.Date(2026, 12, 5, 17, 30, 0, 0, time.UTC)
+	if got := b.L("en", at, "date_only"); got != "December 5, 2026" {
+		t.Errorf("date_only = %q", got)
+	}
+	if got := b.L("de", at, "short"); got != "12-05-2026" {
+		t.Errorf("short (fallback) = %q", got)
 	}
 }

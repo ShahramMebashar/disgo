@@ -2,12 +2,28 @@ sr:
     archetypes:
         banner:
             title: Postavi temu kao banner
+    date:
+        month_names:
+            - null
+            - januar
+            - februar
+            - mart
+            - april
+            - maj
+            - jun
+            - jul
+            - avgust
+            - septembar
+            - oktobar
+            - novembar
+            - decembar
     guidelines_topic:
         guidelines_title: Smernice
     home_title: Home
     js:
         about:
             simple_title: O nama
+        activity: Aktivnosti
         errors:
             reasons:
                 forbidden: Pristup odbijen
@@ -88,24 +104,31 @@ sr:
                     other: Nepročitane (%{count})
             with_category: '%{filter} %{category} teme'
             with_topics: '%{filter} teme'
+        replies: Odgovori
         topic:
             create: Nova Tema
+            title: Tema
         user:
             bookmarks: Markiraj
             messages:
                 inbox: Primljeno
             profile: Profil
+        views: Pregledi
     log_in: Prijava
+    next_page: sledeća strana →
     not_found: Zatraženi URL ili resurs nije pronađen.
     not_logged_in: Niste prijavljeni da bi uradili to.
     page_not_found:
         search_button: Pretraži
         see_more: Više
+    page_num: Strana %{num}
     post_action_types:
         bookmark:
             title: Markiraj
         spam:
             title: Nepoželjno
+    posts: poruke
+    prev_page: ← prethodna strana
     privacy_topic:
         title: Politika Privatnosti
     rss_description:
@@ -115,9 +138,17 @@ sr:
         user_posts: Poslednji postovi autora @%{username}
         user_topics: Poslednje teme autora @%{username}
     sign_up: Registruj se
+    time:
+        formats:
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%Y %B'
+            short: '%m-%d-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         spam:
             title: Nepoželjno
     topics_in_category: Teme u '%{category}' kategoriji
     tos_topic:
         title: Uslovi Korišćenja
+    views: pregledi

@@ -12,6 +12,7 @@ import (
 	"app/buildinfo"
 	"app/compat/assets"
 	"app/compat/locales"
+	"app/domain/emoji"
 	"app/domain/rbjson"
 )
 
@@ -313,11 +314,12 @@ func hexByte(c byte) string {
 type CrawlableMeta struct {
 	Title, Description, URL, Image string
 	ImageWidth, ImageHeight        int
+	ImageType                      string
 }
 
 // CrawlableMeta renders the og: and twitter: meta tags. URL "" is the
-// request's full path. Emoji shortcodes in the title and description are
-// not converted to Unicode yet (gsub_emoji_to_unicode).
+// request's full path. Emoji shortcodes in the title and description become
+// Unicode (gsub_emoji_to_unicode).
 func (sh *Shell) CrawlableMeta(m CrawlableMeta) HTML {
 	if m.URL == "" {
 		m.URL = sh.BaseURL + sh.req.URL.RequestURI()
@@ -339,10 +341,17 @@ func (sh *Shell) CrawlableMeta(m CrawlableMeta) HTML {
 			out = append(out, tag("property", "og:image:width", itoa(int64(m.ImageWidth))),
 				tag("property", "og:image:height", itoa(int64(m.ImageHeight))))
 		}
+		if m.ImageType != "" {
+			out = append(out, tag("property", "og:image:type", m.ImageType))
+		}
 	}
 	for _, p := range [][2]string{{"url", m.URL}, {"title", m.Title}, {"description", m.Description}} {
 		if strings.TrimSpace(p[1]) != "" {
-			out = append(out, tag("property", "og:"+p[0], p[1]), tag("name", "twitter:"+p[0], p[1]))
+			content := p[1]
+			if p[0] != "url" {
+				content = emoji.GsubToUnicode(content, sh.Settings.String("emoji_deny_list"))
+			}
+			out = append(out, tag("property", "og:"+p[0], content), tag("name", "twitter:"+p[0], content))
 		}
 	}
 	return HTML(strings.Join(out, "\n"))

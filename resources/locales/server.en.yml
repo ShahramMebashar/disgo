@@ -16,14 +16,32 @@ en:
             title: discussion
         not_available: Category type '%{type_name}' is not available
         requires_plugin: Category type '%{type_name}' requires the '%{plugin_name}' plugin to be enabled. Ask an administrator to enable it or create this category.
+    crawler_content_hidden: HTML content omitted because you are logged in or using a modern mobile device.
+    date:
+        month_names:
+            - null
+            - January
+            - February
+            - March
+            - April
+            - May
+            - June
+            - July
+            - August
+            - September
+            - October
+            - November
+            - December
     frequent_poster: Frequent Poster
     guidelines_topic:
         guidelines_title: Guidelines
     home_title: Home
     invalid_access: You are not permitted to view the requested resource.
+    invalid_params: 'You supplied invalid parameters to the request: %{message}'
     js:
         about:
             simple_title: About
+        activity: Activity
         browser_update: Unfortunately, <a href="https://discourse.org/about#browser">your browser is unsupported</a>. Please <a href="https://browsehappy.com">switch to a supported browser</a> to view rich content, log in and reply.
         errors:
             reasons:
@@ -122,16 +140,22 @@ en:
                 title: Unseen
             with_category: '%{filter} %{category} topics'
             with_topics: '%{filter} topics'
+        replies: Replies
         topic:
             create: New Topic
             create_long: Create a new topic
+            title: Topic
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Bookmarks
             messages:
                 inbox: Inbox
             profile: Profile
+        views: Views
     log_in: Log In
     most_recent_poster: Most Recent Poster
+    next_page: next page →
     not_found: The requested URL or resource could not be found.
     not_logged_in: You need to be logged in to do that.
     original_poster: Original Poster
@@ -148,6 +172,7 @@ en:
         see_more: More
         subtitle: We looked everywhere but couldn't find the page you were looking for.
         title: Oops! That page doesn’t exist or is private.
+    page_num: Page %{num}
     post_action_types:
         bookmark:
             description: Bookmark this post
@@ -202,7 +227,9 @@ en:
             short_description: This is an advertisement or vandalism
             title: Spam
     poster_description_joiner: ', '
+    posts: posts
     powered_by_html: Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled
+    prev_page: ← previous page
     privacy_topic:
         title: Privacy Policy
     recent_poster: Recent Poster
@@ -224,7 +251,16 @@ en:
         top_yearly: Yearly top topics
         user_posts: Latest posts by @%{username}
         user_topics: Latest topics by @%{username}
+    rss_topics_in_category: RSS feed of topics in the '%{category}' category
     sign_up: Sign Up
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%B %Y'
+            short: '%m-%d-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             description: This topic requires staff attention because I believe it contains content that is illegal.
@@ -259,3 +295,4 @@ en:
     tos_topic:
         title: Terms of Service
     uncategorized_category_name: Uncategorized
+    views: views

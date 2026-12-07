@@ -7,6 +7,21 @@ bs_BA:
             title: Banner tema
         regular:
             title: Regular Topic
+    date:
+        month_names:
+            - null
+            - Januar
+            - Februar
+            - Mart
+            - April
+            - Maj
+            - Juni
+            - Juli
+            - August
+            - Septembar
+            - Oktobar
+            - Novembar
+            - Decembar
     frequent_poster: Čest Autor
     guidelines_topic:
         guidelines_title: Smjernice
@@ -14,6 +29,7 @@ bs_BA:
     js:
         about:
             simple_title: O nama
+        activity: Aktivnost
         errors:
             reasons:
                 forbidden: Pristup Nedostupan
@@ -95,21 +111,26 @@ bs_BA:
                     other: Nepročitano (%{count})
             with_category: '%{filter} %{category} teme'
             with_topics: '%{filter} teme'
+        replies: Odgovori
         topic:
             create: Nova tema
+            title: Tema
         user:
             bookmarks: Zabilješke
             messages:
                 inbox: Inbox
             profile: Profil
+        views: Pregledi
     log_in: Uloguj se
     most_recent_poster: Posljednji Autor
+    next_page: next page →
     not_logged_in: You need to be logged in to do that.
     original_poster: Originalni Autor
     page_not_found:
         page_title: Stranica nije pronađena
         search_button: Pretraži
         see_more: Više
+    page_num: Page %{num}
     post_action_types:
         bookmark:
             description: Sačuvaj ovaj post
@@ -147,12 +168,22 @@ bs_BA:
 
                 %{message}
             title: Spam
+    posts: objave
     powered_by_html: Pokretano sa <a href="https://www.discourse.org">Discourse</a>, za najbolje sučelje uključiti JavaScript
+    prev_page: ← previous page
     privacy_topic:
         title: Privacy Policy
     rss_description:
         latest: Latest topics
+    rss_topics_in_category: RSS feed of topics in the '%{category}' category
     sign_up: Registruj se
+    time:
+        formats:
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '% B% Y'
+            short: '%d.%m.%Y.'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             email_body: |-
@@ -178,3 +209,4 @@ bs_BA:
     topics_in_category: Topics in the '%{category}' category
     tos_topic:
         title: Terms of Service
+    views: pregleda

@@ -122,11 +122,13 @@ var (
 		"rss_description", "page_not_found", "topics_in_category", "category.uncategorized_description",
 		"uncategorized_category_name", "post_action_types", "topic_flag_types", "archetypes", "category_types",
 		"home_title", "guidelines_topic.guidelines_title", "tos_topic.title", "privacy_topic.title", "sign_up",
-		"page_forbidden",
+		"page_forbidden", "invalid_params", "next_page", "prev_page", "page_num", "crawler_content_hidden",
+		"rss_topics_in_category", "posts", "views", "time.formats", "date.month_names",
 	}
 	clientKeys = []string{
 		"filters", "browser_update", "user.profile", "user.messages.inbox", "user.bookmarks",
 		"topic.create", "topic.create_long", "about.simple_title", "errors.reasons.forbidden",
+		"topic.title", "replies", "views", "activity", "user.avatar.name_and_description",
 	}
 )
 

@@ -9,14 +9,32 @@ fi:
             title: Tavallinen ketju
     category:
         uncategorized_description: Ketjut, jotka eivät tarvitse aluetta tai eivät sovi muihin alueisiin.
+    crawler_content_hidden: HTML-sisältö on jätetty pois, koska olet kirjautunut sisään tai käytät nykyaikaista mobiililaitetta.
+    date:
+        month_names:
+            - null
+            - Tammikuu
+            - Helmikuu
+            - Maaliskuu
+            - Huhtikuu
+            - Toukokuu
+            - Kesäkuu
+            - Heinäkuu
+            - Elokuu
+            - Syyskuu
+            - Lokakuu
+            - Marraskuu
+            - Joulukuu
     frequent_poster: Usein kirjoittava
     guidelines_topic:
         guidelines_title: Ohjeet
     home_title: Aloitus
     invalid_access: Sinulla ei ole oikeutta nähdä pyydettyä resurssia.
+    invalid_params: 'Annoit virheelliset parametrit pyyntöön: %{message}'
     js:
         about:
             simple_title: Tietoa
+        activity: Toiminta
         browser_update: Valitettavasti <a href="https://discourse.org/about#browser">selaintasi ei tueta</a>. <a href="https://browsehappy.com">Vaihda tuettuun selaimeen</a>, niin voit katsella monipuolista sisältöä, kirjautua sisään ja vastata.
         errors:
             reasons:
@@ -114,16 +132,22 @@ fi:
                 title: Näkemätön
             with_category: '%{filter} %{category} ketjut'
             with_topics: '%{filter} ketjut'
+        replies: Vastauksia
         topic:
             create: Uusi ketju
             create_long: Aloita uusi ketju
+            title: Ketju
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Kirjanmerkit
             messages:
                 inbox: Saapuneet
             profile: Profiili
+        views: Katseluita
     log_in: Kirjaudu
     most_recent_poster: Uusin kirjoittaja
+    next_page: seuraava sivu →
     not_found: Pyydettyä URL-osoitetta tai resurssia ei löytynyt.
     not_logged_in: Sinun täytyy kirjautua sisään ensin.
     original_poster: Alkuperäinen kirjoittaja
@@ -134,6 +158,7 @@ fi:
         search_button: Haku
         see_more: Lisää
         title: Hups! Sivua ei ole tai se on yksityinen.
+    page_num: Sivu %{num}
     post_action_types:
         bookmark:
             description: Lisää viesti kirjanmerkkeihin
@@ -188,7 +213,9 @@ fi:
             short_description: On mainos tai häiriköintiä
             title: Roskaposti
     poster_description_joiner: ', '
+    posts: viestit
     powered_by_html: Palvelun tarjoaa <a href="https://www.discourse.org">Discourse</a>, toimii parhaiten, kun JavaScript on käytössä
+    prev_page: ← edellinen sivu
     privacy_topic:
         title: Tietosuojaseloste
     rss_description:
@@ -209,7 +236,16 @@ fi:
         top_yearly: Vuoden parhaat ketjut
         user_posts: Viimeisimmät viestit käyttäjältä @%{username}
         user_topics: Viimeisimmät ketjut käyttäjältä @%{username}
+    rss_topics_in_category: RSS-syötteet alueen '%{category}' ketjuista
     sign_up: Rekisteröidy
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%d. %B[ta] %Y'
+            long: '%B %-d, %Y, %l.%M%P'
+            no_day: '%B %Y'
+            short: '%d.%m.%Y'
+            short_no_year: '%-d. %B[ta]'
     topic_flag_types:
         illegal:
             description: Tämä ketju vaatii henkilökunnan huomiota, koska uskon, että se sisältää laitonta sisältöä.
@@ -244,3 +280,4 @@ fi:
     tos_topic:
         title: Käyttöehdot
     uncategorized_category_name: Luokittelematon
+    views: katselua

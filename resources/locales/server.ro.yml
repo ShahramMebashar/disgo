@@ -12,6 +12,22 @@ ro:
     category_types:
         discussion:
             title: discuție
+    crawler_content_hidden: Conținutul HTML a fost omis pentru că ești conectat sau utilizezi un dispozitiv mobil modern.
+    date:
+        month_names:
+            - null
+            - ianuarie
+            - februarie
+            - martie
+            - aprilie
+            - mai
+            - iunie
+            - iulie
+            - august
+            - septembrie
+            - octombrie
+            - noiembrie
+            - decembrie
     frequent_poster: Autor prodigios
     guidelines_topic:
         guidelines_title: Reguli generale
@@ -20,6 +36,7 @@ ro:
     js:
         about:
             simple_title: Despre
+        activity: Activitate
         browser_update: Din păcate, <a href="https://discourse.org/about#browser">navigatorul tău nu este acceptat</a>. Te rugăm să <a href="https://browsehappy.com">treci la un navigator compatibil</a> pentru a vizualiza conținutul bogat, a te conecta și a răspunde.
         errors:
             reasons:
@@ -107,16 +124,20 @@ ro:
                     other: Necitite (%{count})
             with_category: '%{filter} %{category} subiecte'
             with_topics: '%{filter} subiecte'
+        replies: Răspunsuri
         topic:
             create: Subiect nou
             create_long: Creează un subiect nou
+            title: Subiect
         user:
             bookmarks: Semne de carte
             messages:
                 inbox: Primite
             profile: Profil
+        views: Vizualizări
     log_in: Autentificare
     most_recent_poster: Cel mai recent autor
+    next_page: pagina următoare →
     not_found: Adresa URL sau resursa necesară nu poate fi găsită.
     not_logged_in: trebuie să fii autentificat pentru a executa această acțiune.
     original_poster: Creatorul unui subiect
@@ -131,6 +152,7 @@ ro:
         see_more: Mai multe
         subtitle: Am căutat peste tot, dar nu am găsit pagina pe care o cauți.
         title: Oops! Această pagină nu există sau este privată.
+    page_num: Pagina %{num}
     post_action_types:
         bookmark:
             description: Adaugă postarea la semne de carte
@@ -175,6 +197,8 @@ ro:
                 %{message}
             email_title: '"%{title}" a fost marcat cu marcaj de avertizare spam'
             title: Spam
+    posts: Postări
+    prev_page: ← pagina precedentă
     privacy_topic:
         title: Politica de confidențialitate
     rss_description:
@@ -186,7 +210,15 @@ ro:
         top: Subiecte fierbinți
         user_posts: Ultimele postări ale lui @%{username}
         user_topics: Ultimele subiecte ale lui @%{username}
+    rss_topics_in_category: RSS de subiecte din categoria '%{category}'
     sign_up: Înregistrare
+    time:
+        formats:
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%B %Y'
+            short: '%d-%m-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             description: Acest subiect necesită atenția echipei, deoarece cred că are conținut care este ilegal.
@@ -217,3 +249,4 @@ ro:
     tos_topic:
         title: Condiții generale de utilizare
     uncategorized_category_name: Necategorisite
+    views: vizualizări

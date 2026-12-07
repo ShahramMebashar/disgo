@@ -9,13 +9,30 @@ nb_NO:
             title: Vanlig emne
     category:
         uncategorized_description: Emne som ikke trenger en kategori eller som ikke passer i noen av de andre kategoriene.
+    date:
+        month_names:
+            - null
+            - januar
+            - februar
+            - mars
+            - april
+            - mai
+            - juni
+            - juli
+            - august
+            - september
+            - oktober
+            - november
+            - desember
     guidelines_topic:
         guidelines_title: Retningslinjer
     home_title: Hjem
     invalid_access: Du har ingen tilgang til denne resurssen.
+    invalid_params: 'Du brukte feil parametre i forespørselen: %{message}'
     js:
         about:
             simple_title: Om
+        activity: Aktivitet
         errors:
             reasons:
                 forbidden: Tilgang avslått
@@ -97,16 +114,22 @@ nb_NO:
                 title: Usette
             with_category: '%{filter} %{category} emner'
             with_topics: '%{filter} emner'
+        replies: Svar
         topic:
             create: Nytt emne
             create_long: Opprett et nytt emne
+            title: Emne
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Bokmerker
             messages:
                 inbox: Innboks
             profile: Profil
+        views: Visninger
     log_in: Logg inn
     most_recent_poster: Ferskeste innlegg av
+    next_page: neste side →
     not_found: Den etterspurte URL eller ressurs ble ikke funnet
     not_logged_in: Du må være innlogget for å gjøre det.
     page_not_found:
@@ -114,6 +137,7 @@ nb_NO:
         search_button: Søk
         see_more: Mer
         title: Oisann! Den siden finnes ikke eller er privat.
+    page_num: Side %{num}
     post_action_types:
         bookmark:
             description: Bokmerk dette innlegget
@@ -162,7 +186,9 @@ nb_NO:
             email_title: '"%{title}" ble rapportert som spam'
             short_description: Dette er reklame eller vandalisme
             title: Spam
+    posts: innlegg
     powered_by_html: Drives av <a href="https://www.discourse.org">Discourse</a>, og ser best ut med JavaScript aktivert
+    prev_page: ← forrige side
     privacy_topic:
         title: Personvernserklæring
     rss_description:
@@ -182,7 +208,15 @@ nb_NO:
         top_yearly: Årets mest populære emner
         user_posts: Siste innlegg av @%{username}
         user_topics: Siste emner av @%{username}
+    rss_topics_in_category: RSS-strøm av emner i '%{category}'-kategorien
     sign_up: Registrer deg
+    time:
+        formats:
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%Y %B'
+            short: '%d-%m-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             email_body: |-
@@ -211,3 +245,4 @@ nb_NO:
     tos_topic:
         title: Bruksvilkår
     uncategorized_category_name: Ukategorisert
+    views: visninger

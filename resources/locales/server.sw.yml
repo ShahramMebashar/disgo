@@ -9,14 +9,31 @@ sw:
             title: Mada ya Kawaida
     category:
         uncategorized_description: Mada ambazo hazina kategoria, au haziwezi kuwekwa kwenye kategoria zingine.
+    date:
+        month_names:
+            - null
+            - Mwezi wa kwanza
+            - Mwezi wa pili
+            - Mwezi wa tatu
+            - Mwezi wa nne
+            - Mwezi wa tano
+            - Mwezi wa sita
+            - Mwezi wa saba
+            - Mwezi wa nane
+            - Mwezi wa tisa
+            - Mwezi wa kumi
+            - Mwezi wa kumi na moja
+            - Mwezi wa kumi na mbili
     frequent_poster: Mwandishi wa mara kwa mara
     guidelines_topic:
         guidelines_title: Miongozo
     home_title: Nyumbani
     invalid_access: Hauna ruhusa kuona rasilimali uliyoomba kuona.
+    invalid_params: 'Umeandika kipengele batili kwenye ombi: %{message}'
     js:
         about:
             simple_title: 'Kuhusu '
+        activity: Kitendo
         errors:
             reasons:
                 forbidden: Ufikivu Umekataliwa
@@ -86,15 +103,19 @@ sw:
                     other: Hazijasomwa (%{count})
             with_category: mada %{filter}%{category}
             with_topics: mada %{filter}
+        replies: Majibu
         topic:
             create: Mada Mpya
+            title: Mada
         user:
             bookmarks: Mialamisho
             messages:
                 inbox: Kisanduku-pokezi
             profile: 'Maelezo Mafupi '
+        views: Imeonwa
     log_in: Ingia
     most_recent_poster: Mwandishi wa hivi karibuni
+    next_page: Ukurasa ujao →
     not_logged_in: Unahitaji uwe umeingia kufanya hivyo.
     original_poster: Muandishi wa Kwanza
     page_not_found:
@@ -102,6 +123,7 @@ sw:
         search_button: Tafuta
         see_more: Zaidi
         title: Samahani! Ukurasa huu haupo au ni wa siri.
+    page_num: Karatasi ya %{num}
     post_action_types:
         bookmark:
             description: Alamisha chapisho hili
@@ -150,7 +172,9 @@ sw:
             email_title: '"%{title}" imeripotiwa kuwa barua taka'
             short_description: Hili ni tangazo au uharibifu
             title: Barua Taka
+    posts: machapisho
     powered_by_html: Imetengenezwa na <a href="https://www.discourse.org">Discourse</a>, inaonekana vizuri ukiruhusu JavaScript
+    prev_page: ← ukurasa uliopita
     privacy_topic:
         title: Sera ya Faragha
     rss_description:
@@ -170,7 +194,15 @@ sw:
         top_yearly: Mada za Juu za Kila Mwaka
         user_posts: Machapisho mapya kutoka kwa @%{username}
         user_topics: Mada za hivi karibuni za @%{username}
+    rss_topics_in_category: Mlisho wavuti wa mada za kategoria '%{category}'
     sign_up: Jiunge
+    time:
+        formats:
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%Y %B'
+            short: '%m-%d-%M'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             email_body: |-
@@ -197,3 +229,4 @@ sw:
     topics_in_category: Mada ndani ya kategoria '%{category}'
     tos_topic:
         title: Masharti ya Huduma
+    views: Imeonwa

@@ -13,6 +13,7 @@ import (
 	"math"
 	"strconv"
 	"strings"
+	"time"
 	"unicode/utf8"
 )
 
@@ -175,3 +176,7 @@ func goString(s string, escapeHTML bool) []byte {
 	_ = enc.Encode(s) // a string always encodes
 	return bytes.TrimSuffix(tmp.Bytes(), []byte("\n"))
 }
+
+// Time is ActiveSupport's JSON encoding of a Time: ISO 8601 in UTC with
+// milliseconds (truncated), "2006-01-02T15:04:05.000Z".
+func Time(t time.Time) string { return t.UTC().Format("2006-01-02T15:04:05.000Z") }

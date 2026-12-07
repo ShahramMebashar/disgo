@@ -7,6 +7,21 @@ sl:
             title: Tema na oglasnem traku
     category:
         uncategorized_description: Teme, ki ne potrebujejo kategorije ali ne sodijo v nobeno obstoječo kategorijo.
+    date:
+        month_names:
+            - null
+            - Januar
+            - Februar
+            - Marec
+            - April
+            - Maj
+            - Junij
+            - Julij
+            - Avgust
+            - September
+            - Oktober
+            - November
+            - December
     frequent_poster: Pogosto odgovarja
     guidelines_topic:
         guidelines_title: Navodila
@@ -14,6 +29,7 @@ sl:
     js:
         about:
             simple_title: O nas
+        activity: Aktivnost
         errors:
             reasons:
                 forbidden: dostop zavrnjen
@@ -108,21 +124,28 @@ sl:
                     two: Neprebrani (%{count})
             with_category: '%{filter} %{category} teme'
             with_topics: '%{filter} teme'
+        replies: Odgovori
         topic:
             create: Nova tema
+            title: Tema
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Zaznamki
             messages:
                 inbox: Prejeto
             profile: Profil
+        views: Ogledi
     log_in: Vpis
     most_recent_poster: Zadnji odgovarja
+    next_page: naslednja stran →
     original_poster: Originalni avtor
     page_not_found:
         page_title: stran ne obstaja
         search_button: Išči
         see_more: Več
         title: Oops! Ta stran ne obstaja ali je zasebna.
+    page_num: Stran %{num}
     post_action_types:
         bookmark:
             title: Zaznamek
@@ -164,13 +187,22 @@ sl:
             short_description: To je oglas ali vandalizem
             title: Neželeno
     poster_description_joiner: ', '
+    posts: prispevkov
     powered_by_html: Uporablja tehnologijo <a href="https://www.discourse.org">Discourse</a>, za ogled te strani se priporoča omogočen JavaScript.
+    prev_page: ← prejšnja stran
     privacy_topic:
         title: Pravilnik o zasebnosti
     rss_description:
         badge: '%{display_name} značka na %{site_title}'
         latest: Zadnje teme
     sign_up: Registracija
+    time:
+        formats:
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%B %Y'
+            short: '%d-%m-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             email_body: |-
@@ -200,3 +232,4 @@ sl:
     tos_topic:
         title: Pogoji uporabe
     uncategorized_category_name: Nerazvrščeno
+    views: ogleda

@@ -9,14 +9,32 @@ sk:
             title: Bežná téma
     category:
         uncategorized_description: Témy, ktoré nepotrebujú kategóriu, alebo sa do žiadnej existujúcej nehodia.
+    crawler_content_hidden: Obsah HTML je vynechaný, pretože ste prihlásení alebo používate moderné mobilné zariadenie.
+    date:
+        month_names:
+            - null
+            - Január
+            - Február
+            - Marec
+            - Apríl
+            - Máj
+            - Jún
+            - Júl
+            - August
+            - September
+            - Október
+            - November
+            - December
     frequent_poster: Častý prispievateľ
     guidelines_topic:
         guidelines_title: Pokyny
     home_title: Domov
     invalid_access: Nemáte oprávnenie na zobrazenie požadovaných údajov!
+    invalid_params: 'Do požiadavky ste zadali neplatné parametre: %{message}'
     js:
         about:
             simple_title: O fóre
+        activity: Aktivita
         browser_update: Bohužiaľ, <a href="https://discourse.org/about#browser">váš prehliadač nie je podporovaný</a>. Pre zobrazenie bohatého obsahu <a href="https://browsehappy.com">prepnite na podporovaný prehliadač</a> , prihláste sa a odpovedzte.
         errors:
             reasons:
@@ -126,16 +144,22 @@ sk:
                 title: Nevidené
             with_category: '%{filter} %{category} témy'
             with_topics: '%{filter} témy'
+        replies: Odpovede
         topic:
             create: Nová téma
             create_long: Vytvorte novú tému
+            title: Témy
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Záložky
             messages:
                 inbox: Prijatá pošta
             profile: Profil
+        views: Zobrazenia
     log_in: Prihlásenie
     most_recent_poster: Najaktuálnejší prispievateľ
+    next_page: nasledujúca stránka →
     not_found: Požadovaná URL alebo zdroj sa nenašiel
     not_logged_in: K tejto akcii musíte byť prihlásený.
     original_poster: Pôvodný autor
@@ -146,6 +170,7 @@ sk:
         search_button: Hľadať
         see_more: Viac
         title: Stránka neexistuje alebo je privátna.
+    page_num: Stránka %{num}
     post_action_types:
         bookmark:
             description: Vytvor záložku na tento príspevok
@@ -200,7 +225,9 @@ sk:
             short_description: Ide o reklamu alebo vandalizmus
             title: Spam
     poster_description_joiner: ', '
+    posts: príspevky
     powered_by_html: Beží na <a href="https://www.discourse.org">Discourse</a>, najlepšie so zapnutým JavaScriptom
+    prev_page: ← predchádzajúca stránka
     privacy_topic:
         title: Ochrana súkromia
     rss_description:
@@ -221,7 +248,16 @@ sk:
         top_yearly: Ročné top témy
         user_posts: Najnovšie príspevky od @%{username}
         user_topics: Najnovšie témy od @%{username}
+    rss_topics_in_category: RSS kanál tém v kategórii '%{category}'
     sign_up: Registrovať sa
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%Y, %B %-d'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%Y %B'
+            short: '%Y-%m-%d'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             description: Táto téma si vyžaduje pozornosť personálu, pretože sa domnievam, že obsahuje nezákonný obsah.
@@ -256,3 +292,4 @@ sk:
     tos_topic:
         title: Podmienky používania
     uncategorized_category_name: Nezaradené do kategórie
+    views: zobrazení

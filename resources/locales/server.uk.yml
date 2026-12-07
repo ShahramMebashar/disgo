@@ -16,14 +16,32 @@ uk:
             title: обговорення
         not_available: Тип категорії '%{type_name}' недоступний
         requires_plugin: Для категорії типу «%{type_name}» необхідно, щоб був увімкнений плагін «%{plugin_name}». Попросіть адміністратора увімкнути його або створити цю категорію.
+    crawler_content_hidden: HTML-контент пропущено, оскільки ви ввійшли в систему або використовуєте сучасний мобільний пристрій.
+    date:
+        month_names:
+            - null
+            - Січень
+            - Лютий
+            - Березень
+            - Квітень
+            - Травень
+            - Червень
+            - Липень
+            - Серпень
+            - Вересень
+            - Жовтень
+            - Листопад
+            - Грудень
     frequent_poster: Частий дописувач
     guidelines_topic:
         guidelines_title: Настанови
     home_title: Головна
     invalid_access: Вам заборонено переглядати запитуваний ресурс.
+    invalid_params: 'Ви вказали неприпустимі параметри запиту: %{message}'
     js:
         about:
             simple_title: Інформація
+        activity: Активність
         browser_update: На жаль, <a href="https://discourse.org/about#browser">ваш браузер не підтримується</a>. Будь ласка, <a href="https://browsehappy.com">перейдіть на підтримуваний браузер</a> , щоб повноцінно переглянути вміст, увійти та відповісти.
         errors:
             reasons:
@@ -134,16 +152,22 @@ uk:
                 title: Непереглянуті
             with_category: '%{filter}%{category} теми'
             with_topics: '%{filter} теми'
+        replies: Відповіді
         topic:
             create: Нова тема
             create_long: Створити нову тему
+            title: Тема
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Закладки
             messages:
                 inbox: Вхідні
             profile: Профіль
+        views: Перегляди
     log_in: Вхід
     most_recent_poster: Автор останнього допису
+    next_page: наступна сторінка →
     not_found: Потрібну URL-адресу або ресурс не знайдено.
     not_logged_in: Для цього вам потрібно увійти в систему.
     original_poster: Перший дописувач
@@ -160,6 +184,7 @@ uk:
         see_more: Більше
         subtitle: Ми шукали скрізь, але не змогли знайти потрібну вам сторінку.
         title: Ой! Ця сторінка не існує або є приватною.
+    page_num: Сторінка %{num}
     post_action_types:
         bookmark:
             description: Додати допис у закладки
@@ -214,7 +239,9 @@ uk:
             short_description: Це реклама або вандалізм
             title: Спам
     poster_description_joiner: ', '
+    posts: дописи
     powered_by_html: Працює на <a href="https://www.discourse.org">Discourse</a>, найкраще переглядати з увімкненим JavaScript
+    prev_page: ← попередня сторінка
     privacy_topic:
         title: Політика конфіденційності
     recent_poster: Нещодавній автор публікації
@@ -236,7 +263,16 @@ uk:
         top_yearly: Кращі теми за рік
         user_posts: Останні дописи @%{username}
         user_topics: Останні теми @%{username}
+    rss_topics_in_category: RSS-стрічка тем у розділі '%{category}'
     sign_up: Зареєструватись
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%m-%d-%Y'
+            long: '%d.%m.%Y %H:%M:%S'
+            no_day: '%B %Y'
+            short: '%m-%d-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             description: Ця тема вимагає уваги персоналу, оскільки я вважаю, що вона містить незаконний контент.
@@ -271,3 +307,4 @@ uk:
     tos_topic:
         title: Умови Використання
     uncategorized_category_name: Без розділу
+    views: переглядів

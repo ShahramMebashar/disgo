@@ -12,8 +12,10 @@ import (
 	"io/fs"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"sync/atomic"
+	"time"
 
 	"gopkg.in/yaml.v3"
 )
@@ -218,4 +220,73 @@ func TOr(locale, key, fallback string, args map[string]any) string {
 		return fallback
 	}
 	return b.TOr(locale, key, fallback, args)
+}
+
+// L is I18n.l(time, format: name) for the strftime directives the server
+// formats use (%B, %-d, %d, %Y, %m; others are left as written): the
+// time.formats entry, month names from date.month_names, falling back to
+// Fallback.
+func (b *Bundle) L(locale string, t time.Time, name string) string {
+	format, ok := b.find(locale, "time.formats."+name, nil)
+	if !ok {
+		return "Translation missing: " + locale + ".time.formats." + name
+	}
+	months := b.list(locale, "date.month_names")
+	var out strings.Builder
+	for i := 0; i < len(format); i++ {
+		if format[i] != '%' || i+1 == len(format) {
+			out.WriteByte(format[i])
+			continue
+		}
+		directive := format[i+1 : i+2]
+		if directive == "-" && i+2 < len(format) {
+			directive = format[i+1 : i+3]
+		}
+		switch directive {
+		case "B":
+			if m := int(t.Month()); m < len(months) {
+				out.WriteString(months[m])
+			}
+		case "-d":
+			out.WriteString(strconv.Itoa(t.Day()))
+		case "d":
+			out.WriteString(fmt.Sprintf("%02d", t.Day()))
+		case "Y":
+			out.WriteString(strconv.Itoa(t.Year()))
+		case "m":
+			out.WriteString(fmt.Sprintf("%02d", int(t.Month())))
+		default:
+			out.WriteString("%" + directive)
+		}
+		i += len(directive)
+	}
+	return out.String()
+}
+
+// list is a list-valued entry (date.month_names) in locale or Fallback.
+func (b *Bundle) list(locale, key string) []string {
+	for _, l := range []string{locale, Fallback} {
+		var node any = b.trees[l]
+		for _, part := range strings.Split(key, ".") {
+			m, _ := node.(map[string]any)
+			node = m[part]
+		}
+		if items, ok := node.([]any); ok {
+			out := make([]string, len(items))
+			for i, it := range items {
+				out[i], _ = it.(string)
+			}
+			return out
+		}
+	}
+	return nil
+}
+
+// L is Bundle.L on the default bundle.
+func L(locale string, t time.Time, name string) string {
+	b := def.Load()
+	if b == nil {
+		return "Translation missing: " + locale + ".time.formats." + name
+	}
+	return b.L(locale, t, name)
 }

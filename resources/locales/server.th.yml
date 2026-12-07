@@ -2,12 +2,28 @@ th:
     archetypes:
         banner:
             title: ป้ายหัวข้อ
+    date:
+        month_names:
+            - null
+            - มกราคม
+            - กุมภาพันธ์
+            - มีนาคม
+            - เมษายน
+            - พฤษภาคม
+            - มิถุนายน
+            - กรกฎาคม
+            - สิงหาคม
+            - กันยายน
+            - ตุลาคม
+            - พฤศจิกายน
+            - ธันวาคม
     guidelines_topic:
         guidelines_title: คู่มือ
     home_title: หน้าแรก
     js:
         about:
             simple_title: เกี่ยวกับ
+        activity: กิจกรรม
         errors:
             reasons:
                 forbidden: การเข้าถึงถูกปฏิเสธ
@@ -73,27 +89,41 @@ th:
                     other: ยังไม่อ่าน (%{count})
             with_category: '%{filter} %{category} กระทู้'
             with_topics: '%{filter} กระทู้'
+        replies: ตอบ
         topic:
             create: กระทู้ใหม่
+            title: กระทู้
         user:
             bookmarks: บุ๊กมาร์ก
             messages:
                 inbox: กล่องจดหมายเข้า
             profile: โปรไฟล์
+        views: ดู
     log_in: เข้าสู่ระบบ
+    next_page: หน้าถัดไป →
     page_not_found:
         page_title: ไม่พบหน้าดังกล่าว
         search_button: ค้นหา
         see_more: อื่น
+    page_num: หน้า %{num}
     post_action_types:
         bookmark:
             title: บุ๊คมาร์ค
         spam:
             title: ขยะ
+    posts: โพสต์
     powered_by_html: บอร์ดนี้ใช้<a href="https://www.discourse.org">Discourse</a> จะแสดงได้สมบูรณ์เมื่อเปิดการใช้งาน JavaScript
+    prev_page: ← หน้าก่อนหน้า
     privacy_topic:
         title: นโยบายความเป็นส่วนตัว
     sign_up: สมัคร
+    time:
+        formats:
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%Y %B'
+            short: '%m-%d-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         inappropriate:
             long_form: ปักธงไว้ว่าไม่เหมาะสม
@@ -102,3 +132,4 @@ th:
             title: ขยะ
     tos_topic:
         title: เงื่อนไขการบริการ
+    views: ดู

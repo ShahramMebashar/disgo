@@ -16,14 +16,32 @@ ar:
             title: مناقشة
         not_available: نوع الفئة '%{type_name}' غير متاح
         requires_plugin: نوع الفئة "%{type_name}" يتطلَّب تفعيل المكوِّن الإضافي "%{plugin_name}". اطلب من مسؤول تفعيله أو إنشاء هذه الفئة.
+    crawler_content_hidden: تم حذف محتوى HTML لأنك سجَّلت الدخول أو تستخدم جهاز جوَّال حديث.
+    date:
+        month_names:
+            - null
+            - يناير
+            - فبراير
+            - مارس
+            - أبريل
+            - مايو
+            - يونيو
+            - يوليو
+            - أغسطس
+            - سبتمبر
+            - أكتوبر
+            - نوفمبر
+            - ديسمبر
     frequent_poster: ناشر متكرر
     guidelines_topic:
         guidelines_title: الإرشادات
     home_title: الصفحة الرئيسية
     invalid_access: غير مسموح لك بعرض المورد المطلوب.
+    invalid_params: 'لقد قدَّمت معلمات غير صالحة للطلب: %{message}'
     js:
         about:
             simple_title: نبذة
+        activity: النشاط
         browser_update: للأسف، <a href="https://discourse.org/about#browser">متصفحك غير مدعوم</a>. يُرجى <a href="https://browsehappy.com">التبديل إلى متصفح مدعوم</a> لعرض المحتوى الغني، وتسجيل الدخول والرد.
         errors:
             reasons:
@@ -145,16 +163,22 @@ ar:
                 title: غير المُشاهَدة
             with_category: موضوعات %{filter} في %{category}
             with_topics: موضوعات %{filter}
+        replies: الردود
         topic:
             create: موضوع جديد
             create_long: إنشاء موضوع جديد
+            title: الموضوع
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: الإشارات المرجعية
             messages:
                 inbox: صندوق الوارد
             profile: الملف الشخصي
+        views: مرات العرض
     log_in: تسجيل الدخول
     most_recent_poster: أحدث كاتب منشور
+    next_page: الصفحة التالية ←
     not_found: تعذَّر العثور على عنوان URL أو المورد المطلوب.
     not_logged_in: عليك تسجيل الدخول لإجراء ذلك.
     original_poster: كاتب المنشور الأصلي
@@ -171,6 +195,7 @@ ar:
         see_more: المزيد
         subtitle: بحثنا في كل مكان، لكن لم نتمكن من العثور على الصفحة التي تبحث عنها.
         title: عذرًا! هذه الصفحة غير موجودة أو خاصة.
+    page_num: الصفحة %{num}
     post_action_types:
         bookmark:
             description: إضافة إشارة مرجعية لهذا المنشور
@@ -225,7 +250,9 @@ ar:
             short_description: هذا إعلان أو تخريب
             title: غير مرغوب فيه
     poster_description_joiner: '، '
+    posts: المنشورات
     powered_by_html: بدعم من <a href="http://www.discourse.org">Discourse</a>، يُفضَّل عرضه مع تفعيل JavaScript
+    prev_page: → الصفحة السابقة
     privacy_topic:
         title: سياسة الخصوصية
     recent_poster: ناشر حديث
@@ -247,7 +274,16 @@ ar:
         top_yearly: الموضوعات الأكثر نشاطًا سنويًا
         user_posts: آخر المنشورات من @%{username}
         user_topics: أحدث الموضوعات من @%{username}
+    rss_topics_in_category: موجز RSS للموضوعات في الفئة '%{category}'
     sign_up: الاشتراك
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%-d %B %Y'
+            long: '%-d %B %Y، %l:%M%P'
+            no_day: '%B %Y'
+            short: '%d-%m-%Y'
+            short_no_year: '%-d %B'
     topic_flag_types:
         illegal:
             description: يتطلَّب هذا الموضوع اهتمام الموظفين لأنني أعتقد أنه يتضمَّن محتوًى غير قانوني.
@@ -282,3 +318,4 @@ ar:
     tos_topic:
         title: شروط الخدمة
     uncategorized_category_name: غير مصنَّف
+    views: مرات العرض

@@ -16,14 +16,32 @@ de:
             title: Diskussion
         not_available: Der Kategorietyp '%{type_name}' ist nicht verfügbar.
         requires_plugin: Für den Kategorietyp „%{type_name}“ muss das Plug-in „%{plugin_name}“ aktiviert sein. Bitte einen Administrator, es zu aktivieren, oder erstelle diese Kategorie.
+    crawler_content_hidden: HTML-Inhalte wurden ausgelassen, weil du angemeldet bist oder ein modernes Mobilgerät verwendest.
+    date:
+        month_names:
+            - null
+            - Januar
+            - Februar
+            - März
+            - April
+            - Mai
+            - Juni
+            - Juli
+            - August
+            - September
+            - Oktober
+            - November
+            - Dezember
     frequent_poster: Autor vieler Beiträge
     guidelines_topic:
         guidelines_title: Richtlinien
     home_title: Startseite
     invalid_access: Du bist nicht berechtigt, die angeforderte Ressource anzuzeigen.
+    invalid_params: 'Du hast bei der Anfrage ungültige Parameter angegeben: %{message}'
     js:
         about:
             simple_title: Über uns
+        activity: Aktivität
         browser_update: Leider wird <a href="https://discourse.org/about#browser">dein Browser nicht unterstützt</a>. Bitte <a href="https://browsehappy.com">wechsle zu einem unterstützten Browser</a>, um die Inhalte in vollem Umfang zu sehen, dich anzumelden und zu antworten.
         errors:
             reasons:
@@ -121,16 +139,22 @@ de:
                 title: Ungesehen
             with_category: '%{filter} in %{category}'
             with_topics: '%{filter}'
+        replies: Antworten
         topic:
             create: Neues Thema
             create_long: Neues Thema erstellen
+            title: Thema
         user:
+            avatar:
+                name_and_description: '%{name} – %{description}'
             bookmarks: Lesezeichen
             messages:
                 inbox: Posteingang
             profile: Profil
+        views: Aufrufe
     log_in: Anmelden
     most_recent_poster: Autor des jüngsten Beitrags
+    next_page: nächste Seite →
     not_found: Die angeforderte URL oder Ressource konnte nicht gefunden werden.
     not_logged_in: Dazu musst du angemeldet sein.
     original_poster: Autor des ersten Beitrags
@@ -147,6 +171,7 @@ de:
         see_more: Mehr
         subtitle: Wir haben überall nachgeschaut, aber wir konnten die vor dir gesuchte Seite nicht finden.
         title: Hoppla! Diese Seite existiert nicht oder ist privat.
+    page_num: Seite %{num}
     post_action_types:
         bookmark:
             description: Diesen Beitrag mit Lesezeichen versehen
@@ -201,7 +226,9 @@ de:
             short_description: Dies ist Werbung oder Vandalismus.
             title: Spam
     poster_description_joiner: ', '
+    posts: Beiträge
     powered_by_html: Angetrieben von <a href="https://www.discourse.org">Discourse</a>, beste Erfahrung mit aktiviertem JavaScript
+    prev_page: ← vorherige Seite
     privacy_topic:
         title: Datenschutzerklärung
     recent_poster: Autor aktueller Beiträge
@@ -223,7 +250,16 @@ de:
         top_yearly: Angesagte Themen (Jahr)
         user_posts: Neueste Beiträge von @%{username}
         user_topics: Neueste Themen von @%{username}
+    rss_topics_in_category: RSS-Feed von Themen in der Kategorie „%{category}“
     sign_up: Registrieren
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%-d. %B %Y'
+            long: '%-d. %B %Y um %H:%M'
+            no_day: '%B %Y'
+            short: '%d.%m.%Y'
+            short_no_year: '%-d. %B'
     topic_flag_types:
         illegal:
             description: Dieses Thema erfordert die Aufmerksamkeit des Teams, da es meiner Meinung nach rechtswidrige Inhalte enthält.
@@ -258,3 +294,4 @@ de:
     tos_topic:
         title: Nutzungsbedingungen
     uncategorized_category_name: Nicht kategorisiert
+    views: Aufrufe

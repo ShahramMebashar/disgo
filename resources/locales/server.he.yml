@@ -13,14 +13,32 @@ he:
         discussion:
             name: דיון
             title: דיון
+    crawler_content_hidden: תוכן ה־HTML הושמט כיוון שנכנסת או בחרת להשתמש במכשיר נייד עדכני.
+    date:
+        month_names:
+            - null
+            - ינואר
+            - פברואר
+            - מרץ
+            - אפריל
+            - מאי
+            - יוני
+            - יולי
+            - אוגוסט
+            - ספטמבר
+            - אוקטובר
+            - נובמבר
+            - דצמבר
     frequent_poster: מפרסם תכוף
     guidelines_topic:
         guidelines_title: הנחיות
     home_title: בית
     invalid_access: אין לך הרשאות לצפות במשאב המבוקש.
+    invalid_params: 'סיפקת משתנים שגויים לבקשה: %{message}'
     js:
         about:
             simple_title: על אודות
+        activity: פעילות
         browser_update: אתרע מזלך וכי <a href="https://discourse.org/about#browser">דפדפנך אינו נתמך עוד</a>. נא <a href="https://browsehappy.com">לעבור לדפדפן נתמך</a> כדי לצפות בתוכן עשיר, להיכנס ולהגיב.
         errors:
             reasons:
@@ -124,16 +142,22 @@ he:
                 title: לא נראו
             with_category: '%{filter} %{category} נושאים'
             with_topics: '%{filter} נושאים'
+        replies: תגובות
         topic:
             create: נושא חדש
             create_long: יצירת נושא חדש
+            title: נושא
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: סימניות
             messages:
                 inbox: דואר נכנס
             profile: פרופיל
+        views: צפיות
     log_in: כניסה
     most_recent_poster: המפרסמים האחרונים
+    next_page: עמוד הבא ←
     not_found: המשאב או הכתובת שביקשת לא נמצאים.
     not_logged_in: עליך להיכנס למערכת כדי לבצע פעולה זו.
     original_poster: מפרסמים מקוריים
@@ -149,6 +173,7 @@ he:
         search_title: לנסות לחפש במקום?
         see_more: עוד
         title: אופס! הדף לא קיים או שהוא פרטי.
+    page_num: עמוד %{num}
     post_action_types:
         bookmark:
             description: סמנו פוסט זה עם סימנייה
@@ -203,7 +228,9 @@ he:
             short_description: זוהי פרסומת או השחתה
             title: ספאם
     poster_description_joiner: ', '
+    posts: פוסטים
     powered_by_html: מופעל על גבי <a href="https://www.discourse.org">Discourse</a>, לצפייה מיטבית יש להפעיל JavaScript
+    prev_page: → עמוד קודם
     privacy_topic:
         title: מדיניות פרטיות
     rss_description:
@@ -224,7 +251,16 @@ he:
         top_yearly: הנושאים המובילים השנתיים
         user_posts: פוסטים אחרונים מאת ‎@%{username}‎
         user_topics: נושאים אחרונים מאת ‎@%{username}‎
+    rss_topics_in_category: הזנת RSS של נושאים בקטגוריה ‚%{category}’
     sign_up: הרשמה
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: ' %-d ב%B,‏ %Y'
+            long: ' %-d ב%B,‏ %Y,‏ %l:%M%P'
+            no_day: '%B %Y'
+            short: ‎%d-%m-%Y
+            short_no_year: '%-d ב%B'
     topic_flag_types:
         illegal:
             description: הנושא הזה דורש את תשומת לב הסגל כיוון שלהבנתי הוא מכיל תוכן לא חוקי.
@@ -259,3 +295,4 @@ he:
     tos_topic:
         title: תנאי השימוש
     uncategorized_category_name: מחוץ לקטגוריה
+    views: צפיות

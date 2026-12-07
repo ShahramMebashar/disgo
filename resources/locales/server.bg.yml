@@ -7,6 +7,21 @@ bg:
             title: Банер тема
         regular:
             title: Редовна Тема
+    date:
+        month_names:
+            - null
+            - January
+            - February
+            - March
+            - April
+            - May
+            - June
+            - July
+            - August
+            - September
+            - October
+            - November
+            - December
     frequent_poster: Частен Автор
     guidelines_topic:
         guidelines_title: Насоки
@@ -15,6 +30,7 @@ bg:
     js:
         about:
             simple_title: Относно
+        activity: Активност
         errors:
             reasons:
                 forbidden: Достъпът е ограничен
@@ -93,15 +109,21 @@ bg:
                 title: Непрегледани
             with_category: '%{filter} %{category} теми'
             with_topics: '%{filter} теми'
+        replies: Отговори
         topic:
             create: Нова тема
+            title: Тема
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Отметки
             messages:
                 inbox: Входяща кутия
             profile: Профил
+        views: Прегледи
     log_in: Вход
     most_recent_poster: Последен Автор
+    next_page: следваща страница →
     not_found: Заявеният адрес или ресурс не може да бъде намерен.
     not_logged_in: Трябва да сте логнат за да правите това.
     original_poster: Автор
@@ -109,6 +131,7 @@ bg:
         page_title: Страницата не е намерена
         search_button: Търсене
         see_more: Повече
+    page_num: Страница %{num}
     post_action_types:
         bookmark:
             description: Добавете тази публикация в Отметки
@@ -150,6 +173,8 @@ bg:
                 %{message}
             email_title: '"%{title}" беше маркиран като спам'
             title: Спам
+    posts: публикации
+    prev_page: ← предишна страница
     privacy_topic:
         title: Декларация за поверителност
     rss_description:
@@ -167,7 +192,14 @@ bg:
         top_yearly: Годишни топ теми
         user_posts: Последни публикации от @%{username}
         user_topics: Последни теми от @%{username}
+    rss_topics_in_category: RSS поддържа темите в '%{category}' категория
     sign_up: Регистрирай се
+    time:
+        formats:
+            date_only: '%B %-d, %Y'
+            no_day: '%Y %B'
+            short: '%m-%d-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             email_body: |-
@@ -193,3 +225,4 @@ bg:
     topics_in_category: Теми в '%{category}' група
     tos_topic:
         title: Правила за ползване
+    views: преглеждания

@@ -9,14 +9,32 @@ cs:
             title: Běžné téma
     category:
         uncategorized_description: Témata bez kategorií, případně která nepasují do stávajících kategorií.
+    crawler_content_hidden: Obsah HTML byl vynechán, protože jste přihlášeni nebo používáte moderní mobilní zařízení.
+    date:
+        month_names:
+            - null
+            - leden
+            - únor
+            - březen
+            - duben
+            - květen
+            - červen
+            - červenec
+            - srpen
+            - září
+            - říjen
+            - listopad
+            - prosinec
     frequent_poster: Častý přispěvatel
     guidelines_topic:
         guidelines_title: Pokyny
     home_title: Domů
     invalid_access: Nemáte oprávnění na zobrazení požadovaného zdroje.
+    invalid_params: 'Do požadavku jste zadali neplatné parametry: %{message}'
     js:
         about:
             simple_title: O tomto webu
+        activity: Aktivita
         browser_update: Bohužel, <a href="https://discourse.org/about#browser">váš prohlížeč není podporován</a>. Pro zobrazení bohatého obsahu prosím <a href="https://browsehappy.com">přepněte na podporovaný prohlížeč</a>, přihlaste se a odpovězte.
         errors:
             reasons:
@@ -126,16 +144,22 @@ cs:
                 title: Neshlédnuté
             with_category: '%{filter} %{category} témata'
             with_topics: '%{filter} témata'
+        replies: Odpovědi
         topic:
             create: Nové téma
             create_long: Vytvořit nové téma
+            title: Téma
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Záložky
             messages:
                 inbox: Doručené
             profile: Profil
+        views: Zobrazení
     log_in: Přihlásit se
     most_recent_poster: Poslední přispěvatel
+    next_page: další strana →
     not_found: Požadovanou adresu URL nebo prostředek se nepodařilo najít.
     not_logged_in: Na tuto akci musíte být přihlášení.
     original_poster: Autor tématu
@@ -152,6 +176,7 @@ cs:
         see_more: Více
         subtitle: Hledali jsme všude možně, ale stránku, kterou hledáte, jsme nenašli.
         title: Jejda! Tato stránka neexistuje nebo je soukromá.
+    page_num: Strana %{num}
     post_action_types:
         bookmark:
             description: Přidat záložku k tomuto příspěvku
@@ -199,7 +224,9 @@ cs:
             email_title: '"%{title}" byl označen jako spam'
             short_description: Jedná se o reklamu nebo vandalismus
             title: Spam
+    posts: příspěvky
     powered_by_html: Systém běží na <a href="https://www.discourse.org">Discourse</a>, nejlépe funguje se zapnutým JavaScriptem
+    prev_page: ← předchozí strana
     privacy_topic:
         title: Ochrana soukromí
     rss_description:
@@ -220,7 +247,16 @@ cs:
         top_yearly: Roční nejlepší témata
         user_posts: Nejnovější příspěvky od @%{username}
         user_topics: Nejnovější témata od @%{username}
+    rss_topics_in_category: RSS feed témat z kategorie '%{category}'
     sign_up: Zaregistrujte se
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%-d %B %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%B %Y'
+            short: '%-d. %-m. %Y'
+            short_no_year: '%-d. %B'
     topic_flag_types:
         illegal:
             description: Toto téma vyžaduje pozornost redakce, protože se domnívám, že obsahuje nezákonný obsah.
@@ -251,3 +287,4 @@ cs:
     tos_topic:
         title: Podmínky služby
     uncategorized_category_name: Nezařazené
+    views: zobrazení

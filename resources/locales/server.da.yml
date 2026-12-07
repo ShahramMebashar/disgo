@@ -9,14 +9,31 @@ da:
             title: Almindeligt emne
     category:
         uncategorized_description: Emner der ikke behøver kategori, eller ikke passer i eksisterende kategori.
+    date:
+        month_names:
+            - null
+            - Januar
+            - Februar
+            - Marts
+            - April
+            - Maj
+            - Juni
+            - Juli
+            - August
+            - September
+            - Oktober
+            - November
+            - December
     frequent_poster: Hyppig forfatter
     guidelines_topic:
         guidelines_title: Retningslinjer
     home_title: Hjem
     invalid_access: Du har ikke tilladelse til at se den anmodede ressource.
+    invalid_params: 'Du leverede ugyldige parametre til anmodningen: %{message}'
     js:
         about:
             simple_title: Om
+        activity: Aktivitet
         errors:
             reasons:
                 forbidden: Adgang nægtet
@@ -102,16 +119,22 @@ da:
                 title: Usete
             with_category: '%{filter} %{category} emner'
             with_topics: '%{filter} emner'
+        replies: Svar
         topic:
             create: Nyt emne
             create_long: Opret et nyt emne
+            title: Emne
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Bogmærker
             messages:
                 inbox: Indbakke
             profile: Profil
+        views: Visninger
     log_in: Log ind
     most_recent_poster: Seneste forfatter
+    next_page: næste side →
     not_found: Den anmodede URL eller ressource kunne ikke findes.
     not_logged_in: Du skal logge på for at kunne dette.
     original_poster: Oprindelig forfatter
@@ -121,6 +144,7 @@ da:
         search_button: Søg
         see_more: Flere
         title: Ups! Den side eksisterer ikke eller også er den privat.
+    page_num: Side %{num}
     post_action_types:
         bookmark:
             description: Bogmærk dette indlæg
@@ -173,7 +197,9 @@ da:
             short_description: Dette er en annonce eller hærværk
             title: Spam
     poster_description_joiner: ', '
+    posts: indlæg
     powered_by_html: Drivet af <a href="https://www.discourse.org">Discourse</a>, ses bedst med JavaScript slået til
+    prev_page: ← forrige side
     privacy_topic:
         title: Privatlivspolitik
     rss_description:
@@ -193,7 +219,16 @@ da:
         top_yearly: Top-emner per år
         user_posts: Seneste indlæg af @%{username}
         user_topics: Sidste emner af @%{username}
+    rss_topics_in_category: RSS-feed for emner i kategorien '%{category}'
     sign_up: Tilmeld dig
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%-d. %B, %Y'
+            long: '%-d. %B %Y, %H:%M'
+            no_day: '%B %Y'
+            short: '%d-%m-%Y'
+            short_no_year: '%-d. %B'
     topic_flag_types:
         illegal:
             email_body: |-
@@ -226,3 +261,4 @@ da:
     tos_topic:
         title: Vilkår
     uncategorized_category_name: Ukategoriseret
+    views: visninger

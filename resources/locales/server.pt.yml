@@ -9,14 +9,31 @@ pt:
             title: Tópico Habitual
     category:
         uncategorized_description: Tópicos que não precisam de uma categoria ou que não se encaixam em nenhuma outra categoria existente.
+    date:
+        month_names:
+            - null
+            - Janeiro
+            - Fevereiro
+            - Março
+            - Abril
+            - Maio
+            - Junho
+            - Julho
+            - Agosto
+            - Setembro
+            - Outubro
+            - Novembro
+            - Dezembro
     frequent_poster: Participante Frequente
     guidelines_topic:
         guidelines_title: Orientações
     home_title: Início
     invalid_access: Não tem permissões para visualizar o recurso pedido.
+    invalid_params: 'Você forneceu parâmetros inválidos para o pedido: %{message}'
     js:
         about:
             simple_title: Acerca
+        activity: Atividade
         errors:
             reasons:
                 forbidden: Acesso Negado
@@ -98,16 +115,22 @@ pt:
                 title: Por ler
             with_category: '%{filter} %{category} tópicos'
             with_topics: '%{filter} tópicos'
+        replies: Respostas
         topic:
             create: Novo Tópico
             create_long: Criar um novo tópico
+            title: Tópico
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Marcadores
             messages:
                 inbox: Caixa de Entrada
             profile: Perfil
+        views: Vistas
     log_in: Iniciar Sessão
     most_recent_poster: Participante Mais Recente
+    next_page: próxima página →
     not_found: O URL ou recurso pedido não foi encontrado.
     not_logged_in: Necessita de ter sessão iniciada para fazer isso.
     original_poster: Participante Original
@@ -117,6 +140,7 @@ pt:
         search_button: Pesquisar
         see_more: Mais
         title: Oops! Essa página não existe or é privada.
+    page_num: Página %{num}
     post_action_types:
         bookmark:
             description: Adicionar um marcador a esta mensagem
@@ -162,7 +186,9 @@ pt:
             email_title: '"%{title}" foi sinalizado como spam'
             short_description: É um anúncio ou vandalismo
             title: Spam
+    posts: mensagens
     powered_by_html: Desenvolvido por <a href="https://www.discourse.org">Discourse</a>, e melhor visualização com o JavaScript ativado
+    prev_page: ← página anterior
     privacy_topic:
         title: Política de Privacidade
     rss_description:
@@ -182,7 +208,15 @@ pt:
         top_yearly: Melhores tópicos do ano
         user_posts: Mensagens recentes criadas por @%{username}
         user_topics: Tópicos recentes criados por @%{username}
+    rss_topics_in_category: Feed RSS dos tópicos da categoria '%{category}'
     sign_up: Inscrever-se
+    time:
+        formats:
+            date_only: '%-d %B , %Y'
+            long: '%-d %B , %Y %H:%M'
+            no_day: '%B %Y'
+            short: '%d %m--%Y'
+            short_no_year: '%-d %B '
     topic_flag_types:
         illegal:
             email_body: |-
@@ -211,3 +245,4 @@ pt:
     tos_topic:
         title: Termos de Serviço
     uncategorized_category_name: Sem categoria
+    views: vistas

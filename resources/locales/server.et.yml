@@ -6,6 +6,21 @@ et:
             title: Tavaline teema
     category:
         uncategorized_description: Teemad, mis ei vaja või mida ei saa liigitada ühegi olemasoleva foorumi alla.
+    date:
+        month_names:
+            - null
+            - jaanuar
+            - veebruar
+            - märts
+            - aprill
+            - mai
+            - juuni
+            - juuli
+            - august
+            - september
+            - oktoober
+            - november
+            - detsember
     frequent_poster: Tihedam postitaja
     guidelines_topic:
         guidelines_title: Juhised
@@ -14,6 +29,7 @@ et:
     js:
         about:
             simple_title: Teave
+        activity: Aktiivsus
         errors:
             reasons:
                 forbidden: Juurdepääsust keelduti
@@ -92,15 +108,19 @@ et:
                     other: Lugemata (%{count})
             with_category: '%{filter} %{category} teemat'
             with_topics: '%{filter} teemat'
+        replies: Vastuseid
         topic:
             create: Uus teema
+            title: Teema
         user:
             bookmarks: Järjehoidjad
             messages:
                 inbox: Postkast
             profile: Profiil
+        views: Vaatamisi
     log_in: Logi sisse
     most_recent_poster: Viimane postitaja
+    next_page: järgmine leht →
     not_found: Päritud URLi või ressurssi ei leitud.
     not_logged_in: Selleks peate olema sisse logitud.
     original_poster: Esialgne postitaja
@@ -109,6 +129,7 @@ et:
         search_button: Otsi
         see_more: Veel
         title: Oih! Soovitud lehte ei ole või on see privaatne.
+    page_num: Leht %{num}
     post_action_types:
         bookmark:
             description: Lisa sellele postitusele järjehoidja
@@ -151,6 +172,8 @@ et:
                 %{message}
             email_title: '"%{title}" tähistati spämmina'
             title: Spämm
+    posts: postitused
+    prev_page: ← eelmine leht
     privacy_topic:
         title: Puutumatusnormid
     rss_description:
@@ -162,7 +185,15 @@ et:
         top: Parimad teemad
         user_posts: Viimased postitused kasutajalt @%{username}
         user_topics: Viimased teemad kasutajalt @%{username}
+    rss_topics_in_category: Liigi '%{category}' teemade RSS-kanal
     sign_up: Liitu
+    time:
+        formats:
+            date_only: '%-d. %B %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%B. %Y'
+            short: '%d.%m.%Y'
+            short_no_year: '%-d. %B'
     topic_flag_types:
         illegal:
             email_body: |-
@@ -189,3 +220,4 @@ et:
     topics_in_category: Teemad '%{category}' liigis
     tos_topic:
         title: Teenuse tingimused
+    views: vaatamisi

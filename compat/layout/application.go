@@ -48,6 +48,9 @@ type Page struct {
 	BodyClasses string
 	// Headers are extra response headers, in order.
 	Headers [][2]string
+	// MarkdownAlternate is markdown_alternate_url: the page's Markdown
+	// version, linked from the head and the Link header; "" for none.
+	MarkdownAlternate string
 }
 
 // Respond renders page in the application layout as an HTML response.
@@ -80,6 +83,9 @@ func (sh *Shell) Respond(page Page) *web.Response {
 	}
 	for _, h := range page.Headers {
 		res = res.WithHeader(h[0], h[1])
+	}
+	if page.MarkdownAlternate != "" && status >= 200 && status < 300 { // add_markdown_discovery_header
+		res = res.WithHeader("Link", "<"+page.MarkdownAlternate+`>; rel="alternate"; type="text/markdown"`)
 	}
 	if status == http.StatusOK {
 		// RequestTracker: a successful anonymous HTML GET is a tracked view.
@@ -163,12 +169,21 @@ func (sh *Shell) Render(w io.Writer, page Page) error {
 		ExtraLocales: locales, ThemeTranslations: sh.themeTranslations(),
 		BrowserUpdate: esc(scriptAssetPath("js/browser-update")), BrowserDetect: sh.PreloadScript("js/browser-detect", false),
 		ModulePreloads: sh.modulePreloads(), ManifestURL: "/manifest.webmanifest", Head: string(page.Head),
-		SetupData: sh.setupData(), ConfigEnvironment: configEnvironment(), BodyClasses: esc(page.BodyClasses),
+		MarkdownAlternate: markdownAlternateLink(page.MarkdownAlternate),
+		SetupData:         sh.setupData(), ConfigEnvironment: configEnvironment(), BodyClasses: esc(page.BodyClasses),
 		Splash: splash, Stylesheets: sh.stylesheets(), Preload: PreloadedJSON(page.Preload, anon),
 		Path: esc(sh.req.URL.Path), NoscriptHeader: sh.noscriptHeader(), Content: escapeNoscript(string(page.Content)),
 		NoscriptFooter: sh.noscriptFooter(), LoginForm: sh.loginForm(), DiscourseScript: sh.PreloadScript("discourse", true),
 	}
 	return applicationTemplate.Execute(w, data)
+}
+
+// markdownAlternateLink is markdown_alternate_link_tag.
+func markdownAlternateLink(u string) string {
+	if u == "" {
+		return ""
+	}
+	return `<link rel="alternate" type="text/markdown" href="` + esc(u) + `">`
 }
 
 // lang is html_lang: the locale with "_" as "-".

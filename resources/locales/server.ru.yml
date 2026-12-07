@@ -15,14 +15,32 @@ ru:
             name: Обсуждение
             title: обсуждение
         not_available: Категория типа '%{type_name}' недоступна
+    crawler_content_hidden: HTML-контент пропущен, поскольку вы вошли в систему или используете современное мобильное устройство.
+    date:
+        month_names:
+            - null
+            - Январь
+            - Февраль
+            - Март
+            - Апрель
+            - Май
+            - Июнь
+            - Июль
+            - Август
+            - Сентябрь
+            - Октябрь
+            - Ноябрь
+            - Декабрь
     frequent_poster: Частый автор
     guidelines_topic:
         guidelines_title: Рекомендации
     home_title: Главная
     invalid_access: Вам не разрешено просматривать запрошенный ресурс.
+    invalid_params: 'Вы задали неверные параметры запроса: %{message}'
     js:
         about:
             simple_title: О форуме
+        activity: Активность
         browser_update: К сожалению,<a href="https://discourse.org/about#browser">ваш браузер не поддерживается</a>. <a href="https://browsehappy.com">Обновите его</a> для полноценной работы с сайтом.
         errors:
             reasons:
@@ -132,16 +150,22 @@ ru:
                 title: Непросмотренные
             with_category: '%{category} — %{filter} темы'
             with_topics: '%{filter} темы'
+        replies: Ответов
         topic:
             create: Создать тему
             create_long: Создать новую тему
+            title: Тема
         user:
+            avatar:
+                name_and_description: '%{name} — %{description}'
             bookmarks: Закладки
             messages:
                 inbox: Входящие
             profile: Профиль
+        views: Просм.
     log_in: Войти
     most_recent_poster: Последний автор
+    next_page: следующая страница →
     not_found: Запрашиваемый URL-адрес или ресурс не найден.
     not_logged_in: Для этого действия необходимо авторизоваться.
     original_poster: Исходный автор
@@ -158,6 +182,7 @@ ru:
         see_more: Ещё
         subtitle: Мы искали везде, но не смогли найти нужную вам страницу.
         title: Ошибка. Эта страница не существует или скрыта от публичного просмотра.
+    page_num: Страница %{num}
     post_action_types:
         bookmark:
             description: Добавить сообщение в закладки
@@ -212,7 +237,9 @@ ru:
             short_description: Это реклама или мусор
             title: Спам
     poster_description_joiner: ', '
+    posts: сообщения
     powered_by_html: На платформе <a href="http://www.discourse.org">Discourse</a>, рекомендуется включить JavaScript
+    prev_page: ← предыдущая страница
     privacy_topic:
         title: Политика конфиденциальности
     rss_description:
@@ -233,7 +260,16 @@ ru:
         top_yearly: Лучшие темы за год
         user_posts: Последние сообщения от пользователя @%{username}
         user_topics: Последние темы от пользователя @%{username}
+    rss_topics_in_category: RSS-лента тем в категории «%{category}»
     sign_up: Зарегистрироваться
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%d.%m.%Y'
+            long: '%d.%B.%Y %H:%M:%S'
+            no_day: '%B %Y'
+            short: '%d.%m.%Y'
+            short_no_year: '%d %B'
     topic_flag_types:
         illegal:
             description: Эта тема требует внимания персонала — я считаю, что она содержит незаконный контент.
@@ -268,3 +304,4 @@ ru:
     tos_topic:
         title: Условия использования
     uncategorized_category_name: Без категории
+    views: просмотры

@@ -9,14 +9,31 @@ ca:
             title: Tema habitual
     category:
         uncategorized_description: Temes que no necessiten una categoria o no encaixen a cap altra categoria existent.
+    date:
+        month_names:
+            - null
+            - gener
+            - febrer
+            - març
+            - abril
+            - maig
+            - juny
+            - juliol
+            - agost
+            - setembre
+            - octubre
+            - novembre
+            - desembre
     frequent_poster: Ha publicat amb freqüència
     guidelines_topic:
         guidelines_title: Directrius
     home_title: Pàgina principal
     invalid_access: No teniu permís per a veure el recurs sol·licitat.
+    invalid_params: 'Heu donat paràmetres no vàlids a la petició: %{message}'
     js:
         about:
             simple_title: Quant a
+        activity: Activitat
         errors:
             reasons:
                 forbidden: Accés denegat
@@ -92,15 +109,19 @@ ca:
                     other: No llegits (%{count})
             with_category: '%{filter} %{category} temes'
             with_topics: '%{filter} temes'
+        replies: Respostes
         topic:
             create: Tema nou
+            title: Tema
         user:
             bookmarks: Preferits
             messages:
                 inbox: Safata d'entrada
             profile: Perfil
+        views: Vistes
     log_in: Inicia la sessió
     most_recent_poster: Qui ha publicat més recentment
+    next_page: pàgina següent →
     not_found: 'No s''ha trobat l''URL o el recurs sol·licitat. '
     not_logged_in: 'Cal que inicieu sessió per a fer això. '
     original_poster: Autor original
@@ -109,6 +130,7 @@ ca:
         search_button: Cerca
         see_more: Més
         title: Ai! Aquesta pàgina no existeix o és privada.
+    page_num: Pàgina %{num}
     post_action_types:
         bookmark:
             description: Marca aquesta publicació com a preferit
@@ -158,7 +180,9 @@ ca:
             email_title: '"%{title}" ha estat marcat amb bandera com a brossa'
             short_description: És un anunci o vandalisme.
             title: Brossa
+    posts: publicacions
     powered_by_html: Funciona gràcies a <a href="https://www.discourse.org">Discourse</a>. Per a una millor experiència visiteu-nos amb JavaScript activat.
+    prev_page: ← pàgina anterior
     privacy_topic:
         title: Política de privacitat
     rss_description:
@@ -178,7 +202,15 @@ ca:
         top_yearly: Temes principals de l'any
         user_posts: Publicacions més recents per @%{username}
         user_topics: Temes més recents per @%{username}
+    rss_topics_in_category: 'Sindicació RSS de temes de la categoria ''%{category}'' '
     sign_up: Registre
+    time:
+        formats:
+            date_only: '%-d %B %Y'
+            long: '%-d %B %Y %H:%M'
+            no_day: '%B %Y'
+            short: '%d-%m-%Y'
+            short_no_year: '%-d %B'
     topic_flag_types:
         illegal:
             email_body: |-
@@ -209,3 +241,4 @@ ca:
     tos_topic:
         title: Condicions del servei
     uncategorized_category_name: Sense categoria
+    views: vistes

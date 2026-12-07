@@ -16,14 +16,32 @@ pl_PL:
             title: dyskusja
         not_available: Typ kategorii „%{type_name}” jest niedostępny
         requires_plugin: Kategoria typu „%{type_name}” wymaga włączenia wtyczki „%{plugin_name}”. Poproś administratora o jej włączenie lub utwórz tę kategorię.
+    crawler_content_hidden: Treść HTML została pominięta, ponieważ jesteś zalogowany lub korzystasz z nowoczesnego urządzenia mobilnego.
+    date:
+        month_names:
+            - null
+            - Styczeń
+            - Luty
+            - Marzec
+            - Kwiecień
+            - Maj
+            - Czerwiec
+            - Lipiec
+            - Sierpień
+            - Wrzesień
+            - Październik
+            - Listopad
+            - Grudzień
     frequent_poster: Aktywny uczestnik
     guidelines_topic:
         guidelines_title: Wytyczne
     home_title: Strona główna
     invalid_access: Nie jesteś uprawniony, by zobaczyć żądane źródło.
+    invalid_params: 'Zapytanie zawiera nieprawidłowy parametr: %{message}.'
     js:
         about:
             simple_title: O stronie
+        activity: Aktywność
         browser_update: Niestety, <a href="https://discourse.org/about#browser">Twoja przeglądarka nie jest obsługiwana</a>. Proszę <a href="https://browsehappy.com">przełączyć się na obsługiwaną przeglądarkę</a>, aby wyświetlać pełną zawartość, zalogować się i odpowiedzieć.
         errors:
             reasons:
@@ -134,16 +152,22 @@ pl_PL:
                 title: Niewidziany
             with_category: '%{filter} tematy w %{category} '
             with_topics: '%{filter} tematy'
+        replies: Odpowiedzi
         topic:
             create: Nowy temat
             create_long: Utwórz nowy temat
+            title: Temat
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Zakładki
             messages:
                 inbox: Skrzynka odbiorcza
             profile: Profil
+        views: Odsłony
     log_in: Logowanie
     most_recent_poster: Autor najnowszego wpisu
+    next_page: następna strona →
     not_found: Żądany URL lub źródło nie mógł/mogła zostać znaleziony.
     not_logged_in: Aby to zrobić musisz się zalogować.
     original_poster: Autor pierwszego wpisu
@@ -160,6 +184,7 @@ pl_PL:
         see_more: Więcej
         subtitle: Szukaliśmy wszędzie, ale nie znaleźliśmy poszukiwanej strony
         title: Ups! Ta strona nie istnieje lub jest prywatna.
+    page_num: Strona %{num}
     post_action_types:
         bookmark:
             description: Dodaj ten wpis do zakładek
@@ -214,7 +239,9 @@ pl_PL:
             short_description: To jest reklama lub akty wandalizmu.
             title: Spam
     poster_description_joiner: ', '
+    posts: wpisy
     powered_by_html: Oparte na <a href="https://www.discourse.org">Discourse</a>, najlepiej oglądać z włączonym JavaScriptem
+    prev_page: ← poprzednia strona
     privacy_topic:
         title: Polityka prywatności
     recent_poster: Autor ostatniego wpisu
@@ -236,7 +263,16 @@ pl_PL:
         top_yearly: Popularnie tematy w tym roku
         user_posts: Ostatnie wpisy @%{username}
         user_topics: Ostatnie tematy @%{username}
+    rss_topics_in_category: Kanał RSS tematów z kategorii '%{category}'
     sign_up: Rejestracja
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%-d %B %Y'
+            long: '%-d %B %Y %H:%M'
+            no_day: '%B %Y'
+            short: '%d.%m.%Y'
+            short_no_year: '%-d %B'
     topic_flag_types:
         illegal:
             description: Ten temat wymaga uwagi personelu, ponieważ uważam, że zawiera treści niezgodne z prawem.
@@ -271,3 +307,4 @@ pl_PL:
     tos_topic:
         title: Warunki użytkowania
     uncategorized_category_name: Bez kategorii
+    views: wyświetlenia

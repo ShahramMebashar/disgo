@@ -9,14 +9,31 @@ ur:
             title: عام موضوع
     category:
         uncategorized_description: وہ ٹاپک جنہیں کسی زُمرہ کی ضرورت نہیں، یا جو کسی اور موجودہ زُمرہ میں فِٹ نہیں ہوتے۔
+    date:
+        month_names:
+            - null
+            - جنوری
+            - فروری
+            - مارچ
+            - اپریل
+            - مئی
+            - جون
+            - جولائی
+            - اگست
+            - ستمبر
+            - اکتوبر
+            - نومبر
+            - دسمبر
     frequent_poster: اکثر پوسٹ کرنے والا
     guidelines_topic:
         guidelines_title: ہدایات
     home_title: ہَوم
     invalid_access: آپ کو درخواست کردہ ریسورس کو دیکھنے کی اجازت نہیں ہے۔
+    invalid_params: 'آپ نے درخواست پر غلط پیرامیٹرز فراہم کیے ہیں: %{message}'
     js:
         about:
             simple_title: بارے میں
+        activity: سرگرمی
         browser_update: بدقسمتی سے، <a href="https://discourse.org/about#browser">آپ کا براؤزر غیر تعاون یافتہ ہے</a>۔ بھرپور مواد دیکھنے، لاگ ان کرنے اور جواب دینے کے لیے براہ کرم <a href="https://browsehappy.com">معاون براؤزر</a> پر سوئچ کریں۔
         errors:
             reasons:
@@ -114,16 +131,22 @@ ur:
                 title: ان دیکھا
             with_category: '%{filter} %{category} ٹاپک'
             with_topics: '%{filter} ٹاپک'
+        replies: جوابات
         topic:
             create: نیا موضوع
             create_long: ایک نیا موضوع بنائیں
+            title: موضوع
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: بُکمارکس
             messages:
                 inbox: اِن باکس
             profile: پروفائل
+        views: مشاهدات
     log_in: لاگ اِن
     most_recent_poster: سب سے حالیہ پوسٹ کرنے والا
+    next_page: اگلا صفحہ ←
     not_found: مطلوبہ URL یا ریسورس نہیں مل سکی۔
     not_logged_in: آپ کو یہ کرنے کیلئے لاگ اِن ہونا ضروری ہے۔
     original_poster: اصل پوسٹ کرنے والا
@@ -137,6 +160,7 @@ ur:
         search_title: اس کی بجائے آپ تلاش کرنے کی کوشش کریں؟
         see_more: مذید
         title: افوہ! وہ صفحہ موجود نہیں یا ذاتی ہے۔
+    page_num: صفحہ نمبر %{num}
     post_action_types:
         bookmark:
             description: اِس پوسٹ کو بُک مارک کریں
@@ -187,7 +211,9 @@ ur:
             short_description: یہ ایک اشتہار، یا وَینڈَلِزم ہے
             title: سپَیم
     poster_description_joiner: '، '
+    posts: پوسٹ`
     powered_by_html: تقویت بذریعہ <a href="https://www.discourse.org">ڈِسکورس</a>، جاوااسکرپٹ کے ساتھ بہترین نظر آئے گا
+    prev_page: → پچھلا صفح
     privacy_topic:
         title: راز داری کی پالیسی
     rss_description:
@@ -208,7 +234,16 @@ ur:
         top_yearly: سالانہ ٹاپ ٹاپک
         user_posts: '@%{username} کی طرف سے تازہ ترین پوسٹس'
         user_topics: '@%{username} کی طرف سے تازہ ترین ٹاپک'
+    rss_topics_in_category: '''%{category}'' زُمرہ میں ٹاپکس کی RSS فِیڈ'
     sign_up: سائن اپ
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%B %Y'
+            short: '%m-%d-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             description: یہ موضوع عملے کی توجہ کا متقاضی ہے کیونکہ مجھے یقین ہے کہ اس میں ایسا مواد ہے جو غیر قانونی ہے۔
@@ -242,3 +277,4 @@ ur:
     tos_topic:
         title: سروس کی شرائط
     uncategorized_category_name: بِلا زُمرہ والے
+    views: مشاهدات

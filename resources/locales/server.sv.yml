@@ -16,14 +16,32 @@ sv:
             title: diskussion
         not_available: Kategoritypen %{type_name} är inte tillgänglig
         requires_plugin: Kategoritypen '%{type_name}' kräver att insticksmodulen '%{plugin_name}' är aktiverad. Be en administratör att aktivera den eller skapa kategorin.
+    crawler_content_hidden: HTML-innehållet utelämnas eftersom du är inloggad eller använder en modern mobil enhet.
+    date:
+        month_names:
+            - null
+            - Januari
+            - Februari
+            - Mars
+            - April
+            - Maj
+            - Juni
+            - Juli
+            - Augusti
+            - September
+            - Oktober
+            - November
+            - December
     frequent_poster: Flitig skribent
     guidelines_topic:
         guidelines_title: Riktlinjer
     home_title: Hem
     invalid_access: Du har inte behörighet att visa den efterfrågade resursen.
+    invalid_params: 'Du levererade ogiltiga parametrar till begäran: %{message}'
     js:
         about:
             simple_title: Om
+        activity: Aktivitet
         browser_update: Tyvärr stöds inte <a href="https://discourse.org/about#browser">din webbläsare</a>. Byt till en <a href="https://browsehappy.com">webbläsare som stöds</a> om du vill visa rikt innehåll, logga in och svara.
         errors:
             reasons:
@@ -122,16 +140,22 @@ sv:
                 title: Osedda
             with_category: '%{filter} %{category} ämnen'
             with_topics: '%{filter} ämnen'
+        replies: Svar
         topic:
             create: Nytt ämne
             create_long: Skapa ett nytt ämne
+            title: Ämne
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Bokmärken
             messages:
                 inbox: Inkorg
             profile: Profil
+        views: Visningar
     log_in: Logga in
     most_recent_poster: Senaste skribent
+    next_page: nästa sida →
     not_found: Den efterfrågade URL:en eller resursen kan inte hittas.
     not_logged_in: Du måste vara inloggad för att göra detta.
     original_poster: Ursprunglig skribent
@@ -148,6 +172,7 @@ sv:
         see_more: Mer
         subtitle: Vi har letat överallt, men hittar inte sidan du söker.
         title: Hoppsan! Den sidan finns inte eller så är den privat.
+    page_num: Sida %{num}
     post_action_types:
         bookmark:
             description: Bokmärk detta inlägg
@@ -202,7 +227,9 @@ sv:
             short_description: Detta är reklam eller vandalism
             title: Skräppost
     poster_description_joiner: ', '
+    posts: inlägg
     powered_by_html: Drivs av <a href="https://www.discourse.org">Discourse</a>, visas bäst med JavaScript aktiverat
+    prev_page: ← föregående sida
     privacy_topic:
         title: Integritetspolicy
     recent_poster: En av de senaste deltagarna
@@ -224,7 +251,16 @@ sv:
         top_yearly: Toppämnen per år
         user_posts: Senaste inläggen av @%{username}
         user_topics: Senaste ämnena av @%{username}
+    rss_topics_in_category: RSS-flöde för ämnen i kategorin '%{category}'
     sign_up: Registrera dig
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%-d %B %Y'
+            long: '%-d %B %Y %H:%M'
+            no_day: '%B %Y'
+            short: '%d-%m-%Y'
+            short_no_year: '%-d %B'
     topic_flag_types:
         illegal:
             description: Det här ämnet kräver personalens uppmärksamhet eftersom jag tror att det innehåller innehåll som är olagligt.
@@ -259,3 +295,4 @@ sv:
     tos_topic:
         title: Villkor
     uncategorized_category_name: Ej kategoriserad
+    views: visningar

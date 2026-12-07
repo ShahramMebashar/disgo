@@ -7,6 +7,21 @@ te:
             title: బ్యానరు విషయం
         regular:
             title: రెగ్యులర్ విషయం
+    date:
+        month_names:
+            - null
+            - జనవరి
+            - ఫిబ్రవరి
+            - మార్చి
+            - ఏప్రిల్
+            - మే
+            - జూన్
+            - జూలై
+            - ఆగస్టు
+            - సెప్టెంబర్
+            - అక్టోబర్
+            - నవంబర్
+            - డిసెంబర్
     frequent_poster: తరచూ వచ్చే పోస్టర్
     guidelines_topic:
         guidelines_title: మార్గదర్శకాలు
@@ -15,6 +30,7 @@ te:
     js:
         about:
             simple_title: మా సంఘం గురించి
+        activity: కలాపం
         errors:
             reasons:
                 forbidden: అనుమతి నిరాకరించబడింది
@@ -104,16 +120,22 @@ te:
                 title: చూడనవి
             with_category: '%{filter} %{category} విషయాలు'
             with_topics: '%{filter} విషయాలు'
+        replies: ప్రత్యుత్తరాలు
         topic:
             create: కొత్త విషయం
             create_long: కొత్త విషయం సృష్టించండి
+            title: విషయం
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: బుక్‌మార్క్‌లు
             messages:
                 inbox: ఇన్ బాక్స్
             profile: ప్రొఫైల్
+        views: వీక్షణలు
     log_in: లాగిన్
     most_recent_poster: ఇటీవలి పోస్టర్
+    next_page: తరువాతి పుట →
     not_found: అభ్యర్థించిన URL లేదా వనరు దొరకలేదు.
     not_logged_in: 'మీరు లాగిన్ అయి ఉండాలి. '
     original_poster: మూల టపా రచయిత
@@ -121,6 +143,7 @@ te:
         page_title: పేజీ కనుగొనబడలేదు
         search_button: వెతుకు
         see_more: ఇంకా
+    page_num: పుట %[num]
     post_action_types:
         bookmark:
             description: ఈ టపాకు పేజీక ఉంచు
@@ -164,7 +187,9 @@ te:
             email_title: '"%{title}" ప్పాముగా కేతనించాము'
             title: స్పాము
     poster_description_joiner: ', '
+    posts: టపాలు
     powered_by_html: <a href="https://www.discourse.org">డిస్కోర్స్</a> ద్వారా ఆధారితం. జావాస్క్రిప్ట్ తో ఉత్తమంగా పనిచేస్తుంది
+    prev_page: ← గత పుట
     privacy_topic:
         title: ప్రైవసీ పోలసీ
     rss_description:
@@ -183,6 +208,14 @@ te:
         top_weekly: వారపు అగ్ర విషయాలు
         top_yearly: వార్షిక అగ్ర విషయాలు
     sign_up: సైన్ అప్
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%B %Y'
+            short: '%m-%d-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             email_body: |-
@@ -211,3 +244,4 @@ te:
     tos_topic:
         title: సేవా నిబంధనలు
     uncategorized_category_name: వర్గీకరించని
+    views: చూపులు

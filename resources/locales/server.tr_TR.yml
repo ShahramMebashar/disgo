@@ -15,14 +15,32 @@ tr_TR:
             name: Tartışma
             title: tartışma
         not_available: '''%{type_name}'' kategori türü mevcut değil'
+    crawler_content_hidden: Oturum açtığınız veya modern bir mobil cihaz kullandığınız için HTML içeriği atlandı.
+    date:
+        month_names:
+            - null
+            - Ocak
+            - Şubat
+            - Mart
+            - Nisan
+            - Mayıs
+            - Haziran
+            - Temmuz
+            - Ağustos
+            - Eylül
+            - Ekim
+            - Kasım
+            - Aralık
     frequent_poster: Sık Gönderi Sahibi
     guidelines_topic:
         guidelines_title: Kılavuz
     home_title: Ana Sayfa
     invalid_access: İstenen kaynağı görüntüleme izniniz yok.
+    invalid_params: 'Talebe geçersiz parametreler sağladınız: %{message}'
     js:
         about:
             simple_title: Hakkında
+        activity: Aktivite
         browser_update: Ne yazık ki <a href="https://discourse.org/about#browser">tarayıcınız desteklenmiyor</a>. Lütfen zengin içeriği görüntülemek, giriş yapmak ve yanıtlamak için <a href="https://browsehappy.com">desteklenen bir tarayıcıya geçin.</a>
         errors:
             reasons:
@@ -120,16 +138,22 @@ tr_TR:
                 title: Görülmemiş
             with_category: '%{filter} %{category} konular'
             with_topics: '%{filter} konular'
+        replies: Yanıtlar
         topic:
             create: Yeni Konu
             create_long: Yeni bir konu oluşturun
+            title: Konu
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Yer imleri
             messages:
                 inbox: Gelen Kutusu
             profile: Profil
+        views: Görüntüleme
     log_in: Giriş Yap
     most_recent_poster: En Son Gönderi Sahibi
+    next_page: sonraki sayfa →
     not_found: İstenen URL veya kaynak bulunamadı.
     not_logged_in: Bunu yapmak için giriş yapmanız gerekiyor.
     original_poster: Orijinal Gönderi Sahibi
@@ -146,6 +170,7 @@ tr_TR:
         see_more: Daha fazla
         subtitle: Her yere baktık ama aradığınız sayfayı bulamadık.
         title: Hay aksi! Bu sayfa mevcut değil ya da gizli.
+    page_num: '%{num}. Sayfa'
     post_action_types:
         bookmark:
             description: Bu gönderiye yer imi ekle
@@ -200,7 +225,9 @@ tr_TR:
             short_description: Bu bir reklam veya vandalizm
             title: İstenmeyen İçerik
     poster_description_joiner: ', '
+    posts: gönderiler
     powered_by_html: <a href="https://www.discourse.org">Discourse</a>tarafından destekleniyor, JavaScript etkinleştirildiğinde en iyi şekilde görüntülenebilir
+    prev_page: ← önceki sayfa
     privacy_topic:
         title: Gizlilik Politikası
     rss_description:
@@ -221,7 +248,16 @@ tr_TR:
         top_yearly: Yıllık en popüler konular
         user_posts: '@%{username} adlı kullanıcının en son gönderileri'
         user_topics: '@%{username} adlı kullanıcının en son konuları'
+    rss_topics_in_category: '"%{category}" kategorisindeki konuların RSS beslemesi'
     sign_up: Kaydol
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%B %Y'
+            short: '%d-%m-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             description: Bu konu, personelin dikkatini gerektiriyor çünkü yasa dışı içerikler barındırıyor.
@@ -256,3 +292,4 @@ tr_TR:
     tos_topic:
         title: Hizmet Şartları
     uncategorized_category_name: Kategorize edilmemiş
+    views: görüntülemeler

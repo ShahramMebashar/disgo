@@ -9,14 +9,32 @@ ug:
             title: ئادەتتىكى تېما
     category:
         uncategorized_description: سەھىپە لازىم بولمايدىغان ياكى مەۋجۇت ھېچقانداق سەھىپىگە ماس كەلمەيدىغان تېما.
+    crawler_content_hidden: HTML مەزمۇنى قىسقارتىلدى چۈنكى سىز تىزىمغا كىرگەن ياكى كۆچمە ئۈسكۈنە ئىشلىتىۋاتىسىز.
+    date:
+        month_names:
+            - null
+            - يانۋار
+            - فېۋرال
+            - مارت
+            - ئاپرېل
+            - ماي
+            - ئىيۇن
+            - ئىيۇل
+            - ئاۋغۇست
+            - سېنتەبىر
+            - ئۆكتەبىر
+            - نويابىر
+            - دېكابىر
     frequent_poster: كۆپ يازما يوللىغۇچى
     guidelines_topic:
         guidelines_title: كۆرسەتمە
     home_title: باش بەت
     invalid_access: ئىلتىماس قىلغان مەنبەنى كۆرۈش ئىجازىتىڭىز يوق.
+    invalid_params: 'ئىلتىماسقا ئىناۋەتسىز پارامېتىر تەمىنلىدىڭىز: %{message}'
     js:
         about:
             simple_title: ھەققىدە
+        activity: پائالىيەت
         browser_update: ئەپسۇس، <a href="https://discourse.org/about#browser">تور كۆرگۈڭىزنى قوللىمايدۇ</a>. مەزمۇننى كۆرۈش ئۈچۈن <a href="https://browsehappy.com">قوللايدىغان تور كۆرگۈگە ئالماشتۇرۇپ</a>، تىزىمغا كىرىپ ئاندىن ئىنكاس قايتۇرۇڭ.
         errors:
             reasons:
@@ -114,16 +132,22 @@ ug:
                 title: كۆرۈلمىگەن
             with_category: '%{filter} %{category} تېما'
             with_topics: '%{filter} تېما'
+        replies: جاۋاب
         topic:
             create: يېڭى تېما
             create_long: يېڭى تېما قۇر
+            title: تېما
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: خەتكۈچ
             messages:
                 inbox: قوبۇللاش ساندۇقى
             profile: تەرجىمىھال
+        views: كۆرۈلۈشى
     log_in: تىزىمغا كىرىش
     most_recent_poster: ئەڭ يېقىنقى يازما يوللىغۇچى
+    next_page: كېيىنكى بەت ←
     not_found: ئىلتىماس قىلىنغان تور ئادرېسى ياكى مەنبە تېپىلمىدى.
     not_logged_in: بۇنى قىلىش ئۈچۈن تىزىمغا كىرىشىڭىز كېرەك.
     original_poster: ئەسلى يازما يوللىغۇچى
@@ -136,6 +160,7 @@ ug:
         search_button: ئىزدە
         see_more: تېخىمۇ كۆپ
         title: ئاپلا! ئۇ بەت مەۋجۇت ئەمەس ياكى شەخسىي.
+    page_num: '%{num}-بەت'
     post_action_types:
         bookmark:
             description: بۇ يازمىنى خەتكۈچكە قوش
@@ -190,7 +215,9 @@ ug:
             short_description: بۇ بىر ئېلان ياكى بۇزغۇنچىلىق
             title: ئەخلەت خەت
     poster_description_joiner: '، '
+    posts: يازما
     powered_by_html: <a href="https://www.discourse.org">Discourse</a> قوللايدۇ، JavaScript قوزغىتىلسا كۆرۈنۈشى تېخىمۇ ياخشى.
+    prev_page: → ئالدىنقى بەت
     privacy_topic:
         title: شەخسىيەت تۈزۈمى
     rss_description:
@@ -211,7 +238,16 @@ ug:
         top_yearly: يىللىق قىزغىن تېما
         user_posts: '@%{username} نىڭ ئاخىرقى يازمىسى'
         user_topics: '@%{username} نىڭ ئاخىرقى تېمىسى'
+    rss_topics_in_category: «%{category}» سەھىپىدىكى تېمىنىڭ RSS مەنبەسى
     sign_up: تىزىملىتىڭ
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%Y-يىلى %-d-%B'
+            long: '%Y-يىلى %-d-%B، %H:%M'
+            no_day: -يىلى %Y-%B
+            short: '%m-%d-%Y'
+            short_no_year: '%-d-%B'
     topic_flag_types:
         illegal:
             description: بۇ تېمىغا باشقۇرغۇچى دىققەت قىلىشى زۆرۈر چۈنكى ئۇنىڭدا قانۇنسىز مەزمۇن بارلىقىغا ئىشىنىمەن.
@@ -246,3 +282,4 @@ ug:
     tos_topic:
         title: مۇلازىمەت شەرتلىرى
     uncategorized_category_name: تۈرگە ئايرىلمىغان
+    views: كۆرۈلۈشى

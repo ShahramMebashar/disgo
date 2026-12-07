@@ -9,14 +9,32 @@ ja:
             title: 通常のトピック
     category:
         uncategorized_description: カテゴリが不要なトピック、または既存のカテゴリに当てはまらないトピックです。
+    crawler_content_hidden: ログイン中であるか、最新のモバイルデバイスを使用しているため、HTML コンテンツは省略されています。
+    date:
+        month_names:
+            - null
+            - 1 月
+            - 2 月
+            - 3 月
+            - 4 月
+            - 5 月
+            - 6 月
+            - 7 月
+            - 8 月
+            - 9 月
+            - 10 月
+            - 11 月
+            - 12 月
     frequent_poster: 頻繁な投稿者
     guidelines_topic:
         guidelines_title: ガイドライン
     home_title: ホーム
     invalid_access: リクエストしたリソースの閲覧が許可されていません。
+    invalid_params: 'リクエストに無効なパラメーターを指定しました: %{message}'
     js:
         about:
             simple_title: サイト情報
+        activity: アクティビティ
         browser_update: 残念ながら、<a href="https://discourse.org/about#browser">あなたのブラウザはサポートされていません</a>。リッチコンテンツを表示するには<a href="https://browsehappy.com">サポートされているブラウザに切り替え</a>てから、ログインして返信してください。
         errors:
             reasons:
@@ -108,16 +126,22 @@ ja:
                 title: 未読
             with_category: '%{filter} %{category} トピック'
             with_topics: '%{filter} トピック'
+        replies: 返信
         topic:
             create: 新規トピック
             create_long: 新しいトピックを作成します
+            title: トピック
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: ブックマーク
             messages:
                 inbox: 受信トレイ
             profile: プロファイル
+        views: 表示
     log_in: ログイン
     most_recent_poster: 最も最近の投稿者
+    next_page: 次のページ →
     not_found: リクエストされた URL またはリソースは見つかりませんでした。
     not_logged_in: この操作を行うにはログインしてください。
     original_poster: 元の投稿者
@@ -134,6 +158,7 @@ ja:
         see_more: もっと
         subtitle: どこを探しても、お探しのページは見つかりませんでした。
         title: おっとっと！ページが存在しないか非公開です。
+    page_num: '%{num} ページ'
     post_action_types:
         bookmark:
             description: この投稿をブックマークする
@@ -188,7 +213,9 @@ ja:
             short_description: これは広告または悪質行為です
             title: 迷惑
     poster_description_joiner: 、
+    posts: 投稿
     powered_by_html: <a href="https://www.discourse.org">Discourse</a> により提供されています。最適な表示のために、Javascript を有効にしてください。
+    prev_page: ← 前のページ
     privacy_topic:
         title: プライバシーポリシー
     rss_description:
@@ -209,7 +236,16 @@ ja:
         top_yearly: 年間の人気のトピック
         user_posts: '@%{username} の最新の投稿'
         user_topics: '@%{username} の最新のトピック'
+    rss_topics_in_category: '''%{category}'' カテゴリ内のトピックの RSS フィード'
     sign_up: アカウントを登録
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%Y 年 %B %-d 日'
+            long: '%Y 年 %B %-d 日%P %l:%M'
+            no_day: '%Y 年 %B'
+            short: '%Y-%m-%d'
+            short_no_year: '%B %-d 日'
     topic_flag_types:
         illegal:
             description: このトピックには違法なコンテンツが含まれていると思われるため、スタッフの注意が必要です。
@@ -244,3 +280,4 @@ ja:
     tos_topic:
         title: 利用規約
     uncategorized_category_name: 未分類
+    views: ' 閲覧'

@@ -15,14 +15,32 @@ nl:
             name: Discussie
             title: discussie
         not_available: Categorietype '%{type_name}' is niet beschikbaar
+    crawler_content_hidden: HTML-inhoud weggelaten omdat je bent aangemeld of een modern mobiel apparaat gebruikt.
+    date:
+        month_names:
+            - null
+            - januari
+            - februari
+            - maart
+            - april
+            - mei
+            - juni
+            - juli
+            - augustus
+            - september
+            - oktober
+            - november
+            - december
     frequent_poster: Frequente schrijver
     guidelines_topic:
         guidelines_title: Richtlijnen
     home_title: Start
     invalid_access: Je mag de opgevraagde bron niet bekijken.
+    invalid_params: 'Je hebt ongeldige parameters opgegeven voor het verzoek: %{message}'
     js:
         about:
             simple_title: Over
+        activity: Activiteit
         browser_update: <a href="https://discourse.org/about#browser">Je browser wordt helaas niet ondersteund</a>. <a href="https://browsehappy.com">Schakel over naar een ondersteunde browser</a> om rijke inhoud te bekijken, je aan te melden en te antwoorden.
         errors:
             reasons:
@@ -120,16 +138,22 @@ nl:
                 title: Ongezien
             with_category: '%{filter} topics in %{category}'
             with_topics: '%{filter} topics'
+        replies: Antwoorden
         topic:
             create: Nieuw topic
             create_long: Maak een nieuw topic
+            title: Topic
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Bladwijzers
             messages:
                 inbox: Inbox
             profile: Profiel
+        views: Weergaven
     log_in: Aanmelden
     most_recent_poster: Meest recente schrijver
+    next_page: volgende pagina →
     not_found: De opgevraagde URL of bron kon niet worden gevonden.
     not_logged_in: Je moet aangemeld zijn om dat te doen.
     original_poster: Oorspronkelijk geplaatst door
@@ -146,6 +170,7 @@ nl:
         see_more: Meer
         subtitle: We hebben overal gezocht, maar kunnen de pagina die je zoekt niet vinden.
         title: Oeps! Die pagina bestaat niet of is privé.
+    page_num: Pagina %{num}
     post_action_types:
         bookmark:
             description: Bladwijzer voor dit bericht maken
@@ -200,7 +225,9 @@ nl:
             short_description: Dit is een advertentie of vandalisme
             title: Spam
     poster_description_joiner: ', '
+    posts: berichten
     powered_by_html: Mogelijk gemaakt door <a href="https://www.discourse.org">Discourse</a>, best bekeken met JavaScript ingeschakeld
+    prev_page: ← vorige pagina
     privacy_topic:
         title: Privacybeleid
     rss_description:
@@ -221,7 +248,16 @@ nl:
         top_yearly: Jaarlijkse toptopics
         user_posts: Nieuwste berichten van @%{username}
         user_topics: Nieuwste topics van @%{username}
+    rss_topics_in_category: RSS-feed van topics in de categorie '%{category}'
     sign_up: Registreren
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%-d %B %Y'
+            long: '%-d %B %Y om %H:%M'
+            no_day: '%B %Y'
+            short: '%d-%m-%Y'
+            short_no_year: '%-d %B'
     topic_flag_types:
         illegal:
             description: Dit topic vereist de aandacht van het personeel omdat ik van mening ben dat het inhoud bevat die illegaal is.
@@ -256,3 +292,4 @@ nl:
     tos_topic:
         title: Gebruiksvoorwaarden
     uncategorized_category_name: Ongecategoriseerd
+    views: weergaven

@@ -9,14 +9,31 @@ vi:
             title: Chủ đề thường
     category:
         uncategorized_description: Chủ đề không cần chuyên mục, hoặc không phù hợp với bất kỳ chuyên mục nào hiện có.
+    date:
+        month_names:
+            - null
+            - Tháng Một
+            - Tháng Hai
+            - Tháng Ba
+            - Tháng Tư
+            - Tháng Năm
+            - Tháng Sáu
+            - Tháng Bảy
+            - Tháng Tám
+            - Tháng Chín
+            - Tháng Mười
+            - Tháng Mười Một
+            - Tháng Mười Hai
     frequent_poster: Người Gửi Thường Xuyên
     guidelines_topic:
         guidelines_title: Hướng dẫn
     home_title: Trang chủ
     invalid_access: Bạn không được phép xem tài nguyên đã yêu cầu.
+    invalid_params: 'Bạn đã cung cấp các thông số không hợp lệ cho yêu cầu: %{message}'
     js:
         about:
             simple_title: Giới thiệu
+        activity: Hoạt động
         browser_update: Rất tiếc, <a href="https://discourse.org/about#browser">trình duyệt của bạn không được hỗ trợ</a>. Vui lòng <a href="https://browsehappy.com">chuyển sang trình duyệt được hỗ trợ</a> để xem nội dung phong phú, đăng nhập và trả lời.
         errors:
             reasons:
@@ -108,16 +125,22 @@ vi:
                 title: Không nhìn thấy
             with_category: '%{filter} %{category} chủ đề'
             with_topics: '%{filter} chủ đề'
+        replies: Trả lời
         topic:
             create: Chủ đề Mới
             create_long: Tạo một chủ đề mới
+            title: Chủ đề
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Đánh dấu
             messages:
                 inbox: Hộp thư đến
             profile: Hồ sơ
+        views: Lượt xem
     log_in: Đăng nhập
     most_recent_poster: Người Gửi Mới Đây
+    next_page: trang sau →
     not_found: Không thể tìm thấy đường dẫn hoặc tài nguyên yêu cầu.
     not_logged_in: Bạn cần phải đăng nhập để thực hiện việc đó.
     original_poster: Người viết gốc
@@ -126,6 +149,7 @@ vi:
         search_button: Tìm kiếm
         see_more: Thêm
         title: Rất tiếc! Địa chỉ này không tồn tại hoặc riêng tư.
+    page_num: Trang %{num}
     post_action_types:
         bookmark:
             description: Đánh dấu tút này
@@ -179,7 +203,9 @@ vi:
             email_title: '"%{title}" đã bị gắn cờ spam'
             short_description: Đây là quảng cáo hoặc hành vi phá hoại
             title: Spam
+    posts: tút
     powered_by_html: Được hỗ trợ bởi <a href="https://www.discourse.org">Discourse</a>, được xem tốt nhất khi bật JavaScript
+    prev_page: ← trang trước
     privacy_topic:
         title: Chính sách Riêng tư
     recent_poster: Người bình luận gần đây
@@ -200,7 +226,16 @@ vi:
         top_yearly: Các chủ đề hàng đầu hàng năm
         user_posts: Tút mới của @%{username}
         user_topics: Chủ đề mới của @%{username}
+    rss_topics_in_category: Nguồn cấp dữ liệu RSS của các chủ đề trong chuyên mục '%{category}'
     sign_up: Đăng ký
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%B %-d, %Y'
+            long: '%-d %B %Y %H:%M'
+            no_day: '%B %Y'
+            short: '%m-%d-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             description: Chủ đề này cần được BQT xem xét vì tôi cho rằng nó chứa nội dung bất hợp pháp.
@@ -235,3 +270,4 @@ vi:
     tos_topic:
         title: Điều khoản Dịch vụ
     uncategorized_category_name: Chưa phân loại
+    views: lượt xem

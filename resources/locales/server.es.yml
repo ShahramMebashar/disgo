@@ -15,14 +15,32 @@ es:
             name: Discusión
             title: discusión
         not_available: El tipo de categoría «%{type_name}» no está disponible
+    crawler_content_hidden: El contenido HTML se omitió porque estás conectado o estás usando un dispositivo móvil moderno.
+    date:
+        month_names:
+            - null
+            - Enero
+            - Febrero
+            - Marzo
+            - Abril
+            - Mayo
+            - Junio
+            - Julio
+            - Agosto
+            - Septiembre
+            - Octubre
+            - Noviembre
+            - Diciembre
     frequent_poster: Autor frecuente
     guidelines_topic:
         guidelines_title: Directrices
     home_title: Inicio
     invalid_access: No tienes permitido ver el recurso solicitado.
+    invalid_params: 'Has proporcionado parámetros no válidos para la solicitud: %{message}'
     js:
         about:
             simple_title: Acerca de
+        activity: Actividad
         browser_update: Por desgracia, <a href="https://discourse.org/about#browser">tu navegador no es compatible</a>. Por favor, <a href="https://browsehappy.com">usa otro navegador</a> para ver el contenido completo, iniciar sesión y responder.
         errors:
             reasons:
@@ -120,16 +138,22 @@ es:
                 title: No vistos
             with_category: '%{filter} Foro de %{category}'
             with_topics: '%{filter} temas'
+        replies: Respuestas
         topic:
             create: Nuevo tema
             create_long: Crear un nuevo tema
+            title: Tema
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Marcadores
             messages:
                 inbox: Bandeja de entrada
             profile: Perfil
+        views: Vistas
     log_in: Iniciar sesión
     most_recent_poster: Autor más reciente
+    next_page: página siguiente →
     not_found: No se pudo encontrar la URL o recurso solicitado.
     not_logged_in: Tienes que iniciar sesión para hacer eso.
     original_poster: Autor original
@@ -146,6 +170,7 @@ es:
         see_more: Más
         subtitle: Hemos buscado por todas partes, pero no hemos podido encontrar la página que buscabas.
         title: ¡Ups! Esa página no existe o es privada.
+    page_num: Página %{num}
     post_action_types:
         bookmark:
             description: Guarda esta publicación en marcadores
@@ -200,7 +225,9 @@ es:
             short_description: Esto es publicidad o vandalismo
             title: Spam
     poster_description_joiner: ', '
+    posts: publicaciones
     powered_by_html: Creado con <a href="https://www.discourse.org">Discourse</a>, se ve mejor con JavaScript activado
+    prev_page: ← página anterior
     privacy_topic:
         title: Política de privacidad
     rss_description:
@@ -221,7 +248,16 @@ es:
         top_yearly: Temas destacados del año
         user_posts: Publicaciones recientes de @%{username}
         user_topics: Temas recientes de @%{username}
+    rss_topics_in_category: Feed RSS de los temas en la categoría «%{category}»
     sign_up: Registrarse
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%-d %B %Y'
+            long: '%-d %B, %Y %H:%M'
+            no_day: '%B %Y'
+            short: '%d-%m-%Y'
+            short_no_year: '%-d %B'
     topic_flag_types:
         illegal:
             description: Este tema requiere la atención del personal porque creo que contiene contenido ilegal.
@@ -256,3 +292,4 @@ es:
     tos_topic:
         title: Términos del servicio
     uncategorized_category_name: Sin categoría
+    views: vistas

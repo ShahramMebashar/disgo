@@ -9,14 +9,31 @@ hr:
             title: Obična tema
     category:
         uncategorized_description: Teme za koje nije potrebna kategorija ili koje se ne uklapaju ni u jednu postojeću kategoriju.
+    date:
+        month_names:
+            - null
+            - siječanj
+            - veljača
+            - ožujak
+            - travanj
+            - svibanj
+            - lipanj
+            - srpanj
+            - kolovoz
+            - rujan
+            - listopad
+            - studeni
+            - prosinac
     frequent_poster: Česti poster
     guidelines_topic:
         guidelines_title: Vodić za uporabu
     home_title: Naslovnica
     invalid_access: Odaberite ispravnu potkategoriju.
+    invalid_params: 'Zahtjevu ste dostavili nevažeće parametre: %{message}'
     js:
         about:
             simple_title: O nama
+        activity: Aktivnosti
         browser_update: Nažalost, <a href="https://discourse.org/about#browser">vaš preglednik nije podržan</a>. Molimo <a href="https://browsehappy.com">prebacite se na podržani preglednik</a> kako biste pregledali bogati sadržaj, prijavili se i odgovorili.
         errors:
             reasons:
@@ -120,16 +137,22 @@ hr:
                 title: Nepročitano
             with_category: '%{filter} %{category} teme'
             with_topics: '%{filter} teme'
+        replies: Odgovori
         topic:
             create: Nova tema
             create_long: Stvori novu temu
+            title: Tema
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Oznake
             messages:
                 inbox: Primljeno
             profile: Profil
+        views: Pregledi
     log_in: Prijava
     most_recent_poster: Najnoviji poster
+    next_page: slijedeća stranica →
     not_found: Zatraženi URL ili izvor nije moguće pronaći.
     not_logged_in: Morate biti prijavljeni da to napravite.
     original_poster: Originalni plakat
@@ -144,6 +167,7 @@ hr:
         see_more: Više
         subtitle: Tražili smo svugdje, ali nismo mogli pronaći stranicu koju tražite.
         title: Ups! Ta stranica ne postoji ili je privatna.
+    page_num: Stranica %{num}
     post_action_types:
         bookmark:
             description: Zabilježi objavu
@@ -190,7 +214,9 @@ hr:
             short_description: Ovo je oglas ili vandalizam.
             title: Nepoželjno
     poster_description_joiner: ', '
+    posts: objave
     powered_by_html: Pogonjeno <a href="https://www.discourse.org">Discourse</a> platformom, preporučen pregled uz omogućen JavaScript
+    prev_page: ← prethodna stranica
     privacy_topic:
         title: Izjava o privatnosti
     rss_description:
@@ -210,7 +236,16 @@ hr:
         top_yearly: Top teme godine
         user_posts: Najnovije objave @%{username}
         user_topics: Najnovije teme @%{username}
+    rss_topics_in_category: RSS kanal tema u '%{category}' kategoriji
     sign_up: Registriraj se
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%B %Y %-d'
+            long: '%B %Y %H:%M %-d'
+            no_day: '%B %Y'
+            short: '%m-%d-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             description: Ova tema zahtijeva pažnju osoblja jer vjerujem da sadrži sadržaj koji je nezakonit.
@@ -245,3 +280,4 @@ hr:
     tos_topic:
         title: Uvjeti korištenja
     uncategorized_category_name: Nekategorizirano
+    views: pregledi

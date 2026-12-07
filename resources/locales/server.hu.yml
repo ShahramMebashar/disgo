@@ -13,14 +13,32 @@ hu:
         discussion:
             name: Beszélgetés
             title: beszélgetés
+    crawler_content_hidden: A HTML-tartalom kimaradt, mert bejelentkezett, vagy modern mobileszközt használ.
+    date:
+        month_names:
+            - null
+            - január
+            - február
+            - március
+            - április
+            - május
+            - június
+            - július
+            - augusztus
+            - szeptember
+            - október
+            - november
+            - december
     frequent_poster: Gyakori szerzők
     guidelines_topic:
         guidelines_title: Irányelvek
     home_title: Kezdőlap
     invalid_access: Nincs engedélye a kért erőforrás megtekintéséhez.
+    invalid_params: 'Érvénytelen paramétereket adott meg a kéréshez: %{message}'
     js:
         about:
             simple_title: Névjegy
+        activity: Aktivitás
         browser_update: Sajnos <a href="https://discourse.org/about#browser">a böngésződ nem támogatott</a>. Kérlek, <a href="https://browsehappy.com">válts támogatott böngészőre</a> a tartalmak megtekintéséhez, a bejelentkezéshez és a válaszadáshoz.
         errors:
             reasons:
@@ -118,16 +136,22 @@ hu:
                 title: Nem látott
             with_category: '%{filter} %{category} Témák'
             with_topics: '%{filter} témák'
+        replies: Válaszok
         topic:
             create: Új téma
             create_long: Új téma létrehozása
+            title: Téma
         user:
+            avatar:
+                name_and_description: '%{name} – %{description}'
             bookmarks: Könyvjelzők
             messages:
                 inbox: Bejövő
             profile: Profil
+        views: Megtekintések
     log_in: Bejelentkezés
     most_recent_poster: Legutóbbi szerzők
+    next_page: következő oldal →
     not_found: A kért URL vagy erőforrás nem található.
     not_logged_in: Ehhez be kell jelentkeznie.
     original_poster: Eredeti szerző
@@ -144,6 +168,7 @@ hu:
         see_more: Több
         subtitle: Mindenhol kerestük, de nem találtuk a keresett oldalt.
         title: Hoppá! Az az oldal nem létezik, vagy magánjellegű.
+    page_num: '%{num}. oldal'
     post_action_types:
         bookmark:
             description: Bejegyzés könyvjelzőzése
@@ -198,7 +223,9 @@ hu:
             short_description: Ez egy reklám vagy vandalizmus
             title: Szemét
     poster_description_joiner: ', '
+    posts: bejegyzések
     powered_by_html: 'A motorháztető alatt: <a href="https://www.discourse.org">Discourse</a>, a megtekintése JavaScript engedélyezésével ajánlott'
+    prev_page: ← előző oldal
     privacy_topic:
         title: Adatvédelmi szabályzat
     rss_description:
@@ -219,7 +246,16 @@ hu:
         top_yearly: Éves top témák
         user_posts: Legújabb bejegyzések @%{username} felhasználótól
         user_topics: Legújabb témák @%{username} felhasználótól
+    rss_topics_in_category: A(z) „%{category}” témáinak RSS hírcsatornája
     sign_up: Regisztráció
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%Y. %B %-d.'
+            long: '%Y. %B %-d. %H:%M'
+            no_day: '%Y. %B'
+            short: '%Y.%m.%d.'
+            short_no_year: '%B %-d.'
     topic_flag_types:
         illegal:
             description: Ez a téma egy stábtag figyelmét igényli, mert úgy gondolom, hogy a tartalma illegális.
@@ -254,3 +290,4 @@ hu:
     tos_topic:
         title: Szolgáltatási feltételek
     uncategorized_category_name: Nincs kategorizálva
+    views: megtekintés

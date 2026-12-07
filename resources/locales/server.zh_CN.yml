@@ -16,14 +16,32 @@ zh_CN:
             title: 讨论
         not_available: 类别类型 '%{type_name}' 不可用
         requires_plugin: 要使用类别类型 '%{type_name}'，需要启用 '%{plugin_name}' 插件。请联系管理员启用该插件或创建此类别。
+    crawler_content_hidden: 由于您已登录或使用新型移动设备，省略了 HTML 内容。
+    date:
+        month_names:
+            - null
+            - 1 月
+            - 2 月
+            - 3 月
+            - 4 月
+            - 5 月
+            - 6 月
+            - 7 月
+            - 8 月
+            - 9 月
+            - 10 月
+            - 11 月
+            - 12 月
     frequent_poster: 频繁发帖人
     guidelines_topic:
         guidelines_title: 准则
     home_title: 首页
     invalid_access: 您没有权限查看请求的资源。
+    invalid_params: 您为请求提供了无效参数：%{message}
     js:
         about:
             simple_title: 关于
+        activity: 活动
         browser_update: 很抱歉，<a href="https://discourse.org/about#browser">您的浏览器不受支持</a>。请<a href="https://browsehappy.com">切换到支持的浏览器</a>以查看富内容、登录并回复。
         errors:
             reasons:
@@ -116,16 +134,22 @@ zh_CN:
                 title: 未读
             with_category: '%{filter}%{category}话题'
             with_topics: '%{filter}话题'
+        replies: 回复
         topic:
             create: 新建话题
             create_long: 创建新话题
+            title: 话题
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: 书签
             messages:
                 inbox: 收件箱
             profile: 个人资料
+        views: 浏览量
     log_in: 登录
     most_recent_poster: 最新发帖人
+    next_page: 下一页 →
     not_found: 找不到请求的 URL 或资源。
     not_logged_in: 您需要登录才能执行此操作。
     original_poster: 原始发帖人
@@ -142,6 +166,7 @@ zh_CN:
         see_more: 更多
         subtitle: 我们找遍了所有地方，但没有找到您要找的页面。
         title: 糟糕！该页面不存在或者是一个不公开页面。
+    page_num: 第 %{num} 页
     post_action_types:
         bookmark:
             description: 将此帖子添加为书签
@@ -196,7 +221,9 @@ zh_CN:
             short_description: 这是广告或者蓄意破坏行为
             title: 垃圾信息
     poster_description_joiner: 、
+    posts: 帖子
     powered_by_html: 由 <a href="https://www.discourse.org">Discourse</a> 提供技术支持，启用 JavaScript 以获得最佳体验
+    prev_page: ← 上一页
     privacy_topic:
         title: 隐私政策
     recent_poster: 最近的发帖人
@@ -218,7 +245,16 @@ zh_CN:
         top_yearly: 年度热门话题
         user_posts: '%{username} 的最新帖子'
         user_topics: '%{username} 的最新话题'
+    rss_topics_in_category: '''%{category}'' 类别中话题的 RSS Feed'
     sign_up: 注册
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%Y 年%-m 月 %-d 日'
+            long: '%Y 年%-m 月 %-d 日 %H:%M'
+            no_day: '%Y 年 %-m 月'
+            short: '%Y-%m-%d'
+            short_no_year: '%-m 月 %-d 日'
     topic_flag_types:
         illegal:
             description: 此话题需要管理人员关注，因为我认为其中包含非法内容。
@@ -253,3 +289,4 @@ zh_CN:
     tos_topic:
         title: 服务条款
     uncategorized_category_name: 未分类
+    views: 浏览量

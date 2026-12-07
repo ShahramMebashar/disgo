@@ -8,13 +8,30 @@ lt:
             title: Įprastinė tema
     category:
         uncategorized_description: Temos, kurioms nereikia kategorijos arba kurios netelpa į jokią kitą esamą kategoriją.
+    date:
+        month_names:
+            - null
+            - Sausis
+            - Vasaris
+            - Kovas
+            - Balandis
+            - Gegužis
+            - Birželis
+            - Liepa
+            - Rugpjūtis
+            - Rugsėjis
+            - Spalis
+            - Lapkritis
+            - Gruodis
     guidelines_topic:
         guidelines_title: Instrukcijos
     home_title: Pradinis
     invalid_access: Jums neleidžiama peržiūrėti prašomo šaltinio.
+    invalid_params: 'Jūs pateikėte negaliojančius parametrus užklausai: %{message}'
     js:
         about:
             simple_title: Apie
+        activity: Aktyvumas
         browser_update: Deja, <a href="https://discourse.org/about#browser">jūsų naršyklė nėra palaikoma</a>. Norėdami peržiūrėti išsamų turinį, prisijungti ir atsakyti, prašome <a href="https://browsehappy.com">pereiti prie palaikomos naršyklės</a>.
         errors:
             reasons:
@@ -125,15 +142,21 @@ lt:
                 title: Nematytas
             with_category: '%{filter} %{category} temos'
             with_topics: '%{filter} temos'
+        replies: Atsakymai
         topic:
             create: Nauja Tema
             create_long: Sukurti naują temą
+            title: Tema
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Žymės
             messages:
                 inbox: Pranešimų dėžutė
             profile: Profilis
+        views: Peržiūros
     log_in: Prisijungti
+    next_page: kitas puslapis →
     not_found: Nepavyko rasti prašomo URL ar šaltinio.
     not_logged_in: Norint tęsti, jums reikia būti prisijungusiam.
     page_forbidden:
@@ -143,6 +166,7 @@ lt:
         search_button: Paieška
         see_more: Daugiau
         title: Oi! Šis puslapis neegzistuoja arba yra privatus.
+    page_num: '%{num} Puslapis '
     post_action_types:
         bookmark:
             description: Išsaugoti šį įrašą
@@ -192,7 +216,9 @@ lt:
             short_description: Tai reklama ar vandalizmas
             title: Šlamštas
     poster_description_joiner: ', '
+    posts: žinutės
     powered_by_html: Veikia  <a href="https://www.discourse.org">Discourse</a> pagrindu; geriausiai veikia įjungus „JavaScript“
+    prev_page: ← praeitas puslapis
     privacy_topic:
         title: Privatumo politika
     rss_description:
@@ -214,6 +240,14 @@ lt:
         user_posts: Naujausi įrašai nario@%{username}
         user_topics: Naujausios temos nario @%{username}
     sign_up: Registruotis
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%Y %B'
+            short: '%m-%d-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             email_body: |-
@@ -242,3 +276,4 @@ lt:
     tos_topic:
         title: Paslaugų teikimo sąlygos
     uncategorized_category_name: Neklasifikuota
+    views: peržiūros

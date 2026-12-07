@@ -9,14 +9,31 @@ gl:
             title: Tema normal
     category:
         uncategorized_description: Temas que non teñen categoría ou non encaixan en ningunha das xa existentes.
+    date:
+        month_names:
+            - null
+            - Xaneiro
+            - Febreiro
+            - Marzo
+            - Abril
+            - Maio
+            - Xuño
+            - Xullo
+            - Agosto
+            - Setembro
+            - Outubro
+            - Novembro
+            - Decembro
     frequent_poster: Publicador frecuente
     guidelines_topic:
         guidelines_title: Directrices
     home_title: Inicio
     invalid_access: Non ten permiso para ver o recurso solicitado.
+    invalid_params: 'Proporcionou parámetros non válidos para a solicitude: %{message}'
     js:
         about:
             simple_title: Verbo de
+        activity: Actividade
         errors:
             reasons:
                 forbidden: Acceso denegado
@@ -92,15 +109,21 @@ gl:
                     other: (%{count}) pendentes de ler
             with_category: Temas de %{filter} %{category}
             with_topics: '%{filter} temas'
+        replies: Respostas
         topic:
             create: Novo tema
+            title: Tema
         user:
+            avatar:
+                name_and_description: '%{name} %{description}'
             bookmarks: Marcadores
             messages:
                 inbox: Caixa de entrada
             profile: Perfil
+        views: Vistas
     log_in: Acceder
     most_recent_poster: Publicador máis recente
+    next_page: páxina seguinte →
     not_found: Non foi posible atopar o recurso ou o URL solicitado.
     not_logged_in: Debe iniciar sesión para facer iso.
     original_poster: Publicador orixinal
@@ -111,6 +134,7 @@ gl:
         search_button: Buscar
         see_more: Máis
         title: Oopa! Esta páxina non existe ou é privada.
+    page_num: Páxina %{num}
     post_action_types:
         bookmark:
             description: Engadir esta publicación aos marcadores
@@ -161,7 +185,9 @@ gl:
             short_description: Isto é publicidade ou vandalismo
             title: Correo lixo
     poster_description_joiner: ', '
+    posts: publicacións
     powered_by_html: Con tecnoloxía de <a href="https://www.discourse.org">Discourse</a>, vese mellor con Java activado
+    prev_page: ← páxina anterior
     privacy_topic:
         title: Política de privacidade
     rss_description:
@@ -181,7 +207,15 @@ gl:
         top_yearly: Temas destacados do ano
         user_posts: Últimas publicacións de @%{username}
         user_topics: Últimos temas de @%{username}
+    rss_topics_in_category: Fonte RSS dos temas na categoría '%{category}'
     sign_up: Crear conta
+    time:
+        formats:
+            date_only: '%-d de %B, %Y'
+            long: '%-d %B %Y %H:%M'
+            no_day: '%B %Y'
+            short: '%d-%m-%Y'
+            short_no_year: '%-d de %B'
     topic_flag_types:
         illegal:
             email_body: |-
@@ -212,3 +246,4 @@ gl:
     tos_topic:
         title: Termos do servizo
     uncategorized_category_name: Sen categoría
+    views: visualizacións

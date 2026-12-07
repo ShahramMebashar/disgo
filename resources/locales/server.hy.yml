@@ -9,14 +9,31 @@ hy:
             title: Սովորական Թեմա
     category:
         uncategorized_description: 'Թեմաներ, որոնք կատեգորիայի կարիք չունեն կամ չեն համապատասխանում ցանկացած այլ գոյություն ունեցող կատեգորիայի:'
+    date:
+        month_names:
+            - null
+            - Հունվար
+            - Փետրվար
+            - Մարտ
+            - Ապրիլ
+            - Մայիս
+            - Հունիս
+            - Հուլիս
+            - Օգոստոս
+            - Սեպտեմբեր
+            - Հոկտեմբեր
+            - Նոյեմբեր
+            - Դեկտեմբեր
     frequent_poster: Հաճախ Հրապարակող
     guidelines_topic:
         guidelines_title: Ուղեցույց
     home_title: Գլխավոր էջ
     invalid_access: 'Դուք թույլտվություն չունեք դիտելու հարցված ռեսուրսը:'
+    invalid_params: Դուք առաջարկել եք անվավեր պարամետրեր հարման համար՝ %{message}
     js:
         about:
             simple_title: Մեր Մասին
+        activity: Ակտիվություն
         errors:
             reasons:
                 forbidden: Մուտքը մերժված է
@@ -101,15 +118,19 @@ hy:
                 title: Չդիտված
             with_category: '%{filter} %{category} թեմա'
             with_topics: '%{filter} թեմա'
+        replies: Պատասխան
         topic:
             create: Նոր Թեմա
+            title: Թեմա
         user:
             bookmarks: Էջանշաններ
             messages:
                 inbox: Մուտքային
             profile: Պրոֆիլ
+        views: Դիտում
     log_in: Մուտք Գործել
     most_recent_poster: Ամենավերջին Հրապարակողը
+    next_page: հաջորդ էջ →
     not_found: 'Հարցված URL-ը կամ ռեսուրսը չի գտնվել:'
     not_logged_in: 'Դա անելու համար Դուք պետք է մուտքագրված լինեք:'
     original_poster: Սկզբնական Հրապարակող
@@ -118,6 +139,7 @@ hy:
         search_button: Որոնում
         see_more: Ավելին
         title: 'Օյ! Այդ էջը գոյություն չունի կամ մասնավոր է:'
+    page_num: Էջ %{num}
     post_action_types:
         bookmark:
             description: Էջանշել այս գրառումը
@@ -169,7 +191,9 @@ hy:
             email_title: '"%{title}" -ը դրոշակավորվել է որպես սպամ'
             short_description: 'Սա գովազդ է կամ վայրագություն:'
             title: Սպամ
+    posts: գրառումներ
     powered_by_html: Գործարկված է <a href="https://www.discourse.org">Discourse</a>-ի կողմից, լավագույնս աշխատում է, երբ JavaScript-ը միացված է
+    prev_page: ← նախորդ էջ
     privacy_topic:
         title: Գաղտնիության Քաղաքականություն
     rss_description:
@@ -189,7 +213,15 @@ hy:
         top_yearly: Տարեկան թոփ թեմաներ
         user_posts: '@%{username}-ի վերջին գրառումները '
         user_topics: '@%{username}-ի վերջին թեմաները '
+    rss_topics_in_category: RSS լրահոս '%{category}' կատեգորիայի թեմաների համար
     sign_up: Գրանցվել
+    time:
+        formats:
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%B %Y'
+            short: '%m-%d-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             description: 'Այս թեման պահանջում է անձնակազմի ուշադրությունը, քանի որ կարծում եմ, որ այն պարունակում է նյութ, որն անօրինական է:'
@@ -222,3 +254,4 @@ hy:
     tos_topic:
         title: Օգտագործման Պայմաններ
     uncategorized_category_name: Չդասակարգված
+    views: դիտումների

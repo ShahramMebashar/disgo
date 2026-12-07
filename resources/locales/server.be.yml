@@ -9,14 +9,31 @@ be:
             title: звычайная тэма
     category:
         uncategorized_description: Тэмы, якія не маюць патрэбы ў катэгорыі, ці не ўпісваюцца ў любой іншай існуючай катэгорыі.
+    date:
+        month_names:
+            - null
+            - Студзень
+            - Люты
+            - Сакавік
+            - Красавік
+            - Травень
+            - Чэрвень
+            - Ліпень
+            - Жнівень
+            - Верасень
+            - Кастрычнік
+            - Лістапад
+            - Снежань
     frequent_poster: Актыўны аўтар
     guidelines_topic:
         guidelines_title: інструкцыі
     home_title: дома
     invalid_access: Вы не дазваляецца праглядаць запытаны рэсурс.
+    invalid_params: 'Вы пастаўляецца недапушчальныя параметры запыту: %{message}'
     js:
         about:
             simple_title: Пра сайт
+        activity: Актыўнасць
         errors:
             reasons:
                 forbidden: Доступ забаронены
@@ -71,15 +88,19 @@ be:
                     title: Штогод
             unread:
                 title: Непрачытаныя
+        replies: Адказы
         topic:
             create: Новая тэма
+            title: Тэма
         user:
             bookmarks: Закладкі
             messages:
                 inbox: Уваходныя
             profile: Профіль
+        views: Прагляды
     log_in: Увайсці
     most_recent_poster: Самыя апошнія аўтары
+    next_page: здаецца незразумелым, ці сапраўды гэта закончаны прапанову?...
     not_found: Запытаны URL ці рэсурс не можа быць знойдзены.
     not_logged_in: Вы павінны ўвайсці ў сістэму, каб зрабіць гэта.
     original_poster: арыгінальны плакат
@@ -87,6 +108,7 @@ be:
         search_button: Пошук
         see_more: Больш
         title: На жаль! Гэтая старонка не існуе або з'яўляецца прыватнай уласнасцю.
+    page_num: Старонка %{num}
     post_action_types:
         bookmark:
             description: Закладка гэты пост
@@ -134,7 +156,9 @@ be:
                 %{message}
             short_description: Гэта рэклама або вандалізм
             title: Спам
+    posts: паведамленняў
     powered_by_html: Працуе на <a href="https://www.discourse.org">Discourse</a>. Не выключай JavaScript, боўдзіла.
+    prev_page: здаецца незразумелым, ці сапраўды гэта закончаны прапанову?......
     privacy_topic:
         title: Палітыка прыватнасці
     rss_description:
@@ -155,6 +179,13 @@ be:
         user_posts: Апошнія паведамленні ад @%{username}
         user_topics: Апошнія тэмы на @%{username}
     sign_up: рэгістрацыя
+    time:
+        formats:
+            date_only: '% B% -d,% Y'
+            long: '% B% -d,% Y,% л:% M% Р'
+            no_day: '% B% Y'
+            short: '% M-% d-% Y'
+            short_no_year: '% B% -d'
     topic_flag_types:
         illegal:
             email_body: |-
@@ -182,3 +213,4 @@ be:
     tos_topic:
         title: Ўмовы абслугоўвання
     uncategorized_category_name: без
+    views: прагляды

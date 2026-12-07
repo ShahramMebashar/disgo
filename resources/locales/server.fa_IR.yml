@@ -9,14 +9,32 @@ fa_IR:
             title: موضوع عادی
     category:
         uncategorized_description: موضوعاتی که نیاز به دسته‌بندی ندارند، یا قابل دسته‌بندی نیستند.
+    crawler_content_hidden: محتوای HTML حذف شد زیرا شما وارد سیستم شده اید یا از یک دستگاه تلفن همراه مدرن استفاده می کنید.
+    date:
+        month_names:
+            - null
+            - ژانویه
+            - فوریه
+            - مارس
+            - آپریل
+            - می
+            - جون
+            - ژوئیه
+            - اوت
+            - سپتامبر
+            - اکتبر
+            - نوامبر
+            - دسامبر
     frequent_poster: نویسنده مکرر
     guidelines_topic:
         guidelines_title: راهنماها
     home_title: خانه
     invalid_access: شما اجازه مشاهده منبع درخواست شده را ندارید.
+    invalid_params: 'شما پارامترهای نامعتبری را به درخواست ارائه کردید: %{message}'
     js:
         about:
             simple_title: درباره
+        activity: فعالیت
         errors:
             reasons:
                 forbidden: دسترسی قطع شده است
@@ -108,16 +126,22 @@ fa_IR:
                 title: دیده نشده
             with_category: '%{filter} %{category} موضوعات'
             with_topics: '%{filter} موضوعات'
+        replies: پاسخ‌ها
         topic:
             create: موضوع جدید
             create_long: یک موضوع جدید ایجاد کنید
+            title: موضوع
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: نشانک‌ها
             messages:
                 inbox: صندوق دریافت
             profile: نمایه
+        views: نمایش‌ها
     log_in: ورود
     most_recent_poster: جدیدترین نویسنده‌ها
+    next_page: صفحه بعد ←
     not_found: URL یا منبع درخواست شده یافت نشد.
     not_logged_in: برای انجام این‌کار شما باید وارد شوید.
     original_poster: نویسنده اصلی
@@ -126,6 +150,7 @@ fa_IR:
         search_button: جستجو
         see_more: بیشتر
         title: اوه! صفحه وجود ندارد یا خصوصی‌ است.
+    page_num: صفحه %{num}
     post_action_types:
         bookmark:
             description: نشانک‌گذاری این فرسته
@@ -173,7 +198,9 @@ fa_IR:
             short_description: این یک تبلیغ یا خرابکاری است
             title: هرزنامه
     poster_description_joiner: '، '
+    posts: فرسته‌ها
     powered_by_html: قدرت گرفته از <a href="https://www.discourse.org">دیسکورس</a>، بهترین نمایش با جاوا اسکریپت فعال.
+    prev_page: → صفحه قبل
     privacy_topic:
         title: سیاست حفظ حریم خصوصی
     rss_description:
@@ -194,7 +221,16 @@ fa_IR:
         top_yearly: برترین موضوعات سالانه
         user_posts: آخرین فرسته‌ها از @%{username}
         user_topics: آخرین موضوعات توسط @%{username}
+    rss_topics_in_category: خوارک موضوعات دسته‌‌بندی '%{category}'
     sign_up: ثبت نام
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%B %-d، %Y'
+            long: '%B %-d، %Y، %l:%M%P'
+            no_day: '%B %Y'
+            short: '%m-%d-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             description: این موضوع به توجه کارکنان نیاز دارد زیرا معتقدم حاوی محتوای غیرقانونی است.
@@ -229,3 +265,4 @@ fa_IR:
     tos_topic:
         title: شرایط استفاده از خدمات
     uncategorized_category_name: دسته‌بندی‌نشده
+    views: بازدیدها

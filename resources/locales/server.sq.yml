@@ -7,6 +7,21 @@ sq:
             title: Temë banderolë
         regular:
             title: Temë e zakonshme
+    date:
+        month_names:
+            - null
+            - Janar
+            - Shkurt
+            - Mars
+            - Prill
+            - Maj
+            - Qershor
+            - Korrik
+            - Gusht
+            - Shtator
+            - Tetor
+            - Nëntor
+            - Dhjetor
     frequent_poster: Postues i shpeshtë
     guidelines_topic:
         guidelines_title: Udhëzimet
@@ -15,6 +30,7 @@ sq:
     js:
         about:
             simple_title: Rreth Faqes
+        activity: Aktiviteti
         errors:
             reasons:
                 forbidden: Ndalohet hyrja
@@ -93,16 +109,22 @@ sq:
                     other: Të palexuara (%{count})
             with_category: 'Temat nga: %{filter}, %{category}'
             with_topics: Temat nga %{filter}
+        replies: Përgjigjet
         topic:
             create: Temë e re
             create_long: Krijoni një temë të re
+            title: Tema
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Të preferuarat
             messages:
                 inbox: Inbox
             profile: Profili
+        views: Shikimet
     log_in: Identifikohu
     most_recent_poster: Postuesi i përgjigjes së fundit
+    next_page: faqja tjetër →
     not_found: The requested URL or resource could not be found.
     not_logged_in: Ju duhet të identifikoheni për këtë veprim.
     original_poster: Postuesi fillestar
@@ -110,6 +132,7 @@ sq:
         page_title: Faqja nuk u gjet
         search_button: Kërko
         see_more: Më shumë
+    page_num: Faqe %{num}
     post_action_types:
         bookmark:
             description: Shto postimin tek të preferuarat
@@ -150,13 +173,23 @@ sq:
                 %{message}
             email_title: '"%{title}" u sinjalizua si spam'
             title: Spam
+    posts: postime
     powered_by_html: Mundësuar nga <a href="https://www.discourse.org">Discourse</a>, shikohet më së miri me JavaScript të aktivizuar
+    prev_page: ← faqe mëparshme
     privacy_topic:
         title: Politika e Privatësisë
     rss_description:
         latest: Temat e fundit
         posts: Postimet e fundit
+    rss_topics_in_category: RSS feed of topics in the '%{category}' category
     sign_up: Regjistrohu
+    time:
+        formats:
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%Y %B'
+            short: '%m-%d-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         illegal:
             email_body: |-
@@ -181,3 +214,4 @@ sq:
     topics_in_category: Topics in the '%{category}' category
     tos_topic:
         title: 'Termat e Shërbimit '
+    views: shikime

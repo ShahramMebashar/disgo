@@ -16,14 +16,32 @@ zh_TW:
             title: 討論
         not_available: 無法使用分類類型「%{type_name}」
         requires_plugin: 分類類型「%{type_name}」需要啟用「%{plugin_name}」外掛程式。請要求管理員啟用此外掛程式，或建立此分類。
+    crawler_content_hidden: 因為您已登入或正在使用現代行動裝置，所以省略 HTML 內容。
+    date:
+        month_names:
+            - null
+            - 一月
+            - 二月
+            - 三月
+            - 四月
+            - 五月
+            - 六月
+            - 七月
+            - 八月
+            - 九月
+            - 十月
+            - 十一月
+            - 十二月
     frequent_poster: 頻繁發帖人
     guidelines_topic:
         guidelines_title: 準則
     home_title: 首頁
     invalid_access: 您沒有權限檢視所要求的資源。
+    invalid_params: 您為請求提供了無效參數：%{message}
     js:
         about:
             simple_title: 關於
+        activity: 活動
         browser_update: 很抱歉，<a href="https://discourse.org/about#browser">你的瀏覽器不受支援</a>。請<a href="https://browsehappy.com">切換至受支援的瀏覽器</a>，以檢視豐富內容、登入及回覆。
         errors:
             reasons:
@@ -116,16 +134,22 @@ zh_TW:
                 title: 未讀
             with_category: '%{filter} %{category} 話題'
             with_topics: '%{filter} 話題'
+        replies: 回覆
         topic:
             create: 新話題
             create_long: 開啟新話題
+            title: 話題
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: 書籤
             messages:
                 inbox: 收件匣
             profile: 個人檔案
+        views: 觀看
     log_in: 登錄
     most_recent_poster: 最新發帖人
+    next_page: 下一頁 →
     not_found: 找不到請求的 URL 或資源。
     not_logged_in: 您需要登錄才能執行此操作。
     original_poster: 原始發帖人
@@ -142,6 +166,7 @@ zh_TW:
         see_more: 更多
         subtitle: 我們到處找過了，但仍找不到您要尋找的頁面。
         title: 糟糕！該頁面不存在或者是一個不公開頁面。
+    page_num: 第 %{num} 頁
     post_action_types:
         bookmark:
             description: 將此貼文加入書籤
@@ -196,7 +221,9 @@ zh_TW:
             short_description: 這是廣告或者蓄意破壞行為
             title: 垃圾訊息
     poster_description_joiner: 、
+    posts: 貼文
     powered_by_html: 由 <a href="https://www.discourse.org">Discourse</a> 提供技術支持，啟用 JavaScript 以獲得最佳體驗
+    prev_page: ← 上一頁
     privacy_topic:
         title: 隱私權政策
     recent_poster: 最近發文者
@@ -218,7 +245,16 @@ zh_TW:
         top_yearly: 年度熱門主題
         user_posts: '%{username} 的最新貼文'
         user_topics: '%{username} 的最新主題'
+    rss_topics_in_category: '''%{category}'' 分類中主題的 RSS Feed'
     sign_up: 注冊
+    time:
+        formats:
+            calendar_ics: '%Y%m%dT%H%M%SZ'
+            date_only: '%Y年%B%-d日'
+            long: '%Y年%B%-d日 %H:%M'
+            no_day: '%Y年%B'
+            short: '%Y-%m-%d'
+            short_no_year: '%B %-d日'
     topic_flag_types:
         illegal:
             description: 我認為此主題包含違法內容，因此需要工作人員處理。
@@ -253,3 +289,4 @@ zh_TW:
     tos_topic:
         title: 服務條款
     uncategorized_category_name: 未分類
+    views: 瀏覽量

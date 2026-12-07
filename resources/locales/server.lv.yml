@@ -2,12 +2,28 @@ lv:
     archetypes:
         banner:
             title: Banera tēma
+    date:
+        month_names:
+            - null
+            - Janvāris
+            - Februāris
+            - Marts
+            - Aprīlis
+            - Maijs
+            - jūnijs
+            - Jūlijs
+            - augusts
+            - Septembris
+            - Oktobris
+            - Novembris
+            - Decembris
     guidelines_topic:
         guidelines_title: Vadlīnijas
     home_title: Mājas
     js:
         about:
             simple_title: Par
+        activity: Aktivitāte
         errors:
             reasons:
                 forbidden: Piekļuve liegta
@@ -91,29 +107,45 @@ lv:
                 title: Neredzēts
             with_category: '%{filter} Sadaļas %{category} tēmas'
             with_topics: '%{filter} tēmas'
+        replies: Atbildes
         topic:
             create: Jauna tēma
+            title: Tēma
         user:
+            avatar:
+                name_and_description: '%{name} - %{description}'
             bookmarks: Grāmatzīmes
             messages:
                 inbox: Iesūtne
             profile: Profils
+        views: Skatījumi
     log_in: Ienākt
+    next_page: nākošo lapu →
     page_not_found:
         page_title: Lapa nav atrasta
         search_button: Meklēt
         see_more: Vairāk
+    page_num: Lapa %{num}
     post_action_types:
         bookmark:
             title: Grāmatzīmes
         spam:
             title: Spams
+    posts: raksti
     powered_by_html: Powered by <a href="https://www.discourse.org">Discourse</a>, vislabāk skatāms ar iespējotu JavaScript
+    prev_page: ← iepriekšējo lapu
     privacy_topic:
         title: Privātuma politika
     rss_description:
         latest: Jaunākās tēmas
     sign_up: Reģistrēties
+    time:
+        formats:
+            date_only: '%B %-d, %Y'
+            long: '%B %-d, %Y, %l:%M%P'
+            no_day: '%Y %B'
+            short: '%d-%m-%Y'
+            short_no_year: '%B %-d'
     topic_flag_types:
         inappropriate:
             long_form: ziņot par šo kā nepiedienīgu
@@ -122,3 +154,4 @@ lv:
             title: Spams
     tos_topic:
         title: Pakalpojuma noteikumi
+    views: skatījumi
