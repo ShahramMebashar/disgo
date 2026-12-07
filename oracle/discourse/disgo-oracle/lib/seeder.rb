@@ -115,7 +115,9 @@ module ::DisgoOracle
           raise Error, "#{ctx}: read_restricted_groups must be an array" if !groups.is_a?(Array)
           category.set_permissions(groups.to_h { |g| [g, :full] })
         end
-        category.save!
+        # skip_validations seeds states the validators refuse but sites still
+        # hold (a public subcategory of a restricted parent).
+        c["skip_validations"] ? category.save!(validate: false) : category.save!
         @categories[category.slug] = category
         @counts[:categories] += 1
       end

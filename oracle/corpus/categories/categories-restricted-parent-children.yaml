@@ -1,0 +1,11 @@
+# categories/:parent_category_id with a restricted parent: the parent is not
+# checked, so its public child is listed with its featured topic.
+id: categories-restricted-parent-children
+units: ["route:GET /categories/:parent_category_id", "action:categories#index", "serializer:category_detailed_serializer"]
+fixture: anon
+request:
+  path: "/categories/6.json"
+compare:
+  status: true
+  headers: [Content-Type, X-Discourse-Route]
+  body: json

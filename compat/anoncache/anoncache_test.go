@@ -16,9 +16,9 @@ import (
 	"go.laravel.com/redis"
 	"go.laravel.com/web"
 
+	"app/bootstrap"
 	"app/compat/anoncache"
 	"app/domain/settings"
-	"app/bootstrap"
 )
 
 const chrome = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"

@@ -355,9 +355,10 @@ func TestCategoryWrongSlugRestrictedIs404(t *testing.T) {
 	}
 }
 
-// parity:action:list#latest
 // rate_limit_search!: an anonymous visitor's keyword searches are limited
 // per IP; the refusal is the rate_limit JSON error with Retry-After.
+//
+// parity:action:list#latest
 func TestLatestSearchRateLimited(t *testing.T) {
 	c := listClient(t)
 	mustExec(t, c.Context(), `insert into site_settings (name, data_type, value, created_at, updated_at) values

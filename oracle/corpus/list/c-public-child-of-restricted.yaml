@@ -1,0 +1,10 @@
+# The canonical path of a public child of a restricted parent lists its topics.
+id: c-public-child-of-restricted
+units: ["route:GET /c/*category_slug_path_with_id/l/latest", "action:list#category_latest", "serializer:topic_list_serializer"]
+fixture: anon
+request:
+  path: "/c/staff-only/public-under-staff/8/l/latest.json"
+compare:
+  status: true
+  headers: [Content-Type, X-Discourse-Route]
+  body: json

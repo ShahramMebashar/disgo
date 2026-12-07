@@ -1,0 +1,10 @@
+# A public child of a restricted parent by its own slug: set_category
+# redirects to the canonical path, which names the restricted parent's slug.
+id: c-public-child-of-restricted-301
+units: ["route:GET /c/*category_slug_path_with_id/l/latest", "action:list#category_latest"]
+fixture: anon
+request:
+  path: "/c/public-under-staff/8/l/latest.json"
+compare:
+  status: true
+  headers: [Location, X-Discourse-Route]

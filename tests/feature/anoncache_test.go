@@ -7,10 +7,11 @@ import (
 	"testing"
 )
 
-// parity:route:GET /latest.:format
-// parity:action:list#latest
 // A list is counted on its first anonymous miss, stored on the second and
 // served from Redis from the third on (anon_cache_store_threshold 2).
+//
+// parity:route:GET /latest.:format
+// parity:action:list#latest
 func TestAnonymousCacheSkipStoreThenServe(t *testing.T) {
 	c := listClient(t)
 	first := c.Get("/latest.json").AssertOK().AssertHeader("X-Discourse-Cached", "skip")

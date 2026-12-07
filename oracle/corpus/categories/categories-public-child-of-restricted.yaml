@@ -1,0 +1,12 @@
+# A public subcategory of a restricted parent (Review Focus 1): CategoryList
+# folds every subcategory out of the top level, and its parent is hidden, so
+# /categories lists neither.
+id: categories-public-child-of-restricted
+units: ["route:GET /categories.:format", "action:categories#index", "serializer:category_detailed_serializer"]
+fixture: anon
+request:
+  path: "/categories.json"
+compare:
+  status: true
+  headers: [Content-Type, X-Discourse-Route]
+  body: json

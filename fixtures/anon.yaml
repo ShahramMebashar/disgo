@@ -17,6 +17,10 @@ categories:
   - { name: General Sub, slug: general-sub, color: "25AAE2", parent: general, description: "A public subcategory." }
   - { name: Staff Only, slug: staff-only, color: "E45735", read_restricted_groups: [staff], description: "Staff eyes only." }
   - { name: Staff Sub, slug: staff-sub, color: "F7941D", parent: staff-only, read_restricted_groups: [staff] }
+  # A public subcategory of a restricted parent (Review Focus 1). Discourse's
+  # permissions_compatibility_validator refuses it today; older sites and
+  # direct edits still have such rows, so the seeder skips validation.
+  - { name: Public Under Staff, slug: public-under-staff, color: "12A89D", parent: staff-only, description: "Public child of a restricted parent.", skip_validations: true }
 topics:
   - title: "Globally pinned announcement for everyone"
     category: general
@@ -79,6 +83,10 @@ topics:
     category: staff-sub
     user: admin1
     raw: "Restricted subcategory topic, also invisible to anonymous users."
+  - title: "Public topic under a restricted parent"
+    category: public-under-staff
+    user: alice
+    raw: "This topic sits in a public subcategory of a staff-only category."
 likes:
   - { user: bob, topic: "Topic with every kind of reply edge case", post_number: 1 }
   - { user: hidden_hank, topic: "Topic with every kind of reply edge case", post_number: 1 }

@@ -285,3 +285,23 @@ func TestCategoriesParentByIDOrSlug(t *testing.T) {
 	}
 	c.Get("/categories/find.json").AssertStatus(http.StatusNotFound)
 }
+
+// A public subcategory of a restricted parent folds out of the top level
+// like every subcategory, so /categories lists neither; the parent's
+// children route lists it, and its topics stay listable.
+func TestCategoriesPublicChildOfRestrictedParent(t *testing.T) {
+	c := siteTest(t)
+	seedCategoryList(t, c.Context())
+	mustExec(t, c.Context(), `insert into categories (id, name, name_lower, slug, user_id, position, color, parent_category_id, read_restricted, created_at, updated_at)
+		values (7, 'Public Under Staff', 'public under staff', 'public-under-staff', -1, 6, '12A89D', 3, false, now(), now())`)
+	mustExec(t, c.Context(), `update topics set category_id = 7 where id = 15`)
+	if l, _ := getCategories(t, c, "/categories.json"); !slices.Equal(l.ids(), []int64{6, 4}) {
+		t.Fatalf("categories %v", l.ids())
+	}
+	if l, _ := getCategories(t, c, "/categories/3.json"); !slices.Equal(l.ids(), []int64{7}) {
+		t.Fatalf("children of the restricted parent %v", l.ids())
+	}
+	if got := topicIDs(getList(t, c, "/latest.json")); !slices.Contains(got, 15) {
+		t.Fatalf("latest %v lacks the public child's topic", got)
+	}
+}

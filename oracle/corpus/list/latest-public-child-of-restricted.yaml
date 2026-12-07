@@ -1,0 +1,11 @@
+# /latest lists the topic of a public child of a restricted parent: topic
+# visibility reads the topic's own category only.
+id: latest-public-child-of-restricted
+units: ["route:GET /latest.:format", "action:list#latest", "serializer:topic_list_serializer"]
+fixture: anon
+request:
+  path: "/latest.json"
+compare:
+  status: true
+  headers: [Content-Type, X-Discourse-Route]
+  body: json
