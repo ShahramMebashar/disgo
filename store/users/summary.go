@@ -203,15 +203,24 @@ type TopCategory struct {
 // counts, in the order the categories query returns them.
 func TopCategories(ctx context.Context, g *guardian.Guardian, userID int64) ([]TopCategory, error) {
 	where, args := postQuery(g, userID)
-	ids, err := db.Select[*int64](ctx, `select t.category_id from posts p join topics t on t.deleted_at is null and t.id = p.topic_id
+	type idRow struct {
+		CategoryID *int64 `db:"category_id"`
+		Facts      string
+	}
+	ids, err := db.Select[idRow](ctx, `select t.category_id, json_agg(`+factsSQL("t", "p")+`)::text as facts
+		from posts p join topics t on t.deleted_at is null and t.id = p.topic_id
 		where `+where+` group by t.category_id order by count(*) desc limit ?`, append(args, maxSummaryResults)...)
 	if err != nil {
 		return nil, err
 	}
 	var present []int64
-	for _, id := range ids {
-		if id != nil {
-			present = append(present, *id)
+	for _, r := range ids {
+		n, err := visibleCount(g, r.Facts)
+		if err != nil {
+			return nil, err
+		}
+		if r.CategoryID != nil && n > 0 { // a category only rows the guardian refuses name is dropped
+			present = append(present, *r.CategoryID)
 		}
 	}
 	if len(present) == 0 {

@@ -157,37 +157,21 @@ func (s *topicSideload) add(h *handler, t *users.SummaryTopic) {
 }
 
 // summaryPeople are most_liked_by_users, most_liked_users and
-// most_replied_to_users.
+// most_replied_to_users, their users looked up together.
 func (h *handler) summaryPeople(ctx context.Context, userID int64) (rbjson.Object, error) {
-	lists := []struct {
-		key  string
-		load func(context.Context, *guardian.Guardian, int64) ([]users.UserCount, error)
-	}{
-		{"most_liked_by_users", users.MostLikedBy},
-		{"most_liked_users", users.MostLiked},
-		{"most_replied_to_users", users.MostRepliedTo},
-	}
-	var out rbjson.Object
-	for _, l := range lists {
-		counts, err := l.load(ctx, h.g, userID)
-		if err != nil {
+	keys := []string{"most_liked_by_users", "most_liked_users", "most_replied_to_users"}
+	loads := []func(context.Context, *guardian.Guardian, int64) ([]users.UserCount, error){
+		users.MostLikedBy, users.MostLiked, users.MostRepliedTo}
+	counts := make([][]users.UserCount, len(loads))
+	var ids []int64
+	for i, load := range loads {
+		var err error
+		if counts[i], err = load(ctx, h.g, userID); err != nil {
 			return nil, err
 		}
-		list, err := h.userCounts(ctx, counts)
-		if err != nil {
-			return nil, err
+		for _, c := range counts[i] {
+			ids = append(ids, c.UserID)
 		}
-		out = append(out, rbjson.Member{Key: l.key, Val: list})
-	}
-	return out, nil
-}
-
-// userCounts is UserSummary#user_counts with UserWithCountSerializer: the
-// users found (UserLookup), most counted first (a stable sort).
-func (h *handler) userCounts(ctx context.Context, counts []users.UserCount) ([]rbjson.Object, error) {
-	ids := make([]int64, len(counts))
-	for i, c := range counts {
-		ids[i] = c.UserID
 	}
 	people, err := storeposts.Users(ctx, ids)
 	if err != nil {
@@ -205,6 +189,16 @@ func (h *handler) userCounts(ctx context.Context, counts []users.UserCount) ([]r
 	if err != nil {
 		return nil, err
 	}
+	out := make(rbjson.Object, len(keys))
+	for i, key := range keys {
+		out[i] = rbjson.Member{Key: key, Val: h.userCounts(counts[i], people, groups)}
+	}
+	return out, nil
+}
+
+// userCounts is UserSummary#user_counts with UserWithCountSerializer: the
+// users found (UserLookup), most counted first (a stable sort).
+func (h *handler) userCounts(counts []users.UserCount, people map[int64]storeposts.User, groups map[int64]topics.Group) []rbjson.Object {
 	var found []users.UserCount
 	for _, c := range counts {
 		if _, ok := people[c.UserID]; ok {
@@ -216,7 +210,7 @@ func (h *handler) userCounts(ctx context.Context, counts []users.UserCount) ([]r
 	for i, c := range found {
 		out[i] = h.userWithCount(people[c.UserID], c.Count, groups)
 	}
-	return out, nil
+	return out
 }
 
 // userWithCount is UserSummarySerializer::UserWithCountSerializer.

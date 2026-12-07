@@ -42,6 +42,16 @@ func TestExcerptKeepNewlinesAndEmojiImages(t *testing.T) {
 	}
 }
 
+// A kept tag's attributes stay in their written order (x/net/html sorts a
+// formatting element's attributes when it builds a tree).
+func TestExcerptKeepsAttributeOrder(t *testing.T) {
+	in := `<h3><a name="x-1" class="anchor" href="#x-1" aria-label="Heading link"></a>Title</h3>`
+	want := `<a name="x-1" class="anchor" href="#x-1" aria-label="Heading link"></a>Title`
+	if got := excerpt.Of(in, 300, excerpt.Options{KeepEmojiImages: true}); got != want {
+		t.Errorf("Of = %q\nwant %q", got, want)
+	}
+}
+
 // PrettyText.strip_links: anchors replaced by their content.
 func TestStripLinks(t *testing.T) {
 	if got := excerpt.StripLinks(`<p>see <a href="/x">the <b>site</b></a> &amp; more</p>`); got != `<p>see the <b>site</b> &amp; more</p>` {

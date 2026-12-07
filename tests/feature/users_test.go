@@ -144,6 +144,11 @@ func TestUserShowJSON(t *testing.T) {
 		t.Errorf("a second view the same day counts again: %d rows, %d views", rows, views)
 	}
 	c.Get("/u/nobody.json").AssertStatus(http.StatusNotFound)
+	// The Ember app's XHR names JSON first in a browser-like Accept.
+	xhr := c.WithHeader("X-Requested-With", "XMLHttpRequest").WithHeader("Accept", "application/json, text/javascript, */*; q=0.01")
+	if r := xhr.Get("/u/alice").AssertOK(); !strings.HasPrefix(r.Body, `{"user_badges":`) {
+		t.Errorf("XHR show = %.80s", r.Body)
+	}
 }
 
 // HiddenProfileSerializer for hide_profile and for a new user without
@@ -348,4 +353,20 @@ func TestUserShowHTML(t *testing.T) {
 	c.Get("/u/ivy").AssertStatus(http.StatusNotFound)
 	// The card is an XHR endpoint: a browser gets the empty shell.
 	c.Get("/u/zoe/card.json").AssertOK().AssertHeader("X-Discourse-Route", "users/show_card")
+}
+
+// Every activity and summary row the SQL filters keep is checked again with
+// the guardian: a shared draft (which the reference's SQL lets through)
+// never reaches an anonymous visitor.
+func TestUserActivityRecheckedWithGuardian(t *testing.T) {
+	c := profileClient(t)
+	mustExec(t, c.Context(), `insert into shared_drafts (topic_id, category_id, created_at, updated_at) values (16, 4, now(), now())`)
+	a := getActions(t, c, "username=alice&filter=4,5")
+	if len(a.UserActions) != 1 || a.UserActions[0].TopicID != 11 {
+		t.Errorf("activity = %+v, want topic 11 only", a.UserActions)
+	}
+	r := c.Get("/u/alice/summary.json").AssertOK()
+	if strings.Contains(r.Body, `"id":16`) {
+		t.Errorf("the shared draft reaches the summary: %s", r.Body)
+	}
 }
