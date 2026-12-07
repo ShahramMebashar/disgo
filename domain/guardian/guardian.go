@@ -192,7 +192,9 @@ func (g *Guardian) CanDiscoverTopic(t TopicFacts) bool {
 	return t.Visible || g.CanSeeUnlistedTopics() // is_my_own? needs an authenticated principal
 }
 
-// visiblePostTypes is Topic.visible_post_types (topic.rb:585-591).
+// VisiblePostTypes is Topic.visible_post_types (topic.rb:585-591).
+func (g *Guardian) VisiblePostTypes() []int { return g.visiblePostTypes() }
+
 func (g *Guardian) visiblePostTypes() []int {
 	types := []int{PostTypeRegular, PostTypeModeratorAction, PostTypeSmallAction}
 	if g.user.Whisperer() {
@@ -214,6 +216,21 @@ func (g *Guardian) CanSeePost(p PostFacts) bool {
 	}
 	return (!p.Deleted || g.canSeeDeletedPost()) && (!p.Hidden || g.canSeeHiddenPost())
 }
+
+// CanSeeStreamPost is whether TopicView lists the post: CanSeePost without
+// the hidden clause. TopicView keeps hidden posts in the stream and the
+// serializer replaces their cooked (BasicPostSerializer#cooked_hidden).
+func (g *Guardian) CanSeeStreamPost(p PostFacts) bool {
+	p.Hidden = false
+	return g.CanSeePost(p)
+}
+
+// CanSeeHiddenPost is post_guardian.rb:431-437 (is_my_own? needs an
+// authenticated principal).
+func (g *Guardian) CanSeeHiddenPost() bool { return g.canSeeHiddenPost() }
+
+// CanSeeDeletedPosts is post_guardian.rb can_see_deleted_posts?.
+func (g *Guardian) CanSeeDeletedPosts() bool { return g.canSeeDeletedPost() }
 
 // canSeeDeletedPost is post_guardian.rb:400-405 for the anonymous principal.
 func (g *Guardian) canSeeDeletedPost() bool { return !g.user.Anonymous() && g.user.Staff() }
