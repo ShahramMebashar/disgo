@@ -30,6 +30,8 @@ bs_BA:
         about:
             simple_title: O nama
         activity: Aktivnost
+        categories:
+            category: Kategorija
         errors:
             reasons:
                 forbidden: Pristup Nedostupan
@@ -114,6 +116,7 @@ bs_BA:
         replies: Odgovori
         topic:
             create: Nova tema
+            list: Teme
             title: Tema
         user:
             bookmarks: Zabilješke

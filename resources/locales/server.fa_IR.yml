@@ -35,6 +35,8 @@ fa_IR:
         about:
             simple_title: درباره
         activity: فعالیت
+        categories:
+            category: دسته‌بندی
         errors:
             reasons:
                 forbidden: دسترسی قطع شده است
@@ -130,6 +132,7 @@ fa_IR:
         topic:
             create: موضوع جدید
             create_long: یک موضوع جدید ایجاد کنید
+            list: موضوعات
             title: موضوع
         user:
             avatar:

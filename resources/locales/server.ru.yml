@@ -42,6 +42,8 @@ ru:
             simple_title: О форуме
         activity: Активность
         browser_update: К сожалению,<a href="https://discourse.org/about#browser">ваш браузер не поддерживается</a>. <a href="https://browsehappy.com">Обновите его</a> для полноценной работы с сайтом.
+        categories:
+            category: Категория
         errors:
             reasons:
                 forbidden: Доступ закрыт
@@ -154,6 +156,7 @@ ru:
         topic:
             create: Создать тему
             create_long: Создать новую тему
+            list: Темы
             title: Тема
         user:
             avatar:

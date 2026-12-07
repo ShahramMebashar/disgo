@@ -24,6 +24,8 @@ lv:
         about:
             simple_title: Par
         activity: Aktivitāte
+        categories:
+            category: Sadaļa
         errors:
             reasons:
                 forbidden: Piekļuve liegta
@@ -110,6 +112,7 @@ lv:
         replies: Atbildes
         topic:
             create: Jauna tēma
+            list: Tēmas
             title: Tēma
         user:
             avatar:

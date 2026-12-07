@@ -31,6 +31,8 @@ bg:
         about:
             simple_title: Относно
         activity: Активност
+        categories:
+            category: Категории
         errors:
             reasons:
                 forbidden: Достъпът е ограничен
@@ -112,6 +114,7 @@ bg:
         replies: Отговори
         topic:
             create: Нова тема
+            list: Теми
             title: Тема
         user:
             avatar:

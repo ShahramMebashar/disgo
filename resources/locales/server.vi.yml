@@ -35,6 +35,8 @@ vi:
             simple_title: Giới thiệu
         activity: Hoạt động
         browser_update: Rất tiếc, <a href="https://discourse.org/about#browser">trình duyệt của bạn không được hỗ trợ</a>. Vui lòng <a href="https://browsehappy.com">chuyển sang trình duyệt được hỗ trợ</a> để xem nội dung phong phú, đăng nhập và trả lời.
+        categories:
+            category: Chuyên mục
         errors:
             reasons:
                 forbidden: Bạn không thể xem được
@@ -129,6 +131,7 @@ vi:
         topic:
             create: Chủ đề Mới
             create_long: Tạo một chủ đề mới
+            list: Chủ đề
             title: Chủ đề
         user:
             avatar:

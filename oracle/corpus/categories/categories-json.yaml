@@ -1,0 +1,12 @@
+# categories#index JSON: the secured categories ordered by their newest
+# featured topic, featured topics trimmed to num_featured_topics with their
+# last posters, the stats columns and topics_all_time, uncategorized pruned.
+id: categories-json
+units: ["route:GET /categories.:format", "action:categories#index", "serializer:category_list_serializer", "serializer:category_detailed_serializer", "serializer:basic_category_serializer", "serializer:concerns/basic_category_attributes", "serializer:listable_topic_serializer", "serializer:basic_user_serializer"]
+fixture: vol_small
+request:
+  path: "/categories.json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Discourse-Cached]
+  body: json

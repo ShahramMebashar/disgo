@@ -40,6 +40,8 @@ he:
             simple_title: על אודות
         activity: פעילות
         browser_update: אתרע מזלך וכי <a href="https://discourse.org/about#browser">דפדפנך אינו נתמך עוד</a>. נא <a href="https://browsehappy.com">לעבור לדפדפן נתמך</a> כדי לצפות בתוכן עשיר, להיכנס ולהגיב.
+        categories:
+            category: קטגוריה
         errors:
             reasons:
                 forbidden: גישה נדחתה
@@ -146,6 +148,7 @@ he:
         topic:
             create: נושא חדש
             create_long: יצירת נושא חדש
+            list: נושאים
             title: נושא
         user:
             avatar:

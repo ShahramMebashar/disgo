@@ -27,6 +27,9 @@
     - {kind: route, match: 'GET /latest.:format'}
     - {kind: route, match: 'GET /categories'}
     - {kind: route, match: 'GET /categories.:format'}
+    - {kind: route, match: 'GET /categories_and_latest'}
+    - {kind: route, match: 'GET /categories_and_top'}
+    - {kind: route, match: 'GET /c/\*category_slug_path_with_id/subcategories'}
     - {kind: route, match: 'GET /c/\*category_slug_path_with_id'}
     - {kind: route, match: 'GET /c/\*category_slug_path_with_id.:format'}
     - {kind: route, match: 'GET /c/\*category_slug_path_with_id/l/latest'}
@@ -92,6 +95,8 @@
     - {kind: action, match: 'list#category_top'}
     - {kind: action, match: 'list#new'}
     - {kind: action, match: 'categories#index'}
+    - {kind: action, match: 'categories#categories_and_latest'}
+    - {kind: action, match: 'categories#categories_and_top'}
     - {kind: action, match: 'topics#show'}
     - {kind: action, match: 'topics#posts'}
     - {kind: action, match: 'topics#post_ids'}

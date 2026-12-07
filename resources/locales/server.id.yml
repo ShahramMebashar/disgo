@@ -33,6 +33,8 @@ id:
         about:
             simple_title: Tentang
         activity: Aktifitas
+        categories:
+            category: Kategori
         errors:
             reasons:
                 forbidden: Akses ditolak
@@ -81,6 +83,7 @@ id:
         replies: Balasan
         topic:
             create: Topik Baru
+            list: Topik
             title: Topik
         user:
             bookmarks: Markah

@@ -43,6 +43,8 @@ de:
             simple_title: Über uns
         activity: Aktivität
         browser_update: Leider wird <a href="https://discourse.org/about#browser">dein Browser nicht unterstützt</a>. Bitte <a href="https://browsehappy.com">wechsle zu einem unterstützten Browser</a>, um die Inhalte in vollem Umfang zu sehen, dich anzumelden und zu antworten.
+        categories:
+            category: Kategorie
         errors:
             reasons:
                 forbidden: Zugriff verweigert
@@ -143,6 +145,7 @@ de:
         topic:
             create: Neues Thema
             create_long: Neues Thema erstellen
+            list: Themen
             title: Thema
         user:
             avatar:

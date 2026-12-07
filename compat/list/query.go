@@ -136,8 +136,17 @@ func containsID(ids []int64, id int64) bool {
 // latest is the latest filter action (list_controller.rb:58-125) with
 // TopicQuery#list_latest.
 func (h *handler) latest() (*web.Response, error) {
-	if err := h.ensureCategories(); err != nil {
+	q, opts, err := h.latestQuery()
+	if err != nil {
 		return nil, err
+	}
+	return h.respond(q, opts, "latest", "")
+}
+
+// latestQuery is TopicQuery#list_latest's query for the request's options.
+func (h *handler) latestQuery() (topics.ListQuery, urlOptions, error) {
+	if err := h.ensureCategories(); err != nil {
+		return topics.ListQuery{}, nil, err
 	}
 	opts := urlOptions(append([]topicquery.Param(nil), h.opts.Params()...))
 	if h.category != nil {
@@ -160,7 +169,7 @@ func (h *handler) latest() (*web.Response, error) {
 	if v := h.s.String("shared_drafts_category"); v != "" && !h.g.CanSeeSharedDraft() { // apply_shared_drafts
 		q.SharedDraftsCategoryID = topicquery.ToI(v)
 	}
-	return h.respond(q, opts, "latest", "")
+	return q, opts, nil
 }
 
 // ordering is apply_ordering for the latest list: the request's order, or
@@ -180,8 +189,17 @@ func (h *handler) ordering(categoryID int64) topicquery.Ordering {
 
 // top is top_<period> with TopicQuery#list_top_for.
 func (h *handler) top(period string) (*web.Response, error) {
-	if err := h.ensureCategories(); err != nil {
+	q, opts, err := h.topQuery(period)
+	if err != nil {
 		return nil, err
+	}
+	return h.respond(q, opts, "top", period)
+}
+
+// topQuery is TopicQuery#list_top_for(period)'s query for the request's options.
+func (h *handler) topQuery(period string) (topics.ListQuery, urlOptions, error) {
+	if err := h.ensureCategories(); err != nil {
+		return topics.ListQuery{}, nil, err
 	}
 	opts := urlOptions(append([]topicquery.Param(nil), h.opts.Params()...))
 	if h.category != nil {
@@ -197,12 +215,24 @@ func (h *handler) top(period string) (*web.Response, error) {
 	}
 	q := h.baseQuery(opts, perPage)
 	q.TopPeriod = period
-	return h.respond(q, opts, "top", period)
+	return q, opts, nil
 }
 
 // respond loads the list and answers it (respond_with_list).
 func (h *handler) respond(q topics.ListQuery, opts urlOptions, filter, period string) (*web.Response, error) {
 	anoncache.ExpiresIn(h.r, time.Minute)
+	l, err := h.load(q, opts, filter, period)
+	if err != nil {
+		return nil, err
+	}
+	if h.json {
+		return h.respondJSON(l)
+	}
+	return h.respondHTML(l)
+}
+
+// load runs the list query and looks up what the list serializes.
+func (h *handler) load(q topics.ListQuery, opts urlOptions, filter, period string) (*topicList, error) {
 	ctx := h.r.Context()
 	if q.Search != "" { // TopicQuery's before_first_keyword_search
 		if err := h.rateLimitSearch(); err != nil {
@@ -227,10 +257,7 @@ func (h *handler) respond(q topics.ListQuery, opts urlOptions, filter, period st
 		prev = h.opts.Page - 1
 	}
 	l.prevTopicsURL = h.pageURL(opts, prev)
-	if h.json {
-		return h.respondJSON(l)
-	}
-	return h.respondHTML(l)
+	return l, nil
 }
 
 // visible drops any topic the guardian would not list. The SQL already

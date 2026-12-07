@@ -210,3 +210,7 @@ func mimeType(ext string) string {
 	}
 	return ""
 }
+
+// MarkdownQuery is markdown_alternate_url's query:
+// request.query_parameters.slice(*SAFE_QUERY_PARAMETERS).to_query.
+func MarkdownQuery(q url.Values) string { return topicquery.QueryString(safeQuery(q)) }

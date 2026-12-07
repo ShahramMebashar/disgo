@@ -43,6 +43,8 @@ pl_PL:
             simple_title: O stronie
         activity: Aktywność
         browser_update: Niestety, <a href="https://discourse.org/about#browser">Twoja przeglądarka nie jest obsługiwana</a>. Proszę <a href="https://browsehappy.com">przełączyć się na obsługiwaną przeglądarkę</a>, aby wyświetlać pełną zawartość, zalogować się i odpowiedzieć.
+        categories:
+            category: Kategoria
         errors:
             reasons:
                 forbidden: Brak dostępu
@@ -156,6 +158,7 @@ pl_PL:
         topic:
             create: Nowy temat
             create_long: Utwórz nowy temat
+            list: Tematy
             title: Temat
         user:
             avatar:

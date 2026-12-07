@@ -34,6 +34,8 @@ hy:
         about:
             simple_title: Մեր Մասին
         activity: Ակտիվություն
+        categories:
+            category: Կատեգորիա
         errors:
             reasons:
                 forbidden: Մուտքը մերժված է
@@ -121,6 +123,7 @@ hy:
         replies: Պատասխան
         topic:
             create: Նոր Թեմա
+            list: Թեմաներ
             title: Թեմա
         user:
             bookmarks: Էջանշաններ

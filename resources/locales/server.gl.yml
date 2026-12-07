@@ -34,6 +34,8 @@ gl:
         about:
             simple_title: Verbo de
         activity: Actividade
+        categories:
+            category: Categoría
         errors:
             reasons:
                 forbidden: Acceso denegado
@@ -112,6 +114,7 @@ gl:
         replies: Respostas
         topic:
             create: Novo tema
+            list: Temas
             title: Tema
         user:
             avatar:

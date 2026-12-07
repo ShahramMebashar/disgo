@@ -36,6 +36,8 @@ cs:
             simple_title: O tomto webu
         activity: Aktivita
         browser_update: Bohužel, <a href="https://discourse.org/about#browser">váš prohlížeč není podporován</a>. Pro zobrazení bohatého obsahu prosím <a href="https://browsehappy.com">přepněte na podporovaný prohlížeč</a>, přihlaste se a odpovězte.
+        categories:
+            category: Kategorie
         errors:
             reasons:
                 forbidden: Přístup zamítnut
@@ -148,6 +150,7 @@ cs:
         topic:
             create: Nové téma
             create_long: Vytvořit nové téma
+            list: Témata
             title: Téma
         user:
             avatar:

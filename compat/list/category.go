@@ -7,7 +7,6 @@ import (
 	"net/url"
 	"regexp"
 	"slices"
-	"strconv"
 	"strings"
 
 	"go.laravel.com/web"
@@ -23,7 +22,6 @@ var (
 	periodRe     = regexp.MustCompile(`^(.+)/l/top/(all|yearly|quarterly|monthly|weekly|daily)$`)
 	noneFilterRe = regexp.MustCompile(`^(.+)/none/l/([a-z]+)$`)
 	filterRe     = regexp.MustCompile(`^(.+)/l/([a-z]+)$`)
-	digitsRe     = regexp.MustCompile(`^\d+$`)
 )
 
 // Category is the c/*category_slug_path_with_id route scope: it matches
@@ -53,8 +51,8 @@ func Category(r *web.Request) *web.Response {
 	if p, ok := strings.CutSuffix(rest, "/all"); ok && !isJSON {
 		return serve(r, action{name: "category_default", slugPath: p})
 	}
-	if strings.HasSuffix(rest, "/subcategories") || strings.HasSuffix(rest, "/all") {
-		return exceptions.NotFound(r) // categories#index is Task 10; /all is HTML only
+	if strings.HasSuffix(rest, "/all") {
+		return exceptions.NotFound(r) // /all is HTML only
 	}
 	if rest == "" {
 		return exceptions.NotFound(r)
@@ -135,35 +133,7 @@ func unescape(s string) string {
 
 // findBySlugPathWithID is Category.find_by_slug_path_with_id.
 func (h *handler) findBySlugPathWithID(path string) *categories.ListCategory {
-	parts := strings.Split(path, "/")
-	if last := parts[len(parts)-1]; digitsRe.MatchString(last) {
-		id, _ := strconv.ParseInt(last, 10, 64)
-		return h.byID(id)
-	}
-	if len(parts) == 0 || len(parts) > int(h.s.Int("max_category_nesting")) {
-		return nil
-	}
-	var parent int64
-	var found *categories.ListCategory
-	for _, slug := range parts {
-		slug = url.QueryEscape(strings.ToLower(slug))
-		found = nil
-		for i := range h.cats.All {
-			c := &h.cats.All[i]
-			if c.ParentCategoryID != parent {
-				continue
-			}
-			if c.Slug == slug || (strings.HasPrefix(slug, strconv.FormatInt(c.ID, 10)+"-category")) {
-				found = c
-				break
-			}
-		}
-		if found == nil {
-			return nil
-		}
-		parent = found.ID
-	}
-	return found
+	return h.cats.FindBySlugPathWithID(path, int(h.s.Int("max_category_nesting")))
 }
 
 func (h *handler) byID(id int64) *categories.ListCategory { return h.cats.ByID(id) }

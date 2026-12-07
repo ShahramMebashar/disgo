@@ -42,6 +42,8 @@ nl:
             simple_title: Over
         activity: Activiteit
         browser_update: <a href="https://discourse.org/about#browser">Je browser wordt helaas niet ondersteund</a>. <a href="https://browsehappy.com">Schakel over naar een ondersteunde browser</a> om rijke inhoud te bekijken, je aan te melden en te antwoorden.
+        categories:
+            category: Categorie
         errors:
             reasons:
                 forbidden: Toegang geweigerd
@@ -142,6 +144,7 @@ nl:
         topic:
             create: Nieuw topic
             create_long: Maak een nieuw topic
+            list: Topics
             title: Topic
         user:
             avatar:

@@ -36,6 +36,8 @@ ug:
             simple_title: ھەققىدە
         activity: پائالىيەت
         browser_update: ئەپسۇس، <a href="https://discourse.org/about#browser">تور كۆرگۈڭىزنى قوللىمايدۇ</a>. مەزمۇننى كۆرۈش ئۈچۈن <a href="https://browsehappy.com">قوللايدىغان تور كۆرگۈگە ئالماشتۇرۇپ</a>، تىزىمغا كىرىپ ئاندىن ئىنكاس قايتۇرۇڭ.
+        categories:
+            category: سەھىپە
         errors:
             reasons:
                 forbidden: زىيارەت رەت قىلىندى
@@ -136,6 +138,7 @@ ug:
         topic:
             create: يېڭى تېما
             create_long: يېڭى تېما قۇر
+            list: تېما
             title: تېما
         user:
             avatar:

@@ -36,6 +36,8 @@ it:
             simple_title: Informazioni
         activity: Attività
         browser_update: Purtroppo, <a href="https://discourse.org/about#browser">il tuo browser non è supportato</a>. <a href="https://browsehappy.com">Passa a un browser supportato</a> per visualizzare contenuti avanzati, accedere e rispondere.
+        categories:
+            category: Categoria
         errors:
             reasons:
                 forbidden: Accesso Negato
@@ -136,6 +138,7 @@ it:
         topic:
             create: Nuovo Argomento
             create_long: Crea un nuovo argomento
+            list: Argomenti
             title: Argomento
         user:
             avatar:

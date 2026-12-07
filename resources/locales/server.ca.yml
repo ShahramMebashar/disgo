@@ -34,6 +34,8 @@ ca:
         about:
             simple_title: Quant a
         activity: Activitat
+        categories:
+            category: Categoria
         errors:
             reasons:
                 forbidden: Accés denegat
@@ -112,6 +114,7 @@ ca:
         replies: Respostes
         topic:
             create: Tema nou
+            list: Temes
             title: Tema
         user:
             bookmarks: Preferits

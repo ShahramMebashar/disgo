@@ -35,6 +35,8 @@ ur:
             simple_title: بارے میں
         activity: سرگرمی
         browser_update: بدقسمتی سے، <a href="https://discourse.org/about#browser">آپ کا براؤزر غیر تعاون یافتہ ہے</a>۔ بھرپور مواد دیکھنے، لاگ ان کرنے اور جواب دینے کے لیے براہ کرم <a href="https://browsehappy.com">معاون براؤزر</a> پر سوئچ کریں۔
+        categories:
+            category: زمرہ
         errors:
             reasons:
                 forbidden: رسائی سے اِنکار کر دیا گیا
@@ -135,6 +137,7 @@ ur:
         topic:
             create: نیا موضوع
             create_long: ایک نیا موضوع بنائیں
+            list: موضوعات
             title: موضوع
         user:
             avatar:

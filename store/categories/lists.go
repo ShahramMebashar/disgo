@@ -2,6 +2,10 @@ package categories
 
 import (
 	"context"
+	"net/url"
+	"regexp"
+	"strconv"
+	"strings"
 	"sync"
 	"sync/atomic"
 
@@ -36,11 +40,14 @@ type listRow struct {
 }
 
 // listsVersionSQL fingerprints what ForLists reads: the categories rows
-// hashed whole (a raw UPDATE need not touch updated_at) and their logos.
+// hashed whole (a raw UPDATE need not touch updated_at), their uploads and
+// their preloaded custom fields.
 const listsVersionSQL = `select md5(coalesce(string_agg(c::text, ',' order by c.id), '')) ||
 	(select md5(coalesce(string_agg(u.id || ':' || u.url || ':' || coalesce(u.width, 0) || 'x' || coalesce(u.height, 0) ||
 		':' || coalesce(u.extension, ''), ',' order by u.id), ''))
-		from uploads u where u.id in (select uploaded_logo_id from categories))
+		from uploads u where u.id in (select unnest(array[uploaded_logo_id, uploaded_logo_dark_id, uploaded_background_id,
+			uploaded_background_dark_id]) from categories)) ||
+	(select md5(coalesce(string_agg(f::text, ',' order by f.id), '')) from category_custom_fields f)
 	from categories c`
 
 // Lists is every category as topic lists read it, ordered by position, with
@@ -51,7 +58,13 @@ type Lists struct {
 	Map   map[int64]category.Category
 	plain []category.Category
 	index map[int64]int
+	// full is every category with all its associations (Load), by id.
+	full map[int64]*category.Category
 }
+
+// Full is the category with id and every association Load reads, nil
+// without one.
+func (l *Lists) Full(id int64) *category.Category { return l.full[id] }
 
 // ByID is the category with id, nil without one.
 func (l *Lists) ByID(id int64) *ListCategory {
@@ -60,6 +73,52 @@ func (l *Lists) ByID(id int64) *ListCategory {
 	}
 	return nil
 }
+
+var digitsRe = regexp.MustCompile(`^\d+$`)
+
+// FindBySlugPathWithID is Category.find_by_slug_path_with_id: a path
+// ending in an id names that category, else its slugs walk down from the
+// top level (at most maxNesting of them).
+func (l *Lists) FindBySlugPathWithID(path string, maxNesting int) *ListCategory {
+	parts := strings.Split(path, "/")
+	if last := parts[len(parts)-1]; digitsRe.MatchString(last) {
+		id, _ := strconv.ParseInt(last, 10, 64)
+		return l.ByID(id)
+	}
+	if len(parts) > maxNesting {
+		return nil
+	}
+	return l.findBySlugPath(parts)
+}
+
+// findBySlugPath is Category.find_by_slug_path: each slug a child of the
+// one before, from the top level.
+func (l *Lists) findBySlugPath(parts []string) *ListCategory {
+	var parent int64
+	var found *ListCategory
+	for _, slug := range parts {
+		slug = url.QueryEscape(strings.ToLower(slug))
+		found = nil
+		for i := range l.All {
+			c := &l.All[i]
+			if c.ParentCategoryID != parent {
+				continue
+			}
+			if c.Slug == slug || (strings.HasPrefix(slug, strconv.FormatInt(c.ID, 10)+"-category")) {
+				found = c
+				break
+			}
+		}
+		if found == nil {
+			return nil
+		}
+		parent = found.ID
+	}
+	return found
+}
+
+// FindBySlug is Category.find_by_slug(slug): the top-level category with the slug.
+func (l *Lists) FindBySlug(slug string) *ListCategory { return l.findBySlugPath([]string{slug}) }
 
 // Categories is All without the list extras.
 func (l *Lists) Categories() []category.Category { return l.plain }
@@ -125,10 +184,17 @@ func loadLists(ctx context.Context) (*Lists, error) {
 		}
 		out[i] = c
 	}
+	full, err := Load(ctx)
+	if err != nil {
+		return nil, err
+	}
 	l := &Lists{All: out, Map: make(map[int64]category.Category, len(out)), plain: make([]category.Category, len(out)),
-		index: make(map[int64]int, len(out))}
+		index: make(map[int64]int, len(out)), full: make(map[int64]*category.Category, len(full))}
 	for i, c := range out {
 		l.Map[c.ID], l.plain[i], l.index[c.ID] = c.Category, c.Category, i
+	}
+	for i := range full {
+		l.full[full[i].ID] = &full[i]
 	}
 	return l, nil
 }

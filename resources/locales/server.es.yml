@@ -42,6 +42,8 @@ es:
             simple_title: Acerca de
         activity: Actividad
         browser_update: Por desgracia, <a href="https://discourse.org/about#browser">tu navegador no es compatible</a>. Por favor, <a href="https://browsehappy.com">usa otro navegador</a> para ver el contenido completo, iniciar sesión y responder.
+        categories:
+            category: Categoría
         errors:
             reasons:
                 forbidden: Acceso denegado
@@ -142,6 +144,7 @@ es:
         topic:
             create: Nuevo tema
             create_long: Crear un nuevo tema
+            list: Temas
             title: Tema
         user:
             avatar:

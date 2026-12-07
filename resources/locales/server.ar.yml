@@ -43,6 +43,8 @@ ar:
             simple_title: نبذة
         activity: النشاط
         browser_update: للأسف، <a href="https://discourse.org/about#browser">متصفحك غير مدعوم</a>. يُرجى <a href="https://browsehappy.com">التبديل إلى متصفح مدعوم</a> لعرض المحتوى الغني، وتسجيل الدخول والرد.
+        categories:
+            category: الفئة
         errors:
             reasons:
                 forbidden: تم رفض الوصول
@@ -167,6 +169,7 @@ ar:
         topic:
             create: موضوع جديد
             create_long: إنشاء موضوع جديد
+            list: الموضوعات
             title: الموضوع
         user:
             avatar:

@@ -40,6 +40,8 @@ hu:
             simple_title: Névjegy
         activity: Aktivitás
         browser_update: Sajnos <a href="https://discourse.org/about#browser">a böngésződ nem támogatott</a>. Kérlek, <a href="https://browsehappy.com">válts támogatott böngészőre</a> a tartalmak megtekintéséhez, a bejelentkezéshez és a válaszadáshoz.
+        categories:
+            category: Kategória
         errors:
             reasons:
                 forbidden: Hozzáférés megtagadva
@@ -140,6 +142,7 @@ hu:
         topic:
             create: Új téma
             create_long: Új téma létrehozása
+            list: Témák
             title: Téma
         user:
             avatar:

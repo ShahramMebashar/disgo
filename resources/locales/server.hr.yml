@@ -35,6 +35,8 @@ hr:
             simple_title: O nama
         activity: Aktivnosti
         browser_update: Nažalost, <a href="https://discourse.org/about#browser">vaš preglednik nije podržan</a>. Molimo <a href="https://browsehappy.com">prebacite se na podržani preglednik</a> kako biste pregledali bogati sadržaj, prijavili se i odgovorili.
+        categories:
+            category: Kategorija
         errors:
             reasons:
                 forbidden: Pristup odbijen
@@ -141,6 +143,7 @@ hr:
         topic:
             create: Nova tema
             create_long: Stvori novu temu
+            list: Teme
             title: Tema
         user:
             avatar:

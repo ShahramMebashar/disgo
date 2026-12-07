@@ -35,6 +35,8 @@ el:
         about:
             simple_title: Σχετικά
         activity: Δραστηριότητα
+        categories:
+            category: Κατηγορία
         errors:
             reasons:
                 forbidden: Άρνηση Πρόσβασης
@@ -132,6 +134,7 @@ el:
         topic:
             create: Νέο Θέμα
             create_long: Δημιουργία νέου θέματος
+            list: Θέματα
             title: Θέμα
         user:
             avatar:

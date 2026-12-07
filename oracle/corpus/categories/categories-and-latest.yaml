@@ -1,0 +1,12 @@
+# categories#categories_and_latest: the category list and the latest topics
+# (1.5 per visible top-level category, no definitions, more_topics_url
+# /latest) with the posters' users and primary groups, rendered without a root.
+id: categories-and-latest
+units: ["route:GET /categories_and_latest", "action:categories#categories_and_latest", "serializer:category_and_topic_lists_serializer", "serializer:category_list_serializer", "serializer:topic_list_serializer", "serializer:poster_serializer"]
+fixture: vol_small
+request:
+  path: "/categories_and_latest.json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

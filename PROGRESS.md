@@ -10,7 +10,7 @@ Open milestone: **M1: Anonymous read-only forum** ([plan](docs/superpowers/plans
 |---|---|---|---|---|---|---|---|---|---|
 | M0a | gated | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | M0b | gated | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| M1 | open | 910 | 141 | 0 | 0 | 768 | 1 | 0 | 0 |
+| M1 | open | 915 | 146 | 0 | 0 | 768 | 1 | 0 | 0 |
 | M2 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M3 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M4 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -23,7 +23,7 @@ Open milestone: **M1: Anonymous read-only forum** ([plan](docs/superpowers/plans
 | M11 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M12 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M13 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| unassigned | - | 9162 | 9162 | 0 | 0 | 0 | 0 | 0 | 0 |
+| unassigned | - | 9157 | 9157 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## By kind
 

@@ -34,6 +34,8 @@ be:
         about:
             simple_title: Пра сайт
         activity: Актыўнасць
+        categories:
+            category: Катэгорыя
         errors:
             reasons:
                 forbidden: Доступ забаронены
@@ -91,6 +93,7 @@ be:
         replies: Адказы
         topic:
             create: Новая тэма
+            list: Тэмы
             title: Тэма
         user:
             bookmarks: Закладкі

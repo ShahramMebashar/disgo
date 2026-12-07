@@ -49,6 +49,12 @@ func Site(x Context, c category.Category) rbjson.Object {
 		o = append(o, rbjson.Member{Key: "required_tag_groups", Val: groups})
 	}
 	o = append(o, rbjson.Member{Key: "category_types", Val: categoryTypes(x)})
+	return append(o, Uploads(c)...)
+}
+
+// Uploads are BasicCategorySerializer's upload associations.
+func Uploads(c category.Category) rbjson.Object {
+	var o rbjson.Object
 	for _, u := range []struct {
 		key string
 		up  *category.Upload
@@ -59,22 +65,54 @@ func Site(x Context, c category.Category) rbjson.Object {
 	return o
 }
 
+// UserFields are what Category.preload_user_fields! sets on a category
+// for the request's guardian (permission stays nil for anonymous visitors).
+type UserFields struct {
+	NotificationLevel int
+	HasChildren       bool
+	SubcategoryCount  int
+}
+
+// Basic is BasicCategorySerializer with BasicCategoryAttributes' name and
+// description (the uncategorized category's come from default_locale) and
+// the preloaded user fields.
+func Basic(x Context, c category.Category, u UserFields) rbjson.Object {
+	o := basicFor(x, c, true)
+	o.Set("notification_level", u.NotificationLevel)
+	o.Set("has_children", u.HasChildren)
+	if u.HasChildren {
+		o.Set("subcategory_count", u.SubcategoryCount)
+	}
+	return o
+}
+
 // basic is BasicCategorySerializer's attributes with SiteCategorySerializer's
 // name, description, description_text and description_excerpt overrides.
 // Content localization is not modelled: names and descriptions are the stored ones.
-func basic(x Context, c category.Category) rbjson.Object {
-	name, text, excerpt := any(c.Name), any(str(c.DescriptionText())), any(str(c.DescriptionExcerpt()))
+func basic(x Context, c category.Category) rbjson.Object { return basicFor(x, c, false) }
+
+// basicFor is BasicCategorySerializer's attributes; attributes is
+// BasicCategoryAttributes' category_name and category_description, else
+// SiteCategorySerializer's name and description.
+func basicFor(x Context, c category.Category, attributes bool) rbjson.Object {
+	name, desc := any(c.Name), str(c.Description)
+	text, excerpt := any(str(c.DescriptionText())), any(str(c.DescriptionExcerpt()))
 	if x.uncategorized(c) {
-		name = i18n.T(x.Locale, "uncategorized_category_name", nil)
-		desc := i18n.T(x.Settings.String("default_locale"), "category.uncategorized_description", nil)
-		text, excerpt = desc, desc
+		def := x.Settings.String("default_locale")
+		uncategorized := i18n.T(def, "category.uncategorized_description", nil)
+		text, excerpt = uncategorized, uncategorized
+		if attributes {
+			name, desc = i18n.T(def, "uncategorized_category_name", nil), uncategorized
+		} else {
+			name = i18n.T(x.Locale, "uncategorized_category_name", nil)
+		}
 	}
 	o := rbjson.Object{
 		{Key: "id", Val: c.ID}, {Key: "name", Val: name}, {Key: "color", Val: c.Color},
 		{Key: "text_color", Val: c.TextColor}, {Key: "style_type", Val: category.StyleTypes[c.StyleType]},
 		{Key: "icon", Val: str(c.Icon)}, {Key: "emoji", Val: str(c.Emoji)}, {Key: "slug", Val: c.Slug},
 		{Key: "topic_count", Val: c.TopicCount}, {Key: "post_count", Val: c.PostCount},
-		{Key: "position", Val: intp(c.Position)}, {Key: "description", Val: str(c.Description)},
+		{Key: "position", Val: intp(c.Position)}, {Key: "description", Val: desc},
 		{Key: "description_text", Val: text}, {Key: "description_excerpt", Val: excerpt},
 		{Key: "topic_url", Val: c.TopicURL()}, {Key: "read_restricted", Val: c.ReadRestricted},
 		{Key: "permission", Val: nil},

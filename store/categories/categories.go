@@ -54,7 +54,8 @@ const categoriesSQL = `select c.id, c.name, c.color, c.text_color, c.style_type,
 	c.sort_order, c.sort_ascending, c.show_subcategory_list, c.num_featured_topics, c.default_view,
 	c.subcategory_list_style, c.default_top_period, c.default_list_filter, c.minimum_required_tags,
 	c.navigate_to_first_post_after_read, c.allow_global_tags, c.read_only_banner, c.topic_featured_link_allowed,
-	c.uploaded_logo_id, c.uploaded_logo_dark_id, c.uploaded_background_id, c.uploaded_background_dark_id
+	c.uploaded_logo_id, c.uploaded_logo_dark_id, c.uploaded_background_id, c.uploaded_background_dark_id,
+	c.topics_day, c.topics_week, c.topics_month, c.topics_year
 	from categories c left join topics t on t.id = c.topic_id order by c.position`
 
 type row struct {

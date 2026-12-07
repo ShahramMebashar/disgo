@@ -34,6 +34,8 @@ ko:
         about:
             simple_title: 정보
         activity: 활동
+        categories:
+            category: 카테고리
         errors:
             reasons:
                 forbidden: 액세스 거부됨
@@ -119,6 +121,7 @@ ko:
         topic:
             create: 글쓰기
             create_long: 새글 쓰기
+            list: 글
             title: 글
         user:
             avatar:

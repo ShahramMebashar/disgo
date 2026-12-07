@@ -39,6 +39,28 @@ func slug(t *topics.ListTopic) string {
 // or plugin modifiers (thumbnails, is_hot, op likes), never a private
 // message.
 func itemJSON(x *listContext, t *topics.ListTopic, posters []poster) rbjson.Object {
+	o := listableJSON(x, t)
+	if x.s.Bool("tagging_enabled") && t.Archetype != "private_message" { // can_see_tags?
+		// Tags are not loaded yet (M1 follow-up: tags, M6).
+		o = append(o, rbjson.Member{Key: "tags", Val: []any{}}, rbjson.Member{Key: "tags_descriptions", Val: rbjson.Object{}})
+	}
+	o = append(o, rbjson.Member{Key: "views", Val: t.Views}, rbjson.Member{Key: "like_count", Val: t.LikeCount},
+		rbjson.Member{Key: "has_summary", Val: t.HasSummary},
+		rbjson.Member{Key: "last_poster_username", Val: lastPosterUsername(t, posters)},
+		rbjson.Member{Key: "category_id", Val: nullable(t.CategoryID)},
+		rbjson.Member{Key: "op_like_count", Val: nullable(t.OpLikeCount)},
+		rbjson.Member{Key: "pinned_globally", Val: t.PinnedGlobally})
+	o = append(o, featuredLink(x, t)...)
+	ps := make([]rbjson.Object, len(posters))
+	for i, p := range posters {
+		ps[i] = posterJSON(p)
+	}
+	return append(o, rbjson.Member{Key: "posters", Val: ps})
+}
+
+// listableJSON is ListableTopicSerializer's attributes for an anonymous
+// visitor: no user_data, no thumbnail sizes, no published read state.
+func listableJSON(x *listContext, t *topics.ListTopic) rbjson.Object {
 	o := rbjson.Object{}
 	if ft := fancyTitle(x, t); ft != "" { // include_fancy_title?
 		o = append(o, rbjson.Member{Key: "fancy_title", Val: ft})
@@ -68,22 +90,7 @@ func itemJSON(x *listContext, t *topics.ListTopic, posters []poster) rbjson.Obje
 	if t.VisibilityReasonID != nil {
 		o = append(o, rbjson.Member{Key: "visibility_reason_id", Val: *t.VisibilityReasonID})
 	}
-	if x.s.Bool("tagging_enabled") && t.Archetype != "private_message" { // can_see_tags?
-		// Tags are not loaded yet (M1 follow-up: tags, M6).
-		o = append(o, rbjson.Member{Key: "tags", Val: []any{}}, rbjson.Member{Key: "tags_descriptions", Val: rbjson.Object{}})
-	}
-	o = append(o, rbjson.Member{Key: "views", Val: t.Views}, rbjson.Member{Key: "like_count", Val: t.LikeCount},
-		rbjson.Member{Key: "has_summary", Val: t.HasSummary},
-		rbjson.Member{Key: "last_poster_username", Val: lastPosterUsername(t, posters)},
-		rbjson.Member{Key: "category_id", Val: nullable(t.CategoryID)},
-		rbjson.Member{Key: "op_like_count", Val: nullable(t.OpLikeCount)},
-		rbjson.Member{Key: "pinned_globally", Val: t.PinnedGlobally})
-	o = append(o, featuredLink(x, t)...)
-	ps := make([]rbjson.Object, len(posters))
-	for i, p := range posters {
-		ps[i] = posterJSON(p)
-	}
-	return append(o, rbjson.Member{Key: "posters", Val: ps})
+	return o
 }
 
 // excerpt is ListableTopicSerializer#excerpt: nil when the first post is

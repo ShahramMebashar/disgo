@@ -43,6 +43,8 @@ fr:
             simple_title: À propos
         activity: Activité
         browser_update: Malheureusement, <a href="https://discourse.org/about#browser">votre navigateur n'est pas pris en charge</a>. Merci de <a href="https://browsehappy.com">mettre à jour votre navigateur</a> pour afficher le contenu enrichi, vous connecter et répondre.
+        categories:
+            category: Catégorie
         errors:
             reasons:
                 forbidden: Accès refusé
@@ -143,6 +145,7 @@ fr:
         topic:
             create: Créer un sujet
             create_long: Créer un nouveau sujet
+            list: Sujets
             title: Sujet
         user:
             avatar:

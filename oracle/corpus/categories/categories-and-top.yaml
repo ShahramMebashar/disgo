@@ -1,0 +1,10 @@
+# categories#categories_and_top: the top list for top_page_default_timeframe.
+id: categories-and-top
+units: ["route:GET /categories_and_top", "action:categories#categories_and_top", "serializer:category_and_topic_lists_serializer"]
+fixture: anon
+request:
+  path: "/categories_and_top.json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

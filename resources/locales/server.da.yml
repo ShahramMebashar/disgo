@@ -34,6 +34,8 @@ da:
         about:
             simple_title: Om
         activity: Aktivitet
+        categories:
+            category: Kategori
         errors:
             reasons:
                 forbidden: Adgang nægtet
@@ -123,6 +125,7 @@ da:
         topic:
             create: Nyt emne
             create_long: Opret et nyt emne
+            list: Emner
             title: Emne
         user:
             avatar:

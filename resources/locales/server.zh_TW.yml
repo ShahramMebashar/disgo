@@ -43,6 +43,8 @@ zh_TW:
             simple_title: 關於
         activity: 活動
         browser_update: 很抱歉，<a href="https://discourse.org/about#browser">你的瀏覽器不受支援</a>。請<a href="https://browsehappy.com">切換至受支援的瀏覽器</a>，以檢視豐富內容、登入及回覆。
+        categories:
+            category: 分類
         errors:
             reasons:
                 forbidden: 拒絕存取
@@ -138,6 +140,7 @@ zh_TW:
         topic:
             create: 新話題
             create_long: 開啟新話題
+            list: 話題
             title: 話題
         user:
             avatar:

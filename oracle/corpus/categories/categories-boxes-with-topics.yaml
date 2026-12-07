@@ -1,0 +1,14 @@
+# desktop_category_page_style categories_boxes_with_topics with
+# include_subcategories: the subcategory_list nests General Sub with its own
+# featured topics; the page style asks for no topic_list preload.
+id: categories-boxes-with-topics
+units: ["route:GET /categories.:format", "action:categories#index", "serializer:category_detailed_serializer"]
+fixture: anon
+settings:
+  desktop_category_page_style: categories_boxes_with_topics
+request:
+  path: "/categories.json?include_subcategories=true"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route]
+  body: json

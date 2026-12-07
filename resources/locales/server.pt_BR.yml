@@ -36,6 +36,8 @@ pt_BR:
             simple_title: Sobre
         activity: Atividade
         browser_update: Infelizmente, <a href="https://discourse.org/about#browser">seu navegador não é compatível</a>. <a href="https://browsehappy.com">Mude para um navegador compatível</a> para visualizar o conteúdo avançado, fazer login e responder.
+        categories:
+            category: Categoria
         errors:
             reasons:
                 forbidden: Acesso negado
@@ -136,6 +138,7 @@ pt_BR:
         topic:
             create: Novo tópico
             create_long: Criar um novo tópico
+            list: Tópicos
             title: Tópico
         user:
             avatar:

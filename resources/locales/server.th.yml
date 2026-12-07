@@ -24,6 +24,8 @@ th:
         about:
             simple_title: เกี่ยวกับ
         activity: กิจกรรม
+        categories:
+            category: หมวดหมู่
         errors:
             reasons:
                 forbidden: การเข้าถึงถูกปฏิเสธ
@@ -92,6 +94,7 @@ th:
         replies: ตอบ
         topic:
             create: กระทู้ใหม่
+            list: กระทู้
             title: กระทู้
         user:
             bookmarks: บุ๊กมาร์ก

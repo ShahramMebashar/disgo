@@ -33,6 +33,8 @@ nb_NO:
         about:
             simple_title: Om
         activity: Aktivitet
+        categories:
+            category: Kategori
         errors:
             reasons:
                 forbidden: Tilgang avslått
@@ -118,6 +120,7 @@ nb_NO:
         topic:
             create: Nytt emne
             create_long: Opprett et nytt emne
+            list: Emner
             title: Emne
         user:
             avatar:

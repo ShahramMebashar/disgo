@@ -33,6 +33,8 @@ lt:
             simple_title: Apie
         activity: Aktyvumas
         browser_update: Deja, <a href="https://discourse.org/about#browser">jūsų naršyklė nėra palaikoma</a>. Norėdami peržiūrėti išsamų turinį, prisijungti ir atsakyti, prašome <a href="https://browsehappy.com">pereiti prie palaikomos naršyklės</a>.
+        categories:
+            category: Kategorija
         errors:
             reasons:
                 forbidden: Nėra Teisių
@@ -146,6 +148,7 @@ lt:
         topic:
             create: Nauja Tema
             create_long: Sukurti naują temą
+            list: Temos
             title: Tema
         user:
             avatar:

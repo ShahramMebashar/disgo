@@ -43,6 +43,8 @@ uk:
             simple_title: Інформація
         activity: Активність
         browser_update: На жаль, <a href="https://discourse.org/about#browser">ваш браузер не підтримується</a>. Будь ласка, <a href="https://browsehappy.com">перейдіть на підтримуваний браузер</a> , щоб повноцінно переглянути вміст, увійти та відповісти.
+        categories:
+            category: Розділ
         errors:
             reasons:
                 forbidden: Відмовлено в доступі
@@ -156,6 +158,7 @@ uk:
         topic:
             create: Нова тема
             create_long: Створити нову тему
+            list: Теми
             title: Тема
         user:
             avatar:

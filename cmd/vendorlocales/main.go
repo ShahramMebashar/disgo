@@ -152,7 +152,8 @@ var (
 	clientKeys = []string{
 		"filters", "browser_update", "user.profile", "user.messages.inbox", "user.bookmarks",
 		"topic.create", "topic.create_long", "about.simple_title", "errors.reasons.forbidden",
-		"topic.title", "replies", "views", "activity", "user.avatar.name_and_description",
+		"topic.title", "replies", "views", "activity", "user.avatar.name_and_description", "topic.list",
+		"categories.category",
 	}
 )
 

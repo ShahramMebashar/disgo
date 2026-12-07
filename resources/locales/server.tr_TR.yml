@@ -42,6 +42,8 @@ tr_TR:
             simple_title: Hakkında
         activity: Aktivite
         browser_update: Ne yazık ki <a href="https://discourse.org/about#browser">tarayıcınız desteklenmiyor</a>. Lütfen zengin içeriği görüntülemek, giriş yapmak ve yanıtlamak için <a href="https://browsehappy.com">desteklenen bir tarayıcıya geçin.</a>
+        categories:
+            category: Kategori
         errors:
             reasons:
                 forbidden: Erişim Reddedildi
@@ -142,6 +144,7 @@ tr_TR:
         topic:
             create: Yeni Konu
             create_long: Yeni bir konu oluşturun
+            list: Konular
             title: Konu
         user:
             avatar:

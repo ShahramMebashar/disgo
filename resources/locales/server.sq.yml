@@ -31,6 +31,8 @@ sq:
         about:
             simple_title: Rreth Faqes
         activity: Aktiviteti
+        categories:
+            category: Kategori
         errors:
             reasons:
                 forbidden: Ndalohet hyrja
@@ -113,6 +115,7 @@ sq:
         topic:
             create: Temë e re
             create_long: Krijoni një temë të re
+            list: Temat
             title: Tema
         user:
             avatar:

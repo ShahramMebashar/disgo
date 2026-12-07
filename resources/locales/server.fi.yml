@@ -36,6 +36,8 @@ fi:
             simple_title: Tietoa
         activity: Toiminta
         browser_update: Valitettavasti <a href="https://discourse.org/about#browser">selaintasi ei tueta</a>. <a href="https://browsehappy.com">Vaihda tuettuun selaimeen</a>, niin voit katsella monipuolista sisältöä, kirjautua sisään ja vastata.
+        categories:
+            category: Alue
         errors:
             reasons:
                 forbidden: Pääsy estetty
@@ -136,6 +138,7 @@ fi:
         topic:
             create: Uusi ketju
             create_long: Aloita uusi ketju
+            list: Ketjut
             title: Ketju
         user:
             avatar:

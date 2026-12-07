@@ -1,0 +1,12 @@
+# A parent's subcategories (c/*category_slug_path_with_id/subcategories):
+# its children only, subcategory_ids null, topics because the parent's
+# subcategory_list_style ends in with_featured_topics.
+id: categories-with-subcategories
+units: ["route:GET /c/*category_slug_path_with_id/subcategories", "action:categories#index", "serializer:category_detailed_serializer"]
+fixture: anon
+request:
+  path: "/c/general/4/subcategories.json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route]
+  body: json

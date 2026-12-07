@@ -36,6 +36,8 @@ sk:
             simple_title: O fóre
         activity: Aktivita
         browser_update: Bohužiaľ, <a href="https://discourse.org/about#browser">váš prehliadač nie je podporovaný</a>. Pre zobrazenie bohatého obsahu <a href="https://browsehappy.com">prepnite na podporovaný prehliadač</a> , prihláste sa a odpovedzte.
+        categories:
+            category: Kategória
         errors:
             reasons:
                 forbidden: Prístup zamietnutý
@@ -148,6 +150,7 @@ sk:
         topic:
             create: Nová téma
             create_long: Vytvorte novú tému
+            list: Témy
             title: Témy
         user:
             avatar:

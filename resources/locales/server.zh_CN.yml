@@ -43,6 +43,8 @@ zh_CN:
             simple_title: 关于
         activity: 活动
         browser_update: 很抱歉，<a href="https://discourse.org/about#browser">您的浏览器不受支持</a>。请<a href="https://browsehappy.com">切换到支持的浏览器</a>以查看富内容、登录并回复。
+        categories:
+            category: 类别
         errors:
             reasons:
                 forbidden: 访问被拒绝
@@ -138,6 +140,7 @@ zh_CN:
         topic:
             create: 新建话题
             create_long: 创建新话题
+            list: 话题
             title: 话题
         user:
             avatar:

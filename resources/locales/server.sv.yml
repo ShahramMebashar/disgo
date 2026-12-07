@@ -43,6 +43,8 @@ sv:
             simple_title: Om
         activity: Aktivitet
         browser_update: Tyvärr stöds inte <a href="https://discourse.org/about#browser">din webbläsare</a>. Byt till en <a href="https://browsehappy.com">webbläsare som stöds</a> om du vill visa rikt innehåll, logga in och svara.
+        categories:
+            category: Kategori
         errors:
             reasons:
                 forbidden: Åtkomst nekad
@@ -144,6 +146,7 @@ sv:
         topic:
             create: Nytt ämne
             create_long: Skapa ett nytt ämne
+            list: Ämnen
             title: Ämne
         user:
             avatar:

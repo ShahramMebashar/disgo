@@ -62,6 +62,11 @@ type Category struct {
 	AllowGlobalTags              bool    `json:"allow_global_tags"`
 	ReadOnlyBanner               *string `json:"read_only_banner"`
 	TopicFeaturedLinkAllowed     *bool   `json:"topic_featured_link_allowed"`
+	// TopicsDay..TopicsYear are the stats columns the category_stats job keeps.
+	TopicsDay   *int `json:"topics_day"`
+	TopicsWeek  *int `json:"topics_week"`
+	TopicsMonth *int `json:"topics_month"`
+	TopicsYear  *int `json:"topics_year"`
 
 	UploadedLogo           *Upload            `json:"uploaded_logo"`
 	UploadedLogoDark       *Upload            `json:"uploaded_logo_dark"`

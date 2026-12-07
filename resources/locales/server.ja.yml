@@ -36,6 +36,8 @@ ja:
             simple_title: サイト情報
         activity: アクティビティ
         browser_update: 残念ながら、<a href="https://discourse.org/about#browser">あなたのブラウザはサポートされていません</a>。リッチコンテンツを表示するには<a href="https://browsehappy.com">サポートされているブラウザに切り替え</a>てから、ログインして返信してください。
+        categories:
+            category: カテゴリ
         errors:
             reasons:
                 forbidden: アクセス拒否
@@ -130,6 +132,7 @@ ja:
         topic:
             create: 新規トピック
             create_long: 新しいトピックを作成します
+            list: トピック
             title: トピック
         user:
             avatar:

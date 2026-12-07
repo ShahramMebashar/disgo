@@ -70,25 +70,32 @@ func (l *topicList) load(ctx context.Context, locale string) error {
 	return nil
 }
 
-// JSON is TopicListSerializer for an anonymous visitor, with the posters'
-// users and groups embedded in the root, in the order they first appear.
-func (l *topicList) JSON(x *listContext) ([]byte, error) {
-	var users, primary, flair []rbjson.Object
+// rendered is a serialized topic list and the posters' users and groups,
+// in the order they first appear.
+type rendered struct {
+	topicList             rbjson.Object
+	users, primary, flair []rbjson.Object
+}
+
+// render is TopicListSerializer's topic_list for an anonymous visitor,
+// with the posters' users and groups.
+func (l *topicList) render(x *listContext) rendered {
+	var r rendered
 	seenUser, seenPrimary, seenFlair := map[int64]bool{}, map[int64]bool{}, map[int64]bool{}
 	items := make([]rbjson.Object, len(l.topics))
 	for i := range l.topics {
 		for _, p := range l.posters[i] {
 			if !seenUser[p.user.ID] {
 				seenUser[p.user.ID] = true
-				users = append(users, userJSON(x, p.user, l.lookup))
+				r.users = append(r.users, userJSON(x, p.user, l.lookup))
 			}
 			if g := p.primaryGroup; g != nil && !seenPrimary[g.ID] {
 				seenPrimary[g.ID] = true
-				primary = append(primary, groupJSON(g, false))
+				r.primary = append(r.primary, groupJSON(g, false))
 			}
 			if g := p.flairGroup; g != nil && !seenFlair[g.ID] {
 				seenFlair[g.ID] = true
-				flair = append(flair, groupJSON(g, true))
+				r.flair = append(r.flair, groupJSON(g, true))
 			}
 		}
 		items[i] = itemJSON(x, &l.topics[i], l.posters[i])
@@ -104,14 +111,21 @@ func (l *topicList) JSON(x *listContext) ([]byte, error) {
 	if x.s.Bool("tagging_enabled") { // Tag.include_tags?; top tags are not loaded yet (M6)
 		tl = append(tl, rbjson.Member{Key: "top_tags", Val: []any{}})
 	}
-	tl = append(tl, rbjson.Member{Key: "topics", Val: items})
+	r.topicList = append(tl, rbjson.Member{Key: "topics", Val: items})
+	return r
+}
+
+// JSON is TopicListSerializer for an anonymous visitor, with the posters'
+// users and groups embedded in the root.
+func (l *topicList) JSON(x *listContext) ([]byte, error) {
+	r := l.render(x)
 	// The embedded roots appear once a topic poster has been serialized.
 	root := rbjson.Object{}
-	if users != nil {
-		root = append(root, rbjson.Member{Key: "users", Val: users}, rbjson.Member{Key: "primary_groups", Val: orEmpty(primary)},
-			rbjson.Member{Key: "flair_groups", Val: orEmpty(flair)})
+	if r.users != nil {
+		root = append(root, rbjson.Member{Key: "users", Val: r.users}, rbjson.Member{Key: "primary_groups", Val: orEmpty(r.primary)},
+			rbjson.Member{Key: "flair_groups", Val: orEmpty(r.flair)})
 	}
-	return rbjson.Encode(append(root, rbjson.Member{Key: "topic_list", Val: tl}), false)
+	return rbjson.Encode(append(root, rbjson.Member{Key: "topic_list", Val: r.topicList}), false)
 }
 
 func orEmpty(o []rbjson.Object) []rbjson.Object {

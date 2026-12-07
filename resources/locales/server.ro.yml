@@ -38,6 +38,8 @@ ro:
             simple_title: Despre
         activity: Activitate
         browser_update: Din păcate, <a href="https://discourse.org/about#browser">navigatorul tău nu este acceptat</a>. Te rugăm să <a href="https://browsehappy.com">treci la un navigator compatibil</a> pentru a vizualiza conținutul bogat, a te conecta și a răspunde.
+        categories:
+            category: Categorie
         errors:
             reasons:
                 forbidden: Acces refuzat
@@ -128,6 +130,7 @@ ro:
         topic:
             create: Subiect nou
             create_long: Creează un subiect nou
+            list: Subiecte
             title: Subiect
         user:
             bookmarks: Semne de carte

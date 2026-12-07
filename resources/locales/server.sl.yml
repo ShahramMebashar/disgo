@@ -30,6 +30,8 @@ sl:
         about:
             simple_title: O nas
         activity: Aktivnost
+        categories:
+            category: Kategorija
         errors:
             reasons:
                 forbidden: dostop zavrnjen
@@ -127,6 +129,7 @@ sl:
         replies: Odgovori
         topic:
             create: Nova tema
+            list: Teme
             title: Tema
         user:
             avatar:

@@ -24,6 +24,8 @@ sr:
         about:
             simple_title: O nama
         activity: Aktivnosti
+        categories:
+            category: Kategorija
         errors:
             reasons:
                 forbidden: Pristup odbijen
@@ -107,6 +109,7 @@ sr:
         replies: Odgovori
         topic:
             create: Nova Tema
+            list: Teme
             title: Tema
         user:
             bookmarks: Markiraj

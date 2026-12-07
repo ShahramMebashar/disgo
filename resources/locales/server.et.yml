@@ -30,6 +30,8 @@ et:
         about:
             simple_title: Teave
         activity: Aktiivsus
+        categories:
+            category: Kategooriad
         errors:
             reasons:
                 forbidden: Juurdepääsust keelduti
@@ -111,6 +113,7 @@ et:
         replies: Vastuseid
         topic:
             create: Uus teema
+            list: Teemad
             title: Teema
         user:
             bookmarks: Järjehoidjad

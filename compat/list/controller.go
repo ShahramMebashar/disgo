@@ -41,9 +41,17 @@ type action struct {
 	// slugPath is params[:category_slug_path_with_id] for category actions.
 	slugPath string
 	none     bool
+	// controllerRoute is the X-Discourse-Route of another controller's
+	// action building the list ("" for list/<name>).
+	controllerRoute string
 }
 
-func (a action) route() string { return "list/" + a.name }
+func (a action) route() string {
+	if a.controllerRoute != "" {
+		return a.controllerRoute
+	}
+	return "list/" + a.name
+}
 
 func (a action) categorized() bool { return strings.HasPrefix(a.name, "category_") }
 

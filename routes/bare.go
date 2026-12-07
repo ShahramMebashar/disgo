@@ -1,12 +1,16 @@
 package routes
 
 import (
+	"strings"
+
 	"go.laravel.com/config"
 	"go.laravel.com/routing"
+	"go.laravel.com/web"
 
 	"app/compat/about"
 	"app/compat/assets"
 	"app/compat/avatars"
+	"app/compat/categories"
 	"app/compat/exceptions"
 	"app/compat/forums"
 	"app/compat/list"
@@ -14,6 +18,7 @@ import (
 	"app/compat/messagebus"
 	"app/compat/metadata"
 	"app/compat/pageview"
+	"app/compat/request"
 	"app/compat/robots"
 	"app/compat/session"
 	"app/compat/site"
@@ -55,7 +60,7 @@ func Bare(route *routing.Router, cfg *config.Config) {
 // the filters, the top period redirects, the c/*category_slug_path_with_id
 // scope and the homepage).
 func registerLists(route *routing.Router) {
-	route.Get("/", list.Homepage)
+	route.Get("/", homepage)
 	for _, f := range []string{"latest", "top"} {
 		h := list.Latest
 		if f == "top" {
@@ -69,7 +74,37 @@ func registerLists(route *routing.Router) {
 		route.Get("/"+f+".json", list.LoggedInFilter(f))
 	}
 	route.Get("/top/{period}", list.TopPeriod)
-	route.Get("/c/{path...}", list.Category)
+	route.Get("/c/{path...}", categoryScope)
+	route.Get("/categories", categories.Index)
+	route.Get("/categories.json", categories.Index)
+	route.Get("/categories/{parent}", categories.Parent)
+	for _, f := range []string{"", ".json"} {
+		route.Get("/categories_and_latest"+f, categories.CategoriesAndLatest)
+		route.Get("/categories_and_top"+f, categories.CategoriesAndTop)
+	}
+}
+
+// homepage is the "/" route for an anonymous visitor: categories#index
+// when the homepage is categories (HomePageConstraint), else the list.
+func homepage(r *web.Request) *web.Response {
+	s, err := request.Settings(r.Context())
+	if err != nil {
+		return web.Fail(err)
+	}
+	if site.AnonymousHomepage(s) == "categories" {
+		return categories.Index(r)
+	}
+	return list.Homepage(r)
+}
+
+// categoryScope is the c/*category_slug_path_with_id scope: its
+// subcategories route goes to categories#index, the rest to the lists.
+func categoryScope(r *web.Request) *web.Response {
+	rest, _ := strings.CutSuffix(r.PathValue("path"), ".json")
+	if p, ok := strings.CutSuffix(rest, "/subcategories"); ok && p != "" {
+		return categories.Subcategories(r, p)
+	}
+	return list.Category(r)
 }
 
 // registerAssets serves the vendored frontend (ADR 0008). Rails routes

@@ -43,6 +43,8 @@ en:
             simple_title: About
         activity: Activity
         browser_update: Unfortunately, <a href="https://discourse.org/about#browser">your browser is unsupported</a>. Please <a href="https://browsehappy.com">switch to a supported browser</a> to view rich content, log in and reply.
+        categories:
+            category: Category
         errors:
             reasons:
                 forbidden: Access denied
@@ -144,6 +146,7 @@ en:
         topic:
             create: New Topic
             create_long: Create a new topic
+            list: Topics
             title: Topic
         user:
             avatar:

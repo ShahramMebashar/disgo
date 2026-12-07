@@ -31,6 +31,8 @@ te:
         about:
             simple_title: మా సంఘం గురించి
         activity: కలాపం
+        categories:
+            category: వర్గం
         errors:
             reasons:
                 forbidden: అనుమతి నిరాకరించబడింది
@@ -124,6 +126,7 @@ te:
         topic:
             create: కొత్త విషయం
             create_long: కొత్త విషయం సృష్టించండి
+            list: విషయాలు
             title: విషయం
         user:
             avatar:

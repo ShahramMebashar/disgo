@@ -34,6 +34,8 @@ pt:
         about:
             simple_title: Acerca
         activity: Atividade
+        categories:
+            category: Categoria
         errors:
             reasons:
                 forbidden: Acesso Negado
@@ -119,6 +121,7 @@ pt:
         topic:
             create: Novo Tópico
             create_long: Criar um novo tópico
+            list: Tópicos
             title: Tópico
         user:
             avatar:

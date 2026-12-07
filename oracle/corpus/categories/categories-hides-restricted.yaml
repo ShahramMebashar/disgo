@@ -1,0 +1,11 @@
+# The staff-only category and its subcategory stay out of the list, of
+# has_children, subcategory_count and the stats; their featured topics too.
+id: categories-hides-restricted
+units: ["route:GET /categories.:format", "action:categories#index", "serializer:category_detailed_serializer"]
+fixture: anon
+request:
+  path: "/categories.json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route]
+  body: json
