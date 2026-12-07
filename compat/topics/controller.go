@@ -8,7 +8,6 @@ package topics
 import (
 	"net/http"
 	"net/url"
-	"path"
 	"regexp"
 	"slices"
 	"strconv"
@@ -129,7 +128,7 @@ func Route(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	h := &handler{r: r, p: p, s: s, g: guardian.New(guardian.Anonymous(s), s),
-		json: p.json || jsonFormat(r),
+		json: p.json || request.FormatJSON(r),
 		base: strings.TrimSuffix(services.From(r.Context()).BaseURL, "/")}
 	if h.g.LoginRequired() { // redirect_to_login_if_required
 		if h.json || p.action != "show" {
@@ -185,26 +184,6 @@ func (h *handler) fail(f failure) *web.Response {
 
 // notFound is Discourse::NotFound for the action.
 func (h *handler) notFound() *web.Response { return h.fail(failure{extras: h.p.action == "show"}) }
-
-// jsonFormat is request.format.json? as Rails resolves it: the extension,
-// else the Accept header's first type, which an XHR request is trusted
-// with even when it looks like a browser's (valid_accept_header).
-func jsonFormat(r *web.Request) bool {
-	if ext := path.Ext(r.URL.Path); ext != "" {
-		return ext == ".json"
-	}
-	accept := r.Header.Get("Accept")
-	if !request.XHR(r) || accept == "" {
-		return request.AcceptsJSON(r)
-	}
-	first, _, _ := strings.Cut(accept, ",")
-	first, _, _ = strings.Cut(first, ";")
-	switch strings.TrimSpace(first) {
-	case "application/json", "text/x-json", "application/jsonrequest":
-		return true
-	}
-	return false
-}
 
 // redirect is redirect_to with a path: an empty 301 to the absolute URL.
 func (h *handler) redirect(path string) *web.Response {

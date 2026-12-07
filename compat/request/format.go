@@ -1,4 +1,4 @@
-// Derived from Discourse app/controllers/application_controller.rb (check_xhr, rescue_discourse_actions) and the Rails ActionDispatch::Http::MimeNegotiation it relies on (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07.
+// Derived from Discourse app/controllers/application_controller.rb (check_xhr, rescue_discourse_actions) and the Rails ActionDispatch::Http::MimeNegotiation it relies on (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-08.
 
 package request
 
@@ -42,4 +42,24 @@ func AcceptsJSON(r *web.Request) bool {
 // XHR is request.xhr?: X-Requested-With names XMLHttpRequest.
 func XHR(r *web.Request) bool {
 	return strings.Contains(strings.ToLower(r.Header.Get("X-Requested-With")), "xmlhttprequest")
+}
+
+// FormatJSON is request.format.json? as Rails resolves it: the extension,
+// else the Accept header's first type, which an XHR request is trusted
+// with even when it looks like a browser's (valid_accept_header).
+func FormatJSON(r *web.Request) bool {
+	if ext := path.Ext(r.URL.Path); ext != "" {
+		return ext == ".json"
+	}
+	accept := r.Header.Get("Accept")
+	if !XHR(r) || accept == "" {
+		return AcceptsJSON(r)
+	}
+	first, _, _ := strings.Cut(accept, ",")
+	first, _, _ = strings.Cut(first, ";")
+	switch strings.TrimSpace(first) {
+	case "application/json", "text/x-json", "application/jsonrequest":
+		return true
+	}
+	return false
 }

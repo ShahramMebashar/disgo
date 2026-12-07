@@ -55,7 +55,7 @@ func Index(r *web.Request) *web.Response {
 	}
 	a := &about{ctx: ctx, s: s, snap: snap, g: guardian.New(guardian.Anonymous(s), s), locale: s.String("default_locale"),
 		avatar: user.Context{Settings: s, Hostname: host}}
-	if request.JSONFormat(r) {
+	if request.FormatJSON(r) {
 		return respondJSON(a)
 	}
 	return page(r, a)

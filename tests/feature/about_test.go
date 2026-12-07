@@ -312,3 +312,20 @@ func TestAboutStatsJobRefreshesTheCache(t *testing.T) {
 		t.Errorf("topics_count %d after the job, want 10", got)
 	}
 }
+
+// respond_to: an XHR's Accept header is trusted even when it looks like a
+// browser's, so jQuery's JSON-first Accept gets the JSON; an HTML Accept
+// gets the page (index skips check_xhr).
+func TestAboutXHRFormat(t *testing.T) {
+	c := siteTest(t)
+	seedAbout(t, c.Context())
+	xhr := c.WithHeader("X-Requested-With", "XMLHttpRequest")
+	r := xhr.WithHeader("Accept", "application/json, text/javascript, */*; q=0.01").Get("/about").AssertOK()
+	if !strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
+		t.Errorf("XHR JSON Accept: %q", r.Header.Get("Content-Type"))
+	}
+	r = xhr.WithHeader("Accept", "text/html").Get("/about").AssertOK()
+	if !strings.HasPrefix(r.Header.Get("Content-Type"), "text/html") {
+		t.Errorf("XHR HTML Accept: %q", r.Header.Get("Content-Type"))
+	}
+}
