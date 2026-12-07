@@ -44,7 +44,7 @@ func Bare(route *routing.Router, cfg *config.Config) {
 	route.Get("/session/csrf", session.CSRF)
 	route.Get("/session/csrf.json", session.CSRF)
 	route.Get("/about", about.Index)
-	route.Get("/u/{username}/summary", users.Summary)
+	registerUsers(route)
 	registerLists(route)
 	route.Get("/t/{path...}", topics.Route)
 	pageview.Register(route)
@@ -56,6 +56,20 @@ func Bare(route *routing.Router, cfg *config.Config) {
 	registerTestAPI(route)
 	// Rails answers an unrouted path with ExceptionsController#not_found.
 	route.Fallback(exceptions.NotFound)
+}
+
+// registerUsers routes the profile pages config/routes.rb gives users#show,
+// users#show_card, users#summary and user_actions#index. The :username
+// segment keeps a ".json" format; the handlers read it.
+func registerUsers(route *routing.Router) {
+	route.Get("/u/{username}", users.Show)
+	route.Get("/u/{username}/activity", users.Show)
+	route.Get("/u/{username}/activity/{filter}", users.Show)
+	route.Get("/u/{username}/card.json", users.Card)
+	route.Get("/u/{username}/summary", users.Summary)
+	route.Get("/u/{username}/summary.json", users.Summary)
+	route.Get("/user_actions", users.UserActions)
+	route.Get("/user_actions.json", users.UserActions)
 }
 
 // registerLists routes ListController's anonymous lists (config/routes.rb:
