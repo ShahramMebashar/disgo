@@ -64,7 +64,7 @@ func (h *handler) listCategoryID(opts urlOptions) int64 {
 	if !ok || strings.TrimSpace(v) == "" {
 		return 0
 	}
-	if id := rubyToI(v); id != 0 {
+	if id := topicquery.ToI(v); id != 0 {
 		return id
 	}
 	for _, c := range h.cats {
@@ -73,16 +73,6 @@ func (h *handler) listCategoryID(opts urlOptions) int64 {
 		}
 	}
 	return 0
-}
-
-func rubyToI(s string) int64 {
-	s = strings.TrimSpace(s)
-	end := 0
-	for end < len(s) && (s[end] >= '0' && s[end] <= '9' || (end == 0 && (s[end] == '-' || s[end] == '+'))) {
-		end++
-	}
-	n, _ := strconv.ParseInt(s[:end], 10, 64)
-	return n
 }
 
 // baseQuery is default_results for the options: the anonymous visitor's
@@ -110,7 +100,7 @@ func (h *handler) removeMuted(q *topics.ListQuery) {
 			"default_categories_watching_first_post", "default_categories_normal"} {
 			for _, v := range strings.Split(h.s.String(name), "|") {
 				if v != "" {
-					ids = append(ids, rubyToI(v))
+					ids = append(ids, topicquery.ToI(v))
 				}
 			}
 		}
@@ -121,7 +111,7 @@ func (h *handler) removeMuted(q *topics.ListQuery) {
 		return
 	}
 	for _, v := range strings.Split(h.s.String("default_categories_muted"), "|") {
-		if id := rubyToI(v); v != "" && id != q.CategoryID {
+		if id := topicquery.ToI(v); v != "" && id != q.CategoryID {
 			q.MutedCategoryIDs = append(q.MutedCategoryIDs, id)
 		}
 	}
@@ -161,7 +151,7 @@ func (h *handler) latest() (*web.Response, error) {
 	q.Order = h.ordering(q.CategoryID)
 	q.Pinning = topicquery.AppliesPinning(h.opts.Order)
 	if v := h.s.String("shared_drafts_category"); v != "" && !h.g.CanSeeSharedDraft() { // apply_shared_drafts
-		q.SharedDraftsCategoryID = rubyToI(v)
+		q.SharedDraftsCategoryID = topicquery.ToI(v)
 	}
 	return h.respond(q, opts, "latest", "")
 }

@@ -73,7 +73,7 @@ func Homepage(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	switch compatsite.AnonymousHomepage(s) {
-	case "latest":
+	case "latest", "blank": // blank: login is required, which Latest answers
 		return Latest(r)
 	case "top":
 		return Top(r)

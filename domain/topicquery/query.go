@@ -176,15 +176,15 @@ func integerList(q url.Values) []int64 {
 	}
 	out := make([]int64, 0, len(values))
 	for _, s := range values {
-		out = append(out, rubyToI(s))
+		out = append(out, ToI(s))
 	}
 	return out
 }
 
 var leadingIntRe = regexp.MustCompile(`^\s*[-+]?[0-9]+`)
 
-// rubyToI is String#to_i: the leading integer, else 0.
-func rubyToI(s string) int64 {
+// ToI is String#to_i: the leading integer, else 0.
+func ToI(s string) int64 {
 	n, _ := strconv.ParseInt(strings.TrimSpace(leadingIntRe.FindString(s)), 10, 64)
 	return n
 }
