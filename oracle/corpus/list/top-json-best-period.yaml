@@ -1,0 +1,12 @@
+# /top.json without a period: best_period_for an anonymous visitor tries
+# the yearly default, then all; vol_small only has all scores, and a full
+# page of them, so the list is all (50 topics, per_page 50).
+id: top-json-best-period
+units: ["route:GET /top.:format", "action:list#top", "serializer:topic_list_serializer", "serializer:topic_list_item_serializer"]
+fixture: vol_small
+request:
+  path: /top.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

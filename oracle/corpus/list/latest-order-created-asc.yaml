@@ -1,0 +1,10 @@
+# order=created&ascending=true: oldest first, no pinning.
+id: latest-order-created-asc
+units: ["route:GET /latest.:format", "action:list#latest", "serializer:topic_list_serializer", "serializer:topic_list_item_serializer", "serializer:listable_topic_serializer", "serializer:basic_topic_serializer", "serializer:topic_poster_serializer", "serializer:poster_serializer", "serializer:basic_user_serializer"]
+fixture: vol_small
+request:
+  path: "/latest.json?order=created&ascending=true"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

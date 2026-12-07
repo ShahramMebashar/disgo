@@ -141,6 +141,7 @@ func serve(r *web.Request, a action) *web.Response {
 
 func (h *handler) fail(o exceptions.Options) *web.Response {
 	o.Route = h.a.route()
+	o.MarkdownAlternate = h.markdownAlternate(strings.TrimSuffix(services.From(h.r.Context()).BaseURL, "/"))
 	return exceptions.Respond(h.r, o)
 }
 

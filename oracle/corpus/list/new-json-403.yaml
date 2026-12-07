@@ -1,0 +1,10 @@
+# list#new for an anonymous visitor: ensure_logged_in answers 403 not_logged_in.
+id: new-json-403
+units: ["route:GET /new.:format", "action:list#new"]
+fixture: anon
+request:
+  path: "/new.json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

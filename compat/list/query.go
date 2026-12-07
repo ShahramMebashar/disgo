@@ -158,21 +158,27 @@ func (h *handler) latest() (*web.Response, error) {
 	}
 	q := h.baseQuery(opts, perPage)
 	_, q.NoDefinitions = opts.get("no_definitions")
+	q.Order = h.ordering(q.CategoryID)
+	q.Pinning = topicquery.AppliesPinning(h.opts.Order)
+	if v := h.s.String("shared_drafts_category"); v != "" && !h.g.CanSeeSharedDraft() { // apply_shared_drafts
+		q.SharedDraftsCategoryID = rubyToI(v)
+	}
+	return h.respond(q, opts, "latest", "")
+}
+
+// ordering is apply_ordering for the latest list: the request's order, or
+// the category's default sort order.
+func (h *handler) ordering(categoryID int64) topicquery.Ordering {
 	order, ascending := h.opts.Order, h.opts.Ascending
-	if order == "" && q.CategoryID != 0 { // the category's default sort order
-		if c := h.byID(q.CategoryID); c != nil && c.SortOrder != nil && *c.SortOrder != "" {
+	if order == "" && categoryID != 0 {
+		if c := h.byID(categoryID); c != nil && c.SortOrder != nil && *c.SortOrder != "" {
 			order, ascending = *c.SortOrder, "false"
 			if c.SortAscending != nil && *c.SortAscending {
 				ascending = "true"
 			}
 		}
 	}
-	q.Order = topicquery.Order(order, ascending, false)
-	q.Pinning = topicquery.AppliesPinning(h.opts.Order)
-	if v := rubyToI(h.s.String("shared_drafts_category")); h.s.String("shared_drafts_category") != "" && !h.g.CanSeeSharedDraft() {
-		q.SharedDraftsCategoryID = v
-	}
-	return h.respond(q, opts, "latest", "")
+	return topicquery.Order(order, ascending, false)
 }
 
 // top is top_<period> with TopicQuery#list_top_for.

@@ -250,11 +250,11 @@ func (b *Bundle) L(locale string, t time.Time, name string) string {
 		case "-d":
 			out.WriteString(strconv.Itoa(t.Day()))
 		case "d":
-			out.WriteString(fmt.Sprintf("%02d", t.Day()))
+			fmt.Fprintf(&out, "%02d", t.Day())
 		case "Y":
 			out.WriteString(strconv.Itoa(t.Year()))
 		case "m":
-			out.WriteString(fmt.Sprintf("%02d", int(t.Month())))
+			fmt.Fprintf(&out, "%02d", int(t.Month()))
 		default:
 			out.WriteString("%" + directive)
 		}

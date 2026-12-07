@@ -1,0 +1,10 @@
+# Top for a period with no scored topics in vol_small: an empty list with for_period.
+id: top-json-yearly
+units: ["route:GET /top.:format", "action:list#top", "serializer:topic_list_serializer", "serializer:topic_list_item_serializer"]
+fixture: vol_small
+request:
+  path: "/top.json?period=yearly"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

@@ -1,0 +1,14 @@
+# list#new in a browser for an anonymous visitor: ensure_logged_in's
+# NotLoggedIn renders the not-found page (404).
+id: new-html-404
+units: ["route:GET /new", "action:list#new"]
+fixture: anon
+request:
+  path: /new
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-Discourse-Route, Content-Type, Vary, Cache-Control]
+  body: html

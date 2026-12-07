@@ -1,0 +1,15 @@
+# A browser loads /latest: the application layout with the topic_list
+# preload first, list/list.erb in the noscript, the rel=next, RSS and
+# markdown alternates and the og/twitter meta in the head.
+id: html-latest-preload
+units: ["route:GET /latest", "action:list#latest", "serializer:topic_list_serializer", "serializer:topic_list_item_serializer"]
+fixture: vol_small
+request:
+  path: /latest
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-XSS-Protection, X-Content-Type-Options, X-Permitted-Cross-Domain-Policies, Referrer-Policy, X-Discourse-Route, Content-Type, Vary, Cross-Origin-Opener-Policy, Cache-Control, Content-Security-Policy, X-Discourse-TrackView, Link]
+  body: html+preload

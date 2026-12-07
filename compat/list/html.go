@@ -7,7 +7,6 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
-	"time"
 
 	"go.laravel.com/web"
 
@@ -59,7 +58,7 @@ func (h *handler) respondHTML(l *topicList) (*web.Response, error) {
 	}
 	page := layout.Page{
 		Route: h.a.route(), Title: h.title(sh), Description: h.description(sh), Canonical: h.canonical(sh),
-		Head: h.head(sh, l), Content: h.content(sh, x, l), MarkdownAlternate: h.markdownAlternate(sh),
+		Head: h.head(sh, l), Content: h.content(sh, x, l), MarkdownAlternate: h.markdownAlternate(sh.BaseURL),
 		Preload: []layout.PreloadEntry{{Key: "topic_list", JSON: string(body)}},
 	}
 	return sh.Respond(page), nil
@@ -117,8 +116,8 @@ var (
 )
 
 // markdownAlternate is markdown_alternate_url for a list page.
-func (h *handler) markdownAlternate(sh *layout.Shell) string {
-	if !sh.Settings.Bool("enable_markdown_endpoints") {
+func (h *handler) markdownAlternate(base string) string {
+	if !h.s.Bool("enable_markdown_endpoints") {
 		return ""
 	}
 	path := h.r.URL.Path
@@ -131,7 +130,7 @@ func (h *handler) markdownAlternate(sh *layout.Shell) string {
 		}
 		path = strings.TrimSuffix(strings.TrimSuffix(strings.TrimSuffix(route, ".rss"), "/"), "/") + ".md"
 	}
-	u := sh.BaseURL + path
+	u := base + path
 	if qs := topicquery.QueryString(safeQuery(h.r.URL.Query())); qs != "" {
 		u += "?" + qs
 	}
@@ -210,86 +209,4 @@ func mimeType(ext string) string {
 		return "image/vnd.microsoft.icon"
 	}
 	return ""
-}
-
-// content is list/list.erb for a browser (include_crawler_content?).
-func (h *handler) content(sh *layout.Shell, x *listContext, l *topicList) layout.HTML {
-	t := func(k string) string { return string(layout.Escape(i18n.T(sh.Locale, k, nil))) }
-	var b strings.Builder
-	if c := h.category; c != nil {
-		b.WriteString("<h1>\n")
-		if p := h.byID(c.ParentCategoryID); c.ParentCategoryID != 0 && p != nil {
-			b.WriteString(`<a itemprop="item" href="` + string(layout.Escape(h.categoryURL(p))) + `"><span itemprop='name'>` +
-				string(layout.Escape(p.Name)) + "</span></a>\n&nbsp;\n")
-		}
-		b.WriteString(`<a itemprop="item" href="` + string(layout.Escape(h.categoryURL(c))) + `"><span itemprop='name'>` +
-			string(layout.Escape(c.Name)) + "</span></a>\n</h1>\n<br/>\n")
-	}
-	b.WriteString(`<div class="topic-list-container" itemscope itemtype='http://schema.org/ItemList'>
-<meta itemprop='itemListOrder' content='http://schema.org/ItemListOrderDescending'>
-<table class='topic-list'>
-<thead><tr><th>` + t("js.topic.title") + `</th><th></th><th class="replies">` + t("js.replies") +
-		`</th><th class="views">` + t("js.views") + `</th><th>` + t("js.activity") + "</th></tr></thead>\n<tbody>\n")
-	for i := range l.topics {
-		h.row(&b, sh, x, l, i)
-	}
-	b.WriteString("</tbody>\n</table>\n</div>\n")
-	if len(l.topics) > 0 && l.moreTopicsURL != "" {
-		b.WriteString(`<div class="navigation" role='navigation' itemscope itemtype='http://schema.org/SiteNavigationElement'>` + "\n")
-		if h.opts.Page > 0 {
-			b.WriteString(`<span itemprop='name'><a href='` + string(layout.Escape(l.prevTopicsURL)) + `' rel='prev' itemprop='url'>` +
-				t("prev_page") + "</a> &nbsp;</span>\n")
-		}
-		if len(l.topics) == l.perPage {
-			b.WriteString(`<span itemprop='name'><b><a href='` + string(layout.Escape(l.moreTopicsURL)) + `' rel='next' itemprop='url'>` +
-				t("next_page") + "</a></b></span>\n")
-		}
-		b.WriteString("</div>\n")
-	}
-	return layout.HTML(b.String())
-}
-
-// row is one topic-list-item of list.erb.
-func (h *handler) row(b *strings.Builder, sh *layout.Shell, x *listContext, l *topicList, i int) {
-	tp, posters := &l.topics[i], l.posters[i]
-	e := func(s string) string { return string(layout.Escape(s)) }
-	u := sh.BaseURL + "/t/"
-	if s := slug(tp); s != "" {
-		u += s + "/"
-	}
-	u += strconv.FormatInt(tp.ID, 10)
-	b.WriteString(`<tr class="topic-list-item">
-<td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
-<meta itemprop='position' content='` + strconv.Itoa(i+1) + `'>
-<span class="link-top-line"><a itemprop='url' href='` + e(u) + `' class='title raw-link raw-topic-link'>` + e(tp.Title) + `</a></span>
-<div class="link-bottom-line">` + "\n")
-	if tp.CategoryID != nil && (h.category == nil || h.category.HasChildren) {
-		if c := h.byID(*tp.CategoryID); c != nil && c.ID != int64(sh.Settings.Int("uncategorized_category_id")) {
-			b.WriteString(`<a href='` + e(h.categoryURL(c)) + `' class='badge-wrapper bullet'>
-<span class='badge-category-bg' style='background-color: #` + e(c.Color) + `'></span>
-<span class='badge-category clear-badge'><span class='category-name'>` + e(c.Name) + "</span></span>\n</a>\n")
-		}
-	}
-	b.WriteString("<div class=\"discourse-tags\">\n</div>\n</div>\n")
-	if tp.PinnedUntil != nil && tp.PinnedUntil.After(nowFunc()) && (tp.PinnedGlobally || l.categoryID != 0) &&
-		tp.Excerpt != nil && !tp.FirstPostHidden {
-		b.WriteString("<p class='excerpt'>\n" + *tp.Excerpt + "\n</p>\n") // excerpt.html_safe
-	}
-	b.WriteString("</td>\n<td class='posters'>\n")
-	for _, p := range posters {
-		name := i18n.T(sh.Locale, "js.user.avatar.name_and_description", map[string]any{"name": p.user.Username, "description": p.description})
-		avatar := strings.ReplaceAll(user.AvatarTemplate(x.avatar, user.Avatar{ID: p.user.ID, Username: p.user.Username,
-			UploadedAvatarID: p.user.UploadedAvatarID}), "{size}", "25")
-		b.WriteString(`<a rel='nofollow' href="` + e(sh.BaseURL+"/u/"+p.user.Username) + `" class="` + e(p.extras) + `">
-<img width="25" height="25" src="` + e(avatar) + `" class="avatar" title='` + e(name) + `' aria-label='` + e(name) + "'>\n</a>\n")
-	}
-	at := tp.CreatedAt
-	if tp.LastPostedAt != nil {
-		at = *tp.LastPostedAt
-	}
-	b.WriteString(`</td>
-<td class="replies"><span class='posts' title='` + e(i18n.T(sh.Locale, "posts", nil)) + `'>` + strconv.Itoa(tp.PostsCount-1) + `</span></td>
-<td class="views"><span class='views' title='` + e(i18n.T(sh.Locale, "views", nil)) + `'>` + strconv.Itoa(tp.Views) + `</span></td>
-<td>
-` + e(i18n.L(sh.Locale, at.In(time.UTC), "date_only")) + "\n</td>\n</tr>\n")
 }

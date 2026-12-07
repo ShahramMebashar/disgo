@@ -1,0 +1,10 @@
+# A staff-only category is a 404 for anonymous visitors.
+id: c-staff-404
+units: ["route:GET /c/*category_slug_path_with_id.:format", "action:list#category_default"]
+fixture: anon
+request:
+  path: "/c/staff-only/6.json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

@@ -2,6 +2,7 @@ package feature_test
 
 import (
 	"net/url"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -49,8 +50,8 @@ func seedHostile(t *testing.T, c *laraveltest.Client) {
 }
 
 // Every layout entry point escapes hostile settings and content: the about
-// and csrf shells, the user summary, the 404 page (also at /, where the
-// reference renders the sitelinks JSON-LD) and the 404 JSON extras.
+// and csrf shells, the user summary, the 404 page, the latest list at /
+// (with the sitelinks JSON-LD) and the 404 JSON extras.
 func TestLayoutEscapesHostileValues(t *testing.T) {
 	c := browser(t)
 	seedHostile(t, c)
@@ -58,9 +59,25 @@ func TestLayoutEscapesHostileValues(t *testing.T) {
 	assertNoBreakout(t, "/session/csrf", c.Get("/session/csrf").AssertOK())
 	assertNoBreakout(t, "/u/…/summary", c.Get("/u/"+url.PathEscape(hostile)+"/summary").AssertOK())
 	assertNoBreakout(t, "/no-such-page", c.Get("/no-such-page").AssertStatus(404))
-	r := c.Get("/").AssertStatus(404)
-	assertNoBreakout(t, "/", r)
-	if strings.Contains(r.Body, "application/ld+json") {
-		t.Error("/: the not-found page renders at /404 and has no sitelinks JSON-LD")
-	}
+	r := c.Get("/").AssertOK()
+	assertNoBreakout(t, "/", withoutJSONLD(t, r))
+	assertNoBreakout(t, "/c/…", c.Get("/c/"+url.PathEscape(hostile)+"/9").AssertOK())
+}
+
+var jsonLDRe = regexp.MustCompile(`(?s)(<script type="application/ld\+json">)(.*?)(</script>)`)
+
+// withoutJSONLD blanks the sitelinks JSON-LD after checking it cannot end
+// its script early: inside it the title is JSON text, safe unless it
+// holds "</".
+func withoutJSONLD(t *testing.T, r *webtest.Response) *webtest.Response {
+	t.Helper()
+	out := *r
+	out.Body = jsonLDRe.ReplaceAllStringFunc(r.Body, func(m string) string {
+		parts := jsonLDRe.FindStringSubmatch(m)
+		if strings.Contains(parts[2], "</") || strings.Contains(parts[2], "<!--") {
+			t.Errorf("JSON-LD can end its script: %s", parts[2])
+		}
+		return parts[1] + parts[3]
+	})
+	return &out
 }

@@ -1,0 +1,10 @@
+# set_category: a wrong slug before the id is a 301 to the canonical path,
+# keeping the rest of the path and the query string.
+id: c-wrong-slug-301
+units: ["route:GET /c/*category_slug_path_with_id/l/latest", "action:list#category_latest"]
+fixture: anon
+request:
+  path: "/c/wrong/4/l/latest.json?page=1"
+compare:
+  status: true
+  headers: [Location, X-Discourse-Route]

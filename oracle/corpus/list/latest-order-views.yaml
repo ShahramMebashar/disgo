@@ -1,0 +1,10 @@
+# order=views: no pinning. Every vol_small topic has 0 views, so the whole page is a tie; the reference's heap order (deterministic for this plan, see the Task 9 report) is matched by issuing the same SQL.
+id: latest-order-views
+units: ["route:GET /latest.:format", "action:list#latest", "serializer:topic_list_serializer", "serializer:topic_list_item_serializer", "serializer:listable_topic_serializer", "serializer:basic_topic_serializer", "serializer:topic_poster_serializer", "serializer:poster_serializer", "serializer:basic_user_serializer"]
+fixture: vol_small
+request:
+  path: "/latest.json?order=views"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

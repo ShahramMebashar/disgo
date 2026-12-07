@@ -1,0 +1,10 @@
+# Globally pinned topics come first and count against per_page; more_topics_url carries per_page.
+id: latest-pinned-globally-first
+units: ["route:GET /latest.:format", "action:list#latest", "serializer:topic_list_serializer", "serializer:topic_list_item_serializer", "serializer:listable_topic_serializer", "serializer:basic_topic_serializer", "serializer:topic_poster_serializer", "serializer:poster_serializer", "serializer:basic_user_serializer"]
+fixture: anon
+request:
+  path: "/latest.json?per_page=3"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

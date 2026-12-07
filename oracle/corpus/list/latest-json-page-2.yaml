@@ -1,0 +1,10 @@
+# Page 2 of latest.
+id: latest-json-page-2
+units: ["route:GET /latest.:format", "action:list#latest", "serializer:topic_list_serializer", "serializer:topic_list_item_serializer", "serializer:listable_topic_serializer", "serializer:basic_topic_serializer", "serializer:topic_poster_serializer", "serializer:poster_serializer", "serializer:basic_user_serializer"]
+fixture: vol_small
+request:
+  path: "/latest.json?no_definitions=true&page=2"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

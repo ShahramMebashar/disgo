@@ -31,11 +31,14 @@ type NoEmberPage struct {
 	BodyClass string
 	// ContainerClass is @container_class; "" means "wrap".
 	ContainerClass string
+	// MarkdownAlternate is markdown_alternate_url ("" for none).
+	MarkdownAlternate string
 }
 
 type noEmber struct {
 	Lang, Title, HeadPartial, Stylesheets, Head, PageView string
 	BodyClass, Header, ContainerClass, Content            string
+	MarkdownAlternate                                     string
 }
 
 // RenderNoEmber writes page in the no_ember layout.
@@ -59,7 +62,7 @@ func (sh *Shell) RenderNoEmber(w io.Writer, page NoEmberPage) error {
 	return noEmberTemplate.Execute(w, noEmber{
 		Lang: esc(sh.lang()), Title: title, HeadPartial: head, Stylesheets: sh.stylesheets(), Head: string(page.Head),
 		PageView: sh.PreloadScript("js/pageview", false), BodyClass: esc(page.BodyClass), Header: sh.header(),
-		ContainerClass: esc(container), Content: string(page.Content),
+		ContainerClass: esc(container), Content: string(page.Content), MarkdownAlternate: markdownAlternateLink(page.MarkdownAlternate),
 	})
 }
 

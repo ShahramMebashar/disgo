@@ -54,11 +54,7 @@ func itemJSON(x *listContext, t *topics.ListTopic, posters []poster) rbjson.Obje
 		// PinnedCheck without a topic user: unpinned? is nil.
 		rbjson.Member{Key: "pinned", Val: t.PinnedAt != nil}, rbjson.Member{Key: "unpinned", Val: nil})
 	if t.PinnedAt != nil || x.s.Bool("always_include_topic_excerpts") {
-		var excerpt any
-		if t.Excerpt != nil && !(*t.Excerpt != "" && t.FirstPostHidden) {
-			excerpt = *t.Excerpt
-		}
-		o = append(o, rbjson.Member{Key: "excerpt", Val: excerpt})
+		o = append(o, rbjson.Member{Key: "excerpt", Val: excerpt(t)})
 	}
 	o = append(o, rbjson.Member{Key: "visible", Val: t.Visible}, rbjson.Member{Key: "closed", Val: t.Closed},
 		rbjson.Member{Key: "archived", Val: t.Archived})
@@ -82,17 +78,33 @@ func itemJSON(x *listContext, t *topics.ListTopic, posters []poster) rbjson.Obje
 		rbjson.Member{Key: "category_id", Val: nullable(t.CategoryID)},
 		rbjson.Member{Key: "op_like_count", Val: nullable(t.OpLikeCount)},
 		rbjson.Member{Key: "pinned_globally", Val: t.PinnedGlobally})
-	if x.s.Bool("topic_featured_link_enabled") {
-		o = append(o, rbjson.Member{Key: "featured_link", Val: nullable(t.FeaturedLink)})
-		if t.FeaturedLink != nil && strings.TrimSpace(*t.FeaturedLink) != "" {
-			o = append(o, rbjson.Member{Key: "featured_link_root_domain", Val: rootDomain(*t.FeaturedLink)})
-		}
-	}
+	o = append(o, featuredLink(x, t)...)
 	ps := make([]rbjson.Object, len(posters))
 	for i, p := range posters {
 		ps[i] = posterJSON(p)
 	}
 	return append(o, rbjson.Member{Key: "posters", Val: ps})
+}
+
+// excerpt is ListableTopicSerializer#excerpt: nil when the first post is
+// hidden.
+func excerpt(t *topics.ListTopic) any {
+	if t.Excerpt == nil || (*t.Excerpt != "" && t.FirstPostHidden) {
+		return nil
+	}
+	return *t.Excerpt
+}
+
+// featuredLink is featured_link and featured_link_root_domain.
+func featuredLink(x *listContext, t *topics.ListTopic) rbjson.Object {
+	if !x.s.Bool("topic_featured_link_enabled") {
+		return nil
+	}
+	o := rbjson.Object{{Key: "featured_link", Val: nullable(t.FeaturedLink)}}
+	if t.FeaturedLink != nil && strings.TrimSpace(*t.FeaturedLink) != "" {
+		o = append(o, rbjson.Member{Key: "featured_link_root_domain", Val: rootDomain(*t.FeaturedLink)})
+	}
+	return o
 }
 
 // lastPosterUsername is the username of the poster who posted last.

@@ -1,0 +1,9 @@
+# /top/<period>.json is a routes.rb redirect: 301 to /top.json?period=<p>.
+id: top-period-redirect
+units: ["route:GET /top/weekly.json"]
+fixture: vol_small
+request:
+  path: /top/weekly.json
+compare:
+  status: true
+  headers: [Location]

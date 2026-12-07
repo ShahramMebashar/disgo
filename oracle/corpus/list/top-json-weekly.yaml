@@ -1,0 +1,10 @@
+# Top weekly: empty in vol_small.
+id: top-json-weekly
+units: ["route:GET /top.:format", "action:list#top", "serializer:topic_list_serializer", "serializer:topic_list_item_serializer"]
+fixture: vol_small
+request:
+  path: "/top.json?period=weekly"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

@@ -1,0 +1,10 @@
+# Category default list (default_view latest): topics pinned in General first by pinned_at, then by activity, subcategory topics included, the subcategory's definition topic excluded.
+id: c-pinned-in-category
+units: ["route:GET /c/*category_slug_path_with_id.:format", "action:list#category_default", "serializer:topic_list_serializer", "serializer:topic_list_item_serializer"]
+fixture: anon
+request:
+  path: "/c/general/4.json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

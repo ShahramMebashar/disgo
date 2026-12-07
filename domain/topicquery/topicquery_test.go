@@ -135,14 +135,19 @@ func TestParseOptionsValidatesLikeTopicQueryValidators(t *testing.T) {
 			t.Errorf("%s: err %v, want invalid %s", q, err, key)
 		}
 	}
+}
+
+func TestParseOptionsKeepsValidOptions(t *testing.T) {
 	v, _ := url.ParseQuery("page=2&per_page=10&order=views&ascending=true&min_posts=1&max_posts=9&status=open&before=3&bumped_before=4&no_subcategories=true&page_x=1&period=weekly&topic_ids=1,x,3")
 	o, err := topicquery.ParseOptions(v, 2000)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if o.Page != 2 || o.PerPage != 10 || o.Order != "views" || o.Ascending != "true" || *o.MinPosts != 1 || *o.MaxPosts != 9 ||
-		o.Status != "open" || o.Before != 3 || o.BumpedBefore != 4 || !o.NoSubcategories || !reflect.DeepEqual(o.TopicIDs, []int64{1, 0, 3}) {
-		t.Fatalf("options = %+v", o)
+	got := []any{o.Page, o.PerPage, o.Order, o.Ascending, *o.MinPosts, *o.MaxPosts, o.Status, o.Before, o.BumpedBefore,
+		o.NoSubcategories, o.TopicIDs}
+	want := []any{2, 10, "views", "true", 1, 9, "open", 3, 4, true, []int64{1, 0, 3}}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("options = %v, want %v", got, want)
 	}
 	// Blank values are ignored (params[key].present?).
 	v, _ = url.ParseQuery("page=&per_page=&order=")

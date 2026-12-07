@@ -83,28 +83,7 @@ func (h *handler) setCategory() *web.Response {
 		return h.fail(exceptions.Options{})
 	}
 	h.category = c
-	current := h.a.slugPath
-	if h.s.String("slug_generation_method") == "encoded" {
-		parts := strings.Split(current, "/")
-		for i, p := range parts {
-			parts[i] = url.QueryEscape(p)
-		}
-		current = strings.Join(parts, "/")
-	}
-	real := strings.TrimPrefix(h.categoryURL(c), "/c/")
-	if unescape(current) != unescape(real) {
-		rest := strings.TrimPrefix(h.r.URL.Path, "/c/"+h.a.slugPath)
-		if !strings.HasPrefix(h.r.URL.Path, "/c/"+h.a.slugPath) {
-			rest = ""
-		}
-		target := "/c/" + real + rest
-		if h.r.URL.RawQuery != "" {
-			target += "?" + h.r.URL.RawQuery
-		}
-		res := redirect(h.r, target).WithHeader("Cache-Control", "no-cache, no-store")
-		for _, hd := range layout.DefaultHeaders(h.a.route()) {
-			res = res.WithHeader(hd[0], hd[1])
-		}
+	if res := h.slugRedirect(c); res != nil {
 		return res
 	}
 	if h.a.name == "category_default" || h.a.name == "category_none_default" {
@@ -114,6 +93,36 @@ func (h *handler) setCategory() *web.Response {
 		}
 	}
 	return nil
+}
+
+// slugRedirect is set_category's 301 to the canonical slug path (keeping
+// the rest of the path and the query), nil when the slug is right.
+func (h *handler) slugRedirect(c *categories.ListCategory) *web.Response {
+	current := h.a.slugPath
+	if h.s.String("slug_generation_method") == "encoded" {
+		parts := strings.Split(current, "/")
+		for i, p := range parts {
+			parts[i] = url.QueryEscape(p)
+		}
+		current = strings.Join(parts, "/")
+	}
+	real := strings.TrimPrefix(h.categoryURL(c), "/c/")
+	if unescape(current) == unescape(real) {
+		return nil
+	}
+	rest, ok := strings.CutPrefix(h.r.URL.Path, "/c/"+h.a.slugPath)
+	if !ok {
+		rest = ""
+	}
+	target := "/c/" + real + rest
+	if h.r.URL.RawQuery != "" {
+		target += "?" + h.r.URL.RawQuery
+	}
+	res := redirect(h.r, target).WithHeader("Cache-Control", "no-cache, no-store")
+	for _, hd := range layout.DefaultHeaders(h.a.route()) {
+		res = res.WithHeader(hd[0], hd[1])
+	}
+	return res
 }
 
 // unescape is CGI.unescape.

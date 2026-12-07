@@ -54,6 +54,9 @@ type Options struct {
 	// whose JSON type is invalid_parameters and whose page title is the
 	// invalid_params message.
 	InvalidParameters string
+	// MarkdownAlternate is the raising action's markdown_alternate_url,
+	// linked from the error page's head.
+	MarkdownAlternate string
 }
 
 // NotFound answers a request no route matches (ExceptionsController#not_found).
@@ -112,7 +115,8 @@ func html(sh *layout.Shell, o Options) *web.Response {
 	page := layout.NoEmberPage{
 		Title:   layout.Escape(pageTitle(sh, o.Status)) + " - " + layout.Escape(sh.Settings.String("title")),
 		Content: body, ContainerClass: "wrap not-found-container",
-		Head: "  <meta id=\"discourse-error\" data-discourse-error=\"true\">\n",
+		Head:              "  <meta id=\"discourse-error\" data-discourse-error=\"true\">\n",
+		MarkdownAlternate: o.MarkdownAlternate,
 	}
 	if o.Route == "" { // the exceptions app renders a routing error at /404
 		page.Canonical, page.Path = sh.BaseURL+"/404", "/404"
