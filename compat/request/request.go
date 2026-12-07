@@ -17,13 +17,40 @@ import (
 	storesettings "app/store/settings"
 )
 
-// Settings loads the current site's settings.
+// Settings is the current site's settings (SiteSetting).
 func Settings(ctx context.Context) (*settings.Settings, error) {
-	snap, err := storesettings.Load(ctx, services.From(ctx).BaseURL)
+	snap, err := Snapshot(ctx)
 	if err != nil {
 		return nil, err
 	}
-	return settings.New(settings.Defs, snap, snap), nil
+	return snap.Settings(), nil
+}
+
+type memoKey struct{}
+
+type memo struct{ snap *storesettings.Snapshot }
+
+// Memo gives the request one settings snapshot, so its reads share a
+// single fingerprint check.
+var Memo = web.MiddlewareFunc(func(r *web.Request, next web.Next) *web.Response {
+	*r.Request = *r.Request.WithContext(context.WithValue(r.Context(), memoKey{}, &memo{}))
+	return next(r)
+})
+
+// Snapshot is the shared settings snapshot, checked once per request.
+func Snapshot(ctx context.Context) (*storesettings.Snapshot, error) {
+	m, _ := ctx.Value(memoKey{}).(*memo)
+	if m != nil && m.snap != nil {
+		return m.snap, nil
+	}
+	snap, err := storesettings.Current(ctx, services.From(ctx).BaseURL)
+	if err != nil {
+		return nil, err
+	}
+	if m != nil {
+		m.snap = snap
+	}
+	return snap, nil
 }
 
 // Finish adds what ApplicationController#dont_cache_page adds to every

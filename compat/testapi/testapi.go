@@ -17,6 +17,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/compat/exceptions"
+	storesettings "app/store/settings"
 )
 
 // Drain works the Disgo queue until empty and reports the number of jobs processed.
@@ -69,6 +70,7 @@ func Reset(r *web.Request) *web.Response {
 // flush empties the cache store and Disgo's Redis database, as the
 // reference's reset flushes its Redis (Discourse.redis.flushdb).
 func flush(r *web.Request) error {
+	storesettings.Forget()
 	if err := cache.Flush(r.Context()); err != nil {
 		return err
 	}

@@ -61,7 +61,7 @@ func (sh *Shell) anonymousPreload() ([]PreloadEntry, error) {
 	if err != nil {
 		return nil, err
 	}
-	client, err := settings.ClientJSON(settings.Defs, sh.snap, sh.snap)
+	client, err := sh.snap.ClientJSON()
 	if err != nil {
 		return nil, err
 	}

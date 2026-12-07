@@ -10,6 +10,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/compat/assets"
+	"app/compat/request"
 	"app/domain/colorscheme"
 	"app/domain/guardian"
 	"app/domain/settings"
@@ -49,11 +50,11 @@ type Shell struct {
 func Load(r *web.Request) (*Shell, error) {
 	ctx := r.Context()
 	base := strings.TrimSuffix(services.From(ctx).BaseURL, "/")
-	snap, err := storesettings.Load(ctx, base)
+	snap, err := request.Snapshot(ctx)
 	if err != nil {
 		return nil, err
 	}
-	s := settings.New(settings.Defs, snap, snap)
+	s := snap.Settings()
 	nonce, err := newNonce()
 	if err != nil {
 		return nil, err

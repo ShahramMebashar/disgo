@@ -11,6 +11,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/commands"
+	"app/compat/request"
 	"app/database/migrations"
 	"app/database/schema"
 	"app/database/seeders"
@@ -51,6 +52,7 @@ func Options() laravel.Options {
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Proxies = trustedProxies(config.ReadEnv("."))
+			m.Global.Append(request.Memo)
 			m.Web.Append(inertia.Middleware{
 				Share:     share,
 				ErrorPage: "Error",

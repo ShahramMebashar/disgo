@@ -12,6 +12,7 @@ import (
 	"go.laravel.com/web"
 
 	compatcategory "app/compat/category"
+	compatrequest "app/compat/request"
 	"app/domain/category"
 	"app/domain/colorscheme"
 	"app/domain/guardian"
@@ -21,7 +22,6 @@ import (
 	"app/domain/user"
 	"app/services"
 	"app/store/categories"
-	storesettings "app/store/settings"
 	store "app/store/site"
 )
 
@@ -39,11 +39,10 @@ type request struct {
 
 func load(r *web.Request) (*request, error) {
 	ctx := r.Context()
-	snap, err := storesettings.Load(ctx, services.From(ctx).BaseURL)
+	s, err := compatrequest.Settings(ctx)
 	if err != nil {
 		return nil, err
 	}
-	s := settings.New(settings.Defs, snap, snap)
 	return &request{ctx: ctx, s: s, g: guardian.New(guardian.Anonymous(s), s)}, nil
 }
 

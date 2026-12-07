@@ -11,6 +11,7 @@ package settings
 import (
 	"context"
 	"strings"
+	"sync"
 
 	"go.laravel.com/db"
 
@@ -26,6 +27,14 @@ type Snapshot struct {
 	optimized map[[3]int64]string
 	baseURL   string
 	https     bool
+	// uploadIDs are the upload ids the settings resolved, for the fingerprint.
+	uploadIDs []int64
+
+	once       sync.Once
+	settings   *domain.Settings
+	clientOnce sync.Once
+	client     []byte
+	clientErr  error
 }
 
 // sketchLogoID is SiteIconManager::SKETCH_LOGO_ID, the icon fallback upload.
@@ -34,6 +43,7 @@ const sketchLogoID = -6
 // Load reads the current site's settings. baseURL is Discourse.base_url_no_prefix
 // (scheme and host), used for absolute upload URLs.
 func Load(ctx context.Context, baseURL string) (*Snapshot, error) {
+	loads.Add(1)
 	s := &Snapshot{Values: domain.MapValues{}, Groups: map[string][]int{}, uploads: map[int64]domain.Upload{},
 		optimized: map[[3]int64]string{}, baseURL: strings.TrimSuffix(baseURL, "/")}
 	type row struct{ Name, Value string }
@@ -74,6 +84,7 @@ func (s *Snapshot) loadUploads(ctx context.Context) error {
 			}
 		}
 	}
+	s.uploadIDs = ids
 	type upload struct {
 		ID            int64
 		URL           string
