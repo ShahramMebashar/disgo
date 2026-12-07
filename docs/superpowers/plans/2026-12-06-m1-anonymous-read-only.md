@@ -584,6 +584,29 @@ Expected: PASS. Add one Playwright spec `disgo-boots.spec.ts` (project `disgo`, 
 
 - [ ] **Step 5: Commit** `git add -A && git commit -s -m "feat: anonymous topic lists (latest, top, category) with pinned paging and HTML preload"`
 
+
+### Task 9b: Performance foundation (added after Task 9 benchmarks)
+
+Task 9's quick benchmark measured Disgo **slower** than the reference on the topic lists: `/latest.json` 15.1 ms vs 10.7 ms, `/latest` HTML 50.9 ms vs 12.3 ms. Every later task builds on these paths, so they are fixed before Task 10.
+
+**Files:**
+- Create: `compat/anoncache/` (port of `lib/middleware/anonymous_cache.rb`), `store/settings/snapshot.go` (cached settings snapshot)
+- Modify: the request settings and layout loaders, `store/categories`, `compat/list/*` (hot spots in `.superpowers/sdd/2026-12-06-m1-anonymous-read-only/perf-findings-T9.md`), `compat/list` search (rate limit plus statement timeout)
+- Test: `compat/anoncache/*_test.go`, `tests/feature/perf_test.go`, `oracle/corpus/list/*` (cache headers)
+
+**Interfaces:**
+- **Settings snapshot:** loaded once per process and refreshed only when the `site_settings` DB fingerprint changes (one cheap query, as in `store/site/version.go`). A request reads the shared immutable snapshot, never a full reload. Every caller uses it, including `layout.Load`.
+- **Anonymous cache:** port `Middleware::AnonymousCache` with its keying (path, query, `Accept`, mobile, locale, theme, and the cookie/header bypasses), store threshold, TTL, `X-Discourse-Cached` header values and Redis storage format. Only anonymous GET requests use it, and logged-in or session-bearing requests bypass it exactly as in the reference. Add corpus cases for `X-Discourse-Cached` (first request versus a repeat).
+- **Hot spots:** fix every item in the findings file: duplicate settings loads, uncached `categories.ForLists`, per-row map rebuilds and linear scans, `/top` period counts, and `uniqueIDs`.
+- **Search:** port `rate_limit_search!` (anonymous rate limit keyed by IP, with the same limits, 429 body and headers) and the keyword-search statement timeout.
+- **Proof:** `make bench-quick` with `/latest.json`, `/c/<slug>/<id>/l/latest.json`, `/top.json`, `/latest` and `/site.json` must show **≥ 2×** p95 against the reference. Record the numbers in the task report. If any endpoint stays under 2×, stop and report it with a profile.
+
+- [ ] **Step 1: Write failing tests** (settings snapshot reload on fingerprint change; anonymous cache hit and miss headers and bypass rules; search rate limit returns 429; no duplicate settings load per request, counted with a query counter in the `disgotest` build)
+- [ ] **Step 2: Run them to verify they fail**
+- [ ] **Step 3: Implement the snapshot, the anonymous cache, the hot-spot fixes and the search limits**
+- [ ] **Step 4: Run `go test ./...` (both tags), lint, `make ci-oracle` and `make bench-quick`.** Expected: all pass, and every listed endpoint is at least 2× faster than the reference.
+- [ ] **Step 5: Commit**
+
 ---
 
 ### Task 10: Categories page
