@@ -1,0 +1,12 @@
+# The anon fixture's staff: two moderators and an admin by last_seen_at, a
+# hidden profile left out; stats over its public, restricted, deleted and
+# private topics, posts, likes and suspended or inactive users.
+id: about-json-anon
+units: ["route:GET /about", "action:about#index", "serializer:about_serializer"]
+fixture: anon
+request:
+  path: /about.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route]
+  body: json

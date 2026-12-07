@@ -282,6 +282,7 @@ fr:
             - Octobre
             - Novembre
             - Décembre
+    deleted_topic: Ce sujet a été supprimé et n'est plus disponible.
     excerpt_image: image
     flagging:
         user_must_edit: <p>Ce message est provisoirement masqué suite à des signalements de la communauté.</p>
@@ -324,7 +325,21 @@ fr:
     invalid_params: 'Vous avez fourni des paramètres invalides pour la requête : %{message}'
     js:
         about:
+            active_user_count: Utilisateurs actifs
+            like_count: J'aime
+            our_admins: Nos administrateurs
+            our_moderators: Nos modérateurs
+            post_count: Publications
             simple_title: À propos
+            stat:
+                all_time: Depuis toujours
+                last_7_days: 7 jours
+                last_30_days: 30 jours
+                last_day: 24 heures
+            stats: Statistiques du site
+            title: À propos du site %{title}
+            topic_count: Sujets
+            user_count: Inscriptions
         action_codes:
             archived:
                 disabled: A désarchivé ce sujet (%{when})
@@ -483,6 +498,11 @@ fr:
     most_recent_poster: Auteur le plus récent
     next_page: page suivante →
     not_found: L'URL ou la ressource demandée n'a pas été retrouvée.
+    not_in_group:
+        join_group: Rejoindre le groupe
+        request_membership: Demande d'adhésion
+        title_category: Vous devez faire une demande d'adhésion au groupe « %{group} » pour voir cette catégorie.
+        title_topic: Vous devez demander l'adhésion au groupe « %{group} » pour voir ce sujet.
     not_logged_in: Vous devez être connecté(e) pour effectuer cette opération.
     original_poster: Créateur du sujet
     page_forbidden:

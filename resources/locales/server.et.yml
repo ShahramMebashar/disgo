@@ -153,7 +153,21 @@ et:
     invalid_access: Päritud ressursi vaatamiseks puuduvad õigused.
     js:
         about:
+            active_user_count: Aktiivsed kasutajad
+            like_count: Meeldimisi
+            our_admins: Meie adminnid
+            our_moderators: Meie moderaatorid
+            post_count: Postitused
             simple_title: Teave
+            stat:
+                all_time: Kogu aeg
+                last_7_days: 7 päeva
+                last_30_days: 30 päeva
+                last_day: 24 tundi
+            stats: Statistika
+            title: Teave %{title} kohta
+            topic_count: Teemad
+            user_count: Registreerumised
         action_codes:
             archived:
                 disabled: Arhiveerimine tühistatud %{when}
@@ -284,6 +298,8 @@ et:
     most_recent_poster: Viimane postitaja
     next_page: järgmine leht →
     not_found: Päritud URLi või ressurssi ei leitud.
+    not_in_group:
+        join_group: Liitu grupiga
     not_logged_in: Selleks peate olema sisse logitud.
     original_poster: Esialgne postitaja
     page_not_found:

@@ -287,6 +287,7 @@ pl_PL:
             - Październik
             - Listopad
             - Grudzień
+    deleted_topic: Ups! Ten temat został usunięty i nie jest już dostępny.
     excerpt_image: zdjęcie
     flagging:
         user_must_edit: <p>Ten wpis został oflagowany przez społeczność i został tymczasowo ukryty.</p>
@@ -329,7 +330,21 @@ pl_PL:
     invalid_params: 'Zapytanie zawiera nieprawidłowy parametr: %{message}.'
     js:
         about:
+            active_user_count: Aktywni użytkownicy
+            like_count: Polubienia
+            our_admins: Administratorzy
+            our_moderators: Moderatorzy
+            post_count: Wpisy
             simple_title: O stronie
+            stat:
+                all_time: Cały czas
+                last_7_days: 7 dni
+                last_30_days: 30 dni
+                last_day: 24 godziny
+            stats: Statystyki strony
+            title: O %{title}
+            topic_count: Tematy
+            user_count: Rejestracje
         action_codes:
             archived:
                 disabled: Dearchiwizacja %{when}
@@ -503,6 +518,11 @@ pl_PL:
     most_recent_poster: Autor najnowszego wpisu
     next_page: następna strona →
     not_found: Żądany URL lub źródło nie mógł/mogła zostać znaleziony.
+    not_in_group:
+        join_group: Dołącz do grupy
+        request_membership: Poproś o członkostwo
+        title_category: Aby zobaczyć tę kategorię, musisz poprosić o członkostwo w grupie '%{group}'.
+        title_topic: Aby wyświetlić ten temat, musisz poprosić o członkostwo w grupie '%{group}'.
     not_logged_in: Aby to zrobić musisz się zalogować.
     original_poster: Autor pierwszego wpisu
     page_forbidden:

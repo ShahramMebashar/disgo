@@ -251,6 +251,7 @@ ur:
             - اکتوبر
             - نومبر
             - دسمبر
+    deleted_topic: افوہ! یہ موضوع مٹا دیا گیا ہے اور اب دستیاب نہیں۔
     excerpt_image: تصویر
     flagging:
         user_must_edit: <p>یہ پوسٹ کمیونٹی کی طرف سے فلَیگ کی گئی تھی اور عارضی طور پر چھپا دی گئی ہے۔</p>
@@ -289,7 +290,21 @@ ur:
     invalid_params: 'آپ نے درخواست پر غلط پیرامیٹرز فراہم کیے ہیں: %{message}'
     js:
         about:
+            active_user_count: فعال اراکین
+            like_count: پسندیدگیاں
+            our_admins: ہمارے منتظمین
+            our_moderators: ہمارے نگران
+            post_count: دھاگے
             simple_title: بارے میں
+            stat:
+                all_time: ہر وقت
+                last_7_days: 7 دن
+                last_30_days: 30 دن
+                last_day: 24 گھنٹے
+            stats: سائٹ کے اعدادوشمار
+            title: '%{title} کے بارے میں'
+            topic_count: موضوعات
+            user_count: سائن اپس
         action_codes:
             archived:
                 disabled: '%{when} پرغیر محفوظ کیا گیا'
@@ -448,6 +463,11 @@ ur:
     most_recent_poster: سب سے حالیہ پوسٹ کرنے والا
     next_page: اگلا صفحہ ←
     not_found: مطلوبہ URL یا ریسورس نہیں مل سکی۔
+    not_in_group:
+        join_group: گروپ میں شامل ہوں
+        request_membership: رکنیت کی درخواست
+        title_category: اس زمرے کو دیکھنے کے لیے آپ کو '%{group}' گروپ کی رکنیت کی درخواست کرنی ہوگی۔
+        title_topic: اس موضوع کو دیکھنے کے لیے آپ کو '%{group}' گروپ کی رکنیت کی درخواست کرنی ہوگی۔
     not_logged_in: آپ کو یہ کرنے کیلئے لاگ اِن ہونا ضروری ہے۔
     original_poster: اصل پوسٹ کرنے والا
     page_not_found:

@@ -190,7 +190,21 @@ sq:
     invalid_access: Ju nuk jeni të drejta për të parë burimin e kërkuar.
     js:
         about:
+            active_user_count: Përdoruesit aktivë
+            like_count: Pëlqime
+            our_admins: Administratorët tanë
+            our_moderators: Moderatorët tanë
+            post_count: Postime
             simple_title: Rreth Faqes
+            stat:
+                all_time: Gjithë koha
+                last_7_days: 7 ditë
+                last_30_days: 30 ditë
+                last_day: 24 orë
+            stats: Statistikat e faqjes
+            title: Rreth %{title}
+            topic_count: Tema
+            user_count: Regjistrimet
         action_codes:
             archived:
                 disabled: Paarkivuar %{when}
@@ -328,6 +342,8 @@ sq:
     most_recent_poster: Postuesi i përgjigjes së fundit
     next_page: faqja tjetër →
     not_found: The requested URL or resource could not be found.
+    not_in_group:
+        join_group: Bashkoju grupit
     not_logged_in: Ju duhet të identifikoheni për këtë veprim.
     original_poster: Postuesi fillestar
     page_not_found:

@@ -281,6 +281,7 @@ nl:
             - oktober
             - november
             - december
+    deleted_topic: Oeps! Dit topic is verwijderd en is niet meer beschikbaar.
     excerpt_image: afbeelding
     flagging:
         user_must_edit: <p>Je bericht is gemarkeerd door de community en is tijdelijk verborgen.</p>
@@ -319,7 +320,21 @@ nl:
     invalid_params: 'Je hebt ongeldige parameters opgegeven voor het verzoek: %{message}'
     js:
         about:
+            active_user_count: Actieve gebruikers
+            like_count: Likes
+            our_admins: Onze beheerders
+            our_moderators: Onze moderators
+            post_count: Berichten
             simple_title: Over
+            stat:
+                all_time: Altijd
+                last_7_days: 7 dagen
+                last_30_days: 30 dagen
+                last_day: 24 uur
+            stats: Websitestatistieken
+            title: Over %{title}
+            topic_count: Topics
+            user_count: Registraties
         action_codes:
             archived:
                 disabled: '%{when} gedearchiveerd'
@@ -477,6 +492,11 @@ nl:
     most_recent_poster: Meest recente schrijver
     next_page: volgende pagina →
     not_found: De opgevraagde URL of bron kon niet worden gevonden.
+    not_in_group:
+        join_group: Deelnemen aan groep
+        request_membership: Lidmaatschap verzoeken
+        title_category: Je moet lidmaatschap van de groep '%{group}' verzoeken om deze categorie te zien.
+        title_topic: Je moet lidmaatschap van de groep '%{group}' verzoeken om dit topic te zien.
     not_logged_in: Je moet aangemeld zijn om dat te doen.
     original_poster: Oorspronkelijk geplaatst door
     page_forbidden:

@@ -283,6 +283,7 @@ ru:
             - Октябрь
             - Ноябрь
             - Декабрь
+    deleted_topic: Ошибка. Тема была удалена и более не доступна.
     excerpt_image: изображение
     flagging:
         user_must_edit: <p>На это сообщение поступили жалобы от сообщества, поэтому оно временно скрыто.</p>
@@ -323,7 +324,21 @@ ru:
     invalid_params: 'Вы задали неверные параметры запроса: %{message}'
     js:
         about:
+            active_user_count: Активные пользователи
+            like_count: Лайки
+            our_admins: Наши администраторы
+            our_moderators: Наши модераторы
+            post_count: Сообщения
             simple_title: О форуме
+            stat:
+                all_time: За всё время
+                last_7_days: За 7 дней
+                last_30_days: За 30 дней
+                last_day: За 24 часа
+            stats: Статистика сайта
+            title: Информация о %{title}
+            topic_count: Темы
+            user_count: Регистрации
         action_codes:
             archived:
                 disabled: Разархивировал(а) тему %{when}
@@ -496,6 +511,11 @@ ru:
     most_recent_poster: Последний автор
     next_page: следующая страница →
     not_found: Запрашиваемый URL-адрес или ресурс не найден.
+    not_in_group:
+        join_group: Вступить в группу
+        request_membership: Запрос на включение в группу
+        title_category: Чтобы увидеть эту категорию, нужно запросить членство в группе «%{group}».
+        title_topic: Чтобы увидеть эту тему, нужно запросить членство в группе «%{group}».
     not_logged_in: Для этого действия необходимо авторизоваться.
     original_poster: Исходный автор
     page_forbidden:

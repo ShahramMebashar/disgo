@@ -95,7 +95,21 @@ sr:
         topic_page_title_post_number_by_user: '#%{post_number} od %{username}'
     js:
         about:
+            active_user_count: Aktivni korisnici
+            like_count: Sviđanja
+            our_admins: Naši admini
+            our_moderators: Naši moderatori
+            post_count: Poruka
             simple_title: O nama
+            stat:
+                all_time: Svih vremena
+                last_7_days: 7 dana
+                last_30_days: 30 dana
+                last_day: 24 sata
+            stats: Statistike sajta
+            title: O %{title}
+            topic_count: Teme
+            user_count: Registracija
         action_codes:
             archived:
                 disabled: Деархивира %{when}

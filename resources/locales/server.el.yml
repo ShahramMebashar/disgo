@@ -223,6 +223,7 @@ el:
             - Οκτώβριος
             - Νοέμβριος
             - Δεκέμβριος
+    deleted_topic: Ουπς! Αυτό το θέμα έχει διαγραφεί και δεν είναι πλέον διαθέσιμο.
     excerpt_image: εικόνα
     flagging:
         user_must_edit: <p>Αυτή η ανάρτηση έχει αναφερθεί από την κοινότητα και είναι προσωρινά κρυφή.</p>
@@ -252,7 +253,21 @@ el:
     invalid_params: 'Παρείχατε μη έγκυρες παραμέτρους στο αίτημα: %{message}'
     js:
         about:
+            active_user_count: Ενεργοί χρήστες
+            like_count: Μου αρέσει
+            our_admins: Οι διαχειριστές μας
+            our_moderators: Οι συντονιστές μας
+            post_count: Αναρτήσεις
             simple_title: Σχετικά
+            stat:
+                all_time: Συνολικά
+                last_7_days: 7 ημέρες
+                last_30_days: 30 ημέρες
+                last_day: 24 ώρες
+            stats: Στατιστικά ιστότοπου
+            title: Σχετικά με %{title}
+            topic_count: Θέματα
+            user_count: Εγγραφές
         action_codes:
             archived:
                 disabled: Αναιρέθηκε η αρχειοθέτηση %{when}
@@ -407,6 +422,9 @@ el:
     most_recent_poster: Πιο Πρόσφατος Αναρτητής
     next_page: επόμενη σελίδα →
     not_found: Η ζητούμενη διεύθυνση URL δεν βρέθηκε.
+    not_in_group:
+        join_group: Συμμετοχή στην Ομάδα
+        request_membership: Αίτηση συμμετοχής
     not_logged_in: Χρειάζεται να είσαι συνδεδεμένος για να το κάνεις αυτό.
     original_poster: Αρχικός Αναρτητής
     page_not_found:

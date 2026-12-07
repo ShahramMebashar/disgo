@@ -269,7 +269,21 @@ be:
     invalid_params: 'Вы пастаўляецца недапушчальныя параметры запыту: %{message}'
     js:
         about:
+            active_user_count: Актыўныя карыстальнікі
+            like_count: Падабайкі
+            our_admins: Нашы адміністратары
+            our_moderators: Нашы мадэратары
+            post_count: Допісы
             simple_title: Пра сайт
+            stat:
+                all_time: За ўвесь час
+                last_7_days: 7 дзён
+                last_30_days: 30 дзён
+                last_day: 24 гадзіны
+            stats: Статыстыка сайта
+            title: Пра %{title}
+            topic_count: Тэмы
+            user_count: Рэгістрацыі
         action_codes:
             category_changed: Катэгорыя абноўлена %{when}
             tags_changed: Тэгі абноўлены %{when}

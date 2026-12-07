@@ -279,6 +279,7 @@ hu:
             - október
             - november
             - december
+    deleted_topic: Hoppá! Ezt a témát törölték, és már nem elérhető.
     excerpt_image: kép
     flagging:
         user_must_edit: <p>Ezt a bejegyzést a közösség megjelölte, és ideiglenesen el van rejtve.</p>
@@ -317,7 +318,21 @@ hu:
     invalid_params: 'Érvénytelen paramétereket adott meg a kéréshez: %{message}'
     js:
         about:
+            active_user_count: Aktív felhasználók
+            like_count: Kedvelés
+            our_admins: Adminisztrátoraink
+            our_moderators: Moderátoraink
+            post_count: Bejegyzés
             simple_title: Névjegy
+            stat:
+                all_time: Mindenkori
+                last_7_days: 7 nap
+                last_30_days: 30 nap
+                last_day: 24 óra
+            stats: Webhelystatisztika
+            title: A(z) %{title} névjegye
+            topic_count: Téma
+            user_count: Regisztrációk
         action_codes:
             archived:
                 disabled: 'Visszahozva: %{when}'
@@ -475,6 +490,11 @@ hu:
     most_recent_poster: Legutóbbi szerzők
     next_page: következő oldal →
     not_found: A kért URL vagy erőforrás nem található.
+    not_in_group:
+        join_group: Csatlakozás a csoporthoz
+        request_membership: Tagság kérése
+        title_category: A kategória megtekintéséhez tagságot kell kérned a '%{group}' csoporthoz.
+        title_topic: A téma megtekintéséhez tagságot kell kérned a '%{group}' csoporthoz.
     not_logged_in: Ehhez be kell jelentkeznie.
     original_poster: Eredeti szerző
     page_forbidden:

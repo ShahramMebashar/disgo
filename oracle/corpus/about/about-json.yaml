@@ -1,0 +1,12 @@
+# AboutController#index as JSON (the M0a negative control, now ported): the
+# admins side-loaded as users, the cached about stats, the site's details.
+id: about-json
+units: ["route:GET /about", "action:about#index", "serializer:about_serializer"]
+fixture: basic
+request:
+  method: GET
+  path: /about.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route]
+  body: json

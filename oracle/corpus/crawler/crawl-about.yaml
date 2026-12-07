@@ -1,0 +1,17 @@
+# about/index.html.erb for a crawler: the admins and moderators (hidden
+# profiles left out) and the stats table, whose all-time cells stay empty
+# (it reads stats["topic_count"], a key the stats never have).
+id: crawl-about
+units: ["route:GET /about", "action:about#index"]
+fixture: anon
+settings:
+  site_description: "A <b>forum</b> & more"
+request:
+  path: /about
+  headers:
+    User-Agent: "Googlebot/2.1 (+http://www.google.com/bot.html)"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Discourse-Route, X-Discourse-Crawler-View, Content-Type, Cache-Control]
+  body: html

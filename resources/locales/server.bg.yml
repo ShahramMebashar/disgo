@@ -152,7 +152,16 @@ bg:
     invalid_access: Вие нямате права да разглеждате този ресурс.
     js:
         about:
+            like_count: Харесвания
+            our_admins: Нашите админи
+            our_moderators: Нашите модератори
+            post_count: Публикации
             simple_title: Относно
+            stat:
+                last_day: 24 часа
+            stats: Статистика на сайта
+            title: За %{title}
+            topic_count: Теми
         action_codes:
             archived:
                 disabled: Разархивирана %{when}
@@ -290,6 +299,8 @@ bg:
     most_recent_poster: Последен Автор
     next_page: следваща страница →
     not_found: Заявеният адрес или ресурс не може да бъде намерен.
+    not_in_group:
+        join_group: Присъедини се към група
     not_logged_in: Трябва да сте логнат за да правите това.
     original_poster: Автор
     page_not_found:

@@ -226,7 +226,21 @@ ro:
     invalid_access: Nu ai permisiunea să vezi această resursă.
     js:
         about:
+            active_user_count: Utilizatori activi
+            like_count: Aprecieri
+            our_admins: Administratorii noștri
+            our_moderators: Moderatorii noștri
+            post_count: Articole
             simple_title: Despre
+            stat:
+                all_time: Tot timpul
+                last_7_days: 7 zile
+                last_30_days: 30 de zile
+                last_day: 24 de ore
+            stats: Statistici site
+            title: Despre %{title}
+            topic_count: Subiecte
+            user_count: Înregistrări
         action_codes:
             archived:
                 disabled: Dezarhivat %{when}
@@ -373,6 +387,8 @@ ro:
     most_recent_poster: Cel mai recent autor
     next_page: pagina următoare →
     not_found: Adresa URL sau resursa necesară nu poate fi găsită.
+    not_in_group:
+        join_group: Alătură-te grupului
     not_logged_in: trebuie să fii autentificat pentru a executa această acțiune.
     original_poster: Creatorul unui subiect
     page_not_found:

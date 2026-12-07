@@ -42,7 +42,14 @@ th:
         topic_page_title_post_number_by_user: '#%{post_number} โดย %{username}'
     js:
         about:
+            like_count: ถูกใจ
+            our_admins: แอดมินของเรา
+            our_moderators: ผู้ดูแลของเรา
+            post_count: โพสต์
             simple_title: เกี่ยวกับ
+            stats: สถิติเว็บไซต์
+            title: เกี่ยวกับ %{title}
+            topic_count: กระทู้
         action_codes:
             archived:
                 disabled: ถูกเอาออกจากคลังเมื่อ %{when}
@@ -156,6 +163,8 @@ th:
     likes: ถูกใจ
     log_in: เข้าสู่ระบบ
     next_page: หน้าถัดไป →
+    not_in_group:
+        join_group: เข้าร่วมกลุ่ม
     page_not_found:
         page_title: ไม่พบหน้าดังกล่าว
         search_button: ค้นหา

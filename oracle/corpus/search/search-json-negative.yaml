@@ -1,0 +1,12 @@
+# Harness self-check: /search.json is not ported (Disgo answers the not-found
+# JSON), so this case must keep failing. ci-oracle expects the mismatch.
+id: search-json-negative
+units: ["route:GET /search"]
+expect: mismatch
+fixture: basic
+request:
+  method: GET
+  path: /search.json?q=welcome
+compare:
+  status: true
+  body: json

@@ -284,6 +284,7 @@ sv:
             - Oktober
             - November
             - December
+    deleted_topic: Hoppsan! Detta ämne har tagits bort och är inte längre tillgängligt.
     excerpt_image: bild
     flagging:
         user_must_edit: <p>Detta inlägg blev flaggat av andra medlemmar i forumet och är dolt för tillfället.</p>
@@ -326,7 +327,21 @@ sv:
     invalid_params: 'Du levererade ogiltiga parametrar till begäran: %{message}'
     js:
         about:
+            active_user_count: Aktiva användare
+            like_count: Gillningar
+            our_admins: Våra administratörer
+            our_moderators: Våra moderatorer
+            post_count: Inlägg
             simple_title: Om
+            stat:
+                all_time: Alltid
+                last_7_days: 7 dagar
+                last_30_days: 30 dagar
+                last_day: 24 timmar
+            stats: Statistik för webbplats
+            title: Om %{title}
+            topic_count: Ämnen
+            user_count: Registreringar
         action_codes:
             archived:
                 disabled: Avarkiverades %{when}
@@ -486,6 +501,11 @@ sv:
     most_recent_poster: Senaste skribent
     next_page: nästa sida →
     not_found: Den efterfrågade URL:en eller resursen kan inte hittas.
+    not_in_group:
+        join_group: Gå med i grupp
+        request_membership: Begär medlemskap
+        title_category: Du måste begära medlemskap i gruppen '%{group}' för att se den här kategorin.
+        title_topic: Du måste begära medlemskap i gruppen '%{group}' för att se detta ämne.
     not_logged_in: Du måste vara inloggad för att göra detta.
     original_poster: Ursprunglig skribent
     page_forbidden:

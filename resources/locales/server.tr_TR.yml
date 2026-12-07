@@ -281,6 +281,7 @@ tr_TR:
             - Ekim
             - Kasım
             - Aralık
+    deleted_topic: Hay aksi! Bu konu silinmiş ve artık mevcut değil.
     excerpt_image: görüntü
     flagging:
         user_must_edit: <p>Bu gönderiye topluluk tarafından bayrak eklendi ve gönderi geçici olarak gizlendi.</p>
@@ -319,7 +320,21 @@ tr_TR:
     invalid_params: 'Talebe geçersiz parametreler sağladınız: %{message}'
     js:
         about:
+            active_user_count: Aktif kullanıcılar
+            like_count: Beğeniler
+            our_admins: Yöneticilerimiz
+            our_moderators: Moderatörlerimiz
+            post_count: Gönderiler
             simple_title: Hakkında
+            stat:
+                all_time: Tüm zamanlar
+                last_7_days: 7 gün
+                last_30_days: 30 gün
+                last_day: 24 saat
+            stats: Site İstatistikleri
+            title: '%{title} Hakkında'
+            topic_count: Konular
+            user_count: Yeni kayıtlar
         action_codes:
             archived:
                 disabled: Arşivden çıkarıldı, %{when}
@@ -478,6 +493,11 @@ tr_TR:
     most_recent_poster: En Son Gönderi Sahibi
     next_page: sonraki sayfa →
     not_found: İstenen URL veya kaynak bulunamadı.
+    not_in_group:
+        join_group: Gruba katıl
+        request_membership: Üyelik talep et
+        title_category: Bu kategoriyi görebilmek için "%{group}" grubuna üyelik talebinde bulunmanız gerekiyor.
+        title_topic: Bu konuyu görebilmek için "%{group}" grubuna üyelik talebinde bulunmanız gerekiyor.
     not_logged_in: Bunu yapmak için giriş yapmanız gerekiyor.
     original_poster: Orijinal Gönderi Sahibi
     page_forbidden:

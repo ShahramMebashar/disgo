@@ -44,6 +44,7 @@ id:
             - Oktober
             - November
             - Desember
+    deleted_topic: Ups! Topik ini telah dihapus dan tidak lagi tersedia.
     excerpt_image: gambar
     groups:
         default_names:
@@ -66,7 +67,21 @@ id:
     invalid_params: 'Anda memberikan parameter yang tidak valid untuk permintaan: %{message}'
     js:
         about:
+            active_user_count: Pengguna Aktif
+            like_count: Suka
+            our_admins: Admin Kami
+            our_moderators: Moderator Kami
+            post_count: Pos
             simple_title: Tentang
+            stat:
+                all_time: Sepanjang Masa
+                last_7_days: 7 hari
+                last_30_days: 30 hari
+                last_day: 24 jam
+            stats: Statistik Situs
+            title: Tentang %{title}
+            topic_count: Topik
+            user_count: Pendaftaran
         action_codes:
             archived:
                 disabled: Tidak diarsipkan %{when}
@@ -166,6 +181,11 @@ id:
     log_in: Log In
     next_page: halaman berikutnya →
     not_found: URL atau sumber yang diminta tidak dapat ditemukan.
+    not_in_group:
+        join_group: Gabung dengan grup
+        request_membership: Permintaan Keanggotaan
+        title_category: Anda perlu meminta keanggotaan ke grup '%{group}' untuk melihat kategori ini.
+        title_topic: Anda perlu meminta keanggotaan ke grup '%{group}' untuk melihat topik ini.
     not_logged_in: Anda harus login untuk melakukan itu.
     page_not_found:
         page_title: Halaman Tidak Ditemukan

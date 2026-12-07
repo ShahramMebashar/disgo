@@ -282,6 +282,7 @@ de:
             - Oktober
             - November
             - Dezember
+    deleted_topic: Ups! Dieses Thema wurde gelöscht und ist nicht mehr verfügbar.
     excerpt_image: Bild
     flagging:
         user_must_edit: <p>Dieser Beitrag wurde von der Community gemeldet und ist vorübergehend ausgeblendet.</p>
@@ -324,7 +325,21 @@ de:
     invalid_params: 'Du hast bei der Anfrage ungültige Parameter angegeben: %{message}'
     js:
         about:
+            active_user_count: Aktive Benutzer
+            like_count: „Gefällt mir“
+            our_admins: Unsere Administratoren
+            our_moderators: Unsere Moderatoren
+            post_count: Beiträge
             simple_title: Über uns
+            stat:
+                all_time: Gesamt
+                last_7_days: 7 Tage
+                last_30_days: 30 Tage
+                last_day: 24 Stunden
+            stats: Website-Statistiken
+            title: Über %{title}
+            topic_count: Themen
+            user_count: Registrierungen
         action_codes:
             archived:
                 disabled: Aus dem Archiv geholt, %{when}
@@ -483,6 +498,11 @@ de:
     most_recent_poster: Autor des jüngsten Beitrags
     next_page: nächste Seite →
     not_found: Die angeforderte URL oder Ressource konnte nicht gefunden werden.
+    not_in_group:
+        join_group: Gruppe beitreten
+        request_membership: Mitgliedschaft anfordern
+        title_category: Um diese Kategorie zu sehen, musst du die Mitgliedschaft in der Gruppe „%{group}“ anfordern.
+        title_topic: Um dieses Thema zu sehen, musst du die Mitgliedschaft in der Gruppe „%{group}“ anfordern.
     not_logged_in: Dazu musst du angemeldet sein.
     original_poster: Autor des ersten Beitrags
     page_forbidden:

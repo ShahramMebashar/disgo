@@ -284,6 +284,7 @@ en:
             - October
             - November
             - December
+    deleted_topic: Oops! This topic has been deleted and is no longer available.
     excerpt_image: image
     flagging:
         user_must_edit: <p>This post was flagged by the community and is temporarily hidden.</p>
@@ -326,7 +327,21 @@ en:
     invalid_params: 'You supplied invalid parameters to the request: %{message}'
     js:
         about:
+            active_user_count: Active users
+            like_count: Likes
+            our_admins: Our Admins
+            our_moderators: Our Moderators
+            post_count: Posts
             simple_title: About
+            stat:
+                all_time: All time
+                last_7_days: 7 days
+                last_30_days: 30 days
+                last_day: 24 hours
+            stats: Site Statistics
+            title: About %{title}
+            topic_count: Topics
+            user_count: Sign-ups
         action_codes:
             archived:
                 disabled: Unarchived %{when}
@@ -486,6 +501,11 @@ en:
     most_recent_poster: Most Recent Poster
     next_page: next page →
     not_found: The requested URL or resource could not be found.
+    not_in_group:
+        join_group: Join Group
+        request_membership: Request Membership
+        title_category: You need to request membership to the '%{group}' group to see this category.
+        title_topic: You need to request membership to the '%{group}' group to see this topic.
     not_logged_in: You need to be logged in to do that.
     original_poster: Original Poster
     page_forbidden:

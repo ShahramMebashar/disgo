@@ -286,6 +286,7 @@ ar:
             - أكتوبر
             - نوفمبر
             - ديسمبر
+    deleted_topic: عذرًا! تم حذف هذا الموضوع ولم يعُد متاحًا.
     excerpt_image: صورة
     flagging:
         user_must_edit: <p>أبلغ المجتمع عن هذا المنشور وتم إخفاؤه مؤقتًا.</p>
@@ -328,7 +329,21 @@ ar:
     invalid_params: 'لقد قدَّمت معلمات غير صالحة للطلب: %{message}'
     js:
         about:
+            active_user_count: المستخدمون النشطون
+            like_count: تسجيلات الإعجاب
+            our_admins: مسؤولونا
+            our_moderators: مشرفونا
+            post_count: المنشورات
             simple_title: نبذة
+            stat:
+                all_time: طوال الوقت
+                last_7_days: 7 أيام
+                last_30_days: 30 يومًا
+                last_day: 24 ساعة
+            stats: إحصاءات الموقع
+            title: نبذة عن %{title}
+            topic_count: الموضوعات
+            user_count: الاشتراكات
         action_codes:
             archived:
                 disabled: تم إلغاء أرشفته في %{when}
@@ -515,6 +530,11 @@ ar:
     most_recent_poster: أحدث كاتب منشور
     next_page: الصفحة التالية ←
     not_found: تعذَّر العثور على عنوان URL أو المورد المطلوب.
+    not_in_group:
+        join_group: الانضمام إلى المجموعة
+        request_membership: طلب العضوية
+        title_category: عليك طلب عضوية في المجموعة "%{group}" لرؤية هذه الفئة.
+        title_topic: عليك طلب عضوية في المجموعة "%{group}" لرؤية هذا الموضوع.
     not_logged_in: عليك تسجيل الدخول لإجراء ذلك.
     original_poster: كاتب المنشور الأصلي
     page_forbidden:

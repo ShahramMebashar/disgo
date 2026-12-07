@@ -265,7 +265,21 @@ sl:
         topic_page_title_post_number_by_user: '#%{post_number} uporabnika %{username}'
     js:
         about:
+            active_user_count: Aktivni uporabniki
+            like_count: Všečki
+            our_admins: Naši administratorji
+            our_moderators: Naši moderatorji
+            post_count: Prispevki
             simple_title: O nas
+            stat:
+                all_time: Ves čas
+                last_7_days: 7 dni
+                last_30_days: 30 dni
+                last_day: 24 uri
+            stats: Statistika strani
+            title: O %{title}
+            topic_count: Teme
+            user_count: Registracije
         action_codes:
             archived:
                 disabled: Odarhivirano %{when}
@@ -416,6 +430,8 @@ sl:
     log_in: Vpis
     most_recent_poster: Zadnji odgovarja
     next_page: naslednja stran →
+    not_in_group:
+        join_group: Pridruži se skupini
     original_poster: Originalni avtor
     page_not_found:
         page_title: stran ne obstaja

@@ -43,7 +43,14 @@ lv:
         topic_page_title_post_number_by_user: '#%{post_number} - %{username}'
     js:
         about:
+            like_count: Atzinības
+            our_admins: Mūsu administratori
+            our_moderators: Mūsu moderatori
+            post_count: Ieraksti
             simple_title: Par
+            stats: Vietnes statistika
+            title: Par %{title}
+            topic_count: Tēmas
         action_codes:
             archived:
                 disabled: Izņēma no arhīva %{when}
@@ -177,6 +184,8 @@ lv:
     likes: Patīk
     log_in: Ienākt
     next_page: nākošo lapu →
+    not_in_group:
+        join_group: Pievienoties grupai
     page_not_found:
         page_title: Lapa nav atrasta
         search_button: Meklēt

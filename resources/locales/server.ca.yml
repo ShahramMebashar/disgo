@@ -255,6 +255,7 @@ ca:
             - octubre
             - novembre
             - desembre
+    deleted_topic: Oh! Aquest tema s'ha suprimit i ja no està disponible.
     excerpt_image: imatge
     flagging:
         user_must_edit: <p>Aquesta publicació ha estat marcada amb bandera per la comunitat i temporalment és amagada.</p>
@@ -280,7 +281,14 @@ ca:
     invalid_params: 'Heu donat paràmetres no vàlids a la petició: %{message}'
     js:
         about:
+            like_count: '''M''agrada'''
+            our_admins: Administradors
+            our_moderators: Moderadors
+            post_count: Publicacions
             simple_title: Quant a
+            stats: Estadístiques del lloc web
+            title: Quant a %{title}
+            topic_count: Temes
         action_codes:
             archived:
                 disabled: Desarxivat %{when}
@@ -413,6 +421,9 @@ ca:
     most_recent_poster: Qui ha publicat més recentment
     next_page: pàgina següent →
     not_found: 'No s''ha trobat l''URL o el recurs sol·licitat. '
+    not_in_group:
+        join_group: Uneix-me al grup
+        request_membership: Sol·liciteu ser-ne membre
     not_logged_in: 'Cal que inicieu sessió per a fer això. '
     original_poster: Autor original
     page_not_found:

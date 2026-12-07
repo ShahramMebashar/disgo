@@ -262,6 +262,7 @@ gl:
             - Outubro
             - Novembro
             - Decembro
+    deleted_topic: Oopa! Este tema foi eliminado e xa non está dispoñible.
     excerpt_image: imaxe
     flagging:
         user_must_edit: <p>Esta publicación foi denunciada pola comunidade e permanecerá oculta temporalmente.</p>
@@ -288,7 +289,16 @@ gl:
     invalid_params: 'Proporcionou parámetros non válidos para a solicitude: %{message}'
     js:
         about:
+            like_count: Gústames
+            our_admins: Os administradores
+            our_moderators: Os moderadores
+            post_count: Publicacións
             simple_title: Verbo de
+            stat:
+                last_day: 24 horas
+            stats: Estatísticas do sitio
+            title: Verbo de %{title}
+            topic_count: Temas
         action_codes:
             archived:
                 disabled: Desarquivado o %{when}
@@ -419,6 +429,10 @@ gl:
     most_recent_poster: Publicador máis recente
     next_page: páxina seguinte →
     not_found: Non foi posible atopar o recurso ou o URL solicitado.
+    not_in_group:
+        join_group: Unirse ao grupo
+        request_membership: Solicitar ser membro
+        title_topic: Debe solicitar a incorporación ao grupo «%{group}» para ver este tema.
     not_logged_in: Debe iniciar sesión para facer iso.
     original_poster: Publicador orixinal
     page_forbidden:

@@ -275,6 +275,7 @@ pt_BR:
             - Outubro
             - Novembro
             - Dezembro
+    deleted_topic: Ops! Este tópico foi excluído e não está mais disponível.
     excerpt_image: imagem
     flagging:
         user_must_edit: <p>Esta postagem foi sinalizada pela comunidade e está oculta temporariamente.</p>
@@ -313,7 +314,21 @@ pt_BR:
     invalid_params: Você forneceu parâmetros inválidos para o pedido %{message}
     js:
         about:
+            active_user_count: Usuários(as) ativos(as)
+            like_count: Curtidas
+            our_admins: Nossos(as) administradores(as)
+            our_moderators: Nossos moderadores
+            post_count: Postagens
             simple_title: Sobre
+            stat:
+                all_time: Desde o início
+                last_7_days: Sete dias
+                last_30_days: 30 dias
+                last_day: 24 horas
+            stats: Estatísticas do site
+            title: Sobre %{title}
+            topic_count: Tópicos
+            user_count: Cadastros
         action_codes:
             archived:
                 disabled: Desarquivado %{when}
@@ -471,6 +486,11 @@ pt_BR:
     most_recent_poster: Autor(a) mais recente
     next_page: próxima página →
     not_found: A URL ou recurso pedido não pôde ser encontrada.
+    not_in_group:
+        join_group: Participar do grupo
+        request_membership: Pedir para se associar
+        title_category: Você precisa pedir associação ao grupo "%{group}" para ver esta categoria.
+        title_topic: Você precisa pedir associação ao grupo "%{group}" para ver este tópico.
     not_logged_in: Você precisa entrar com sua conta para fazer isto.
     original_poster: Autor(a) original
     page_forbidden:

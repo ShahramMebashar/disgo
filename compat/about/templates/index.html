@@ -1,0 +1,69 @@
+{{/* Derived from Discourse app/views/about/index.html.erb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-08. The crawler content; Erubi trims the lines holding only a statement tag. */}}
+<section itemscope itemtype="https://schema.org/AboutPage">
+  <h1 itemprop="name">
+    {{.Title}}
+  </h1>
+
+  <div itemprop="text">
+    {{.Description}}
+  </div>
+
+  <h2>{{.OurAdmins}}</h2>
+
+  <div class='admins-list' itemscope itemtype='http://schema.org/ItemList'>
+{{range .Admins}}      <div itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+        <meta itemprop='url' content='{{.Path}}'>
+        <a rel='nofollow' href='{{.Path}}' itemprop='item'>
+          <span itemprop='image'>
+            <img width="45" height="45" class="avatar" src="{{.Avatar}}">
+          </span>
+          <span itemprop='name'>
+            {{.Username}}
+{{if .Name}}              - {{.Name}}
+{{end}}          </span>
+        </a>
+      </div>
+{{end}}  </div>
+
+{{if .Moderators}}    <h2>{{.OurModerators}}</h2>
+    <div class='moderators-list' itemscope itemtype='http://schema.org/ItemList'>
+{{range .Moderators}}        <div itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+          <meta itemprop='url' content='{{.Path}}'>
+          <a rel='nofollow' href='{{.Path}}' itemprop='item'>
+            <span itemprop='image'>
+              <img width="45" height="45" class="avatar" src="{{.Avatar}}">
+            </span>
+            <span itemprop='name'>
+              {{.Username}}
+{{if .Name}}                - {{.Name}}
+{{end}}            </span>
+          </a>
+        </div>
+{{end}}    </div>
+{{end}}
+
+  <section class='about stats'>
+    <h2>{{.StatsTitle}}</h2>
+
+    <table class='table'>
+      <tr>
+        <th>&nbsp;</th>
+        <th>{{.AllTime}}</th>
+        <th>{{.LastDay}}</th>
+        <th>{{.Last7Days}}</th>
+        <th>{{.Last30Days}}</th>
+      </tr>
+{{range $i, $r := .Rows}}      <tr>
+        <td{{if eq $i 0}} class='title'{{end}}>{{$r.Label}}</td>
+        <td>{{$r.All}}</td>
+        <td>{{$r.Day}}</td>
+        <td>{{$r.Week}}</td>
+        <td>{{$r.Month}}</td>
+      </tr>
+{{end}}    </table>
+  </section>
+
+</section>
+<br/>
+<br/>
+

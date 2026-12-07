@@ -205,6 +205,7 @@ hr:
             - listopad
             - studeni
             - prosinac
+    deleted_topic: Ups! Ova je tema izbrisana i više nije dostupna.
     excerpt_image: slika
     flagging:
         user_must_edit: <p>Ovu je objavu zajednica označila zastavicom i privremeno je skrivena.</p>
@@ -233,7 +234,21 @@ hr:
     invalid_params: 'Zahtjevu ste dostavili nevažeće parametre: %{message}'
     js:
         about:
+            active_user_count: Aktivni korisnici
+            like_count: Lajkovi
+            our_admins: Naši Administratori
+            our_moderators: Naši Moderatori
+            post_count: Objave
             simple_title: O nama
+            stat:
+                all_time: Oduvijek
+                last_7_days: 7 dana
+                last_30_days: 30 dana
+                last_day: 24 sata
+            stats: Statistika web stranice
+            title: O %{title}
+            topic_count: Teme
+            user_count: Učlanjenja
         action_codes:
             archived:
                 disabled: Ponovno otvoreno %{when}
@@ -398,6 +413,11 @@ hr:
     most_recent_poster: Najnoviji poster
     next_page: slijedeća stranica →
     not_found: Zatraženi URL ili izvor nije moguće pronaći.
+    not_in_group:
+        join_group: Pristupi grupi
+        request_membership: Zahtjev za članstvo
+        title_category: Morate zatražiti članstvo u grupi '%{group}' da biste vidjeli ovu kategoriju.
+        title_topic: Morate zatražiti članstvo u grupi '%{group}' da biste vidjeli ovu temu.
     not_logged_in: Morate biti prijavljeni da to napravite.
     original_poster: Originalni plakat
     page_not_found:

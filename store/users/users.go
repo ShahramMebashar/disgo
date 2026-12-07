@@ -194,16 +194,37 @@ type Group struct {
 // user.groups.order(:id).visible_groups(nil).members_visible_groups(nil),
 // the real groups whose visibility and membership are public.
 func PublicGroups(ctx context.Context, userID int64) ([]Group, error) {
-	return db.Select[Group](ctx, `select g.id, g.automatic, g.name, g.user_count, g.mentionable_level, g.messageable_level,
-			g.visibility_level, g.primary_group, g.title, g.grant_trust_level, g.flair_icon, fu.url as flair_upload_url,
-			g.flair_bg_color, g.flair_color, g.bio_cooked, g.public_admission, g.public_exit, g.allow_membership_requests,
-			g.full_name, g.default_notification_level, g.membership_request_template, g.members_visibility_level,
-			g.publish_read_state
+	return db.Select[Group](ctx, `select `+groupColumns+`
 		from groups g
 		join group_users gu on gu.group_id = g.id and gu.user_id = ?
 		left join uploads fu on fu.id = g.flair_upload_id
 		where g.id > 0 and g.id not in (4, 5) and g.visibility_level = 0 and g.members_visibility_level = 0
 		order by g.id, g.name asc`, userID)
+}
+
+// groupColumns are Group's columns for groups g (flair upload fu).
+const groupColumns = `g.id, g.automatic, g.name, g.user_count, g.mentionable_level, g.messageable_level,
+	g.visibility_level, g.primary_group, g.title, g.grant_trust_level, g.flair_icon, fu.url as flair_upload_url,
+	g.flair_bg_color, g.flair_color, g.bio_cooked, g.public_admission, g.public_exit, g.allow_membership_requests,
+	g.full_name, g.default_notification_level, g.membership_request_template, g.members_visibility_level,
+	g.publish_read_state`
+
+// AccessGroup is Category#access_category_via_group (and
+// Topic#access_topic_via_group for the topic's category): a group with
+// access to the category that admits members or takes requests, nil when
+// none does.
+func AccessGroup(ctx context.Context, categoryID int64) (*Group, error) {
+	rows, err := db.Select[Group](ctx, `select `+groupColumns+`
+		from groups g
+		inner join category_groups on category_groups.group_id = g.id
+		left join uploads fu on fu.id = g.flair_upload_id
+		where (category_groups.category_id = ?) and (g.public_admission or g.allow_membership_requests)
+		order by g.allow_membership_requests
+		limit 1`, categoryID)
+	if err != nil || len(rows) == 0 {
+		return nil, err
+	}
+	return &rows[0], nil
 }
 
 // TopicPostCount is Post.secured(guardian).where(topic_id:, user_id:).count:

@@ -261,6 +261,7 @@ da:
             - Oktober
             - November
             - December
+    deleted_topic: Ups! Dette emne er blevet slettet og er ikke længere tilgængeligt.
     excerpt_image: billede
     flagging:
         user_must_edit: <p>Dette indlæg er blevet anmeldt af fællesskabet, og er midlertidigt skjult.</p>
@@ -287,7 +288,21 @@ da:
     invalid_params: 'Du leverede ugyldige parametre til anmodningen: %{message}'
     js:
         about:
+            active_user_count: Aktive brugere
+            like_count: Synes godt om
+            our_admins: Vores Administratorer
+            our_moderators: Vores Moderatorer
+            post_count: Indlæg
             simple_title: Om
+            stat:
+                all_time: Altid
+                last_7_days: 7 dage
+                last_30_days: 30 dage
+                last_day: 24 timer
+            stats: Webstedsstatistikker
+            title: Om %{title}
+            topic_count: Emner
+            user_count: Tilmeldinger
         action_codes:
             archived:
                 disabled: Fjernet fra arkivet %{when}
@@ -433,6 +448,11 @@ da:
     most_recent_poster: Seneste forfatter
     next_page: næste side →
     not_found: Den anmodede URL eller ressource kunne ikke findes.
+    not_in_group:
+        join_group: Bliv medlem af gruppen
+        request_membership: Anmod om medlemskab
+        title_category: Du skal anmode om medlemskab til gruppen %{group}, for at se denne kategori.
+        title_topic: Du skal anmode om medlemskab af gruppen '%{group}' for at se dette emne.
     not_logged_in: Du skal logge på for at kunne dette.
     original_poster: Oprindelig forfatter
     page_not_found:

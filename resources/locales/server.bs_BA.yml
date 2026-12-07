@@ -96,7 +96,14 @@ bs_BA:
         topic_page_title_post_number_by_user: '#%{post_number} od %{username}'
     js:
         about:
+            like_count: Sviđanja
+            our_admins: Naši administratori
+            our_moderators: Naši moderatori
+            post_count: Objave
             simple_title: O nama
+            stats: Statistika sajta
+            title: O Nama %{title}
+            topic_count: Tema
         action_codes:
             archived:
                 disabled: Dearhiviran %{when}
@@ -227,6 +234,8 @@ bs_BA:
     log_in: Uloguj se
     most_recent_poster: Posljednji Autor
     next_page: next page →
+    not_in_group:
+        join_group: Pridruži se grupi
     not_logged_in: You need to be logged in to do that.
     original_poster: Originalni Autor
     page_not_found:

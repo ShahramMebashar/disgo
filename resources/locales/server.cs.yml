@@ -277,6 +277,7 @@ cs:
             - říjen
             - listopad
             - prosinec
+    deleted_topic: Jejda! Toto téma bylo smazáno a již není k dispozici.
     excerpt_image: obrázek
     flagging:
         user_must_edit: <p>Tento příspěvek byl nahlášen komunitou a je dočasně skrytý.</p>
@@ -313,7 +314,21 @@ cs:
     invalid_params: 'Do požadavku jste zadali neplatné parametry: %{message}'
     js:
         about:
+            active_user_count: Aktivní uživatelé
+            like_count: Líbí se
+            our_admins: Naši správci
+            our_moderators: Naši moderátoři
+            post_count: Příspěvky
             simple_title: O tomto webu
+            stat:
+                all_time: Za celou dobu
+                last_7_days: 7 dní
+                last_30_days: 30 dní
+                last_day: 24 hodin
+            stats: Statistiky webu
+            title: O %{title}
+            topic_count: Témata
+            user_count: Registrace
         action_codes:
             archived:
                 disabled: Odarchivováno %{when}
@@ -485,6 +500,11 @@ cs:
     most_recent_poster: Poslední přispěvatel
     next_page: další strana →
     not_found: Požadovanou adresu URL nebo prostředek se nepodařilo najít.
+    not_in_group:
+        join_group: Přidat se ke skupině
+        request_membership: Požádat o členství
+        title_category: Pro zobrazení této kategorie musíte požádat o členství ve skupině '%{group}'.
+        title_topic: Pro zobrazení tohoto tématu musíte požádat o členství ve skupině '%{group}'.
     not_logged_in: Na tuto akci musíte být přihlášení.
     original_poster: Autor tématu
     page_forbidden:

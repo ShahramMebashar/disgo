@@ -285,7 +285,21 @@ te:
     invalid_access: అభ్యర్థించిన వనరు వీక్షించడానికి మీకు అనుమతి లేదు.
     js:
         about:
+            active_user_count: క్రియాశీల సభ్యులు
+            like_count: ఇష్టాలు
+            our_admins: మా నిర్వాహకులు
+            our_moderators: మా నిర్వాహకులు
+            post_count: పోస్ట్‌లు
             simple_title: మా సంఘం గురించి
+            stat:
+                all_time: ఎప్పటికీ
+                last_7_days: 7 రోజులు
+                last_30_days: 30 రోజులు
+                last_day: 24 గంటలు
+            stats: సైటు గణాంకాలు
+            title: '%{title} గురించి'
+            topic_count: విషయాలు
+            user_count: మంది చేరారు
         action_codes:
             archived:
                 disabled: '%{when} పునరుద్ధరించబడింది'
@@ -435,6 +449,9 @@ te:
     most_recent_poster: ఇటీవలి పోస్టర్
     next_page: తరువాతి పుట →
     not_found: అభ్యర్థించిన URL లేదా వనరు దొరకలేదు.
+    not_in_group:
+        join_group: సమూహంలో చేరండి
+        request_membership: సభ్యత్వాన్ని అభ్యర్థించండి
     not_logged_in: 'మీరు లాగిన్ అయి ఉండాలి. '
     original_poster: మూల టపా రచయిత
     page_not_found:

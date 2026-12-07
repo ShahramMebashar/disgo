@@ -6,9 +6,7 @@ import { test, expect } from '../fixtures';
 
 test.use({ fixture: 'basic' });
 
-const REF = 'http://localhost:9292';
-
-test('/about boots the app and renders its header', async ({ page, request }, testInfo) => {
+test('/about boots the app and renders its header', async ({ page, request }) => {
   // The compiled CSS links fonts at the base URL (http://localhost, port 80),
   // which neither test server listens on: serve them from the page's server.
   await page.route('http://localhost/fonts/**', async (route) => {
@@ -16,13 +14,6 @@ test('/about boots the app and renders its header', async ({ page, request }, te
     const res = await request.get(url.pathname + url.search);
     await route.fulfill({ response: res, headers: { ...res.headers(), 'access-control-allow-origin': '*' } });
   });
-  if (testInfo.project.name === 'disgo') {
-    // The about JSON is ported with M1 Task 14; until then the page reads the
-    // reference's, so this spec exercises Disgo's layout and boot only.
-    await page.route('**/about.json', async (route) => {
-      await route.fulfill({ response: await request.get(`${REF}/about.json`) });
-    });
-  }
   const errors: string[] = [];
   page.on('console', (msg) => {
     if (msg.type() === 'error') errors.push(msg.text());

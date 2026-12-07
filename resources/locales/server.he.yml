@@ -280,6 +280,7 @@ he:
             - אוקטובר
             - נובמבר
             - דצמבר
+    deleted_topic: אופס! נושא זה נמחק ואינו זמין עוד.
     excerpt_image: תמונה
     flagging:
         user_must_edit: <p>פוסט זה סומן על ידי הקהילה וכרגע מוסתר באופן זמני.</p>
@@ -316,7 +317,21 @@ he:
     invalid_params: 'סיפקת משתנים שגויים לבקשה: %{message}'
     js:
         about:
+            active_user_count: משתמשים פעילים
+            like_count: לייקים
+            our_admins: המנהלים שלנו
+            our_moderators: המפקחים שלנו
+            post_count: פוסטים
             simple_title: על אודות
+            stat:
+                all_time: מאז ומעולם
+                last_7_days: 7 ימים
+                last_30_days: 30 ימים
+                last_day: 24 שעות
+            stats: סטטיסטיקת אתר
+            title: על %{title}
+            topic_count: נושאים
+            user_count: הרשמות
         action_codes:
             archived:
                 disabled: יצא מהארכיון ב־%{when}
@@ -481,6 +496,11 @@ he:
     most_recent_poster: המפרסמים האחרונים
     next_page: עמוד הבא ←
     not_found: המשאב או הכתובת שביקשת לא נמצאים.
+    not_in_group:
+        join_group: הצטרפות לקבוצה
+        request_membership: בקשת חברות
+        title_category: עליך לבקש חברות בקבוצה ‚%{group}’ כדי לצפות בקטגוריה זו.
+        title_topic: עליך לבקש חברות בקבוצה ‚%{group}’ כדי לצפות בנושא הזה.
     not_logged_in: עליך להיכנס למערכת כדי לבצע פעולה זו.
     original_poster: מפרסמים מקוריים
     page_forbidden:

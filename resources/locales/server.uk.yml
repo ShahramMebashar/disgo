@@ -286,6 +286,7 @@ uk:
             - Жовтень
             - Листопад
             - Грудень
+    deleted_topic: Отакої! Цю тему видалено і вона більше не доступна.
     excerpt_image: зображення
     flagging:
         user_must_edit: <p>Цей допис був позначений спам-прапорцем спільнотою та тимчасово прихований.</p>
@@ -328,7 +329,21 @@ uk:
     invalid_params: 'Ви вказали неприпустимі параметри запиту: %{message}'
     js:
         about:
+            active_user_count: Активні користувачі
+            like_count: Вподобання
+            our_admins: Наші адміністратори
+            our_moderators: Наші модератори
+            post_count: Дописи
             simple_title: Інформація
+            stat:
+                all_time: За весь час
+                last_7_days: 7 днів
+                last_30_days: 30 днів
+                last_day: 24 години
+            stats: Статистика
+            title: Інформація про %{title}
+            topic_count: Теми
+            user_count: Реєстрації
         action_codes:
             archived:
                 disabled: Розархівовано %{when}
@@ -502,6 +517,11 @@ uk:
     most_recent_poster: Автор останнього допису
     next_page: наступна сторінка →
     not_found: Потрібну URL-адресу або ресурс не знайдено.
+    not_in_group:
+        join_group: Приєднатись до групи
+        request_membership: Запит на членство
+        title_category: Вам потрібно подати запит на членство в групі «%{group}», щоб побачити цей розділ.
+        title_topic: Вам потрібно подати запит на членство в групі «%{group}», щоб переглянути цю тему.
     not_logged_in: Для цього вам потрібно увійти в систему.
     original_poster: Перший дописувач
     page_forbidden:

@@ -269,6 +269,7 @@ fi:
             - Lokakuu
             - Marraskuu
             - Joulukuu
+    deleted_topic: Ketju on poistettu eikä ole enää saatavilla.
     excerpt_image: kuva
     flagging:
         user_must_edit: <p>Tämä viesti on liputettu ja on siksi piilotettu väliaikaisesti.</p>
@@ -305,7 +306,21 @@ fi:
     invalid_params: 'Annoit virheelliset parametrit pyyntöön: %{message}'
     js:
         about:
+            active_user_count: Aktiivisia käyttäjiä
+            like_count: Tykkäyksiä
+            our_admins: Ylläpitäjät
+            our_moderators: Valvojat
+            post_count: Viestejä
             simple_title: Tietoa
+            stat:
+                all_time: Kaikilta ajoilta
+                last_7_days: 7 päivää
+                last_30_days: 30 päivää
+                last_day: 24 tuntia
+            stats: Sivuston tilastot
+            title: Tietoja kohteesta %{title}
+            topic_count: Ketjuja
+            user_count: Rekisteröitymiset
         action_codes:
             archived:
                 disabled: Palautettu arkistosta %{when}
@@ -463,6 +478,11 @@ fi:
     most_recent_poster: Uusin kirjoittaja
     next_page: seuraava sivu →
     not_found: Pyydettyä URL-osoitetta tai resurssia ei löytynyt.
+    not_in_group:
+        join_group: Liity ryhmään
+        request_membership: Hae jäsenyyttä
+        title_category: Tämän alueen näkeminen vaatii jäsenyyden ryhmässä %{group}.
+        title_topic: Ketjun lukeminen vaatii jäsenyyden ryhmässä '%{group}'.
     not_logged_in: Sinun täytyy kirjautua sisään ensin.
     original_poster: Alkuperäinen kirjoittaja
     page_forbidden:

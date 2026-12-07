@@ -274,6 +274,7 @@ ja:
             - 10 月
             - 11 月
             - 12 月
+    deleted_topic: おっとっと！このトピックは削除されたため、利用できなくなりました。
     excerpt_image: 画像
     flagging:
         user_must_edit: <p>この投稿はコミュニティーから通報されたため、一時的に非表示にされています。</p>
@@ -310,7 +311,21 @@ ja:
     invalid_params: 'リクエストに無効なパラメーターを指定しました: %{message}'
     js:
         about:
+            active_user_count: アクティブユーザー数
+            like_count: 「いいね！」数
+            our_admins: 管理者
+            our_moderators: モデレーター
+            post_count: 投稿
             simple_title: サイト情報
+            stat:
+                all_time: 全期間
+                last_7_days: 7 日間
+                last_30_days: 30日間
+                last_day: 24 時間
+            stats: サイトの統計
+            title: '%{title}について'
+            topic_count: トピック
+            user_count: 登録数
         action_codes:
             archived:
                 disabled: 'アーカイブを解除されました: %{when}'
@@ -461,6 +476,11 @@ ja:
     most_recent_poster: 最も最近の投稿者
     next_page: 次のページ →
     not_found: リクエストされた URL またはリソースは見つかりませんでした。
+    not_in_group:
+        join_group: グループに参加
+        request_membership: メンバーシップをリクエスト
+        title_category: このカテゴリを閲覧するには、'%{group}' グループにメンバーシップをリクエストする必要があります。
+        title_topic: このトピックを閲覧するには、'%{group}' グループにメンバーシップをリクエストする必要があります。
     not_logged_in: この操作を行うにはログインしてください。
     original_poster: 元の投稿者
     page_forbidden:

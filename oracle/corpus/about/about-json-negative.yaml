@@ -1,9 +1,0 @@
-id: about-json-negative
-units: ["route:GET /about"]
-expect: mismatch
-request:
-  method: GET
-  path: /about.json
-compare:
-  status: true
-  body: json

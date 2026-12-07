@@ -1,4 +1,4 @@
-// Derived from Discourse app/serializers/basic_user_serializer.rb, app/serializers/user_card_serializer.rb, app/serializers/user_serializer.rb, app/serializers/basic_group_serializer.rb, app/models/user.rb (user_fields, featured_user_badges) and app/models/user_field.rb (cast_value) (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07.
+// Derived from Discourse app/serializers/basic_user_serializer.rb, app/serializers/user_card_serializer.rb, app/serializers/user_serializer.rb, app/serializers/basic_group_serializer.rb, app/models/user.rb (user_fields, featured_user_badges) and app/models/user_field.rb (cast_value) (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-08.
 
 package users
 
@@ -16,6 +16,7 @@ import (
 	"app/domain/guardian"
 	"app/domain/i18n"
 	"app/domain/rbjson"
+	"app/domain/settings"
 	"app/domain/user"
 	storeposts "app/store/posts"
 	"app/store/topics"
@@ -109,15 +110,20 @@ func (h *handler) trusted(p *users.Profile) bool {
 	return (p.Admin || p.Moderator || p.Staged || p.TrustLevel >= guardian.TrustLevelBasic) && !p.Suspended(h.now)
 }
 
-// basicUser is BasicUserSerializer (user status is not ported: it needs
-// enable_user_status and a status, which no fixture has).
+// basicUser is BasicUser for the request.
 func (h *handler) basicUser(id int64, username string, name *string, uploadedAvatarID *int64) rbjson.Object {
+	return BasicUser(h.avatar, id, username, name, uploadedAvatarID)
+}
+
+// BasicUser is BasicUserSerializer's attributes (user status is not
+// ported: it needs enable_user_status and a status, which no fixture has).
+func BasicUser(x user.Context, id int64, username string, name *string, uploadedAvatarID *int64) rbjson.Object {
 	o := rbjson.Object{{Key: "id", Val: id}, {Key: "username", Val: username}}
-	if h.s.Bool("enable_names") {
+	if x.Settings.Bool("enable_names") {
 		o = append(o, rbjson.Member{Key: "name", Val: nullable(name)})
 	}
 	return append(o, rbjson.Member{Key: "avatar_template",
-		Val: user.AvatarTemplate(h.avatar, user.Avatar{ID: id, Username: username, UploadedAvatarID: uploadedAvatarID})})
+		Val: user.AvatarTemplate(x, user.Avatar{ID: id, Username: username, UploadedAvatarID: uploadedAvatarID})})
 }
 
 func (h *handler) basicProfile(p *users.Profile) rbjson.Object {
@@ -294,21 +300,28 @@ func (h *handler) userJSON(x *profile) rbjson.Object {
 	return append(o, rbjson.Member{Key: "invited_by", Val: invitedBy}, rbjson.Member{Key: "groups", Val: groups})
 }
 
-// basicGroup is BasicGroupSerializer for an anonymous visitor: the group's
-// visibility and membership are public, so its members can be seen.
+// basicGroup is BasicGroup for the request.
 func (h *handler) basicGroup(g *users.Group) rbjson.Object {
+	return BasicGroup(h.s, h.g, g)
+}
+
+// BasicGroup is BasicGroupSerializer for a principal in no group: no
+// owner, membership or edit attributes; user_count when the guardian may
+// see the members.
+func BasicGroup(s *settings.Settings, gd *guardian.Guardian, g *users.Group) rbjson.Object {
+	canSeeMembers := gd.CanSeeGroupMembers(g.MembersVisibilityLevel)
 	o := rbjson.Object{{Key: "id", Val: g.ID}, {Key: "automatic", Val: g.Automatic}, {Key: "name", Val: g.Name}}
 	auto := autoGroupName(g.ID)
 	if g.Automatic {
 		var display any
 		if auto != "" {
-			display = i18n.T(h.s.String("default_locale"), "groups.default_names."+auto, nil)
+			display = i18n.T(s.String("default_locale"), "groups.default_names."+auto, nil)
 		}
 		o = append(o, rbjson.Member{Key: "display_name", Val: display})
 	}
 	bio := g.BioCooked
 	if auto != "" {
-		d := i18n.T(h.s.String("default_locale"), "groups.default_descriptions."+auto, nil)
+		d := i18n.T(s.String("default_locale"), "groups.default_descriptions."+auto, nil)
 		bio = &d
 	}
 	var bioExcerpt any
@@ -319,8 +332,10 @@ func (h *handler) basicGroup(g *users.Group) rbjson.Object {
 	if f := compatposts.FlairURL(&topics.Group{FlairIcon: g.FlairIcon, FlairUploadURL: g.FlairUploadURL}); f != "" {
 		flairURL = f
 	}
+	if canSeeMembers {
+		o = append(o, rbjson.Member{Key: "user_count", Val: g.UserCount})
+	}
 	return append(o,
-		rbjson.Member{Key: "user_count", Val: g.UserCount},
 		rbjson.Member{Key: "mentionable_level", Val: nullable(g.MentionableLevel)},
 		rbjson.Member{Key: "messageable_level", Val: nullable(g.MessageableLevel)},
 		rbjson.Member{Key: "visibility_level", Val: g.VisibilityLevel},
@@ -335,7 +350,7 @@ func (h *handler) basicGroup(g *users.Group) rbjson.Object {
 		rbjson.Member{Key: "default_notification_level", Val: g.DefaultNotificationLevel},
 		rbjson.Member{Key: "membership_request_template", Val: nullable(g.MembershipRequestTemplate)},
 		rbjson.Member{Key: "members_visibility_level", Val: g.MembersVisibilityLevel},
-		rbjson.Member{Key: "can_see_members", Val: true},
+		rbjson.Member{Key: "can_see_members", Val: canSeeMembers},
 		rbjson.Member{Key: "publish_read_state", Val: g.PublishReadState})
 }
 

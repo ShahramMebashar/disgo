@@ -44,6 +44,7 @@ func Bare(route *routing.Router, cfg *config.Config) {
 	route.Get("/session/csrf", session.CSRF)
 	route.Get("/session/csrf.json", session.CSRF)
 	route.Get("/about", about.Index)
+	route.Get("/about.json", about.Index)
 	registerUsers(route)
 	registerLists(route)
 	route.Get("/t/{path...}", topics.Route)

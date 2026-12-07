@@ -281,6 +281,7 @@ es:
             - Octubre
             - Noviembre
             - Diciembre
+    deleted_topic: ¡Ups! Este tema se ha eliminado y ya no está disponible.
     excerpt_image: imagen
     flagging:
         user_must_edit: <p>Esta publicación fue denunciada por la comunidad y se encuentra oculta temporalmente.</p>
@@ -319,7 +320,21 @@ es:
     invalid_params: 'Has proporcionado parámetros no válidos para la solicitud: %{message}'
     js:
         about:
+            active_user_count: Usuarios activos
+            like_count: Me gusta
+            our_admins: Nuestros administradores
+            our_moderators: Nuestros moderadores
+            post_count: Publicaciones
             simple_title: Acerca de
+            stat:
+                all_time: Siempre
+                last_7_days: 7 días
+                last_30_days: 30 días
+                last_day: 24 horas
+            stats: Estadísticas del sitio
+            title: Acerca de %{title}
+            topic_count: Temas
+            user_count: Inscripciones
         action_codes:
             archived:
                 disabled: Desarchivado %{when}
@@ -477,6 +492,11 @@ es:
     most_recent_poster: Autor más reciente
     next_page: página siguiente →
     not_found: No se pudo encontrar la URL o recurso solicitado.
+    not_in_group:
+        join_group: Unirse al grupo
+        request_membership: Solicitar membresía
+        title_category: Necesitas solicitar formar parte del grupo «%{group}» para ver esta categoría.
+        title_topic: Necesitas solicitar formar parte del grupo «%{group}» para ver este tema
     not_logged_in: Tienes que iniciar sesión para hacer eso.
     original_poster: Autor original
     page_forbidden:

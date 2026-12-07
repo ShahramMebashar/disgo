@@ -1,0 +1,17 @@
+# Settings the about JSON reads: contact details, names, the hidden groups
+# (moderators hidden from the admins list are ignored) and the visitor stats.
+id: about-json-settings
+units: ["route:GET /about", "action:about#index", "serializer:about_serializer"]
+fixture: anon
+settings:
+  contact_email: "staff@disgo.test"
+  contact_url: "https://example.com/contact"
+  site_description: "A <b>forum</b> & more"
+  enable_names: false
+  about_page_hidden_groups: "2"
+  display_eu_visitor_stats: true
+request:
+  path: /about.json
+compare:
+  status: true
+  body: json

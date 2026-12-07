@@ -206,7 +206,14 @@ sw:
     invalid_params: 'Umeandika kipengele batili kwenye ombi: %{message}'
     js:
         about:
+            like_count: Upendo
+            our_admins: Viongozi Wetu
+            our_moderators: Wasimamizi Wetu
+            post_count: Machapisho
             simple_title: 'Kuhusu '
+            stats: Takwimu za tovuti.
+            title: Kuhusu %{title}
+            topic_count: Mada
         action_codes:
             archived:
                 disabled: Imeondolewa kwenye hifadhi %{when}

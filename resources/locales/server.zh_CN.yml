@@ -283,6 +283,7 @@ zh_CN:
             - 10 月
             - 11 月
             - 12 月
+    deleted_topic: 糟糕！此话题已被删除且不再可用。
     excerpt_image: 图片
     flagging:
         user_must_edit: <p>此帖子已被社区举报，现已被临时隐藏。</p>
@@ -325,7 +326,21 @@ zh_CN:
     invalid_params: 您为请求提供了无效参数：%{message}
     js:
         about:
+            active_user_count: 活跃用户
+            like_count: 赞
+            our_admins: 我们的管理员
+            our_moderators: 我们的版主
+            post_count: 帖子
             simple_title: 关于
+            stat:
+                all_time: 所有时间
+                last_7_days: 7 天
+                last_30_days: 30 天
+                last_day: 24 小时
+            stats: 网站统计信息
+            title: 关于%{title}
+            topic_count: 话题
+            user_count: 注册
         action_codes:
             archived:
                 disabled: '%{when}取消归档'
@@ -478,6 +493,11 @@ zh_CN:
     most_recent_poster: 最新发帖人
     next_page: 下一页 →
     not_found: 找不到请求的 URL 或资源。
+    not_in_group:
+        join_group: 加入群组
+        request_membership: 请求成员资格
+        title_category: 您需要请求加入 `%{group}` 群组才能查看此类别。
+        title_topic: 您需要请求加入 `%{group}` 群组才能查看此话题。
     not_logged_in: 您需要登录才能执行此操作。
     original_poster: 原始发帖人
     page_forbidden:

@@ -271,7 +271,21 @@ hy:
     invalid_params: Դուք առաջարկել եք անվավեր պարամետրեր հարման համար՝ %{message}
     js:
         about:
+            active_user_count: Ակտիվ օգտատերեր
+            like_count: Հավանումներ
+            our_admins: Մեր Ադմինները
+            our_moderators: Մեր Մոդերատորները
+            post_count: Գրառում
             simple_title: Մեր Մասին
+            stat:
+                all_time: Ամբողջ ժամանակ
+                last_7_days: Վերջին 7 օրվա
+                last_30_days: Վերջին 30 օրվա
+                last_day: Վերջին 24 ժամվա
+            stats: Կայքի Վիճակագրություն
+            title: ' %{title}-ի մասին'
+            topic_count: Թեմաներ
+            user_count: Գրանցումներ
         action_codes:
             archived:
                 disabled: Ապարխիվացվել է %{when}

@@ -1,0 +1,14 @@
+# A browser loads /about on the anon fixture: the application layout with
+# the anonymous preload; the about content is for crawlers only.
+id: about-html
+units: ["route:GET /about", "action:about#index"]
+fixture: anon
+request:
+  path: /about
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Discourse-Route, Content-Type, Cache-Control]
+  body: html+preload

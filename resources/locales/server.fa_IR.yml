@@ -189,6 +189,7 @@ fa_IR:
             - اکتبر
             - نوامبر
             - دسامبر
+    deleted_topic: متاسفیم! این موضوع حذف شده است و دیگر در دسترس نیست.
     excerpt_image: تصویر
     flagging:
         user_must_edit: <p>این نوشته توسط انجمن پرچم‌گذاری شده و به طور موقت مخفی است.</p>
@@ -230,7 +231,21 @@ fa_IR:
     invalid_params: 'شما پارامترهای نامعتبری را به درخواست ارائه کردید: %{message}'
     js:
         about:
+            active_user_count: کاربران فعال
+            like_count: پسند‌ها
+            our_admins: مدیران ارشد ما
+            our_moderators: مدیران ما
+            post_count: نوشته‌ها
             simple_title: درباره
+            stat:
+                all_time: همیشه
+                last_7_days: ۷ روزه
+                last_30_days: ۳۰ روزه
+                last_day: ۲۴ ساعت
+            stats: آمارهای سایت
+            title: درباره %{title}
+            topic_count: موضوعات
+            user_count: ثبت‌نام‌ها
         action_codes:
             archived:
                 disabled: در %{when} از بایگانی درآمد
@@ -382,6 +397,11 @@ fa_IR:
     most_recent_poster: جدیدترین نویسنده‌ها
     next_page: صفحه بعد ←
     not_found: URL یا منبع درخواست شده یافت نشد.
+    not_in_group:
+        join_group: پیوستن به گروه
+        request_membership: درخواست عضویت
+        title_category: برای مشاهده این دسته، نیازمند درخواست عضویت در گروه "%{group}" هستید.
+        title_topic: برای دیدن این موضوع نیازمند درخواست عضویت در گروه «%{group}» هستید.
     not_logged_in: برای انجام این‌کار شما باید وارد شوید.
     original_poster: نویسنده اصلی
     page_not_found:

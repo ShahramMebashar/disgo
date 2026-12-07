@@ -249,6 +249,7 @@ vi:
             - Tháng Mười
             - Tháng Mười Một
             - Tháng Mười Hai
+    deleted_topic: Ôi! Chủ đề này đã bị xóa và không còn khả dụng nữa.
     excerpt_image: hình ảnh
     flagging:
         user_must_edit: <p>Tút này đã bị báo cáo bởi cộng đồng và đang được ẩn tạm thời.</p>
@@ -275,7 +276,21 @@ vi:
     invalid_params: 'Bạn đã cung cấp các thông số không hợp lệ cho yêu cầu: %{message}'
     js:
         about:
+            active_user_count: Thành viên đang hoạt động
+            like_count: Lượt thích
+            our_admins: Các quản trị viên
+            our_moderators: Các quản trị viên
+            post_count: Các tút
             simple_title: Giới thiệu
+            stat:
+                all_time: Từ trước tới nay
+                last_7_days: 7 ngày
+                last_30_days: 30 ngày
+                last_day: 24 tiếng
+            stats: Thống kê trang
+            title: Giới thiệu về %{title}
+            topic_count: Các chủ đề
+            user_count: Thành viên mới
         action_codes:
             archived:
                 disabled: Đã bỏ lưu trữ %{when}
@@ -426,6 +441,11 @@ vi:
     most_recent_poster: Người Gửi Mới Đây
     next_page: trang sau →
     not_found: Không thể tìm thấy đường dẫn hoặc tài nguyên yêu cầu.
+    not_in_group:
+        join_group: Tham gia nhóm
+        request_membership: Yêu cầu tư cách thành viên
+        title_category: Bạn cần phải là thành viên của nhóm '%{group}' để xem chuyên mục này.
+        title_topic: Bạn cần yêu cầu thành viên của nhóm '%{group}' để xem chủ đề này.
     not_logged_in: Bạn cần phải đăng nhập để thực hiện việc đó.
     original_poster: Người viết gốc
     page_not_found:

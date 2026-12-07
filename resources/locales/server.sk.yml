@@ -270,6 +270,7 @@ sk:
             - Október
             - November
             - December
+    deleted_topic: Ups! Táto téma bola vymazaná a už nie je k dispozícii.
     excerpt_image: Obrázok
     flagging:
         user_must_edit: <p>Tento príspevok bol označený komunitou a je dočasne skrytý</p>
@@ -306,7 +307,21 @@ sk:
     invalid_params: 'Do požiadavky ste zadali neplatné parametre: %{message}'
     js:
         about:
+            active_user_count: Aktívni používatelia
+            like_count: Páči sa mi
+            our_admins: Naši admini
+            our_moderators: Naši moderátori
+            post_count: Príspevky
             simple_title: O fóre
+            stat:
+                all_time: Za celú dobu
+                last_7_days: 7 dní
+                last_30_days: 30 dní
+                last_day: 24 hodín
+            stats: Štatistiky stránky
+            title: O %{title}
+            topic_count: Témy
+            user_count: Registrácie
         action_codes:
             archived:
                 disabled: Odarchivované %{when}
@@ -478,6 +493,11 @@ sk:
     most_recent_poster: Najaktuálnejší prispievateľ
     next_page: nasledujúca stránka →
     not_found: Požadovaná URL alebo zdroj sa nenašiel
+    not_in_group:
+        join_group: Pridať sa do skupiny
+        request_membership: Žiadosť o členstvo
+        title_category: Ak chcete vidieť túto kategóriu, musíte požiadať o členstvo v skupine '%{group}'.
+        title_topic: Ak chcete vidieť túto tému, musíte požiadať o členstvo v skupine '%{group}'.
     not_logged_in: K tejto akcii musíte byť prihlásený.
     original_poster: Pôvodný autor
     page_forbidden:

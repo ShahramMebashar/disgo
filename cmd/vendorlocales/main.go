@@ -150,12 +150,15 @@ var (
 		"rate_limiter", "search.keyword_search_timeout", "flagging", "post.has_likes", "show_post_in_topic",
 		"rss_posts_in_topic", "reading_time", "reading_time_minutes", "likes", "likes_count", "inline_oneboxer",
 		"excerpt_image", "badges", "groups.default_names", "groups.default_descriptions",
+		"deleted_topic", "not_in_group",
 	}
 	clientKeys = []string{
 		"filters", "browser_update", "user.profile", "user.messages.inbox", "user.bookmarks",
 		"topic.create", "topic.create_long", "about.simple_title", "errors.reasons.forbidden",
 		"topic.title", "replies", "views", "activity", "user.avatar.name_and_description", "topic.list",
 		"categories.category", "action_codes",
+		"about.title", "about.our_admins", "about.our_moderators", "about.stats", "about.stat",
+		"about.topic_count", "about.post_count", "about.user_count", "about.active_user_count", "about.like_count",
 	}
 )
 

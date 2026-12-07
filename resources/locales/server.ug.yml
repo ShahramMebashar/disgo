@@ -269,6 +269,7 @@ ug:
             - ئۆكتەبىر
             - نويابىر
             - دېكابىر
+    deleted_topic: ئاپلا! بۇ تېما ئۆچۈرۈلگەن ھەمدە ئەمدى ئىشلەتكىلى بولمايدۇ.
     excerpt_image: سۈرەت
     flagging:
         user_must_edit: <p>بۇ يازمىنى جامائەت پاش قىلغان ھەمدە ۋاقىتلىق يوشۇرۇلغان.</p>
@@ -305,7 +306,21 @@ ug:
     invalid_params: 'ئىلتىماسقا ئىناۋەتسىز پارامېتىر تەمىنلىدىڭىز: %{message}'
     js:
         about:
+            active_user_count: ئاكتىپ ئىشلەتكۈچى
+            like_count: ياقتۇرۇش
+            our_admins: باشقۇرغۇچىمىز
+            our_moderators: رىياسەتچىمىز
+            post_count: يازما
             simple_title: ھەققىدە
+            stat:
+                all_time: ھەممە ۋاقىت
+                last_7_days: 7 كۈن
+                last_30_days: 30 كۈن
+                last_day: 24 سائەت
+            stats: بېكەت ستاتىستىكىسى
+            title: '%{title} ھەققىدە'
+            topic_count: تېما
+            user_count: تىزىملىتىڭ
         action_codes:
             archived:
                 disabled: '%{when} ئارخىپتىن چىقىدۇ'
@@ -464,6 +479,11 @@ ug:
     most_recent_poster: ئەڭ يېقىنقى يازما يوللىغۇچى
     next_page: كېيىنكى بەت ←
     not_found: ئىلتىماس قىلىنغان تور ئادرېسى ياكى مەنبە تېپىلمىدى.
+    not_in_group:
+        join_group: گۇرۇپپىغا قوشۇل
+        request_membership: ئەزالىق ئىلتىماسى
+        title_category: بۇ سەھىپىنى كۆرۈش ئۈچۈن «%{group}» گۇرۇپپىغا ئەزالىق ئىلتىماسى يوللاڭ
+        title_topic: بۇ تېمىنى كۆرۈش ئۈچۈن «%{group}» گۇرۇپپىغا ئەزالىق ئىلتىماسى يوللاڭ
     not_logged_in: بۇنى قىلىش ئۈچۈن تىزىمغا كىرىشىڭىز كېرەك.
     original_poster: ئەسلى يازما يوللىغۇچى
     page_forbidden:

@@ -245,6 +245,7 @@ lt:
             - Spalis
             - Lapkritis
             - Gruodis
+    deleted_topic: Oi! Ši tema buvo ištrinta ir nebepasiekiama.
     excerpt_image: paveikslėlis
     flagging:
         user_must_edit: <p>Šis įrašas buvo pažymėtas bendruomenės ir yra laikinai paslėptas.</p>
@@ -270,7 +271,21 @@ lt:
     invalid_params: 'Jūs pateikėte negaliojančius parametrus užklausai: %{message}'
     js:
         about:
+            active_user_count: Aktyvūs vartotojai
+            like_count: Patinka
+            our_admins: Mūsų Administratoriai
+            our_moderators: Mūsų Moderatoriai
+            post_count: Įrašai
             simple_title: Apie
+            stat:
+                all_time: Visą laiką
+                last_7_days: 7 dienos
+                last_30_days: 30 dienų
+                last_day: 24 valandos
+            stats: Svetainės statistika
+            title: Apie %{title}
+            topic_count: Temos
+            user_count: Registracijos
         action_codes:
             archived:
                 disabled: Nearchyvuota %{when}
@@ -443,6 +458,11 @@ lt:
     log_in: Prisijungti
     next_page: kitas puslapis →
     not_found: Nepavyko rasti prašomo URL ar šaltinio.
+    not_in_group:
+        join_group: Prisijungti prie grupės
+        request_membership: Prašyti narystės
+        title_category: Norėdami pamatyti šią kategoriją, turite paprašyti narystės “%{group}” grupėje.
+        title_topic: Norėdami pamatyti šią temą, turite paprašyti narystės “%{group}” grupėje.
     not_logged_in: Norint tęsti, jums reikia būti prisijungusiam.
     page_forbidden:
         title: Oi! Šis puslapis yra privatus.

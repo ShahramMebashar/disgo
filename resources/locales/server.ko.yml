@@ -265,6 +265,7 @@ ko:
             - 10월
             - 11월
             - 12월
+    deleted_topic: 이 주제는 삭제되었으며 더는 사용할 수 없습니다.
     excerpt_image: 이미지
     flagging:
         user_must_edit: <p>게시물이 신고되었기 때문에 일시적으로 보이지 않습니다.</p>
@@ -291,7 +292,21 @@ ko:
     invalid_params: 요청에 유효하지 않은 파라미터를 제공했습니다. %{message}
     js:
         about:
+            active_user_count: 활성 사용자
+            like_count: 좋아요
+            our_admins: 관리자
+            our_moderators: 관리자
+            post_count: 게시물
             simple_title: 정보
+            stat:
+                all_time: 전체
+                last_7_days: 7 일
+                last_30_days: 30일
+                last_day: 24시간
+            stats: 사이트 통계
+            title: '%{title}에 대해'
+            topic_count: 글
+            user_count: 가입하기
         action_codes:
             archived:
                 disabled: '%{when}에 보관 취소됨'
@@ -432,6 +447,11 @@ ko:
     most_recent_poster: 최근 게시자
     next_page: 다음 페이지 →
     not_found: 요청한 URL 또는 리소스를 찾을 수 없습니다.
+    not_in_group:
+        join_group: 그룹 가입
+        request_membership: 멤버십 신청
+        title_category: 이 카테고리를 보려면 '%{group}' 그룹의 멤버십을 요청해야 합니다.
+        title_topic: 이 주제를 보려면 '%{group}' 그룹의 멤버십을 요청해야 합니다.
     not_logged_in: 이 작업을 하려면 로그인이 필요합니다.
     original_poster: 원본 게시자
     page_forbidden:

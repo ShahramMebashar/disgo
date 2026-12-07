@@ -122,7 +122,21 @@ nb_NO:
     invalid_params: 'Du brukte feil parametre i forespørselen: %{message}'
     js:
         about:
+            active_user_count: Aktive brukere
+            like_count: Likes
+            our_admins: Våre administratorer
+            our_moderators: Våre moderatorer
+            post_count: Innlegg
             simple_title: Om
+            stat:
+                all_time: Hele tiden
+                last_7_days: 7 dager
+                last_30_days: 30 dager
+                last_day: 24 timer
+            stats: Nettstedsstatistikk
+            title: Om %{title}
+            topic_count: Emner
+            user_count: Påmeldinger
         action_codes:
             archived:
                 disabled: Arkivering opphevet %{when}
@@ -264,6 +278,8 @@ nb_NO:
     most_recent_poster: Ferskeste innlegg av
     next_page: neste side →
     not_found: Den etterspurte URL eller ressurs ble ikke funnet
+    not_in_group:
+        join_group: Bli medlem av gruppe
     not_logged_in: Du må være innlogget for å gjøre det.
     page_not_found:
         page_title: Side Ikke funnet

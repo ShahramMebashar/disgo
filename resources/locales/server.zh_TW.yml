@@ -283,6 +283,7 @@ zh_TW:
             - 十月
             - 十一月
             - 十二月
+    deleted_topic: 糟糕！此主題已被刪除，無法再使用。
     excerpt_image: 圖片
     flagging:
         user_must_edit: <p>此貼文已被社群檢舉，現已被臨時隱藏。</p>
@@ -325,7 +326,21 @@ zh_TW:
     invalid_params: 您為請求提供了無效參數：%{message}
     js:
         about:
+            active_user_count: 活躍使用者
+            like_count: 讚
+            our_admins: 我們的管理員
+            our_moderators: 我們的版主
+            post_count: 貼文
             simple_title: 關於
+            stat:
+                all_time: 一直以來
+                last_7_days: 7 天
+                last_30_days: 30 天
+                last_day: 24 小時
+            stats: 網站統計數據
+            title: 關於 %{title}
+            topic_count: 主題
+            user_count: 註冊
         action_codes:
             archived:
                 disabled: 於 %{when} 解除封存
@@ -478,6 +493,11 @@ zh_TW:
     most_recent_poster: 最新發帖人
     next_page: 下一頁 →
     not_found: 找不到請求的 URL 或資源。
+    not_in_group:
+        join_group: 加入群組
+        request_membership: 申請加入
+        title_category: 您需要申請加入「%{group}」群組才能查看此分類。
+        title_topic: 您需要申請加入「%{group}」群組才能查看此主題。
     not_logged_in: 您需要登錄才能執行此操作。
     original_poster: 原始發帖人
     page_forbidden:
