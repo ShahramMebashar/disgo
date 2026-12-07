@@ -10,6 +10,7 @@ et:
     guidelines_topic:
         guidelines_title: Juhised
     home_title: Avaleht
+    invalid_access: Päritud ressursi vaatamiseks puuduvad õigused.
     js:
         about:
             simple_title: Teave

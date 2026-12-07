@@ -1,0 +1,15 @@
+# redirect_to_login_if_required: an anonymous browser is sent to /login and
+# the profile URL is remembered in the destination_url cookie.
+id: html-u-summary-login-required
+units: ["route:GET /u/:username/summary", "action:users#summary"]
+fixture: basic
+settings:
+  login_required: true
+request:
+  path: /u/admin1/summary
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [Location, Set-Cookie]

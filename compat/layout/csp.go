@@ -13,16 +13,22 @@ const nonceAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz01234
 // newNonce is ContentSecurityPolicy.nonce: SecureRandom.alphanumeric(25).
 func newNonce() (string, error) { return alphanumeric(25) }
 
-// alphanumeric is SecureRandom.alphanumeric(n).
+// alphanumeric is SecureRandom.alphanumeric(n): uniform over the 62
+// characters (bytes of 248 and up are redrawn).
 func alphanumeric(n int) (string, error) {
-	b := make([]byte, n)
-	if _, err := rand.Read(b); err != nil {
-		return "", err
+	out := make([]byte, 0, n)
+	buf := make([]byte, n)
+	for len(out) < n {
+		if _, err := rand.Read(buf); err != nil {
+			return "", err
+		}
+		for _, c := range buf {
+			if c < 248 && len(out) < n { // 248 = 4 * 62
+				out = append(out, nonceAlphabet[int(c)%len(nonceAlphabet)])
+			}
+		}
 	}
-	for i := range b {
-		b[i] = nonceAlphabet[int(b[i])%len(nonceAlphabet)]
-	}
-	return string(b), nil
+	return string(out), nil
 }
 
 // csp is the Content-Security-Policy header with the default site settings

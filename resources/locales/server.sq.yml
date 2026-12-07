@@ -11,6 +11,7 @@ sq:
     guidelines_topic:
         guidelines_title: Udhëzimet
     home_title: Kryefaqja
+    invalid_access: Ju nuk jeni të drejta për të parë burimin e kërkuar.
     js:
         about:
             simple_title: Rreth Faqes

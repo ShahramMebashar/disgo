@@ -20,6 +20,7 @@ de:
     guidelines_topic:
         guidelines_title: Richtlinien
     home_title: Startseite
+    invalid_access: Du bist nicht berechtigt, die angeforderte Ressource anzuzeigen.
     js:
         about:
             simple_title: Über uns

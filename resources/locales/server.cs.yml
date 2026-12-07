@@ -13,6 +13,7 @@ cs:
     guidelines_topic:
         guidelines_title: Pokyny
     home_title: Domů
+    invalid_access: Nemáte oprávnění na zobrazení požadovaného zdroje.
     js:
         about:
             simple_title: O tomto webu

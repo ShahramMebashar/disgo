@@ -11,6 +11,7 @@ bg:
     guidelines_topic:
         guidelines_title: Насоки
     home_title: Начало
+    invalid_access: Вие нямате права да разглеждате този ресурс.
     js:
         about:
             simple_title: Относно

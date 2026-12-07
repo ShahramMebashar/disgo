@@ -11,6 +11,7 @@ te:
     guidelines_topic:
         guidelines_title: మార్గదర్శకాలు
     home_title: మొదటి పేజీ
+    invalid_access: అభ్యర్థించిన వనరు వీక్షించడానికి మీకు అనుమతి లేదు.
     js:
         about:
             simple_title: మా సంఘం గురించి

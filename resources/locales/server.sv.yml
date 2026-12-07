@@ -20,6 +20,7 @@ sv:
     guidelines_topic:
         guidelines_title: Riktlinjer
     home_title: Hem
+    invalid_access: Du har inte behörighet att visa den efterfrågade resursen.
     js:
         about:
             simple_title: Om

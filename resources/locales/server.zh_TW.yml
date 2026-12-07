@@ -20,6 +20,7 @@ zh_TW:
     guidelines_topic:
         guidelines_title: 準則
     home_title: 首頁
+    invalid_access: 您沒有權限檢視所要求的資源。
     js:
         about:
             simple_title: 關於

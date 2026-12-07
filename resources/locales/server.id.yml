@@ -12,6 +12,7 @@ id:
     guidelines_topic:
         guidelines_title: Panduan
     home_title: Beranda
+    invalid_access: Anda tidak diijinkan untuk melihat sumber yang diminta.
     js:
         about:
             simple_title: Tentang

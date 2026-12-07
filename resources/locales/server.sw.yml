@@ -13,6 +13,7 @@ sw:
     guidelines_topic:
         guidelines_title: Miongozo
     home_title: Nyumbani
+    invalid_access: Hauna ruhusa kuona rasilimali uliyoomba kuona.
     js:
         about:
             simple_title: 'Kuhusu '

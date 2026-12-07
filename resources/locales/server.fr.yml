@@ -20,6 +20,7 @@ fr:
     guidelines_topic:
         guidelines_title: Lignes directrices
     home_title: Accueil
+    invalid_access: L'accès à la ressource demandée n'est pas autorisé.
     js:
         about:
             simple_title: À propos

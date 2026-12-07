@@ -12,6 +12,7 @@ nb_NO:
     guidelines_topic:
         guidelines_title: Retningslinjer
     home_title: Hjem
+    invalid_access: Du har ingen tilgang til denne resurssen.
     js:
         about:
             simple_title: Om

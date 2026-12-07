@@ -13,6 +13,7 @@ pt:
     guidelines_topic:
         guidelines_title: Orientações
     home_title: Início
+    invalid_access: Não tem permissões para visualizar o recurso pedido.
     js:
         about:
             simple_title: Acerca

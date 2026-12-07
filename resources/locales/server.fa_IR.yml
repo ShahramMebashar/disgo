@@ -13,6 +13,7 @@ fa_IR:
     guidelines_topic:
         guidelines_title: راهنماها
     home_title: خانه
+    invalid_access: شما اجازه مشاهده منبع درخواست شده را ندارید.
     js:
         about:
             simple_title: درباره

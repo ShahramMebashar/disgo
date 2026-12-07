@@ -117,7 +117,7 @@ func fetch(c *http.Client, url string) ([]byte, error) {
 // that I18n.t reads on the server.
 var (
 	serverKeys = []string{
-		"powered_by_html", "log_in", "not_logged_in", "not_found",
+		"powered_by_html", "log_in", "not_logged_in", "not_found", "invalid_access",
 		"original_poster", "most_recent_poster", "frequent_poster", "recent_poster", "poster_description_joiner",
 		"rss_description", "page_not_found", "topics_in_category", "category.uncategorized_description",
 		"uncategorized_category_name", "post_action_types", "topic_flag_types", "archetypes", "category_types",

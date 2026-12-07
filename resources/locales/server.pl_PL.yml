@@ -20,6 +20,7 @@ pl_PL:
     guidelines_topic:
         guidelines_title: Wytyczne
     home_title: Strona główna
+    invalid_access: Nie jesteś uprawniony, by zobaczyć żądane źródło.
     js:
         about:
             simple_title: O stronie

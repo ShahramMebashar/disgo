@@ -13,6 +13,7 @@ hy:
     guidelines_topic:
         guidelines_title: Ուղեցույց
     home_title: Գլխավոր էջ
+    invalid_access: 'Դուք թույլտվություն չունեք դիտելու հարցված ռեսուրսը:'
     js:
         about:
             simple_title: Մեր Մասին

@@ -13,6 +13,7 @@ el:
     guidelines_topic:
         guidelines_title: Οδηγίες
     home_title: Αρχική Σελίδα
+    invalid_access: Δεν έχεις δικαίωμα να δεις τους πόρους που ζήτησες.
     js:
         about:
             simple_title: Σχετικά

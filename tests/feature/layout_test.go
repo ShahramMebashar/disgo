@@ -257,6 +257,12 @@ func TestUserSummaryHTML(t *testing.T) {
 		AssertHeader("X-Discourse-Route", "users/summary").
 		AssertHeader("X-Robots-Tag", "noindex")
 	c.Get("/u/nobody/summary").AssertStatus(404)
+	setSetting(t, c, "login_required", "t")
+	c.WithoutRedirects().Get("/u/admin1/summary").AssertStatus(302).AssertHeader("Location", "http://localhost/login")
+	r = c.WithHeader("X-Requested-With", "XMLHttpRequest").Get("/u/admin1/summary").AssertStatus(403)
+	if want := `{"errors":["You need to be logged in to do that."],"error_type":"not_logged_in"}`; r.Body != want {
+		t.Errorf("login required JSON = %s, want %s", r.Body, want)
+	}
 }
 
 // The exceptions app answers an unrouted JSON request with the bare error;

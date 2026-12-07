@@ -17,6 +17,7 @@ hu:
     guidelines_topic:
         guidelines_title: Irányelvek
     home_title: Kezdőlap
+    invalid_access: Nincs engedélye a kért erőforrás megtekintéséhez.
     js:
         about:
             simple_title: Névjegy

@@ -44,6 +44,8 @@ type Options struct {
 	Slug string
 	// Headers are extra response headers the action set before raising.
 	Headers [][2]string
+	// NotLoggedIn is Discourse::NotLoggedIn (403, not_logged_in).
+	NotLoggedIn bool
 }
 
 // NotFound answers a request no route matches (ExceptionsController#not_found).
@@ -116,7 +118,10 @@ func JSON(r *web.Request, o Options, extras bool) *web.Response {
 		return web.Fail(err)
 	}
 	typ, key := "not_found", "not_found"
-	if o.Status == http.StatusForbidden {
+	switch {
+	case o.NotLoggedIn:
+		o.Status, typ, key = http.StatusForbidden, "not_logged_in", "not_logged_in"
+	case o.Status == http.StatusForbidden:
 		typ, key = "invalid_access", "invalid_access"
 	}
 	out := rbjson.Object{{Key: "errors", Val: []string{i18n.T(sh.Locale, key, nil)}}, {Key: "error_type", Val: typ}}

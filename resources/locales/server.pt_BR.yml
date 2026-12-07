@@ -13,6 +13,7 @@ pt_BR:
     guidelines_topic:
         guidelines_title: Diretrizes
     home_title: Início
+    invalid_access: Você não tem permissão para ver o recurso pedido.
     js:
         about:
             simple_title: Sobre

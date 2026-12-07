@@ -19,6 +19,7 @@ es:
     guidelines_topic:
         guidelines_title: Directrices
     home_title: Inicio
+    invalid_access: No tienes permitido ver el recurso solicitado.
     js:
         about:
             simple_title: Acerca de

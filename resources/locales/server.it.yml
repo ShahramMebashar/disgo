@@ -13,6 +13,7 @@ it:
     guidelines_topic:
         guidelines_title: Linee Guida
     home_title: Home
+    invalid_access: Non hai il permesso di vedere la risorsa richiesta.
     js:
         about:
             simple_title: Informazioni

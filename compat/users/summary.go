@@ -16,6 +16,7 @@ import (
 	"app/compat/exceptions"
 	"app/compat/layout"
 	"app/compat/request"
+	compatsite "app/compat/site"
 	"app/domain/i18n"
 	"app/domain/user"
 	"app/store/users"
@@ -41,6 +42,12 @@ func Summary(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	g := sh.Guardian
+	if g.LoginRequired() { // redirect_to_login_if_required
+		if request.JSONFormat(r) || request.XHR(r) {
+			return exceptions.JSON(r, exceptions.Options{NotLoggedIn: true, Route: summaryRoute, Headers: noindex}, false)
+		}
+		return compatsite.RedirectToLogin(r)
+	}
 	if !g.PublicCanSeeProfiles() { // ensure_public_can_see_profiles!
 		return exceptions.Respond(r, exceptions.Options{Status: http.StatusForbidden, Route: summaryRoute, Headers: noindex})
 	}

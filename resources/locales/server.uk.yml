@@ -20,6 +20,7 @@ uk:
     guidelines_topic:
         guidelines_title: Настанови
     home_title: Головна
+    invalid_access: Вам заборонено переглядати запитуваний ресурс.
     js:
         about:
             simple_title: Інформація

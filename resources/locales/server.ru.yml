@@ -19,6 +19,7 @@ ru:
     guidelines_topic:
         guidelines_title: Рекомендации
     home_title: Главная
+    invalid_access: Вам не разрешено просматривать запрошенный ресурс.
     js:
         about:
             simple_title: О форуме

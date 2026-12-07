@@ -11,6 +11,7 @@ lt:
     guidelines_topic:
         guidelines_title: Instrukcijos
     home_title: Pradinis
+    invalid_access: Jums neleidžiama peržiūrėti prašomo šaltinio.
     js:
         about:
             simple_title: Apie

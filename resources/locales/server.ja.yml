@@ -13,6 +13,7 @@ ja:
     guidelines_topic:
         guidelines_title: ガイドライン
     home_title: ホーム
+    invalid_access: リクエストしたリソースの閲覧が許可されていません。
     js:
         about:
             simple_title: サイト情報

@@ -1,4 +1,4 @@
-// Derived from Rails ActionDispatch::Http::MimeNegotiation (MIT) as Discourse's ApplicationController uses it (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07.
+// Derived from Discourse app/controllers/application_controller.rb (check_xhr, rescue_discourse_actions) and the Rails ActionDispatch::Http::MimeNegotiation it relies on (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07.
 
 package request
 

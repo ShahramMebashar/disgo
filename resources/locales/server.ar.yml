@@ -20,6 +20,7 @@ ar:
     guidelines_topic:
         guidelines_title: الإرشادات
     home_title: الصفحة الرئيسية
+    invalid_access: غير مسموح لك بعرض المورد المطلوب.
     js:
         about:
             simple_title: نبذة

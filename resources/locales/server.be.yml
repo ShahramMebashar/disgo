@@ -13,6 +13,7 @@ be:
     guidelines_topic:
         guidelines_title: інструкцыі
     home_title: дома
+    invalid_access: Вы не дазваляецца праглядаць запытаны рэсурс.
     js:
         about:
             simple_title: Пра сайт

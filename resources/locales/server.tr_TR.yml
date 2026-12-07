@@ -19,6 +19,7 @@ tr_TR:
     guidelines_topic:
         guidelines_title: Kılavuz
     home_title: Ana Sayfa
+    invalid_access: İstenen kaynağı görüntüleme izniniz yok.
     js:
         about:
             simple_title: Hakkında

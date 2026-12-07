@@ -77,7 +77,10 @@ func wantsJSON(r *web.Request) bool {
 // branch (application_controller.rb:882-905): remember the URL in the
 // destination_url cookie and redirect to /login. The auth_immediately
 // branches are not modelled.
-func redirectToLogin(r *web.Request) *web.Response {
+func redirectToLogin(r *web.Request) *web.Response { return RedirectToLogin(r) }
+
+// RedirectToLogin is redirectToLogin for other controllers' HTML actions.
+func RedirectToLogin(r *web.Request) *web.Response {
 	base := strings.TrimSuffix(services.From(r.Context()).BaseURL, "/")
 	return web.Text("").WithStatus(302).
 		WithHeader("Location", base+"/login").

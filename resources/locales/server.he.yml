@@ -17,6 +17,7 @@ he:
     guidelines_topic:
         guidelines_title: הנחיות
     home_title: בית
+    invalid_access: אין לך הרשאות לצפות במשאב המבוקש.
     js:
         about:
             simple_title: על אודות

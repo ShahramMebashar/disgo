@@ -13,6 +13,7 @@ da:
     guidelines_topic:
         guidelines_title: Retningslinjer
     home_title: Hjem
+    invalid_access: Du har ikke tilladelse til at se den anmodede ressource.
     js:
         about:
             simple_title: Om

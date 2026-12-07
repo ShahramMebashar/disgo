@@ -20,6 +20,7 @@ en:
     guidelines_topic:
         guidelines_title: Guidelines
     home_title: Home
+    invalid_access: You are not permitted to view the requested resource.
     js:
         about:
             simple_title: About

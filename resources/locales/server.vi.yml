@@ -13,6 +13,7 @@ vi:
     guidelines_topic:
         guidelines_title: Hướng dẫn
     home_title: Trang chủ
+    invalid_access: Bạn không được phép xem tài nguyên đã yêu cầu.
     js:
         about:
             simple_title: Giới thiệu

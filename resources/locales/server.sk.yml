@@ -13,6 +13,7 @@ sk:
     guidelines_topic:
         guidelines_title: Pokyny
     home_title: Domov
+    invalid_access: Nemáte oprávnenie na zobrazenie požadovaných údajov!
     js:
         about:
             simple_title: O fóre

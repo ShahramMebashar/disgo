@@ -13,6 +13,7 @@ gl:
     guidelines_topic:
         guidelines_title: Directrices
     home_title: Inicio
+    invalid_access: Non ten permiso para ver o recurso solicitado.
     js:
         about:
             simple_title: Verbo de

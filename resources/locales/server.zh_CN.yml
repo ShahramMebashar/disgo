@@ -20,6 +20,7 @@ zh_CN:
     guidelines_topic:
         guidelines_title: 准则
     home_title: 首页
+    invalid_access: 您没有权限查看请求的资源。
     js:
         about:
             simple_title: 关于

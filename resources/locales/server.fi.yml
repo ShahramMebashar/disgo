@@ -13,6 +13,7 @@ fi:
     guidelines_topic:
         guidelines_title: Ohjeet
     home_title: Aloitus
+    invalid_access: Sinulla ei ole oikeutta nähdä pyydettyä resurssia.
     js:
         about:
             simple_title: Tietoa

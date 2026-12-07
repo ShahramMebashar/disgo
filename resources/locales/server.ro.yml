@@ -16,6 +16,7 @@ ro:
     guidelines_topic:
         guidelines_title: Reguli generale
     home_title: Acasă
+    invalid_access: Nu ai permisiunea să vezi această resursă.
     js:
         about:
             simple_title: Despre

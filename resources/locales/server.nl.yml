@@ -19,6 +19,7 @@ nl:
     guidelines_topic:
         guidelines_title: Richtlijnen
     home_title: Start
+    invalid_access: Je mag de opgevraagde bron niet bekijken.
     js:
         about:
             simple_title: Over
