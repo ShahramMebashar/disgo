@@ -166,3 +166,27 @@ func TestAnonUserActionsAndRestrictedFields(t *testing.T) {
 		t.Error("hide_suspension_reasons hides the reason from anon")
 	}
 }
+
+func TestAnonDeletedTopicVisibleIgnoringDeleted(t *testing.T) {
+	g := anon(t, nil)
+	deleted := guardian.TopicFacts{ID: 1, Category: &public, Visible: true, Deleted: true}
+	if g.CanSeeTopic(deleted) || !g.CanSeeTopicIgnoringDeleted(deleted) {
+		t.Error("a deleted public topic is hidden, but visible ignoring the deletion")
+	}
+	if g.CanSeeTopicIgnoringDeleted(guardian.TopicFacts{ID: 2, Category: &restricted, Deleted: true}) {
+		t.Error("a deleted restricted topic stays hidden")
+	}
+}
+
+func TestAnonAboutAndGroupMembers(t *testing.T) {
+	g := anon(t, nil)
+	if !g.CanSeeAboutStats() || !g.CanSeeSiteContactDetails() {
+		t.Error("anon sees the about stats and contact details")
+	}
+	if anon(t, settings.MapValues{"login_required": "t"}).CanSeeSiteContactDetails() {
+		t.Error("contact details are hidden while login is required")
+	}
+	if !g.CanSeeGroupMembers(0) || g.CanSeeGroupMembers(1) || g.CanSeeGroupMembers(2) || g.CanSeeGroupMembers(3) {
+		t.Error("anon sees only public group members")
+	}
+}

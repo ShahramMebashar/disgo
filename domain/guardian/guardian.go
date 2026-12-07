@@ -186,6 +186,13 @@ func (g *Guardian) CanSeeTopic(t TopicFacts) bool {
 	return g.CanSeeCategory(*t.Category)
 }
 
+// CanSeeTopicIgnoringDeleted is can_see_topic?(topic, false): whether the
+// topic would be visible were it not deleted.
+func (g *Guardian) CanSeeTopicIgnoringDeleted(t TopicFacts) bool {
+	t.Deleted = false
+	return g.CanSeeTopic(t)
+}
+
 // CanDiscoverTopic is topic_guardian.rb:280-283: unlisted topics are
 // readable by link but never offered in lists.
 func (g *Guardian) CanDiscoverTopic(t TopicFacts) bool {
@@ -245,6 +252,34 @@ func (g *Guardian) canSeeHiddenPost() bool {
 		return false
 	}
 	return g.user.InAnyGroups(g.s.GroupListMap("hidden_post_visible_groups"))
+}
+
+// CanSeeAboutStats is guardian.rb:665-667.
+func (g *Guardian) CanSeeAboutStats() bool { return true }
+
+// CanSeeSiteContactDetails is guardian.rb:669-671.
+func (g *Guardian) CanSeeSiteContactDetails() bool {
+	return !g.s.Bool("login_required") || !g.user.Anonymous()
+}
+
+// Group visibility levels (Group.visibility_levels).
+const (
+	groupVisibilityPublic        = 0
+	groupVisibilityLoggedOnUsers = 1
+	groupVisibilityMembers       = 2
+	groupVisibilityStaff         = 3
+)
+
+// CanSeeGroupMembers is guardian.rb:315-330 for a principal in no group
+// (group membership needs an authenticated principal).
+func (g *Guardian) CanSeeGroupMembers(membersVisibilityLevel int) bool {
+	switch {
+	case g.user.Admin() || membersVisibilityLevel == groupVisibilityPublic:
+		return true
+	case g.user.Staff() && (membersVisibilityLevel == groupVisibilityStaff || membersVisibilityLevel == groupVisibilityMembers):
+		return true
+	}
+	return !g.user.Anonymous() && membersVisibilityLevel == groupVisibilityLoggedOnUsers
 }
 
 // PublicCanSeeProfiles is user_guardian.rb:211-213.
