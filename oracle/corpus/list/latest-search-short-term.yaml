@@ -1,0 +1,10 @@
+# search shorter than min_search_term_length filters nothing.
+id: latest-search-short-term
+units: ["route:GET /latest.:format", "action:list#latest", "serializer:topic_list_serializer", "serializer:topic_list_item_serializer"]
+fixture: anon
+request:
+  path: "/latest.json?search=pi"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

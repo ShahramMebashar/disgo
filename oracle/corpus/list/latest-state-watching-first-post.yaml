@@ -1,0 +1,10 @@
+# state=watching_first_post is none for an anonymous visitor (watching_first_post_filter).
+id: latest-state-watching-first-post
+units: ["route:GET /latest.:format", "action:list#latest", "serializer:topic_list_serializer", "serializer:topic_list_item_serializer"]
+fixture: anon
+request:
+  path: "/latest.json?state=watching_first_post"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

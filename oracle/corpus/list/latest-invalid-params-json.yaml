@@ -1,0 +1,10 @@
+# An invalid list option is a 400 invalid_parameters naming it.
+id: latest-invalid-params-json
+units: ["route:GET /latest.:format", "action:list#latest", "serializer:topic_list_serializer", "serializer:topic_list_item_serializer"]
+fixture: anon
+request:
+  path: "/latest.json?page=abc"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

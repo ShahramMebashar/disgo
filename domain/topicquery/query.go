@@ -12,6 +12,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 )
 
 // DefaultPerPage is TopicQuery::DEFAULT_PER_PAGE_COUNT.
@@ -38,15 +39,19 @@ type Param struct {
 // (build_topic_list_options). Unset numbers are 0; MinPosts and MaxPosts
 // are nil when absent.
 type Options struct {
-	Page            int
-	PerPage         int
-	Before          int
-	BumpedBefore    int
-	Order           string
-	Ascending       string
-	MinPosts        *int
-	MaxPosts        *int
-	Status          string
+	Page         int
+	PerPage      int
+	Before       int
+	BumpedBefore int
+	Order        string
+	Ascending    string
+	MinPosts     *int
+	MaxPosts     *int
+	Status       string
+	// Search is the keyword search term; State the topic notification
+	// state filter.
+	Search          string
+	State           string
 	NoSubcategories bool
 	// TopicIDs is param_to_integer_list(:topic_ids): nil when absent.
 	TopicIDs []int64
@@ -155,6 +160,10 @@ func (o *Options) set(key, v string) {
 		o.MaxPosts = &n
 	case "status":
 		o.Status = v
+	case "search":
+		o.Search = v
+	case "state":
+		o.State = v
 	case "no_subcategories":
 		o.NoSubcategories = v == "true"
 	}
@@ -189,6 +198,20 @@ func ToI(s string) int64 {
 	return n
 }
 
+// ValidSearchTerm is Topic::KeywordSearch.valid_term?: a present term of
+// at least min characters.
+func ValidSearchTerm(term string, min int) bool {
+	return strings.TrimSpace(term) != "" && utf8.RuneCountInString(term) >= min
+}
+
+// TSQueryTerm is Search.set_tsquery_weight_filter with prefix matching:
+// the term quoted for TO_TSQUERY (escape_string doubles quotes, then
+// backslashes are doubled) and marked as a prefix.
+func TSQueryTerm(term string) string {
+	term = strings.ReplaceAll(strings.ReplaceAll(term, "'", "''"), `\`, `\\`)
+	return "'" + term + "':*"
+}
+
 // QueryString is Hash#to_query: each pair form-encoded (arrays as
 // key[]=v), the encoded pairs sorted as strings.
 func QueryString(params []Param) string {
@@ -204,4 +227,19 @@ func QueryString(params []Param) string {
 	}
 	sort.Strings(parts)
 	return strings.Join(parts, "&")
+}
+
+// tsConfigs is Search.ts_config's language to text search configuration.
+var tsConfigs = map[string]string{"da": "danish", "nl": "dutch", "en": "english", "fi": "finnish", "fr": "french",
+	"de": "german", "hu": "hungarian", "it": "italian", "nb": "norwegian", "pt": "portuguese", "ro": "romanian",
+	"ru": "russian", "es": "spanish", "sv": "swedish", "tr": "turkish"}
+
+// TSConfig is Search.ts_config: the text search configuration for a
+// locale ("simple" for locales without a stemmer).
+func TSConfig(locale string) string {
+	lang, _, _ := strings.Cut(locale, "_")
+	if c, ok := tsConfigs[lang]; ok {
+		return c
+	}
+	return "simple"
 }

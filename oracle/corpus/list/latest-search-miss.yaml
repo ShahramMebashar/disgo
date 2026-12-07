@@ -1,0 +1,10 @@
+# search (Topic::KeywordSearch): a valid term no post matches lists nothing.
+id: latest-search-miss
+units: ["route:GET /latest.:format", "action:list#latest", "serializer:topic_list_serializer", "serializer:topic_list_item_serializer"]
+fixture: anon
+request:
+  path: "/latest.json?search=zzzqqqnotfound"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

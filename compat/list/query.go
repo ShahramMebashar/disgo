@@ -88,6 +88,12 @@ func (h *handler) baseQuery(opts urlOptions, perPage int) topics.ListQuery {
 	if id := h.listCategoryID(opts); id != 0 {
 		q.CategoryID, q.CategoryIDs = id, h.subcategoryIDs(id)
 	}
+	if topicquery.ValidSearchTerm(h.opts.Search, int(h.s.Int("min_search_term_length"))) {
+		q.Search, q.TSConfig = h.opts.Search, topicquery.TSConfig(h.s.String("default_locale"))
+		q.Unaccent = h.s.Bool("search_ignore_accents")
+	}
+	// watching_first_post_filter is none without a user; other states need one.
+	q.None = h.opts.State == "watching_first_post"
 	h.removeMuted(&q)
 	return q
 }

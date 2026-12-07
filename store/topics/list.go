@@ -141,22 +141,30 @@ type ListQuery struct {
 	OnlyCategoryIDs  []int64
 	// SharedDraftsCategoryID is shared_drafts_category, 0 when unset.
 	SharedDraftsCategoryID int64
-	Now                    time.Time
+	// Search is a valid keyword search term (with_post_keywords), "" for
+	// none; TSConfig is Search.ts_config (a fixed configuration name) and
+	// Unaccent search_ignore_accents.
+	Search   string
+	TSConfig string
+	Unaccent bool
+	// None empties the list (watching_first_post without a user).
+	None bool
+	Now  time.Time
 }
 
 // List runs the list query and prioritize_pinned_topics: the topics of
 // the requested page.
 func List(ctx context.Context, q ListQuery) ([]ListTopic, error) {
-	from, where := q.from(), q.where()
+	from, where, args := q.from(), q.where(), q.args()
 	limit := " limit " + itoa(int64(q.PerPage))
 	if !q.Pinning {
-		return selectList(ctx, from, where, q.orderBy(), limit+q.offset(q.Page*q.PerPage))
+		return selectList(ctx, from, where, args, q.orderBy(), limit+q.offset(q.Page*q.PerPage))
 	}
 	clause := "pinned_globally AND  pinned_at IS NOT NULL "
 	if q.CategoryID != 0 {
 		clause = "topics.category_id = " + itoa(q.CategoryID) + " AND pinned_at IS NOT NULL "
 	}
-	pinned, err := selectList(ctx, from, append(where, "("+clause+")"), ` order by "topics"."pinned_at" desc`, limit)
+	pinned, err := selectList(ctx, from, append(where, "("+clause+")"), args, ` order by "topics"."pinned_at" desc`, limit)
 	if err != nil {
 		return nil, err
 	}
@@ -164,15 +172,36 @@ func List(ctx context.Context, q ListQuery) ([]ListTopic, error) {
 	if q.Page > 0 {
 		offset = " offset " + strconv.Itoa(topicquery.UnpinnedOffset(q.Page, q.PerPage, len(pinned)))
 	}
-	unpinned, err := selectList(ctx, from, append(where, "(NOT ( "+clause+" ))"), q.orderBy(), limit+offset)
+	unpinned, err := selectList(ctx, from, append(where, "(NOT ( "+clause+" ))"), args, q.orderBy(), limit+offset)
 	if err != nil {
 		return nil, err
 	}
 	return topicquery.Prioritize(pinned, unpinned, q.Page, q.PerPage), nil
 }
 
-func selectList(ctx context.Context, from string, where []string, order, tail string) ([]ListTopic, error) {
-	return db.Select[ListTopic](ctx, listColumns+from+" where "+strings.Join(where, " and ")+order+tail)
+func selectList(ctx context.Context, from string, where []string, args []any, order, tail string) ([]ListTopic, error) {
+	return db.Select[ListTopic](ctx, listColumns+from+" where "+strings.Join(where, " and ")+order+tail, args...)
+}
+
+// args are the bind parameters of where: the search term only.
+func (q ListQuery) args() []any {
+	if q.Search == "" {
+		return nil
+	}
+	return []any{topicquery.TSQueryTerm(q.Search)}
+}
+
+// keywordSearch is Topic.with_post_keywords over Post.with_visible_post_types
+// for an anonymous visitor: topics with a visible, unhidden post matching
+// Search.ts_query (the term is the one bind parameter).
+func (q ListQuery) keywordSearch() string {
+	term := "?"
+	if q.Unaccent {
+		term = "unaccent(?)"
+	}
+	return `("topics"."id" in (select "posts"."topic_id" from "posts" inner join "post_search_data" on "post_search_data"."post_id" = "posts"."id"
+		where "posts"."deleted_at" is null and (posts.post_type in (1, 2, 3)) and "posts"."hidden" = false
+		and (post_search_data.search_data @@ regexp_replace(to_tsquery('` + q.TSConfig + `', ` + term + `)::text, '<->|<\d+>', '&', 'g')::tsquery)))`
 }
 
 func (q ListQuery) offset(n int) string {
@@ -230,6 +259,12 @@ func (q ListQuery) where() []string {
 			ids = join(q.TopicIDs)
 		}
 		w = append(w, "(topics.id in ("+ids+"))")
+	}
+	if q.Search != "" {
+		w = append(w, q.keywordSearch())
+	}
+	if q.None {
+		w = append(w, "(1=0)")
 	}
 	w = append(w, q.filters()...)
 	if q.TopPeriod != "" {

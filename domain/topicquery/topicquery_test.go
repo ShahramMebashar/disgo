@@ -168,3 +168,37 @@ func TestQueryStringSortsKeysLikeToQuery(t *testing.T) {
 		t.Fatalf("query = %s", got)
 	}
 }
+
+// Topic::KeywordSearch.valid_term?: present and at least
+// min_search_term_length characters.
+func TestValidSearchTerm(t *testing.T) {
+	for term, want := range map[string]bool{"": false, "   ": false, "pi": false, "pin": true, "日本語": true, "日本": false} {
+		if got := topicquery.ValidSearchTerm(term, 3); got != want {
+			t.Errorf("ValidSearchTerm(%q) = %v, want %v", term, got, want)
+		}
+	}
+}
+
+// Search.ts_query's term: quoted for TO_TSQUERY with a prefix match, quotes
+// doubled and backslashes doubled.
+func TestTSQueryTerm(t *testing.T) {
+	if got := topicquery.TSQueryTerm(`it's a\b`); got != `'it''s a\\b':*` {
+		t.Fatalf("TSQueryTerm = %s", got)
+	}
+}
+
+func TestParseOptionsKeepsSearchAndState(t *testing.T) {
+	v, _ := url.ParseQuery("search=pinned&state=watching_first_post")
+	o, err := topicquery.ParseOptions(v, 2000)
+	if err != nil || o.Search != "pinned" || o.State != "watching_first_post" {
+		t.Fatalf("options = %+v, %v", o, err)
+	}
+}
+
+func TestTSConfigFollowsSearchTSConfig(t *testing.T) {
+	for locale, want := range map[string]string{"en": "english", "en_GB": "english", "pt_BR": "portuguese", "ja": "simple", "nb_NO": "norwegian"} {
+		if got := topicquery.TSConfig(locale); got != want {
+			t.Errorf("TSConfig(%s) = %s, want %s", locale, got, want)
+		}
+	}
+}

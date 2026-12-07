@@ -308,3 +308,47 @@ func TestLatestHTMLPreloadsTopicList(t *testing.T) {
 		t.Fatalf("category title missing")
 	}
 }
+
+// default_results' keyword search (with_post_keywords): a valid term keeps
+// the topics with a matching visible post; a term shorter than
+// min_search_term_length filters nothing.
+func TestLatestSearchFiltersByPostKeywords(t *testing.T) {
+	c := listClient(t)
+	mustExec(t, c.Context(), `insert into post_search_data (post_id, search_data, raw_data, locale, version, private_message)
+		select id, to_tsvector('english', case when id = 16 then 'zebra crossing' else 'ordinary words' end), '', 'en', 1, false from posts`)
+	if got := topicIDs(getList(t, c, "/latest.json?search=zebra")); !slices.Equal(got, []int64{16}) {
+		t.Fatalf("search=zebra %v", got)
+	}
+	if got := topicIDs(getList(t, c, "/latest.json?search=zzzqqqnotfound")); len(got) != 0 {
+		t.Fatalf("search miss %v", got)
+	}
+	if got := topicIDs(getList(t, c, "/latest.json?search=it%27s+a%5Cb")); len(got) != 0 {
+		t.Fatalf("quoted search %v", got)
+	}
+	if got := topicIDs(getList(t, c, "/latest.json?search=ze")); len(got) != 5 {
+		t.Fatalf("short term filters %v", got)
+	}
+}
+
+// state=watching_first_post lists nothing for an anonymous visitor
+// (TopicQuery.watching_first_post_filter is none without a user).
+func TestLatestStateWatchingFirstPostIsEmptyForAnonymous(t *testing.T) {
+	c := listClient(t)
+	if got := topicIDs(getList(t, c, "/latest.json?state=watching_first_post")); len(got) != 0 {
+		t.Fatalf("state %v", got)
+	}
+	if got := topicIDs(getList(t, c, "/latest.json?state=watching")); len(got) != 5 {
+		t.Fatalf("other states have no anonymous effect: %v", got)
+	}
+}
+
+// set_category checks visibility before the slug: a wrong slug for a
+// restricted category is a 404 without a redirect.
+func TestCategoryWrongSlugRestrictedIs404(t *testing.T) {
+	c := listClient(t)
+	r := c.Get("/c/wrong/3.json")
+	r.AssertStatus(http.StatusNotFound)
+	if loc := r.Header.Get("Location"); loc != "" {
+		t.Fatalf("Location %q leaks the restricted slug", loc)
+	}
+}

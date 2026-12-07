@@ -1,0 +1,10 @@
+# search: only topics with a visible post matching the prefix tsquery, pinned topics still first.
+id: latest-search-hit
+units: ["route:GET /latest.:format", "action:list#latest", "serializer:topic_list_serializer", "serializer:topic_list_item_serializer"]
+fixture: anon
+request:
+  path: "/latest.json?search=pinned"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

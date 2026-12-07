@@ -1,0 +1,14 @@
+# An invalid list option in a browser: the not-found page with status 400,
+# titled with the invalid_params message, and the list's markdown alternate.
+id: latest-invalid-params-html
+units: ["route:GET /latest", "action:list#latest"]
+fixture: anon
+request:
+  path: "/latest?per_page=0"
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-Discourse-Route, Content-Type, Vary, Cache-Control]
+  body: html
