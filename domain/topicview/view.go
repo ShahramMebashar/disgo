@@ -21,9 +21,12 @@ const (
 // sort order and age in days (filtered_post_stream's days_ago).
 type StreamPost struct {
 	ID         int64
-	PostNumber int `db:"post_number"`
-	SortOrder  int `db:"sort_order"`
-	DaysAgo    int `db:"days_ago"`
+	PostNumber int   `db:"post_number"`
+	SortOrder  int   `db:"sort_order"`
+	DaysAgo    int   `db:"days_ago"`
+	PostType   int   `db:"post_type"`
+	Deleted    bool  `db:"deleted"`
+	UserID     int64 `db:"user_id"`
 }
 
 // MegaTopic is is_mega_topic?.

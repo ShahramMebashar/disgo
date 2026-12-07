@@ -118,12 +118,12 @@ func (v *topicView) loadStream() error {
 	if v.opts.print {
 		v.chunkSize = topicview.PrintChunkSize
 	}
-	if v.stream, err = store.Stream(v.ctx, v.topic.ID, v.h.g, v.opts.filters); err != nil {
+	if v.stream, err = store.Stream(v.ctx, &v.facts, v.h.g, v.opts.filters); err != nil {
 		return err
 	}
 	unfiltered := v.stream
 	if v.opts.filters.Any() {
-		if unfiltered, err = store.Unfiltered(v.ctx, v.topic.ID, v.h.g); err != nil {
+		if unfiltered, err = store.Unfiltered(v.ctx, &v.facts, v.h.g); err != nil {
 			return err
 		}
 	}

@@ -66,23 +66,35 @@ func unfiltered(topicID int64, g *guardian.Guardian) (string, []any) {
 }
 
 const streamColumns = `select posts.id, posts.post_number, posts.sort_order,
-	(EXTRACT(EPOCH FROM CURRENT_TIMESTAMP - posts.created_at) / 86400)::INT as days_ago from posts`
+	(EXTRACT(EPOCH FROM CURRENT_TIMESTAMP - posts.created_at) / 86400)::INT as days_ago, posts.post_type,
+	posts.deleted_at is not null as deleted, coalesce(posts.user_id, 0) as user_id from posts`
 
 // Stream is filtered_post_stream: the visible posts in sort order with
-// their age in days, narrowed by the filters.
-func Stream(ctx context.Context, topicID int64, g *guardian.Guardian, f Filters) ([]topicview.StreamPost, error) {
-	where, args := unfiltered(topicID, g)
-	more, moreArgs, err := f.where(ctx, topicID)
+// their age in days, narrowed by the filters. topic is the topic's
+// visibility facts: each post is checked again with the guardian.
+func Stream(ctx context.Context, topic *guardian.TopicFacts, g *guardian.Guardian, f Filters) ([]topicview.StreamPost, error) {
+	where, args := unfiltered(topic.ID, g)
+	more, moreArgs, err := f.where(ctx, topic.ID)
 	if err != nil {
 		return nil, err
 	}
-	return db.Select[topicview.StreamPost](ctx, streamColumns+` where `+where+more+` order by posts.sort_order asc`,
+	rows, err := db.Select[topicview.StreamPost](ctx, streamColumns+` where `+where+more+` order by posts.sort_order asc`,
 		append(args, moreArgs...)...)
+	if err != nil {
+		return nil, err
+	}
+	out := rows[:0]
+	for _, p := range rows {
+		if g.CanSeeStreamPost(guardian.PostFacts{ID: p.ID, UserID: p.UserID, Topic: topic, PostType: p.PostType, Deleted: p.Deleted}) {
+			out = append(out, p)
+		}
+	}
+	return out, nil
 }
 
 // Unfiltered is the unfiltered stream (unfiltered_posts in sort order).
-func Unfiltered(ctx context.Context, topicID int64, g *guardian.Guardian) ([]topicview.StreamPost, error) {
-	return Stream(ctx, topicID, g, Filters{})
+func Unfiltered(ctx context.Context, topic *guardian.TopicFacts, g *guardian.Guardian) ([]topicview.StreamPost, error) {
+	return Stream(ctx, topic, g, Filters{})
 }
 
 func (f Filters) where(ctx context.Context, topicID int64) (string, []any, error) {
