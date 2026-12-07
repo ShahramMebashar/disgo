@@ -125,6 +125,11 @@ func TestTopicViewFirstChunkAndStream(t *testing.T) {
 	if _, ok := raw["suggested_topics"]; ok {
 		t.Fatal("a topic with a next page has no suggested topics")
 	}
+	assertViewAttributes(t, v)
+}
+
+func assertViewAttributes(t *testing.T, v viewJSON) {
+	t.Helper()
 	if v.ChunkSize != 20 || v.HighestPostNumber != 25 || v.CurrentPostNumber != 1 || v.DraftKey != "topic_20" {
 		t.Fatalf("view %+v", v)
 	}
@@ -153,6 +158,11 @@ func TestTopicViewPostSerializerAnonymous(t *testing.T) {
 	for _, p := range v.PostStream.Posts {
 		byNumber[p.PostNumber] = p
 	}
+	assertAnonymousPosts(t, byNumber)
+}
+
+func assertAnonymousPosts(t *testing.T, byNumber map[int]viewPost) {
+	t.Helper()
 	first := byNumber[1]
 	if first.Cooked != "<p>The <strong>first</strong> post</p>" || first.Read == nil || !*first.Read ||
 		first.PostURL != "/t/long-topic/20/1" || first.Username != "alice" {

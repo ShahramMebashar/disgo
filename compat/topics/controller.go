@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -53,32 +54,54 @@ func route(path string) (p params, ok bool) {
 		rest, p.json = s, true
 	}
 	seg := strings.Split(rest, "/")
-	num := func(s string) bool { return digits.MatchString(s) }
-	p.action = "show"
-	switch {
-	case len(seg) == 1:
-		p.id = seg[0]
-	case len(seg) == 2 && num(seg[0]) && (seg[1] == "posts" || seg[1] == "post_ids"):
-		p.action, p.topicID, p.json = seg[1], seg[0], true
-	case len(seg) == 2 && num(seg[0]) && num(seg[1]):
-		p.topicID, p.postNumber = seg[0], seg[1]
-	case len(seg) == 2 && num(seg[0]) && seg[1] == "last":
-		p.topicID, p.postNumber = seg[0], strconv.Itoa(lastPostNumber)
-	case len(seg) == 2 && num(seg[1]):
-		p.slug, p.hasSlug, p.topicID = seg[0], true, seg[1]
-	case len(seg) == 3 && num(seg[1]) && num(seg[2]):
-		p.slug, p.hasSlug, p.topicID, p.postNumber = seg[0], true, seg[1], seg[2]
-	case len(seg) == 3 && num(seg[1]) && seg[2] == "last":
-		p.slug, p.hasSlug, p.topicID, p.postNumber = seg[0], true, seg[1], strconv.Itoa(lastPostNumber)
-	case len(seg) == 3 && num(seg[1]) && seg[2] == "print":
-		p.slug, p.hasSlug, p.topicID, p.print = seg[0], true, seg[1], true
-	default:
+	if slices.Contains(seg, "") {
 		return p, false
 	}
-	for _, s := range seg {
-		if s == "" {
+	p.action = "show"
+	switch len(seg) {
+	case 1:
+		p.id = seg[0]
+		return p, true
+	case 2:
+		return route2(p, seg[0], seg[1])
+	case 3:
+		if !digits.MatchString(seg[1]) {
 			return p, false
 		}
+		p.slug, p.hasSlug, p.topicID = seg[0], true, seg[1]
+		return routeTail(p, seg[2])
+	}
+	return p, false
+}
+
+// route2 is the two-segment routes: t/:topic_id/posts, t/:topic_id/post_ids,
+// t/:topic_id/:post_number, t/:topic_id/last and t/:slug/:topic_id.
+func route2(p params, a, b string) (params, bool) {
+	switch {
+	case digits.MatchString(a) && (b == "posts" || b == "post_ids"):
+		p.action, p.topicID, p.json = b, a, true
+		return p, true
+	case digits.MatchString(a) && (digits.MatchString(b) || b == "last"):
+		p.topicID = a
+		return routeTail(p, b)
+	case digits.MatchString(b):
+		p.slug, p.hasSlug, p.topicID = a, true, b
+		return p, true
+	}
+	return p, false
+}
+
+// routeTail is a trailing :post_number, last or print segment.
+func routeTail(p params, s string) (params, bool) {
+	switch {
+	case digits.MatchString(s):
+		p.postNumber = s
+	case s == "last":
+		p.postNumber = strconv.Itoa(lastPostNumber)
+	case s == "print" && p.hasSlug:
+		p.print = true
+	default:
+		return p, false
 	}
 	return p, true
 }
@@ -173,33 +196,10 @@ func (h *handler) topicIDParam() string {
 
 // show is topics#show.
 func (h *handler) show() *web.Response {
-	q := h.r.URL.Query()
-	page := toI(q.Get("page"))
-	if h.p.id != "" && numericSlug.MatchString(h.p.id) { // a slug starting with digits
-		if res := h.redirectBySlug(h.p.id); res != nil {
-			return res
-		}
-	}
-	print := h.p.print || q.Get("print") == "true"
-	if print && h.s.Int("max_prints_per_hour_per_user") == 0 {
-		return h.fail(failure{extras: true}) // InvalidAccess, hidden as NotFound
-	}
-	opts := viewOptions{postNumber: h.postNumberParam(), page: page, print: print, filters: h.filters(),
-		includeSuggested: true}
-	v, verr := loadView(h, h.topicIDParam(), opts)
-	switch verr {
-	case errNotFound:
-		if h.p.id != "" {
-			if res := h.redirectBySlug(h.p.id); res != nil {
-				return res
-			}
-		}
-		return h.notFound() // permalinks are not checked (M1 follow-up)
-	case errNotLoggedIn, errInvalidAccess:
-		return h.notFound() // detailed_404 is off
-	case nil:
-	default:
-		return web.Fail(verr)
+	page := toI(h.r.URL.Query().Get("page"))
+	v, res := h.showView(page)
+	if res != nil {
+		return res
 	}
 	if page < 0 {
 		return h.notFound()
@@ -208,9 +208,47 @@ func (h *handler) show() *web.Response {
 		return h.redirectPastEnd(v)
 	}
 	anoncache.ExpiresIn(h.r, time.Minute)
-	if h.slugsDoNotMatch(v) || (!h.json && !h.p.hasSlug && v.topic.Slug != nil && *v.topic.Slug != "") {
+	if h.slugsDoNotMatch(v) || (!h.json && !h.p.hasSlug && v.slug() != "") {
 		return h.redirectToTopic(v.relativeURL())
 	}
+	return h.perform(v)
+}
+
+// showView is show's TopicView, or the response for a topic that cannot
+// be shown: a redirect for a slug, else not found.
+func (h *handler) showView(page int64) (*topicView, *web.Response) {
+	q := h.r.URL.Query()
+	if h.p.id != "" && numericSlug.MatchString(h.p.id) { // a slug starting with digits
+		if res := h.redirectBySlug(h.p.id); res != nil {
+			return nil, res
+		}
+	}
+	printing := h.p.print || q.Get("print") == "true"
+	if printing && h.s.Int("max_prints_per_hour_per_user") == 0 {
+		return nil, h.fail(failure{extras: true}) // InvalidAccess, hidden as NotFound
+	}
+	opts := viewOptions{postNumber: h.postNumberParam(), page: page, print: printing, filters: h.filters(),
+		includeSuggested: true}
+	v, err := loadView(h, h.topicIDParam(), opts)
+	switch err {
+	case nil:
+		return v, nil
+	case errNotFound:
+		if h.p.id != "" {
+			if res := h.redirectBySlug(h.p.id); res != nil {
+				return nil, res
+			}
+		}
+		return nil, h.notFound() // permalinks are not checked (M1 follow-up)
+	case errNotLoggedIn, errInvalidAccess:
+		return nil, h.notFound() // detailed_404 is off
+	}
+	return nil, web.Fail(err)
+}
+
+// perform is track_visit_to_topic and perform_show_response.
+func (h *handler) perform(v *topicView) *web.Response {
+	q := h.r.URL.Query()
 	if !h.json {
 		if err := h.trackVisit(v); err != nil {
 			return web.Fail(err)

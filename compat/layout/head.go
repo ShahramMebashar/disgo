@@ -360,6 +360,13 @@ func (sh *Shell) CrawlableMeta(m CrawlableMeta) HTML {
 			out = append(out, tag("property", "og:"+p[0], content), tag("name", "twitter:"+p[0], content))
 		}
 	}
+	return HTML(strings.Join(append(out, m.article(tag)...), "\n"))
+}
+
+// article is crawlable_meta_data's breadcrumbs, tags, twitter labels,
+// published time and ignore_canonical.
+func (m CrawlableMeta) article(tag func(attr, name, content string) string) []string {
+	var out []string
 	for _, b := range m.Breadcrumbs {
 		out = append(out, tag("property", "og:article:section", b[0]), tag("property", "og:article:section:color", b[1]))
 	}
@@ -380,7 +387,7 @@ func (sh *Shell) CrawlableMeta(m CrawlableMeta) HTML {
 	if m.IgnoreCanonical {
 		out = append(out, tag("property", "og:ignore_canonical", "true"))
 	}
-	return HTML(strings.Join(out, "\n"))
+	return out
 }
 
 // ApplicationLogoURL is application_logo_url: the desktop logo's full URL;

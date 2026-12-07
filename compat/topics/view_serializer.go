@@ -267,19 +267,35 @@ func (v *topicView) thumbnails() (any, error) {
 	if t.ImageFilesize != nil && *t.ImageFilesize >= v.px.S.Int("max_image_size_kb")*1024 {
 		return nil, nil
 	}
-	type info struct {
-		maxW, maxH, w, h any
-		area             int
-		url              string
-	}
-	infos := []info{{nil, nil, *t.ImageWidth, *t.ImageHeight, *t.ImageWidth * *t.ImageHeight, *t.ImageUploadURL}}
+	infos := []thumbInfo{{nil, nil, *t.ImageWidth, *t.ImageHeight, *t.ImageWidth * *t.ImageHeight, *t.ImageUploadURL}}
 	thumbs, err := storetopics.Thumbnails(v.ctx, *t.ImageUploadID)
 	if err != nil {
 		return nil, err
 	}
+	infos = append(infos, thumbInfos(thumbs)...)
+	slices.SortStableFunc(infos, func(a, b thumbInfo) int { return b.area - a.area })
+	out := make([]rbjson.Object, len(infos))
+	for i, in := range infos {
+		out[i] = rbjson.Object{{Key: "max_width", Val: in.maxW}, {Key: "max_height", Val: in.maxH}, {Key: "width", Val: in.w},
+			{Key: "height", Val: in.h}, {Key: "url", Val: request.Absolute(v.h.base, in.url)}}
+	}
+	return out, nil
+}
+
+// thumbInfo is one entry of thumbnail_info.
+type thumbInfo struct {
+	maxW, maxH, w, h any
+	area             int
+	url              string
+}
+
+// thumbInfos are the thumbnails of Topic.thumbnail_sizes (1024x1024) with
+// an optimized image.
+func thumbInfos(thumbs []storetopics.Thumbnail) []thumbInfo {
+	var out []thumbInfo
 	for _, th := range thumbs {
 		if th.MaxWidth == nil || th.MaxHeight == nil || *th.MaxWidth != 1024 || *th.MaxHeight != 1024 || th.URL == nil {
-			continue // Topic.thumbnail_sizes
+			continue
 		}
 		w, h := 0, 0
 		if th.Width != nil {
@@ -288,15 +304,9 @@ func (v *topicView) thumbnails() (any, error) {
 		if th.Height != nil {
 			h = *th.Height
 		}
-		infos = append(infos, info{*th.MaxWidth, *th.MaxHeight, nullable(th.Width), nullable(th.Height), w * h, *th.URL})
+		out = append(out, thumbInfo{*th.MaxWidth, *th.MaxHeight, nullable(th.Width), nullable(th.Height), w * h, *th.URL})
 	}
-	slices.SortStableFunc(infos, func(a, b info) int { return b.area - a.area })
-	out := make([]rbjson.Object, len(infos))
-	for i, in := range infos {
-		out[i] = rbjson.Object{{Key: "max_width", Val: in.maxW}, {Key: "max_height", Val: in.maxH}, {Key: "width", Val: in.w},
-			{Key: "height", Val: in.h}, {Key: "url", Val: request.Absolute(v.h.base, in.url)}}
-	}
-	return out, nil
+	return out
 }
 
 // rootDomain is featured_link_root_domain (MiniSuffix.domain).

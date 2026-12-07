@@ -153,9 +153,18 @@ func unique(ids []int64) []int64 {
 // order.
 func (x *Context) JSON(p *store.Post) rbjson.Object {
 	u, hasUser := x.User(p.UserID)
+	o := x.basic(p, u, hasUser)
+	o = append(o, x.counts(p, u, hasUser)...)
+	o = append(o, x.permissions(p, u, hasUser)...)
+	o = append(o, x.state(p, u, hasUser)...)
+	o = append(o, x.tail(p, u, hasUser)...)
+	return append(o, rbjson.Member{Key: "post_url", Val: x.URL(p.PostNumber)})
+}
+
+// basic is BasicPostSerializer's attributes.
+func (x *Context) basic(p *store.Post, u store.User, hasUser bool) rbjson.Object {
 	o := rbjson.Object{{Key: "id", Val: p.ID}}
-	names := x.S.Bool("enable_names")
-	if names {
+	if x.S.Bool("enable_names") {
 		o = append(o, rbjson.Member{Key: "name", Val: userField(hasUser, func() any { return nullable(u.Name) })})
 	}
 	o = append(o, rbjson.Member{Key: "username", Val: userField(hasUser, func() any { return u.Username })},
@@ -165,33 +174,43 @@ func (x *Context) JSON(p *store.Post) rbjson.Object {
 	if x.cookedHidden(p) {
 		o = append(o, rbjson.Member{Key: "cooked_hidden", Val: true})
 	}
-	o = append(o, rbjson.Member{Key: "post_number", Val: p.PostNumber}, rbjson.Member{Key: "post_type", Val: p.PostType},
-		rbjson.Member{Key: "posts_count", Val: x.Topic.PostsCount}, rbjson.Member{Key: "updated_at", Val: rbjson.Time(p.UpdatedAt)},
-		rbjson.Member{Key: "reply_count", Val: p.ReplyCount}, rbjson.Member{Key: "reply_to_post_number", Val: nullable(p.ReplyToPostNumber)},
-		rbjson.Member{Key: "quote_count", Val: p.QuoteCount}, rbjson.Member{Key: "incoming_link_count", Val: p.IncomingLinkCount},
-		rbjson.Member{Key: "reads", Val: p.Reads}, rbjson.Member{Key: "readers_count", Val: max(p.Reads-1, 0)},
-		rbjson.Member{Key: "score", Val: score(p.Score)}, rbjson.Member{Key: "yours", Val: false},
-		rbjson.Member{Key: "topic_id", Val: p.TopicID}, rbjson.Member{Key: "topic_slug", Val: x.Topic.Slug})
-	if names {
+	return o
+}
+
+// counts are post_number through badges_granted.
+func (x *Context) counts(p *store.Post, u store.User, hasUser bool) rbjson.Object {
+	o := rbjson.Object{{Key: "post_number", Val: p.PostNumber}, {Key: "post_type", Val: p.PostType},
+		{Key: "posts_count", Val: x.Topic.PostsCount}, {Key: "updated_at", Val: rbjson.Time(p.UpdatedAt)},
+		{Key: "reply_count", Val: p.ReplyCount}, {Key: "reply_to_post_number", Val: nullable(p.ReplyToPostNumber)},
+		{Key: "quote_count", Val: p.QuoteCount}, {Key: "incoming_link_count", Val: p.IncomingLinkCount},
+		{Key: "reads", Val: p.Reads}, {Key: "readers_count", Val: max(p.Reads-1, 0)},
+		{Key: "score", Val: score(p.Score)}, {Key: "yours", Val: false},
+		{Key: "topic_id", Val: p.TopicID}, {Key: "topic_slug", Val: x.Topic.Slug}}
+	if x.S.Bool("enable_names") {
 		o = append(o, rbjson.Member{Key: "display_username", Val: userField(hasUser, func() any { return nullable(u.Name) })})
 	}
 	o = append(o, x.groupMembers(u, hasUser)...)
-	o = append(o, rbjson.Member{Key: "badges_granted", Val: []any{}}, // post header badges: M1 follow-up
-		rbjson.Member{Key: "version", Val: x.version(p)}, rbjson.Member{Key: "can_edit", Val: false},
-		rbjson.Member{Key: "can_delete", Val: false}, rbjson.Member{Key: "can_recover", Val: false},
-		rbjson.Member{Key: "can_see_hidden_post", Val: x.G.CanSeeHiddenPost()}, rbjson.Member{Key: "can_wiki", Val: false})
+	return append(o, rbjson.Member{Key: "badges_granted", Val: []any{}}) // post header badges: M1 follow-up
+}
+
+// permissions are version through read.
+func (x *Context) permissions(p *store.Post, _ store.User, _ bool) rbjson.Object {
+	o := rbjson.Object{{Key: "version", Val: x.version(p)}, {Key: "can_edit", Val: false},
+		{Key: "can_delete", Val: false}, {Key: "can_recover", Val: false},
+		{Key: "can_see_hidden_post", Val: x.G.CanSeeHiddenPost()}, {Key: "can_wiki", Val: false}}
 	if links := x.linkCounts(p); links != nil {
 		o = append(o, rbjson.Member{Key: "link_counts", Val: links})
 	}
 	if x.TopicView {
 		o = append(o, rbjson.Member{Key: "read", Val: true}) // TopicView#read? without a user
 	}
-	o = append(o, rbjson.Member{Key: "user_title", Val: userField(hasUser, func() any { return nullable(u.Title) })})
-	if hasUser && present(u.Title) { // include_title_is_group?
-		g := x.Group(u.PrimaryGroupID)
-		o = append(o, rbjson.Member{Key: "title_is_group", Val: g != nil && g.Title != nil && *g.Title == *u.Title})
-	}
-	if ru, ok := x.User(p.ReplyToUserID); ok && !(x.S.Bool("suppress_reply_when_quoting") && p.ReplyQuoted) {
+	return o
+}
+
+// state is user_title through wiki.
+func (x *Context) state(p *store.Post, u store.User, hasUser bool) rbjson.Object {
+	o := x.title(u, hasUser)
+	if ru, ok := x.User(p.ReplyToUserID); ok && (!x.S.Bool("suppress_reply_when_quoting") || !p.ReplyQuoted) {
 		o = append(o, rbjson.Member{Key: "reply_to_user", Val: x.BasicUser(ru)})
 	}
 	o = append(o, rbjson.Member{Key: "bookmarked", Val: false})
@@ -205,13 +224,11 @@ func (x *Context) JSON(p *store.Post) rbjson.Object {
 	if p.Hidden {
 		o = append(o, rbjson.Member{Key: "hidden_reason_id", Val: nullable(p.HiddenReasonID)})
 	}
-	o = append(o, rbjson.Member{Key: "trust_level", Val: userField(hasUser, func() any { return u.TrustLevel })},
+	return append(o, rbjson.Member{Key: "trust_level", Val: userField(hasUser, func() any { return u.TrustLevel })},
 		rbjson.Member{Key: "deleted_at", Val: timeOrNil(p.DeletedAt)}, rbjson.Member{Key: "user_deleted", Val: p.UserDeleted},
 		rbjson.Member{Key: "edit_reason", Val: nullable(p.EditReason)},
 		rbjson.Member{Key: "can_view_edit_history", Val: !p.Hidden && (p.Wiki || x.S.Bool("edit_history_visible_to_public"))},
 		rbjson.Member{Key: "wiki", Val: p.Wiki})
-	o = append(o, x.tail(p, u, hasUser)...)
-	return append(o, rbjson.Member{Key: "post_url", Val: x.URL(p.PostNumber)})
 }
 
 // tail is the conditional attributes between wiki and post_url.
@@ -248,6 +265,16 @@ func (x *Context) tail(p *store.Post, u store.User, hasUser bool) rbjson.Object 
 	}
 	if hasUser && u.Suspended(x.Now) {
 		o = append(o, rbjson.Member{Key: "user_suspended", Val: true})
+	}
+	return o
+}
+
+// title is user_title and title_is_group.
+func (x *Context) title(u store.User, hasUser bool) rbjson.Object {
+	o := rbjson.Object{{Key: "user_title", Val: userField(hasUser, func() any { return nullable(u.Title) })}}
+	if hasUser && present(u.Title) { // include_title_is_group?
+		g := x.Group(u.PrimaryGroupID)
+		o = append(o, rbjson.Member{Key: "title_is_group", Val: g != nil && g.Title != nil && *g.Title == *u.Title})
 	}
 	return o
 }

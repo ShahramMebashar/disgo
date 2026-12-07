@@ -242,35 +242,39 @@ func (b *Bundle) L(locale string, t time.Time, name string) string {
 		if directive == "-" && i+2 < len(format) {
 			directive = format[i+1 : i+3]
 		}
-		switch directive {
-		case "B":
-			if m := int(t.Month()); m < len(months) {
-				out.WriteString(months[m])
-			}
-		case "-d":
-			out.WriteString(strconv.Itoa(t.Day()))
-		case "d":
-			fmt.Fprintf(&out, "%02d", t.Day())
-		case "Y":
-			out.WriteString(strconv.Itoa(t.Year()))
-		case "m":
-			fmt.Fprintf(&out, "%02d", int(t.Month()))
-		case "l": // 12-hour clock, space padded
-			fmt.Fprintf(&out, "%2d", (t.Hour()+11)%12+1)
-		case "M":
-			fmt.Fprintf(&out, "%02d", t.Minute())
-		case "P":
-			if t.Hour() < 12 {
-				out.WriteString("am")
-			} else {
-				out.WriteString("pm")
-			}
-		default:
-			out.WriteString("%" + directive)
-		}
+		out.WriteString(strftime(directive, t, months))
 		i += len(directive)
 	}
 	return out.String()
+}
+
+// strftime formats one directive of a server time format.
+func strftime(directive string, t time.Time, months []string) string {
+	switch directive {
+	case "B":
+		if m := int(t.Month()); m < len(months) {
+			return months[m]
+		}
+		return ""
+	case "-d":
+		return strconv.Itoa(t.Day())
+	case "d":
+		return fmt.Sprintf("%02d", t.Day())
+	case "Y":
+		return strconv.Itoa(t.Year())
+	case "m":
+		return fmt.Sprintf("%02d", int(t.Month()))
+	case "l": // 12-hour clock, space padded
+		return fmt.Sprintf("%2d", (t.Hour()+11)%12+1)
+	case "M":
+		return fmt.Sprintf("%02d", t.Minute())
+	case "P":
+		if t.Hour() < 12 {
+			return "am"
+		}
+		return "pm"
+	}
+	return "%" + directive
 }
 
 // list is a list-valued entry (date.month_names) in locale or Fallback.

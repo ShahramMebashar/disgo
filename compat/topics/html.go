@@ -285,7 +285,6 @@ func (v *topicView) content(sh *layout.Shell) layout.HTML {
 // crawlerContent is show.html.erb's include_crawler_content? branch.
 func (v *topicView) crawlerContent(sh *layout.Shell, w func(...string)) {
 	e := func(s string) string { return string(layout.Escape(s)) }
-	t := func(k string, args map[string]any) string { return i18n.T(sh.Locale, k, args) }
 	site := sh.Settings.String("company_name")
 	if strings.TrimSpace(site) == "" {
 		site = sh.Settings.String("title")
@@ -320,24 +319,33 @@ func (v *topicView) crawlerContent(sh *layout.Shell, w func(...string)) {
 		v.crawlerPost(sh, w, &posts[i])
 	}
 	w("</div>")
-	if v.singlePostRequest() || v.prevPage() > 0 || v.nextPage() > 0 {
-		w(`<div role='navigation' itemscope itemtype='http://schema.org/SiteNavigationElement' class="topic-body crawler-post">`)
-		if v.singlePostRequest() {
-			n := ""
-			if len(posts) > 0 {
-				n = strconv.Itoa(posts[0].PostNumber)
-			}
-			w(`<span itemprop='name'>`, `<a itemprop="url" href="`+e(v.currentPagePath()+"#post_"+n)+`">`+e(t("show_post_in_topic", nil))+`</a>`, "</span>")
-		} else {
-			if p := v.prevPage(); p > 0 {
-				w(`<span itemprop='name'><a rel="prev" itemprop="url" href="` + e(v.pagePath(p)) + `">` + e(t("prev_page", nil)) + `</a></span>`)
-			}
-			if n := v.nextPage(); n > 0 {
-				w(`<span itemprop='name'><b><a rel="next" itemprop="url" href="` + e(v.pagePath(n)) + `">` + e(t("next_page", nil)) + `</a></b></span>`)
-			}
-		}
-		w("</div>")
+	v.navigation(sh, w, posts)
+}
+
+// navigation is show.html.erb's crawler navigation: the link back to the
+// topic for a single post, else the previous and next pages.
+func (v *topicView) navigation(sh *layout.Shell, w func(...string), posts []store.Post) {
+	if !v.singlePostRequest() && v.prevPage() == 0 && v.nextPage() == 0 {
+		return
 	}
+	e := func(s string) string { return string(layout.Escape(s)) }
+	t := func(k string) string { return e(i18n.T(sh.Locale, k, nil)) }
+	w(`<div role='navigation' itemscope itemtype='http://schema.org/SiteNavigationElement' class="topic-body crawler-post">`)
+	if v.singlePostRequest() {
+		n := ""
+		if len(posts) > 0 {
+			n = strconv.Itoa(posts[0].PostNumber)
+		}
+		w(`<span itemprop='name'>`, `<a itemprop="url" href="`+e(v.currentPagePath()+"#post_"+n)+`">`+t("show_post_in_topic")+`</a>`, "</span>")
+	} else {
+		if p := v.prevPage(); p > 0 {
+			w(`<span itemprop='name'><a rel="prev" itemprop="url" href="` + e(v.pagePath(p)) + `">` + t("prev_page") + `</a></span>`)
+		}
+		if n := v.nextPage(); n > 0 {
+			w(`<span itemprop='name'><b><a rel="next" itemprop="url" href="` + e(v.pagePath(n)) + `">` + t("next_page") + `</a></b></span>`)
+		}
+	}
+	w("</div>")
 }
 
 // descriptionFirstPost is first_post_excerpt.
@@ -370,15 +378,7 @@ func (v *topicView) crawlerPost(sh *layout.Shell, w func(...string), p *store.Po
 		`<span class="creator"`+md(` itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person"`)+`>`,
 		`<a rel='nofollow' href='`+e(sh.BaseURL)+`/u/`+e(u.Username)+`'><span itemprop="name">`+e(u.Username)+`</span></a>`,
 		`<meta itemprop='url' content='`+e(sh.BaseURL)+`/u/`+e(u.Username)+`'>`)
-	if sh.Settings.Bool("display_name_on_posts") && sh.Settings.Bool("enable_names") && present(u.Name) {
-		w(e("(" + *u.Name + ")"))
-	}
-	if p.ActionCode != nil {
-		f := v.px.Fields(p.ID)
-		w(i18n.T(sh.Locale, "js.action_codes."+*p.ActionCode, map[string]any{"when": "", "who": e(f["action_code_who"]),
-			"href": f["action_code_path"]})) // .html_safe, as the reference writes it
-	}
-	w("</span>")
+	v.creatorExtras(sh, w, p, u)
 	if first {
 		w(`<link itemprop="mainEntityOfPage" href="` + e(sh.BaseURL+v.relativeURL()) + `">`)
 	}
@@ -414,6 +414,20 @@ func (v *topicView) crawlerPost(sh *layout.Shell, w func(...string), p *store.Po
 		w("</div>")
 	}
 	w("</div>")
+}
+
+// creatorExtras is the creator span's display name and action code.
+func (v *topicView) creatorExtras(sh *layout.Shell, w func(...string), p *store.Post, u store.User) {
+	e := func(s string) string { return string(layout.Escape(s)) }
+	if sh.Settings.Bool("display_name_on_posts") && sh.Settings.Bool("enable_names") && present(u.Name) {
+		w(e("(" + *u.Name + ")"))
+	}
+	if p.ActionCode != nil {
+		f := v.px.Fields(p.ID)
+		w(i18n.T(sh.Locale, "js.action_codes."+*p.ActionCode, map[string]any{"when": "", "who": e(f["action_code_who"]),
+			"href": f["action_code_path"]})) // .html_safe, as the reference writes it
+	}
+	w("</span>")
 }
 
 // linkbacks is linkbacks_for: the post's reflected links with a title.

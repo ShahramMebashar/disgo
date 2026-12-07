@@ -23,21 +23,7 @@ func addIncomingLink(h *handler, v *topicView, referer, username string) error {
 			return err
 		}
 	}
-	var host string
-	var parsed *url.URL
-	if strings.TrimSpace(referer) != "" {
-		if u, err := url.Parse(referer); err == nil {
-			host, parsed = u.Hostname(), u
-			referer = truncateChars(referer, 1000)
-			if u2, err := url.Parse(referer); err == nil {
-				parsed = u2
-			}
-		} else {
-			referer = ""
-		}
-	} else {
-		referer = ""
-	}
+	host, parsed, referer := parseReferer(referer)
 	if host == requestHost(h) || (userID == nil && referer == "") {
 		return nil
 	}
@@ -50,17 +36,37 @@ func addIncomingLink(h *handler, v *topicView, referer, username string) error {
 		l.Scheme, l.Host, l.Path = parsed.Scheme, parsed.Hostname(), parsed.EscapedPath()
 		l.Port = defaultPort(parsed)
 	}
-	return storetopics.AddIncomingLink(ctx, l, func(name string, https bool, port int, path string) string {
-		u := "http"
-		if https {
-			u += "s"
-		}
-		u += "://" + name
-		if (https && port != 443) || (!https && port != 80) {
-			u += ":" + strconv.Itoa(port)
-		}
-		return u + path
-	})
+	return storetopics.AddIncomingLink(ctx, l, refererURL)
+}
+
+// refererURL is IncomingLink#referer: IncomingDomain#to_url and the path.
+func refererURL(name string, https bool, port int, path string) string {
+	u := "http"
+	if https {
+		u += "s"
+	}
+	u += "://" + name
+	if (https && port != 443) || (!https && port != 80) {
+		u += ":" + strconv.Itoa(port)
+	}
+	return u + path
+}
+
+// parseReferer is IncomingLink.add's URI.parse of the referer: its host,
+// and the referer cut to 1000 characters; "" for a blank or unparsable one.
+func parseReferer(referer string) (host string, parsed *url.URL, kept string) {
+	if strings.TrimSpace(referer) == "" {
+		return "", nil, ""
+	}
+	u, err := url.Parse(referer)
+	if err != nil {
+		return "", nil, ""
+	}
+	kept = truncateChars(referer, 1000)
+	if u2, err := url.Parse(kept); err == nil {
+		return u.Hostname(), u2, kept
+	}
+	return u.Hostname(), u, kept
 }
 
 // requestHost is request.host.

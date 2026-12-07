@@ -171,23 +171,7 @@ func (p *parser) start(t xhtml.Token) {
 	class, _ := attr(t, "class")
 	switch t.Data {
 	case "img":
-		alt, _ := attr(t, "alt")
-		if strings.Contains(class, "emoji") {
-			p.characters(alt, true, true, true)
-			return
-		}
-		if p.o.StripImages {
-			return
-		}
-		title, _ := attr(t, "title")
-		switch {
-		case strings.TrimSpace(alt) != "":
-			p.characters("["+alt+"]", true, true, true)
-		case strings.TrimSpace(title) != "":
-			p.characters("["+title+"]", true, true, true)
-		default:
-			p.characters("[image]", true, true, true)
-		}
+		p.image(t, class)
 	case "a":
 		if !p.o.StripLinks {
 			p.includeTag(t)
@@ -206,14 +190,7 @@ func (p *parser) start(t xhtml.Token) {
 			}
 		}
 	case "div", "span":
-		switch {
-		case strings.Contains(class, "excerpt") && !strings.Contains(class, "excerpt hidden"):
-			p.out.Reset()
-			p.current, p.inA, p.startExcerpt = 0, false, true
-		case strings.Contains(class, "hashtag-icon-placeholder"):
-			p.hashtag = true
-			p.includeTag(t)
-		}
+		p.block(t, class)
 	case "details":
 		p.detailsDepth++
 	case "summary":
@@ -221,6 +198,41 @@ func (p *parser) start(t xhtml.Token) {
 			p.inSumm = true
 			p.characters("▶ ", false, false, false)
 		}
+	}
+}
+
+// block is start_element's div and span: an excerpt span restarts the
+// excerpt, a hashtag icon is kept.
+func (p *parser) block(t xhtml.Token, class string) {
+	switch {
+	case strings.Contains(class, "excerpt") && !strings.Contains(class, "excerpt hidden"):
+		p.out.Reset()
+		p.current, p.inA, p.startExcerpt = 0, false, true
+	case strings.Contains(class, "hashtag-icon-placeholder"):
+		p.hashtag = true
+		p.includeTag(t)
+	}
+}
+
+// image is start_element's img: an emoji's alt, else the image's alt or
+// title in brackets unless images are stripped.
+func (p *parser) image(t xhtml.Token, class string) {
+	alt, _ := attr(t, "alt")
+	if strings.Contains(class, "emoji") {
+		p.characters(alt, true, true, true)
+		return
+	}
+	if p.o.StripImages {
+		return
+	}
+	title, _ := attr(t, "title")
+	switch {
+	case strings.TrimSpace(alt) != "":
+		p.characters("["+alt+"]", true, true, true)
+	case strings.TrimSpace(title) != "":
+		p.characters("["+title+"]", true, true, true)
+	default:
+		p.characters("[image]", true, true, true)
 	}
 }
 
