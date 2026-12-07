@@ -1,0 +1,16 @@
+# detailed_404: a browser asking for a staff-only category gets
+# InvalidAccess, a 403 page in the application layout (include_ember).
+id: html-c-restricted-detailed-403
+units: ["route:GET /c/*category_slug_path_with_id", "action:list#category_default"]
+fixture: anon
+settings:
+  detailed_404: true
+request:
+  path: "/c/staff-only/6"
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route]
+  body: html+preload

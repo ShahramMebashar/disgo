@@ -1,0 +1,12 @@
+# detailed_404: topics#posts for a deleted topic re-raises InvalidAccess.
+id: detailed-404-posts-403
+units: ["route:GET /t/:topic_id/posts", "action:topics#posts"]
+fixture: anon
+settings:
+  detailed_404: true
+request:
+  path: "/t/14/posts.json"
+compare:
+  status: true
+  headers: [Content-Type, X-Discourse-Route]
+  body: json

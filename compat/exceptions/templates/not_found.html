@@ -1,4 +1,4 @@
-{{/* Derived from Discourse app/views/exceptions/not_found.html.erb and app/views/exceptions/_not_found_topics.html.erb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07. No group membership buttons or plugin outlets. */}}
+{{/* Derived from Discourse app/views/exceptions/not_found.html.erb and app/views/exceptions/_not_found_topics.html.erb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-08. No plugin outlets. */}}
 
 
 
@@ -45,7 +45,8 @@
   {{.OnPopState}}
 {{- end}}
 
-</div>
+{{if .GroupButton}}    <a href="{{.GroupPath}}" class='btn btn-primary'>{{.GroupIcon}} {{.GroupButton}}</a>
+{{end}}</div>
 
 
 

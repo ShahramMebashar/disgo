@@ -389,3 +389,19 @@ func TestLatestSearchRateLimited(t *testing.T) {
 	// A short search term is no keyword search, so it is not limited.
 	c.Get("/latest.json?search=a").AssertOK()
 }
+
+// Reference curl -A Chrome http://localhost:9292/c/general/4: body_classes
+// names the page's category by its slug path.
+func TestCategoryListBodyClass(t *testing.T) {
+	c := listClient(t)
+	r := c.WithHeader("Accept", "text/html").Get("/c/general/general-sub/5").AssertOK()
+	if !strings.Contains(r.Body, `<body class="category-general-general-sub">`) {
+		t.Errorf("body class missing")
+	}
+	setSetting(t, c, "detailed_404", "t")
+	r = c.WithHeader("Accept", "text/html").Get("/c/staff/3")
+	r.AssertStatus(http.StatusForbidden)
+	if !strings.Contains(r.Body, `<body class="category-staff">`) || !strings.Contains(r.Body, `id="data-preloaded"`) {
+		t.Errorf("403 page: no category body class or not the application layout")
+	}
+}

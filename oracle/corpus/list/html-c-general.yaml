@@ -1,0 +1,14 @@
+# A browser loads a category's list: the application layout with the
+# topic_list preload and body_classes' category-<slug path>.
+id: html-c-general
+units: ["route:GET /c/*category_slug_path_with_id", "action:list#category_default"]
+fixture: anon
+request:
+  path: "/c/general/general-sub/5"
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [Content-Type, X-Discourse-Route]
+  body: html+preload

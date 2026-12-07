@@ -1,4 +1,4 @@
-// Derived from Discourse app/controllers/application_controller.rb (build_not_found_page, rescue_discourse_actions, render_json_error), app/controllers/exceptions_controller.rb and app/views/exceptions/not_found.html.erb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07.
+// Derived from Discourse app/controllers/application_controller.rb (build_not_found_page, rescue_discourse_actions, render_json_error), app/controllers/exceptions_controller.rb and app/views/exceptions/not_found.html.erb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-08.
 
 // Package exceptions renders Discourse's not-found and forbidden pages:
 // the no_ember HTML page, the JSON error and the JSON error with the page
@@ -60,6 +60,14 @@ type Options struct {
 	// Canonical is the page's canonical URL when the raising action
 	// changed params[:page] first; "" is default_canonical.
 	Canonical string
+	// CustomMessage is the exception's translated custom_message: the
+	// JSON error and the page's heading.
+	CustomMessage string
+	// Group is the group a "not in group" InvalidAccess names.
+	Group *Group
+	// BodyClasses is body_classes for an error in the application layout
+	// (the action's @category).
+	BodyClasses string
 }
 
 // NotFound answers a request no route matches (ExceptionsController#not_found).
@@ -95,7 +103,9 @@ func RespondShell(r *web.Request, sh *layout.Shell, o Options) *web.Response {
 	return html(sh, o)
 }
 
-// HTML is the error page in the no_ember layout.
+// HTML is the error page: InvalidAccess (a 403 an action raised after
+// preload_json) renders in the application layout (include_ember), any
+// other error in the no_ember layout.
 func HTML(r *web.Request, o Options) *web.Response {
 	sh, err := layout.Load(r)
 	if err != nil {
@@ -115,10 +125,15 @@ func html(sh *layout.Shell, o Options) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+	title := layout.Escape(pageTitle(sh, o.Status)) + " - " + layout.Escape(sh.Settings.String("title"))
+	if o.Status == http.StatusForbidden && o.Route != "" && !o.NotLoggedIn {
+		return sh.Respond(layout.Page{Route: o.Route, Status: o.Status, Title: title, Head: errorHead, Content: body,
+			Headers: o.Headers, MarkdownAlternate: o.MarkdownAlternate, Canonical: o.Canonical, BodyClasses: o.BodyClasses})
+	}
 	page := layout.NoEmberPage{
-		Title:   layout.Escape(pageTitle(sh, o.Status)) + " - " + layout.Escape(sh.Settings.String("title")),
+		Title:   title,
 		Content: body, ContainerClass: "wrap not-found-container",
-		Head:              "  <meta id=\"discourse-error\" data-discourse-error=\"true\">\n",
+		Head:              errorHead,
 		MarkdownAlternate: o.MarkdownAlternate, Canonical: o.Canonical,
 	}
 	if o.Route == "" { // the exceptions app renders a routing error at /404
@@ -148,6 +163,9 @@ func JSON(r *web.Request, o Options, extras bool) *web.Response {
 	return jsonError(sh, o, extras)
 }
 
+// errorHead is exceptions/not_found's content_for(:head).
+const errorHead layout.HTML = "  <meta id=\"discourse-error\" data-discourse-error=\"true\">\n"
+
 func jsonError(sh *layout.Shell, o Options, extras bool) *web.Response {
 	if o.Status == 0 {
 		o.Status = http.StatusNotFound
@@ -162,15 +180,23 @@ func jsonError(sh *layout.Shell, o Options, extras bool) *web.Response {
 	case o.Status == http.StatusForbidden:
 		typ, key = "invalid_access", "invalid_access"
 	}
-	out := rbjson.Object{{Key: "errors", Val: []string{i18n.T(sh.Locale, key, args)}}, {Key: "error_type", Val: typ}}
+	message := i18n.T(sh.Locale, key, args)
+	if o.CustomMessage != "" {
+		message = o.CustomMessage
+	}
+	out := rbjson.Object{{Key: "errors", Val: []string{message}}, {Key: "error_type", Val: typ}}
 	if extras {
 		body, err := Body(sh, o)
 		if err != nil {
 			return web.Fail(err)
 		}
 		o.Headers = append(o.Headers, sh.NonceHeaders()...)
+		var group any
+		if o.Group != nil {
+			group = o.Group.JSON
+		}
 		out = append(out, rbjson.Member{Key: "extras", Val: rbjson.Object{
-			{Key: "title", Val: pageTitle(sh, o.Status)}, {Key: "html", Val: string(body)}, {Key: "group", Val: nil},
+			{Key: "title", Val: pageTitle(sh, o.Status)}, {Key: "html", Val: string(body)}, {Key: "group", Val: group},
 		}})
 	}
 	b, err := rbjson.Encode(out, false) // MultiJson.dump
@@ -206,6 +232,8 @@ type notFound struct {
 	ShowSearch                                               bool
 	SearchTitle, Placeholder, Slug, SearchIcon, SearchButton string
 	OnPopState, Topics                                       string
+	// GroupPath, GroupIcon and GroupButton are the membership button.
+	GroupPath, GroupIcon, GroupButton string
 }
 
 type topicLists struct {
@@ -217,19 +245,28 @@ type topicLists struct {
 // a layout.
 func Body(sh *layout.Shell, o Options) (layout.HTML, error) {
 	t := func(key string) string { return i18n.T(sh.Locale, key, nil) }
-	title := t("page_not_found.title")
+	title := esc(t("page_not_found.title"))
 	switch {
+	case o.CustomMessage != "":
+		title = sanitizeText(o.CustomMessage)
 	case o.InvalidParameters != "": // custom_message
-		title = i18n.T(sh.Locale, "invalid_params", map[string]any{"message": o.InvalidParameters})
+		title = esc(i18n.T(sh.Locale, "invalid_params", map[string]any{"message": o.InvalidParameters}))
 	case o.Status == http.StatusForbidden:
-		title = t("page_forbidden.title")
+		title = esc(t("page_forbidden.title"))
 	}
 	data := notFound{
-		Title: esc(title), BaseURL: esc(sh.BaseURL), HouseIcon: assets.RawSVG("house"), Home: esc(t("page_not_found.home")),
+		Title: title, BaseURL: esc(sh.BaseURL), HouseIcon: assets.RawSVG("house"), Home: esc(t("page_not_found.home")),
 		ShowSearch:  !sh.Settings.Bool("login_required") && sh.Guardian.CanSearch(),
 		SearchTitle: esc(t("page_not_found.search_title")), Placeholder: esc(t("page_not_found.placeholder")),
 		Slug: esc(o.Slug), SearchIcon: assets.RawSVG("magnifying-glass"), SearchButton: esc(t("page_not_found.search_button")),
 		OnPopState: sh.PreloadScript("js/onpopstate-handler", false),
+	}
+	if g := o.Group; g != nil && (g.AllowMembershipRequests || g.PublicAdmission) {
+		data.GroupPath, data.GroupIcon = esc("/groups/"+g.Name), assets.RawSVG("user-plus")
+		data.GroupButton = esc(t("not_in_group.join_group"))
+		if g.AllowMembershipRequests {
+			data.GroupButton = esc(t("not_in_group.request_membership"))
+		}
 	}
 	if !sh.Settings.Bool("login_required") {
 		lists, err := topicsPartial(sh, t)
@@ -307,3 +344,9 @@ var escaper = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "
 
 // esc is ERB::Util.html_escape.
 func esc(s string) string { return escaper.Replace(s) }
+
+var textEscaper = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;")
+
+// sanitizeText is sanitize(message, tags: %w[a]) for a message that is
+// text: Nokogiri escapes only &, < and > in text nodes.
+func sanitizeText(s string) string { return textEscaper.Replace(s) }

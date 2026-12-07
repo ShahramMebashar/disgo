@@ -1,0 +1,13 @@
+# detailed_404: the deleted topic's JSON error is not_found with status 410
+# and the page as extras.
+id: detailed-404-deleted-topic-410-json
+units: ["route:GET /t/:topic_id.:format", "action:topics#show", "action:exceptions#not_found_body"]
+fixture: anon
+settings:
+  detailed_404: true
+request:
+  path: "/t/14.json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route]
+  body: json

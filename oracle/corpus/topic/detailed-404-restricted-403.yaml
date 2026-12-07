@@ -1,0 +1,16 @@
+# detailed_404: a topic in a staff-only category is InvalidAccess, a 403
+# page in the application layout (include_ember).
+id: detailed-404-restricted-403
+units: ["route:GET /t/:slug/:topic_id", "action:topics#show", "action:exceptions#not_found_body"]
+fixture: anon
+settings:
+  detailed_404: true
+request:
+  path: "/t/staff-only-discussion-about-moderation/22"
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route]
+  body: html+preload

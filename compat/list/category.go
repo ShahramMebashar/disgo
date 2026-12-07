@@ -1,4 +1,4 @@
-// Derived from Discourse app/controllers/list_controller.rb (set_category, category_redirect_url), app/models/category.rb (find_by_slug_path_with_id, find_by_slug_path, subcategory_ids, url) and config/routes.rb (the c/*category_slug_path_with_id scope) (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07.
+// Derived from Discourse app/controllers/list_controller.rb (set_category, category_redirect_url), app/models/category.rb (find_by_slug_path_with_id, find_by_slug_path, subcategory_ids, url) and config/routes.rb (the c/*category_slug_path_with_id scope) (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-08.
 
 package list
 
@@ -75,7 +75,7 @@ func (h *handler) setCategory() *web.Response {
 	}
 	if !h.g.CanSeeCategory(c.Category) {
 		if h.s.Bool("detailed_404") {
-			return h.fail(exceptions.Options{Status: http.StatusForbidden})
+			return h.fail(exceptions.Options{Status: http.StatusForbidden, BodyClasses: compatcategory.BodyClass(c.Category, h.cats.Map)})
 		}
 		return h.fail(exceptions.Options{})
 	}

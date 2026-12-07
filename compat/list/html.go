@@ -1,4 +1,4 @@
-// Derived from Discourse lib/topic_list_responder.rb, app/views/list/list.erb, app/controllers/list_controller.rb (titles, descriptions, rss), lib/markdown_endpoint/controller_support.rb (markdown_alternate_path) and app/models/topic_poster.rb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07.
+// Derived from Discourse lib/topic_list_responder.rb, app/views/list/list.erb, app/controllers/list_controller.rb (titles, descriptions, rss), lib/markdown_endpoint/controller_support.rb (markdown_alternate_path) and app/models/topic_poster.rb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-08.
 
 package list
 
@@ -10,6 +10,7 @@ import (
 
 	"go.laravel.com/web"
 
+	compatcategory "app/compat/category"
 	"app/compat/layout"
 	"app/compat/request"
 	compatsite "app/compat/site"
@@ -56,6 +57,9 @@ func (h *handler) respondHTML(l *topicList) (*web.Response, error) {
 	page := layout.Page{
 		Route: h.a.route(), Title: h.title(sh), Description: h.description(sh), Canonical: h.canonical(sh),
 		Head: h.head(sh, l), Content: h.content(sh, x, l), MarkdownAlternate: h.markdownAlternate(sh.BaseURL),
+	}
+	if h.category != nil {
+		page.BodyClasses = compatcategory.BodyClass(h.category.Category, h.cats.Map)
 	}
 	if !sh.CrawlerLayout() {
 		body, err := l.JSON(x)

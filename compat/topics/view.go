@@ -1,4 +1,4 @@
-// Derived from Discourse lib/topic_view.rb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07.
+// Derived from Discourse lib/topic_view.rb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-08.
 
 package topics
 
@@ -71,7 +71,8 @@ type topicView struct {
 }
 
 // loadView is TopicView.new(id, nil, opts): the topic, the visitor's
-// right to see it, the stream and the page's posts.
+// right to see it, the stream and the page's posts. With errNotLoggedIn
+// and errInvalidAccess the view holds only the topic.
 func loadView(h *handler, idParam string, opts viewOptions) (*topicView, error) {
 	ctx := h.r.Context()
 	if !digits.MatchString(idParam) {
@@ -97,10 +98,10 @@ func loadView(h *handler, idParam string, opts viewOptions) (*topicView, error) 
 	}
 	v.facts = t.Facts(v.category)
 	if v.facts.PrivateMessage && h.g.Anonymous() {
-		return nil, errNotLoggedIn
+		return v, errNotLoggedIn
 	}
 	if !h.g.CanSeeTopic(v.facts) {
-		return nil, errInvalidAccess
+		return v, errInvalidAccess // the topic goes with InvalidAccess (ex.obj)
 	}
 	if opts.skipPosts {
 		return v, nil

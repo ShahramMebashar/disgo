@@ -1,0 +1,16 @@
+# hide_user_profiles_from_public: a browser asking for a profile gets
+# InvalidAccess, a 403 page in the application layout (include_ember).
+id: html-u-hide-profiles-from-public
+units: ["route:GET /u/:username", "action:users#show"]
+fixture: anon
+settings:
+  hide_user_profiles_from_public: true
+request:
+  path: "/u/alice"
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Robots-Tag]
+  body: html+preload

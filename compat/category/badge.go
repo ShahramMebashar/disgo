@@ -1,4 +1,4 @@
-// Derived from Discourse lib/category_badge.rb and app/models/category.rb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07.
+// Derived from Discourse lib/category_badge.rb, app/models/category.rb (slug_path) and app/helpers/application_helper.rb (body_classes) (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-08.
 
 package category
 
@@ -26,6 +26,28 @@ func URL(c category.Category, all map[int64]category.Category) string {
 		path = slugForURL(p) + "/" + path
 	}
 	return "/c/" + path + "/" + strconv.FormatInt(c.ID, 10)
+}
+
+// BodyClass is body_classes' "category-<slug_path>" for a page's
+// @category: the ancestors' and the category's URL slugs joined with "-".
+func BodyClass(c category.Category, all map[int64]category.Category) string {
+	return "category-" + strings.Join(slugPath(c, all, map[int64]bool{}), "-")
+}
+
+// slugPath is Category#slug_path; a parent loop yields nothing.
+func slugPath(c category.Category, all map[int64]category.Category, seen map[int64]bool) []string {
+	if c.ParentCategoryID == 0 {
+		return []string{slugForURL(c)}
+	}
+	if seen[c.ParentCategoryID] {
+		return nil
+	}
+	seen[c.ParentCategoryID] = true
+	p, ok := all[c.ParentCategoryID]
+	if !ok {
+		return nil
+	}
+	return append(slugPath(p, all, seen), slugForURL(c))
 }
 
 func slugForURL(c category.Category) string {

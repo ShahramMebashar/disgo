@@ -1,4 +1,4 @@
-// Derived from Discourse app/controllers/topics_controller.rb (show, posts, post_ids, redirect_to_correct_topic, slugs_do_not_match, track_visit_to_topic, perform_show_response, hide_inaccessible_topic_when_detailed_404_disabled), app/controllers/application_controller.rb (add_topic_noindex_header, redirect_to_login_if_required) and config/routes.rb (the t/ routes) (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07.
+// Derived from Discourse app/controllers/topics_controller.rb (show, posts, post_ids, redirect_to_correct_topic, slugs_do_not_match, track_visit_to_topic, perform_show_response, hide_inaccessible_topic_when_detailed_404_disabled), app/controllers/application_controller.rb (add_topic_noindex_header, redirect_to_login_if_required) and config/routes.rb (the t/ routes) (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-08.
 
 // Package topics ports Discourse's TopicsController for anonymous
 // visitors: the topic page (JSON and HTML with the topic_<id> preload),
@@ -133,7 +133,7 @@ func Route(r *web.Request) *web.Response {
 		base: strings.TrimSuffix(services.From(r.Context()).BaseURL, "/")}
 	if h.g.LoginRequired() { // redirect_to_login_if_required
 		if h.json || p.action != "show" {
-			return h.fail(failure{notLoggedIn: true})
+			return h.fail(failure{notLoggedIn: true, extras: p.action == "show"})
 		}
 		return compatsite.RedirectToLogin(r)
 	}
@@ -152,6 +152,8 @@ func (h *handler) routeName() string { return "topics/" + h.p.action }
 type failure struct {
 	notLoggedIn bool
 	forbidden   bool
+	// detail sets detailed_404's status, custom message and group.
+	detail func(exceptions.Options) exceptions.Options
 	// extras adds the page as extras.html (topics#show's JSON errors).
 	extras bool
 }
@@ -160,6 +162,9 @@ func (h *handler) fail(f failure) *web.Response {
 	o := exceptions.Options{Route: h.routeName(), NotLoggedIn: f.notLoggedIn}
 	if f.forbidden {
 		o.Status = http.StatusForbidden
+	}
+	if f.detail != nil {
+		o = f.detail(o)
 	}
 	if h.p.action == "show" {
 		o.MarkdownAlternate = h.markdownAlternate()
@@ -173,7 +178,7 @@ func (h *handler) fail(f failure) *web.Response {
 		}
 	}
 	if h.json || request.XHR(h.r) { // show_json_errors
-		return exceptions.JSON(h.r, o, f.extras && !f.notLoggedIn)
+		return exceptions.JSON(h.r, o, f.extras)
 	}
 	return exceptions.HTML(h.r, o)
 }
@@ -264,8 +269,13 @@ func (h *handler) showView(page int64) (*topicView, *web.Response) {
 			}
 		}
 		return nil, h.notFound() // permalinks are not checked (M1 follow-up)
-	case errNotLoggedIn, errInvalidAccess:
-		return nil, h.notFound() // detailed_404 is off
+	case errNotLoggedIn:
+		if h.s.Bool("detailed_404") {
+			return nil, h.fail(failure{notLoggedIn: true, extras: true})
+		}
+		return nil, h.notFound()
+	case errInvalidAccess:
+		return nil, h.invalidAccess(v)
 	}
 	return nil, web.Fail(err)
 }
@@ -324,8 +334,17 @@ func (h *handler) redirectBySlug(slug string) *web.Response {
 		return nil
 	}
 	v, verr := loadView(h, strconv.FormatInt(id, 10), viewOptions{skipPosts: true})
-	if verr != nil {
+	switch verr {
+	case nil:
+	case errNotLoggedIn, errInvalidAccess: // guardian.ensure_can_see! raises InvalidAccess
+		if h.s.Bool("detailed_404") {
+			return h.fail(failure{forbidden: true, extras: h.p.action == "show"})
+		}
 		return h.notFound()
+	case errNotFound:
+		return h.notFound()
+	default:
+		return web.Fail(verr)
 	}
 	return h.redirectToTopic(v.relativeURL())
 }
@@ -445,55 +464,22 @@ func (h *handler) usernameFilters() store.Filters {
 
 // fetchTopicView is fetch_topic_view inside
 // hide_inaccessible_topic_when_detailed_404_disabled: a topic the visitor
-// may not see is not found; a message asks for a login.
+// may not see is not found unless detailed_404 (then 403); a message asks
+// for a login.
 func (h *handler) fetchTopicView(opts viewOptions) (*topicView, *web.Response) {
 	v, err := loadView(h, h.p.topicID, opts)
 	switch err {
 	case nil:
 		return v, nil
-	case errNotFound, errInvalidAccess:
+	case errNotFound:
+		return nil, h.notFound()
+	case errInvalidAccess:
+		if h.s.Bool("detailed_404") {
+			return nil, h.fail(failure{forbidden: true})
+		}
 		return nil, h.notFound()
 	case errNotLoggedIn:
 		return nil, h.fail(failure{notLoggedIn: true})
 	}
 	return nil, web.Fail(err)
-}
-
-// rubyBool is ActiveRecord::Type::Boolean#deserialize: "" and absent are
-// nil (false here), the false values false.
-func rubyBool(s string) bool {
-	switch strings.ToLower(s) {
-	case "", "0", "f", "false", "off":
-		return false
-	}
-	return true
-}
-
-// castIDs casts the post ids as ActiveRecord does: a value that does not
-// start with a number matches nothing.
-func castIDs(vals []string) []int64 {
-	var out []int64
-	for _, v := range vals {
-		if n, ok := leadingInt(v); ok {
-			out = append(out, n)
-		}
-	}
-	return out
-}
-
-var leadingIntRe = regexp.MustCompile(`\A\s*[+-]?\d+`)
-
-func leadingInt(s string) (int64, bool) {
-	m := leadingIntRe.FindString(s)
-	if m == "" {
-		return 0, false
-	}
-	n, err := strconv.ParseInt(strings.TrimSpace(m), 10, 64)
-	return n, err == nil
-}
-
-// toI is String#to_i.
-func toI(s string) int64 {
-	n, _ := leadingInt(s)
-	return n
 }
