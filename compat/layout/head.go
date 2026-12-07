@@ -23,10 +23,6 @@ func esc(s string) string {
 
 // headPartial is layouts/_head.html.erb.
 func (sh *Shell) headPartial(canonical, path string) (string, error) {
-	trackViewID, err := alphanumeric(32) // track_view_session_id_placeholder's value
-	if err != nil {
-		return "", err
-	}
 	s := sh.Settings
 	var b strings.Builder
 	b.WriteString(`<meta name="generator" content="Disgo ` + buildinfo.UpstreamVersion + " - " + buildinfo.ProjectURL +
@@ -42,7 +38,7 @@ func (sh *Shell) headPartial(canonical, path string) (string, error) {
 	b.WriteString(`<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">` + "\n")
 	b.WriteString(`<link rel="canonical" href="` + esc(canonical) + "\" />\n")
 	b.WriteString(sh.sitelinksSearch(path))
-	b.WriteString("\n" + `<meta name="discourse-track-view-session-id" content="` + esc(trackViewID) + "\">\n")
+	b.WriteString("\n" + `<meta name="discourse-track-view-session-id" content="` + esc(sh.trackView) + "\">\n")
 	if sh.Guardian.CanSearch() {
 		b.WriteString(`  <link rel="search" type="application/opensearchdescription+xml" href="` + esc(sh.BaseURL) +
 			`/opensearch.xml" title="` + esc(s.String("title")) + " Search\">\n")

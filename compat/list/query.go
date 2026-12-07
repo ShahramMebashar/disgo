@@ -9,6 +9,7 @@ import (
 
 	"go.laravel.com/web"
 
+	"app/compat/anoncache"
 	"app/domain/category"
 	"app/domain/topicquery"
 	"app/store/topics"
@@ -201,6 +202,7 @@ func (h *handler) top(period string) (*web.Response, error) {
 
 // respond loads the list and answers it (respond_with_list).
 func (h *handler) respond(q topics.ListQuery, opts urlOptions, filter, period string) (*web.Response, error) {
+	anoncache.ExpiresIn(h.r, time.Minute)
 	ctx := h.r.Context()
 	rows, err := topics.List(ctx, q)
 	if err != nil {

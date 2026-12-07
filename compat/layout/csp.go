@@ -3,32 +3,22 @@
 package layout
 
 import (
-	"crypto/rand"
+	"context"
 	"strconv"
+
+	"app/compat/anoncache"
 )
 
-// nonceAlphabet is SecureRandom.alphanumeric's.
-const nonceAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
-
 // newNonce is ContentSecurityPolicy.nonce: SecureRandom.alphanumeric(25).
-func newNonce() (string, error) { return alphanumeric(25) }
-
-// alphanumeric is SecureRandom.alphanumeric(n): uniform over the 62
-// characters (bytes of 248 and up are redrawn).
-func alphanumeric(n int) (string, error) {
-	out := make([]byte, 0, n)
-	buf := make([]byte, n)
-	for len(out) < n {
-		if _, err := rand.Read(buf); err != nil {
-			return "", err
-		}
-		for _, c := range buf {
-			if c < 248 && len(out) < n { // 248 = 4 * 62
-				out = append(out, nonceAlphabet[int(c)%len(nonceAlphabet)])
-			}
-		}
+// A cacheable request gets a placeholder the anoncache.Injector replaces on
+// every response, cached or not (nonce_placeholder).
+func newNonce(ctx context.Context) (nonce string, placeholder bool, err error) {
+	if anoncache.Cacheable(ctx) {
+		nonce, err = anoncache.NoncePlaceholder()
+		return nonce, true, err
 	}
-	return string(out), nil
+	nonce, err = anoncache.Alphanumeric(25)
+	return nonce, false, err
 }
 
 // csp is the Content-Security-Policy header with the default site settings

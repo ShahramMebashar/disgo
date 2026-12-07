@@ -15,6 +15,7 @@ import (
 
 	"go.laravel.com/web"
 
+	"app/compat/anoncache"
 	"app/compat/request"
 	"app/domain/i18n"
 )
@@ -124,7 +125,11 @@ func DefaultHeaders(route string) [][2]string {
 // (research §3): the default headers, the content negotiation Vary, no
 // caching and the CSP with this request's nonce.
 func (sh *Shell) ControllerHeaders(route string) [][2]string {
-	return append(DefaultHeaders(route),
+	h := []([2]string){{anoncache.TrackViewPlaceholderHeader, sh.trackView}}
+	if sh.noncePlaceholder {
+		h = append(h, [2]string{anoncache.NoncePlaceholderHeader, sh.Nonce})
+	}
+	return append(append(h, DefaultHeaders(route)...),
 		[2]string{"Content-Type", "text/html; charset=utf-8"},
 		[2]string{"Vary", request.Vary},
 		[2]string{"Cross-Origin-Opener-Policy", "same-origin-allow-popups"},

@@ -9,6 +9,7 @@ import (
 
 	"go.laravel.com/web"
 
+	"app/compat/anoncache"
 	"app/compat/assets"
 	"app/compat/request"
 	"app/domain/colorscheme"
@@ -34,6 +35,10 @@ type Shell struct {
 	Hostname string
 	Locale   string
 	Nonce    string
+	// noncePlaceholder: Nonce is a placeholder (a cacheable request).
+	noncePlaceholder bool
+	// trackView is the track-view session id placeholder.
+	trackView string
 	// ThemeID is the resolved theme (SiteSetting.default_theme_id; -1 is
 	// the Foundation system theme), 0 without a theme.
 	ThemeID   int64
@@ -55,7 +60,11 @@ func Load(r *web.Request) (*Shell, error) {
 		return nil, err
 	}
 	s := snap.Settings()
-	nonce, err := newNonce()
+	nonce, placeholder, err := newNonce(ctx)
+	if err != nil {
+		return nil, err
+	}
+	trackView, err := anoncache.TrackViewPlaceholder()
 	if err != nil {
 		return nil, err
 	}
@@ -65,6 +74,7 @@ func Load(r *web.Request) (*Shell, error) {
 	}
 	sh := &Shell{ctx: ctx, req: r, Settings: s, snap: snap, Guardian: guardian.New(guardian.Anonymous(s), s),
 		BaseURL: base, Hostname: hostname(s, base), Locale: s.String("default_locale"), Nonce: nonce,
+		noncePlaceholder: placeholder, trackView: trackView,
 		lightID: -1, darkID: -1, Assets: a}
 	return sh, sh.loadTheme()
 }

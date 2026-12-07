@@ -11,6 +11,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/commands"
+	"app/compat/anoncache"
 	"app/compat/request"
 	"app/database/migrations"
 	"app/database/schema"
@@ -52,7 +53,9 @@ func Options() laravel.Options {
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Proxies = trustedProxies(config.ReadEnv("."))
-			m.Global.Append(request.Memo)
+			// Rack order: the nonce injectors wrap the anonymous cache, so a
+			// cached page still gets fresh per-response values.
+			m.Global.Append(request.Memo, anoncache.Injector, anoncache.Middleware)
 			m.Web.Append(inertia.Middleware{
 				Share:     share,
 				ErrorPage: "Error",
