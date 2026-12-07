@@ -1,0 +1,12 @@
+id: assets-entrypoint-br
+units: ["spec:spec/lib/ember_assets_spec.rb"]
+fixture: basic
+request:
+  method: GET
+  path: /assets/js/discourse-b1w9vrqr.digested.js
+  headers:
+    Accept-Encoding: "gzip, deflate, br"
+compare:
+  status: true
+  headers: [Content-Type, Vary, Content-Encoding]
+  body: none

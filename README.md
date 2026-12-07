@@ -50,6 +50,8 @@ make cover             # per-package coverage, including tests/feature
 
 Behind a reverse proxy, `TRUSTED_PROXIES` (comma-separated IPs or CIDRs, `*`, or `none`) lists the proxies whose `X-Forwarded-*` headers are believed for the client IP and scheme. It defaults to the loopback and private ranges, as Rails does; see `.env.example`. It is read from the process environment and the `.env` file in the working directory.
 
+> **Warning:** `TRUSTED_PROXIES=*` trusts every caller, so any client can spoof its IP (and scheme) with `X-Forwarded-*` headers. Use it only when Disgo is reachable solely through a single trusted proxy.
+
 `make ci` needs `oracle-results.json` from `make ci-oracle`; it passes `bench-results.json` to the parity check when present.
 
 Oracle (reference Discourse in Docker, test-only):

@@ -1,0 +1,13 @@
+# Accept-Encoding: br serves the vendored .br sibling.
+id: assets-chunk-br
+units: ["spec:spec/lib/ember_assets_spec.rb"]
+fixture: basic
+request:
+  method: GET
+  path: /assets/js/chunk-0nk97b1p.digested.js
+  headers:
+    Accept-Encoding: "br"
+compare:
+  status: true
+  headers: [Content-Type, Vary, Content-Encoding]
+  body: text

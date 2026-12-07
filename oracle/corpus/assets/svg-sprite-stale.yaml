@@ -1,0 +1,10 @@
+id: svg-sprite-stale
+units: ["route:GET /svg-sprite/:hostname/svg-:theme_id-:version.js", "action:svg_sprite#show"]
+fixture: basic
+request:
+  method: GET
+  path: /svg-sprite/localhost/svg--1-0000000000000000000000000000000000000000.js
+compare:
+  status: true
+  headers: [Location, Cache-Control]
+  body: none

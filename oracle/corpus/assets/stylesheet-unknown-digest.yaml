@@ -1,0 +1,9 @@
+id: stylesheet-unknown-digest
+units: ["route:GET /stylesheets/:name.:format", "action:stylesheets#show"]
+fixture: basic
+request:
+  method: GET
+  path: /stylesheets/common_0000000000000000000000000000000000000000.css
+compare:
+  status: true
+  body: none

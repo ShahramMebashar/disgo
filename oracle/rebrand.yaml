@@ -9,6 +9,8 @@
 # `from`. Entries are applied in order, so specific ones come first. Later M1
 # tasks append entries (locale bundles, server strings); `assets: true` marks
 # entries the vendored-asset rebrand pass also applies to .js/.css.
+# No entry is marked today (ADR 0008): the Discourse strings left in the vendored
+# Ember JS and compiled CSS are wire identifiers or developer console text.
 #
 # Logo paths (/images/discourse-logo-sketch*.png) are deliberately absent:
 # Disgo serves its own images at the same paths (M1 plan, vendored assets), so

@@ -1,0 +1,9 @@
+id: theme-javascript-unknown
+units: ["route:GET /theme-javascripts/:digest.:format", "action:theme_javascripts#show"]
+fixture: basic
+request:
+  method: GET
+  path: /theme-javascripts/0000000000000000000000000000000000000000.js
+compare:
+  status: true
+  body: none

@@ -1,0 +1,11 @@
+# Last-Modified is 10.years.ago: not compared.
+id: svg-sprite
+units: ["route:GET /svg-sprite/:hostname/svg-:theme_id-:version.js", "action:svg_sprite#show"]
+fixture: basic
+request:
+  method: GET
+  path: /svg-sprite/localhost/svg--1-dc2dd4eaa439850f8ee2230822503185642e3ae2.js
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Vary, Access-Control-Allow-Origin, Set-Cookie]
+  body: text

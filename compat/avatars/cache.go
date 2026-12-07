@@ -74,14 +74,24 @@ func (c *cache) get(key string, load func() ([]byte, bool)) ([]byte, bool) {
 	c.calls[key] = running
 	c.mu.Unlock()
 
-	running.body, running.ok = load()
-
-	c.mu.Lock()
-	delete(c.calls, key)
-	c.add(&entry{key: key, body: running.body, failed: !running.ok, expires: time.Now().Add(failureTTL)})
-	c.mu.Unlock()
-	close(running.done)
+	c.finish(key, running, load)
 	return running.body, running.ok
+}
+
+// finish runs load for the call in flight and releases its waiters even when
+// load panics: a panic counts as a failed download.
+func (c *cache) finish(key string, running *call, load func() ([]byte, bool)) {
+	defer func() {
+		if recover() != nil {
+			running.body, running.ok = nil, false
+		}
+		c.mu.Lock()
+		delete(c.calls, key)
+		c.add(&entry{key: key, body: running.body, failed: !running.ok, expires: time.Now().Add(failureTTL)})
+		c.mu.Unlock()
+		close(running.done)
+	}()
+	running.body, running.ok = load()
 }
 
 // add stores e and evicts the least recently used entries over the limits.

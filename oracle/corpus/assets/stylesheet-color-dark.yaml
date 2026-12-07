@@ -1,0 +1,10 @@
+id: stylesheet-color-dark
+units: ["route:GET /stylesheets/:name.:format", "action:stylesheets#show"]
+fixture: basic
+request:
+  method: GET
+  path: /stylesheets/color_definitions_dark_13_-1_baa1da3e80856e02ae14183990a7660821da7c08.css?__ws=localhost
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Access-Control-Allow-Origin, Content-Disposition, Set-Cookie]
+  body: none

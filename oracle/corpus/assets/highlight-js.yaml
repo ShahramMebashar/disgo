@@ -1,0 +1,11 @@
+# Last-Modified is 10.years.ago: not compared.
+id: highlight-js
+units: ["route:GET /highlight-js/:hostname/:version.js", "action:highlight_js#show"]
+fixture: basic
+request:
+  method: GET
+  path: /highlight-js/localhost/d125c3422119592da271b68fa9500c957dd748c0.js
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Vary, Access-Control-Allow-Origin, Set-Cookie]
+  body: text

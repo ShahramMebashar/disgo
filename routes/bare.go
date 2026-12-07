@@ -4,6 +4,7 @@ import (
 	"go.laravel.com/config"
 	"go.laravel.com/routing"
 
+	"app/compat/assets"
 	"app/compat/avatars"
 	"app/compat/forums"
 	"app/compat/locales"
@@ -35,5 +36,21 @@ func Bare(route *routing.Router, cfg *config.Config) {
 	// The :size and :version segments carry the ".png" the reference routes as a format.
 	route.Get("/letter_avatar_proxy/{version}/letter/{letter}/{color}/{size}", avatars.ProxyLetter)
 	route.Get("/user_avatar/{hostname}/{username}/{size}/{version}", avatars.User)
+	registerAssets(route)
 	registerTestAPI(route)
+}
+
+// registerAssets serves the vendored frontend (ADR 0008). Rails routes
+// "stylesheets/:name" with a .css format, "theme-javascripts/:digest" with
+// .js, and "svg-sprite/:hostname/svg-:theme_id-:version.js"; each segment
+// here keeps its suffix and the handlers apply the constraints.
+func registerAssets(route *routing.Router) {
+	route.Get("/assets/{path...}", assets.Assets)
+	route.Get("/images/{path...}", assets.Public("images"))
+	route.Get("/fonts/{path...}", assets.Public("fonts"))
+	route.Get("/javascripts/{path...}", assets.Public("javascripts"))
+	route.Get("/stylesheets/{name}", assets.Stylesheet)
+	route.Get("/theme-javascripts/{digest}", assets.ThemeJavascript)
+	route.Get("/svg-sprite/{hostname}/{file}", assets.SVGSprite)
+	route.Get("/highlight-js/{hostname}/{file}", assets.HighlightJS)
 }

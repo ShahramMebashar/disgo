@@ -1,0 +1,11 @@
+# Theme -1 (Foundation) JS; Last-Modified is the fixture's JavascriptCache updated_at.
+id: theme-javascript
+units: ["route:GET /theme-javascripts/:digest.:format", "action:theme_javascripts#show"]
+fixture: basic
+request:
+  method: GET
+  path: /theme-javascripts/8f64b71e16c278147124e28b7dc38680958002ba.js?__ws=localhost
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Last-Modified, Access-Control-Allow-Origin, Content-Disposition, Set-Cookie]
+  body: text

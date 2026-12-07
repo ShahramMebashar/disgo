@@ -1,0 +1,12 @@
+# Static Ember chunk without brotli. The reference's static server sends no
+# Cache-Control (production adds it in front); Disgo sends immutable: not compared.
+id: assets-chunk
+units: ["spec:spec/lib/ember_assets_spec.rb"]
+fixture: basic
+request:
+  method: GET
+  path: /assets/js/chunk-0nk97b1p.digested.js
+compare:
+  status: true
+  headers: [Content-Type, Vary, Content-Encoding]
+  body: text

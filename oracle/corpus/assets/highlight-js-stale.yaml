@@ -1,0 +1,10 @@
+id: highlight-js-stale
+units: ["route:GET /highlight-js/:hostname/:version.js", "action:highlight_js#show"]
+fixture: basic
+request:
+  method: GET
+  path: /highlight-js/localhost/stale.js
+compare:
+  status: true
+  headers: [Location, Cache-Control]
+  body: none
