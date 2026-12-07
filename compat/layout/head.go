@@ -21,7 +21,7 @@ func esc(s string) string {
 }
 
 // headPartial is layouts/_head.html.erb.
-func (sh *Shell) headPartial(canonical string) (string, error) {
+func (sh *Shell) headPartial(canonical, path string) (string, error) {
 	trackViewID, err := alphanumeric(32) // track_view_session_id_placeholder's value
 	if err != nil {
 		return "", err
@@ -40,7 +40,7 @@ func (sh *Shell) headPartial(canonical string) (string, error) {
 	b.WriteString(sh.colorSchemeMeta())
 	b.WriteString(`<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">` + "\n")
 	b.WriteString(`<link rel="canonical" href="` + esc(canonical) + "\" />\n")
-	b.WriteString(sh.sitelinksSearch())
+	b.WriteString(sh.sitelinksSearch(path))
 	b.WriteString("\n" + `<meta name="discourse-track-view-session-id" content="` + esc(trackViewID) + "\">\n")
 	if sh.Guardian.CanSearch() {
 		b.WriteString(`  <link rel="search" type="application/opensearchdescription+xml" href="` + esc(sh.BaseURL) +
@@ -95,9 +95,10 @@ func (sh *Shell) colorSchemeMeta() string {
 	return `<meta name="color-scheme" content="` + scheme + "\">\n\n"
 }
 
-// sitelinksSearch is render_sitelinks_search_tag: on the home page only.
-func (sh *Shell) sitelinksSearch() string {
-	if !sh.Guardian.CanSearch() || sh.req.URL.Path != "/" {
+// sitelinksSearch is render_sitelinks_search_tag: on the home page only
+// (path is the path the action renders for; the exceptions app's is /404).
+func (sh *Shell) sitelinksSearch(path string) string {
+	if !sh.Guardian.CanSearch() || path != "/" {
 		return ""
 	}
 	b, _ := rbjson.Encode(rbjson.Object{ // a static shape always encodes
@@ -108,7 +109,7 @@ func (sh *Shell) sitelinksSearch() string {
 			{Key: "query-input", Val: "required name=search_term_string"},
 		}},
 	}, false)
-	return `<script type="application/ld+json">` + string(b) + "</script>"
+	return `<script type="application/ld+json">` + scriptSafeJSON(string(b)) + "</script>"
 }
 
 // importMap is layouts/_plugin_js without plugins: the import map of the
@@ -317,7 +318,7 @@ type CrawlableMeta struct {
 // CrawlableMeta renders the og: and twitter: meta tags. URL "" is the
 // request's full path. Emoji shortcodes in the title and description are
 // not converted to Unicode yet (gsub_emoji_to_unicode).
-func (sh *Shell) CrawlableMeta(m CrawlableMeta) string {
+func (sh *Shell) CrawlableMeta(m CrawlableMeta) HTML {
 	if m.URL == "" {
 		m.URL = sh.BaseURL + sh.req.URL.RequestURI()
 	}
@@ -344,7 +345,7 @@ func (sh *Shell) CrawlableMeta(m CrawlableMeta) string {
 			out = append(out, tag("property", "og:"+p[0], p[1]), tag("name", "twitter:"+p[0], p[1]))
 		}
 	}
-	return strings.Join(out, "\n")
+	return HTML(strings.Join(out, "\n"))
 }
 
 // twitterCard is generate_twitter_card_metadata.
@@ -378,4 +379,12 @@ func (sh *Shell) absoluteImage(link string) string {
 		return sh.BaseURL + link
 	}
 	return link
+}
+
+// scriptSafeJSON keeps JSON inside a <script> element: "</" becomes "<\/"
+// and "<!--" becomes "\u003c!--", both the same JSON value. The reference
+// writes MultiJson.dump raw and relies on its setting sanitizers; Disgo
+// escapes, so a title with "</" differs in bytes but not in value.
+func scriptSafeJSON(s string) string {
+	return strings.NewReplacer("</", `<\/`, "<!--", `\u003c!--`).Replace(s)
 }

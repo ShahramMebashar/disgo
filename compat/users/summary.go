@@ -33,33 +33,29 @@ var noindex = [][2]string{{"X-Robots-Tag", "noindex"}}
 // page when the profile is hidden or missing.
 func Summary(r *web.Request) *web.Response {
 	ctx := r.Context()
-	s, err := request.Settings(ctx)
-	if err != nil {
-		return web.Fail(err)
-	}
 	sh, err := layout.Load(r)
 	if err != nil {
 		return web.Fail(err)
 	}
-	g := sh.Guardian
+	s, g := sh.Settings, sh.Guardian
 	if g.LoginRequired() { // redirect_to_login_if_required
 		if request.JSONFormat(r) || request.XHR(r) {
-			return exceptions.JSON(r, exceptions.Options{NotLoggedIn: true, Route: summaryRoute, Headers: noindex}, false)
+			return exceptions.RespondShell(r, sh, exceptions.Options{NotLoggedIn: true, Route: summaryRoute, Headers: noindex})
 		}
 		return compatsite.RedirectToLogin(r)
 	}
 	if !g.PublicCanSeeProfiles() { // ensure_public_can_see_profiles!
-		return exceptions.Respond(r, exceptions.Options{Status: http.StatusForbidden, Route: summaryRoute, Headers: noindex})
+		return exceptions.RespondShell(r, sh, exceptions.Options{Status: http.StatusForbidden, Route: summaryRoute, Headers: noindex})
 	}
 	p, err := users.ByUsername(ctx, r.PathValue("username"), s.Bool("show_inactive_accounts"))
 	if err != nil {
 		return web.Fail(err)
 	}
 	if p == nil || !g.CanSeeProfile(p.Facts()) {
-		return exceptions.Respond(r, exceptions.Options{Route: summaryRoute, Headers: noindex})
+		return exceptions.RespondShell(r, sh, exceptions.Options{Route: summaryRoute, Headers: noindex})
 	}
 	if request.JSONFormat(r) || request.XHR(r) {
-		return exceptions.Respond(r, exceptions.Options{Route: summaryRoute, Headers: noindex}) // the summary JSON is Task 12
+		return exceptions.RespondShell(r, sh, exceptions.Options{Route: summaryRoute, Headers: noindex}) // the summary JSON is Task 12
 	}
 	// restrict_user_fields?: a new user's profile shows no bio to anonymous visitors.
 	restrict := p.TrustLevel == 0
@@ -71,7 +67,7 @@ func Summary(r *web.Request) *web.Response {
 		if p.BioCooked != nil {
 			bio = *p.BioCooked // bio_processed: links are kept for TL1+ (suspension is not modelled)
 		}
-		content += "<p>" + bio + "</p>\n"
+		content += "<p>" + layout.HTML(bio) + "</p>\n" // cooked HTML
 	}
 	content += "\n\n"
 	title := "  " + layout.Escape(i18n.T(sh.Locale, "js.user.profile", nil)) + " - " + layout.Escape(p.Username) +

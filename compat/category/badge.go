@@ -71,5 +71,5 @@ func Badge(c category.Category, all map[int64]category.Category, uncategorizedID
 		b.WriteString(assets.CodesToImg(emojiSet, ":"+*c.Emoji+":"))
 	}
 	b.WriteString("<span class='badge-category__name'>" + badgeEscaper.Replace(c.Name) + "</span></span>")
-	return "<a class='badge-category__wrapper ' href='" + URL(c, all) + "'>" + b.String() + "</a>"
+	return "<a class='badge-category__wrapper ' href='" + badgeEscaper.Replace(URL(c, all)) + "'>" + b.String() + "</a>"
 }

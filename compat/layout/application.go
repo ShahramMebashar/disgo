@@ -32,16 +32,16 @@ type Page struct {
 	Route string
 	// Status is the HTTP status; 0 means 200.
 	Status int
-	// Title is content_for(:title), already HTML; "" means SiteSetting.title.
-	Title string
+	// Title is content_for(:title); "" means SiteSetting.title.
+	Title HTML
 	// Description is @description_meta; nil means SiteSetting.site_description.
 	Description *string
 	// Canonical is @canonical_url; "" means default_canonical.
 	Canonical string
-	// Head is content_for(:head), verbatim.
-	Head string
+	// Head is content_for(:head).
+	Head HTML
 	// Content is the action's own template, rendered inside <noscript>.
-	Content string
+	Content HTML
 	// Preload is what the action stored with store_preloaded, in order.
 	Preload []PreloadEntry
 	// BodyClasses is body_classes.
@@ -88,8 +88,12 @@ func (sh *Shell) Respond(page Page) *web.Response {
 	return request.Finish(res, sh.Settings)
 }
 
+// HTML is markup built by a template or escaped with Escape; plain strings
+// cannot be handed to the layout as markup by accident.
+type HTML string
+
 // Escape is ERB::Util.html_escape.
-func Escape(s string) string { return esc(s) }
+func Escape(s string) HTML { return HTML(esc(s)) }
 
 // DefaultHeaders are Rails' default headers and the X-Discourse-Route of
 // an action. route "" is a routing error, which Rails answers without
@@ -148,20 +152,20 @@ func (sh *Shell) Render(w io.Writer, page Page) error {
 	if err != nil {
 		return err
 	}
-	head, err := sh.headPartial(sh.canonical(page.Canonical))
+	head, err := sh.headPartial(sh.canonical(page.Canonical), sh.req.URL.Path)
 	if err != nil {
 		return err
 	}
 	data := application{
-		Lang: sh.lang(), HTMLClasses: sh.htmlClasses(), Title: sh.title(page.Title),
+		Lang: esc(sh.lang()), HTMLClasses: esc(sh.htmlClasses()), Title: sh.title(page.Title),
 		Description: esc(sh.description(page.Description)), Homepage: esc(sh.homepage()), Nonce: sh.Nonce,
 		ThemeID: sh.themeIDMeta(), HeadPartial: head, Fragment: sh.fragment(), ImportMap: sh.importMap(),
 		ExtraLocales: locales, ThemeTranslations: sh.themeTranslations(),
 		BrowserUpdate: esc(scriptAssetPath("js/browser-update")), BrowserDetect: sh.PreloadScript("js/browser-detect", false),
-		ModulePreloads: sh.modulePreloads(), ManifestURL: "/manifest.webmanifest", Head: page.Head,
+		ModulePreloads: sh.modulePreloads(), ManifestURL: "/manifest.webmanifest", Head: string(page.Head),
 		SetupData: sh.setupData(), ConfigEnvironment: configEnvironment(), BodyClasses: esc(page.BodyClasses),
 		Splash: splash, Stylesheets: sh.stylesheets(), Preload: PreloadedJSON(page.Preload, anon),
-		Path: esc(sh.req.URL.Path), NoscriptHeader: sh.noscriptHeader(), Content: escapeNoscript(page.Content),
+		Path: esc(sh.req.URL.Path), NoscriptHeader: sh.noscriptHeader(), Content: escapeNoscript(string(page.Content)),
 		NoscriptFooter: sh.noscriptFooter(), LoginForm: sh.loginForm(), DiscourseScript: sh.PreloadScript("discourse", true),
 	}
 	return applicationTemplate.Execute(w, data)
@@ -190,9 +194,9 @@ func rtl(locale string) bool {
 }
 
 // title is title_content.
-func (sh *Shell) title(title string) string {
+func (sh *Shell) title(title HTML) string {
 	if title != "" {
-		return title
+		return string(title)
 	}
 	return esc(sh.Settings.String("title"))
 }

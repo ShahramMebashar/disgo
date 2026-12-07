@@ -6,11 +6,14 @@
 package exceptions
 
 import (
+	"context"
 	"embed"
 	"net/http"
 	"strings"
 	"text/template"
+	"time"
 
+	"go.laravel.com/cache"
 	"go.laravel.com/web"
 
 	"app/compat/assets"
@@ -21,6 +24,7 @@ import (
 	"app/domain/i18n"
 	"app/domain/rbjson"
 	"app/store/categories"
+	store "app/store/site"
 	"app/store/topics"
 )
 
@@ -52,49 +56,62 @@ type Options struct {
 // The exceptions app sees the path /404, so only the Accept header or an
 // XHR asks for JSON.
 func NotFound(r *web.Request) *web.Response {
-	if request.AcceptsJSON(r) || request.XHR(r) {
-		return JSON(r, Options{Status: http.StatusNotFound}, false)
+	sh, err := layout.Load(r)
+	if err != nil {
+		return web.Fail(err)
 	}
-	return HTML(r, Options{Status: http.StatusNotFound})
+	if request.AcceptsJSON(r) || request.XHR(r) {
+		return jsonError(sh, Options{}, false)
+	}
+	return html(sh, Options{})
 }
 
 // Respond is rescue_discourse_actions for a not-found or forbidden error
 // without permalinks: the JSON error for JSON and XHR requests, else the
 // page in the no_ember layout (bootstrap_error_pages is off).
 func Respond(r *web.Request, o Options) *web.Response {
-	if o.Status == 0 {
-		o.Status = http.StatusNotFound
+	sh, err := layout.Load(r)
+	if err != nil {
+		return web.Fail(err)
 	}
+	return RespondShell(r, sh, o)
+}
+
+// RespondShell is Respond for an action that already loaded the shell.
+func RespondShell(r *web.Request, sh *layout.Shell, o Options) *web.Response {
 	if request.JSONFormat(r) || request.XHR(r) {
-		return JSON(r, o, false)
+		return jsonError(sh, o, false)
 	}
-	return HTML(r, o)
+	return html(sh, o)
 }
 
 // HTML is the error page in the no_ember layout.
 func HTML(r *web.Request, o Options) *web.Response {
-	if o.Status == 0 {
-		o.Status = http.StatusNotFound
-	}
 	sh, err := layout.Load(r)
 	if err != nil {
 		return web.Fail(err)
+	}
+	return html(sh, o)
+}
+
+func html(sh *layout.Shell, o Options) *web.Response {
+	if o.Status == 0 {
+		o.Status = http.StatusNotFound
 	}
 	body, err := Body(sh, o)
 	if err != nil {
 		return web.Fail(err)
 	}
-	var b strings.Builder
-	canonical := ""
-	if o.Route == "" { // the exceptions app renders the routing error at /404
-		canonical = sh.BaseURL + "/404"
+	page := layout.NoEmberPage{
+		Title:   layout.Escape(pageTitle(sh, o.Status)) + " - " + layout.Escape(sh.Settings.String("title")),
+		Content: body, ContainerClass: "wrap not-found-container",
+		Head: "  <meta id=\"discourse-error\" data-discourse-error=\"true\">\n",
 	}
-	err = sh.RenderNoEmber(&b, layout.NoEmberPage{Canonical: canonical,
-		Title: esc(pageTitle(sh, o.Status)) + " - " + esc(sh.Settings.String("title")), Content: body,
-		Head:           "  <meta id=\"discourse-error\" data-discourse-error=\"true\">\n",
-		ContainerClass: "wrap not-found-container",
-	})
-	if err != nil {
+	if o.Route == "" { // the exceptions app renders a routing error at /404
+		page.Canonical, page.Path = sh.BaseURL+"/404", "/404"
+	}
+	var b strings.Builder
+	if err := sh.RenderNoEmber(&b, page); err != nil {
 		return web.Fail(err)
 	}
 	res := web.HTML(b.String()).WithStatus(o.Status)
@@ -110,12 +127,16 @@ func HTML(r *web.Request, o Options) *web.Response {
 // JSON is render_json_error for the error; extras adds the page as
 // extras.html, as topics#show and categories#find_by_slug do.
 func JSON(r *web.Request, o Options, extras bool) *web.Response {
-	if o.Status == 0 {
-		o.Status = http.StatusNotFound
-	}
 	sh, err := layout.Load(r)
 	if err != nil {
 		return web.Fail(err)
+	}
+	return jsonError(sh, o, extras)
+}
+
+func jsonError(sh *layout.Shell, o Options, extras bool) *web.Response {
+	if o.Status == 0 {
+		o.Status = http.StatusNotFound
 	}
 	typ, key := "not_found", "not_found"
 	switch {
@@ -131,7 +152,7 @@ func JSON(r *web.Request, o Options, extras bool) *web.Response {
 			return web.Fail(err)
 		}
 		out = append(out, rbjson.Member{Key: "extras", Val: rbjson.Object{
-			{Key: "title", Val: pageTitle(sh, o.Status)}, {Key: "html", Val: body}, {Key: "group", Val: nil},
+			{Key: "title", Val: pageTitle(sh, o.Status)}, {Key: "html", Val: string(body)}, {Key: "group", Val: nil},
 		}})
 	}
 	b, err := rbjson.Encode(out, false) // MultiJson.dump
@@ -176,14 +197,14 @@ type topicLists struct {
 
 // Body is build_not_found_page's exceptions/not_found template, without
 // a layout.
-func Body(sh *layout.Shell, o Options) (string, error) {
+func Body(sh *layout.Shell, o Options) (layout.HTML, error) {
 	t := func(key string) string { return i18n.T(sh.Locale, key, nil) }
 	title := t("page_not_found.title")
 	if o.Status == http.StatusForbidden {
 		title = t("page_forbidden.title")
 	}
 	data := notFound{
-		Title: title, BaseURL: esc(sh.BaseURL), HouseIcon: assets.RawSVG("house"), Home: esc(t("page_not_found.home")),
+		Title: esc(title), BaseURL: esc(sh.BaseURL), HouseIcon: assets.RawSVG("house"), Home: esc(t("page_not_found.home")),
 		ShowSearch:  !sh.Settings.Bool("login_required") && sh.Guardian.CanSearch(),
 		SearchTitle: esc(t("page_not_found.search_title")), Placeholder: esc(t("page_not_found.placeholder")),
 		Slug: esc(o.Slug), SearchIcon: assets.RawSVG("magnifying-glass"), SearchButton: esc(t("page_not_found.search_button")),
@@ -198,14 +219,30 @@ func Body(sh *layout.Shell, o Options) (string, error) {
 	}
 	var b strings.Builder
 	err := notFoundTemplate.Execute(&b, data)
-	return b.String(), err
+	return layout.HTML(b.String()), err
 }
 
-// topicsPartial is exceptions/_not_found_topics: the month's top topics
-// and the recent ones, with their category badges. The reference caches it
-// for ten minutes per locale; Disgo renders it per request.
+// topicsTTL is the reference's cache lifetime for the topics partial.
+const topicsTTL = 10 * time.Minute
+
+// topicsPartial is exceptions/_not_found_topics, cached for ten minutes per
+// locale like the reference ("page_not_found_topics:<locale>"); the key
+// also carries the data version, so category changes miss it.
 func topicsPartial(sh *layout.Shell, t func(string) string) (string, error) {
 	ctx := sh.Context()
+	version, err := store.DataVersion(ctx)
+	if err != nil {
+		return "", err
+	}
+	key := "page_not_found_topics:" + sh.Locale + ":" + version
+	return cache.Remember(ctx, key, topicsTTL, func(ctx context.Context) (string, error) {
+		return renderTopics(ctx, sh, version, t)
+	})
+}
+
+// renderTopics renders the month's top topics and the recent ones with
+// their category badges.
+func renderTopics(ctx context.Context, sh *layout.Shell, version string, t func(string) string) (string, error) {
 	top, err := topics.TopViewed(ctx, sh.Guardian)
 	if err != nil {
 		return "", err
@@ -214,7 +251,7 @@ func topicsPartial(sh *layout.Shell, t func(string) string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	all, err := categories.Load(ctx)
+	all, err := categories.All(ctx, sh.Locale, version)
 	if err != nil {
 		return "", err
 	}
@@ -222,8 +259,8 @@ func topicsPartial(sh *layout.Shell, t func(string) string) (string, error) {
 	for _, c := range all {
 		byID[c.ID] = c
 	}
+	emojiSet := sh.Settings.String("emoji_set")
 	link := func(l topics.Link) string {
-		emojiSet := sh.Settings.String("emoji_set")
 		out := `<a href="` + esc(l.RelativeURL()) + `">` + assets.CodesToImg(emojiSet, l.FancyTitle) + "</a>"
 		if l.CategoryID != nil {
 			if c, ok := byID[*l.CategoryID]; ok {

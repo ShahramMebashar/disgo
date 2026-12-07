@@ -15,6 +15,8 @@ import (
 	"go.laravel.com/queue"
 	"go.laravel.com/redis"
 	"go.laravel.com/web"
+
+	"app/compat/exceptions"
 )
 
 // Drain works the Disgo queue until empty and reports the number of jobs processed.
@@ -71,4 +73,10 @@ func flush(r *web.Request) error {
 		return err
 	}
 	return redis.From(r.Context()).FlushDB(r.Context()).Err()
+}
+
+// NotFoundExtras answers the not-found JSON with the page as extras.html,
+// as topics#show will (M1 Task 11), so tests can reach that path now.
+func NotFoundExtras(r *web.Request) *web.Response {
+	return exceptions.JSON(r, exceptions.Options{Route: "topics/show"}, true)
 }

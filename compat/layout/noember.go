@@ -16,14 +16,17 @@ var noEmberTemplate = template.Must(template.ParseFS(templateFiles, "templates/n
 
 // NoEmberPage is what an error page hands the no_ember layout.
 type NoEmberPage struct {
-	// Title is content_for(:title), already HTML.
-	Title string
+	// Title is content_for(:title).
+	Title HTML
 	// Canonical is @canonical_url; "" means default_canonical.
 	Canonical string
-	// Head is content_for(:no_ember_head), verbatim.
-	Head string
+	// Head is content_for(:no_ember_head).
+	Head HTML
 	// Content is the page's template.
-	Content string
+	Content HTML
+	// Path is the path the page renders for ("" is the request's): the
+	// exceptions app renders routing errors at /404.
+	Path string
 	// BodyClass is @custom_body_class.
 	BodyClass string
 	// ContainerClass is @container_class; "" means "wrap".
@@ -37,7 +40,11 @@ type noEmber struct {
 
 // RenderNoEmber writes page in the no_ember layout.
 func (sh *Shell) RenderNoEmber(w io.Writer, page NoEmberPage) error {
-	head, err := sh.headPartial(sh.canonical(page.Canonical))
+	path := page.Path
+	if path == "" {
+		path = sh.req.URL.Path
+	}
+	head, err := sh.headPartial(sh.canonical(page.Canonical), path)
 	if err != nil {
 		return err
 	}
@@ -45,14 +52,14 @@ func (sh *Shell) RenderNoEmber(w io.Writer, page NoEmberPage) error {
 	if container == "" {
 		container = "wrap"
 	}
-	title := page.Title
+	title := string(page.Title)
 	if title == "" {
 		title = esc(sh.Settings.String("title"))
 	}
 	return noEmberTemplate.Execute(w, noEmber{
-		Lang: sh.lang(), Title: title, HeadPartial: head, Stylesheets: sh.stylesheets(), Head: page.Head,
+		Lang: esc(sh.lang()), Title: title, HeadPartial: head, Stylesheets: sh.stylesheets(), Head: string(page.Head),
 		PageView: sh.PreloadScript("js/pageview", false), BodyClass: esc(page.BodyClass), Header: sh.header(),
-		ContainerClass: esc(container), Content: page.Content,
+		ContainerClass: esc(container), Content: string(page.Content),
 	})
 }
 
