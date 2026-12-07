@@ -1,0 +1,12 @@
+# No such user: 404 not_found.
+id: u-nobody-404
+units: ["route:GET /u/:username.json", "action:users#show"]
+fixture: anon
+request:
+  path: "/u/nobody.json"
+  headers:
+    Accept: "application/json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json

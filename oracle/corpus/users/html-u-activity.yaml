@@ -1,0 +1,13 @@
+# The activity tab is users#show too.
+id: html-u-activity
+units: ["route:GET /u/:username/activity", "action:users#show"]
+fixture: anon
+request:
+  path: "/u/bob/activity"
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: "text/html"
+compare:
+  status: true
+  headers: [X-Frame-Options, X-Discourse-Route, X-Robots-Tag, Content-Type, Vary, Cache-Control, Content-Security-Policy, X-Discourse-TrackView]
+  body: html+preload

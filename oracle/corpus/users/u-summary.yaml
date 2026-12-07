@@ -1,0 +1,13 @@
+# users#summary as JSON: topics, replies, the like and reply lists and the
+# top categories, ties kept in the reference's SQL order.
+id: u-summary
+units: ["route:GET /u/:username/summary", "action:users#summary", "serializer:user_summary_serializer", "model:user_summary"]
+fixture: vol_small
+request:
+  path: "/u/user1/summary.json"
+  headers:
+    Accept: "application/json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json

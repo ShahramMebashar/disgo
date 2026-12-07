@@ -1,0 +1,13 @@
+# A summary with badges (their sideloads), a public group flair and hostile
+# names in the like lists.
+id: u-summary-badges
+units: ["route:GET /u/:username/summary", "action:users#summary", "serializer:user_summary_serializer", "serializer:user_badge_serializer", "serializer:badge_serializer"]
+fixture: anon
+request:
+  path: "/u/zoe_hostile/summary.json"
+  headers:
+    Accept: "application/json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json

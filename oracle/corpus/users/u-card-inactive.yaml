@@ -1,0 +1,13 @@
+# The card includes inactive users: InactiveUserSerializer.
+id: u-card-inactive
+units: ["route:GET /u/:username/card.json", "action:users#show_card", "serializer:inactive_user_serializer"]
+fixture: anon
+request:
+  path: "/u/inactive_ivy/card.json?include_post_count_for=15"
+  headers:
+    Accept: "application/json"
+    X-Requested-With: "XMLHttpRequest"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json

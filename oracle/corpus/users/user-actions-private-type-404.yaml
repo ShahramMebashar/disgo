@@ -1,0 +1,12 @@
+# A private action type (was_liked) is not visible to anonymous visitors.
+id: user-actions-private-type-404
+units: ["route:GET /user_actions", "action:user_actions#index", "serializer:user_action_serializer"]
+fixture: anon
+request:
+  path: "/user_actions.json?username=alice&filter=2"
+  headers:
+    Accept: "application/json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json

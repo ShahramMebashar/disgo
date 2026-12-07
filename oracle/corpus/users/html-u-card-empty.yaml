@@ -1,0 +1,13 @@
+# The card is an XHR endpoint: a browser gets the empty shell (check_xhr).
+id: html-u-card-empty
+units: ["route:GET /u/:username/card.json", "action:users#show_card"]
+fixture: anon
+request:
+  path: "/u/bob/card.json"
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: "text/html"
+compare:
+  status: true
+  headers: [X-Frame-Options, X-Discourse-Route, X-Robots-Tag, Content-Type, Vary, Cache-Control, Content-Security-Policy, X-Discourse-TrackView]
+  body: html+preload

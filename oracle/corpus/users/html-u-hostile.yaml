@@ -1,0 +1,14 @@
+# The hostile user's page: escaped name in the preload, the cooked bio and
+# its plain summary in the meta description.
+id: html-u-hostile
+units: ["route:GET /u/:username", "action:users#show", "serializer:user_serializer"]
+fixture: anon
+request:
+  path: "/u/zoe_hostile"
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: "text/html"
+compare:
+  status: true
+  headers: [X-Frame-Options, X-Discourse-Route, X-Robots-Tag, Content-Type, Vary, Cache-Control, Content-Security-Policy, X-Discourse-TrackView]
+  body: html+preload

@@ -1,0 +1,13 @@
+# secret_sue's topics, replies, like and message are all in the staff-only
+# category or a message: the stream is empty.
+id: user-actions-excludes-restricted-category
+units: ["route:GET /user_actions", "action:user_actions#index", "serializer:user_action_serializer"]
+fixture: anon
+request:
+  path: "/user_actions.json?offset=0&username=secret_sue"
+  headers:
+    Accept: "application/json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json

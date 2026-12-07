@@ -1,0 +1,12 @@
+# secret_sue's summary: nothing from the staff-only category or the message.
+id: u-summary-restricted-only
+units: ["route:GET /u/:username/summary", "action:users#summary", "serializer:user_summary_serializer", "model:user_summary"]
+fixture: anon
+request:
+  path: "/u/secret_sue/summary.json"
+  headers:
+    Accept: "application/json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json

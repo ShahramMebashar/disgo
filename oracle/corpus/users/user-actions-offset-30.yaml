@@ -1,0 +1,12 @@
+# The activity stream's second page.
+id: user-actions-offset-30
+units: ["route:GET /user_actions", "action:user_actions#index", "serializer:user_action_serializer"]
+fixture: vol_small
+request:
+  path: "/user_actions.json?offset=30&username=user1&filter=4,5"
+  headers:
+    Accept: "application/json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json

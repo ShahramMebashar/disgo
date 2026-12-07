@@ -1,0 +1,13 @@
+# The card of a hidden profile with a topic post count.
+id: u-card-hidden
+units: ["route:GET /u/:username/card.json", "action:users#show_card", "serializer:hidden_profile_serializer"]
+fixture: anon
+request:
+  path: "/u/hidden_hank/card.json?include_post_count_for=15"
+  headers:
+    Accept: "application/json"
+    X-Requested-With: "XMLHttpRequest"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json

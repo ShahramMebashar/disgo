@@ -1,0 +1,13 @@
+# A non-ASCII, HTML-special name, bio and location stay data (ActiveSupport
+# escaping), with the user's public group, flair, title and featured badges.
+id: u-escaping
+units: ["route:GET /u/:username.json", "action:users#show", "serializer:user_serializer", "serializer:user_card_serializer", "serializer:basic_user_serializer", "serializer:basic_group_serializer", "serializer:user_badge_serializer", "serializer:badge_serializer", "serializer:badge_type_serializer", "serializer:concerns/user_primary_group_mixin", "serializer:concerns/user_flair_mixin"]
+fixture: anon
+request:
+  path: "/u/zoe_hostile.json"
+  headers:
+    Accept: "application/json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json

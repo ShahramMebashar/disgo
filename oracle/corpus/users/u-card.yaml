@@ -1,0 +1,14 @@
+# users#show_card as the Ember user card asks for it (XHR, JSON Accept), with
+# the post count in a topic the user posted in.
+id: u-card
+units: ["route:GET /u/:username/card.json", "action:users#show_card", "serializer:user_card_serializer", "serializer:basic_user_serializer"]
+fixture: vol_small
+request:
+  path: "/u/user1/card.json?include_post_count_for=741"
+  headers:
+    Accept: "application/json, text/javascript, */*; q=0.01"
+    X-Requested-With: "XMLHttpRequest"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json

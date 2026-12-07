@@ -1,0 +1,12 @@
+# users#show as JSON: UserSerializer for a TL2 member with posts.
+id: u-json
+units: ["route:GET /u/:username.json", "action:users#show", "serializer:user_serializer", "serializer:user_card_serializer", "serializer:basic_user_serializer"]
+fixture: vol_small
+request:
+  path: "/u/user1.json"
+  headers:
+    Accept: "application/json"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json

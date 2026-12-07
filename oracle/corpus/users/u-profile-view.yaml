@@ -1,0 +1,13 @@
+# A profile view records a user_profile_views row and counts it in
+# user_profiles.views (UserProfileView.add, deferred in the reference).
+id: u-profile-view
+units: ["route:GET /u/:username.json", "action:users#show", "model:user_profile_view"]
+fixture: vol_small
+request:
+  path: "/u/user1.json"
+  headers:
+    Accept: "application/json"
+    X-Forwarded-For: "203.0.113.9"
+compare:
+  status: true
+  db: true

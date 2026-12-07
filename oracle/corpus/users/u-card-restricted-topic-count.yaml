@@ -1,0 +1,13 @@
+# A post count for a staff-only topic is not assigned.
+id: u-card-restricted-topic-count
+units: ["route:GET /u/:username/card.json", "action:users#show_card", "serializer:user_card_serializer"]
+fixture: anon
+request:
+  path: "/u/secret_sue/card.json?include_post_count_for=22"
+  headers:
+    Accept: "application/json"
+    X-Requested-With: "XMLHttpRequest"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options, X-Robots-Tag]
+  body: json
