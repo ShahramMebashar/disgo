@@ -279,3 +279,21 @@ func TestNotFoundJSON(t *testing.T) {
 	}
 	c.Get("/no-such.json").AssertStatus(404).AssertHeader("Content-Type", "text/html; charset=utf-8")
 }
+
+// The topics partial is cached for ten minutes per locale (and data
+// version), as build_not_found_page caches it: a new topic shows up later.
+func TestNotFoundTopicsCached(t *testing.T) {
+	c := browser(t)
+	mustExec(t, c.Context(), `insert into categories (id, name, name_lower, slug, user_id, created_at, updated_at)
+		values (4, 'General', 'general', 'general', -1, now(), now())`)
+	mustExec(t, c.Context(), `insert into topics (id, title, slug, user_id, category_id, archetype, created_at, updated_at, last_post_user_id, bumped_at)
+		values (7, 'First topic', 'first-topic', -1, 4, 'regular', now(), now(), -1, now())`)
+	if !strings.Contains(c.Get("/no-such-page").AssertStatus(404).Body, "/t/first-topic/7") {
+		t.Fatal("first topic not listed")
+	}
+	mustExec(t, c.Context(), `insert into topics (id, title, slug, user_id, category_id, archetype, created_at, updated_at, last_post_user_id, bumped_at)
+		values (8, 'Second topic', 'second-topic', -1, 4, 'regular', now(), now(), -1, now())`)
+	if strings.Contains(c.Get("/no-such-page").AssertStatus(404).Body, "/t/second-topic/8") {
+		t.Error("the cached partial was rendered again")
+	}
+}
