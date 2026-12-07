@@ -1,0 +1,107 @@
+{{/* Derived from Discourse app/views/layouts/application.html.erb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07. Anonymous visitors only: no CSRF tags, shared session key, staff bundles, plugin outlets or theme head/body tags. */ -}}
+<!DOCTYPE html>
+<html lang="{{.Lang}}" class="{{.HTMLClasses}}">
+  <head>
+    <meta charset="utf-8">
+    <title>{{.Title}}</title>
+    <meta name="description" content="{{.Description}}">
+    <meta name="discourse_theme_id" content="{{.ThemeID}}">
+    <meta name="discourse_current_homepage" content="{{.Homepage}}">
+
+    {{.HeadPartial}}
+    
+{{.Fragment}}
+
+    
+{{.ImportMap}}
+
+
+
+    
+
+
+    <script nonce="{{.Nonce}}">
+      window.EmberENV ??= {};
+      window.EmberENV._DEFAULT_ASYNC_OBSERVERS = true;
+    </script>
+
+{{.ExtraLocales}}{{.ThemeTranslations}}
+
+    <link rel="preload" href="{{.BrowserUpdate}}" as="script" nonce="{{.Nonce}}">
+
+    {{.BrowserDetect}}
+
+    {{.ModulePreloads}}
+
+      
+
+    
+    
+    
+
+    <link id="manifest-link" rel="manifest" href={{.ManifestURL}} crossorigin="use-credentials">
+
+
+    {{.Head}}
+    {{.MarkdownAlternate}}
+
+    
+
+
+
+
+    {{.SetupData}}
+
+    <meta name="discourse/config/environment" content="{{.ConfigEnvironment}}" />
+  </head>
+
+  <body class="{{.BodyClasses}}">
+      {{.Splash}}
+
+    <discourse-assets>
+      <discourse-assets-stylesheets>
+        {{.Stylesheets}}
+      </discourse-assets-stylesheets>
+      <discourse-assets-json>
+        <script type="application/json" id="data-preloaded">{{.Preload}}</script>
+      </discourse-assets-json>
+      <discourse-assets-icons></discourse-assets-icons>
+    </discourse-assets>
+
+      
+
+    
+    <noscript data-path="{{.Path}}">
+      
+        {{.NoscriptHeader}}
+
+        <div id="main-outlet" class="wrap" role="main">
+          <!-- preload-content: -->
+          {{.Content}}
+          <!-- :preload-content -->
+        </div>
+
+        {{.NoscriptFooter}}
+
+    </noscript>
+
+      
+
+      
+
+    <section id='main'>
+    </section>
+
+{{.LoginForm}}    {{.DiscourseScript}}
+
+    <script defer src="{{.BrowserUpdate}}" nonce="{{.Nonce}}"></script>
+
+    
+
+      
+
+      
+
+    <script nonce="{{.Nonce}}">/* Workaround for https://bugs.webkit.org/show_bug.cgi?id=209261 */</script>
+  </body>
+</html>

@@ -5,6 +5,7 @@ package site
 import (
 	"slices"
 	"sort"
+	"strings"
 
 	"app/domain/rbjson"
 	"app/domain/settings"
@@ -130,4 +131,42 @@ func lookupMember(o rbjson.Object, key string) (any, bool) {
 		}
 	}
 	return nil, false
+}
+
+// anonymousFilters is Discourse.anonymous_filters.
+var anonymousFilters = []string{"latest", "top", "categories", "hot"}
+
+// topMenuNames is SiteSetting.top_menu_items' names (TopMenuItem#name).
+func topMenuNames(s *settings.Settings) []string {
+	var names []string
+	for _, item := range s.List("top_menu") {
+		name, _, _ := strings.Cut(item, ",")
+		names = append(names, name)
+	}
+	return names
+}
+
+// AnonymousHomepage is HomepageHelper.resolve for an anonymous visitor
+// (lib/homepage_helper.rb): "blank" while login is required, else
+// SiteSetting.anonymous_homepage. No plugin homepage is anonymous in M1.
+func AnonymousHomepage(s *settings.Settings) string {
+	if s.Bool("login_required") {
+		return "blank"
+	}
+	names := topMenuNames(s)
+	homepage := ""
+	if configured := s.String("default_homepage"); strings.TrimSpace(configured) != "" && slices.Contains(homepageChoices(s), configured) {
+		homepage = configured
+	} else if len(names) > 0 {
+		homepage = names[0]
+	}
+	if slices.Contains(anonymousFilters, homepage) {
+		return homepage
+	}
+	for _, name := range names {
+		if slices.Contains(anonymousFilters, name) {
+			return name
+		}
+	}
+	return ""
 }

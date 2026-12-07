@@ -59,7 +59,7 @@ func TestSessionCSRF(t *testing.T) {
 //
 // parity:action:session#csrf
 func TestSessionCSRFSecureWithForceHTTPS(t *testing.T) {
-	c := tests.New(t)
+	c := tests.New(t).WithHeader("X-Requested-With", "XMLHttpRequest")
 	setSetting(t, c, "force_https", "t")
 	if got := c.Get("/session/csrf").AssertOK().Header.Values("Set-Cookie"); len(got) != 0 {
 		t.Errorf("Set-Cookie over HTTP = %q, want none", got)
@@ -75,7 +75,7 @@ func TestSessionCSRFSecureWithForceHTTPS(t *testing.T) {
 //
 // parity:action:session#csrf
 func TestSessionCSRFVary(t *testing.T) {
-	c := tests.New(t)
+	c := tests.New(t).WithHeader("X-Requested-With", "XMLHttpRequest")
 	c.Get("/session/csrf").AssertHeader("Vary", "Accept, Content-Type, X-Requested-With")
 	c.WithHeader("Accept", "*/*").Get("/session/csrf").AssertHeader("Vary", "Accept, X-Requested-With")
 	if v := c.Get("/session/csrf.json").Header.Get("Vary"); v != "" {

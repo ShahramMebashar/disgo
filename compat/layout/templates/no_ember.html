@@ -1,0 +1,44 @@
+{{/* Derived from Discourse app/views/layouts/no_ember.html.erb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07. Anonymous visitors only; no plugin outlets or theme head/header/footer/body tags. */ -}}
+<!DOCTYPE html>
+<html lang="{{.Lang}}">
+<head>
+  <meta charset="utf-8">
+  <title>{{.Title}}</title>
+  <meta name="description" content="">
+  {{.HeadPartial}}
+  {{.Stylesheets}}
+  
+
+    
+
+  {{.Head}}
+  
+
+    
+
+
+
+
+  {{.PageView}}
+</head>
+<body class="no-ember {{.BodyClass}}">
+    
+
+    
+
+    
+
+  <section id='main'>
+    {{.Header}}
+    <div id="main-outlet" class="{{.ContainerClass}}">
+      {{.Content}}
+    </div>
+  </section>
+
+    
+    
+
+    
+    
+</body>
+</html>

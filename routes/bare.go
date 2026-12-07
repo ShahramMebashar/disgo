@@ -4,16 +4,20 @@ import (
 	"go.laravel.com/config"
 	"go.laravel.com/routing"
 
+	"app/compat/about"
 	"app/compat/assets"
 	"app/compat/avatars"
+	"app/compat/exceptions"
 	"app/compat/forums"
 	"app/compat/locales"
+	"app/compat/messagebus"
 	"app/compat/metadata"
 	"app/compat/pageview"
 	"app/compat/robots"
 	"app/compat/session"
 	"app/compat/site"
 	"app/compat/static"
+	"app/compat/users"
 )
 
 // Bare registers routes outside the web/API stacks (no session, CSRF or prefix).
@@ -32,12 +36,17 @@ func Bare(route *routing.Router, cfg *config.Config) {
 	route.Get("/service-worker.js", static.ServiceWorker)
 	route.Get("/session/csrf", session.CSRF)
 	route.Get("/session/csrf.json", session.CSRF)
+	route.Get("/about", about.Index)
+	route.Get("/u/{username}/summary", users.Summary)
 	pageview.Register(route)
+	messagebus.Register(route)
 	// The :size and :version segments carry the ".png" the reference routes as a format.
 	route.Get("/letter_avatar_proxy/{version}/letter/{letter}/{color}/{size}", avatars.ProxyLetter)
 	route.Get("/user_avatar/{hostname}/{username}/{size}/{version}", avatars.User)
 	registerAssets(route)
 	registerTestAPI(route)
+	// Rails answers an unrouted path with ExceptionsController#not_found.
+	route.Fallback(exceptions.NotFound)
 }
 
 // registerAssets serves the vendored frontend (ADR 0008). Rails routes

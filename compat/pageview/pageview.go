@@ -17,6 +17,7 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
+	"app/compat/exceptions"
 	"app/compat/request"
 	"app/domain/crawler"
 	"app/domain/guardian"
@@ -36,13 +37,11 @@ const (
 
 // Register adds the beacon routes. The beacon is a standard http.Handler so
 // the framework does not parse its body: Rails reads it itself and answers
-// 204 whatever it holds. GET /srv/pv is a routing error in the reference
-// (404; its HTML page arrives with the layout, M1 Task 8).
+// 204 whatever it holds. GET /srv/pv is a routing error in the reference:
+// the not-found page.
 func Register(rt *routing.Router) {
 	rt.Handle("POST /srv/pv", http.HandlerFunc(beacon)).Middleware(stashIP)
-	rt.Get("/srv/pv", func(*web.Request) *web.Response {
-		return web.HTML("").WithStatus(http.StatusNotFound)
-	})
+	rt.Get("/srv/pv", exceptions.NotFound)
 }
 
 type ipKey struct{}

@@ -184,17 +184,22 @@ func orAbsent(v string, ok bool) string {
 
 // Per-request values both apps randomize (research §3).
 var (
-	nonceAttrRe  = regexp.MustCompile(`(\s)nonce="[^"]*"`)
-	nonceCSPRe   = regexp.MustCompile(`'nonce-[^']*'`)
-	trackViewRe  = regexp.MustCompile(`(<meta name="discourse-track-view-session-id" content=")[^"]*"`)
-	csrfRe       = regexp.MustCompile(`("csrf":")([^"]*)"`)
-	sessionRe    = regexp.MustCompile(`(^|[\s,])(_forum_session=)[^;,\s]*`)
-	volatileHdrs = map[string]bool{"X-Request-Id": true, "X-Runtime": true}
+	nonceAttrRe = regexp.MustCompile(`(\s)nonce="[^"]*"`)
+	nonceCSPRe  = regexp.MustCompile(`'nonce-[^']*'`)
+	trackViewRe = regexp.MustCompile(`(<meta name="discourse-track-view-session-id" content=")[^"]*"`)
+	csrfRe      = regexp.MustCompile(`("csrf":")([^"]*)"`)
+	// The layout links the locale bundles by content digest. Disgo's bundles
+	// are the reference's rebranded (ADR 0007), so their digests differ by
+	// design; tests/feature checks Disgo's digest against its own content.
+	localeDigestRe = regexp.MustCompile(`(/extra-locales/)[0-9a-f]{40}/`)
+	sessionRe      = regexp.MustCompile(`(^|[\s,])(_forum_session=)[^;,\s]*`)
+	volatileHdrs   = map[string]bool{"X-Request-Id": true, "X-Runtime": true}
 )
 
 func normalizeVolatileBody(b []byte) []byte {
 	b = nonceAttrRe.ReplaceAll(b, []byte(`${1}nonce="<nonce>"`))
 	b = trackViewRe.ReplaceAll(b, []byte(`${1}<session>"`))
+	b = localeDigestRe.ReplaceAll(b, []byte(`${1}<digest>/`))
 	// The CSRF token is random; only its length is compared.
 	return csrfRe.ReplaceAllFunc(b, func(m []byte) []byte {
 		g := csrfRe.FindSubmatch(m)

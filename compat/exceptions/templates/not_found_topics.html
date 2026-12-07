@@ -1,0 +1,25 @@
+{{/* Derived from Discourse app/views/exceptions/_not_found_topics.html.erb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07. No group membership buttons or plugin outlets. */ -}}
+<div class="row page-not-found-topics">
+{{- with .TopViewed}}
+    <div class="popular-topics">
+      <h2 class="popular-topics-title">{{$.PopularTitle}}</h2>
+{{- range .}}
+        <div class='not-found-topic'>
+          {{.}}
+        </div>
+{{- end}}
+      <a href="/top" class="btn btn-default">{{$.SeeMore}}&hellip;</a>
+    </div>
+{{- end}}
+{{- with .Recent}}
+    <div class="recent-topics">
+      <h2 class="recent-topics-title">{{$.RecentTitle}}</h2>
+{{- range .}}
+        <div class='not-found-topic'>
+          {{.}}
+        </div>
+{{- end}}
+      <a href="/latest" class="btn btn-default">{{$.SeeMore}}&hellip;</a>
+    </div>
+{{- end}}
+</div>

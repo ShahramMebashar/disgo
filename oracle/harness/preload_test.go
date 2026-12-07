@@ -145,3 +145,10 @@ func TestCSRFAndSessionCookieAreNormalized(t *testing.T) {
 		}
 	}
 }
+
+func TestLocaleBundleDigestIsNormalized(t *testing.T) {
+	got := string(normalizeVolatileBody([]byte(`<script src="/extra-locales/8d5fed3790c2c6bd1108614feccbd86cc47602b9/en/main.js">`)))
+	if got != `<script src="/extra-locales/<digest>/en/main.js">` {
+		t.Fatalf("got %s", got)
+	}
+}
