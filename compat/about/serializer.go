@@ -94,6 +94,16 @@ func (a *about) loadCategoryMods() error {
 	if len(ids) == 0 {
 		return nil
 	}
+	a.categories = make(map[int64]category.Category, len(all))
+	for _, c := range all {
+		a.categories[c.ID] = c
+	}
+	return a.assembleCategoryMods(ids, groupIDs)
+}
+
+// assembleCategoryMods runs the moderators query for the categories and
+// pairs each category with its moderators.
+func (a *about) assembleCategoryMods(ids, groupIDs []int64) error {
 	rows, err := users.CategoryModerators(a.ctx, ids, groupIDs, max(categoryModsLimit/len(ids), 1), a.hideProfiles())
 	if err != nil {
 		return err
@@ -105,10 +115,6 @@ func (a *about) loadCategoryMods() error {
 	mods, err := users.AboutUsers(a.ctx, userIDs)
 	if err != nil {
 		return err
-	}
-	a.categories = make(map[int64]category.Category, len(all))
-	for _, c := range all {
-		a.categories[c.ID] = c
 	}
 	for _, r := range rows {
 		cm := categoryMods{category: a.categories[r.CategoryID]}
