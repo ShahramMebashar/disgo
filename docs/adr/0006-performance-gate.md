@@ -43,6 +43,8 @@ The in-network figure is the honest one. Disgo's p95 grows from 0.45 ms to 1.44 
 
 `/srv/status` does no database work, so it says nothing yet about reconnection of the containerized Disgo's pool after a database reset. `cmd/bench` restarts the container after a reset, so the pool starts clean. The first DB-backed endpoint must prove the reset path.
 
+**Same page on both sides (amended 2026-12-07, Task 9b).** Every benchmarked request carries the same headers to both sides. An endpoint's `user_agent:` in `bench/endpoints.yaml` sets the `User-Agent`. When it is unset, HTML endpoints (no `.json` extension) are requested as a desktop Chrome browser, and `.json` endpoints keep Go's default user agent. Go's `Go-http-client/1.1` is a crawler to the reference, so before this rule `/latest` compared the reference's 76 KB crawler view with Disgo's 134 KB browser page. Crawler-view HTML is benched as separate endpoints with a crawler `user_agent:` once Task 13 ports the crawler views.
+
 ## Consequences
 
 - Endpoints that stay near the floor (for example DB-bound lists) need a profile entry; the profile is review evidence, not an excuse to skip optimizing.

@@ -11,6 +11,7 @@ import (
 	"net/url"
 	"os"
 	"os/exec"
+	"path"
 	"path/filepath"
 	"strings"
 	"syscall"
@@ -32,6 +33,32 @@ type endpoint struct {
 	// Profile records the DB-time share and dominant cost; required for
 	// endpoints below the 10x target (spec §9).
 	Profile string `yaml:"profile"`
+	// UserAgent is sent identically to both sides. Unset, an HTML endpoint
+	// (no .json extension) gets browserUA, so both sides render the page a
+	// browser sees (the Go client's own user agent is a crawler to the
+	// reference); a JSON endpoint keeps Go's default.
+	UserAgent string `yaml:"user_agent"`
+}
+
+// browserUA is a current desktop Chrome.
+const browserUA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+
+// header is what every benchmarked request of e carries, on both sides.
+func (e endpoint) header() http.Header {
+	ua := e.UserAgent
+	if ua == "" && path.Ext(strings.SplitN(e.Path, "?", 2)[0]) != ".json" {
+		ua = browserUA
+	}
+	if ua == "" {
+		return nil
+	}
+	return http.Header{"User-Agent": {ua}}
+}
+
+// load runs one side's load for e; both sides go through it, so they send
+// the same headers.
+func (c *config) load(ctx context.Context, e endpoint, u string, d time.Duration) []bench.Sample {
+	return bench.Load(ctx, u, e.header(), c.concurrency, d, c.reqTimeout)
 }
 
 type config struct {
@@ -241,18 +268,18 @@ func measureInto(ctx context.Context, c *config, e endpoint, r *bench.EndpointRe
 	if err := waitOK(ctx, disgoURL, 5*time.Minute, exited); err != nil {
 		return err
 	}
-	bench.Load(ctx, refURL, c.concurrency, c.warmup, c.reqTimeout)
-	bench.Load(ctx, disgoURL, c.concurrency, c.warmup, c.reqTimeout)
+	c.load(ctx, e, refURL, c.warmup)
+	c.load(ctx, e, disgoURL, c.warmup)
 	var refs, dgs []time.Duration
 	for i := range c.runs {
-		rp, err := bench.P95(bench.Load(ctx, refURL, c.concurrency, c.duration, c.reqTimeout))
+		rp, err := bench.P95(c.load(ctx, e, refURL, c.duration))
 		if err != nil {
 			return fmt.Errorf("reference run %d: %w", i+1, err)
 		}
 		if r.RefRSSBytes, err = bench.ContainerRSS(c.refContainer); err != nil {
 			return err
 		}
-		dp, err := bench.P95(bench.Load(ctx, disgoURL, c.concurrency, c.duration, c.reqTimeout))
+		dp, err := bench.P95(c.load(ctx, e, disgoURL, c.duration))
 		if err != nil {
 			return fmt.Errorf("disgo run %d: %w", i+1, err)
 		}

@@ -15,7 +15,7 @@ var errTest = errors.New("boom")
 func TestLoadCountsRequests(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte("ok")) }))
 	defer srv.Close()
-	s := Load(context.Background(), srv.URL, 4, 200*time.Millisecond, time.Second)
+	s := Load(context.Background(), srv.URL, nil, 4, 200*time.Millisecond, time.Second)
 	if len(s) == 0 {
 		t.Fatal("no samples")
 	}
@@ -35,7 +35,7 @@ func TestLoadDoesNotFollowRedirects(t *testing.T) {
 		_, _ = w.Write([]byte("ok"))
 	}))
 	defer srv.Close()
-	s := Load(context.Background(), srv.URL, 2, 100*time.Millisecond, time.Second)
+	s := Load(context.Background(), srv.URL, nil, 2, 100*time.Millisecond, time.Second)
 	if len(s) == 0 || s[0].Status != http.StatusFound {
 		t.Fatalf("want 302 samples, got %+v", s)
 	}
@@ -61,7 +61,7 @@ func TestLoadHangingRequestsAreErrors(t *testing.T) {
 	}))
 	defer srv.Close()
 	defer close(release)
-	s := Load(context.Background(), srv.URL, 2, 600*time.Millisecond, 100*time.Millisecond)
+	s := Load(context.Background(), srv.URL, nil, 2, 600*time.Millisecond, 100*time.Millisecond)
 	errs := 0
 	for _, x := range s {
 		if x.Err != nil {
@@ -83,7 +83,7 @@ func TestLoadCutsOnlyRequestsStartedNearDeadline(t *testing.T) {
 		_, _ = w.Write([]byte("ok"))
 	}))
 	defer srv.Close()
-	s := Load(context.Background(), srv.URL, 2, 300*time.Millisecond, 100*time.Millisecond)
+	s := Load(context.Background(), srv.URL, nil, 2, 300*time.Millisecond, 100*time.Millisecond)
 	if len(s) == 0 {
 		t.Fatal("no samples")
 	}
@@ -98,8 +98,22 @@ func TestLoadNeverOutlivesDeadlinePlusTimeout(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { <-r.Context().Done() }))
 	defer srv.Close()
 	start := time.Now()
-	_ = Load(context.Background(), srv.URL, 2, 200*time.Millisecond, 100*time.Millisecond)
+	_ = Load(context.Background(), srv.URL, nil, 2, 200*time.Millisecond, 100*time.Millisecond)
 	if el := time.Since(start); el > 2*time.Second {
 		t.Fatalf("Load took %v", el)
+	}
+}
+
+func TestLoadSendsHeader(t *testing.T) {
+	var bad atomic.Int64
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.UserAgent() != "Browser/1.0" {
+			bad.Add(1)
+		}
+	}))
+	defer srv.Close()
+	s := Load(context.Background(), srv.URL, http.Header{"User-Agent": {"Browser/1.0"}}, 2, 100*time.Millisecond, time.Second)
+	if len(s) == 0 || bad.Load() != 0 {
+		t.Fatalf("%d samples, %d without the user agent", len(s), bad.Load())
 	}
 }

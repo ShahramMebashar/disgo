@@ -15,11 +15,12 @@ type Sample struct {
 	Err     error
 }
 
-// Load issues GETs to url from concurrency workers for d and returns every sample.
+// Load issues GETs to url, each carrying header, from concurrency workers
+// for d and returns every sample.
 // Each request gets reqTimeout; one that times out is an error sample (it fails
 // the endpoint), so a hanging server cannot pass. Only a request started within
 // the last reqTimeout before the deadline may be cut by the deadline and dropped.
-func Load(ctx context.Context, url string, concurrency int, d, reqTimeout time.Duration) []Sample {
+func Load(ctx context.Context, url string, header http.Header, concurrency int, d, reqTimeout time.Duration) []Sample {
 	deadline := time.Now().Add(d)
 	client := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }, Transport: &http.Transport{MaxIdleConnsPerHost: concurrency}}
 	defer client.CloseIdleConnections()
@@ -32,7 +33,7 @@ func Load(ctx context.Context, url string, concurrency int, d, reqTimeout time.D
 		wg.Go(func() {
 			var local []Sample
 			for ctx.Err() == nil && time.Now().Before(deadline) {
-				s, cut := one(ctx, client, url, deadline, reqTimeout)
+				s, cut := one(ctx, client, url, header, deadline, reqTimeout)
 				if cut {
 					break
 				}
@@ -49,7 +50,7 @@ func Load(ctx context.Context, url string, concurrency int, d, reqTimeout time.D
 
 // one reports cut=true only when the run deadline (not the request timeout)
 // interrupted a request started within the last reqTimeout before it.
-func one(ctx context.Context, c *http.Client, url string, deadline time.Time, reqTimeout time.Duration) (Sample, bool) {
+func one(ctx context.Context, c *http.Client, url string, header http.Header, deadline time.Time, reqTimeout time.Duration) (Sample, bool) {
 	start := time.Now()
 	own := start.Add(reqTimeout)
 	nearEnd := own.After(deadline)
@@ -62,6 +63,9 @@ func one(ctx context.Context, c *http.Client, url string, deadline time.Time, re
 	req, err := http.NewRequestWithContext(rctx, http.MethodGet, url, nil)
 	if err != nil {
 		return Sample{Err: err}, false
+	}
+	for k, vs := range header {
+		req.Header[k] = vs
 	}
 	resp, err := c.Do(req)
 	if err == nil {
