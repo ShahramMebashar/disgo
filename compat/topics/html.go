@@ -1,4 +1,4 @@
-// Derived from Discourse app/views/topics/show.html.erb, app/helpers/topics_helper.rb (render_topic_title, categories_breadcrumb), app/helpers/application_helper.rb (crawler_* schema helpers, include_crawler_content?), app/controllers/topics_controller.rb (perform_show_response's HTML branch, track_visit_to_topic), lib/topic_view.rb (page_title, summary, first_post_excerpt, read_time, published_time, image_url) and lib/markdown_endpoint/controller_support.rb (markdown_alternate_path) (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07.
+// Derived from Discourse app/views/topics/show.html.erb, app/helpers/topics_helper.rb (render_topic_title, categories_breadcrumb), app/helpers/application_helper.rb (crawler_* schema helpers, include_crawler_content?), app/controllers/topics_controller.rb (show's crawler Last-Modified, perform_show_response's HTML branch, track_visit_to_topic), lib/topic_view.rb (page_title, summary, first_post_excerpt, read_time, published_time, image_url) and lib/markdown_endpoint/controller_support.rb (markdown_alternate_path) (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07.
 
 package topics
 
@@ -35,9 +35,6 @@ func (h *handler) respondHTML(v *topicView) *web.Response {
 	sh, err := layout.Load(h.r)
 	if err != nil {
 		return web.Fail(err)
-	}
-	if h.p.print {
-		sh.WithRouteParam("print") // the print route's defaults
 	}
 	title, err := v.pageTitle(sh)
 	if err != nil {

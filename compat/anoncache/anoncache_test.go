@@ -85,6 +85,8 @@ func TestCacheKeySegments(t *testing.T) {
 			r.Header.Set("Discourse-Render", "desktop")
 		}, nil, []string{"|c=true|", "|cl=false"}},
 		{"print", "/latest?print=true", nil, nil, []string{"|cl=true"}},
+		{"print route", "/t/some-topic/8/print", nil, nil, []string{"|cl=true"}},
+		{"print route rendered desktop", "/t/some-topic/8/print", header("Discourse-Render", "desktop"), nil, []string{"|cl=false"}},
 		{"forced color mode", "/latest.json", cookie("forced_color_mode", "dark"), nil, []string{"|cm=dark|"}},
 		{"translate off", "/latest.json", cookie("automatically_translate", "false"), nil, []string{"|lat=false|"}},
 		{"locale cookie honoured", "/latest.json", cookie("locale", "fr"), localeCookie, []string{"|l=fr|"}},

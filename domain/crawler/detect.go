@@ -17,7 +17,7 @@ import (
 // request's own media type (Rack's request.media_type, its Content-Type);
 // query carries params[:format] when the route has one.
 func IsCrawlerRequest(ua, via string, query url.Values, mediaType string, s *settings.Settings) bool {
-	if ua == "" {
+	if strings.TrimSpace(ua) == "" { // request.user_agent.blank?
 		return false
 	}
 	if mediaType != "" && !strings.Contains(strings.ToLower(mediaType), "html") {

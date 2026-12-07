@@ -6,7 +6,6 @@ import (
 	"io"
 	"text/template"
 
-	"app/compat/request"
 	"app/domain/crawler"
 )
 
@@ -43,10 +42,3 @@ func (sh *Shell) crawlerHomepage() bool { return sh.Crawler && sh.req.URL.Path =
 
 // CrawlerLayout is set_layout == "crawler": the page has no preload.
 func (sh *Shell) CrawlerLayout() bool { return sh.crawlerLayout }
-
-// WithRouteParam adds a parameter the route's defaults carry (the print
-// route's print) to what use_crawler_layout? sees.
-func (sh *Shell) WithRouteParam(key string) {
-	sh.Crawler = request.Crawler(sh.req, sh.Settings, key)
-	sh.crawlerLayout = request.CrawlerLayout(sh.req, sh.Crawler)
-}

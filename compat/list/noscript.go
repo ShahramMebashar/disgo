@@ -1,4 +1,4 @@
-// Derived from Discourse app/views/list/list.erb and app/models/topic_poster.rb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07.
+// Derived from Discourse app/views/list/list.erb, app/controllers/list_controller.rb (set_category's crawler @subcategories) and app/models/topic_poster.rb (© Civilized Discourse Construction Kit, Inc.), licensed under GPLv2. Ported to Go for Disgo; modified 2026-12-07.
 
 package list
 

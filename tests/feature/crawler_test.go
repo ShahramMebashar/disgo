@@ -179,3 +179,21 @@ func TestCrawlerHomepageHeaderDescribesTheSite(t *testing.T) {
 		t.Fatal("only the crawler homepage describes the site")
 	}
 }
+
+// The print route is the crawler layout for a browser too; rendered as
+// desktop it is the application layout, and the two never share a cached page.
+func TestCrawlerPrintRouteNeverSharesACacheEntryWithDesktop(t *testing.T) {
+	c := topicClient(t)
+	desktop := func() *webtest.Response {
+		return c.WithHeader("User-Agent", browserUA).WithHeader("Accept", "text/html").
+			WithHeader("Discourse-Render", "desktop").Get("/t/long-topic/20/print")
+	}
+	for range 3 {
+		assertCrawlerLayout(t, crawlerGet(c, browserUA, "/t/long-topic/20/print"))
+	}
+	for range 3 {
+		if r := desktop(); strings.Contains(r.Body, `<body class="crawler `) || !strings.Contains(r.Body, "data-preloaded") {
+			t.Fatalf("desktop render got the crawler page (cached %q)", r.Header.Get("X-Discourse-Cached"))
+		}
+	}
+}

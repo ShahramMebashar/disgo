@@ -22,6 +22,7 @@ func TestIsCrawlerRequest(t *testing.T) {
 		{"googlebot", googlebot, "", "", "", s, true},
 		{"curl is a crawler", "curl/8.7.1", "", "", "", s, true},
 		{"no user agent is never the crawler layout", "", "", "", "", s, false},
+		{"a blank user agent is none", "  ", "", "", "", s, false},
 		{"wayback via", chrome, "1.1 web.archive.org", "", "", s, true},
 		{"discourse hub is not a crawler layout", "Mozilla/5.0 Discourse Hub", "", "", "", s, false},
 		{"old browser", "Mozilla/4.0 (compatible; MSIE 8.0)", "", "", "", s, true},
