@@ -47,9 +47,16 @@ type handler struct {
 // Index is categories#index: /categories(.json).
 func Index(r *web.Request) *web.Response { return serve(r, "index", "", "") }
 
+// unportedActions are the categories/<name> routes config/routes.rb
+// matches before categories/:parent_category_id.
+var unportedActions = []string{"find", "types", "hierarchical_search"}
+
 // Parent is categories#index routed as categories/:parent_category_id.
 func Parent(r *web.Request) *web.Response {
 	parent, _ := strings.CutSuffix(r.PathValue("parent"), ".json")
+	if slices.Contains(unportedActions, parent) {
+		return exceptions.NotFound(r)
+	}
 	return serve(r, "index", parent, "")
 }
 

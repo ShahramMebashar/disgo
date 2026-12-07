@@ -273,3 +273,15 @@ func TestCategoriesLoginRequired(t *testing.T) {
 	c.Get("/categories_and_latest.json").AssertStatus(http.StatusForbidden)
 	c.WithHeader("User-Agent", browserUA).WithHeader("Accept", "text/html").Get("/categories").AssertStatus(http.StatusFound)
 }
+
+// parity:route:GET /categories/:parent_category_id
+func TestCategoriesParentByIDOrSlug(t *testing.T) {
+	c := siteTest(t)
+	seedCategoryList(t, c.Context())
+	for _, path := range []string{"/categories/4.json", "/categories/general.json"} {
+		if l, _ := getCategories(t, c, path); !slices.Equal(l.ids(), []int64{5}) {
+			t.Fatalf("%s: %v", path, l.ids())
+		}
+	}
+	c.Get("/categories/find.json").AssertStatus(http.StatusNotFound)
+}
