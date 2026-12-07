@@ -77,11 +77,13 @@ func TestEndpointUserAgentReachesBothSides(t *testing.T) {
 		for _, s := range []string{sideRef, sideDisgo} {
 			_, _ = c.p95(t.Context(), tc.e, s, 50*time.Millisecond) // only the headers are under test
 		}
+		mu.Lock() // a request still in flight from the load may be writing
 		for _, name := range []string{sideRef, sideDisgo} {
 			if len(seen[name]) != 1 || !seen[name][tc.want] {
 				t.Errorf("%s %s: user agents %v, want only %q", tc.e.Path, name, seen[name], tc.want)
 			}
 		}
+		mu.Unlock()
 	}
 }
 
