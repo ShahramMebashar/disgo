@@ -1,0 +1,16 @@
+# The anonymous Ember client's first MessageBus poll (research §1d) with
+# Dont-Chunk: the /__status message with each channel's last id, at once.
+id: mb-poll-anon-status
+units: ["route:GET /message-bus/poll"]
+fixture: basic
+request:
+  method: POST
+  path: /message-bus/a8f5c0ffee/poll
+  body: "%2Flatest=-1&%2Fdelete=-1&%2Frecover=-1&%2Fdestroy=-1&%2Fsite%2Fbanner=-1&%2Ffile-change=-1&%2Fsite%2Fread-only=-1&%2Ftopic%2F8=0&%2Frefresh_client=-1&%2Fglobal%2Fasset-version=-1&__seq=1"
+  headers:
+    Content-Type: application/x-www-form-urlencoded
+    Dont-Chunk: "1"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, Pragma, Expires, Access-Control-Allow-Origin, Access-Control-Allow-Methods, Access-Control-Allow-Headers, Access-Control-Max-Age]
+  body: text

@@ -95,6 +95,7 @@ func poll(w http.ResponseWriter, r *http.Request) {
 // setHeaders are the middleware's headers plus the extra headers
 // 004-message_bus.rb adds (CORS for the site's own origin).
 func setHeaders(h http.Header, baseURL string) {
+	h.Set("Cache-Control", "must-revalidate, private, max-age=0")
 	h.Set("Content-Type", "application/json; charset=utf-8")
 	h.Set("Pragma", "no-cache")
 	h.Set("Expires", "0")

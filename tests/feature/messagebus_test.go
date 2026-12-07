@@ -30,6 +30,7 @@ func TestMessageBusPollStatusFrame(t *testing.T) {
 	bodyIs(t, c.WithHeader("Dont-Chunk", "true").PostBody("/message-bus/abc123/poll", "application/x-www-form-urlencoded", []byte(body)).
 		AssertOK().
 		AssertHeader("Content-Type", "application/json; charset=utf-8").
+		AssertHeader("Cache-Control", "must-revalidate, private, max-age=0").
 		AssertHeader("Pragma", "no-cache").
 		AssertHeader("Expires", "0").
 		AssertHeader("Access-Control-Allow-Origin", "http://localhost").

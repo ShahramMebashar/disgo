@@ -1,0 +1,17 @@
+# preloaded_json's escape_unicode and Hash#to_json on a client setting
+# holding U+2028, U+2029, & and >: U+2028 becomes &#x2028;, then <, >, &,
+# U+2028 and U+2029 are escaped. The reference's setter strips HTML tags, so
+# "</" (escape_unicode's other rewrite) is covered by TestPreloadEscaping.
+id: html-about-escaping
+units: ["route:GET /about", "action:about#index"]
+fixture: basic
+settings:
+  short_site_description: "ab\u2028c\u2029d&e>f"
+request:
+  path: /about
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  body: html+preload

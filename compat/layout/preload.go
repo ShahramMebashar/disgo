@@ -49,7 +49,7 @@ func escapeUnicode(s string) string {
 		}
 		s = b.String()
 	}
-	s = strings.ReplaceAll(s, " ", "&#x2028;")
+	s = strings.ReplaceAll(s, "\u2028", "&#x2028;")
 	return strings.ReplaceAll(s, "</", `\u003C/`)
 }
 

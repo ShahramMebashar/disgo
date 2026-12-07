@@ -1,0 +1,14 @@
+# A browser loads /about: the application layout with the anonymous preload
+# (research §3), the page's og/twitter meta and an empty noscript body.
+id: html-about
+units: ["route:GET /about", "action:about#index"]
+fixture: basic
+request:
+  path: /about
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-XSS-Protection, X-Content-Type-Options, X-Permitted-Cross-Domain-Policies, Referrer-Policy, X-Discourse-Route, Content-Type, Vary, Cross-Origin-Opener-Policy, Cache-Control, Content-Security-Policy, X-Discourse-TrackView, Link, X-Discourse-Cached]
+  body: html+preload

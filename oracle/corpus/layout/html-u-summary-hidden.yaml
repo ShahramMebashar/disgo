@@ -1,0 +1,14 @@
+# hide_new_user_profiles hides a TL1 user without posts from anonymous
+# visitors: the not-found page, with the action's headers.
+id: html-u-summary-hidden
+units: ["route:GET /u/:username/summary", "action:users#summary"]
+fixture: basic
+request:
+  path: /u/alice/summary
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-Discourse-Route, X-Robots-Tag, Content-Type, Vary, Cache-Control, Content-Security-Policy, X-Discourse-TrackView]
+  body: html

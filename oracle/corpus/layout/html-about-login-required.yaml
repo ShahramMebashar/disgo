@@ -1,0 +1,14 @@
+# AboutController#index sends anonymous visitors to /login while login is required.
+id: html-about-login-required
+units: ["route:GET /about", "action:about#index"]
+fixture: basic
+settings:
+  login_required: true
+request:
+  path: /about
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [Location]

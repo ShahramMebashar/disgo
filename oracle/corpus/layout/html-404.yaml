@@ -1,0 +1,15 @@
+# An unrouted path: the exceptions app's not-found page in the no_ember
+# layout, with the month's top and the recent topics. X-Frame-Options is not
+# compared: the framework sends it on every response (M1-followups).
+id: html-404
+units: ["action:exceptions#not_found"]
+fixture: basic
+request:
+  path: /no-such-page
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-XSS-Protection, X-Content-Type-Options, X-Permitted-Cross-Domain-Policies, Referrer-Policy, X-Discourse-Route, Content-Type, Vary, Cache-Control, Content-Security-Policy, X-Discourse-TrackView]
+  body: html
