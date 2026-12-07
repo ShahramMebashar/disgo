@@ -36,17 +36,23 @@ func (h *helper) cacheKey() (string, error) {
 	if h.key != "" {
 		return h.key, nil
 	}
-	r := h.r
-	s, err := request.Settings(r.Context())
+	s, err := request.Settings(h.r.Context())
 	if err != nil {
 		return "", err
 	}
+	h.key = h.keyFor(s)
+	return h.key, nil
+}
+
+// keyFor is cacheKey with the site's settings.
+func (h *helper) keyFor(s *settings.Settings) string {
+	r := h.r
 	isXHR := "f"
 	if strings.EqualFold(r.Header.Get("X-Requested-With"), "XMLHttpRequest") {
 		isXHR = "t"
 	}
 	scheme := "http"
-	if r.TLS != nil {
+	if r.IsSecure() { // trusted-proxy aware, like rack.url_scheme behind the reference's front
 		scheme = "https"
 	}
 	var b strings.Builder
@@ -72,8 +78,7 @@ func (h *helper) cacheKey() (string, error) {
 	} {
 		b.WriteString("|" + seg[0] + "=" + seg[1])
 	}
-	h.key = b.String()
-	return h.key, nil
+	return b.String()
 }
 
 // themeIDs is key_cache_theme_ids: the theme_ids cookie's first id. The

@@ -148,7 +148,9 @@ func (h *helper) cached() (*web.Response, error) {
 	}
 	res := &web.Response{Status: status, Header: http.Header{}, Body: []byte(body)}
 	for k, v := range headers {
-		res.Header.Set(k, v)
+		for _, line := range strings.Split(v, "\n") { // Rack 2 joins repeated headers with "\n"
+			res.Header.Add(k, line)
+		}
 	}
 	return res, nil
 }
@@ -173,10 +175,13 @@ func (h *helper) store(res *web.Response, d time.Duration) error {
 		res.Header.Set(header, "skip")
 		return nil
 	}
+	// Rack 2's headers hash: one string per name, repeated values joined
+	// with "\n". Cookies set with WithCookie never reach res.Header, and a
+	// Set-Cookie header is stripped, as is X-MiniProfiler-Ids.
 	headers := make(map[string]string, len(res.Header)+1)
-	for k := range res.Header {
+	for k, vs := range res.Header {
 		if k != "Set-Cookie" && k != "X-Miniprofiler-Ids" {
-			headers[k] = res.Header.Get(k)
+			headers[k] = strings.Join(vs, "\n")
 		}
 	}
 	headers[header] = "true"
