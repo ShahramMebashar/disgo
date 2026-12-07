@@ -7,7 +7,7 @@
 #   (no .json extension) is requested as desktop Chrome, so both sides render the page a
 #   browser sees (Go's own user agent gets the reference's crawler view); a .json endpoint
 #   keeps Go's default. Crawler-view HTML is benched as its own endpoints, with a crawler
-#   user_agent, once Task 13 ports it (ADR 0006).
+#   user_agent (ADR 0006); their units differ from the browser endpoints' (profiles are keyed by unit).
 # profile: (optional string) DB-time share and dominant cost; required for any endpoint
 #   that stays below the 10x target (spec §9, ADR 0006).
 # M1+ read endpoints (topic lists, topic pages) bench against vol_small, built with
@@ -18,3 +18,7 @@
 - {unit: "route:GET /top.:format", method: GET, path: /top.json, fixture: vol_small, profile: "db 20%: anonymous-cache hit: one settings fingerprint query, then the Redis read of the stored body (82 KB); in-network"}
 - {unit: "route:GET /latest", method: GET, path: /latest, fixture: vol_small, profile: "db 10%: anonymous-cache hit of the 248 KB browser page: Redis read of the body and the CSP-nonce/track-view placeholder swap over it, one settings fingerprint query; in-network"}
 - {unit: "route:GET /site", method: GET, path: /site.json, fixture: vol_small, profile: "db 60%: store/site.DataVersion fingerprint (md5 over categories, settings, groups, themes, flags) per request, then the Redis read of the 70 KB site_json"}
+# Crawler-view HTML (M1 Task 13, ADR 0006): the crawler layout, benched with a crawler user agent.
+- {unit: "action:list#latest", method: GET, path: /latest, fixture: vol_small, user_agent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
+- {unit: "route:GET /t/:slug/:topic_id", method: GET, path: /t/topic-elit-incididunt-labore-sit-magna-2/8, fixture: vol_small, user_agent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
+- {unit: "route:GET /categories", method: GET, path: /categories, fixture: vol_small, user_agent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
