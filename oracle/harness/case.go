@@ -37,8 +37,12 @@ type Case struct {
 	// Settings are site setting overrides applied on both sides after the
 	// template reset and before the request (Config.Settings).
 	Settings Settings `yaml:"settings"`
-	Request  Request  `yaml:"request"`
-	Compare  Compare  `yaml:"compare"`
+	// WarmRef are reference paths fetched (GET, as a browser) after the reset
+	// and before the request: the reference compiles stylesheets only while
+	// rendering a page, so a fresh container 404s them until then.
+	WarmRef []string `yaml:"warm_ref"`
+	Request Request  `yaml:"request"`
+	Compare Compare  `yaml:"compare"`
 }
 
 // LoadCorpus reads every *.yaml/*.yml under dir (one case per file).
@@ -116,6 +120,11 @@ func validateCase(f string, c *Case) error {
 	case "", "json", "text", "html", "html+preload", "js", "none":
 	default:
 		return fmt.Errorf("%s: invalid compare.body %q", f, c.Compare.Body)
+	}
+	for _, p := range c.WarmRef {
+		if !strings.HasPrefix(p, "/") {
+			return fmt.Errorf("%s: warm_ref path %q must start with /", f, p)
+		}
 	}
 	cmp := c.Compare
 	if !cmp.Status && len(cmp.Headers) == 0 && (cmp.Body == "" || cmp.Body == "none") && !cmp.DB {

@@ -16,18 +16,26 @@
 # Logo paths (/images/discourse-logo-sketch*.png) are deliberately absent:
 # Disgo serves its own images at the same paths (M1 plan, vendored assets), so
 # URLs stay byte-identical.
+#
+# project_url is Disgo's project page, the one place it is spelled out: entries
+# write ${project_url}, expanded at load time. It is a placeholder until the
+# project has a public home. To set the real URL, change it here and in
+# buildinfo.ProjectURL (a test keeps them equal), then revendor with
+# cmd/vendorlocales and cmd/vendorassets (docs/branding-exceptions.md).
+project_url: https://example.invalid/disgo
 
+entries:
 # Generator meta. Disgo reports the same pinned upstream version and commit.
 - from: '<meta name="generator" content="Discourse '
   to: '<meta name="generator" content="Disgo '
   source: app/views/layouts/_head.html.erb:1
 - from: ' - https://github.com/discourse/discourse version '
-  to: ' - https://github.com/disgo/disgo version '
+  to: ' - ${project_url} version '
   source: app/views/layouts/_head.html.erb:1
 
 # Noscript/crawler footer: powered_by_html.
 - from: 'Powered by <a href="https://www.discourse.org">Discourse</a>'
-  to: 'Powered by <a href="https://github.com/disgo/disgo">Disgo</a>'
+  to: 'Powered by <a href="${project_url}">Disgo</a>'
   source: config/locales/server.en.yml:362
 
 # OpenSearch description document (fixed text).
@@ -116,7 +124,7 @@
 # The unsupported-browser notice links to discourse.org: the fallback text in
 # the vendored browser-update script and js.browser_update in every locale.
 - from: 'https://discourse.org/about#browser'
-  to: 'https://github.com/disgo/disgo#supported-browsers'
+  to: '${project_url}#supported-browsers'
   assets: true
   source: frontend/discourse/scripts/js/browser-update.js:52, config/locales/client.en.yml:6138
 

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"os"
+	"strings"
 
 	"gopkg.in/yaml.v3"
 )
@@ -29,19 +30,38 @@ const ScopeLocales = "locales"
 // diffing: the reference always says "Discourse", Disgo never does.
 type Rebrand []RebrandEntry
 
-// LoadRebrand reads and validates a rebrand map.
+// projectURLToken stands for the file's project_url in entries.
+const projectURLToken = "${project_url}"
+
+// rebrandFile is oracle/rebrand.yaml: the project URL, defined once, and the
+// ordered entries.
+type rebrandFile struct {
+	ProjectURL string  `yaml:"project_url"`
+	Entries    Rebrand `yaml:"entries"`
+}
+
+// LoadRebrand reads and validates a rebrand map, expanding ${project_url}
+// in each entry.
 func LoadRebrand(path string) (Rebrand, error) {
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
-	var r Rebrand
-	if err := yaml.Unmarshal(raw, &r); err != nil {
+	var doc rebrandFile
+	if err := yaml.Unmarshal(raw, &doc); err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
+	r := doc.Entries
 	for i, e := range r {
 		if e.From == "" || e.Source == "" {
 			return nil, fmt.Errorf("%s: entry %d (%q) needs from and source", path, i, e.From)
+		}
+		if strings.Contains(e.From+e.To, projectURLToken) {
+			if doc.ProjectURL == "" {
+				return nil, fmt.Errorf("%s: entry %d uses %s but project_url is unset", path, i, projectURLToken)
+			}
+			r[i].From = strings.ReplaceAll(e.From, projectURLToken, doc.ProjectURL)
+			r[i].To = strings.ReplaceAll(e.To, projectURLToken, doc.ProjectURL)
 		}
 	}
 	return r, nil

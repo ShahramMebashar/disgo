@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 	"testing/fstest"
+
+	"app/buildinfo"
 )
 
 func testFS() fstest.MapFS {
@@ -29,7 +31,7 @@ func testFS() fstest.MapFS {
 }
 
 func rebrand(s string) string {
-	s = strings.ReplaceAll(s, `<a href="https://www.discourse.org">Discourse</a>`, `<a href="https://github.com/disgo/disgo">Disgo</a>`)
+	s = strings.ReplaceAll(s, `<a href="https://www.discourse.org">Discourse</a>`, `<a href="`+buildinfo.ProjectURL+`">Disgo</a>`)
 	return strings.ReplaceAll(s, "Discourse", "Disgo")
 }
 

@@ -3,6 +3,8 @@ package harness
 import (
 	"context"
 	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -122,5 +124,32 @@ func TestSettingsHookAppliesOverlayPerSide(t *testing.T) {
 	}
 	if strings.Join(got, ",") != "ref:t,disgo:t" {
 		t.Fatalf("hook calls %v", got)
+	}
+}
+
+func TestWarmReferenceFetchesEachPathAsABrowser(t *testing.T) {
+	var got []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got = append(got, r.URL.Path+" "+r.UserAgent())
+	}))
+	defer srv.Close()
+	if err := warmReference(context.Background(), srv.Client(), srv.URL, []string{"/", "/latest"}); err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 2 || got[0] != "/ "+browserUA || got[1] != "/latest "+browserUA {
+		t.Fatalf("requests %q", got)
+	}
+}
+
+func TestLoadCorpusParsesWarmPaths(t *testing.T) {
+	dir := t.TempDir()
+	write(t, filepath.Join(dir, "a.yaml"), "id: a\nunits: [u]\nfixture: basic\nwarm_ref: [/]\nrequest: {path: /x}\ncompare: {status: true}\n")
+	cases, err := LoadCorpus(dir)
+	if err != nil || len(cases[0].WarmRef) != 1 || cases[0].WarmRef[0] != "/" {
+		t.Fatalf("%+v %v", cases, err)
+	}
+	write(t, filepath.Join(dir, "a.yaml"), "id: a\nunits: [u]\nfixture: basic\nwarm_ref: [x]\nrequest: {path: /x}\ncompare: {status: true}\n")
+	if _, err := LoadCorpus(dir); err == nil {
+		t.Fatal("want error for a warm path without a leading slash")
 	}
 }

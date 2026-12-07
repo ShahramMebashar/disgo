@@ -1,9 +1,11 @@
 id: stylesheet-color-light
 units: ["route:GET /stylesheets/:name.:format", "action:stylesheets#show"]
 fixture: basic
+# The reference compiles CSS while rendering a page: warm it first.
+warm_ref: [/]
 request:
   method: GET
-  path: /stylesheets/color_definitions_light-default_-1_-1_4ad52fe68aeaf4a880ec1dd78bf8183725641869.css?__ws=localhost
+  path: /stylesheets/color_definitions_light-default_-1_-1_969de1e0754a270551fcbf33184e31d8d0f5f7b0.css?__ws=localhost
 compare:
   status: true
   headers: [Content-Type, Cache-Control, Access-Control-Allow-Origin, Content-Disposition, Set-Cookie]

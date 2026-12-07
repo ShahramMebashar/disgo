@@ -4,7 +4,7 @@
 # about: Test-only helpers for running Discourse as the Disgo parity oracle
 # version: 0.1
 # authors: Disgo
-# url: https://github.com/disgo/disgo
+# url: https://example.invalid/disgo
 
 DISGO_ORACLE_ENABLED = ENV["DISGO_ORACLE"] == "1"
 

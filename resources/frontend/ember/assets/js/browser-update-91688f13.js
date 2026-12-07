@@ -49,7 +49,7 @@
     if (!t || t.indexOf(".browser_update]") !== -1) {
       // very old browsers might fail to load even translations
       t =
-        'Unfortunately, <a href="https://github.com/disgo/disgo#supported-browsers">your browser is unsupported</a>. Please <a href="https://browsehappy.com">switch to a supported browser</a> to view rich content, log in and reply.';
+        'Unfortunately, <a href="https://example.invalid/disgo#supported-browsers">your browser is unsupported</a>. Please <a href="https://browsehappy.com">switch to a supported browser</a> to view rich content, log in and reply.';
     }
 
     // create the notification div HTML

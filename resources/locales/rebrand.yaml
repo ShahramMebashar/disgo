@@ -6,11 +6,11 @@
  },
  {
   "from": " - https://github.com/discourse/discourse version ",
-  "to": " - https://github.com/disgo/disgo version "
+  "to": " - https://example.invalid/disgo version "
  },
  {
   "from": "Powered by <a href=\"https://www.discourse.org\">Discourse</a>",
-  "to": "Powered by <a href=\"https://github.com/disgo/disgo\">Disgo</a>"
+  "to": "Powered by <a href=\"https://example.invalid/disgo\">Disgo</a>"
  },
  {
   "from": "<Tags>discourse forum</Tags>",
@@ -110,7 +110,7 @@
  },
  {
   "from": "https://discourse.org/about#browser",
-  "to": "https://github.com/disgo/disgo#supported-browsers"
+  "to": "https://example.invalid/disgo#supported-browsers"
  },
  {
   "from": "Discourse.Formatter",

@@ -52,6 +52,8 @@ Behind a reverse proxy, `TRUSTED_PROXIES` (comma-separated IPs or CIDRs, `*`, or
 
 > **Warning:** `TRUSTED_PROXIES=*` trusts every caller, so any client can spoof its IP (and scheme) with `X-Forwarded-*` headers. Use it only when Disgo is reachable solely through a single trusted proxy.
 
+Disgo has no public project page yet. Links to it use the placeholder `https://example.invalid/disgo`. Set the real project URL in `project_url` of `oracle/rebrand.yaml` and in `buildinfo.ProjectURL`, then revendor; see `docs/branding-exceptions.md`.
+
 `make ci` needs `oracle-results.json` from `make ci-oracle`; it passes `bench-results.json` to the parity check when present.
 
 Oracle (reference Discourse in Docker, test-only):

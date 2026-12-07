@@ -37,7 +37,7 @@ Disgo has no Node build, no SCSS compiler and no theme system before M8. The ref
 - **Rebrand pass.** Only `oracle/rebrand.yaml` entries marked `assets: true` apply to vendored `.js` and `.css`. Filenames and digests are kept, because the manifest references them.
   - A rewritten file loses its stale `.br`, since Go has no brotli encoder in the standard library.
   - The pass refuses to run if the manifest carries `integrity` hashes. Neither the manifest nor the layout has any.
-  - One entry is marked: the unsupported-browser link `https://discourse.org/about#browser`, which now points at `https://github.com/disgo/disgo#supported-browsers`. It is unscoped, so it also rewrites `js.browser_update` in every locale bundle (revendored) and reference bodies before diffing.
+  - One entry is marked: the unsupported-browser link `https://discourse.org/about#browser`, which now points at `${project_url}#supported-browsers`, the placeholder project URL (`docs/branding-exceptions.md`). It is unscoped, so it also rewrites `js.browser_update` in every locale bundle (revendored) and reference bodies before diffing.
     - The rewritten file is `browser-update-91688f13.js`. It keeps its name: the layout resolves it by its logical name `browser-update`, and nothing verifies the filename digest. Its `.br` is dropped, so it is served raw (about 2 KB).
   - Every other `Discourse` left in the JS and CSS is either a wire identifier (headers such as `Discourse-Present`, the `Discourse` global, `discourse-*` classes, `--discourse_id-*` variables) or developer console text. User-facing strings come from the locale bundles, which are rebranded (ADR 0007).
 - **Brand images.** `cmd/vendorassets` overwrites `images/discourse-logo-sketch.png`, `discourse-logo-sketch-small.png`, `d-logo-sketch.png` and `d-logo-sketch-small.png` with placeholder Disgo images of the same size. The paths stay, per `docs/branding-exceptions.md`.
@@ -83,6 +83,7 @@ Also unsupported:
 ## Consequences
 
 - About 47 MB of generated files, marked `linguist-generated=true -diff` in `.gitattributes`, embedded in the binary.
+- The CSS digests also hash the oracle image's plugin files. Even a change to `oracle/discourse/disgo-oracle/plugin.rb` renames the stylesheets, and the `stylesheet-*` corpus cases then 404 on the reference. Revendor after any oracle image change. The stylesheet cases warm the reference with `warm_ref: [/]`, because a fresh container compiles CSS only while rendering a page.
 - To revendor: reset the oracle to `basic`, then run `go run ./cmd/vendorassets`. Then update the digests in `oracle/corpus/assets` and the chunk list in `compat/assets/ember_assets_test.go`.
 - `make ci-oracle` compares headers and bytes against the live reference (`oracle/corpus/assets`), so drift fails CI.
 - M8 replaces the vendored CSS, theme JS and sprite with native compilation and the theme system. The Ember build stays vendored and pinned to the reference image.

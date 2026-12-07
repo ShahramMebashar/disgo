@@ -3,9 +3,11 @@
 id: stylesheet-common
 units: ["route:GET /stylesheets/:name.:format", "action:stylesheets#show"]
 fixture: basic
+# The reference compiles CSS while rendering a page: warm it first.
+warm_ref: [/]
 request:
   method: GET
-  path: /stylesheets/common_bd55f06ac9a032e20d2d9e8bb01a84aab86845b5.css?__ws=localhost
+  path: /stylesheets/common_e6f500c3594313ba11d68a55223d5521462de951.css?__ws=localhost
 compare:
   status: true
   headers: [Content-Type, Cache-Control, Access-Control-Allow-Origin, Content-Disposition, Content-Transfer-Encoding, Set-Cookie]

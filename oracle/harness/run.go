@@ -197,16 +197,8 @@ func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Clie
 		{name: "ref", db: refDB, url: cfg.RefURL},
 		{name: "disgo", db: appDB, url: cfg.DisgoURL},
 	}
-	for _, s := range sides {
-		if err := resetDB(ctx, admin, s.db, tpl); err != nil {
-			return nil, fmt.Errorf("reset %s: %w", s.db, err)
-		}
-		if err := resetHook(ctx, cfg, s.name); err != nil {
-			return nil, err
-		}
-		if err := settingsHook(ctx, cfg, s.name, c.Settings); err != nil {
-			return nil, err
-		}
+	if err := prepareSides(ctx, cfg, admin, client, c, tpl, sides); err != nil {
+		return nil, err
 	}
 	if c.Compare.DB {
 		defer func() {
@@ -239,6 +231,23 @@ func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Clie
 		diffs = append(diffs, d...)
 	}
 	return append(diffs, responseDiffs(cfg, c, sides)...), nil
+}
+
+// prepareSides resets each side's database and hooks, applies the case's
+// settings, then warms the reference.
+func prepareSides(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Client, c Case, tpl string, sides []*side) error {
+	for _, s := range sides {
+		if err := resetDB(ctx, admin, s.db, tpl); err != nil {
+			return fmt.Errorf("reset %s: %w", s.db, err)
+		}
+		if err := resetHook(ctx, cfg, s.name); err != nil {
+			return err
+		}
+		if err := settingsHook(ctx, cfg, s.name, c.Settings); err != nil {
+			return err
+		}
+	}
+	return warmReference(ctx, client, cfg.RefURL, c.WarmRef)
 }
 
 // snapshotBefore connects to each side's database and records its pre-request state.
@@ -370,4 +379,27 @@ func ResetDatabase(ctx context.Context, adminPG, db, template string) error {
 	}
 	defer func() { _ = admin.Close(ctx) }()
 	return resetDB(ctx, admin, db, template)
+}
+
+// browserUA is a desktop browser's User-Agent: crawlers get the crawler
+// layout, which links no stylesheets.
+const browserUA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+
+// warmReference fetches paths from the reference as a browser, discarding
+// the responses (Case.WarmRef).
+func warmReference(ctx context.Context, client *http.Client, base string, paths []string) error {
+	for _, p := range paths {
+		req, err := http.NewRequestWithContext(ctx, http.MethodGet, strings.TrimRight(base, "/")+p, nil)
+		if err != nil {
+			return err
+		}
+		req.Header.Set("User-Agent", browserUA)
+		resp, err := client.Do(req)
+		if err != nil {
+			return fmt.Errorf("warm %s: %w", p, err)
+		}
+		_, _ = io.Copy(io.Discard, resp.Body)
+		_ = resp.Body.Close()
+	}
+	return nil
 }
