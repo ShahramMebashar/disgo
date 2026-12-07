@@ -1,0 +1,16 @@
+# A crawler asking for a staff-only category with detailed_404: the 403
+# InvalidAccess page in the crawler layout.
+id: crawl-c-restricted-detailed-403
+units: ["route:GET /c/*category_slug_path_with_id", "action:list#category_default"]
+fixture: anon
+settings:
+  detailed_404: true
+request:
+  path: "/c/staff-only/6"
+  headers:
+    User-Agent: "Googlebot/2.1 (+http://www.google.com/bot.html)"
+    Accept: text/html
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Discourse-Crawler-View]
+  body: html

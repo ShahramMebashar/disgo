@@ -6,6 +6,7 @@ package stats
 
 import (
 	"context"
+	"log/slog"
 	"math"
 	"time"
 
@@ -42,11 +43,7 @@ func Refresh(ctx context.Context, s *settings.Settings) error {
 }
 
 func encode(ctx context.Context, s *settings.Settings) (string, error) {
-	o, err := API(ctx, s, time.Now())
-	if err != nil {
-		return "", err
-	}
-	b, err := rbjson.Encode(o, true) // stats.to_json
+	b, err := rbjson.Encode(API(ctx, s, time.Now()), true) // stats.to_json
 	return string(b), err
 }
 
@@ -66,54 +63,61 @@ type counts struct {
 	All   int64 `db:"all_time"`
 }
 
+// stat is one Stat: its name, whether it reports an all-time count, and
+// how it is computed.
+type stat struct {
+	name string
+	all  bool
+	calc func(ctx context.Context) (counts, error)
+}
+
 // API is Stat.api_stats: the core stats exposed via the API (topics,
 // posts, users, active_users, likes, participating_users and, with
 // display_eu_visitor_stats, the visitor estimates), in order. No ported
 // plugin registers one.
-func API(ctx context.Context, s *settings.Settings, now time.Time) (rbjson.Object, error) {
+func API(ctx context.Context, s *settings.Settings, now time.Time) rbjson.Object {
 	w := windowsAt(now)
-	var o rbjson.Object
-	add := func(name string, c counts, all bool) {
-		o = append(o, rbjson.Member{Key: name + "_last_day", Val: c.Day}, rbjson.Member{Key: name + "_7_days", Val: c.Week},
-			rbjson.Member{Key: name + "_30_days", Val: c.Month})
-		if all {
-			o = append(o, rbjson.Member{Key: name + "_count", Val: c.All})
-		}
-	}
 	valid := validUsers(s, now)
-	for _, st := range []struct {
-		name, sql string
-		all       bool
-	}{
-		{"topics", `select ` + windowed("created_at") + `, count(*) as all_time from topics
-			where deleted_at is null and archetype <> 'private_message'`, true},
-		{"posts", `select ` + windowed("created_at") + `, count(*) as all_time from posts where deleted_at is null`, true},
-		{"users", `select ` + windowed("created_at") + `, count(*) as all_time from users where ` + valid, true},
-		{"active_users", `select ` + windowed("last_seen_at") + `, 0 as all_time from users where ` + valid, false},
-		{"likes", `select ` + windowed("created_at") + `, count(*) as all_time from user_actions where action_type = 1`, true},
-	} {
-		c, err := db.SelectOne[counts](ctx, st.sql, w.day, w.week, w.month)
-		if err != nil {
-			return nil, err
+	query := func(sql string) func(ctx context.Context) (counts, error) {
+		return func(ctx context.Context) (counts, error) {
+			return db.SelectOne[counts](ctx, sql, w.day, w.week, w.month)
 		}
-		add(st.name, c, st.all)
 	}
-	participating, err := participatingUsers(ctx, valid, w)
-	if err != nil {
-		return nil, err
+	list := []stat{
+		{"topics", true, query(`select ` + windowed("created_at") + `, count(*) as all_time from topics
+			where deleted_at is null and archetype <> 'private_message'`)},
+		{"posts", true, query(`select ` + windowed("created_at") + `, count(*) as all_time from posts where deleted_at is null`)},
+		{"users", true, query(`select ` + windowed("created_at") + `, count(*) as all_time from users where ` + valid)},
+		{"active_users", false, query(`select ` + windowed("last_seen_at") + `, 0 as all_time from users where ` + valid)},
+		{"likes", true, query(`select ` + windowed("created_at") + `, count(*) as all_time from user_actions where action_type = 1`)},
+		{"participating_users", false, func(ctx context.Context) (counts, error) { return participatingUsers(ctx, valid, w) }},
 	}
-	add("participating_users", participating, false)
 	if s.Bool("display_eu_visitor_stats") {
-		visitors, err := visitors(ctx, w)
-		if err != nil {
-			return nil, err
-		}
-		add("visitors", visitors, false)
-		// eu_visitors needs DiscourseIpInfo's country, and no GeoIP data is
-		// vendored: no logged-in visitor is in the EU, so every period is 0.
-		add("eu_visitors", counts{}, false)
+		list = append(list, stat{"visitors", false, func(ctx context.Context) (counts, error) { return visitors(ctx, w) }},
+			// eu_visitors needs DiscourseIpInfo's country, and no GeoIP data is
+			// vendored: no logged-in visitor is in the EU, so every period is 0.
+			stat{"eu_visitors", false, func(context.Context) (counts, error) { return counts{}, nil }})
 	}
-	return o, nil
+	return calculate(ctx, list)
+}
+
+// calculate is Stat.calculate over the list: a stat that fails is logged
+// and contributes nothing (Stat#calculate rescues to {}).
+func calculate(ctx context.Context, list []stat) rbjson.Object {
+	o := rbjson.Object{}
+	for _, st := range list {
+		c, err := st.calc(ctx)
+		if err != nil {
+			slog.WarnContext(ctx, "Unexpected error when collecting "+st.name+" About stats.", "error", err)
+			continue
+		}
+		o = append(o, rbjson.Member{Key: st.name + "_last_day", Val: c.Day}, rbjson.Member{Key: st.name + "_7_days", Val: c.Week},
+			rbjson.Member{Key: st.name + "_30_days", Val: c.Month})
+		if st.all {
+			o = append(o, rbjson.Member{Key: st.name + "_count", Val: c.All})
+		}
+	}
+	return o
 }
 
 // windowed counts the rows whose column is after each window's start.

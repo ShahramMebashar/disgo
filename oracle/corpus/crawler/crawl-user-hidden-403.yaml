@@ -1,0 +1,16 @@
+# A crawler asking for a profile hidden from the public: InvalidAccess with
+# include_ember renders the 403 page in set_layout's crawler layout.
+id: crawl-user-hidden-403
+units: ["route:GET /u/:username", "action:users#show"]
+fixture: anon
+settings:
+  hide_user_profiles_from_public: true
+request:
+  path: "/u/alice"
+  headers:
+    User-Agent: "Googlebot/2.1 (+http://www.google.com/bot.html)"
+    Accept: text/html
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Discourse-Crawler-View, X-Robots-Tag]
+  body: html

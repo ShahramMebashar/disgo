@@ -1,4 +1,5 @@
-# AboutController#index sends anonymous visitors to /login while login is required.
+# redirect_to_login_if_required sends anonymous browsers to /login while login
+# is required, remembering the page in the destination_url cookie.
 id: html-about-login-required
 units: ["route:GET /about", "action:about#index"]
 fixture: basic
@@ -11,4 +12,4 @@ request:
     Accept: text/html
 compare:
   status: true
-  headers: [Location]
+  headers: [Location, Set-Cookie, Cache-Control]

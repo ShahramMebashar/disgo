@@ -103,3 +103,15 @@ func TestDetailed404NotInGroup(t *testing.T) {
 		t.Error("user_count of a group whose members are hidden")
 	}
 }
+
+// set_layout picks the crawler layout for a crawler's InvalidAccess page.
+func TestDetailed404CrawlerLayout(t *testing.T) {
+	c := listClient(t)
+	setSetting(t, c, "detailed_404", "t")
+	r := crawlerGet(c, googlebot, "/c/staff/3")
+	r.AssertStatus(http.StatusForbidden).AssertHeader("X-Discourse-Crawler-View", "true")
+	assertCrawlerLayout(t, r)
+	if !strings.Contains(r.Body, `<h1 class="title">Oops! That page is private.</h1>`) {
+		t.Error("no forbidden page")
+	}
+}

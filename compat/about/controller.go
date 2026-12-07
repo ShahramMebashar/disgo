@@ -13,8 +13,10 @@ import (
 
 	"go.laravel.com/web"
 
+	"app/compat/exceptions"
 	"app/compat/layout"
 	"app/compat/request"
+	compatsite "app/compat/site"
 	"app/domain/guardian"
 	"app/domain/i18n"
 	"app/domain/rbjson"
@@ -33,8 +35,8 @@ var indexTemplate = template.Must(template.ParseFS(templateFiles, "templates/ind
 
 // Index ports AboutController#index for an anonymous visitor: the about
 // JSON, or the application layout with the page's meta data (and, for a
-// crawler, the about content). While login is required the visitor is
-// sent to /login.
+// crawler, the about content). While login is required
+// redirect_to_login_if_required answers first.
 func Index(r *web.Request) *web.Response {
 	ctx := r.Context()
 	s, err := request.Settings(ctx)
@@ -42,8 +44,12 @@ func Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	base := strings.TrimSuffix(services.From(ctx).BaseURL, "/")
-	if s.Bool("login_required") {
-		return request.Finish(web.Text("").WithStatus(302).WithHeader("Location", base+"/login"), s)
+	g := guardian.New(guardian.Anonymous(s), s)
+	if g.LoginRequired() { // redirect_to_login_if_required, before the action's own redirect
+		if request.JSONFormat(r) || request.XHR(r) {
+			return exceptions.Respond(r, exceptions.Options{Route: route, NotLoggedIn: true})
+		}
+		return compatsite.RedirectToLogin(r)
 	}
 	snap, err := request.Snapshot(ctx)
 	if err != nil {
@@ -53,7 +59,7 @@ func Index(r *web.Request) *web.Response {
 	if host == "" {
 		host = request.HostOf(base)
 	}
-	a := &about{ctx: ctx, s: s, snap: snap, g: guardian.New(guardian.Anonymous(s), s), locale: s.String("default_locale"),
+	a := &about{ctx: ctx, s: s, snap: snap, g: g, locale: s.String("default_locale"),
 		avatar: user.Context{Settings: s, Hostname: host}}
 	if request.FormatJSON(r) {
 		return respondJSON(a)

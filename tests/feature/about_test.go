@@ -249,15 +249,29 @@ func TestAboutCategoryModerators(t *testing.T) {
 	}
 }
 
-// Contact details stay hidden while login is required (the JSON request
-// is redirected to the login page before it gets that far).
+// redirect_to_login_if_required runs before AboutController#index: a JSON
+// or XHR request gets 403 not_logged_in, a browser the login redirect with
+// the destination_url cookie.
+//
+// parity:action:about#index
 func TestAboutLoginRequired(t *testing.T) {
 	c := aboutClient(t).WithoutRedirects()
 	setSetting(t, c, "login_required", "t")
 	r := c.Get("/about.json")
-	r.AssertStatus(http.StatusFound)
+	r.AssertStatus(http.StatusForbidden).AssertHeader("Content-Type", "application/json; charset=utf-8").
+		AssertHeader("X-Discourse-Route", "about/index").AssertHeader("Discourse-No-Onebox", "1")
+	if r.Body != `{"errors":["You need to be logged in to do that."],"error_type":"not_logged_in"}` {
+		t.Errorf("JSON %s", r.Body)
+	}
+	c.WithHeader("X-Requested-With", "XMLHttpRequest").WithHeader("Accept", "text/html").Get("/about").
+		AssertStatus(http.StatusForbidden)
+	r = c.WithHeader("Accept", "text/html").Get("/about")
+	r.AssertStatus(http.StatusFound).AssertHeader("Cache-Control", "no-cache, no-store")
 	if loc := r.Header.Get("Location"); !strings.HasSuffix(loc, "/login") {
 		t.Errorf("Location %q", loc)
+	}
+	if !strings.Contains(r.Header.Get("Set-Cookie"), "destination_url=http%3A%2F%2Flocalhost%2Fabout") {
+		t.Errorf("Set-Cookie %q", r.Header.Get("Set-Cookie"))
 	}
 }
 

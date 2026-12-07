@@ -113,7 +113,9 @@ func (a *about) loadCategoryMods() error {
 	for _, r := range rows {
 		cm := categoryMods{category: a.categories[r.CategoryID]}
 		for _, id := range r.UserIDs {
-			cm.moderators = append(cm.moderators, mods[id])
+			if u, ok := mods[id]; ok { // a user deleted since the query
+				cm.moderators = append(cm.moderators, u)
+			}
 		}
 		a.categoryMods = append(a.categoryMods, cm)
 	}

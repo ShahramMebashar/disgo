@@ -1,0 +1,13 @@
+# While login is required redirect_to_login_if_required answers a JSON
+# request to /about.json first: 403 not_logged_in.
+id: about-json-login-required
+units: ["route:GET /about", "action:about#index"]
+fixture: basic
+settings:
+  login_required: true
+request:
+  path: /about.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, Discourse-No-Onebox]
+  body: json
