@@ -50,6 +50,10 @@ type Options struct {
 	Headers [][2]string
 	// NotLoggedIn is Discourse::NotLoggedIn (403, not_logged_in).
 	NotLoggedIn bool
+	// InvalidParameters is Discourse::InvalidParameters' message: a 400
+	// whose JSON type is invalid_parameters and whose page title is the
+	// invalid_params message.
+	InvalidParameters string
 }
 
 // NotFound answers a request no route matches (ExceptionsController#not_found).
@@ -95,6 +99,9 @@ func HTML(r *web.Request, o Options) *web.Response {
 }
 
 func html(sh *layout.Shell, o Options) *web.Response {
+	if o.InvalidParameters != "" {
+		o.Status = http.StatusBadRequest
+	}
 	if o.Status == 0 {
 		o.Status = http.StatusNotFound
 	}
@@ -139,13 +146,16 @@ func jsonError(sh *layout.Shell, o Options, extras bool) *web.Response {
 		o.Status = http.StatusNotFound
 	}
 	typ, key := "not_found", "not_found"
+	var args map[string]any
 	switch {
 	case o.NotLoggedIn:
 		o.Status, typ, key = http.StatusForbidden, "not_logged_in", "not_logged_in"
+	case o.InvalidParameters != "":
+		o.Status, typ, key, args = http.StatusBadRequest, "invalid_parameters", "invalid_params", map[string]any{"message": o.InvalidParameters}
 	case o.Status == http.StatusForbidden:
 		typ, key = "invalid_access", "invalid_access"
 	}
-	out := rbjson.Object{{Key: "errors", Val: []string{i18n.T(sh.Locale, key, nil)}}, {Key: "error_type", Val: typ}}
+	out := rbjson.Object{{Key: "errors", Val: []string{i18n.T(sh.Locale, key, args)}}, {Key: "error_type", Val: typ}}
 	if extras {
 		body, err := Body(sh, o)
 		if err != nil {
@@ -200,7 +210,10 @@ type topicLists struct {
 func Body(sh *layout.Shell, o Options) (layout.HTML, error) {
 	t := func(key string) string { return i18n.T(sh.Locale, key, nil) }
 	title := t("page_not_found.title")
-	if o.Status == http.StatusForbidden {
+	switch {
+	case o.InvalidParameters != "": // custom_message
+		title = i18n.T(sh.Locale, "invalid_params", map[string]any{"message": o.InvalidParameters})
+	case o.Status == http.StatusForbidden:
 		title = t("page_forbidden.title")
 	}
 	data := notFound{

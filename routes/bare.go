@@ -9,6 +9,7 @@ import (
 	"app/compat/avatars"
 	"app/compat/exceptions"
 	"app/compat/forums"
+	"app/compat/list"
 	"app/compat/locales"
 	"app/compat/messagebus"
 	"app/compat/metadata"
@@ -38,6 +39,7 @@ func Bare(route *routing.Router, cfg *config.Config) {
 	route.Get("/session/csrf.json", session.CSRF)
 	route.Get("/about", about.Index)
 	route.Get("/u/{username}/summary", users.Summary)
+	registerLists(route)
 	pageview.Register(route)
 	messagebus.Register(route)
 	// The :size and :version segments carry the ".png" the reference routes as a format.
@@ -47,6 +49,27 @@ func Bare(route *routing.Router, cfg *config.Config) {
 	registerTestAPI(route)
 	// Rails answers an unrouted path with ExceptionsController#not_found.
 	route.Fallback(exceptions.NotFound)
+}
+
+// registerLists routes ListController's anonymous lists (config/routes.rb:
+// the filters, the top period redirects, the c/*category_slug_path_with_id
+// scope and the homepage).
+func registerLists(route *routing.Router) {
+	route.Get("/", list.Homepage)
+	for _, f := range []string{"latest", "top"} {
+		h := list.Latest
+		if f == "top" {
+			h = list.Top
+		}
+		route.Get("/"+f, h)
+		route.Get("/"+f+".json", h)
+	}
+	for _, f := range []string{"unread", "new", "unseen", "read", "posted", "bookmarks"} {
+		route.Get("/"+f, list.LoggedInFilter(f))
+		route.Get("/"+f+".json", list.LoggedInFilter(f))
+	}
+	route.Get("/top/{period}", list.TopPeriod)
+	route.Get("/c/{path...}", list.Category)
 }
 
 // registerAssets serves the vendored frontend (ADR 0008). Rails routes

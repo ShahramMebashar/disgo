@@ -32,6 +32,15 @@ func (c Category) DescriptionText() *string {
 	return &s
 }
 
+// PlainTextDescription is Category#plain_text_description: the
+// description's text, stripped; "" without one.
+func (c Category) PlainTextDescription() string {
+	if c.Description == nil {
+		return ""
+	}
+	return plainText(*c.Description)
+}
+
 // excerptLength is the max_length Category#description_excerpt passes to PrettyText.excerpt.
 const excerptLength = 300
 
