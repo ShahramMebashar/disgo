@@ -13,6 +13,8 @@ import (
 	"strconv"
 	"strings"
 	"unicode/utf8"
+
+	"app/domain/rbconv"
 )
 
 // DefaultPerPage is TopicQuery::DEFAULT_PER_PAGE_COUNT.
@@ -199,17 +201,9 @@ func integerList(q url.Values) []int64 {
 	}
 	out := make([]int64, 0, len(values))
 	for _, s := range values {
-		out = append(out, ToI(s))
+		out = append(out, rbconv.ToI(s))
 	}
 	return out
-}
-
-var leadingIntRe = regexp.MustCompile(`^\s*[-+]?[0-9]+`)
-
-// ToI is String#to_i: the leading integer, else 0.
-func ToI(s string) int64 {
-	n, _ := strconv.ParseInt(strings.TrimSpace(leadingIntRe.FindString(s)), 10, 64)
-	return n
 }
 
 // ValidSearchTerm is Topic::KeywordSearch.valid_term?: a present term of

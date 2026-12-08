@@ -13,6 +13,7 @@ import (
 
 	"app/domain/category"
 	"app/domain/guardian"
+	"app/domain/rbconv"
 	"app/domain/topicquery"
 )
 
@@ -278,7 +279,7 @@ func (q ListQuery) where() []string {
 		if q.NoSubcategories {
 			w = append(w, "(topics.category_id = "+itoa(q.CategoryID)+")")
 		} else {
-			w = append(w, "(topics.category_id in ("+join(q.CategoryIDs)+"))")
+			w = append(w, "(topics.category_id in ("+rbconv.JoinInts(q.CategoryIDs)+"))")
 			if !q.ShowDefinitions {
 				w = append(w, "(categories.topic_id is distinct from topics.id or topics.category_id = "+itoa(q.CategoryID)+")")
 			}
@@ -290,7 +291,7 @@ func (q ListQuery) where() []string {
 	case len(q.AllowedCategoryIDs) == 0:
 		w = append(w, "(topics.category_id is null)")
 	default:
-		w = append(w, "(topics.category_id is null or categories.id in ("+join(q.AllowedCategoryIDs)+"))")
+		w = append(w, "(topics.category_id is null or categories.id in ("+rbconv.JoinInts(q.AllowedCategoryIDs)+"))")
 	}
 	if q.NoDefinitions {
 		w = append(w, "(coalesce(categories.topic_id, 0) <> topics.id)")
@@ -301,7 +302,7 @@ func (q ListQuery) where() []string {
 	if q.TopicIDs != nil {
 		ids := "null"
 		if len(q.TopicIDs) > 0 {
-			ids = join(q.TopicIDs)
+			ids = rbconv.JoinInts(q.TopicIDs)
 		}
 		w = append(w, "(topics.id in ("+ids+"))")
 	}
@@ -374,9 +375,9 @@ func (q ListQuery) mutedAndDrafts() []string {
 	var w []string
 	switch {
 	case len(q.OnlyCategoryIDs) > 0:
-		w = append(w, "(categories.id in ("+join(q.OnlyCategoryIDs)+"))")
+		w = append(w, "(categories.id in ("+rbconv.JoinInts(q.OnlyCategoryIDs)+"))")
 	case len(q.MutedCategoryIDs) > 0:
-		w = append(w, `"categories"."id" not in (`+join(q.MutedCategoryIDs)+")")
+		w = append(w, `"categories"."id" not in (`+rbconv.JoinInts(q.MutedCategoryIDs)+")")
 	}
 	if q.SharedDraftsCategoryID != 0 {
 		if q.sharedDraftsViewed() {
@@ -408,12 +409,4 @@ func (q ListQuery) orderBy() string {
 		return " order by (select like_count from posts p3 where p3.topic_id = topics.id and p3.post_number = 1)" + dir
 	}
 	return " order by topics." + o.Column + dir
-}
-
-func join(ids []int64) string {
-	parts := make([]string, len(ids))
-	for i, id := range ids {
-		parts[i] = itoa(id)
-	}
-	return strings.Join(parts, ", ")
 }

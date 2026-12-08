@@ -7,6 +7,7 @@ import (
 	"go.laravel.com/db"
 
 	"app/domain/guardian"
+	"app/domain/rbconv"
 )
 
 // maxSummaryResults is UserSummary::MAX_SUMMARY_RESULTS.
@@ -101,7 +102,7 @@ func SummaryLinks(ctx context.Context, g *guardian.Guardian, userID int64) ([]Li
 		from topic_links l
 		join topics t on t.deleted_at is null and t.id = l.topic_id
 		join posts p on p.deleted_at is null and p.id = l.post_id
-		where p.user_id = ? and p.hidden = false and (p.post_type in (`+inInts(g.VisiblePostTypes())+`)) and `+where+`
+		where p.user_id = ? and p.hidden = false and (p.post_type in (`+rbconv.JoinInts(g.VisiblePostTypes())+`)) and `+where+`
 			and l.user_id = ? and l.internal = false and l.reflection = false and l.quote = false
 		order by clicks desc, l.created_at desc limit ?`,
 		append(append([]any{userID}, args...), userID, maxSummaryResults)...)

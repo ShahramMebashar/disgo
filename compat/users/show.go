@@ -13,8 +13,8 @@ import (
 	"app/compat/layout"
 	"app/compat/request"
 	"app/domain/i18n"
+	"app/domain/rbconv"
 	"app/domain/rbjson"
-	"app/domain/topicquery"
 	"app/domain/user"
 	"app/store/pageview"
 	"app/store/users"
@@ -96,7 +96,7 @@ func (h *handler) showJSON(p *users.Profile, card bool) (rbjson.Object, error) {
 // user's visible posts in the include_post_count_for topic, when the
 // visitor can see it; nil otherwise.
 func (h *handler) topicPostCount(p *users.Profile) (rbjson.Object, error) {
-	id := topicquery.ToI(h.r.URL.Query().Get("include_post_count_for"))
+	id := rbconv.ToI(h.r.URL.Query().Get("include_post_count_for"))
 	if id == 0 {
 		return nil, nil
 	}

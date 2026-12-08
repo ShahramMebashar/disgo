@@ -14,8 +14,8 @@ import (
 	"app/compat/request"
 	"app/domain/crawler"
 	"app/domain/i18n"
+	"app/domain/rbconv"
 	"app/domain/settings"
-	"app/domain/topicquery"
 )
 
 // helper is Middleware::AnonymousCache::Helper for one request.
@@ -92,7 +92,7 @@ func (h *helper) keyFor(s *settings.Settings) string {
 func (h *helper) themeIDs() string {
 	ids, _, _ := strings.Cut(h.r.CookieValue("theme_ids"), "|")
 	first, _, _ := strings.Cut(ids, ",")
-	if id := topicquery.ToI(first); id > 0 {
+	if id := rbconv.ToI(first); id > 0 {
 		return itoa(id)
 	}
 	return ""

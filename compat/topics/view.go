@@ -13,6 +13,7 @@ import (
 	"app/compat/request"
 	"app/domain/category"
 	"app/domain/guardian"
+	"app/domain/rbconv"
 	"app/domain/topicview"
 	"app/domain/user"
 	"app/store/categories"
@@ -243,7 +244,7 @@ func postNumberOf(param string) int { return max(int32Of(param), 1) }
 
 // int32Of is a parameter's to_i for an integer column: a larger number
 // matches no row, as the column's maximum does.
-func int32Of(param string) int { return int(min(toI(param), math.MaxInt32)) }
+func int32Of(param string) int { return int(min(rbconv.ToI(param), math.MaxInt32)) }
 
 // singlePostRequest is single_post_request?.
 func (v *topicView) singlePostRequest() bool { return v.postNumber != 1 }

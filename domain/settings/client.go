@@ -4,6 +4,8 @@ import (
 	"slices"
 	"sort"
 	"strings"
+
+	"app/domain/rbconv"
 )
 
 // ClientJSON is SiteSetting.client_settings_json, the siteSettings preload
@@ -36,7 +38,7 @@ func (s *Settings) clientValue(d *Def) any {
 		return ""
 	case TypeUploadedImageList:
 		var urls []string
-		for _, id := range rubySplit(rubyString(v)) {
+		for _, id := range rbconv.Split(rubyString(v)) {
 			if u, ok := s.upload(id); ok {
 				urls = append(urls, u.URL)
 			}
@@ -58,7 +60,7 @@ func (s *Settings) upload(v any) (Upload, bool) {
 	case int64:
 		id = v
 	default:
-		id = rubyToI(rubyString(v))
+		id = rbconv.ToI(rubyString(v))
 	}
 	if id == 0 || s.uploads == nil {
 		return Upload{}, false
@@ -156,7 +158,7 @@ func (s *Settings) contentLocalizationLocales() any {
 	if !s.Bool("content_localization_enabled") {
 		return out
 	}
-	locales := rubySplit(s.String("content_localization_supported_locales"))
+	locales := rbconv.Split(s.String("content_localization_supported_locales"))
 	if l := s.locale(); !slices.Contains(locales, l) {
 		locales = append(locales, l)
 	}
@@ -231,7 +233,7 @@ func (s *Settings) resolveIcon(info icon) (int64, Upload, bool) {
 	for _, name := range info.settings {
 		v := s.Value(name)
 		if u, ok := s.upload(v); ok {
-			return rubyToI(rubyString(v)), u, true
+			return rbconv.ToI(rubyString(v)), u, true
 		}
 	}
 	if info.fallback && s.uploads != nil {

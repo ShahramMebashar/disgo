@@ -22,6 +22,7 @@ import (
 	"app/compat/request"
 	compatsite "app/compat/site"
 	"app/domain/guardian"
+	"app/domain/rbconv"
 	"app/domain/settings"
 	"app/domain/topicview"
 	"app/services"
@@ -355,7 +356,7 @@ var redirectAllowed = []string{"page", "print", "filter_top_level_replies", "pre
 // see: its URL with the post number, the format and the kept parameters.
 func (h *handler) redirectToTopic(relative string) *web.Response {
 	u := relative
-	if n := toI(h.postNumberParam()); n > 0 {
+	if n := rbconv.ToI(h.postNumberParam()); n > 0 {
 		u += "/" + strconv.FormatInt(n, 10)
 	}
 	if h.p.json {

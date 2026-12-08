@@ -3,11 +3,10 @@
 package topics
 
 import (
-	"math"
 	"net/url"
-	"regexp"
-	"strconv"
 	"strings"
+
+	"app/domain/rbconv"
 )
 
 // rubyBool is ActiveRecord::Type::Boolean#deserialize: "" and absent are
@@ -25,22 +24,11 @@ func rubyBool(s string) bool {
 func castIDs(vals []string) []int64 {
 	var out []int64
 	for _, v := range vals {
-		if n, ok := leadingInt(v); ok && n >= math.MinInt32 && n <= math.MaxInt32 {
+		if n, ok := rbconv.LeadingInt(v); ok && rbconv.Int4(n) {
 			out = append(out, n)
 		}
 	}
 	return out
-}
-
-var leadingIntRe = regexp.MustCompile(`\A\s*[+-]?\d+`)
-
-func leadingInt(s string) (int64, bool) {
-	m := leadingIntRe.FindString(s)
-	if m == "" {
-		return 0, false
-	}
-	n, err := strconv.ParseInt(strings.TrimSpace(m), 10, 64)
-	return n, err == nil
 }
 
 // pageParam is show's params[:page] = params[:page].to_i, which an array
@@ -51,11 +39,5 @@ func pageParam(q url.Values) int64 {
 			return 1
 		}
 	}
-	return toI(q.Get("page"))
-}
-
-// toI is String#to_i.
-func toI(s string) int64 {
-	n, _ := leadingInt(s)
-	return n
+	return rbconv.ToI(q.Get("page"))
 }

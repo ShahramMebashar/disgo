@@ -3,6 +3,8 @@ package settings
 import (
 	"slices"
 	"sort"
+
+	"app/domain/rbconv"
 )
 
 // statuses is UpcomingChanges.statuses.
@@ -99,8 +101,8 @@ func (s *Settings) audience(d *Def, groups map[string][]int) ([]int, bool) {
 // granular_anonymous_and_logged_in_groups_permissions is enabled.
 func (s *Settings) GroupListMap(name string) []int {
 	var ids []int
-	for _, p := range rubySplit(s.String(name)) {
-		ids = append(ids, int(rubyToI(p)))
+	for _, p := range rbconv.Split(s.String(name)) {
+		ids = append(ids, int(rbconv.ToI(p)))
 	}
 	if !slices.Contains(ids, groupEveryone) || !s.Bool("granular_anonymous_and_logged_in_groups_permissions") {
 		return ids

@@ -9,8 +9,8 @@ import (
 
 	"app/compat/list"
 	"app/domain/category"
+	"app/domain/rbconv"
 	"app/domain/rbjson"
-	"app/domain/topicquery"
 	"app/domain/topicview"
 	"app/domain/user"
 	storetopics "app/store/topics"
@@ -159,7 +159,7 @@ func (v *topicView) listQuery(categoryID *int64, system bool) storetopics.ListQu
 			"default_categories_watching_first_post", "default_categories_normal"} {
 			for _, id := range strings.Split(s.String(name), "|") {
 				if id != "" {
-					q.OnlyCategoryIDs = append(q.OnlyCategoryIDs, topicquery.ToI(id))
+					q.OnlyCategoryIDs = append(q.OnlyCategoryIDs, rbconv.ToI(id))
 				}
 			}
 		}
@@ -168,7 +168,7 @@ func (v *topicView) listQuery(categoryID *int64, system bool) storetopics.ListQu
 		}
 	} else {
 		for _, id := range strings.Split(s.String("default_categories_muted"), "|") {
-			if n := topicquery.ToI(id); id != "" && n != q.CategoryID {
+			if n := rbconv.ToI(id); id != "" && n != q.CategoryID {
 				q.MutedCategoryIDs = append(q.MutedCategoryIDs, n)
 			}
 		}

@@ -18,6 +18,7 @@ import (
 	"go.laravel.com/db"
 
 	"app/domain/guardian"
+	"app/domain/rbconv"
 	"app/domain/topicview"
 )
 
@@ -46,19 +47,11 @@ func (f Filters) ContainsGaps() bool {
 	return len(f.UsernameFilters) > 0 || f.RepliesToPostNumber > 0 || f.UpwardsPostID > 0
 }
 
-func inInts(types []int) string {
-	parts := make([]string, len(types))
-	for i, t := range types {
-		parts[i] = strconv.Itoa(t)
-	}
-	return strings.Join(parts, ", ")
-}
-
 // unfiltered is unfiltered_posts: the topic's live posts of the visible
 // types. Post's default scope hides deleted posts; can_see_deleted_posts?
 // is staff only.
 func unfiltered(topicID int64, g *guardian.Guardian) (string, []any) {
-	where := `posts.topic_id = ? and posts.post_type in (` + inInts(g.VisiblePostTypes()) + `)`
+	where := `posts.topic_id = ? and posts.post_type in (` + rbconv.JoinInts(g.VisiblePostTypes()) + `)`
 	if !g.CanSeeDeletedPosts() {
 		where = `posts.deleted_at is null and ` + where
 	}
@@ -245,7 +238,7 @@ type PostCount struct {
 // posts first.
 func CountsByUser(ctx context.Context, topicID int64, g *guardian.Guardian) ([]PostCount, error) {
 	return db.Select[PostCount](ctx, `SELECT user_id, count(*) AS count_all FROM posts
-		WHERE topic_id = ? AND post_type IN (`+inInts(g.VisiblePostTypes())+`) AND user_id IS NOT NULL
+		WHERE topic_id = ? AND post_type IN (`+rbconv.JoinInts(g.VisiblePostTypes())+`) AND user_id IS NOT NULL
 		AND posts.deleted_at IS NULL AND action_code IS NULL
 		GROUP BY user_id ORDER BY count_all DESC LIMIT `+strconv.Itoa(topicview.MaxParticipants), topicID)
 }
@@ -311,7 +304,7 @@ func linkVisibility(g *guardian.Guardian, link, topic, posts, category string) s
 		AND (` + topic + `.category_id IS NULL OR ` + category + `.id IS NOT NULL)
 		AND (` + link + `.internal = false OR ` + topic + `.id IS NOT NULL)
 		AND (` + link + `.link_post_id IS NULL OR (` + posts + `.id IS NOT NULL AND ` + posts + `.deleted_at IS NULL))
-		AND (` + link + `.link_post_id IS NULL OR ` + posts + `.post_type IN (` + inInts(g.VisiblePostTypes()) + `))`
+		AND (` + link + `.link_post_id IS NULL OR ` + posts + `.post_type IN (` + rbconv.JoinInts(g.VisiblePostTypes()) + `))`
 	if !g.IsStaff() {
 		w += ` AND (` + link + `.link_post_id IS NULL OR ` + posts + `.hidden = false)`
 	}
@@ -380,7 +373,7 @@ func TopicMap(ctx context.Context, topicID int64, g *guardian.Guardian) ([]MapLi
 		LEFT JOIN categories AS c ON c.id = ft.category_id
 		LEFT JOIN posts AS target_posts ON ftl.link_post_id = target_posts.id
 		WHERE ftl.topic_id = ? AND source_posts.deleted_at IS NULL
-		AND source_posts.post_type IN (`+inInts(g.VisiblePostTypes())+`)`+hidden+` AND `+
+		AND source_posts.post_type IN (`+rbconv.JoinInts(g.VisiblePostTypes())+`)`+hidden+` AND `+
 		linkVisibility(g, "ftl", "ft", "target_posts", "c")+`
 		AND (ftl.extension IS NULL OR ftl.extension NOT IN ('png','jpg','gif')) AND clicks > 0
 		GROUP BY ftl.url, ft.title, ftl.title, ftl.link_topic_id, ftl.reflection, ftl.internal, ftl.domain

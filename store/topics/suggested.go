@@ -7,6 +7,8 @@ import (
 
 	"go.laravel.com/db"
 	"go.laravel.com/redis"
+
+	"app/domain/rbconv"
 )
 
 // Random topic cache sizes (RandomTopicSelector::BACKFILL_SIZE).
@@ -22,7 +24,7 @@ const (
 func RandomSuggested(ctx context.Context, q ListQuery, except []int64, categoryID *int64) ([]ListTopic, error) {
 	where := append(q.where(), `"topics"."closed" = false`, `"topics"."archived" = false`)
 	if len(except) > 0 {
-		where = append(where, `"topics"."id" NOT IN (`+join(except)+`)`)
+		where = append(where, `"topics"."id" NOT IN (`+rbconv.JoinInts(except)+`)`)
 	}
 	order := ""
 	if categoryID != nil {
@@ -43,7 +45,7 @@ func RandomBackfill(ctx context.Context, q ListQuery, maxDays int, except []int6
 	where := append(q.where(), `"topics"."closed" = false`, `"topics"."archived" = false`,
 		"(topics.created_at > '"+time.Now().Add(-time.Duration(maxDays)*24*time.Hour).UTC().Format("2006-01-02 15:04:05.999999")+"')")
 	if len(except) > 0 {
-		where = append(where, `"topics"."id" NOT IN (`+join(except)+`)`)
+		where = append(where, `"topics"."id" NOT IN (`+rbconv.JoinInts(except)+`)`)
 	}
 	sql := `select topics.id` + q.from() + ` where `
 	for i, w := range where {

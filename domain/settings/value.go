@@ -1,10 +1,11 @@
 package settings
 
 import (
-	"regexp"
 	"slices"
 	"strconv"
 	"strings"
+
+	"app/domain/rbconv"
 )
 
 // DefaultLocale is SiteSettings::DefaultsProvider::DEFAULT_LOCALE.
@@ -53,7 +54,7 @@ func (s *Settings) Int(name string) int64 {
 	case rbFloat:
 		return int64(v)
 	}
-	return rubyToI(s.String(name))
+	return rbconv.ToI(s.String(name))
 }
 
 // Value is SiteSetting.public_send(name): nil, bool, int64, a float, a string,
@@ -77,7 +78,7 @@ func (s *Settings) Value(name string) any {
 }
 
 // List is a list setting split like String#split("|"): trailing empty fields are dropped.
-func (s *Settings) List(name string) []string { return rubySplit(s.String(name)) }
+func (s *Settings) List(name string) []string { return rbconv.Split(s.String(name)) }
 
 func (s *Settings) locale() string {
 	if v, ok := s.values.Get("default_locale"); ok && v != "" {
@@ -133,14 +134,14 @@ func castDB(d *Def, raw string) any {
 	case TypeBool:
 		return raw == "t" || raw == "true"
 	case TypeInteger, TypeFileSizeRestriction:
-		return rubyToI(raw)
+		return rbconv.ToI(raw)
 	case TypeFloat:
-		return rbFloat(rubyToF(raw))
+		return rbFloat(rbconv.ToF(raw))
 	case TypeNull:
 		return nil
 	case TypeEnum:
 		if d.DefaultKind == KindInt {
-			return rubyToI(raw)
+			return rbconv.ToI(raw)
 		}
 	}
 	return raw
@@ -166,40 +167,12 @@ func literalValue(text string, k Kind) any {
 // mergeMandatory is `(mandatory.split("|") | value.to_s.split("|")).join("|")`.
 func mergeMandatory(mandatory, value string) string {
 	var out []string
-	for _, p := range append(rubySplit(mandatory), rubySplit(value)...) {
+	for _, p := range append(rbconv.Split(mandatory), rbconv.Split(value)...) {
 		if !slices.Contains(out, p) {
 			out = append(out, p)
 		}
 	}
 	return strings.Join(out, "|")
-}
-
-// rubySplit is String#split("|"): trailing empty fields are dropped.
-func rubySplit(s string) []string {
-	parts := strings.Split(s, "|")
-	for len(parts) > 0 && parts[len(parts)-1] == "" {
-		parts = parts[:len(parts)-1]
-	}
-	return parts
-}
-
-var (
-	intPrefix   = regexp.MustCompile(`^\s*[+-]?\d+(?:_\d+)*`)
-	floatPrefix = regexp.MustCompile(`^\s*[+-]?\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?(?:[eE][+-]?\d+)?`)
-)
-
-// rubyToI is String#to_i: the leading integer, else 0.
-func rubyToI(s string) int64 {
-	m := strings.ReplaceAll(strings.TrimSpace(intPrefix.FindString(s)), "_", "")
-	i, _ := strconv.ParseInt(m, 10, 64)
-	return i
-}
-
-// rubyToF is String#to_f: the leading float, else 0.
-func rubyToF(s string) float64 {
-	m := strings.ReplaceAll(strings.TrimSpace(floatPrefix.FindString(s)), "_", "")
-	f, _ := strconv.ParseFloat(m, 64)
-	return f
 }
 
 // rubyString is Object#to_s for setting values.

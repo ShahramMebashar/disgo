@@ -23,8 +23,8 @@ import (
 	"app/domain/category"
 	"app/domain/categorylist"
 	"app/domain/guardian"
+	"app/domain/rbconv"
 	"app/domain/settings"
-	"app/domain/topicquery"
 	"app/store/categories"
 	"app/store/topics"
 )
@@ -118,7 +118,7 @@ func (h *handler) findParent(parentParam, slugPath string) {
 	switch {
 	case strings.TrimSpace(parentParam) != "":
 		if c = h.cats.FindBySlug(parentParam); c == nil {
-			c = h.cats.ByID(topicquery.ToI(parentParam))
+			c = h.cats.ByID(rbconv.ToI(parentParam))
 		}
 	case slugPath != "":
 		c = h.cats.FindBySlugPathWithID(slugPath, int(h.s.Int("max_category_nesting")))
@@ -146,7 +146,7 @@ func (h *handler) categoryList() (*categorylist.List, error) {
 		slices.Contains(desktopTopicStyles, desktop) || slices.Contains(mobileTopicStyles, mobile)
 	page := 1
 	if q.Has("page") {
-		page = int(topicquery.ToI(q.Get("page")))
+		page = int(rbconv.ToI(q.Get("page")))
 	}
 	o := categorylist.Options{
 		ParentCategoryID: h.parentID, IncludeTopics: includeTopics, Page: page,
@@ -212,7 +212,7 @@ func ids(s *settings.Settings, name string) []int64 {
 	var out []int64
 	for _, v := range strings.Split(s.String(name), "|") {
 		if v != "" {
-			out = append(out, topicquery.ToI(v))
+			out = append(out, rbconv.ToI(v))
 		}
 	}
 	return out

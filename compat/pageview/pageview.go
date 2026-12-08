@@ -10,7 +10,6 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
-	"strconv"
 	"strings"
 	"time"
 
@@ -22,6 +21,7 @@ import (
 	"app/domain/crawler"
 	"app/domain/guardian"
 	"app/domain/pageview"
+	"app/domain/rbconv"
 	"app/domain/settings"
 	"app/services"
 	store "app/store/pageview"
@@ -117,25 +117,10 @@ func parsePayload(r *http.Request) payload {
 		id := int64(v)
 		p.topicID = &id
 	case string:
-		id := rubyToI(v)
+		id := rbconv.ToI(v)
 		p.topicID = &id
 	}
 	return p
-}
-
-// rubyToI is String#to_i: the leading integer, else 0.
-func rubyToI(s string) int64 {
-	s = strings.TrimLeft(s, " \t\n\r\f\v")
-	end := 0
-	for i, c := range s {
-		if (c == '-' || c == '+') && i == 0 || c >= '0' && c <= '9' {
-			end = i + 1
-			continue
-		}
-		break
-	}
-	n, _ := strconv.ParseInt(s[:end], 10, 64)
-	return n
 }
 
 // track is RequestTracker.log_later for an accepted beacon: the browser

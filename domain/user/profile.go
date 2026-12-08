@@ -9,8 +9,8 @@ import (
 
 	"app/domain/excerpt"
 	"app/domain/guardian"
+	"app/domain/rbconv"
 	"app/domain/rburi"
-	"app/domain/topicquery"
 )
 
 // WebsiteName is UserCardSerializer#website_name: the website's host
@@ -86,7 +86,7 @@ func ActionTypes(filter string) []int {
 	}
 	var out []int
 	for _, p := range parts {
-		out = append(out, int(topicquery.ToI(p)))
+		out = append(out, int(rbconv.ToI(p)))
 	}
 	return out
 }
@@ -94,10 +94,10 @@ func ActionTypes(filter string) []int {
 // StreamPage is user_actions#index's offset ([0, offset.to_i].max) and
 // limit ([fetch(:limit, 30).to_i, 100].min).
 func StreamPage(offset, limit string, hasLimit bool) (int, int) {
-	off := max(0, int(topicquery.ToI(offset)))
+	off := max(0, int(rbconv.ToI(offset)))
 	lim := 30
 	if hasLimit {
-		lim = int(topicquery.ToI(limit))
+		lim = int(rbconv.ToI(limit))
 	}
 	return off, min(lim, 100)
 }

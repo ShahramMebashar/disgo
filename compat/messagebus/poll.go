@@ -23,6 +23,7 @@ import (
 	"go.laravel.com/routing"
 
 	"app/compat/request"
+	"app/domain/rbconv"
 	"app/domain/rbjson"
 	"app/services"
 	store "app/store/messagebus"
@@ -180,7 +181,7 @@ func subscriptions(ctx context.Context, r *http.Request) ([]subscription, error)
 	var blank []int
 	var channels []string
 	for i, v := range values {
-		subs[i].lastID = rubyToI(v)
+		subs[i].lastID = rbconv.ToI(v)
 		if v == "" {
 			blank, channels = append(blank, i), append(channels, subs[i].channel)
 		}
@@ -259,21 +260,6 @@ func jsonScalar(v any) string {
 		return strconv.FormatInt(int64(v), 10)
 	}
 	return "0"
-}
-
-// rubyToI is String#to_i.
-func rubyToI(s string) int64 {
-	s = strings.TrimLeft(s, " \t\n\r\f\v")
-	end := 0
-	for i, c := range s {
-		if (c == '-' || c == '+') && i == 0 || c >= '0' && c <= '9' {
-			end = i + 1
-			continue
-		}
-		break
-	}
-	n, _ := strconv.ParseInt(s[:end], 10, 64)
-	return n
 }
 
 // statusMessage is MessageBus::Client#backlog with an empty backlog: a

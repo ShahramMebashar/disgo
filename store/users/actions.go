@@ -9,6 +9,7 @@ import (
 	"go.laravel.com/db"
 
 	"app/domain/guardian"
+	"app/domain/rbconv"
 )
 
 // Action is a row of UserAction.stream.
@@ -80,7 +81,7 @@ func Stream(ctx context.Context, g *guardian.Guardian, o StreamOptions) ([]Actio
 		add(`NOT COALESCE(p.hidden, p2.hidden, false) OR
 CASE WHEN p.id IS NULL THEN p2.user_id ELSE p.user_id END = ?`, -2) // no current user
 	}
-	add("COALESCE(p.post_type, p2.post_type) IN (" + inInts(g.VisiblePostTypes()) + ")")
+	add("COALESCE(p.post_type, p2.post_type) IN (" + rbconv.JoinInts(g.VisiblePostTypes()) + ")")
 	if !g.IsStaff() {
 		add("t.visible")
 	}
@@ -94,7 +95,7 @@ CASE WHEN p.id IS NULL THEN p2.user_id ELSE p.user_id END = ?`, -2) // no curren
 	}
 	add("a.user_id = ?", o.UserID)
 	if len(o.ActionTypes) > 0 {
-		add("a.action_type in (" + inInts(o.ActionTypes) + ")")
+		add("a.action_type in (" + rbconv.JoinInts(o.ActionTypes) + ")")
 	}
 	if o.ActingUsername != "" {
 		add("u.username_lower = ?", strings.ToLower(o.ActingUsername))
@@ -152,14 +153,6 @@ LIMIT ?`, args...)
 		}
 	}
 	return out, nil
-}
-
-func inInts(v []int) string {
-	parts := make([]string, len(v))
-	for i, n := range v {
-		parts[i] = strconv.Itoa(n)
-	}
-	return strings.Join(parts, ", ")
 }
 
 func itoa(n int) string { return strconv.Itoa(n) }

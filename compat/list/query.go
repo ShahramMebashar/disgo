@@ -11,6 +11,7 @@ import (
 
 	"app/compat/anoncache"
 	"app/domain/category"
+	"app/domain/rbconv"
 	"app/domain/topicquery"
 	"app/store/topics"
 )
@@ -65,7 +66,7 @@ func (h *handler) listCategoryID(opts urlOptions) int64 {
 	if !ok || strings.TrimSpace(v) == "" {
 		return 0
 	}
-	if id := topicquery.ToI(v); id != 0 {
+	if id := rbconv.ToI(v); id != 0 {
 		return id
 	}
 	for _, c := range h.cats.All {
@@ -107,7 +108,7 @@ func (h *handler) removeMuted(q *topics.ListQuery) {
 			"default_categories_watching_first_post", "default_categories_normal"} {
 			for _, v := range strings.Split(h.s.String(name), "|") {
 				if v != "" {
-					ids = append(ids, topicquery.ToI(v))
+					ids = append(ids, rbconv.ToI(v))
 				}
 			}
 		}
@@ -118,7 +119,7 @@ func (h *handler) removeMuted(q *topics.ListQuery) {
 		return
 	}
 	for _, v := range strings.Split(h.s.String("default_categories_muted"), "|") {
-		if id := topicquery.ToI(v); v != "" && id != q.CategoryID {
+		if id := rbconv.ToI(v); v != "" && id != q.CategoryID {
 			q.MutedCategoryIDs = append(q.MutedCategoryIDs, id)
 		}
 	}
@@ -167,7 +168,7 @@ func (h *handler) latestQuery() (topics.ListQuery, urlOptions, error) {
 	q.Order = h.ordering(q.CategoryID)
 	q.Pinning = topicquery.AppliesPinning(h.opts.Order)
 	if v := h.s.String("shared_drafts_category"); v != "" && !h.g.CanSeeSharedDraft() { // apply_shared_drafts
-		q.SharedDraftsCategoryID = topicquery.ToI(v)
+		q.SharedDraftsCategoryID = rbconv.ToI(v)
 	}
 	return q, opts, nil
 }
