@@ -6,6 +6,7 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"time"
 
 	"go.laravel.com/db"
 
@@ -66,6 +67,8 @@ func Current(ctx context.Context, baseURL string) (*Snapshot, error) {
 func reloadSnapshot(ctx context.Context, baseURL string, c *cached, ids []int64) (*Snapshot, error) {
 	reload.Lock()
 	defer reload.Unlock()
+	ctx, cancel := context.WithTimeout(ctx, reloadTimeout)
+	defer cancel()
 	if now := current.Load(); now != nil && now != c && now.baseURL == baseURL {
 		ids = now.snap.uploadIDs // another request reloaded while this one waited
 	}
@@ -100,7 +103,14 @@ func reloadSnapshot(ctx context.Context, baseURL string, c *cached, ids []int64)
 // Forget drops the shared snapshot, so the next request loads it afresh.
 func Forget() { current.Store(nil) }
 
+// reloadTimeout bounds a fingerprint and the reload behind it: every
+// request waits on the reload mutex, so a slow database fails them rather
+// than stalling them all.
+const reloadTimeout = 10 * time.Second
+
 func fingerprint(ctx context.Context, ids []int64) (string, error) {
+	ctx, cancel := context.WithTimeout(ctx, reloadTimeout)
+	defer cancel()
 	return db.SelectOne[string](ctx, fingerprintSQL, db.In(ids), db.In(ids))
 }
 

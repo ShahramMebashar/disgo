@@ -4,21 +4,23 @@ import (
 	"context"
 
 	"go.laravel.com/db"
+
+	"app/store/categories"
 )
 
 // dataVersionSQL fingerprints every table the site JSON reads. The reference
 // invalidates its caches from model callbacks (Site.clear_cache,
 // Site.clear_anon_cache!); Disgo cannot see writes made outside it, so it keys
 // the caches by this fingerprint instead, checked once per request. Category
-// and setting rows are hashed whole (a raw UPDATE need not touch updated_at);
+// (everything categories.Load reads), group and setting rows are hashed
+// whole (a raw UPDATE need not touch updated_at);
 // small tables contribute their row count and latest updated_at, and the flag
 // usage tables (large) their latest id.
 const dataVersionSQL = `select md5(concat_ws('|',
-	(select md5(coalesce(string_agg(c::text, ',' order by c.id), '')) from categories c),
+	(` + categories.VersionSQL + `),
 	(select md5(coalesce(string_agg(g::text, ',' order by g.id), '')) from category_groups g),
-	(select md5(coalesce(string_agg(f::text, ',' order by f.id), '')) from category_custom_fields f),
 	(select md5(coalesce(string_agg(s::text, ',' order by s.id), '')) from site_settings s),
-	(select count(*) || '@' || coalesce(max(updated_at)::text, '') from groups),
+	(select md5(coalesce(string_agg(g::text, ',' order by g.id), '')) from groups g),
 	(select count(*) || '@' || coalesce(max(updated_at)::text, '') from flags),
 	(select count(*) || '@' || coalesce(max(updated_at)::text, '') from themes),
 	(select md5(coalesce(string_agg(m::text, ',' order by m.id), '')) from theme_modifier_sets m),
@@ -31,5 +33,7 @@ const dataVersionSQL = `select md5(concat_ws('|',
 
 // DataVersion is the current fingerprint of the site JSON's source tables.
 func DataVersion(ctx context.Context) (string, error) {
+	ctx, cancel := context.WithTimeout(ctx, categories.FingerprintTimeout)
+	defer cancel()
 	return db.SelectOne[string](ctx, dataVersionSQL)
 }

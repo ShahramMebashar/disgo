@@ -8,6 +8,7 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"time"
 
 	"go.laravel.com/db"
 
@@ -39,16 +40,34 @@ type listRow struct {
 	LogoExtension *string `db:"logo_extension"`
 }
 
-// listsVersionSQL fingerprints what ForLists reads: the categories rows
-// hashed whole (a raw UPDATE need not touch updated_at), their uploads and
-// their preloaded custom fields.
-const listsVersionSQL = `select md5(coalesce(string_agg(c::text, ',' order by c.id), '')) ||
-	(select md5(coalesce(string_agg(u.id || ':' || u.url || ':' || coalesce(u.width, 0) || 'x' || coalesce(u.height, 0) ||
-		':' || coalesce(u.extension, ''), ',' order by u.id), ''))
-		from uploads u where u.id in (select unnest(array[uploaded_logo_id, uploaded_logo_dark_id, uploaded_background_id,
-			uploaded_background_dark_id]) from categories)) ||
-	(select md5(coalesce(string_agg(f::text, ',' order by f.id), '')) from category_custom_fields f)
-	from categories c`
+// VersionSQL fingerprints every row Load and ForLists read: the categories
+// rows hashed whole (a raw UPDATE need not touch updated_at), their
+// definition topics' slugs, their uploads, custom fields, form templates,
+// required tag groups and the tag groups those name. site.DataVersion embeds
+// it, so categories.All and ForLists miss on the same writes.
+const VersionSQL = `select md5(concat_ws('|',
+	(select md5(coalesce(string_agg(c::text, ',' order by c.id), '')) from categories c),
+	(select md5(coalesce(string_agg(concat_ws(':', t.id, t.slug), ',' order by t.id), ''))
+		from topics t where t.id in (select topic_id from categories)),
+	(select md5(coalesce(string_agg(u::text, ',' order by u.id), '')) from uploads u
+		where u.id in (select unnest(array[uploaded_logo_id, uploaded_logo_dark_id, uploaded_background_id,
+			uploaded_background_dark_id]) from categories)),
+	(select md5(coalesce(string_agg(f::text, ',' order by f.id), '')) from category_custom_fields f),
+	(select md5(coalesce(string_agg(x::text, ',' order by x.id), '')) from category_form_templates x),
+	(select md5(coalesce(string_agg(r::text, ',' order by r.id), '')) from category_required_tag_groups r),
+	(select md5(coalesce(string_agg(g::text, ',' order by g.id), '')) from tag_groups g)))`
+
+// Version is the current VersionSQL fingerprint.
+func Version(ctx context.Context) (string, error) {
+	ctx, cancel := context.WithTimeout(ctx, FingerprintTimeout)
+	defer cancel()
+	return db.SelectOne[string](ctx, VersionSQL)
+}
+
+// FingerprintTimeout bounds a fingerprint query and the reload behind it:
+// a reload holds a mutex every request for the same data waits on, so a
+// slow database fails those requests instead of stalling them all.
+const FingerprintTimeout = 10 * time.Second
 
 // Lists is every category as topic lists read it, ordered by position, with
 // its lookups. It is shared between requests: callers must not modify it.
@@ -137,7 +156,7 @@ var (
 // between requests and reloaded when their fingerprint changes (the
 // reference reads them per request; Disgo caches them as Site does).
 func ForLists(ctx context.Context) (*Lists, error) {
-	version, err := db.SelectOne[string](ctx, listsVersionSQL)
+	version, err := Version(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -149,7 +168,9 @@ func ForLists(ctx context.Context) (*Lists, error) {
 	if c := listsCache.Load(); c != nil && c.version == version {
 		return c.lists, nil
 	}
-	l, err := loadLists(ctx)
+	loadCtx, cancel := context.WithTimeout(ctx, FingerprintTimeout)
+	defer cancel()
+	l, err := loadLists(loadCtx)
 	if err != nil {
 		return nil, err
 	}
