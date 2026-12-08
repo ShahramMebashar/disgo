@@ -22,7 +22,7 @@ import (
 // Snapshot is a site's stored settings plus the uploads they reference. It
 // implements domain.Values and domain.UploadURLs.
 type Snapshot struct {
-	Values    domain.MapValues
+	values    domain.MapValues // site_settings rows, secrets included: read through Get
 	Groups    map[string][]int // site_setting_groups: setting name -> group ids
 	uploads   map[int64]domain.Upload
 	optimized map[[3]int64]string
@@ -45,7 +45,7 @@ const sketchLogoID = -6
 // (scheme and host), used for absolute upload URLs.
 func Load(ctx context.Context, baseURL string) (*Snapshot, error) {
 	loads.Add(1)
-	s := &Snapshot{Values: domain.MapValues{}, Groups: map[string][]int{}, uploads: map[int64]domain.Upload{},
+	s := &Snapshot{values: domain.MapValues{}, Groups: map[string][]int{}, uploads: map[int64]domain.Upload{},
 		optimized: map[[3]int64]string{}, baseURL: strings.TrimSuffix(baseURL, "/")}
 	type row struct{ Name, Value string }
 	rows, err := db.Select[row](ctx, `select name, coalesce(value, '') as value from site_settings`)
@@ -53,7 +53,7 @@ func Load(ctx context.Context, baseURL string) (*Snapshot, error) {
 		return nil, err
 	}
 	for _, r := range rows {
-		s.Values[r.Name] = r.Value
+		s.values[r.Name] = r.Value
 	}
 	groups, err := db.Select[struct {
 		Name     string
@@ -67,14 +67,14 @@ func Load(ctx context.Context, baseURL string) (*Snapshot, error) {
 			s.Groups[g.Name] = append(s.Groups[g.Name], int(rbconv.ToI(id)))
 		}
 	}
-	s.https = domain.New(domain.Defs, s.Values, nil).Bool("force_https")
+	s.https = domain.New(domain.Defs, s.values, nil).Bool("force_https")
 	return s, s.loadUploads(ctx)
 }
 
 // loadUploads fetches the uploads every upload setting resolves to, and their optimized images.
 func (s *Snapshot) loadUploads(ctx context.Context) error {
 	ids := []int64{sketchLogoID}
-	resolved := domain.New(domain.Defs, s.Values, nil)
+	resolved := domain.New(domain.Defs, s.values, nil)
 	for _, d := range domain.Defs {
 		if d.Type != domain.TypeUpload && d.Type != domain.TypeUploadedImageList {
 			continue
@@ -117,7 +117,7 @@ func (s *Snapshot) loadUploads(ctx context.Context) error {
 }
 
 // Get implements domain.Values.
-func (s *Snapshot) Get(name string) (string, bool) { return s.Values.Get(name) }
+func (s *Snapshot) Get(name string) (string, bool) { return s.values.Get(name) }
 
 // Upload implements domain.UploadURLs.
 func (s *Snapshot) Upload(id int64) (domain.Upload, bool) {
