@@ -15,6 +15,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/compat/exceptions"
+	"app/compat/layout"
 	"app/compat/request"
 	compatsite "app/compat/site"
 	"app/domain/guardian"
@@ -75,19 +76,35 @@ func Latest(r *web.Request) *web.Response { return serve(r, action{name: "latest
 func Top(r *web.Request) *web.Response { return serve(r, action{name: "top", filter: "top"}) }
 
 // Homepage is the "/" route for an anonymous visitor (HomePageConstraint):
-// the anonymous homepage's list; other homepages are not ported yet.
+// the anonymous homepage's list, or home_page#blank while login is
+// required; other homepages are not ported yet.
 func Homepage(r *web.Request) *web.Response {
 	s, err := request.Settings(r.Context())
 	if err != nil {
 		return web.Fail(err)
 	}
 	switch compatsite.AnonymousHomepage(s) {
-	case "latest", "blank": // blank: login is required, which Latest answers
+	case "blank":
+		return blank(r, s)
+	case "latest":
 		return Latest(r)
 	case "top":
 		return Top(r)
 	}
 	return exceptions.NotFound(r)
+}
+
+// blank is HomePageController#blank: the login landing page, the only
+// public route at the root while login is required (redirect_to_login,
+// application_controller.rb:896-901). A JSON or XHR request, or a visitor
+// halfway through signup (authentication_data), still gets
+// redirect_to_login_if_required's answer, which Latest gives.
+func blank(r *web.Request, s *settings.Settings) *web.Response {
+	if _, err := r.Cookie("authentication_data"); err == nil || request.JSONFormat(r) || request.XHR(r) || r.Method != http.MethodGet {
+		return Latest(r)
+	}
+	res := layout.Respond(r, layout.Page{Route: "home_page/blank", Headers: [][2]string{{"Cache-Control", "no-cache, no-store"}}})
+	return request.Finish(res, s)
 }
 
 // LoggedInFilter is list#<filter> for a filter only logged-in users may

@@ -1,0 +1,18 @@
+# login_required: an anonymous browser at / gets home_page#blank, the login
+# landing page in the application layout (redirect_to_login lets it
+# through), not a redirect (ported spec list_controller_spec.rb "returns
+# nothing from topic list on homepage for login required").
+id: home-login-required-blank
+units: ["route:GET /"]
+fixture: anon
+settings:
+  login_required: true
+request:
+  path: /
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Frame-Options, X-Discourse-Route, Content-Type, Vary, Cache-Control, Discourse-No-Onebox, Set-Cookie, Location]
+  body: html+preload
