@@ -122,26 +122,16 @@ func main() {
 	}
 }
 
-// benchCommit is `git describe --always --dirty --abbrev=40`, where only
-// changes outside parity.EvidenceOnly count as dirty (a split run's earlier
-// step rewrites docs/parity/bench-*.md; the maintainer ticks and signs the
-// plan and gate checklist), marked dirty also for untracked .go files, which describe
-// misses (M0b follow-up N2).
+// benchCommit is parity.TreeCommit: `git describe --always --abbrev=40`,
+// "-dirty" for any change outside parity.EvidenceOnly (a split run's
+// earlier step rewrites docs/parity/bench-*.md; the maintainer ticks and
+// signs the plan and gate checklist), untracked files of any kind included.
 func benchCommit() string {
-	o, err := exec.Command("git", "describe", "--always", "--abbrev=40").Output()
+	c, err := parity.TreeCommit(".")
 	if err != nil {
 		return ""
 	}
-	commit := strings.TrimSpace(string(o))
-	args := []string{"diff", "--quiet", "HEAD", "--", "."}
-	for _, p := range parity.EvidenceOnly() {
-		args = append(args, ":(exclude)"+p)
-	}
-	changed := exec.Command("git", args...).Run() != nil
-	if us, err := parity.UntrackedGoFiles("."); changed || err == nil && len(us) > 0 {
-		commit += "-dirty"
-	}
-	return commit
+	return c
 }
 
 // checkRevision refuses an image whose revision label differs from the commit

@@ -42,21 +42,7 @@ func BenchCommitSHA(desc string) (sha string, dirty bool, err error) {
 // since, listed in changed, is an evidence-only path), or a unit in want
 // (bench/endpoints.yaml) missing from got.
 func BenchStale(commit, head string, changed, got, want []string) []string {
-	var ps []string
-	sha, dirty, err := BenchCommitSHA(commit)
-	switch {
-	case err != nil:
-		ps = append(ps, err.Error())
-	case dirty:
-		ps = append(ps, fmt.Sprintf("bench results come from a dirty tree (%s): rerun `make bench` on a clean checkout", commit))
-	case sha != head:
-		for _, f := range changed {
-			if !isEvidenceOnly(f) {
-				ps = append(ps, fmt.Sprintf("bench results are for commit %s, HEAD is %s (%s changed since): rerun `make bench`", sha, head, f))
-				break
-			}
-		}
-	}
+	ps := commitProblems("bench", commit, head, changed)
 	have := map[string]bool{}
 	for _, u := range got {
 		have[u] = true
@@ -219,4 +205,26 @@ func git(dir string, args ...string) (string, error) {
 		return "", fmt.Errorf("git %s: %w", strings.Join(args, " "), err)
 	}
 	return strings.TrimSpace(string(out)), nil
+}
+
+// BenchReplaced lists, for the gate's output, every endpoint measured more
+// than once into the results file and what each replaced run measured:
+// a re-run is never hidden behind the result that was kept.
+func BenchReplaced(resultsFile string) ([]string, error) {
+	res, err := bench.LoadResults(resultsFile)
+	if err != nil {
+		return nil, err
+	}
+	var out []string
+	for _, e := range res.Endpoints {
+		if e.Attempts <= 1 && len(e.Replaced) == 0 {
+			continue
+		}
+		var old []string
+		for _, r := range e.Replaced {
+			old = append(old, fmt.Sprintf("%v vs %v (%s)", r.RefP95, r.DisgoP95, r.Note))
+		}
+		out = append(out, fmt.Sprintf("bench %s measured %d times; replaced: %s", e.Unit, e.Attempts, strings.Join(old, "; ")))
+	}
+	return out, nil
 }

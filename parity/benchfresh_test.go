@@ -246,3 +246,12 @@ func TestBenchFreshTickingDocsKeepsResultsFresh(t *testing.T) {
 }
 
 const gateParams = `"runs":3,"duration_ns":10000000000,"concurrency":16,"warmup_ns":5000000000`
+
+func TestBenchReplacedListsReRuns(t *testing.T) {
+	f := filepath.Join(t.TempDir(), "r.json")
+	write(t, f, `{"endpoints":[{"unit":"a","attempts":1},{"unit":"b","attempts":2,"replaced":[{"unit":"b","ref_p95_ns":2000000,"disgo_p95_ns":1000000,"note":"docker hiccup"}]}]}`)
+	got, err := BenchReplaced(f)
+	if err != nil || len(got) != 1 || !strings.Contains(got[0], "bench b measured 2 times") || !strings.Contains(got[0], "docker hiccup") {
+		t.Fatalf("%q %v", got, err)
+	}
+}
