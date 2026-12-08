@@ -122,3 +122,30 @@ func TestPlansIndexLinksPlansAndStates(t *testing.T) {
 		}
 	}
 }
+
+// In a git repository the gate reads the plan and the checklist as
+// committed: an uncommitted sign-off or tick does not count.
+func TestGateReadsCommittedChecklist(t *testing.T) {
+	d, us, ms, ev := gateFixture(t)
+	for _, args := range [][]string{{"init", "-q"}, {"config", "user.email", "t@example.com"}, {"config", "user.name", "t"}} {
+		if _, err := git(d, args...); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(t, filepath.Join(d, "parity/gates/M0a.md"), "- [x] ok\n\nSigned-off-by:\n")
+	for _, args := range [][]string{{"add", "."}, {"commit", "-qm", "a"}} {
+		if _, err := git(d, args...); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(t, filepath.Join(d, "parity/gates/M0a.md"), "- [x] ok\n\nSigned-off-by: Jane Doe\n")
+	if _, _, err := Gate("M0a", us, ms, ev, d); err == nil || !strings.Contains(err.Error(), "signed off") {
+		t.Fatalf("an uncommitted sign-off was accepted: %v", err)
+	}
+	if _, err := git(d, "commit", "-qam", "sign"); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := Gate("M0a", us, ms, ev, d); err != nil {
+		t.Fatalf("committed sign-off: %v", err)
+	}
+}

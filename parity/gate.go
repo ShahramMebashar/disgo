@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -69,7 +70,7 @@ func checkPlanBoxes(m Milestone, root string) []error {
 	if m.Plan == "" {
 		return []error{fmt.Errorf("milestone %s has no plan file", m.ID)}
 	}
-	b, err := os.ReadFile(filepath.Join(root, m.Plan))
+	b, err := committedFile(root, m.Plan)
 	if err != nil {
 		return []error{fmt.Errorf("plan file missing: %s", m.Plan)}
 	}
@@ -81,7 +82,7 @@ func checkPlanBoxes(m Milestone, root string) []error {
 
 func checkSignOff(id, root string) []error {
 	p := filepath.Join("parity", "gates", id+".md")
-	b, err := os.ReadFile(filepath.Join(root, p))
+	b, err := committedFile(root, p)
 	if err != nil {
 		return []error{fmt.Errorf("refactor checklist missing: %s", p)}
 	}
@@ -92,6 +93,18 @@ func checkSignOff(id, root string) []error {
 		return []error{fmt.Errorf("refactor checklist %s is not signed off (Signed-off-by: needs a name)", p)}
 	}
 	return nil
+}
+
+// committedFile is the file at rel as committed at HEAD when root is a git
+// work tree: the ticks and the sign-off the gate counts are the committed
+// ones. Outside a repository it is the file on disk.
+func committedFile(root, rel string) ([]byte, error) {
+	if _, err := git(root, "rev-parse", "--is-inside-work-tree"); err != nil {
+		return os.ReadFile(filepath.Join(root, rel))
+	}
+	cmd := exec.Command("git", "show", "HEAD:"+filepath.ToSlash(rel))
+	cmd.Dir = root
+	return cmd.Output()
 }
 
 func gateReport(m Milestone, c counts) string {
