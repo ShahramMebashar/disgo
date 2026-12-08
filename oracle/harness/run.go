@@ -56,11 +56,29 @@ const (
 	appDB = "disgo_app"
 )
 
-// judgeResponse is judge with the two sides' statuses recorded.
+// judgeResponse is judge with the two sides' statuses recorded and the
+// case's status pins enforced whatever it expects.
 func judgeResponse(c Case, diffs []Difference, sides []*side) Result {
-	r := judge(c, diffs)
+	pins := statusPinDiffs(c, sides[0].resp.status, sides[1].resp.status)
+	r := judge(c, append(diffs, pins...))
+	if len(pins) > 0 {
+		r.Pass = false
+	}
 	r.RefStatus, r.DisgoStatus = sides[0].resp.status, sides[1].resp.status
 	return r
+}
+
+// statusPinDiffs are the case's ref_status and disgo_status that the
+// responses do not hold.
+func statusPinDiffs(c Case, ref, disgo int) []Difference {
+	var d []Difference
+	if c.RefStatus != 0 && ref != c.RefStatus {
+		d = append(d, Difference{"ref_status", fmt.Sprint(c.RefStatus), fmt.Sprintf("reference answered %d", ref)})
+	}
+	if c.DisgoStatus != 0 && disgo != c.DisgoStatus {
+		d = append(d, Difference{"disgo_status", fmt.Sprint(c.DisgoStatus), fmt.Sprintf("Disgo answered %d", disgo)})
+	}
+	return d
 }
 
 // judge turns differences into a pass/fail verdict honoring Expect.
@@ -372,14 +390,11 @@ func responseDiffs(cfg Config, c Case, sides []*side) []Difference {
 	return diffs
 }
 
-// refStatusDiffs checks the reference status against the case's
-// ref_status, and refuses an undeclared error status on a match case that
-// compares no body or database (both sides failing alike proves nothing).
+// refStatusDiffs refuses an undeclared error status on a match case that
+// compares no body or database (both sides failing alike proves nothing);
+// a declared ref_status is enforced by judgeResponse.
 func refStatusDiffs(c Case, status int) []Difference {
 	if c.RefStatus != 0 {
-		if status != c.RefStatus {
-			return []Difference{{"ref_status", fmt.Sprint(c.RefStatus), fmt.Sprintf("reference answered %d", status)}}
-		}
 		return nil
 	}
 	vacuous := c.Expect != "mismatch" && (c.Compare.Body == "" || c.Compare.Body == "none") && !c.Compare.DB

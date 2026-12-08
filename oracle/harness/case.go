@@ -57,6 +57,10 @@ type Case struct {
 	// case that compares no body or database needs it unless the reference
 	// answers 2xx or 3xx: two identical errors would otherwise pass vacuously.
 	RefStatus int `yaml:"ref_status"`
+	// DisgoStatus is the status Disgo must answer (0: any). A pin that does
+	// not hold fails the case even when it expects a mismatch, so a
+	// negative control cannot pass on an error page.
+	DisgoStatus int `yaml:"disgo_status"`
 }
 
 // LoadCorpus reads every *.yaml/*.yml under dir (one case per file).

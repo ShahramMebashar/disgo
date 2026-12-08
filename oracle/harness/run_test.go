@@ -198,12 +198,30 @@ func TestStatusOnlyCaseNeedsRefStatusForAnError(t *testing.T) {
 	if d := responseDiffs(Config{}, c, statusSides(404, 404)); len(d) != 0 {
 		t.Fatalf("declared 404 = %+v", d)
 	}
-	if d := responseDiffs(Config{}, c, statusSides(200, 200)); len(d) != 1 || d[0].Path != "ref_status" {
-		t.Fatalf("a reference other than the declared status must differ: %+v", d)
-	}
 	c = Case{ID: "b", Expect: "match", Compare: Compare{Status: true, Body: "text"}}
 	if d := responseDiffs(Config{}, c, statusSides(404, 404)); len(d) != 0 {
 		t.Fatalf("a body comparison is not vacuous: %+v", d)
+	}
+}
+
+// A negative control's expected difference must be the one it was written
+// for: a status pin that does not hold fails the case whatever it expects,
+// so an error page on either side cannot pass as the expected mismatch.
+func TestStatusPinsFailAMismatchCase(t *testing.T) {
+	c := Case{ID: "n", Expect: "mismatch", RefStatus: 200, DisgoStatus: 200, Compare: Compare{Status: true, Body: "json"}}
+	diff := []Difference{{Path: "body.x"}}
+	if r := judgeResponse(c, diff, statusSides(200, 200)); !r.Pass {
+		t.Fatalf("value difference with both pins held must pass: %+v", r)
+	}
+	for _, s := range [][2]int{{200, 500}, {404, 200}} {
+		r := judgeResponse(c, append(diff, Difference{Path: "status"}), statusSides(s[0], s[1]))
+		if r.Pass {
+			t.Fatalf("statuses %v must fail the pinned negative control: %+v", s, r)
+		}
+	}
+	m := Case{ID: "m", RefStatus: 404, Compare: Compare{Status: true}}
+	if r := judgeResponse(m, nil, statusSides(200, 200)); r.Pass || len(r.Differences) != 1 || r.Differences[0].Path != "ref_status" {
+		t.Fatalf("a match case's ref_status pin: %+v", r)
 	}
 }
 

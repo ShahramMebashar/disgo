@@ -3,7 +3,8 @@
 # Accept-Language locale and Disgo, which always uses default_locale (M1
 # follow-ups, "Locale from Accept-Language or cookie"), does not. The body
 # must keep differing in values; ci-oracle expects the mismatch. Replace it
-# when the request locale is ported.
+# when the request locale is ported. Both statuses are pinned so only a value
+# difference can pass it, never an error page on either side.
 id: site-json-accept-language-negative
 units: ["route:GET /site"]
 expect: mismatch
@@ -16,6 +17,8 @@ request:
   path: /site.json
   headers:
     Accept-Language: fr
+ref_status: 200
+disgo_status: 200
 compare:
   status: true
   body: json
