@@ -1,6 +1,7 @@
 package feature_test
 
 import (
+	"image/png"
 	"os"
 	"path/filepath"
 	"strings"
@@ -147,17 +148,32 @@ func TestRobotsTxtVariants(t *testing.T) {
 		AssertSee("User-agent: *\nDisallow: /x")
 }
 
-// Reference: ACAO *, image/png (with a charset), default-favicon.png without
-// a favicon upload.
+// Without a favicon, large_icon or logo_small upload the favicon is the
+// sketch logo (upload -6) at 32x32, cached for a year (SiteIconManager's
+// fallback_to_sketch): Disgo serves its own mark there. Another upload
+// needs the upload store, so the default favicon is served as the
+// reference does when it cannot download one.
 //
 // parity:route:GET /favicon/proxied
 // parity:action:static#favicon
-func TestFaviconProxiedServesDefault(t *testing.T) {
-	r := tests.New(t).Get("/favicon/proxied").AssertOK().
+func TestFaviconProxiedServesTheSketchMark(t *testing.T) {
+	c := tests.New(t)
+	r := c.Get("/favicon/proxied").AssertOK().
 		AssertHeader("Content-Type", "image/png; charset=utf-8").
+		AssertHeader("Cache-Control", "max-age=31556952, public, immutable").
+		AssertHeader("Last-Modified", "Sat, 01 Jan 2000 00:00:00 GMT").
 		AssertHeader("Access-Control-Allow-Origin", "*")
-	if !strings.HasPrefix(r.Body, "\x89PNG") || len(r.Body) != 3917 {
-		t.Errorf("favicon is %d bytes, want the 3917 byte default-favicon.png", len(r.Body))
+	cfg, err := png.DecodeConfig(strings.NewReader(r.Body))
+	if err != nil || cfg.Width != 32 || cfg.Height != 32 {
+		t.Fatalf("favicon %dx%d %v, want a 32x32 PNG", cfg.Width, cfg.Height, err)
+	}
+	if r.Header.Get("Expires") == "" {
+		t.Error("no Expires")
+	}
+	mustExec(t, c.Context(), `insert into site_settings (name, data_type, value, created_at, updated_at) values ('favicon', 18, '42', now(), now())`)
+	r = c.Get("/favicon/proxied").AssertOK().AssertHeader("Content-Type", "image/png; charset=utf-8")
+	if len(r.Body) != 3917 || r.Header.Get("Cache-Control") == "max-age=31556952, public, immutable" {
+		t.Errorf("an uploaded favicon: %d bytes, Cache-Control %q; want the uncached 3917 byte default", len(r.Body), r.Header.Get("Cache-Control"))
 	}
 }
 
