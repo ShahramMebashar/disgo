@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"io"
 	"log/slog"
+	"math"
 	"net/http"
 	"strings"
 	"time"
@@ -112,12 +113,21 @@ func parsePayload(r *http.Request) payload {
 	}
 	p := payload{url: str("url", maxURLLength), referrer: str("referrer", maxURLLength),
 		sessionID: str("session_id", maxSessionLength), language: str("language", maxLanguage), embed: data["embed"] == true}
+	var id int64
 	switch v := data["topic_id"].(type) {
 	case float64:
-		id := int64(v)
-		p.topicID = &id
+		if v < math.MinInt32 || v > math.MaxInt32 {
+			return p
+		}
+		id = int64(v)
 	case string:
-		id := rbconv.ToI(v)
+		id = rbconv.ToI(v)
+	default:
+		return p
+	}
+	// topic_id is an integer column: a larger id names no topic, so the
+	// event is kept without one rather than failing its insert.
+	if rbconv.Int4(id) {
 		p.topicID = &id
 	}
 	return p

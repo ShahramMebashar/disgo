@@ -160,6 +160,23 @@ func TestSrvPVSkipsUntrackedViews(t *testing.T) {
 	}
 }
 
+// A topic_id past the integer column (or any float that big) names no
+// topic: the event is kept without one and no view is counted.
+//
+// parity:model:topic_view_item
+func TestSrvPVOutOfRangeTopicID(t *testing.T) {
+	c := pvClient(t)
+	for _, id := range []string{`99999999999`, `1e300`, `"99999999999"`, `-1e300`} {
+		c.PostBody("/srv/pv", "application/json", []byte(`{"topic_id":`+id+`,"session_id":"s","url":"http://localhost/t/x/3"}`)).AssertStatus(204)
+	}
+	if n := count(t, c, `select count(*) from browser_pageview_events where topic_id is null`); n != 4 {
+		t.Errorf("browser_pageview_events without topic = %d, want 4", n)
+	}
+	if n := count(t, c, `select count(*) from topic_views`); n != 0 {
+		t.Errorf("topic_views rows = %d, want 0", n)
+	}
+}
+
 // A payload without url or session_id is discarded as an event but still
 // counts the topic view (request_tracker.rb:137-145 does not read them).
 //

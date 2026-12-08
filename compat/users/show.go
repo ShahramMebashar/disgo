@@ -97,7 +97,7 @@ func (h *handler) showJSON(p *users.Profile, card bool) (rbjson.Object, error) {
 // visitor can see it; nil otherwise.
 func (h *handler) topicPostCount(p *users.Profile) (rbjson.Object, error) {
 	id := rbconv.ToI(h.r.URL.Query().Get("include_post_count_for"))
-	if id == 0 {
+	if id == 0 || !rbconv.Int4(id) { // topics.id is an integer column: no such topic
 		return nil, nil
 	}
 	ctx := h.r.Context()

@@ -207,6 +207,12 @@ func TestUserCard(t *testing.T) {
 	if r := c.Get("/u/alice/card.json?include_post_count_for=15").AssertOK(); strings.Contains(r.Body, "topic_post_count") {
 		t.Errorf("a staff topic's post count leaks: %s", r.Body)
 	}
+	// topics.id is an integer column: a larger id finds no topic (no count, no 500).
+	for _, u := range []string{"/u/alice/card.json?include_post_count_for=99999999999", "/u/alice.json?include_post_count_for=99999999999"} {
+		if r := c.Get(u).AssertOK(); strings.Contains(r.Body, "topic_post_count") {
+			t.Errorf("%s: out-of-range topic id counted: %s", u, r.Body)
+		}
+	}
 	r = c.Get("/u/zoe/card.json").AssertOK()
 	for _, want := range []string{`"website_name":"example.com/zoe"`, `"location":"\u003ci\u003eZürich\u003c/i\u003e"`, `\u003ca href=\"https://example.com\"\u003esite\u003c/a\u003e`} {
 		if !strings.Contains(r.Body, want) {
