@@ -90,7 +90,7 @@ func (s *Settings) locale() string {
 // type, else the default for the site locale, else an active upcoming
 // change's default override (lib/site_setting_extension.rb:625-699).
 func (s *Settings) current(d *Def) any {
-	if raw, ok := s.values.Get(d.Name); ok {
+	if raw, ok := s.values.Get(d.Name); ok && inChoices(d, raw) {
 		return castDB(d, raw)
 	}
 	if o := d.Override; o != nil && s.changeEnabled(o.Change) {
@@ -114,6 +114,17 @@ func (s *Settings) defaultValue(d *Def) any {
 func (s *Settings) changeEnabled(name string) bool {
 	d, ok := s.byName[name]
 	return ok && d.Upcoming != nil && s.upcomingEnabled(d)
+}
+
+// inChoices reports whether a stored string enum value is one of its
+// literal choices. The reference validates on write; a value written past
+// that (a direct DB edit) reads as the default here because callers build
+// SQL from some enums (top_page_default_timeframe).
+func inChoices(d *Def, raw string) bool {
+	if d.Type != TypeEnum || len(d.Choices) == 0 || d.DefaultKind == KindInt {
+		return true
+	}
+	return slices.Contains(d.Choices, raw)
 }
 
 // castDB is TypeSupervisor#to_rb_value for a stored string.

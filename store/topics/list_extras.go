@@ -2,7 +2,11 @@ package topics
 
 import (
 	"context"
+	"slices"
+
 	"go.laravel.com/db"
+
+	"app/domain/topicquery"
 )
 
 // shareThumbnailSize is Topic.share_thumbnail_size.
@@ -119,6 +123,9 @@ func Groups(ctx context.Context, ids []int64) (map[int64]Group, error) {
 // TopPeriodFull is best_period_with_topics_for's test: the period has a
 // page of topics with a positive score (in the category when given).
 func TopPeriodFull(ctx context.Context, period string, categoryID int64, perPage int) (bool, error) {
+	if !slices.Contains(topicquery.Periods, period) {
+		return false, ErrInvalidTopPeriod
+	}
 	join, where := "", ""
 	if categoryID != 0 {
 		join = ` inner join "topics" on "topics"."id" = "top_topics"."topic_id" and "topics"."deleted_at" is null`

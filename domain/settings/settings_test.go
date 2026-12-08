@@ -331,3 +331,16 @@ func TestOjStringKeepsEscapedBackslashBeforeU2028Text(t *testing.T) {
 		t.Errorf("got %q, want %q", b, want)
 	}
 }
+
+// A stored enum value outside its literal choices (only a direct DB write
+// can make one) reads as the default: callers interpolate some enums into SQL.
+func TestEnumOutsideChoicesReadsAsDefault(t *testing.T) {
+	s := New(Defs, MapValues{"top_page_default_timeframe": "x_score; drop table topics; --"}, nil)
+	if got := s.String("top_page_default_timeframe"); got != "yearly" {
+		t.Errorf("top_page_default_timeframe = %q, want the default yearly", got)
+	}
+	s = New(Defs, MapValues{"top_page_default_timeframe": "weekly"}, nil)
+	if got := s.String("top_page_default_timeframe"); got != "weekly" {
+		t.Errorf("top_page_default_timeframe = %q, want weekly", got)
+	}
+}

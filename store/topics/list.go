@@ -3,6 +3,7 @@ package topics
 import (
 	"context"
 	"errors"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -159,11 +160,18 @@ type ListQuery struct {
 // List runs the list query and prioritize_pinned_topics: the topics of
 // the requested page.
 func List(ctx context.Context, q ListQuery) ([]ListTopic, error) {
+	if q.TopPeriod != "" && !slices.Contains(topicquery.Periods, q.TopPeriod) {
+		return nil, ErrInvalidTopPeriod
+	}
 	if q.Search == "" {
 		return list(ctx, q)
 	}
 	return WithKeywordSearchTimeout(ctx, func(ctx context.Context) ([]ListTopic, error) { return list(ctx, q) })
 }
+
+// ErrInvalidTopPeriod is a top period that is not one of TopTopic.periods;
+// the period becomes part of a column name, so it is checked here too.
+var ErrInvalidTopPeriod = errors.New("invalid top period")
 
 // keywordSearchTimeout is Topic::KeywordSearch::STATEMENT_TIMEOUT_MS.
 const keywordSearchTimeout = 10_000
