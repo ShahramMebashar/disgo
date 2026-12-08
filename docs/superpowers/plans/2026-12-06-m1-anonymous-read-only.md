@@ -67,7 +67,7 @@
 - Restart skip: if the `disgo_bench` template and the fixture template are unchanged since the last run (compare `pg_database` OID plus a template-name file), skip the reset and restart.
 - In-network: `cmd/bench -disgo` defaults to `http://localhost:8100`, the containerized Disgo behind the same Docker port-forward as the reference. The flag `-disgo-native` keeps the old native mode, labelled "native (biased)" in the report.
 
-- [ ] **Step 1: Record the M0b follow-ups as the first commit**
+- [x] **Step 1: Record the M0b follow-ups as the first commit**
 
 Add these five items to `docs/parity/M0b-followups.md` under "Open → M1", in this commit only:
 - **N1:** volume cooking lacks the `Post#cook` options (`omit_nofollow` for TL3, onebox).
@@ -78,7 +78,7 @@ Add these five items to `docs/parity/M0b-followups.md` under "Open → M1", in t
 
 Run: `git add docs/parity/M0b-followups.md && git commit -s -m "docs: record M0b final re-review follow-ups"`
 
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 2: Write the failing tests**
 
 ```go
 func TestPassesRequires2x(t *testing.T) {          // 2× floor with the ±3% band
@@ -97,12 +97,12 @@ func TestBenchFreshRenameIntoBenchDocIsStale(t *testing.T) { /* git mv code.go d
 func TestDocumentDetectionStrict(t *testing.T) { /* "<html-foo>" fragment; "<!-- c --><!doctype html>…" document */ } // N4
 ```
 
-- [ ] **Step 3: Run them to verify they fail**
+- [x] **Step 3: Run them to verify they fail**
 
 Run: `go test -count=1 ./oracle/bench/ ./parity/ ./oracle/htmlnorm/ -run 'Passes|Gate|Quick|Untracked|Rename|DocumentDetection' -v`
 Expected: FAIL.
 
-- [ ] **Step 4: Implement the gate, the containerized Disgo, quick mode, restart skip, N1–N5 and the spec change**
+- [x] **Step 4: Implement the gate, the containerized Disgo, quick mode, restart skip, N1–N5 and the spec change**
 
 - **Spec changes:**
   - §1 item 1: "**At least 10× faster** than Discourse is the goal".
@@ -113,7 +113,7 @@ Expected: FAIL.
 - **N1:** pass `omit_nofollow` from the author's trust level to `PrettyText.cook` in the volume generator; cache per `(raw, omit_nofollow)`. Onebox stays deferred, noted in the ledger.
 - **N5:** cap the volume name so that `disgo_vol_<name>_verify` is ≤ 63 characters.
 
-- [ ] **Step 5: Run the tests, then a real benchmark**
+- [x] **Step 5: Run the tests, then a real benchmark**
 
 Run:
 
@@ -130,7 +130,7 @@ Expected:
 
 Record the in-network numbers alongside the M0b native ones in ADR 0006.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git commit -s -m "feat: 2x performance floor with 10x target, in-network Disgo bench, quick mode; M0b follow-ups N1-N5"
@@ -176,7 +176,7 @@ git add -A && git commit -s -m "feat: 2x performance floor with 10x target, in-n
 - **Side-effect allowlist** in `oracle/volatile.yaml`, `ignore_tables:`: `application_requests` (Redis-buffered counters, admin reports in M7). Every other anonymous write must match.
 - **`parity/milestones.yaml` M1 `rules:`:** routes, actions and serializers named in research §1–§2 and §6, plus `site_setting:*` keys with `client: true`. Every rule must match at least one unit (`parity check` reports rules that match nothing).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 func TestPreloadModeDiffsEachKeyAsJSON(t *testing.T) {
@@ -190,13 +190,13 @@ func TestRebrandMapEntriesHaveSourceComment(t *testing.T) { /* every rebrand.yam
 
 The preload attribute format must be checked against the live reference HTML before encoding the test fixture (research §3: double-encoded values, `<\/` and ` ` escaping). Use the captured `/` HTML.
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test -count=1 ./oracle/harness/ -run 'Preload|Rebrand' -v`. Expected: FAIL.
 
-- [ ] **Step 3: Implement the baseline, seeder, refresh endpoint, fixtures, harness modes, rebrand map and rules**
+- [x] **Step 3: Implement the baseline, seeder, refresh endpoint, fixtures, harness modes, rebrand map and rules**
 
-- [ ] **Step 4: Run the tests, then build the fixtures and check them**
+- [x] **Step 4: Run the tests, then build the fixtures and check them**
 
 Run:
 
@@ -214,7 +214,7 @@ Expected:
 - top topics greater than 0;
 - `check` reports no rule that matches nothing.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add -A && git commit -s -m "feat: M1 oracle baseline, anon edge-case fixture, derived refresh, html+preload harness mode, rebrand map"
@@ -244,7 +244,7 @@ git add -A && git commit -s -m "feat: M1 oracle baseline, anon edge-case fixture
 - `func (s *Settings) Bool/String/Int(name string) …` are typed getters used across `domain/`.
 - The generator runs in CI as a check: `go run ./cmd/gensettings -check` exits 1 if the generated file is stale.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 func TestClientJSONKeyOrderMatchesReference(t *testing.T) {
@@ -260,18 +260,18 @@ func TestGeneratedFileIsCurrent(t *testing.T)                { /* run generator 
 
 Capture the golden key list from the reference's `siteSettings` preload on the `basic` fixture. Script it under `oracle/bin/capture-settings-keys` and commit the script too.
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test -count=1 ./domain/settings/ -v`. Expected: FAIL.
 
-- [ ] **Step 3: Implement the generator, domain settings and store provider**
+- [x] **Step 3: Implement the generator, domain settings and store provider**
 
-- [ ] **Step 4: Run the tests to verify they pass**
+- [x] **Step 4: Run the tests to verify they pass**
 
 Run: `go test -count=1 ./domain/settings/ ./store/settings/ ./tests/feature/ -run Settings -v && go run ./cmd/gensettings -check`
 Expected: PASS, and `-check` exits 0. A parity marker per site-setting unit is not required. Site-setting units become `tested` through a single table-driven test that iterates all client defs and tags each with `// parity:site_setting:<name>` through generated markers in `domain/settings/zz_markers_test.go`.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add -A && git commit -s -m "feat: generated site settings from core and plugin yml, typed provider, client JSON in reference order"
@@ -297,7 +297,7 @@ git add -A && git commit -s -m "feat: generated site settings from core and plug
   - `application/javascript`.
 - **`domain/i18n.T`:** used for the server strings listed in research §4: filter titles, poster descriptions, error messages, `powered_by_html` and the manifest shortcut names. Strings are rebranded at load time through the same map.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 // parity:route:GET /extra-locales/:digest/:locale/:bundle
@@ -313,17 +313,17 @@ func TestServerStringsRebranded(t *testing.T) { /* powered_by_html contains no "
 
 Add corpus cases `extra-locales-main-en`, `extra-locales-mf-en`, `extra-locales-main-de`, `extra-locales-bad-bundle` and `extra-locales-bad-digest`. Use `body: js` on the reference's rebranded content, and write each case's request path with Disgo's digest. The reference ignores a non-matching digest except for caching, so compare `Cache-Control` only where both digests match. Otherwise exclude that header and record why in the case comment.
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test -count=1 ./domain/i18n/ ./tests/feature/ -run 'I18n|ExtraLocales|ServerStrings' -v`. Expected: FAIL.
 
-- [ ] **Step 3: Implement the loader, the vendoring command, the rebrand entries and the controller; vendor all locales**
+- [x] **Step 3: Implement the loader, the vendoring command, the rebrand entries and the controller; vendor all locales**
 
-- [ ] **Step 4: Run the tests, then the oracle comparison**
+- [x] **Step 4: Run the tests, then the oracle comparison**
 
 Run: `go test -count=1 ./... && make ci-oracle`. Expected: PASS; the new cases pass.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add -A && git commit -s -m "feat: server i18n and vendored rebranded client locale bundles with extra-locales endpoint"
@@ -358,7 +358,7 @@ git add -A && git commit -s -m "feat: server i18n and vendored rebranded client 
   - the anonymous cache keyed by locale plus the `/site_json` MessageBus `last_id`, stored in Redis like the reference.
 - `GET /site/basic-info.json`: research §2.5 key set.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 func TestAnonCannotSeeReadRestrictedCategory(t *testing.T) {}
@@ -379,17 +379,17 @@ Corpus:
 - `site-json-login-required` (`anon` plus a setting override; add a fixture variant `anon_login_required` or a per-case setting overlay; per-case overlays are preferred, so implement a `settings:` key on corpus cases, applied after the template reset on both sides through `/disgo-oracle/reset` + a site_settings upsert);
 - `site-basic-info` (`basic`).
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `go test -count=1 ./domain/guardian/ ./tests/feature/ -run 'Anon|Site|Hide' -v`. Expected: FAIL.
 
-- [ ] **Step 3: Implement Guardian, categories, site serializers and the per-case `settings:` overlay**
+- [x] **Step 3: Implement Guardian, categories, site serializers and the per-case `settings:` overlay**
 
-- [ ] **Step 4: Run the tests, then the oracle comparison**
+- [x] **Step 4: Run the tests, then the oracle comparison**
 
 Run: `go test -count=1 ./... && make ci-oracle`. Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add -A && git commit -s -m "feat: anonymous Guardian, categories store, /site.json and basic-info; per-case setting overlays"
@@ -416,7 +416,7 @@ git add -A && git commit -s -m "feat: anonymous Guardian, categories store, /sit
 - `/letter_avatar_proxy/:version/letter/:letter/:color/:size.png`: proxies the configured external system avatars URL, as the reference does. **Ruling:** behaviour must match, so proxy the same upstream. The privacy and rebrand concern is an ADR-tracked follow-up for M7. Corpus cases compare status and headers only (`body: none`), because the upstream bytes are network-dependent.
 - `/user_avatar/:hostname/:username/:size/:version.png`: renders the blank avatar (`render_blank`) for unknown users, out-of-range sizes or no upload, exactly as the reference does (Ruling: corrected from an earlier "letter fallback" wording).
 
-- [ ] **Step 1: Write a failing Go test per route, each with its `// parity:` markers, plus corpus cases**
+- [x] **Step 1: Write a failing Go test per route, each with its `// parity:` markers, plus corpus cases**
 
 Corpus cases:
 - `manifest`, `manifest-json`, `opensearch`;
@@ -426,13 +426,13 @@ Corpus cases:
 - `srv-pv-same-origin`, `srv-pv-cross-origin-403`, `srv-pv-topic-view` (`compare.db: true`; must match the `topic_views` write);
 - `letter-avatar` (`body: none`).
 
-- [ ] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./tests/feature/ -run Meta -v`. Expected: FAIL.
+- [x] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./tests/feature/ -run Meta -v`. Expected: FAIL.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
-- [ ] **Step 4: Run** `go test -count=1 ./... && make ci-oracle`. Expected: PASS.
+- [x] **Step 4: Run** `go test -count=1 ./... && make ci-oracle`. Expected: PASS.
 
-- [ ] **Step 5: Commit** `git add -A && git commit -s -m "feat: manifest, opensearch, robots, favicon, service worker, csrf, page-view beacon, avatars"`
+- [x] **Step 5: Commit** `git add -A && git commit -s -m "feat: manifest, opensearch, robots, favicon, service worker, csrf, page-view beacon, avatars"`
 
 ---
 
@@ -455,7 +455,7 @@ Corpus cases:
 - **ADR 0008:** M1 vendors compiled CSS because SCSS compilation is M8. The CSS is valid only for the baseline settings; a setting change that affects CSS digests is unsupported until M8. Record the exact settings and plugins state.
 - `cmd/vendorassets -check` verifies that the vendored manifest matches the pinned image (by `BUILD_INFO.json` `core_tree_hash`).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 // parity:action:stylesheets#show
@@ -472,15 +472,15 @@ func TestEmberScriptChunksMatchManifest(t *testing.T) { /* chunk list for "disco
 
 Corpus cases cover headers and status for each asset kind, with byte equality (`body: text`) for one stylesheet and one chunk.
 
-- [ ] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./tests/feature/ ./compat/assets/ -run 'Stylesheet|Theme|SVG|Highlight|Brotli|Ember' -v`. Expected: FAIL.
+- [x] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./tests/feature/ ./compat/assets/ -run 'Stylesheet|Theme|SVG|Highlight|Brotli|Ember' -v`. Expected: FAIL.
 
-- [ ] **Step 3: Implement the vendoring command, vendor the files and implement serving**
+- [x] **Step 3: Implement the vendoring command, vendor the files and implement serving**
 
 The vendored tree size goes in the report. Large binaries are acceptable, but put `vendor/ember` behind `.gitattributes` `-diff` so diffs stay readable.
 
-- [ ] **Step 4: Run** `go test -count=1 ./... && make ci-oracle && go run ./cmd/vendorassets -check`. Expected: PASS.
+- [x] **Step 4: Run** `go test -count=1 ./... && make ci-oracle && go run ./cmd/vendorassets -check`. Expected: PASS.
 
-- [ ] **Step 5: Commit** `git add -A && git commit -s -m "feat: vendored Ember build and compiled frontend assets with immutable serving (ADR 0008)"`
+- [x] **Step 5: Commit** `git add -A && git commit -s -m "feat: vendored Ember build and compiled frontend assets with immutable serving (ADR 0008)"`
 
 ---
 
@@ -504,7 +504,7 @@ The vendored tree size goes in the report. Large binaries are acceptable, but pu
 - `store/messagebus.LastID(channel) int64` reads the Redis backlog id in the reference's key format. This is how `message_bus_last_id` and the `/site_json` sequence are computed.
 - **404 HTML and the JSON `extras.html` body** follow research §2.3.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```go
 func TestPreloadOrderControllerKeyFirst(t *testing.T) {}
@@ -521,16 +521,16 @@ Corpus (`html+preload`, `basic`):
 - `html-about`, `html-u-summary`, `html-404`;
 - `mb-poll-anon-status` (`body: text`, `Dont-Chunk: 1`).
 
-- [ ] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./tests/feature/ -run 'Preload|CSP|AboutHTML|MessageBus|NotFound' -v`. Expected: FAIL.
+- [x] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./tests/feature/ -run 'Preload|CSP|AboutHTML|MessageBus|NotFound' -v`. Expected: FAIL.
 
-- [ ] **Step 3: Implement the layout, preloader, MessageBus poll and 404**
+- [x] **Step 3: Implement the layout, preloader, MessageBus poll and 404**
 
-- [ ] **Step 4: Run tests, the oracle comparison and a browser smoke check**
+- [x] **Step 4: Run tests, the oracle comparison and a browser smoke check**
 
 Run: `go test -count=1 ./... && make ci-oracle && make ci-e2e`.
 Expected: PASS. Add one Playwright spec `disgo-boots.spec.ts` (project `disgo`, fixture `basic`): `/about` renders the app's header with no console errors. Browse at `http://localhost:8000`, not 127.0.0.1 (research §0.7).
 
-- [ ] **Step 5: Commit** `git add -A && git commit -s -m "feat: bootstrap HTML with preload, CSP, minimal MessageBus poll and 404 page"`
+- [x] **Step 5: Commit** `git add -A && git commit -s -m "feat: bootstrap HTML with preload, CSP, minimal MessageBus poll and 404 page"`
 
 ---
 
@@ -557,7 +557,7 @@ Expected: PASS. Add one Playwright spec `disgo-boots.spec.ts` (project `disgo`, 
 - **HTML:** preload `topic_list` through Task 8's layout, plus `rel=next`, RSS alternates and og meta in `HeadExtra`.
 - **SQL tie order:** for `bumped_at` ties, check the reference's actual query plan order on `vol_small`. If the tie order is not deterministic in the reference, add a case comment and a harness rule that compares those lists as multisets within equal-timestamp groups. Record it in the follow-up ledger.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 - **Pure domain tests:** pinned page math, ordering mapping (`SORTABLE_MAPPING`), period fallback and options validation.
 - **Feature tests,** each with `// parity:` markers: `action:list#latest`, `action:list#top`, `action:list#category_default`, `action:list#category_latest`, `action:list#category_none_latest`, `action:list#new`, and the matching routes and serializers.
@@ -576,13 +576,13 @@ Expected: PASS. Add one Playwright spec `disgo-boots.spec.ts` (project `disgo`, 
   - `latest-show-definitions` (setting overlay `show_category_definitions_in_topic_lists=t`);
   - `latest-escaping` (the `<script>`, ZWJ and RTL titles).
 
-- [ ] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./domain/topicquery/ ./tests/feature/ -run 'List|Pinned|Period|Latest|Top|Category' -v`. Expected: FAIL.
+- [x] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./domain/topicquery/ ./tests/feature/ -run 'List|Pinned|Period|Latest|Top|Category' -v`. Expected: FAIL.
 
-- [ ] **Step 3: Implement the query, store and serializers, and the HTML list page**
+- [x] **Step 3: Implement the query, store and serializers, and the HTML list page**
 
-- [ ] **Step 4: Run** `go test -count=1 ./... && make ci-oracle`. Expected: PASS; every list case passes.
+- [x] **Step 4: Run** `go test -count=1 ./... && make ci-oracle`. Expected: PASS; every list case passes.
 
-- [ ] **Step 5: Commit** `git add -A && git commit -s -m "feat: anonymous topic lists (latest, top, category) with pinned paging and HTML preload"`
+- [x] **Step 5: Commit** `git add -A && git commit -s -m "feat: anonymous topic lists (latest, top, category) with pinned paging and HTML preload"`
 
 
 ### Task 9b: Performance foundation (added after Task 9 benchmarks)
@@ -601,11 +601,11 @@ Task 9's quick benchmark measured Disgo **slower** than the reference on the top
 - **Search:** port `rate_limit_search!` (anonymous rate limit keyed by IP, with the same limits, 429 body and headers) and the keyword-search statement timeout.
 - **Proof:** `make bench-quick` with `/latest.json`, `/c/<slug>/<id>/l/latest.json`, `/top.json`, `/latest` and `/site.json` must show **≥ 2×** p95 against the reference. Record the numbers in the task report. If any endpoint stays under 2×, stop and report it with a profile.
 
-- [ ] **Step 1: Write failing tests** (settings snapshot reload on fingerprint change; anonymous cache hit and miss headers and bypass rules; search rate limit returns 429; no duplicate settings load per request, counted with a query counter in the `disgotest` build)
-- [ ] **Step 2: Run them to verify they fail**
-- [ ] **Step 3: Implement the snapshot, the anonymous cache, the hot-spot fixes and the search limits**
-- [ ] **Step 4: Run `go test ./...` (both tags), lint, `make ci-oracle` and `make bench-quick`.** Expected: all pass, and every listed endpoint is at least 2× faster than the reference.
-- [ ] **Step 5: Commit**
+- [x] **Step 1: Write failing tests** (settings snapshot reload on fingerprint change; anonymous cache hit and miss headers and bypass rules; search rate limit returns 429; no duplicate settings load per request, counted with a query counter in the `disgotest` build)
+- [x] **Step 2: Run them to verify they fail**
+- [x] **Step 3: Implement the snapshot, the anonymous cache, the hot-spot fixes and the search limits**
+- [x] **Step 4: Run `go test ./...` (both tags), lint, `make ci-oracle` and `make bench-quick`.** Expected: all pass, and every listed endpoint is at least 2× faster than the reference.
+- [x] **Step 5: Commit**
 
 ---
 
@@ -622,13 +622,13 @@ Task 9's quick benchmark measured Disgo **slower** than the reference on the top
   - `/categories_and_latest`, `/categories_and_top`;
   - `/c/*path/subcategories`.
 
-- [ ] **Step 1: Write the failing tests** (feature tests with markers for `action:categories#index`, `action:categories#categories_and_latest`, `action:categories#categories_and_top`, `serializer:category_list_serializer`, `serializer:category_detailed_serializer`). Corpus:
+- [x] **Step 1: Write the failing tests** (feature tests with markers for `action:categories#index`, `action:categories#categories_and_latest`, `action:categories#categories_and_top`, `serializer:category_list_serializer`, `serializer:category_detailed_serializer`). Corpus:
   - `vol_small`: `categories-json`, `categories-html-preload`, `categories-and-latest`;
   - `anon`: `categories-hides-restricted`, `categories-with-subcategories`, `categories-boxes-with-topics` (setting overlay).
-- [ ] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./tests/feature/ -run Categories -v`. Expected: FAIL.
-- [ ] **Step 3: Implement**
-- [ ] **Step 4: Run** `go test -count=1 ./... && make ci-oracle`. Expected: PASS.
-- [ ] **Step 5: Commit** `git add -A && git commit -s -m "feat: anonymous categories page with featured topics and subcategories"`
+- [x] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./tests/feature/ -run Categories -v`. Expected: FAIL.
+- [x] **Step 3: Implement**
+- [x] **Step 4: Run** `go test -count=1 ./... && make ci-oracle`. Expected: PASS.
+- [x] **Step 5: Commit** `git add -A && git commit -s -m "feat: anonymous categories page with featured topics and subcategories"`
 
 ---
 
@@ -659,7 +659,7 @@ Task 9's quick benchmark measured Disgo **slower** than the reference on the top
 - HTML preload key `topic_<id>`.
 - **Side effect:** an HTML topic view with a referer or `?u=` creates an `incoming_links` row, as the reference does (`defer_add_incoming_link`).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 - **Domain tests:** chunk math, stream filtering, timeline lookup, suggested selection.
   - **Ruling on suggested topics:** the reference mixes random topics. If the random part is not reproducible from the database state, compare suggested topics as a set with a documented harness rule, and record it in the ledger.
@@ -677,10 +677,10 @@ Task 9's quick benchmark measured Disgo **slower** than the reference on the top
   - `t-posts-ids-restricted-leak` (asking for `post_ids[]` of a restricted topic's posts must return what the reference returns);
   - `t-incoming-link` (`compare.db: true`, with a `Referer` header).
 
-- [ ] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./domain/topicview/ ./tests/feature/ -run 'TopicView|Topic|Posts|Stream|Timeline|Suggested' -v`. Expected: FAIL.
-- [ ] **Step 3: Implement**
-- [ ] **Step 4: Run** `go test -count=1 ./... && make ci-oracle`. Expected: PASS.
-- [ ] **Step 5: Commit** `git add -A && git commit -s -m "feat: anonymous topic view with post stream, timeline, suggested topics and redirects"`
+- [x] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./domain/topicview/ ./tests/feature/ -run 'TopicView|Topic|Posts|Stream|Timeline|Suggested' -v`. Expected: FAIL.
+- [x] **Step 3: Implement**
+- [x] **Step 4: Run** `go test -count=1 ./... && make ci-oracle`. Expected: PASS.
+- [x] **Step 5: Commit** `git add -A && git commit -s -m "feat: anonymous topic view with post stream, timeline, suggested topics and redirects"`
 
 ---
 
@@ -700,17 +700,17 @@ Task 9's quick benchmark measured Disgo **slower** than the reference on the top
 - **Visibility:** `HiddenProfileSerializer` and `InactiveUserSerializer` branches; `hide_user_profiles_from_public`, `hide_new_user_profiles`, `hide_profile` and `hide_user_activity_tab`.
 - **Side effect:** a profile view records a `user_profile_views` row (`UserProfileView.add`, deferred in the reference). The harness compares DB effects after drain, so Disgo writes synchronously before the response or within drain.
 
-- [ ] **Step 1: Write the failing tests** (markers for `action:users#show`, `action:users#show_card`, `action:users#summary`, `action:user_actions#index` and the serializers). Corpus:
+- [x] **Step 1: Write the failing tests** (markers for `action:users#show`, `action:users#show_card`, `action:users#summary`, `action:user_actions#index` and the serializers). Corpus:
   - `vol_small`: `u-json`, `u-card`, `u-summary`, `user-actions-4-5`, `user-actions-offset-30`, `html-u-preload`, `u-profile-view` (`compare.db: true`);
   - `anon`:
     - `u-hidden-profile`, `u-tl0-noposts-hidden`, `u-inactive-404`, `u-nobody-404`;
     - `u-hide-profiles-from-public`, `user-actions-hide-activity-tab` (both setting overlays);
     - `user-actions-excludes-restricted-category`;
     - `u-escaping` (non-ASCII and HTML-special username or name).
-- [ ] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./tests/feature/ -run 'User|Profile|Summary|Actions' -v`. Expected: FAIL.
-- [ ] **Step 3: Implement**
-- [ ] **Step 4: Run** `go test -count=1 ./... && make ci-oracle`. Expected: PASS.
-- [ ] **Step 5: Commit** `git add -A && git commit -s -m "feat: anonymous public user profiles, cards, summaries and activity"`
+- [x] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./tests/feature/ -run 'User|Profile|Summary|Actions' -v`. Expected: FAIL.
+- [x] **Step 3: Implement**
+- [x] **Step 4: Run** `go test -count=1 ./... && make ci-oracle`. Expected: PASS.
+- [x] **Step 5: Commit** `git add -A && git commit -s -m "feat: anonymous public user profiles, cards, summaries and activity"`
 
 ---
 
@@ -725,16 +725,16 @@ Task 9's quick benchmark measured Disgo **slower** than the reference on the top
 - `func IsCrawlerRequest(ua, via string, query url.Values, accept string, s *settings.Settings) bool` follows research §6. Plain curl counts as a crawler.
 - Crawler responses set `X-Discourse-Crawler-View: true`, `X-Robots-Tag` on user pages and `Last-Modified` on topics.
 
-- [ ] **Step 1: Write the failing tests** (detection table tests, feature tests). Corpus (`body: html`, `User-Agent: Googlebot/2.1`, `vol_small` and `anon`):
+- [x] **Step 1: Write the failing tests** (detection table tests, feature tests). Corpus (`body: html`, `User-Agent: Googlebot/2.1`, `vol_small` and `anon`):
   - `crawl-home`, `crawl-categories`, `crawl-c-general`, `crawl-top`;
   - `crawl-topic`, `crawl-topic-page-2`, `crawl-topic-print`;
   - `crawl-user`, `crawl-escaped-fragment`;
   - `crawl-curl-ua`, `crawl-chrome-ua-not-crawler`;
   - `crawl-restricted-topic-404`.
-- [ ] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./domain/crawler/ ./tests/feature/ -run Crawl -v`. Expected: FAIL.
-- [ ] **Step 3: Implement**
-- [ ] **Step 4: Run** `go test -count=1 ./... && make ci-oracle`. Expected: PASS.
-- [ ] **Step 5: Commit** `git add -A && git commit -s -m "feat: crawler HTML views and noscript content"`
+- [x] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./domain/crawler/ ./tests/feature/ -run Crawl -v`. Expected: FAIL.
+- [x] **Step 3: Implement**
+- [x] **Step 4: Run** `go test -count=1 ./... && make ci-oracle`. Expected: PASS.
+- [x] **Step 5: Commit** `git add -A && git commit -s -m "feat: crawler HTML views and noscript content"`
 
 ---
 
@@ -750,14 +750,14 @@ Task 9's quick benchmark measured Disgo **slower** than the reference on the top
 - **Ruling:** M1 needs no freeze-time endpoint. If a case still drifts, add the endpoint to the oracle plugin and a matching clock override in the Disgo test build.
 - `detailed_404` on: a deleted topic returns 410, and a restricted resource returns 403 as `InvalidAccess`.
 
-- [ ] **Step 1: Write the failing tests** (markers `action:about#index`, `serializer:about_serializer`). Corpus:
+- [x] **Step 1: Write the failing tests** (markers `action:about#index`, `serializer:about_serializer`). Corpus:
   - `about-json` (the former negative control, now `expect: match`);
   - `about-html` (`html+preload`);
   - `detailed-404-deleted-topic-410` (`anon` plus a setting overlay).
-- [ ] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./tests/feature/ -run 'About|Detailed' -v`. Expected: FAIL.
-- [ ] **Step 3: Implement**
-- [ ] **Step 4: Run** `go test -count=1 ./... && make ci-oracle`. Expected: PASS. No negative control remains for `/about.json`. Add a new negative control (`expect: mismatch`) on a still-unported route, for example `GET /search.json`, so the harness self-check stays alive.
-- [ ] **Step 5: Commit** `git add -A && git commit -s -m "feat: about page and detailed 404/410 pages; move negative control to an unported route"`
+- [x] **Step 2: Run them to verify they fail.** Run: `go test -count=1 ./tests/feature/ -run 'About|Detailed' -v`. Expected: FAIL.
+- [x] **Step 3: Implement**
+- [x] **Step 4: Run** `go test -count=1 ./... && make ci-oracle`. Expected: PASS. No negative control remains for `/about.json`. Add a new negative control (`expect: mismatch`) on a still-unported route, for example `GET /search.json`, so the harness self-check stays alive.
+- [x] **Step 5: Commit** `git add -A && git commit -s -m "feat: about page and detailed 404/410 pages; move negative control to an unported route"`
 
 ---
 
@@ -779,7 +779,7 @@ Task 9's quick benchmark measured Disgo **slower** than the reference on the top
   - each endpoint below 10× gets a `profile:` line written from a real profile. Capture DB time with Laravel Go's `QueryListener` in the `disgotest` build and expose it as an `X-Disgo-DB-Time` header that `cmd/bench` averages.
 - **Ported specs:** each ported example asserts the same status and fields as the Ruby example. An example that needs a logged-in user is skipped with a `t.Skip("logged-in: M2")` line. Count those in the report; they don't count as ported.
 
-- [ ] **Step 1: Write the Playwright parity spec, the ported specs and the benchmark entries; run locally**
+- [x] **Step 1: Write the Playwright parity spec, the ported specs and the benchmark entries; run locally**
 
 Run: `make ci-oracle && make ci-e2e && make bench && make ci`
 Expected:
@@ -789,19 +789,19 @@ Expected:
 
 If an endpoint fails the 2× floor, **stop and report**. Don't loosen the rule; profile the endpoint and fix the code within this task.
 
-- [ ] **Step 2: Prove the gate refuses while work is unfinished**
+- [x] **Step 2: Prove the gate refuses while work is unfinished**
 
 Run: `go run ./cmd/parity gate M1 -test-json test.json -oracle-json oracle-results.json -bench-json bench-results.json`
 Expected: a refusal listing the unticked boxes, the unsigned `parity/gates/M1.md`, and any M1 unit not proven.
 
-- [ ] **Step 3: Refactor pass, coverage and ticking**
+- [x] **Step 3: Refactor pass, coverage and ticking**
 
 1. Run the spec §9 definition of done.
 2. Generate `docs/parity/coverage-M1.txt` with `make cover`; coverage must not fall below the M0b baseline in shared packages.
 3. Tick every box in this plan and every satisfied item in `parity/gates/M1.md`. Leave `Signed-off-by:` blank.
 4. Run the gate again. Expected: it refuses only for the missing sign-off and writes nothing. Every M1 unit is `proven`, `deferred` or `wontport` (each deferral carries a reason and an ADR).
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add -A && git commit -s -m "chore: M1 end-to-end proof, benchmarks, ported specs, CI and gate preparation"
