@@ -27,6 +27,7 @@ const pgMaxInt = 2147483647
 // names the offending parameter (or explains the period).
 type InvalidParameters struct{ Message string }
 
+// Error implements error.
 func (e *InvalidParameters) Error() string { return "invalid parameters: " + e.Message }
 
 // Param is one list option as the request gave it, for list URLs. Array

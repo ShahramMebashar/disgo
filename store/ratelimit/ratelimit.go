@@ -47,6 +47,7 @@ type Exceeded struct {
 	Type        string
 }
 
+// Error implements error.
 func (e *Exceeded) Error() string { return "rate limit exceeded: " + e.Type }
 
 // key is the namespaced build_key: "default:l-rate-limit3:" + ":" + user id ("") + ":" + type.

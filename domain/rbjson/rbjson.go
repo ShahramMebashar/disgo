@@ -20,6 +20,7 @@ import (
 // Float is a Ruby Float: it encodes as Float#to_s does (1.0, not 1).
 type Float float64
 
+// String is Float#to_s.
 func (f Float) String() string {
 	v := float64(f)
 	switch {
