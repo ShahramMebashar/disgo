@@ -58,9 +58,10 @@ type Params struct {
 	Warmup      time.Duration `json:"warmup_ns,omitempty"`
 }
 
-// GateParams are the parameters a gate run uses (spec §9, ADR 0006): the
-// median of 5 runs of 20 s with 16 clients after a 10 s warm-up per side.
-var GateParams = Params{Runs: 5, Duration: 20 * time.Second, Concurrency: 16, Warmup: 10 * time.Second}
+// GateParams are the parameters a gate run uses (spec §9, ADR 0006, the
+// maintainer's decision of 2026-12-08): the median of 3 runs of 10 s with 16
+// clients after a 5 s warm-up per side.
+var GateParams = Params{Runs: 3, Duration: 10 * time.Second, Concurrency: 16, Warmup: 5 * time.Second}
 
 // String is the parameters as the report prints them.
 func (p Params) String() string {

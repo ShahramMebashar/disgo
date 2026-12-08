@@ -78,6 +78,10 @@ func isEvidenceOnly(f string) bool {
 	return false
 }
 
+// EvidenceOnly are the path patterns a change to which never stales bench
+// results; cmd/bench does not count them as making the tree dirty either.
+func EvidenceOnly() []string { return append([]string(nil), evidenceOnly...) }
+
 // LoadBenchUnits returns the unit ids of the benchmarked endpoints file.
 func LoadBenchUnits(file string) ([]string, error) {
 	b, err := os.ReadFile(file)

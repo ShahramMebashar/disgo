@@ -197,7 +197,7 @@ func TestMergeableRefusesOtherEvidence(t *testing.T) {
 		}
 	}
 	other := gp
-	other.Runs = 3
+	other.Runs = gp.Runs + 2
 	if _, err := mergeable(path, bench.Results{Commit: "x"}, other, same); err == nil {
 		t.Fatal("other run parameters must not merge")
 	}
