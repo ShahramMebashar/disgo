@@ -49,7 +49,7 @@ func header(name, value string) func(*http.Request) {
 // Every segment of Helper#cache_key splits the cache by what it describes.
 func TestCacheKeySegments(t *testing.T) {
 	def := settings.New(settings.Defs, settings.MapValues{}, nil)
-	const base = "default:ANON_CACHE_f__http_localhost/latest.json|m=false|c=false|o=false|d=true|b=false|t=|ca=false|l=en|lat=true|cm=|cs=|ds=|cl=false"
+	const base = "default:ANON_CACHE_f__http_localhost/latest.json|m=false|c=false|o=false|d=true|b=false|t=|ca=false|l=en|lat=true|cm=|cs=|ds=|cl=false|cr=false"
 	if got := anoncache.KeyFor(get("/latest.json", nil), def); got != base {
 		t.Fatalf("base key\n got %s\nwant %s", got, base)
 	}
@@ -79,11 +79,13 @@ func TestCacheKeySegments(t *testing.T) {
 		// Disgo's layout segment: is_crawler? alone lets a crawler and the
 		// "discourse" app or a Discourse-Render: desktop request share a page.
 		{"crawler layout", "/latest", header("User-Agent", "Mozilla/5.0 (compatible; Googlebot/2.1)"), nil, []string{"|c=true|", "|cl=true"}},
-		{"discourse app", "/latest", header("User-Agent", "Mozilla/5.0 Discourse Hub"), nil, []string{"|c=true|", "|cl=false"}},
+		{"discourse app", "/latest", header("User-Agent", "Mozilla/5.0 Discourse Hub"), nil, []string{"|c=true|", "|cl=false|cr=false"}},
+		// The same layout for a crawler (request.Crawler) and the app: the
+		// crawler flag itself is a segment too.
 		{"desktop render", "/latest", func(r *http.Request) {
 			r.Header.Set("User-Agent", "Mozilla/5.0 (compatible; Googlebot/2.1)")
 			r.Header.Set("Discourse-Render", "desktop")
-		}, nil, []string{"|c=true|", "|cl=false"}},
+		}, nil, []string{"|c=true|", "|cl=false|cr=true"}},
 		{"print", "/latest?print=true", nil, nil, []string{"|cl=true"}},
 		{"print route", "/t/some-topic/8/print", nil, nil, []string{"|cl=true"}},
 		{"print route rendered desktop", "/t/some-topic/8/print", header("Discourse-Render", "desktop"), nil, []string{"|cl=false"}},

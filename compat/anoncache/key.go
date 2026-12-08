@@ -62,6 +62,7 @@ func (h *helper) keyFor(s *settings.Settings) string {
 		b.WriteString("|er=" + hex.EncodeToString(sum[:]))
 	}
 	ua := r.UserAgent()
+	crawl := request.Crawler(r, s)
 	for _, seg := range [][2]string{
 		{"m", strconv.FormatBool(crawler.MobileDevice(ua))},
 		{"c", strconv.FormatBool(r.Header.Get("Discourse-Render") == "crawler" || crawler.Is(s, ua, r.Header.Get("Via")))},
@@ -77,8 +78,10 @@ func (h *helper) keyFor(s *settings.Settings) string {
 		{"ds", validID(r.CookieValue("dark_scheme_id"))},
 		// Not in the reference's key: is_crawler? is not the layout choice
 		// (a "discourse" user agent, Discourse-Render: desktop), and a
-		// crawler page must never reach a browser or the reverse.
-		{"cl", strconv.FormatBool(request.CrawlerLayout(r, request.Crawler(r, s)))},
+		// crawler page must never reach a browser or the reverse; the
+		// crawler flag itself also shapes the page within one layout.
+		{"cl", strconv.FormatBool(request.CrawlerLayout(r, crawl))},
+		{"cr", strconv.FormatBool(crawl)},
 	} {
 		b.WriteString("|" + seg[0] + "=" + seg[1])
 	}
