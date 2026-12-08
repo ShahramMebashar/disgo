@@ -126,6 +126,9 @@ func TestParseOptionsValidatesLikeTopicQueryValidators(t *testing.T) {
 		"ascending=yes": "ascending", "min_posts=a": "min_posts", "max_posts=-2": "max_posts",
 		"no_subcategories=1": "no_subcategories", "match_all_tags=maybe": "match_all_tags",
 		"no_tags=x": "no_tags", "page[]=1": "page", "order[]=views": "order",
+		// Rack parses key[sub]=v as a Hash, which no validator accepts.
+		"before[1]=haxx": "before", "status[somehash]=x": "status", "tags[1]=hello": "tags",
+		"topic_ids[1]=haxx": "topic_ids", "filter[a][b]=x": "filter",
 	}
 	for q, key := range invalid {
 		v, _ := url.ParseQuery(q)

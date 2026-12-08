@@ -1,0 +1,12 @@
+# Rack parses status[somehash]=x as a Hash, which no TopicQuery validator
+# accepts: a 400 invalid_parameters naming status (ported spec
+# list_controller_spec.rb "when params are invalid").
+id: latest-invalid-params-nested
+units: ["route:GET /latest.:format", "action:list#latest"]
+fixture: anon
+request:
+  path: "/latest.json?status%5Bsomehash%5D=something"
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]
+  body: json

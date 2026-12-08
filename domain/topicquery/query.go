@@ -105,6 +105,9 @@ func publicValidOptions(maxPage int) []struct {
 func ParseOptions(q url.Values, maxPage int) (Options, error) {
 	var o Options
 	for _, opt := range publicValidOptions(maxPage) {
+		if nestedHash(q, opt.key) {
+			return Options{}, &InvalidParameters{Message: opt.key}
+		}
 		values, array := q[opt.key+"[]"]
 		if !array {
 			v, ok := q[opt.key]
@@ -137,6 +140,17 @@ func ParseOptions(q url.Values, maxPage int) (Options, error) {
 		o.params = append(o.params, Param{Key: "topic_ids", Values: vals})
 	}
 	return o, nil
+}
+
+// nestedHash reports whether Rack parses key as a Hash: a key[sub]=v pair
+// (key[]=v is an array). No validator accepts a Hash.
+func nestedHash(q url.Values, key string) bool {
+	for k := range q {
+		if rest, ok := strings.CutPrefix(k, key+"["); ok && !strings.HasPrefix(rest, "]") {
+			return true
+		}
+	}
+	return false
 }
 
 func (o *Options) set(key, v string) {
