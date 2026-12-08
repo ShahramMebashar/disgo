@@ -5,6 +5,7 @@ package topics
 import (
 	"context"
 	"errors"
+	"math"
 	"strconv"
 	"time"
 
@@ -79,7 +80,7 @@ func loadView(h *handler, idParam string, opts viewOptions) (*topicView, error) 
 		return nil, errNotFound
 	}
 	id, err := strconv.ParseInt(idParam, 10, 64)
-	if err != nil {
+	if err != nil || id > math.MaxInt32 { // topics.id is an integer column: no such row
 		return nil, errNotFound
 	}
 	t, err := storetopics.View(ctx, id)
@@ -114,7 +115,7 @@ func (v *topicView) loadStream() error {
 	if v.messageBusLastID, err = messagebus.LastID(v.ctx, "/topic/"+strconv.FormatInt(v.topic.ID, 10)); err != nil {
 		return err
 	}
-	v.postNumber = max(int(toI(v.opts.postNumber)), 1)
+	v.postNumber = postNumberOf(v.opts.postNumber)
 	v.chunkSize = topicview.ChunkSize
 	if v.opts.print {
 		v.chunkSize = topicview.PrintChunkSize
@@ -165,12 +166,12 @@ func (v *topicView) selectPosts() ([]int64, bool, error) {
 	o := v.opts
 	switch {
 	case o.postNumber != "":
-		so, err := store.SortOrder(v.ctx, v.topic.ID, int(toI(o.postNumber)))
+		so, err := store.SortOrder(v.ctx, v.topic.ID, int32Of(o.postNumber))
 		return topicview.Near(v.stream, so, v.chunkSize), false, err
 	case o.hasPostIDs:
 		return o.postIDs, false, nil
 	case o.filterPostNumber != "":
-		so, err := store.SortOrder(v.ctx, v.topic.ID, int(toI(o.filterPostNumber)))
+		so, err := store.SortOrder(v.ctx, v.topic.ID, int32Of(o.filterPostNumber))
 		limit := v.chunkSize
 		if o.skipLimit {
 			limit = 0
@@ -238,6 +239,13 @@ func (v *topicView) pagePath(page int) string {
 }
 
 // singlePostRequest is single_post_request?.
+// postNumberOf is params[:post_number].to_i, at least 1.
+func postNumberOf(param string) int { return max(int32Of(param), 1) }
+
+// int32Of is a parameter's to_i for an integer column: a larger number
+// matches no row, as the column's maximum does.
+func int32Of(param string) int { return int(min(toI(param), math.MaxInt32)) }
+
 func (v *topicView) singlePostRequest() bool { return v.postNumber != 1 }
 
 // load looks up what the serializers read: the posts' users, groups and

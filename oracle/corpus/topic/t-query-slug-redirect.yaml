@@ -1,0 +1,11 @@
+# Rails merges the query into params: /t/:id.json?slug=<wrong> is a slug
+# mismatch, a 301 to the topic's URL (ported spec topics_controller_spec.rb
+# "returns 301 even if slug does not match URL").
+id: t-query-slug-redirect
+units: ["route:GET /t/:topic_id.:format", "action:topics#show"]
+fixture: vol_small
+request:
+  path: "/t/8.json?slug=just-guessing"
+compare:
+  status: true
+  headers: [Location, X-Discourse-Route]

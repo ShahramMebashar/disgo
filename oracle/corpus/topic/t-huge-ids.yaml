@@ -1,0 +1,11 @@
+# A topic id beyond the integer column is not found, not an error (ported
+# spec "IDs beyond database limits").
+id: t-huge-ids
+units: ["route:GET /t/:slug/:topic_id.:format", "action:topics#show"]
+fixture: vol_small
+request:
+  path: "/t/made-up-topic-slug/5014217323220164041.json"
+compare:
+  status: true
+  headers: [Content-Type, X-Discourse-Route]
+  body: json

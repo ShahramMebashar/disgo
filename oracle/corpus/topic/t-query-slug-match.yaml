@@ -1,0 +1,13 @@
+# A browser at /t/:id?slug=<the topic's slug>: params[:slug] is present,
+# so no redirect; the topic page renders.
+id: t-query-slug-match
+units: ["route:GET /t/:id", "action:topics#show"]
+fixture: vol_small
+request:
+  path: "/t/8?slug=topic-elit-incididunt-labore-sit-magna-2"
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [Location, X-Discourse-Route, Cache-Control]

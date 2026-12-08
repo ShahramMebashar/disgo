@@ -1,0 +1,13 @@
+# show coerces params[:page] with to_i and an array to 1; the slug-only
+# redirect keeps post_number and that page (ported spec "redirects
+# slug-only URLs, retaining only valid navigation parameters").
+id: t-page-array-redirect
+units: ["route:GET /t/:id", "action:topics#show"]
+fixture: vol_small
+request:
+  path: "/t/topic-elit-incididunt-labore-sit-magna-2?post_number=42&page%5B%5D=2"
+  headers:
+    Accept: text/html
+compare:
+  status: true
+  headers: [Location, X-Discourse-Route]

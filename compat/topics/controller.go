@@ -123,6 +123,9 @@ func Route(r *web.Request) *web.Response {
 	if !ok {
 		return exceptions.NotFound(r)
 	}
+	if v, ok := r.URL.Query()["slug"]; ok && !p.hasSlug && len(v) > 0 { // Rails merges query params into params
+		p.slug, p.hasSlug = v[len(v)-1], true
+	}
 	s, err := request.Settings(r.Context())
 	if err != nil {
 		return web.Fail(err)
@@ -169,7 +172,7 @@ func (h *handler) fail(f failure) *web.Response {
 		o.MarkdownAlternate = h.markdownAlternate()
 		// show sets params[:page] to an integer before it can raise, so
 		// default_canonical keeps it.
-		o.Canonical = h.base + h.r.URL.Path + "?page=" + strconv.FormatInt(toI(h.r.URL.Query().Get("page")), 10)
+		o.Canonical = h.base + h.r.URL.Path + "?page=" + strconv.FormatInt(pageParam(h.r.URL.Query()), 10)
 		if h.p.slug != "" {
 			o.Slug = strings.ReplaceAll(h.p.slug, "-", " ")
 		} else if h.p.id != "" {
@@ -204,7 +207,7 @@ func (h *handler) topicIDParam() string {
 
 // show is topics#show.
 func (h *handler) show() *web.Response {
-	page := toI(h.r.URL.Query().Get("page"))
+	page := pageParam(h.r.URL.Query())
 	v, res := h.showView(page)
 	if res != nil {
 		return res
@@ -296,9 +299,9 @@ func (h *handler) filters() store.Filters {
 			f.UsernameFilters = append(f.UsernameFilters, strings.ToLower(name))
 		}
 	}
-	f.RepliesToPostNumber = int(toI(q.Get("replies_to_post_number")))
+	f.RepliesToPostNumber = int32Of(q.Get("replies_to_post_number"))
 	f.TopLevelReplies = q.Get("filter_top_level_replies") != ""
-	f.UpwardsPostID = toI(q.Get("filter_upwards_post_id"))
+	f.UpwardsPostID = int64(int32Of(q.Get("filter_upwards_post_id")))
 	return f
 }
 
@@ -361,10 +364,13 @@ func (h *handler) redirectToTopic(relative string) *web.Response {
 	q := h.r.URL.Query()
 	var parts []string
 	for _, k := range redirectAllowed {
-		if !q.Has(k) {
+		if k == "page" {
+			if n := pageParam(q); n != 0 {
+				parts = append(parts, "page="+strconv.FormatInt(n, 10))
+			}
 			continue
 		}
-		if k == "page" && toI(q.Get(k)) == 0 {
+		if !q.Has(k) {
 			continue
 		}
 		parts = append(parts, url.QueryEscape(k)+"="+url.QueryEscape(q.Get(k)))

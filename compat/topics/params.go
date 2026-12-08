@@ -3,6 +3,8 @@
 package topics
 
 import (
+	"math"
+	"net/url"
 	"regexp"
 	"strconv"
 	"strings"
@@ -19,11 +21,11 @@ func rubyBool(s string) bool {
 }
 
 // castIDs casts the post ids as ActiveRecord does: a value that does not
-// start with a number matches nothing.
+// start with a number, or is out of the integer column's range, matches nothing.
 func castIDs(vals []string) []int64 {
 	var out []int64
 	for _, v := range vals {
-		if n, ok := leadingInt(v); ok {
+		if n, ok := leadingInt(v); ok && n >= math.MinInt32 && n <= math.MaxInt32 {
 			out = append(out, n)
 		}
 	}
@@ -42,6 +44,17 @@ func leadingInt(s string) (int64, bool) {
 }
 
 // toI is String#to_i.
+// pageParam is show's params[:page] = params[:page].to_i, which an array
+// or a hash (page[]=2, page[x]=2) fails, so it becomes 1.
+func pageParam(q url.Values) int64 {
+	for k := range q {
+		if strings.HasPrefix(k, "page[") {
+			return 1
+		}
+	}
+	return toI(q.Get("page"))
+}
+
 func toI(s string) int64 {
 	n, _ := leadingInt(s)
 	return n
