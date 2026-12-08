@@ -99,3 +99,13 @@ func TestExceptionsRoutes(t *testing.T) {
 		t.Fatalf("body is not the bare not-found page: %.200s", r.Body)
 	}
 }
+
+// Without the settings the homepage cannot pick its list: a 500, not a
+// guess.
+func TestHomepageWithoutSettingsFails(t *testing.T) {
+	c := siteTest(t)
+	mustExec(t, c.Context(), `drop table site_settings`)
+	if r := c.Get("/"); r.Status != 500 {
+		t.Fatalf("status %d, want 500", r.Status)
+	}
+}

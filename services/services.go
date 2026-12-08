@@ -2,6 +2,7 @@ package services
 
 import (
 	"context"
+	"io/fs"
 	"time"
 
 	laravel "go.laravel.com"
@@ -33,7 +34,7 @@ type Services struct {
 
 // New builds Services from the environment.
 func New(env *config.Env, app *laravel.App) Services {
-	if err := loadServerStrings(); err != nil {
+	if err := loadServerStrings(locales); err != nil {
 		panic("disgo: cannot start: loading the vendored server strings (resources/locales): " + err.Error())
 	}
 	revision := buildinfo.Revision()
@@ -58,14 +59,17 @@ func From(ctx context.Context) *Services {
 	return laravel.ServicesOf[*Services](ctx)
 }
 
-// loadServerStrings makes the vendored, rebranded server strings the default
-// domain/i18n bundle. A failure stops startup.
-func loadServerStrings() error {
-	rebrand, err := i18n.LoadRebrand(resources.Locales, "rebrand.yaml")
+// locales holds the vendored server strings (resources/locales).
+var locales fs.FS = resources.Locales
+
+// loadServerStrings makes the vendored, rebranded server strings in fsys
+// the default domain/i18n bundle. A failure stops startup.
+func loadServerStrings(fsys fs.FS) error {
+	rebrand, err := i18n.LoadRebrand(fsys, "rebrand.yaml")
 	if err != nil {
 		return err
 	}
-	b, err := i18n.Load(resources.Locales, rebrand)
+	b, err := i18n.Load(fsys, rebrand)
 	if err != nil {
 		return err
 	}

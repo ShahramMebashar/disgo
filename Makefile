@@ -7,8 +7,11 @@ lint:
 	golangci-lint run
 	golangci-lint run --build-tags disgotest
 
+# -p 4: each database test package drops and recreates every table in one
+# transaction; more packages at once exhaust PostgreSQL's default lock table
+# (max_locks_per_transaction 64), as on a 4-core CI runner they do not.
 cover:
-	bash -o pipefail -c 'go test -count=1 -coverpkg=./... -coverprofile=cover.out ./... | grep -v "no test files"'
+	bash -o pipefail -c 'go test -p 4 -count=1 -coverpkg=./... -coverprofile=cover.out ./... | grep -v "no test files"'
 	@awk 'NR>1 {if (!($$1 in st)) {st[$$1]=$$2; hit[$$1]=0} if ($$3>0) hit[$$1]=1} END {for (b in st) {f=b; sub(":.*","",f); sub("/[^/]*$$","",f); n[f]+=st[b]; N+=st[b]; if (hit[b]) {c[f]+=st[b]; C+=st[b]}} for (k in n) if (n[k]>0) printf "%-28s %5.1f%%\n", k, 100*c[k]/n[k]; printf "%-28s %5.1f%%\n", "total", 100*C/N}' cover.out | sort
 
 # Needs _reference/discourse (oracle/bin/fetch-reference makes a sparse one)
@@ -20,8 +23,8 @@ ci:
 	go run ./cmd/vendorassets -check
 	golangci-lint run
 	golangci-lint run --build-tags disgotest
-	bash -o pipefail -c 'go test -race -json ./... > test.json'
-	go test -tags disgotest ./...
+	bash -o pipefail -c 'go test -p 4 -race -json ./... > test.json'
+	go test -p 4 -tags disgotest ./...
 	go run ./cmd/parity check -test-json test.json -oracle-json oracle-results.json $$([ -f bench-results.json ] && echo -bench-json bench-results.json)
 
 ci-oracle:

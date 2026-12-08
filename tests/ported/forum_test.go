@@ -35,7 +35,10 @@ type forum struct {
 
 func newForum(t *testing.T) *forum {
 	t.Helper()
-	c := tests.New(t)
+	// Its own Redis databases: go test runs this package beside
+	// tests/feature, whose tests keep state in 15 and 14, and newForum
+	// flushes on every write.
+	c := tests.New(t, laraveltest.Env(map[string]string{"REDIS_DB": "13", "REDIS_CACHE_DB": "12"}))
 	ctx := c.Context()
 	if err := redis.From(ctx).FlushDB(ctx).Err(); err != nil {
 		t.Fatalf("redis: %v", err)
