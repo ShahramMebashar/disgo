@@ -13,6 +13,13 @@ cd "$(dirname "$0")/../.."
 dc() { (cd oracle && docker compose "$@"); }
 psql() { dc exec -T postgres psql -U postgres -v ON_ERROR_STOP=1 "$@"; }
 
+# The snapshot copies disgo_ref, which must be the freshly migrated
+# reference database. On a fresh volume (CI) it is; locally the fixture
+# builds and oracle runs leave data in it, so recreate it first: the
+# entrypoint creates and migrates (and seeds) an empty disgo_ref.
+oracle/bin/up
+dc stop discourse
+psql -c "DROP DATABASE IF EXISTS disgo_ref WITH (FORCE)"
 oracle/bin/up
 oracle/bin/snapshot
 oracle/bin/fixture basic
