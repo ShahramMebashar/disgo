@@ -215,10 +215,13 @@ func (g *Guardian) visiblePostTypes() []int {
 
 // CanSeePost is post_guardian.rb:331-342.
 func (g *Guardian) CanSeePost(p PostFacts) bool {
+	if p.Topic == nil { // nil facts deny, admins included
+		return false
+	}
 	if g.user.Admin() {
 		return true
 	}
-	if p.Topic == nil || !g.CanSeeTopic(*p.Topic) || !slices.Contains(g.visiblePostTypes(), p.PostType) {
+	if !g.CanSeeTopic(*p.Topic) || !slices.Contains(g.visiblePostTypes(), p.PostType) {
 		return false
 	}
 	if g.user.Moderator() {

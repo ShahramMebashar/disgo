@@ -190,3 +190,16 @@ func TestAnonAboutAndGroupMembers(t *testing.T) {
 		t.Error("anon sees only public group members")
 	}
 }
+
+type adminPrincipal struct{ guardian.Principal }
+
+func (adminPrincipal) Admin() bool { return true }
+
+// A post without its topic is denied even to an admin: nil facts deny.
+func TestCanSeePostWithoutTopicDeniesAdmin(t *testing.T) {
+	s := settings.New(settings.Defs, nil, nil)
+	g := guardian.New(adminPrincipal{guardian.Anonymous(s)}, s)
+	if g.CanSeePost(guardian.PostFacts{ID: 1, PostType: guardian.PostTypeRegular}) {
+		t.Error("an admin sees a post without topic facts")
+	}
+}
