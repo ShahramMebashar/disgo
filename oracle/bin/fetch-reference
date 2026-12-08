@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Shallow, sparse checkout of the pinned Discourse commit (ADR 0003,
+# buildinfo/upstream.go) into _reference/discourse: only the files the
+# generated-settings check reads (cmd/gensettings -check and
+# TestGeneratedFileIsCurrent). CI has no _reference tree of its own.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+
+commit="$(sed -n 's/.*UpstreamCommit *= *"\([0-9a-f]\{40\}\)".*/\1/p' buildinfo/upstream.go)"
+[ -n "$commit" ] || { echo "fetch-reference: no UpstreamCommit in buildinfo/upstream.go" >&2; exit 1; }
+dir=_reference/discourse
+if [ -d "$dir/.git" ] && [ "$(git -C "$dir" rev-parse HEAD 2>/dev/null)" = "$commit" ]; then
+  exit 0
+fi
+[ -e "$dir" ] && { echo "fetch-reference: $dir exists at another commit; remove it first" >&2; exit 1; }
+git init -q "$dir"
+git -C "$dir" remote add origin https://github.com/discourse/discourse.git
+git -C "$dir" sparse-checkout set --no-cone \
+  '/config/site_settings.yml' '/config/global_settings.yml' '/config/locales/client.*.yml' '/config/locales/names.yml' \
+  '/plugins/*/config/settings.yml' '/plugins/*/plugin.rb'
+git -C "$dir" fetch -q --depth 1 --filter=blob:none origin "$commit"
+git -C "$dir" checkout -q FETCH_HEAD
+echo "fetch-reference: $dir at $commit (sparse)"

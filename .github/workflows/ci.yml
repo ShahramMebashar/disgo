@@ -44,7 +44,14 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+      # The pinned reference's settings files: gensettings -check and
+      # TestGeneratedFileIsCurrent read them (shallow, sparse fetch).
+      - name: Fetch the pinned reference (settings files)
+        run: oracle/bin/fetch-reference
       - run: go vet ./...
+      - run: go vet -tags disgotest ./...
+      - name: Generated settings are current
+        run: go run ./cmd/gensettings -check
       - uses: golangci/golangci-lint-action@v8
         with:
           version: v2.15.0
@@ -73,6 +80,8 @@ jobs:
         with:
           go-version-file: go.mod
       - uses: ./.github/actions/oracle
+      - name: Vendored frontend matches the pinned image
+        run: go run ./cmd/vendorassets -check
       - name: Run oracle diff suite
         run: oracle/bin/ci
         env:

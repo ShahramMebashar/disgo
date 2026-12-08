@@ -4,7 +4,8 @@
     path: app/controllers/about_controller.rb
     sha256: 6c3d40412d2cc6413b61adb5894d5b493f03f0d70c7ebdae056c16b28d6a5f2d
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/about
 - id: action:about#live_post_counts
   kind: action
   source:
@@ -2734,14 +2735,16 @@
     path: app/controllers/categories_controller.rb
     sha256: ada63a2986ef65224fa53f4bb5ada428d07f0aa9fb116c87522fdf88dc64b293
   milestone: unassigned
-  status: todo
+  status: ported
+  disgo: compat/categories
 - id: action:categories#categories_and_top
   kind: action
   source:
     path: app/controllers/categories_controller.rb
     sha256: ada63a2986ef65224fa53f4bb5ada428d07f0aa9fb116c87522fdf88dc64b293
   milestone: unassigned
-  status: todo
+  status: ported
+  disgo: compat/categories
 - id: action:categories#convert_nested_replies
   kind: action
   source:
@@ -2797,7 +2800,8 @@
     path: app/controllers/categories_controller.rb
     sha256: ada63a2986ef65224fa53f4bb5ada428d07f0aa9fb116c87522fdf88dc64b293
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/categories
 - id: action:categories#move
   kind: action
   source:
@@ -6478,14 +6482,16 @@
     path: app/controllers/exceptions_controller.rb
     sha256: 88fa3f8c61ed7992fc27c9daf0688338a0d9c6c2b4c11609784fd523d0b17b4c
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/exceptions
 - id: action:exceptions#not_found_body
   kind: action
   source:
     path: app/controllers/exceptions_controller.rb
     sha256: 88fa3f8c61ed7992fc27c9daf0688338a0d9c6c2b4c11609784fd523d0b17b4c
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/exceptions
 - id: action:export_csv#export_entity
   kind: action
   source:
@@ -6506,7 +6512,8 @@
     path: app/controllers/extra_locales_controller.rb
     sha256: 34b10d21803560910db2f110d4a15737244bb6619f91f7d448cf0dd138ace4eb
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/locales
 - id: action:finish_installation#confirm_email
   kind: action
   source:
@@ -6780,7 +6787,8 @@
     path: app/controllers/highlight_js_controller.rb
     sha256: ee9534cb34207ccb09b6f9da74cc78f119586b300c8552e1974e321f295e2988
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/assets
 - id: action:home_page#blank
   kind: action
   source:
@@ -6906,7 +6914,8 @@
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/list
 - id: action:list#category_feed
   kind: action
   source:
@@ -6927,7 +6936,8 @@
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/list
 - id: action:list#category_new
   kind: action
   source:
@@ -7032,7 +7042,8 @@
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/list
 - id: action:list#category_unread
   kind: action
   source:
@@ -7095,7 +7106,8 @@
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/list
 - id: action:list#latest_feed
   kind: action
   source:
@@ -7116,7 +7128,8 @@
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/list
 - id: action:list#posted
   kind: action
   source:
@@ -7221,7 +7234,8 @@
     path: app/controllers/list_controller.rb
     sha256: f5eab2b34728cb24a81c6ee09d94fed4193716c10393e4700b10ab5a2251fdad
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/list
 - id: action:list#top_feed
   kind: action
   source:
@@ -7792,14 +7806,16 @@
     path: app/controllers/metadata_controller.rb
     sha256: 6de33a33d5972d3b1cf38280223a265310219c75f17f038385ee90fe888017bf
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/metadata
 - id: action:metadata#opensearch
   kind: action
   source:
     path: app/controllers/metadata_controller.rb
     sha256: 6de33a33d5972d3b1cf38280223a265310219c75f17f038385ee90fe888017bf
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/metadata
 - id: action:nested_topics#activity
   kind: action
   source:
@@ -8597,7 +8613,8 @@
     path: app/controllers/robots_txt_controller.rb
     sha256: 766eb1098f21684b95469c6d6946d1d4c281a33c3601c2ed29be333fbfddde2c
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/robots
 - id: action:safe_mode#enter
   kind: action
   source:
@@ -8653,7 +8670,8 @@
     path: app/controllers/session_controller.rb
     sha256: 60b9754001862cc58e603e3cf67bf5ad596bb63171adb29106772aeb3a62e68a
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/session
 - id: action:session#current
   kind: action
   source:
@@ -8849,7 +8867,8 @@
     path: app/controllers/site_controller.rb
     sha256: ff7ddacd5d5a25be1f9941e1163498429cc309f0ede02e7c8fb641d9b07d8b3c
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/site
 - id: action:site#custom_html
   kind: action
   source:
@@ -8877,7 +8896,8 @@
     path: app/controllers/site_controller.rb
     sha256: ff7ddacd5d5a25be1f9941e1163498429cc309f0ede02e7c8fb641d9b07d8b3c
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/site
 - id: action:site#statistics
   kind: action
   source:
@@ -8940,7 +8960,8 @@
     path: app/controllers/static_controller.rb
     sha256: 9482e7e3e792a9a85371c120dcc38398a0a42bc70a38cb67c279ca90a17d44cb
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/static
 - id: action:static#llms_txt
   kind: action
   source:
@@ -8954,7 +8975,8 @@
     path: app/controllers/static_controller.rb
     sha256: 9482e7e3e792a9a85371c120dcc38398a0a42bc70a38cb67c279ca90a17d44cb
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/static
 - id: action:static#show
   kind: action
   source:
@@ -8996,7 +9018,8 @@
     path: app/controllers/stylesheets_controller.rb
     sha256: 45fd8571c063987cb184428a7ff3d77e7564a5e6188e0869debff59544f3ba25
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/assets
 - id: action:stylesheets#show_source_map
   kind: action
   source:
@@ -9024,7 +9047,8 @@
     path: app/controllers/svg_sprite_controller.rb
     sha256: fc47058949a542f3a5b41c972c1771aef27bb0142171b4f6082bf5256ea23d3e
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/assets
 - id: action:svg_sprite#svg_icon
   kind: action
   source:
@@ -9311,7 +9335,8 @@
     path: app/controllers/theme_javascripts_controller.rb
     sha256: 0cf7ee05b3cb7949cab4439f3870269de8cdccc46544821f6d097a6ce7f00e41
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/assets
 - id: action:theme_javascripts#show_map
   kind: action
   source:
@@ -9507,14 +9532,16 @@
     path: app/controllers/topics_controller.rb
     sha256: ca304d901fe2631e4682150ccec8a9f39c664491646eaf75f289ae4a305460a7
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/topics
 - id: action:topics#posts
   kind: action
   source:
     path: app/controllers/topics_controller.rb
     sha256: ca304d901fe2631e4682150ccec8a9f39c664491646eaf75f289ae4a305460a7
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/topics
 - id: action:topics#private_message_reset_new
   kind: action
   source:
@@ -9605,7 +9632,8 @@
     path: app/controllers/topics_controller.rb
     sha256: ca304d901fe2631e4682150ccec8a9f39c664491646eaf75f289ae4a305460a7
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/topics
 - id: action:topics#show_by_external_id
   kind: action
   source:
@@ -9766,7 +9794,8 @@
     path: app/controllers/user_actions_controller.rb
     sha256: 1a49721534fb10058ff861b6084a566cc7575145306b92718c08398b0154bd42
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/users
 - id: action:user_actions#show
   kind: action
   source:
@@ -9878,7 +9907,8 @@
     path: app/controllers/user_avatars_controller.rb
     sha256: f836a6d120d610383957e00cd4a64d177024cf5402a9bf418fb169eac2c343b5
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/avatars
 - id: action:user_avatars#show_letter
   kind: action
   source:
@@ -9892,7 +9922,8 @@
     path: app/controllers/user_avatars_controller.rb
     sha256: f836a6d120d610383957e00cd4a64d177024cf5402a9bf418fb169eac2c343b5
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/avatars
 - id: action:user_badges#create
   kind: action
   source:
@@ -10354,14 +10385,16 @@
     path: app/controllers/users_controller.rb
     sha256: 6678974ae3cf62f766f7d68415f7162d51f247b3c6aabea7f44820cfcdd6352d
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/users
 - id: action:users#show_card
   kind: action
   source:
     path: app/controllers/users_controller.rb
     sha256: 6678974ae3cf62f766f7d68415f7162d51f247b3c6aabea7f44820cfcdd6352d
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/users
 - id: action:users#staff_info
   kind: action
   source:
@@ -10375,7 +10408,8 @@
     path: app/controllers/users_controller.rb
     sha256: 6678974ae3cf62f766f7d68415f7162d51f247b3c6aabea7f44820cfcdd6352d
   milestone: M1
-  status: todo
+  status: ported
+  disgo: compat/users
 - id: action:users#toggle_anon
   kind: action
   source:

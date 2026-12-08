@@ -11,9 +11,13 @@ cover:
 	bash -o pipefail -c 'go test -count=1 -coverpkg=./... -coverprofile=cover.out ./... | grep -v "no test files"'
 	@awk 'NR>1 {if (!($$1 in st)) {st[$$1]=$$2; hit[$$1]=0} if ($$3>0) hit[$$1]=1} END {for (b in st) {f=b; sub(":.*","",f); sub("/[^/]*$$","",f); n[f]+=st[b]; N+=st[b]; if (hit[b]) {c[f]+=st[b]; C+=st[b]}} for (k in n) if (n[k]>0) printf "%-28s %5.1f%%\n", k, 100*c[k]/n[k]; printf "%-28s %5.1f%%\n", "total", 100*C/N}' cover.out | sort
 
+# Needs _reference/discourse (oracle/bin/fetch-reference makes a sparse one)
+# and the oracle container (vendorassets -check reads the pinned image).
 ci:
 	go vet ./...
 	go vet -tags disgotest ./...
+	go run ./cmd/gensettings -check
+	go run ./cmd/vendorassets -check
 	golangci-lint run
 	golangci-lint run --build-tags disgotest
 	bash -o pipefail -c 'go test -race -json ./... > test.json'
