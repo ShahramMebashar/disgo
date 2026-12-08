@@ -13,14 +13,28 @@ import (
 )
 
 var (
-	tsRe   = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$`)
 	dateRe = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 	dbTsRe = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}(:\d{2})?)?$`)
 )
 
-// NormalizeJSON parses raw and replaces timestamps with "<time>" and values of
-// idKeys (key -> table) with learned id symbols.
-func NormalizeJSON(raw []byte, ids *IDMap, idKeys map[string]string) (any, error) {
+// normalizer rewrites learned ids to symbols and masks volatile values.
+type normalizer struct {
+	ids    *IDMap
+	idKeys map[string]string
+	// rowTimes masks every timestamp (dbTsRe) and date: DB rows reach the
+	// diff only when the case inserted or updated them, so their times are
+	// the request's.
+	rowTimes bool
+	// volatile are JSON keys whose values differ per run (oracle/volatile.yaml
+	// json_keys); a timestamp there keeps its format signature.
+	volatile map[string]bool
+}
+
+// NormalizeJSON parses raw and replaces values of idKeys (key -> table)
+// with learned id symbols. Every other value, timestamps included, is
+// compared exactly, except under a volatile key, where a timestamp keeps
+// only its format (VolatileValue).
+func NormalizeJSON(raw []byte, ids *IDMap, idKeys map[string]string, volatile []string) (any, error) {
 	dec := json.NewDecoder(bytes.NewReader(raw))
 	var v any
 	dec.UseNumber()
@@ -30,27 +44,35 @@ func NormalizeJSON(raw []byte, ids *IDMap, idKeys map[string]string) (any, error
 	if err := dec.Decode(new(any)); err != io.EOF {
 		return nil, fmt.Errorf("trailing data after JSON value")
 	}
-	return normalizeValue(v, ids, idKeys, tsRe, ""), nil
+	n := normalizer{ids: ids, idKeys: idKeys, volatile: map[string]bool{}}
+	for _, k := range volatile {
+		n.volatile[k] = true
+	}
+	return n.value(v, ""), nil
 }
 
-func normalizeValue(v any, ids *IDMap, idKeys map[string]string, ts *regexp.Regexp, selfTable string) any {
+func (n normalizer) value(v any, selfTable string) any {
 	switch x := v.(type) {
 	case map[string]any:
 		out := make(map[string]any, len(x))
 		for k, e := range x {
-			if tbl := idKeys[k]; tbl != "" {
-				if s, ok := symbolFor(ids, tbl, e); ok {
+			if tbl := n.idKeys[k]; tbl != "" {
+				if s, ok := symbolFor(n.ids, tbl, e); ok {
 					out[k] = s
 					continue
 				}
 			}
 			if k == "id" && selfTable != "" {
-				if s, ok := symbolFor(ids, selfTable, e); ok {
+				if s, ok := symbolFor(n.ids, selfTable, e); ok {
 					out[k] = s
 					continue
 				}
 			}
-			out[k] = normalizeValue(e, ids, idKeys, ts, "")
+			if n.volatile[k] {
+				out[k] = VolatileValue(e)
+				continue
+			}
+			out[k] = n.value(e, "")
 			if setKeys[k] {
 				sortByID(out[k])
 			}
@@ -59,18 +81,48 @@ func normalizeValue(v any, ids *IDMap, idKeys map[string]string, ts *regexp.Rege
 	case []any:
 		out := make([]any, len(x))
 		for i, e := range x {
-			out[i] = normalizeValue(e, ids, idKeys, ts, "")
+			out[i] = n.value(e, "")
 		}
 		return out
 	case string:
-		if ts.MatchString(x) {
+		if n.rowTimes && dbTsRe.MatchString(x) {
 			return "<time>"
 		}
-		if dateRe.MatchString(x) {
+		if n.rowTimes && dateRe.MatchString(x) {
 			return "<date>"
 		}
 	}
 	return v
+}
+
+// tsRe is an ISO-8601 timestamp, its fraction and zone captured.
+var tsRe = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$`)
+
+// VolatileValue masks a volatile value: a timestamp becomes
+// "<time:<fraction digits>:<zone form>>" (its format is still compared),
+// a date "<date>", null stays null, anything else "<volatile:<JSON type>>".
+func VolatileValue(v any) any {
+	switch x := v.(type) {
+	case nil:
+		return nil
+	case string:
+		if m := tsRe.FindStringSubmatch(x); m != nil {
+			zone := "Z"
+			if m[2] != "Z" {
+				zone = "offset"
+			}
+			return fmt.Sprintf("<time:%d:%s>", max(len(m[1])-1, 0), zone)
+		}
+		if dateRe.MatchString(x) {
+			return "<date>"
+		}
+		return "<volatile:string>"
+	case json.Number, float64:
+		return "<volatile:number>"
+	case bool:
+		return "<volatile:bool>"
+	}
+	return fmt.Sprintf("<volatile:%T>", v)
 }
 
 func symbolFor(ids *IDMap, table string, v any) (string, bool) {

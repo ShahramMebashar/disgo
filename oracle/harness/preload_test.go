@@ -103,8 +103,8 @@ func TestPreloadModeReportsMissingKeysOrderAndScript(t *testing.T) {
 }
 
 func TestVolatileNormalizersApplyToBothSides(t *testing.T) {
-	ref := doc(`{}`, `<meta name="discourse-track-view-session-id" content="AAAA"><script nonce="k4NLyuNgfYtSWJ801JSyPtQlE">x</script>`)
-	dis := doc(`{}`, `<meta name="discourse-track-view-session-id" content="BBBB"><script nonce="OxMuCO4yFzhkdaBLZNYiD8S9j">x</script>`)
+	ref := doc(`{}`, `<meta name="discourse-track-view-session-id" content="bXNJZjLXO1V8ldZLxuGShN78kqe1z6dj"><script nonce="k4NLyuNgfYtSWJ801JSyPtQlE">x</script>`)
+	dis := doc(`{}`, `<meta name="discourse-track-view-session-id" content="Zq0aY2mUu5Hn9Lb1Kx7Rt3Wp8Ce4Df6G"><script nonce="OxMuCO4yFzhkdaBLZNYiD8S9j">x</script>`)
 	s := sidesWith(ref, dis)
 	s[0].resp.headers.Set("Content-Security-Policy", "script-src 'nonce-k4NLyuNgfYtSWJ801JSyPtQlE' 'strict-dynamic'")
 	s[1].resp.headers.Set("Content-Security-Policy", "script-src 'nonce-OxMuCO4yFzhkdaBLZNYiD8S9j' 'strict-dynamic'")
@@ -120,6 +120,22 @@ func TestVolatileNormalizersApplyToBothSides(t *testing.T) {
 	s[1].resp.headers.Del("X-Runtime")
 	if d := responseDiffs(Config{}, c, s); len(d) != 1 || d[0].Path != "header:X-Runtime" {
 		t.Fatalf("absent header must still differ: %+v", d)
+	}
+}
+
+// Only a session id of the reference's form (SecureRandom.alphanumeric(32))
+// is masked; anything else, an empty one included, is compared.
+func TestTrackViewSessionIDMaskedOnlyInItsFormat(t *testing.T) {
+	for in, want := range map[string]string{
+		`content="bXNJZjLXO1V8ldZLxuGShN78kqe1z6dj"`: `content="<session>"`,
+		`content=""`:     `content=""`,
+		`content="AAAA"`: `content="AAAA"`,
+		`content="bXNJZjLXO1V8ldZLxuGShN78kqe1z6d!"`: `content="bXNJZjLXO1V8ldZLxuGShN78kqe1z6d!"`,
+	} {
+		got := string(normalizeVolatileBody([]byte(`<meta name="discourse-track-view-session-id" ` + in + `>`)))
+		if got != `<meta name="discourse-track-view-session-id" `+want+`>` {
+			t.Errorf("%s: got %s", in, got)
+		}
 	}
 }
 

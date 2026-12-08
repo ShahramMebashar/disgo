@@ -175,3 +175,41 @@ func TestSendCaseSendsBeforeRequestsFirst(t *testing.T) {
 		t.Fatalf("requests %q, body %q", got, resp.body)
 	}
 }
+
+func statusSides(ref, dis int) []*side {
+	return []*side{
+		{name: "ref", resp: &response{ref, http.Header{}, nil}},
+		{name: "disgo", resp: &response{dis, http.Header{}, nil}},
+	}
+}
+
+// A match case that compares no body passes vacuously when both sides fail
+// alike, so it must declare the reference status it expects, unless the
+// reference answers 2xx or 3xx.
+func TestStatusOnlyCaseNeedsRefStatusForAnError(t *testing.T) {
+	c := Case{ID: "s", Expect: "match", Compare: Compare{Status: true, Headers: []string{"X-Foo"}}}
+	if d := responseDiffs(Config{}, c, statusSides(404, 404)); len(d) != 1 || d[0].Path != "ref_status" {
+		t.Fatalf("undeclared 404 = %+v", d)
+	}
+	if d := responseDiffs(Config{}, c, statusSides(302, 302)); len(d) != 0 {
+		t.Fatalf("a 3xx reference needs no declaration: %+v", d)
+	}
+	c.RefStatus = 404
+	if d := responseDiffs(Config{}, c, statusSides(404, 404)); len(d) != 0 {
+		t.Fatalf("declared 404 = %+v", d)
+	}
+	if d := responseDiffs(Config{}, c, statusSides(200, 200)); len(d) != 1 || d[0].Path != "ref_status" {
+		t.Fatalf("a reference other than the declared status must differ: %+v", d)
+	}
+	c = Case{ID: "b", Expect: "match", Compare: Compare{Status: true, Body: "text"}}
+	if d := responseDiffs(Config{}, c, statusSides(404, 404)); len(d) != 0 {
+		t.Fatalf("a body comparison is not vacuous: %+v", d)
+	}
+}
+
+func TestJudgeRecordsStatuses(t *testing.T) {
+	r := judgeResponse(Case{ID: "x"}, nil, statusSides(404, 200))
+	if r.RefStatus != 404 || r.DisgoStatus != 200 {
+		t.Fatalf("%+v", r)
+	}
+}

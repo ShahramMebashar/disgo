@@ -18,7 +18,10 @@ import (
 type Config struct {
 	RefURL, DisgoURL, AdminPG string
 	Volatile                  map[string][]string
-	IDKeys                    map[string]string
+	// VolatileJSON are JSON keys whose values differ per run (volatile.yaml
+	// json_keys); see VolatileValue.
+	VolatileJSON []string
+	IDKeys       map[string]string
 	// Migrations lists the framework migration names every template must have run.
 	Migrations []string
 	// Drain, when non-nil, is called for each side ("ref", "disgo") after the
@@ -42,6 +45,8 @@ type Result struct {
 	Units       []string     `json:"units"`
 	Expect      string       `json:"expect"`
 	Pass        bool         `json:"pass"`
+	RefStatus   int          `json:"ref_status"`
+	DisgoStatus int          `json:"disgo_status"`
 	Differences []Difference `json:"differences"`
 }
 
@@ -49,6 +54,13 @@ const (
 	refDB = "disgo_ref"
 	appDB = "disgo_app"
 )
+
+// judgeResponse is judge with the two sides' statuses recorded.
+func judgeResponse(c Case, diffs []Difference, sides []*side) Result {
+	r := judge(c, diffs)
+	r.RefStatus, r.DisgoStatus = sides[0].resp.status, sides[1].resp.status
+	return r
+}
 
 // judge turns differences into a pass/fail verdict honoring Expect.
 func judge(c Case, diffs []Difference) Result {
@@ -155,11 +167,11 @@ func Run(ctx context.Context, cfg Config, cases []Case) ([]Result, error) {
 	}
 	var results []Result
 	for _, c := range cases {
-		diffs, err := runCase(ctx, cfg, admin, client, c)
+		diffs, sides, err := runCase(ctx, cfg, admin, client, c)
 		if err != nil {
 			return results, fmt.Errorf("case %s: %w", c.ID, err)
 		}
-		results = append(results, judge(c, diffs))
+		results = append(results, judgeResponse(c, diffs, sides))
 	}
 	return results, nil
 }
@@ -199,17 +211,17 @@ func drainSides(ctx context.Context, cfg Config, sides []*side) error {
 	return nil
 }
 
-func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Client, c Case) ([]Difference, error) {
+func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Client, c Case) ([]Difference, []*side, error) {
 	tpl, err := TemplateFor(c.Fixture)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	sides := []*side{
 		{name: "ref", db: refDB, url: cfg.RefURL},
 		{name: "disgo", db: appDB, url: cfg.DisgoURL},
 	}
 	if err := prepareSides(ctx, cfg, admin, client, c, tpl, sides); err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	if c.Compare.DB {
 		defer func() {
@@ -220,28 +232,28 @@ func runCase(ctx context.Context, cfg Config, admin *pgx.Conn, client *http.Clie
 			}
 		}()
 		if err := snapshotBefore(ctx, cfg, sides); err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 	}
 	for _, s := range sides {
 		resp, err := sendCase(ctx, client, s.url, c)
 		if err != nil {
-			return nil, fmt.Errorf("%s request: %w", s.name, err)
+			return nil, nil, fmt.Errorf("%s request: %w", s.name, err)
 		}
 		s.resp = resp
 	}
 	if err := drainSides(ctx, cfg, sides); err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	var diffs []Difference
 	if c.Compare.DB {
 		d, err := dbDiffs(ctx, cfg, sides)
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 		diffs = append(diffs, d...)
 	}
-	return append(diffs, responseDiffs(cfg, c, sides)...), nil
+	return append(diffs, responseDiffs(cfg, c, sides)...), sides, nil
 }
 
 // prepareSides resets each side's database and hooks, applies the case's
@@ -321,6 +333,7 @@ func responseDiffs(cfg Config, c Case, sides []*side) []Difference {
 	if c.Compare.Status && ref.status != dis.status {
 		diffs = append(diffs, Difference{"status", fmt.Sprint(ref.status), fmt.Sprint(dis.status)})
 	}
+	diffs = append(diffs, refStatusDiffs(c, ref.status)...)
 	for _, h := range c.Compare.Headers {
 		a := normalizeVolatileHeader(h, cfg.Rebrand.ApplyString(strings.Join(ref.headers.Values(h), ", ")))
 		b := normalizeVolatileHeader(h, strings.Join(dis.headers.Values(h), ", "))
@@ -336,8 +349,8 @@ func responseDiffs(cfg Config, c Case, sides []*side) []Difference {
 	disBody := normalizeVolatileBody(dis.body)
 	switch c.Compare.Body {
 	case "json":
-		a, errA := NormalizeJSON(refBody, &sides[0].ids, cfg.IDKeys)
-		b, errB := NormalizeJSON(disBody, &sides[1].ids, cfg.IDKeys)
+		a, errA := NormalizeJSON(refBody, &sides[0].ids, cfg.IDKeys, cfg.VolatileJSON)
+		b, errB := NormalizeJSON(disBody, &sides[1].ids, cfg.IDKeys, cfg.VolatileJSON)
 		if errA != nil || errB != nil {
 			diffs = append(diffs, Difference{"body", errOrOK(errA, refBody), errOrOK(errB, disBody)})
 		} else {
@@ -353,6 +366,23 @@ func responseDiffs(cfg Config, c Case, sides []*side) []Difference {
 		}
 	}
 	return diffs
+}
+
+// refStatusDiffs checks the reference status against the case's
+// ref_status, and refuses an undeclared error status on a match case that
+// compares no body or database (both sides failing alike proves nothing).
+func refStatusDiffs(c Case, status int) []Difference {
+	if c.RefStatus != 0 {
+		if status != c.RefStatus {
+			return []Difference{{"ref_status", fmt.Sprint(c.RefStatus), fmt.Sprintf("reference answered %d", status)}}
+		}
+		return nil
+	}
+	vacuous := c.Expect != "mismatch" && (c.Compare.Body == "" || c.Compare.Body == "none") && !c.Compare.DB
+	if vacuous && (status < 200 || status >= 400) {
+		return []Difference{{"ref_status", "<undeclared>", fmt.Sprintf("reference answered %d: declare ref_status", status)}}
+	}
+	return nil
 }
 
 func valueOrEmpty(v any) any {

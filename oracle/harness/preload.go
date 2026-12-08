@@ -150,8 +150,8 @@ func diffPreloads(cfg Config, sides []*side, rp, dp preload) []Difference {
 			diffs = append(diffs, Difference{path, orAbsent(rv, rok), orAbsent(dv, dok)})
 			continue
 		}
-		a, errA := NormalizeJSON([]byte(rv), &sides[0].ids, cfg.IDKeys)
-		b, errB := NormalizeJSON([]byte(dv), &sides[1].ids, cfg.IDKeys)
+		a, errA := NormalizeJSON([]byte(rv), &sides[0].ids, cfg.IDKeys, cfg.VolatileJSON)
+		b, errB := NormalizeJSON([]byte(dv), &sides[1].ids, cfg.IDKeys, cfg.VolatileJSON)
 		if errA != nil || errB != nil {
 			diffs = append(diffs, Difference{path, errOrOK(errA, []byte(rv)), errOrOK(errB, []byte(dv))})
 			continue
@@ -193,8 +193,10 @@ var (
 	// placeholderRe is a placeholder the Injector should have replaced
 	// (CSP nonce, track-view session id).
 	placeholderRe = regexp.MustCompile(`\[\[[a-z_]+_placeholder_[0-9a-f]*\]\]`)
-	trackViewRe   = regexp.MustCompile(`(<meta name="discourse-track-view-session-id" content=")[^"]*"`)
-	csrfRe        = regexp.MustCompile(`("csrf":")([^"]*)"`)
+	// The track-view session id is SecureRandom.alphanumeric(32)
+	// (TrackViewSessionIdInjector, RequestTracker::MAX_SESSION_ID_LENGTH).
+	trackViewRe = regexp.MustCompile(`(<meta name="discourse-track-view-session-id" content=")[A-Za-z0-9]{32}"`)
+	csrfRe      = regexp.MustCompile(`("csrf":")([^"]*)"`)
 	// The layout links the locale bundles by content digest. Disgo's main
 	// bundle is the reference's rebranded (ADR 0007), so its digest differs
 	// by design; the other bundles' digests match and stay compared.

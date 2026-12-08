@@ -46,6 +46,10 @@ type Case struct {
 	Before  []Request `yaml:"before"`
 	Request Request   `yaml:"request"`
 	Compare Compare   `yaml:"compare"`
+	// RefStatus is the status the reference must answer (0: any). A match
+	// case that compares no body or database needs it unless the reference
+	// answers 2xx or 3xx: two identical errors would otherwise pass vacuously.
+	RefStatus int `yaml:"ref_status"`
 }
 
 // LoadCorpus reads every *.yaml/*.yml under dir (one case per file).

@@ -287,7 +287,7 @@ func normalizeChanges(cs map[string]*tableChange, ids *IDMap, idKeys map[string]
 	conv := func(t string, rows []map[string]any) []any {
 		list := make([]any, len(rows))
 		for i, r := range rows {
-			list[i] = normalizeValue(r, ids, idKeys, dbTsRe, t)
+			list[i] = normalizer{ids: ids, idKeys: idKeys, rowTimes: true}.value(r, t)
 		}
 		return list
 	}
