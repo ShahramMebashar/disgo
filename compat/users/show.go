@@ -5,7 +5,6 @@ package users
 import (
 	"log/slog"
 	"strconv"
-	"strings"
 	"time"
 
 	"go.laravel.com/web"
@@ -37,7 +36,7 @@ func show(r *web.Request, card bool) *web.Response {
 		return web.Fail(err)
 	}
 	if card { // the card's ".json" is part of the path, not a format
-		h.json = formatJSON(r)
+		h.json = request.AcceptFormatJSON(r)
 	}
 	if res := h.loginRequired(); res != nil {
 		return res
@@ -132,22 +131,6 @@ func (h *handler) trackVisit(p *users.Profile) {
 	if err := users.AddProfileView(h.r.Context(), *p.ProfileID, h.r.IP(), time.Now(), ttl); err != nil {
 		slog.ErrorContext(h.r.Context(), "users: profile view", "error", err)
 	}
-}
-
-// formatJSON is request.format.json? from the Accept header: an XHR's
-// Accept counts even when it looks like a browser's.
-func formatJSON(r *web.Request) bool {
-	accept := r.Header.Get("Accept")
-	if !request.XHR(r) || accept == "" {
-		return request.AcceptsJSON(r)
-	}
-	first, _, _ := strings.Cut(accept, ",")
-	first, _, _ = strings.Cut(first, ";")
-	switch strings.TrimSpace(first) {
-	case "application/json", "text/x-json", "application/jsonrequest":
-		return true
-	}
-	return false
 }
 
 // encodePreload is MultiJson.dump(serializer) for store_preloaded.

@@ -68,8 +68,7 @@ func (q *request) notLoggedIn() *web.Response {
 // wantsJSON is request.format.json? || request.xhr? || !request.get? from
 // redirect_to_login_if_required (application_controller.rb:940-945).
 func wantsJSON(r *web.Request) bool {
-	return strings.HasSuffix(r.URL.Path, ".json") || strings.Contains(r.Header.Get("Accept"), "application/json") ||
-		strings.EqualFold(r.Header.Get("X-Requested-With"), "XMLHttpRequest") || r.Method != "GET"
+	return compatrequest.FormatJSON(r) || compatrequest.XHR(r) || r.Method != "GET"
 }
 
 // redirectToLogin is ApplicationController#redirect_to_login's default

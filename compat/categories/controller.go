@@ -80,9 +80,9 @@ func serve(r *web.Request, action, parentParam, slugPath string) *web.Response {
 		return web.Fail(err)
 	}
 	h := &handler{r: r, route: "categories/" + action, s: s, g: guardian.New(guardian.Anonymous(s), s),
-		json: request.JSONFormat(r) || request.XHR(r)}
-	if h.g.LoginRequired() { // redirect_to_login_if_required
-		if h.json {
+		json: request.FormatJSON(r)}
+	if h.g.LoginRequired() { // redirect_to_login_if_required: format.json? || xhr?
+		if h.json || request.XHR(r) {
 			return exceptions.Respond(r, exceptions.Options{Route: h.route, NotLoggedIn: true})
 		}
 		return compatsite.RedirectToLogin(r)

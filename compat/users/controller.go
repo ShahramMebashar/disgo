@@ -47,7 +47,7 @@ func newHandler(r *web.Request, route string) (*handler, error) {
 		host = request.HostOf(base)
 	}
 	return &handler{r: r, s: s, g: guardian.New(guardian.Anonymous(s), s), route: route,
-		json:   strings.HasSuffix(r.URL.Path, ".json") || formatJSON(r),
+		json:   strings.HasSuffix(r.URL.Path, ".json") || request.AcceptFormatJSON(r),
 		avatar: user.Context{Settings: s, Hostname: host}, now: time.Now()}, nil
 }
 

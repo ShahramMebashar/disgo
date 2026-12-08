@@ -27,7 +27,7 @@ const cookieName = "_forum_session"
 // starts a new session. Rails masks the token on every call; Disgo returns
 // the session's token itself.
 func CSRF(r *web.Request) *web.Response {
-	if !request.JSONFormat(r) && !request.XHR(r) {
+	if !request.FormatJSON(r) && !request.XHR(r) {
 		// check_xhr: a browser gets the Ember shell (default/empty).
 		return layout.Respond(r, layout.Page{Route: "session/csrf", Content: "empty\n", RenderEmpty: true})
 	}

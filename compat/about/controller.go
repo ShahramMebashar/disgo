@@ -46,7 +46,7 @@ func Index(r *web.Request) *web.Response {
 	base := strings.TrimSuffix(services.From(ctx).BaseURL, "/")
 	g := guardian.New(guardian.Anonymous(s), s)
 	if g.LoginRequired() { // redirect_to_login_if_required, before the action's own redirect
-		if request.JSONFormat(r) || request.XHR(r) {
+		if request.FormatJSON(r) || request.XHR(r) {
 			return exceptions.Respond(r, exceptions.Options{Route: route, NotLoggedIn: true})
 		}
 		return compatsite.RedirectToLogin(r)

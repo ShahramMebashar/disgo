@@ -14,15 +14,6 @@ import (
 // among other types is a browser's, and Rails then ignores it.
 var browserLikeAccept = regexp.MustCompile(`,\s*\*/\*|\*/\*\s*,`)
 
-// JSONFormat is request.format.json?: a .json extension, else the first
-// type of a non-browser Accept header. Without either Rails picks HTML.
-func JSONFormat(r *web.Request) bool {
-	if ext := path.Ext(r.URL.Path); ext != "" {
-		return ext == ".json"
-	}
-	return AcceptsJSON(r)
-}
-
 // AcceptsJSON is request.format.json? from the Accept header alone, as the
 // exceptions app sees a routing error (its path is /404).
 func AcceptsJSON(r *web.Request) bool {
@@ -45,12 +36,18 @@ func XHR(r *web.Request) bool {
 }
 
 // FormatJSON is request.format.json? as Rails resolves it: the extension,
-// else the Accept header's first type, which an XHR request is trusted
-// with even when it looks like a browser's (valid_accept_header).
+// else AcceptFormatJSON. Without either Rails picks HTML.
 func FormatJSON(r *web.Request) bool {
 	if ext := path.Ext(r.URL.Path); ext != "" {
 		return ext == ".json"
 	}
+	return AcceptFormatJSON(r)
+}
+
+// AcceptFormatJSON is request.format.json? from the Accept header's first
+// type, which an XHR request is trusted with even when it looks like a
+// browser's (valid_accept_header); a non-XHR browser-like Accept is ignored.
+func AcceptFormatJSON(r *web.Request) bool {
 	accept := r.Header.Get("Accept")
 	if !XHR(r) || accept == "" {
 		return AcceptsJSON(r)

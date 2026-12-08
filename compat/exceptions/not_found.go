@@ -97,7 +97,7 @@ func Respond(r *web.Request, o Options) *web.Response {
 
 // RespondShell is Respond for an action that already loaded the shell.
 func RespondShell(r *web.Request, sh *layout.Shell, o Options) *web.Response {
-	if request.JSONFormat(r) || request.XHR(r) {
+	if request.FormatJSON(r) || request.XHR(r) {
 		return jsonError(sh, o, false)
 	}
 	return html(sh, o)

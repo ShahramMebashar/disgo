@@ -100,7 +100,7 @@ func Homepage(r *web.Request) *web.Response {
 // halfway through signup (authentication_data), still gets
 // redirect_to_login_if_required's answer, which Latest gives.
 func blank(r *web.Request, s *settings.Settings) *web.Response {
-	if _, err := r.Cookie("authentication_data"); err == nil || request.JSONFormat(r) || request.XHR(r) || r.Method != http.MethodGet {
+	if _, err := r.Cookie("authentication_data"); err == nil || request.FormatJSON(r) || request.XHR(r) || r.Method != http.MethodGet {
 		return Latest(r)
 	}
 	h := &handler{r: r, s: s}
@@ -141,9 +141,9 @@ func serve(r *web.Request, a action) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	h := &handler{r: r, a: a, s: s, g: guardian.New(guardian.Anonymous(s), s), json: request.JSONFormat(r) || request.XHR(r)}
-	if h.g.LoginRequired() { // redirect_to_login_if_required
-		if h.json {
+	h := &handler{r: r, a: a, s: s, g: guardian.New(guardian.Anonymous(s), s), json: request.FormatJSON(r)}
+	if h.g.LoginRequired() { // redirect_to_login_if_required: format.json? || xhr?
+		if h.json || request.XHR(r) {
 			return h.fail(exceptions.Options{NotLoggedIn: true})
 		}
 		return compatsite.RedirectToLogin(r)
