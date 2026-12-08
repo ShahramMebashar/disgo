@@ -51,6 +51,7 @@ type Raw string
 // Object is a JSON object that keeps insertion order, like a Ruby Hash.
 type Object []Member
 
+// Member is one key and value of an Object.
 type Member struct {
 	Key string
 	Val any

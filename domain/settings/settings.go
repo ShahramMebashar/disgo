@@ -12,6 +12,7 @@ package settings
 // Type is a SiteSettings::TypeSupervisor type.
 type Type string
 
+// The setting types, as SiteSettings::TypeSupervisor names them.
 const (
 	TypeString              Type = "string"
 	TypeTime                Type = "time"
@@ -64,6 +65,7 @@ var DataTypes = map[Type]int{
 // loaded, uncast, so `default: 1` on a float setting is still the Integer 1.
 type Kind uint8
 
+// The default kinds.
 const (
 	KindString Kind = iota
 	KindInt
