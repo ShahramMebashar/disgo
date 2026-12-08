@@ -10,6 +10,7 @@ import (
 
 	"app/database/migrations"
 	"app/oracle/harness"
+	"app/parity"
 
 	"gopkg.in/yaml.v3"
 )
@@ -45,6 +46,8 @@ func run(corpus, ref, disgo, pg, out, volatile, idkeys, rebrandPath string) erro
 	if err != nil {
 		return err
 	}
+	jsonKeys := vol["json_keys"]
+	delete(vol, "json_keys")
 	keys, err := loadYAML[map[string]string](idkeys)
 	if err != nil {
 		return err
@@ -61,18 +64,23 @@ func run(corpus, ref, disgo, pg, out, volatile, idkeys, rebrandPath string) erro
 	if err := probeTestAPI(ctx, disgo); err != nil {
 		return err
 	}
+	stamp, err := stampFor(ctx, corpus, disgo)
+	if err != nil {
+		return err
+	}
 	cfg := withHooks(harness.Config{
-		RefURL: ref, DisgoURL: disgo, AdminPG: pg, Volatile: vol, IDKeys: keys, Migrations: migrationNames(), Rebrand: rebrand,
+		RefURL: ref, DisgoURL: disgo, AdminPG: pg, Volatile: vol, VolatileJSON: jsonKeys, IDKeys: keys,
+		Migrations: migrationNames(), Rebrand: rebrand,
 	})
 	results, runErr := harness.Run(ctx, cfg, cases)
 	if results == nil {
 		results = []harness.Result{}
 	}
-	b, err := json.MarshalIndent(results, "", "  ")
-	if err != nil {
-		return err
+	if after, err := parity.TreeCommit("."); err != nil || after != stamp.Commit {
+		return fmt.Errorf("the tree changed during the run (%s, now %s %v): results not written", stamp.Commit, after, err)
 	}
-	if err := os.WriteFile(out, append(b, '\n'), 0o644); err != nil {
+	stamp.Results = results
+	if err := writeResults(out, stamp); err != nil {
 		return err
 	}
 	if runErr != nil {
@@ -90,6 +98,14 @@ func run(corpus, ref, disgo, pg, out, volatile, idkeys, rebrandPath string) erro
 		os.Exit(1)
 	}
 	return nil
+}
+
+func writeResults(out string, f harness.ResultsFile) error {
+	b, err := json.MarshalIndent(f, "", "  ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(out, append(b, '\n'), 0o644)
 }
 
 // withHooks adds the per-side drain, reset and settings hooks: the
@@ -116,6 +132,24 @@ func withHooks(cfg harness.Config) harness.Config {
 		return postJSON(ctx, disgo+"/__test/settings", values)
 	}
 	return cfg
+}
+
+// stampFor stamps the results: the commit of the tree (parity.TreeCommit),
+// which the Disgo binary must report too, and the corpus fingerprint.
+func stampFor(ctx context.Context, corpus, disgo string) (harness.ResultsFile, error) {
+	commit, err := parity.TreeCommit(".")
+	if err != nil {
+		return harness.ResultsFile{}, err
+	}
+	built, err := disgoRevision(ctx, disgo)
+	if err != nil {
+		return harness.ResultsFile{}, err
+	}
+	if built != commit {
+		return harness.ResultsFile{}, fmt.Errorf("disgo reports build %q, the tree is %q: rebuild it (oracle/bin/ci)", built, commit)
+	}
+	sum, err := harness.CorpusSHA256(corpus)
+	return harness.ResultsFile{Commit: commit, DisgoCommit: built, CorpusSHA256: sum}, err
 }
 
 func migrationNames() []string {

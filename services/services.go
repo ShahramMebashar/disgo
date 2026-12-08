@@ -40,7 +40,7 @@ func New(env *config.Env, app *laravel.App) Services {
 	revision := buildinfo.Revision()
 	if revision == "" {
 		if env.String("APP_ENV", "production") == "production" {
-			panic("disgo: cannot start: no build revision; build with -ldflags \"-X app/buildinfo.Commit=$(git describe --always --dirty)\" or from a git checkout")
+			panic("disgo: cannot start: no build revision; build with -ldflags \"-X app/buildinfo.Commit=$(go run ./cmd/parity commit)\" or from a git checkout")
 		}
 		revision = "dev"
 	}

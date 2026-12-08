@@ -3,6 +3,8 @@
 package harness
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -143,4 +145,41 @@ func validateCase(f string, c *Case) error {
 		return fmt.Errorf("%s: case %q compares nothing", f, c.ID)
 	}
 	return nil
+}
+
+// CorpusSHA256 fingerprints the corpus in dir: every case file's path
+// (relative, slash-separated) and contents, in path order.
+func CorpusSHA256(dir string) (string, error) {
+	var files []string
+	err := filepath.WalkDir(dir, func(p string, d os.DirEntry, err error) error {
+		if err == nil && !d.IsDir() && (strings.HasSuffix(p, ".yaml") || strings.HasSuffix(p, ".yml")) {
+			files = append(files, p)
+		}
+		return err
+	})
+	if err != nil {
+		return "", err
+	}
+	sort.Strings(files)
+	h := sha256.New()
+	for _, f := range files {
+		b, err := os.ReadFile(f)
+		if err != nil {
+			return "", err
+		}
+		rel, _ := filepath.Rel(dir, f)
+		h.Write(fmt.Appendf(nil, "%s\x00%d\x00", filepath.ToSlash(rel), len(b)))
+		h.Write(b)
+	}
+	return hex.EncodeToString(h.Sum(nil)), nil
+}
+
+// ResultsFile is what cmd/diffcheck writes: the results stamped with the
+// commit they stand for (parity.TreeCommit), the commit the Disgo binary
+// reported, and the corpus they ran.
+type ResultsFile struct {
+	Commit       string   `json:"commit"`
+	DisgoCommit  string   `json:"disgo_commit"`
+	CorpusSHA256 string   `json:"corpus_sha256"`
+	Results      []Result `json:"results"`
 }

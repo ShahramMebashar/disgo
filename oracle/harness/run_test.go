@@ -213,3 +213,21 @@ func TestJudgeRecordsStatuses(t *testing.T) {
 		t.Fatalf("%+v", r)
 	}
 }
+
+func TestCorpusSHA256CoversNamesAndContents(t *testing.T) {
+	d := t.TempDir()
+	write(t, filepath.Join(d, "a/x.yaml"), "id: x\n")
+	first, err := CorpusSHA256(d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	write(t, filepath.Join(d, "a/x.yaml"), "id: y\n")
+	second, _ := CorpusSHA256(d)
+	if err := os.Rename(filepath.Join(d, "a/x.yaml"), filepath.Join(d, "a/z.yaml")); err != nil {
+		t.Fatal(err)
+	}
+	third, _ := CorpusSHA256(d)
+	if first == second || second == third {
+		t.Fatalf("hash ignores contents or names: %s %s %s", first, second, third)
+	}
+}

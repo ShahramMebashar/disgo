@@ -22,6 +22,30 @@ type Evidence struct {
 	Failures       []string            // tests that failed in the go test run
 	Orphans        []string            // file:line of parity markers not attached to a Test func
 	BenchUnits     []string            // unit ids of benchmarked endpoints (empty without -bench-json)
+	// Stamps are the commits the test and oracle results stand for, and
+	// the corpus fingerprint the oracle ran (see Stale).
+	TestCommit, OracleCommit, OracleCorpus string
+}
+
+// Stale lists why the test and oracle evidence cannot stand for HEAD at
+// root (StampStale) or the corpus in corpusDir.
+func (ev Evidence) Stale(root, corpusDir string) ([]string, error) {
+	var out []string
+	for _, s := range [][2]string{{"test", ev.TestCommit}, {"oracle", ev.OracleCommit}} {
+		ps, err := StampStale(root, s[0], s[1])
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, ps...)
+	}
+	sum, err := harness.CorpusSHA256(corpusDir)
+	if err != nil {
+		return nil, err
+	}
+	if ev.OracleCorpus != sum {
+		out = append(out, fmt.Sprintf("oracle results ran corpus %q, %s is %q now: rerun `make ci-oracle`", ev.OracleCorpus, corpusDir, sum))
+	}
+	return out, nil
 }
 
 // BenchResult is one endpoint's benchmark outcome.
@@ -143,10 +167,15 @@ func scan(repoRoot string) (map[string][]string, []string, error) {
 }
 
 type testEvent struct {
-	Action, Package, Test string
+	Action, Package, Test, Output string
 }
 
+// StampAction is the Action of the event `parity test` writes first in
+// test.json: its Output is the commit the run stands for (TreeCommit).
+const StampAction = "stamp"
+
 type testResults struct {
+	stamp   string
 	passed  map[string]bool
 	failed  []string
 	badPkgs map[string]bool
@@ -169,17 +198,7 @@ func readTestResults(path string) (testResults, error) {
 			continue
 		}
 		noteSubtest(e, hasSub, subPassed)
-		switch {
-		case e.Test == "" && e.Action == "pass" && e.Package != "":
-			r.pkgPass++
-		case e.Test == "" && e.Action == "fail" && e.Package != "":
-			r.badPkgs[e.Package] = true
-			r.failed = append(r.failed, e.Package+" (package failed)")
-		case e.Action == "pass":
-			r.passed[e.Package+"."+e.Test] = true
-		case e.Action == "fail":
-			r.failed = append(r.failed, e.Package+"."+e.Test)
-		}
+		r.add(e)
 	}
 	for id := range r.passed {
 		if hasSub[id] && !subPassed[id] {
@@ -188,6 +207,23 @@ func readTestResults(path string) (testResults, error) {
 	}
 	sort.Strings(r.failed)
 	return r, sc.Err()
+}
+
+// add records one go test -json event (or the stamp).
+func (r *testResults) add(e testEvent) {
+	switch {
+	case e.Action == StampAction:
+		r.stamp = e.Output
+	case e.Test == "" && e.Action == "pass" && e.Package != "":
+		r.pkgPass++
+	case e.Test == "" && e.Action == "fail" && e.Package != "":
+		r.badPkgs[e.Package] = true
+		r.failed = append(r.failed, e.Package+" (package failed)")
+	case e.Action == "pass":
+		r.passed[e.Package+"."+e.Test] = true
+	case e.Action == "fail":
+		r.failed = append(r.failed, e.Package+"."+e.Test)
+	}
 }
 
 type oracleCase struct {
@@ -217,7 +253,7 @@ func LoadEvidence(repoRoot, testJSON, oracleJSON, corpusDir string) (Evidence, e
 	if tr.pkgPass == 0 {
 		return ev, fmt.Errorf("%s: no passing package events; empty or wrong go test -json file", testJSON)
 	}
-	ev.Failures = tr.failed
+	ev.Failures, ev.TestCommit = tr.failed, tr.stamp
 	for id, tests := range ev.Markers {
 		for _, t := range tests {
 			if tr.passed[t] && !tr.badPkgs[strings.TrimSuffix(t, t[strings.LastIndex(t, "."):])] {
@@ -229,10 +265,16 @@ func LoadEvidence(repoRoot, testJSON, oracleJSON, corpusDir string) (Evidence, e
 	if err != nil {
 		return ev, err
 	}
-	var cases []oracleCase
-	if err := json.Unmarshal(b, &cases); err != nil {
-		return ev, err
+	var file struct {
+		Commit       string       `json:"commit"`
+		CorpusSHA256 string       `json:"corpus_sha256"`
+		Results      []oracleCase `json:"results"`
 	}
+	if err := json.Unmarshal(b, &file); err != nil {
+		return ev, fmt.Errorf("%s: %w (want cmd/diffcheck's stamped results)", oracleJSON, err)
+	}
+	cases := file.Results
+	ev.OracleCommit, ev.OracleCorpus = file.Commit, file.CorpusSHA256
 	corpus, err := harness.LoadCorpus(corpusDir)
 	if err != nil {
 		return ev, err
@@ -302,6 +344,10 @@ func applyOracle(ev *Evidence, cases []oracleCase) {
 			}
 		}
 	}
+	if !hasNegative(cases) {
+		ev.Failures = append(ev.Failures, "oracle results have no negative control (an expect: mismatch case)")
+		return
+	}
 	if negFailed {
 		return
 	}
@@ -310,6 +356,15 @@ func applyOracle(ev *Evidence, cases []oracleCase) {
 			ev.Proven[id] = true
 		}
 	}
+}
+
+func hasNegative(cases []oracleCase) bool {
+	for _, c := range cases {
+		if c.Expect == "mismatch" {
+			return true
+		}
+	}
+	return false
 }
 
 // Effective caps a unit's claimed status by the evidence.

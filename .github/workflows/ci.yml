@@ -60,10 +60,8 @@ jobs:
         with:
           version: v2.15.0
           args: --build-tags disgotest
-      - name: Test (default build, race, JSON for parity)
-        run: |
-          set -o pipefail
-          go test -race -json ./... > test.json
+      - name: Test (default build, race, stamped JSON for parity)
+        run: go run ./cmd/parity test -out test.json -- -race ./...
       - name: Test (-tags disgotest)
         run: go test -tags disgotest ./...
       - uses: actions/upload-artifact@v4
@@ -121,6 +119,13 @@ jobs:
         with:
           name: playwright-report
           path: e2e/playwright-report
+          if-no-files-found: ignore
+      # The stamped report parity gate reads (-e2e-json).
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-results
+          path: e2e-results.json
           if-no-files-found: ignore
 
   cook-corpus-check:

@@ -1,4 +1,4 @@
-.PHONY: test lint cover ci ci-oracle ci-e2e oracle-up oracle-snapshot oracle-routes oracle-volume-small spike-cook e2e bench bench-quick bench-dbtime
+.PHONY: test lint cover ci ci-oracle ci-e2e ci-templates oracle-up oracle-snapshot oracle-routes oracle-volume-small spike-cook e2e bench bench-quick bench-dbtime
 
 test:
 	go test ./...
@@ -16,6 +16,9 @@ cover:
 
 # Needs _reference/discourse (oracle/bin/fetch-reference makes a sparse one)
 # and the oracle container (vendorassets -check reads the pinned image).
+# test.json and oracle-results.json carry the commit they stand for
+# (`parity commit`); parity check refuses them once code changed since,
+# so run `make ci-oracle` at the same commit first.
 ci:
 	go vet ./...
 	go vet -tags disgotest ./...
@@ -23,7 +26,7 @@ ci:
 	go run ./cmd/vendorassets -check
 	golangci-lint run
 	golangci-lint run --build-tags disgotest
-	bash -o pipefail -c 'go test -p 4 -race -json ./... > test.json'
+	go run ./cmd/parity test -out test.json -- -p 4 -race ./...
 	go test -p 4 -tags disgotest ./...
 	go run ./cmd/parity check -test-json test.json -oracle-json oracle-results.json $$([ -f bench-results.json ] && echo -bench-json bench-results.json)
 
@@ -32,6 +35,10 @@ ci-oracle:
 
 oracle-up:
 	oracle/bin/up
+
+# Every template the corpus, e2e and bench read (what CI's oracle action builds).
+ci-templates:
+	oracle/bin/ci-templates
 
 oracle-snapshot:
 	oracle/bin/snapshot
@@ -50,7 +57,8 @@ spike-cook:
 	/tmp/cookspike -no-reset -engines v8go -recycle 1000 -soak 100000 -corpus cook/corpus/generated.jsonl -out spike/cook/soak-v8go-recycle1000.json
 	/tmp/cookspike -no-reset -engines v8go -recycle 250 -soak 100000 -corpus cook/corpus/generated.jsonl -out spike/cook/soak-v8go-recycle250.json
 
-# Playwright end-to-end (reference + Disgo); needs Docker.
+# Playwright end-to-end (reference + Disgo); needs Docker. Writes the
+# stamped report e2e-results.json, which parity gate requires (-e2e-json).
 e2e: ci-e2e
 
 ci-e2e:
@@ -62,7 +70,7 @@ ci-e2e:
 # docs/parity/bench-M1.md. Needs Docker.
 # DISGO_COMMIT labels the image; cmd/bench refuses an image whose label is
 # not the commit it records.
-bench: export DISGO_COMMIT = $(shell git describe --always --dirty --abbrev=40)
+bench: export DISGO_COMMIT = $(shell go run ./cmd/parity commit)
 bench: export DISGO_TAGS =
 bench:
 	cd oracle && docker compose --profile bench up -d --build disgo-bench discourse-bench
@@ -71,7 +79,7 @@ bench:
 
 # Smoke run (3 runs, 8s, 5s warm-up): writes bench-quick.json and
 # bench-quick.md, which never back a gate.
-bench-quick: export DISGO_COMMIT = $(shell git describe --always --dirty --abbrev=40)
+bench-quick: export DISGO_COMMIT = $(shell go run ./cmd/parity commit)
 bench-quick: export DISGO_TAGS =
 bench-quick:
 	cd oracle && docker compose --profile bench up -d --build disgo-bench discourse-bench
@@ -81,7 +89,7 @@ bench-quick:
 # Profiling run behind the profile: lines of bench/endpoints.yaml: the test
 # build (-tags disgotest) reports X-Disgo-DB-Time per response and cmd/bench
 # averages it. Writes bench-dbtime.json and docs/parity/bench-dbtime-M1.md (commit the report: parity check compares the profile: lines with it); neither backs a gate.
-bench-dbtime: export DISGO_COMMIT = $(shell git describe --always --dirty --abbrev=40)
+bench-dbtime: export DISGO_COMMIT = $(shell go run ./cmd/parity commit)
 bench-dbtime:
 	cd oracle && DISGO_TAGS=disgotest docker compose --profile bench up -d --build disgo-bench discourse-bench
 	cd oracle && docker compose --profile bench build bench-runner

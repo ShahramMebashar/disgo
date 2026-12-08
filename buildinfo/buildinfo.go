@@ -6,7 +6,7 @@ import "runtime/debug"
 
 // Commit is set at build time:
 //
-//	go build -ldflags "-X app/buildinfo.Commit=$(git describe --always --dirty)"
+//	go build -ldflags "-X app/buildinfo.Commit=$(go run ./cmd/parity commit)"
 var Commit string
 
 // Revision is Commit, else the VCS revision Go stamped into the binary, else

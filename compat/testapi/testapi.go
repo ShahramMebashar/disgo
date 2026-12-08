@@ -17,6 +17,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/compat/exceptions"
+	"app/services"
 	"app/store/categories"
 	storesettings "app/store/settings"
 )
@@ -77,6 +78,12 @@ func flush(r *web.Request) error {
 		return err
 	}
 	return redis.From(r.Context()).FlushDB(r.Context()).Err()
+}
+
+// Build reports the build revision (buildinfo.Revision), so the oracle
+// harness can check the binary it diffs is the commit it stamps.
+func Build(r *web.Request) *web.Response {
+	return web.JSON(map[string]string{"revision": services.From(r.Context()).Revision})
 }
 
 // NotFoundExtras answers the not-found JSON with the page as extras.html,

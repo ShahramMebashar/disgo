@@ -6,6 +6,8 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+
+	"app/oracle/harness"
 )
 
 func set(ids ...string) map[string]bool {
@@ -61,7 +63,7 @@ func TestLoadEvidenceRejectsResultsNotMatchingCorpus(t *testing.T) {
 			write(t, filepath.Join(d, "t.json"), `{"Action":"pass","Package":"app/x","Test":"TestA"}
 {"Action":"pass","Package":"app/x"}
 `)
-			write(t, filepath.Join(d, "o.json"), tc.results)
+			write(t, filepath.Join(d, "o.json"), stamped(tc.results))
 			writeCase(t, d, "c1", "u1", "match")
 			writeCase(t, d, "c2", "u1", "match")
 			ev, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json"), filepath.Join(d, "corpus"))
@@ -87,12 +89,12 @@ func TestLoadEvidenceNegativeControlsNeverProve(t *testing.T) {
 {"Action":"pass","Package":"app/x"}
 not json
 `)
-	write(t, filepath.Join(d, "o.json"), `[
+	write(t, filepath.Join(d, "o.json"), stamped(`[
 {"case":"c1","units":["u1"],"expect":"match","pass":true},
 {"case":"c2","units":["u2"],"expect":"match","pass":true},
 {"case":"c3","units":["u2"],"expect":"match","pass":false},
 {"case":"c4","units":["u3"],"expect":"match","pass":true},
-{"case":"neg","units":["u4"],"expect":"mismatch","pass":true}]`)
+{"case":"neg","units":["u4"],"expect":"mismatch","pass":true}]`))
 	ev, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json"), filepath.Join(d, "corpus"))
 	if err != nil {
 		t.Fatal(err)
@@ -127,6 +129,11 @@ func TestEffectiveCapsClaimByEvidence(t *testing.T) {
 	}
 }
 
+// stamped wraps oracle results as cmd/diffcheck writes them.
+func stamped(results string) string {
+	return `{"commit":"x","corpus_sha256":"y","results":` + results + `}`
+}
+
 func emptyCorpus(t *testing.T, d string) string {
 	t.Helper()
 	c := filepath.Join(d, "corpus")
@@ -141,7 +148,7 @@ func loadFix(t *testing.T, testJSON, oracle string) Evidence {
 	d := t.TempDir()
 	write(t, filepath.Join(d, "x/a_test.go"), "package x\n// parity:u1\nfunc TestA(t *testing.T) {}\n")
 	write(t, filepath.Join(d, "t.json"), testJSON)
-	write(t, filepath.Join(d, "o.json"), oracle)
+	write(t, filepath.Join(d, "o.json"), stamped(oracle))
 	ev, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json"), emptyCorpus(t, d))
 	if err != nil {
 		t.Fatal(err)
@@ -161,7 +168,7 @@ func TestPackageLevelFailureIsRecordedAndDropsTested(t *testing.T) {
 func TestTestJSONWithoutPackagePassIsRejected(t *testing.T) {
 	d := t.TempDir()
 	write(t, filepath.Join(d, "t.json"), "")
-	write(t, filepath.Join(d, "o.json"), "[]")
+	write(t, filepath.Join(d, "o.json"), stamped("[]"))
 	if _, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json"), emptyCorpus(t, d)); err == nil {
 		t.Fatal("want error")
 	}
@@ -256,5 +263,58 @@ func TestAddBenchFileReadsResultsAndRejectsMissing(t *testing.T) {
 	}
 	if err := ev.AddBenchFile(filepath.Join(t.TempDir(), "none.json")); err == nil {
 		t.Fatal("missing file must error")
+	}
+}
+
+func TestOracleResultsMustBeStamped(t *testing.T) {
+	d := t.TempDir()
+	write(t, filepath.Join(d, "t.json"), passA+`{"Action":"pass","Package":"app/x"}`+"\n")
+	write(t, filepath.Join(d, "o.json"), "[]")
+	if _, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json"), emptyCorpus(t, d)); err == nil {
+		t.Fatal("an unstamped results array must be refused")
+	}
+}
+
+func TestOracleResultsNeedANegativeControl(t *testing.T) {
+	d := t.TempDir()
+	writeCase(t, d, "c1", "u1", "match")
+	write(t, filepath.Join(d, "x/a_test.go"), "package x\n// parity:u1\nfunc TestA(t *testing.T) {}\n")
+	write(t, filepath.Join(d, "t.json"), passA+`{"Action":"pass","Package":"app/x"}`+"\n")
+	write(t, filepath.Join(d, "o.json"), stamped(`[{"case":"c1","units":["u1"],"expect":"match","pass":true}]`))
+	ev, err := LoadEvidence(d, filepath.Join(d, "t.json"), filepath.Join(d, "o.json"), filepath.Join(d, "corpus"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(ev.Proven) != 0 || !strings.Contains(strings.Join(ev.Failures, ","), "no negative control") {
+		t.Fatalf("%+v", ev)
+	}
+}
+
+// The test and oracle stamps must stand for HEAD and the oracle the corpus
+// as it is now.
+func TestEvidenceStale(t *testing.T) {
+	d, run, _, _ := newRepo(t)
+	corpus := filepath.Join(d, "oracle/corpus")
+	write(t, filepath.Join(corpus, "a.yaml"), "id: a\n")
+	run("add", ".")
+	run("commit", "-qm", "corpus")
+	head := run("rev-parse", "HEAD")
+	sum, _ := harness.CorpusSHA256(corpus)
+	ev := Evidence{TestCommit: head, OracleCommit: head, OracleCorpus: sum}
+	if ps, err := ev.Stale(d, corpus); err != nil || len(ps) != 0 {
+		t.Fatalf("fresh evidence: %v %v", ps, err)
+	}
+	ev.TestCommit = ""
+	ev.OracleCorpus = "other"
+	ps, _ := ev.Stale(d, corpus)
+	if len(ps) != 2 || !strings.Contains(ps[0], "test") || !strings.Contains(ps[1], "corpus") {
+		t.Fatalf("stale evidence: %v", ps)
+	}
+}
+
+func TestTestJSONStampIsRead(t *testing.T) {
+	ev := loadFix(t, `{"Action":"stamp","Output":"abc"}`+"\n"+passA+`{"Action":"pass","Package":"app/x"}`+"\n", `[]`)
+	if ev.TestCommit != "abc" || ev.OracleCommit != "x" || ev.OracleCorpus != "y" {
+		t.Fatalf("%+v", ev)
 	}
 }

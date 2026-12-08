@@ -54,30 +54,7 @@ func NormalizeJSON(raw []byte, ids *IDMap, idKeys map[string]string, volatile []
 func (n normalizer) value(v any, selfTable string) any {
 	switch x := v.(type) {
 	case map[string]any:
-		out := make(map[string]any, len(x))
-		for k, e := range x {
-			if tbl := n.idKeys[k]; tbl != "" {
-				if s, ok := symbolFor(n.ids, tbl, e); ok {
-					out[k] = s
-					continue
-				}
-			}
-			if k == "id" && selfTable != "" {
-				if s, ok := symbolFor(n.ids, selfTable, e); ok {
-					out[k] = s
-					continue
-				}
-			}
-			if n.volatile[k] {
-				out[k] = VolatileValue(e)
-				continue
-			}
-			out[k] = n.value(e, "")
-			if setKeys[k] {
-				sortByID(out[k])
-			}
-		}
-		return out
+		return n.object(x, selfTable)
 	case []any:
 		out := make([]any, len(x))
 		for i, e := range x {
@@ -93,6 +70,33 @@ func (n normalizer) value(v any, selfTable string) any {
 		}
 	}
 	return v
+}
+
+// object normalizes each member; selfTable names the table whose ids the
+// object's own "id" is (a DB row), "" for none.
+func (n normalizer) object(x map[string]any, selfTable string) map[string]any {
+	out := make(map[string]any, len(x))
+	for k, e := range x {
+		tbl := n.idKeys[k]
+		if k == "id" && selfTable != "" {
+			tbl = selfTable
+		}
+		if tbl != "" {
+			if s, ok := symbolFor(n.ids, tbl, e); ok {
+				out[k] = s
+				continue
+			}
+		}
+		if n.volatile[k] {
+			out[k] = VolatileValue(e)
+			continue
+		}
+		out[k] = n.value(e, "")
+		if setKeys[k] {
+			sortByID(out[k])
+		}
+	}
+	return out
 }
 
 // tsRe is an ISO-8601 timestamp, its fraction and zone captured.

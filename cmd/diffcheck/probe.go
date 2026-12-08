@@ -65,3 +65,24 @@ func probeTestAPI(ctx context.Context, disgoURL string) error {
 	}
 	return err
 }
+
+// disgoRevision is the build revision the Disgo test build reports.
+func disgoRevision(ctx context.Context, disgoURL string) (string, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, disgoURL+"/__test/build", nil)
+	if err != nil {
+		return "", err
+	}
+	resp, err := httpClient.Do(req)
+	if err != nil {
+		return "", err
+	}
+	defer func() { _ = resp.Body.Close() }()
+	var b struct {
+		Revision string `json:"revision"`
+	}
+	if resp.StatusCode != http.StatusOK {
+		return "", fmt.Errorf("GET %s/__test/build: status %d", disgoURL, resp.StatusCode)
+	}
+	err = json.NewDecoder(resp.Body).Decode(&b)
+	return b.Revision, err
+}

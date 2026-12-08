@@ -14,6 +14,10 @@ func TestDrainReturnsZeroOnSyncQueue(t *testing.T) {
 	tests.New(t).Post("/__test/drain", nil).AssertOK().AssertSee(`"drained":0`)
 }
 
+func TestBuildReportsTheRevision(t *testing.T) {
+	tests.New(t).Get("/__test/build").AssertOK().AssertSee(`"revision":`)
+}
+
 func TestResetReturnsOK(t *testing.T) {
 	tests.New(t).Post("/__test/reset", nil).AssertOK().AssertSee(`"reset":true`)
 }

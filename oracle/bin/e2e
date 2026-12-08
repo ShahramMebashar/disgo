@@ -15,9 +15,12 @@ has_db() { [ -n "$(psql -tAc "select 1 from pg_database where datname='$1'" | tr
 # A fresh volume has no snapshot or fixture template yet.
 has_db disgo_snapshot || oracle/bin/snapshot
 has_db disgo_fx_basic || oracle/bin/fixture basic
+has_db disgo_vol_small || { echo "e2e: no disgo_vol_small template: run oracle/bin/ci-templates" >&2; exit 1; }
 
 work="$(mktemp -d)"
-go build -tags disgotest -ldflags "-X app/buildinfo.Commit=$(git describe --always --dirty)" -o "$work/disgo" .
+# The report is stamped with the commit the run began at (parity stamp).
+commit="$(go run ./cmd/parity commit)"
+go build -tags disgotest -ldflags "-X app/buildinfo.Commit=$commit" -o "$work/disgo" .
 go build -o "$work/fixture" ./cmd/fixture
 export DISGO_FIXTURE_BIN="$work/fixture"
 
@@ -48,7 +51,11 @@ if [ -z "$ready" ]; then
 fi
 
 set +e
+: >e2e/playwright-results.json # a run that writes no report leaves nothing to stamp
 (cd e2e && npx playwright test)
 rc=$?
 [ "$rc" -eq 0 ] || { echo "--- disgo log tail ---" >&2; tail -20 "$work/disgo.log" >&2; }
+set -e
+# Stamp whatever ran: parity gate refuses a report with a failure.
+go run ./cmd/parity stamp -commit "$commit" -in e2e/playwright-results.json -out e2e-results.json
 exit "$rc"

@@ -19,7 +19,10 @@ export QUEUE_CONNECTION=sync
 # Disgo shares the oracle's Redis server but not its database (the reference
 # uses db 0, the bench containers 2 and 3); /__test/reset flushes Disgo's.
 export REDIS_URL="redis://127.0.0.1:56379" REDIS_DB=4 REDIS_CACHE_DB=5
-go build -tags disgotest -ldflags "-X app/buildinfo.Commit=$(git describe --always --dirty)" -o "${TMPDIR:-/tmp}/disgo-ci" .
+# cmd/diffcheck stamps the results with this commit and refuses a binary
+# that reports another.
+commit="$(go run ./cmd/parity commit)"
+go build -tags disgotest -ldflags "-X app/buildinfo.Commit=$commit" -o "${TMPDIR:-/tmp}/disgo-ci" .
 go run . migrate --force
 
 "${TMPDIR:-/tmp}/disgo-ci" >"${TMPDIR:-/tmp}/disgo-ci.log" 2>&1 &
