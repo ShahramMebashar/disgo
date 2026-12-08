@@ -13,13 +13,25 @@
 # M1+ read endpoints (topic lists, topic pages) bench against vol_small, built with
 #   oracle/bin/volume small --seed 1 --users 200 --topics 1000 --posts 10000
 - {unit: "route:GET /srv/status", method: GET, path: /srv/status, fixture: snapshot}
-- {unit: "route:GET /latest.:format", method: GET, path: /latest.json, fixture: vol_small, profile: "db 20%: anonymous-cache hit: one settings fingerprint query, then the Redis read of the stored body (48 KB); in-network"}
-- {unit: "route:GET /c/*category_slug_path_with_id/l/latest", method: GET, path: /c/general/4/l/latest.json, fixture: vol_small, profile: "db 20%: anonymous-cache hit: one settings fingerprint query, then the Redis read of the stored body (2 KB); in-network"}
-- {unit: "route:GET /top.:format", method: GET, path: /top.json, fixture: vol_small, profile: "db 20%: anonymous-cache hit: one settings fingerprint query, then the Redis read of the stored body (82 KB); in-network"}
-- {unit: "route:GET /latest", method: GET, path: /latest, fixture: vol_small, profile: "db 10%: anonymous-cache hit of the 248 KB browser page: Redis read of the body and the CSP-nonce/track-view placeholder swap over it, one settings fingerprint query; in-network"}
-- {unit: "route:GET /site", method: GET, path: /site.json, fixture: vol_small, profile: "db 60%: store/site.DataVersion fingerprint (md5 over categories, settings, groups, themes, flags) per request, then the Redis read of the 70 KB site_json"}
+# Topic lists (M1 Task 9).
+- {unit: "route:GET /latest.:format", method: GET, path: /latest.json, fixture: vol_small}
+- {unit: "route:GET /c/*category_slug_path_with_id/l/latest", method: GET, path: /c/general/4/l/latest.json, fixture: vol_small}
+- {unit: "route:GET /top.:format", method: GET, path: /top.json, fixture: vol_small}
+- {unit: "route:GET /latest", method: GET, path: /latest, fixture: vol_small}
+- {unit: "route:GET /", method: GET, path: /, fixture: vol_small}
+# Site data and the categories page (M1 Tasks 5, 10).
+- {unit: "route:GET /site", method: GET, path: /site.json, fixture: vol_small}
+- {unit: "route:GET /categories.:format", method: GET, path: /categories.json, fixture: vol_small}
+- {unit: "action:categories#index", method: GET, path: /categories, fixture: vol_small}
+# Topic view (M1 Task 11): the JSON the Ember topic route fetches and the browser page.
+- {unit: "route:GET /t/:topic_id.:format", method: GET, path: /t/8.json, fixture: vol_small}
+- {unit: "route:GET /t/:slug/:topic_id", method: GET, path: /t/topic-elit-incididunt-labore-sit-magna-2/8, fixture: vol_small}
+# Public profiles (M1 Task 12): the profile, its summary tab and its activity stream.
+- {unit: "route:GET /u/:username.json", method: GET, path: /u/user1.json, fixture: vol_small}
+- {unit: "route:GET /u/:username/summary", method: GET, path: /u/user1/summary.json, fixture: vol_small}
+- {unit: "route:GET /user_actions", method: GET, path: '/user_actions.json?offset=0&username=user1&filter=4,5', fixture: vol_small}
 - {unit: "route:GET /about", method: GET, path: /about.json, fixture: vol_small}
 # Crawler-view HTML (M1 Task 13, ADR 0006): the crawler layout, benched with a crawler user agent.
 - {unit: "action:list#latest", method: GET, path: /latest, fixture: vol_small, user_agent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
-- {unit: "route:GET /t/:slug/:topic_id", method: GET, path: /t/topic-elit-incididunt-labore-sit-magna-2/8, fixture: vol_small, user_agent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
+- {unit: "action:topics#show", method: GET, path: /t/topic-elit-incididunt-labore-sit-magna-2/8, fixture: vol_small, user_agent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
 - {unit: "route:GET /categories", method: GET, path: /categories, fixture: vol_small, user_agent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
