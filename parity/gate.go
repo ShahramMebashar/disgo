@@ -100,7 +100,7 @@ func gateReport(m Milestone, c counts) string {
 	b.WriteString("| " + tableHead)
 	b.WriteString("|---|---|---|---|---|---|---|---|\n")
 	fmt.Fprintf(&b, "| %d | %d | %d | %d | %d | %d | %d | %d |\n", c.total, c.todo, c.inProg, c.ported, c.tested, c.proven, c.deferred, c.upstream)
-	b.WriteString("\n## Benchmarks\n\nNo benchmark numbers recorded; the benchmark harness arrives in M0b.\n")
+	fmt.Fprintf(&b, "\n## Benchmarks\n\nThe gate's in-network bench run (`make bench`, ADR 0006) is reported in `docs/parity/bench-%s.md`.\n", m.ID)
 	return b.String()
 }
 

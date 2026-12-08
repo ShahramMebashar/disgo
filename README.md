@@ -6,7 +6,7 @@ Derived from Discourse (© Civilized Discourse Construction Kit, Inc.); not affi
 
 ## Status
 
-Pre-alpha. Work is at milestone M0b. See [PROGRESS.md](PROGRESS.md) for what is ported, in progress or remaining.
+Pre-alpha. Milestone M1 (anonymous read-only forum) is built and awaits its gate sign-off (`parity/gates/M1.md`): an anonymous visitor browses a seeded forum in the rebranded Discourse Ember UI served by Disgo. See [PROGRESS.md](PROGRESS.md) for what is ported, in progress or remaining, and `docs/parity/bench-M1.md` for the first public benchmarks.
 
 ## Reference pin
 
@@ -44,7 +44,7 @@ cp .env.example .env   # then set DATABASE_URL
 createdb laravel
 make test              # go test ./...
 make lint              # golangci-lint, default build and -tags disgotest
-make ci                # vet + lint (both builds), race tests (test.json), -tags disgotest tests, parity check
+make ci                # vet + generated-file checks + lint (both builds), race tests (test.json), -tags disgotest tests, parity check
 make cover             # per-package coverage, including tests/feature
 ```
 
@@ -54,7 +54,7 @@ Behind a reverse proxy, `TRUSTED_PROXIES` (comma-separated IPs or CIDRs, `*`, or
 
 Disgo has no public project page yet. Links to it use the placeholder `https://example.invalid/disgo`. Set the real project URL in `project_url` of `oracle/rebrand.yaml` and in `buildinfo.ProjectURL`, then revendor; see `docs/branding-exceptions.md`.
 
-`make ci` needs `oracle-results.json` from `make ci-oracle`; it passes `bench-results.json` to the parity check when present.
+`make ci` needs `oracle-results.json` from `make ci-oracle`, `_reference/discourse` (`oracle/bin/fetch-reference` makes a sparse one at the pinned commit) and the oracle container (for `vendorassets -check`); it passes `bench-results.json` to the parity check when present.
 
 Oracle (reference Discourse in Docker, test-only):
 
@@ -64,7 +64,8 @@ make oracle-snapshot   # snapshot its migrated database as template disgo_snapsh
 oracle/bin/fixture basic   # template disgo_fx_basic from fixtures/basic.yaml
 make ci-oracle         # run the diff suite; writes oracle-results.json
 make ci-e2e            # Playwright against reference and Disgo (alias: make e2e)
-make bench             # Spec §9 p95 gate; writes bench-results.json and docs/parity/bench-M0b.md
+make bench             # Spec §9 p95 gate (ADR 0006); writes bench-results.json and docs/parity/bench-M1.md
+make bench-dbtime      # test build: averages X-Disgo-DB-Time per endpoint, the evidence behind profile: lines
 ```
 
 Bulk volume data (Spec §8; `docs/parity/volume.md`), selected as fixture `vol_<name>`:
