@@ -55,10 +55,11 @@ func newHandler(r *web.Request, route string) (*handler, error) {
 func (h *handler) username() string { return strings.TrimSuffix(h.r.PathValue("username"), ".json") }
 
 // noindex is UsersController's add_noindex_header, which only show and
-// summary (of the ported actions) run: on a GET, noindex_header_value,
+// summary (of the ported actions) run: on a GET (request.get? is false for
+// a HEAD), noindex_header_value,
 // "noindex, nofollow" while the site is kept out of search engines.
 func (h *handler) noindex() [][2]string {
-	if h.route != "users/show" && h.route != "users/summary" || (h.r.Method != http.MethodGet && h.r.Method != http.MethodHead) {
+	if h.route != "users/show" && h.route != "users/summary" || h.r.Method != http.MethodGet {
 		return nil
 	}
 	if !h.s.Bool("allow_index_in_robots_txt") {

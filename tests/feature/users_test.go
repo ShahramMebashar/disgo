@@ -397,3 +397,16 @@ func TestProfileNoindexFollowsTheSiteSetting(t *testing.T) {
 	c.Get("/u/alice.json").AssertOK().AssertHeader("X-Robots-Tag", "noindex, nofollow")
 	c.Get("/u/alice/summary.json").AssertOK().AssertHeader("X-Robots-Tag", "noindex, nofollow")
 }
+
+// add_noindex_header checks request.get?, which is false for a HEAD.
+//
+// parity:action:users#show
+// parity:action:users#summary
+func TestProfileNoindexSkipsHead(t *testing.T) {
+	c := profileClient(t)
+	for _, p := range []string{"/u/alice", "/u/alice.json", "/u/alice/summary.json"} {
+		if got := c.Head(p).AssertOK().Header.Get("X-Robots-Tag"); got != "" {
+			t.Errorf("HEAD %s: X-Robots-Tag %q, want none", p, got)
+		}
+	}
+}
