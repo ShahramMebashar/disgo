@@ -329,11 +329,24 @@ func renderTopics(ctx context.Context, sh *layout.Shell, version string, t func(
 	}
 	lists := topicLists{PopularTitle: esc(t("page_not_found.popular_topics")),
 		RecentTitle: esc(t("page_not_found.recent_topics")), SeeMore: esc(t("page_not_found.see_more"))}
+	discoverable := func(l topics.Link) bool {
+		var c *category.Category
+		if l.CategoryID != nil {
+			if cat, ok := byID[*l.CategoryID]; ok {
+				c = &cat
+			}
+		}
+		return sh.Guardian.CanDiscoverTopic(l.Facts(c))
+	}
 	for _, l := range top {
-		lists.TopViewed = append(lists.TopViewed, link(l))
+		if discoverable(l) {
+			lists.TopViewed = append(lists.TopViewed, link(l))
+		}
 	}
 	for _, l := range recent {
-		lists.Recent = append(lists.Recent, link(l))
+		if discoverable(l) {
+			lists.Recent = append(lists.Recent, link(l))
+		}
 	}
 	var b strings.Builder
 	err = topicsTemplate.Execute(&b, lists)

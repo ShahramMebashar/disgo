@@ -11,16 +11,34 @@ import (
 
 	"go.laravel.com/db"
 
+	"app/domain/category"
 	"app/domain/guardian"
 	"app/store/categories"
 )
 
-// Link is what a topic link with a category badge reads.
+// Link is what a topic link with a category badge reads, with the row's
+// visibility facts.
 type Link struct {
-	ID         int64
-	Slug       string
-	FancyTitle string `db:"fancy_title"`
-	CategoryID *int64 `db:"category_id"`
+	ID             int64
+	Slug           string
+	FancyTitle     string `db:"fancy_title"`
+	CategoryID     *int64 `db:"category_id"`
+	UserID         *int64 `db:"user_id"`
+	Visible        bool
+	Deleted        bool
+	PrivateMessage bool `db:"private_message"`
+	SharedDraft    bool `db:"shared_draft"`
+}
+
+// Facts are the topic's visibility facts; c is its category, nil when it
+// has none or an unknown one.
+func (l Link) Facts(c *category.Category) guardian.TopicFacts {
+	f := guardian.TopicFacts{ID: l.ID, Category: c, Visible: l.Visible, Deleted: l.Deleted,
+		PrivateMessage: l.PrivateMessage, SharedDraft: l.SharedDraft}
+	if l.UserID != nil {
+		f.UserID = *l.UserID
+	}
+	return f
 }
 
 // RelativeURL is Topic#relative_url.
@@ -42,7 +60,9 @@ func listable(g *guardian.Guardian) (string, []any) {
 		and t.id not in (select topic_id from categories where topic_id is not null)`, args
 }
 
-const linkColumns = `select t.id, coalesce(t.slug, '') as slug, coalesce(t.fancy_title, t.title) as fancy_title, t.category_id from topics t`
+const linkColumns = `select t.id, coalesce(t.slug, '') as slug, coalesce(t.fancy_title, t.title) as fancy_title, t.category_id,
+	t.user_id, t.visible, t.deleted_at is not null as deleted, t.archetype = 'private_message' as private_message,
+	exists (select 1 from shared_drafts d where d.topic_id = t.id) as shared_draft from topics t`
 
 // TopViewed is TopicQuery.new(nil, except_topic_ids:).list_top_for("monthly")
 // .topics.first(10) for an anonymous visitor: topics with a positive monthly

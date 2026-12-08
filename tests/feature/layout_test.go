@@ -280,6 +280,28 @@ func TestNotFoundJSON(t *testing.T) {
 	c.Get("/no-such.json").AssertStatus(404).AssertHeader("Content-Type", "text/html; charset=utf-8")
 }
 
+// Each listed topic passes the guardian's discover check, built from its
+// row: a shared draft in a public category passes the SQL but not the guardian.
+//
+// parity:action:exceptions#not_found
+func TestNotFoundTopicsRecheckedByGuardian(t *testing.T) {
+	c := browser(t)
+	mustExec(t, c.Context(), `insert into categories (id, name, name_lower, slug, user_id, created_at, updated_at)
+		values (4, 'General', 'general', 'general', -1, now(), now())`)
+	mustExec(t, c.Context(), `insert into topics (id, title, slug, user_id, category_id, archetype, created_at, updated_at, last_post_user_id, bumped_at)
+		values (7, 'Open topic', 'open-topic', -1, 4, 'regular', now(), now(), -1, now()),
+		       (8, 'Draft topic', 'draft-topic', -1, 4, 'regular', now(), now(), -1, now())`)
+	mustExec(t, c.Context(), `insert into top_topics (topic_id, monthly_score) values (7, 1), (8, 2)`)
+	mustExec(t, c.Context(), `insert into shared_drafts (topic_id, category_id, created_at, updated_at) values (8, 4, now(), now())`)
+	body := c.Get("/no-such-page").AssertStatus(404).Body
+	if !strings.Contains(body, "/t/open-topic/7") {
+		t.Error("the open topic is not listed")
+	}
+	if strings.Contains(body, "/t/draft-topic/8") {
+		t.Error("the shared draft is listed")
+	}
+}
+
 // The topics partial is cached for ten minutes per locale (and data
 // version), as build_not_found_page caches it: a new topic shows up later.
 func TestNotFoundTopicsCached(t *testing.T) {
