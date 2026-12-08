@@ -138,8 +138,9 @@ func TestCheckTags(t *testing.T) {
 }
 
 // A long gate run is split with -only and -merge: results keep the order of
-// bench/endpoints.yaml, a remeasured endpoint replaces its old result, and
-// results of another commit or mode never merge.
+// bench/endpoints.yaml; results of another commit, mode, run parameters or
+// rebuilt fixture never merge; re-measuring a held endpoint needs -replace,
+// which counts the attempt and keeps the earlier result.
 func TestOnlyAndMerge(t *testing.T) {
 	eps := []endpoint{{Unit: "a"}, {Unit: "b"}, {Unit: "c"}}
 	got, err := selectEndpoints(eps, map[string]bool{"c": true, "a": true})
@@ -149,28 +150,59 @@ func TestOnlyAndMerge(t *testing.T) {
 	if _, err := selectEndpoints(eps, map[string]bool{"zz": true}); err == nil {
 		t.Fatal("an unknown -only unit must fail")
 	}
-	prev := []bench.EndpointResult{{Unit: "c", Note: "old"}, {Unit: "gone"}, {Unit: "b", Note: "old"}}
+	gp := bench.GateParams
+	prev := []bench.EndpointResult{{Unit: "c", Note: "old", Params: gp, Template: "tpl", TemplateOID: 7, Attempts: 1},
+		{Unit: "gone", Params: gp}, {Unit: "b", Note: "old", Params: gp, Attempts: 1}}
 	merged := mergeResults(eps, prev, []bench.EndpointResult{{Unit: "a"}, {Unit: "c", Note: "new"}})
 	var units []string
 	for _, r := range merged {
-		units = append(units, r.Unit+":"+r.Note)
+		units = append(units, fmt.Sprintf("%s:%s:%d", r.Unit, r.Note, r.Attempts))
 	}
-	if strings.Join(units, ",") != "a:,b:old,c:new" {
+	if strings.Join(units, ",") != "a::1,b:old:1,c:new:2" {
 		t.Fatalf("mergeResults = %v", units)
 	}
+	if c := merged[2]; len(c.Replaced) != 1 || c.Replaced[0].Note != "old" {
+		t.Fatalf("replaced = %+v", c.Replaced)
+	}
+	if err := checkReplace(prev, []endpoint{{Unit: "c"}}, false); err == nil {
+		t.Fatal("re-measuring a held endpoint must need -replace")
+	}
+	if err := checkReplace(prev, []endpoint{{Unit: "c"}}, true); err != nil {
+		t.Fatal(err)
+	}
+	if err := checkReplace(prev, []endpoint{{Unit: "a"}}, false); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// mergeable refuses results of another commit, mode, run parameters or a
+// rebuilt fixture template.
+func TestMergeableRefusesOtherEvidence(t *testing.T) {
+	gp := bench.GateParams
+	prev := []bench.EndpointResult{{Unit: "c", Params: gp, Template: "tpl", TemplateOID: 7}, {Unit: "gone", Params: gp}, {Unit: "b", Params: gp}}
+	same := func(string) (uint32, error) { return 7, nil }
 	path := filepath.Join(t.TempDir(), "r.json")
-	if got, err := mergeable(path, bench.Results{Commit: "x"}); err != nil || got != nil {
+	if got, err := mergeable(path, bench.Results{Commit: "x"}, gp, same); err != nil || got != nil {
 		t.Fatalf("a missing file merges nothing: %v, %v", got, err)
 	}
 	if err := writeJSON(path, bench.Results{Commit: "x", Endpoints: prev}); err != nil {
 		t.Fatal(err)
 	}
-	if got, err := mergeable(path, bench.Results{Commit: "x"}); err != nil || len(got) != 3 {
-		t.Fatalf("same commit and mode: %v, %v", got, err)
+	if got, err := mergeable(path, bench.Results{Commit: "x"}, gp, same); err != nil || len(got) != 3 {
+		t.Fatalf("same commit, mode, parameters and fixture: %v, %v", got, err)
 	}
 	for _, now := range []bench.Results{{Commit: "y"}, {Commit: "x", Quick: true}, {Commit: "x", DBTime: true}} {
-		if _, err := mergeable(path, now); err == nil {
+		if _, err := mergeable(path, now, gp, same); err == nil {
 			t.Fatalf("%+v must not merge into commit x results", now)
 		}
+	}
+	other := gp
+	other.Runs = 3
+	if _, err := mergeable(path, bench.Results{Commit: "x"}, other, same); err == nil {
+		t.Fatal("other run parameters must not merge")
+	}
+	rebuilt := func(string) (uint32, error) { return 8, nil }
+	if _, err := mergeable(path, bench.Results{Commit: "x"}, gp, rebuilt); err == nil {
+		t.Fatal("a rebuilt fixture template must not merge")
 	}
 }

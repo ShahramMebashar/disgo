@@ -44,7 +44,7 @@ type config struct {
 	duration, warmup, reqTimeout                                                      time.Duration
 	native, quick, portForward, dbTime                                                bool
 	only                                                                              map[string]bool
-	merge                                                                             bool
+	merge, replace                                                                    bool
 }
 
 const (
@@ -66,11 +66,12 @@ func main() {
 	flag.BoolVar(&c.dbTime, "db-time", false, "profiling run: build the Disgo image with -tags disgotest and average its X-Disgo-DB-Time, X-Disgo-DB-Queries and X-Disgo-Server-Time headers per endpoint (the evidence behind each profile: line); writes bench-dbtime.json, which never backs a gate")
 	only := flag.String("only", "", "comma-separated units of bench/endpoints.yaml to run (default: every endpoint)")
 	flag.BoolVar(&c.merge, "merge", false, "merge into the existing results file (same commit and mode) instead of replacing it: a long gate run split into bounded steps with -only")
+	flag.BoolVar(&c.replace, "replace", false, "with -merge, measure an endpoint the results already hold again; the old result stays in the file and the report")
 	flag.BoolVar(&c.quick, "quick", false, "smoke run: 3 runs, 8s duration, 5s warm-up; writes bench-quick.json, which never backs a gate")
-	flag.IntVar(&c.runs, "runs", 5, "runs per endpoint (median taken)")
-	flag.IntVar(&c.concurrency, "concurrency", 16, "concurrent clients")
-	flag.DurationVar(&c.duration, "duration", 20*time.Second, "load duration per run")
-	flag.DurationVar(&c.warmup, "warmup", 10*time.Second, "discarded warm-up per side per endpoint")
+	flag.IntVar(&c.runs, "runs", bench.GateParams.Runs, "runs per endpoint (median taken)")
+	flag.IntVar(&c.concurrency, "concurrency", bench.GateParams.Concurrency, "concurrent clients")
+	flag.DurationVar(&c.duration, "duration", bench.GateParams.Duration, "load duration per run")
+	flag.DurationVar(&c.warmup, "warmup", bench.GateParams.Warmup, "discarded warm-up per side per endpoint")
 	flag.DurationVar(&c.reqTimeout, "request-timeout", 5*time.Second, "per-request timeout; a timed-out request fails the endpoint (must be well below -duration)")
 	flag.StringVar(&c.adminPG, "admin-pg", "postgres://postgres:disgo@127.0.0.1:55432/postgres", "admin Postgres URL")
 	flag.StringVar(&c.refContainer, "ref-container", "disgo-oracle-discourse-bench-1", "reference container name")
@@ -100,7 +101,7 @@ func main() {
 			*out = "bench-dbtime.json"
 		}
 		if !set["report"] {
-			*report = "bench-dbtime.md"
+			*report = "docs/parity/bench-dbtime-M1.md"
 		}
 	}
 	if *only != "" {
@@ -227,9 +228,13 @@ func run(c *config, epsFile, out, report string) error {
 	res.Commit = benchCommit()
 	var prev []bench.EndpointResult
 	if c.merge {
-		if prev, err = mergeable(out, res); err != nil {
+		oid := func(tpl string) (uint32, error) { return templateOID(context.Background(), c.adminPG, tpl) }
+		if prev, err = mergeable(out, res, c.params(), oid); err != nil {
 			return err
 		}
+	}
+	if err := checkReplace(prev, eps, c.replace); err != nil {
+		return err
 	}
 	if err := prepareDisgo(c, res.Commit); err != nil {
 		return err
@@ -268,6 +273,10 @@ func finish(c *config, res bench.Results, out, report string) error {
 		return fmt.Errorf("gate failed for %d endpoint(s); see %s", failed, out)
 	}
 	return nil
+}
+
+func (c *config) params() bench.Params {
+	return bench.Params{Runs: c.runs, Duration: c.duration, Concurrency: c.concurrency, Warmup: c.warmup}
 }
 
 func loadEndpoints(file string) ([]endpoint, error) {
@@ -343,6 +352,7 @@ func measureInto(ctx context.Context, c *config, e endpoint, r *bench.EndpointRe
 	if err != nil {
 		return err
 	}
+	r.Template, r.TemplateOID = tpl, s.OID
 	return saveStamp(c, s)
 }
 

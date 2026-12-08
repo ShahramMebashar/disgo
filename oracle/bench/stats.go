@@ -36,6 +36,35 @@ type EndpointResult struct {
 	// RSS in bytes at the end of the endpoint's runs (0 when the endpoint failed).
 	RefRSSBytes   uint64 `json:"ref_rss_bytes"`
 	DisgoRSSBytes uint64 `json:"disgo_rss_bytes"`
+	// GeneratedAt is when this endpoint was measured; Attempts counts its
+	// measurements in this results file (a -merge -replace adds one).
+	GeneratedAt string `json:"generated_at,omitempty"`
+	Attempts    int    `json:"attempts,omitempty"`
+	Params
+	// Template and TemplateOID identify the fixture the databases were
+	// reset from (its pg_database OID changes when it is rebuilt).
+	Template    string `json:"template,omitempty"`
+	TemplateOID uint32 `json:"template_oid,omitempty"`
+	// Replaced are the earlier results of this endpoint that -merge
+	// -replace overwrote, oldest first; the report lists them.
+	Replaced []EndpointResult `json:"replaced,omitempty"`
+}
+
+// Params are a measurement's run parameters, part of its evidence.
+type Params struct {
+	Runs        int           `json:"runs,omitempty"`
+	Duration    time.Duration `json:"duration_ns,omitempty"`
+	Concurrency int           `json:"concurrency,omitempty"`
+	Warmup      time.Duration `json:"warmup_ns,omitempty"`
+}
+
+// GateParams are the parameters a gate run uses (spec §9, ADR 0006): the
+// median of 5 runs of 20 s with 16 clients after a 10 s warm-up per side.
+var GateParams = Params{Runs: 5, Duration: 20 * time.Second, Concurrency: 16, Warmup: 10 * time.Second}
+
+// String is the parameters as the report prints them.
+func (p Params) String() string {
+	return fmt.Sprintf("%d runs x %v, %d clients, %v warm-up", p.Runs, p.Duration, p.Concurrency, p.Warmup)
 }
 
 // TargetSpeedup is the Spec §1 goal; endpoints below it must carry a profile.

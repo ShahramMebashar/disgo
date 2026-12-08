@@ -80,7 +80,7 @@ bench-quick:
 
 # Profiling run behind the profile: lines of bench/endpoints.yaml: the test
 # build (-tags disgotest) reports X-Disgo-DB-Time per response and cmd/bench
-# averages it. Writes bench-dbtime.json and bench-dbtime.md, which never back a gate.
+# averages it. Writes bench-dbtime.json and docs/parity/bench-dbtime-M1.md (commit the report: parity check compares the profile: lines with it); neither backs a gate.
 bench-dbtime: export DISGO_COMMIT = $(shell git describe --always --dirty --abbrev=40)
 bench-dbtime:
 	cd oracle && DISGO_TAGS=disgotest docker compose --profile bench up -d --build disgo-bench discourse-bench

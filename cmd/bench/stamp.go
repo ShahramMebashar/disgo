@@ -49,6 +49,15 @@ func databaseOIDs(ctx context.Context, adminPG string, names ...string) ([]uint3
 	return oids, nil
 }
 
+// templateOID is the template database's current OID; 0 when missing.
+func templateOID(ctx context.Context, adminPG, tpl string) (uint32, error) {
+	oids, err := databaseOIDs(ctx, adminPG, tpl)
+	if err != nil {
+		return 0, err
+	}
+	return oids[0], nil
+}
+
 // currentStamp describes the databases as they are now.
 func currentStamp(ctx context.Context, c *config, tpl string) (stamp, error) {
 	oids, err := databaseOIDs(ctx, c.adminPG, tpl, c.refDB, c.disgoDB)
