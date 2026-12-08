@@ -18,17 +18,20 @@ const user = 'user125';
 // Research §1b, for this flow: the category list, the topic, the jump to
 // its last post (the End key loads /t/<id>/<post_number>.json, the stream
 // around it with the suggested topics), the profile and its summary tab,
-// the activity stream, the MessageBus poll and the page-view beacon.
-// Numbers in paths and query values are normalized to <n>.
+// the activity stream, the MessageBus poll and the page-view beacon, with
+// their counts: the summary is fetched again on the way back, and every one
+// of the six page views sends a beacon. Numbers in paths and query values
+// are normalized to <n>.
 const expected = [
   'GET /c/volume-<n>/<n>/l/latest.json?filter=default',
   `GET /t/<n>.json?forceLoad=true&track_visit=true`,
   'GET /t/<n>/<n>.json',
   `GET /u/user<n>.json`,
   `GET /u/user<n>/summary.json`,
+  `GET /u/user<n>/summary.json`,
   `GET /user_actions.json?filter=<n>,<n>&offset=<n>&username=user<n>`,
   'POST /message-bus/<id>/poll',
-  'POST /srv/pv',
+  ...Array<string>(6).fill('POST /srv/pv'),
 ].sort();
 
 // normalize is "METHOD path?sorted-query" with numbers and the MessageBus
