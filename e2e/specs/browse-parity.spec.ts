@@ -81,11 +81,11 @@ test('anonymous browse flow makes the reference XHR calls without console errors
     if (msg.type() === 'error') errors.push(msg.text());
   });
   page.on('pageerror', (err) => errors.push(err.message));
-  const calls = new Set<string>();
+  const calls: string[] = [];
   let documents = 0;
   page.on('request', (req) => {
     if (req.resourceType() === 'document') documents++;
-    if (req.resourceType() === 'xhr' || req.resourceType() === 'fetch') calls.add(normalize(req.method(), req.url()));
+    if (req.resourceType() === 'xhr' || req.resourceType() === 'fetch') calls.push(normalize(req.method(), req.url()));
   });
 
   await page.goto('/');
@@ -119,6 +119,11 @@ test('anonymous browse flow makes the reference XHR calls without console errors
   await step(page, testInfo, '6-back');
 
   expect(documents, 'one document load; every later step is a client-side transition').toBe(1);
-  expect([...calls].sort()).toEqual(expected);
+  // Calls are compared as a multiset (with their counts). The MessageBus
+  // long poll is the exception: how often it is re-issued depends on how
+  // long each step takes, so it only has to be there.
+  const poll = 'POST /message-bus/<id>/poll';
+  expect(calls, 'the MessageBus poll').toContain(poll);
+  expect(calls.filter((c) => c !== poll).sort()).toEqual(expected.filter((c) => c !== poll));
   expect(errors).toEqual([]);
 });

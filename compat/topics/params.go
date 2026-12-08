@@ -43,7 +43,6 @@ func leadingInt(s string) (int64, bool) {
 	return n, err == nil
 }
 
-// toI is String#to_i.
 // pageParam is show's params[:page] = params[:page].to_i, which an array
 // or a hash (page[]=2, page[x]=2) fails, so it becomes 1.
 func pageParam(q url.Values) int64 {
@@ -55,6 +54,7 @@ func pageParam(q url.Values) int64 {
 	return toI(q.Get("page"))
 }
 
+// toI is String#to_i.
 func toI(s string) int64 {
 	n, _ := leadingInt(s)
 	return n

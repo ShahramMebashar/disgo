@@ -238,7 +238,6 @@ func (v *topicView) pagePath(page int) string {
 	return v.viewURL()
 }
 
-// singlePostRequest is single_post_request?.
 // postNumberOf is params[:post_number].to_i, at least 1.
 func postNumberOf(param string) int { return max(int32Of(param), 1) }
 
@@ -246,6 +245,7 @@ func postNumberOf(param string) int { return max(int32Of(param), 1) }
 // matches no row, as the column's maximum does.
 func int32Of(param string) int { return int(min(toI(param), math.MaxInt32)) }
 
+// singlePostRequest is single_post_request?.
 func (v *topicView) singlePostRequest() bool { return v.postNumber != 1 }
 
 // load looks up what the serializers read: the posts' users, groups and
