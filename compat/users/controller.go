@@ -25,10 +25,6 @@ import (
 	"app/store/users"
 )
 
-// noindex is the header UsersController adds to every action
-// (before_action :add_noindex_header).
-var noindex = [][2]string{{"X-Robots-Tag", "noindex"}}
-
 // handler is one request to a UsersController or UserActionsController action.
 type handler struct {
 	r      *web.Request
@@ -59,12 +55,16 @@ func newHandler(r *web.Request, route string) (*handler, error) {
 func (h *handler) username() string { return strings.TrimSuffix(h.r.PathValue("username"), ".json") }
 
 // noindex is UsersController's add_noindex_header, which only show and
-// summary (of the ported actions) run.
+// summary (of the ported actions) run: on a GET, noindex_header_value,
+// "noindex, nofollow" while the site is kept out of search engines.
 func (h *handler) noindex() [][2]string {
-	if h.route == "users/show" || h.route == "users/summary" {
-		return noindex
+	if h.route != "users/show" && h.route != "users/summary" || (h.r.Method != http.MethodGet && h.r.Method != http.MethodHead) {
+		return nil
 	}
-	return nil
+	if !h.s.Bool("allow_index_in_robots_txt") {
+		return [][2]string{{"X-Robots-Tag", "noindex, nofollow"}}
+	}
+	return [][2]string{{"X-Robots-Tag", "noindex"}}
 }
 
 // failure is an exception an action raises.

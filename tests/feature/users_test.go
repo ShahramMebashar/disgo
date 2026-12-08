@@ -378,3 +378,16 @@ func TestUserActivityRecheckedWithGuardian(t *testing.T) {
 		t.Errorf("the shared draft reaches the summary: %s", r.Body)
 	}
 }
+
+// add_noindex_header sends noindex_header_value: "noindex, nofollow" while
+// the site is kept out of search engines.
+//
+// parity:action:users#show
+// parity:action:users#summary
+func TestProfileNoindexFollowsTheSiteSetting(t *testing.T) {
+	c := profileClient(t)
+	c.Get("/u/alice.json").AssertOK().AssertHeader("X-Robots-Tag", "noindex")
+	mustExec(t, c.Context(), `insert into site_settings (name, data_type, value, created_at, updated_at) values ('allow_index_in_robots_txt', 5, 'f', now(), now())`)
+	c.Get("/u/alice.json").AssertOK().AssertHeader("X-Robots-Tag", "noindex, nofollow")
+	c.Get("/u/alice/summary.json").AssertOK().AssertHeader("X-Robots-Tag", "noindex, nofollow")
+}

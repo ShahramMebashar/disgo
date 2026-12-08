@@ -182,5 +182,5 @@ func (h *handler) profilePage(p *users.Profile, preload []layout.PreloadEntry) *
 		meta.Description = user.BioSummary(p.BioCooked, h.trusted(p))
 	}
 	return sh.Respond(layout.Page{Route: h.route, Title: title, Head: "    " + sh.CrawlableMeta(meta) + "\n",
-		Content: content, Preload: preload, Headers: noindex})
+		Content: content, Preload: preload, Headers: h.noindex()})
 }
