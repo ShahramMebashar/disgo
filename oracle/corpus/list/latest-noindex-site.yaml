@@ -1,0 +1,11 @@
+# allow_index_in_robots_txt false: add_noindex_header tags the list too.
+id: latest-noindex-site
+units: ["route:GET /latest.:format", "action:list#latest"]
+fixture: anon
+settings:
+  allow_index_in_robots_txt: false
+request:
+  path: "/latest.json"
+compare:
+  status: true
+  headers: [X-Robots-Tag, X-Discourse-Route]

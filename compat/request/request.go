@@ -53,12 +53,23 @@ func Snapshot(ctx context.Context) (*storesettings.Snapshot, error) {
 	return snap, nil
 }
 
-// Finish adds what ApplicationController#dont_cache_page adds to every
+// Finish adds what ApplicationController's after-actions add to every
 // action's response: Discourse-No-Onebox while login is required
-// (application_controller.rb:117-123).
+// (dont_cache_page, application_controller.rb:117-123), and, on a site kept
+// out of search engines, add_noindex_header's X-Robots-Tag unless the action
+// set one (application_controller.rb:59-60). Rails skips after-actions when
+// a before-action halts or an error is rescued, so the tag is only added to
+// a completed action's response; Disgo takes a 2xx or 3xx status for that.
 func Finish(res *web.Response, s *settings.Settings) *web.Response {
 	if s.Bool("login_required") {
 		res = res.WithHeader("Discourse-No-Onebox", "1")
+	}
+	status := res.Status
+	if status == 0 {
+		status = 200
+	}
+	if !s.Bool("allow_index_in_robots_txt") && status < 400 && res.Header.Get("X-Robots-Tag") == "" {
+		res = res.WithHeader("X-Robots-Tag", "noindex, nofollow")
 	}
 	return res
 }
