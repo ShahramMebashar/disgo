@@ -37,11 +37,15 @@ wait_ok
 # 2-3. reset, then seed.
 curl -fsS --max-time 120 -X POST $ref/disgo-oracle/reset
 echo
-resp="$(curl -sS --max-time 300 -X POST -H 'Content-Type: application/json' --data "$body" \
-  -w '\n%{http_code}' $ref/disgo-oracle/seed)"
-code="${resp##*$'\n'}"
-echo "${resp%$'\n'*}"
-[ "$code" = 200 ] || { echo "fixture: seed failed (HTTP $code)" >&2; exit 1; }
+# The seed runs in its own Rails process (the oracle plugin's Seeder): a
+# large fixture takes longer than the web server's 30 s request timeout.
+seed='puts({seeded: DisgoOracle::Seeder.new(JSON.parse(STDIN.read)).seed!}.to_json)'
+if ! resp="$(printf '%s' "$body" | (cd oracle && docker compose exec -T discourse bash -c \
+  "cd /var/www/discourse && bin/rails runner '$seed'"))"; then
+  echo "fixture: seed failed" >&2
+  exit 1
+fi
+echo "${resp##*$'\n'}"
 curl -fsS --max-time 300 -X POST $ref/disgo-oracle/refresh-derived
 echo
 
