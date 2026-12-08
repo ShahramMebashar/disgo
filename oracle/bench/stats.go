@@ -33,6 +33,9 @@ type EndpointResult struct {
 	// DisgoProfile averages the test build's profiling headers over the
 	// runs (cmd/bench -db-time only).
 	DisgoProfile *Profile `json:"disgo_profile,omitempty"`
+	// Mean response body sizes of the last run of each side.
+	RefBodyBytes   int64 `json:"ref_body_bytes,omitempty"`
+	DisgoBodyBytes int64 `json:"disgo_body_bytes,omitempty"`
 	// RSS in bytes at the end of the endpoint's runs (0 when the endpoint failed).
 	RefRSSBytes   uint64 `json:"ref_rss_bytes"`
 	DisgoRSSBytes uint64 `json:"disgo_rss_bytes"`
@@ -163,6 +166,8 @@ type RunResult struct {
 	Error   string        `json:"error,omitempty"`
 	// Profile averages the test build's profiling headers (nil without them).
 	Profile *Profile `json:"profile,omitempty"`
+	// BodyBytes is the mean response body size.
+	BodyBytes int64 `json:"body_bytes"`
 }
 
 // Profile is the mean of the responses' profiling headers (Disgo's test
@@ -216,7 +221,25 @@ func Summarize(samples []Sample) RunResult {
 		}
 	}
 	r.Profile = MeanProfile(ps...)
+	var bytes int64
+	for _, s := range samples {
+		bytes += s.Bytes
+	}
+	if len(samples) > 0 {
+		r.BodyBytes = bytes / int64(len(samples))
+	}
 	return r
+}
+
+// BodyDivergence is a note when the two sides' mean body sizes differ by
+// more than 2x (or one is empty): they are probably not serving the same
+// page, so the latencies do not compare. "" otherwise.
+func BodyDivergence(ref, disgo int64) string {
+	lo, hi := min(ref, disgo), max(ref, disgo)
+	if hi == 0 || lo > 0 && hi <= 2*lo {
+		return ""
+	}
+	return fmt.Sprintf("body sizes diverge: ref %d B, disgo %d B", ref, disgo)
 }
 
 // Median returns the median (mean of the two middle values for even counts); 0 for no input.

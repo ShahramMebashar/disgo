@@ -120,3 +120,23 @@ func TestGateValidatesProfile(t *testing.T) {
 		}
 	}
 }
+
+func TestSummarizeRecordsMeanBodyBytes(t *testing.T) {
+	r := Summarize([]Sample{{Latency: 1, Status: 200, Bytes: 100}, {Latency: 1, Status: 200, Bytes: 300}})
+	if r.BodyBytes != 200 {
+		t.Fatalf("BodyBytes = %d, want 200", r.BodyBytes)
+	}
+}
+
+// Two sides answering bodies of very different sizes are probably not
+// serving the same page (an error page, a redirect, another layout).
+func TestBodyDivergence(t *testing.T) {
+	for _, c := range []struct {
+		ref, disgo int64
+		flagged    bool
+	}{{1000, 1100, false}, {1000, 600, false}, {1000, 400, true}, {400, 1000, true}, {0, 10, true}, {0, 0, false}} {
+		if got := BodyDivergence(c.ref, c.disgo) != ""; got != c.flagged {
+			t.Errorf("BodyDivergence(%d, %d) flagged %v, want %v", c.ref, c.disgo, got, c.flagged)
+		}
+	}
+}

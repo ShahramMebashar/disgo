@@ -31,7 +31,7 @@ func render(c *config, res bench.Results) string {
 	fmt.Fprintf(&sb, "Mode: %s.\n\n", mode)
 	fmt.Fprintf(&sb, "Gate (spec §9, ADR 0006): Disgo p95 x 2 <= reference p95 (+3%% band) is the blocking floor; 10x is the target, and an endpoint below 10x must carry a profile. Median of %d runs, %d clients, %v per run, %v warm-up per side.\n", c.runs, c.concurrency, c.duration, c.warmup)
 	sb.WriteString("Reference: official configuration (Sidekiq on, default workers, oracle plugin off).\n\n")
-	sb.WriteString("| Unit | Ref p95 | Ref spread | Disgo p95 | Disgo spread | Speedup | Gate | Ref RSS | Disgo RSS | Parameters | Fixture | Measured | Attempts | Profile | Note |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
+	sb.WriteString(resultsHead)
 	for _, r := range res.Endpoints {
 		row(&sb, r)
 	}
@@ -77,10 +77,14 @@ func renderProfiles(sb *strings.Builder, res bench.Results) {
 	}
 }
 
+// resultsHead heads a table of row()s.
+const resultsHead = "| Unit | Ref p95 | Ref spread | Disgo p95 | Disgo spread | Speedup | Gate | Ref RSS | Disgo RSS | Body ref / disgo | Parameters | Fixture | Measured | Attempts | Profile | Note |\n" +
+	"|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+
 func row(sb *strings.Builder, r bench.EndpointResult) {
-	fmt.Fprintf(sb, "| `%s` | %v | %v–%v | %v | %v–%v | %.1fx | %v | %.1f MiB | %.1f MiB | %s | %s (OID %d) | %s | %d | %s | %s |\n", r.Unit,
+	fmt.Fprintf(sb, "| `%s` | %v | %v–%v | %v | %v–%v | %.1fx | %v | %.1f MiB | %.1f MiB | %d B / %d B | %s | %s (OID %d) | %s | %d | %s | %s |\n", r.Unit,
 		r.RefP95, r.RefP95Min, r.RefP95Max, r.DisgoP95, r.DisgoP95Min, r.DisgoP95Max, r.Speedup, r.Gate(),
-		float64(r.RefRSSBytes)/(1<<20), float64(r.DisgoRSSBytes)/(1<<20), r.Params, r.Template, r.TemplateOID, r.GeneratedAt, r.Attempts,
+		float64(r.RefRSSBytes)/(1<<20), float64(r.DisgoRSSBytes)/(1<<20), r.RefBodyBytes, r.DisgoBodyBytes, r.Params, r.Template, r.TemplateOID, r.GeneratedAt, r.Attempts,
 		cell(r.Profile), cell(r.Note))
 }
 
@@ -96,7 +100,7 @@ func renderReplaced(sb *strings.Builder, res bench.Results) {
 		return
 	}
 	sb.WriteString("\n## Replaced results\n\nEarlier measurements of an endpoint that a later `-merge -replace` overwrote, oldest first.\n\n")
-	sb.WriteString("| Unit | Ref p95 | Ref spread | Disgo p95 | Disgo spread | Speedup | Gate | Ref RSS | Disgo RSS | Parameters | Fixture | Measured | Attempts | Profile | Note |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
+	sb.WriteString(resultsHead)
 	for _, r := range res.Endpoints {
 		for _, old := range r.Replaced {
 			row(sb, old)

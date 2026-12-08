@@ -347,6 +347,10 @@ func measureInto(ctx context.Context, c *config, e endpoint, r *bench.EndpointRe
 			return err
 		}
 		refs, dgs = append(refs, rr.P95), append(dgs, dr.P95)
+		r.RefBodyBytes, r.DisgoBodyBytes = rr.BodyBytes, dr.BodyBytes
+	}
+	if d := bench.BodyDivergence(r.RefBodyBytes, r.DisgoBodyBytes); d != "" {
+		r.Note = strings.TrimPrefix(r.Note+"; "+d, "; ")
 	}
 	r.DisgoProfile = bench.MeanProfile(profiles...)
 	r.RefP95, r.DisgoP95 = bench.Median(refs), bench.Median(dgs)

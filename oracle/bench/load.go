@@ -13,6 +13,7 @@ import (
 type Sample struct {
 	Latency time.Duration
 	Status  int
+	Bytes   int64 // response body size
 	Err     error
 	// Server is the test build's own account of the request (the
 	// X-Disgo-* profiling headers); nil when the response carries none.
@@ -100,8 +101,9 @@ func one(ctx context.Context, c *http.Client, url string, header http.Header, de
 		req.Header[k] = vs
 	}
 	resp, err := c.Do(req)
+	var n int64
 	if err == nil {
-		_, err = io.Copy(io.Discard, resp.Body)
+		n, err = io.Copy(io.Discard, resp.Body)
 		_ = resp.Body.Close()
 	}
 	if err != nil {
@@ -110,5 +112,5 @@ func one(ctx context.Context, c *http.Client, url string, header http.Header, de
 		}
 		return Sample{Err: err}, false
 	}
-	return Sample{Latency: time.Since(start), Status: resp.StatusCode, Server: serverTiming(resp.Header)}, false
+	return Sample{Latency: time.Since(start), Status: resp.StatusCode, Bytes: n, Server: serverTiming(resp.Header)}, false
 }
