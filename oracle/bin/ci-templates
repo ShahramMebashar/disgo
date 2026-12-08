@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Every template the oracle corpus, the e2e specs and the bench read, as CI's
+# composite action (.github/actions/oracle) builds them: the snapshot, the
+# basic and anon fixtures and the vol_small volume (the corpus uses all four).
+#
+# VOL_DUMP (optional) caches the volume, the slowest step: when the file
+# exists disgo_vol_small is restored from it (pg_dump -Fc), else the volume
+# is built and dumped there. The cache key must cover what the volume is
+# built from (see the action).
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+
+dc() { (cd oracle && docker compose "$@"); }
+psql() { dc exec -T postgres psql -U postgres -v ON_ERROR_STOP=1 "$@"; }
+
+oracle/bin/up
+oracle/bin/snapshot
+oracle/bin/fixture basic
+oracle/bin/fixture anon
+
+dump="${VOL_DUMP:-}"
+if [ -n "$dump" ] && [ -s "$dump" ]; then
+  psql -c "DROP DATABASE IF EXISTS disgo_vol_small WITH (FORCE)"
+  psql -c "CREATE DATABASE disgo_vol_small"
+  dc exec -T postgres pg_restore -U postgres --no-owner --exit-on-error -d disgo_vol_small <"$dump"
+  echo "ci-templates: disgo_vol_small restored from $dump"
+else
+  oracle/bin/volume small --seed 1 --users 200 --topics 1000 --posts 10000
+  if [ -n "$dump" ]; then
+    mkdir -p "$(dirname "$dump")"
+    dc exec -T postgres pg_dump -U postgres -Fc disgo_vol_small >"$dump"
+    echo "ci-templates: disgo_vol_small dumped to $dump"
+  fi
+fi
