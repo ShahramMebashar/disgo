@@ -18,14 +18,10 @@ const (
 
 var badgeEscaper = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;", "'", "&#39;")
 
-// URL is Category#url: /c/ and the slug path (the parent's slug first),
-// then the id. A blank slug is "<id>-category" (slug_for_url).
+// URL is Category#url: /c/ and the slug path (every ancestor's slug,
+// outermost first), then the id. A blank slug is "<id>-category" (slug_for_url).
 func URL(c category.Category, all map[int64]category.Category) string {
-	path := slugForURL(c)
-	if p, ok := all[c.ParentCategoryID]; ok && c.ParentCategoryID != 0 {
-		path = slugForURL(p) + "/" + path
-	}
-	return "/c/" + path + "/" + strconv.FormatInt(c.ID, 10)
+	return "/c/" + strings.Join(slugPath(c, all, map[int64]bool{}), "/") + "/" + strconv.FormatInt(c.ID, 10)
 }
 
 // BodyClass is body_classes' "category-<slug_path>" for a page's
@@ -34,7 +30,8 @@ func BodyClass(c category.Category, all map[int64]category.Category) string {
 	return "category-" + strings.Join(slugPath(c, all, map[int64]bool{}), "-")
 }
 
-// slugPath is Category#slug_path; a parent loop yields nothing.
+// slugPath is Category#slug_path; a parent loop yields nothing, a missing
+// parent only the category's own slug.
 func slugPath(c category.Category, all map[int64]category.Category, seen map[int64]bool) []string {
 	if c.ParentCategoryID == 0 {
 		return []string{slugForURL(c)}
@@ -45,7 +42,7 @@ func slugPath(c category.Category, all map[int64]category.Category, seen map[int
 	seen[c.ParentCategoryID] = true
 	p, ok := all[c.ParentCategoryID]
 	if !ok {
-		return nil
+		return []string{slugForURL(c)}
 	}
 	return append(slugPath(p, all, seen), slugForURL(c))
 }
