@@ -11,21 +11,26 @@ import (
 )
 
 func TestSameStamp(t *testing.T) {
-	a := stamp{Template: "disgo_snapshot", OID: 100}
+	a := stamp{Template: "disgo_snapshot", OID: 100, RefOID: 200, DisgoOID: 300}
 	if !sameStamp(a, a) {
 		t.Fatal("identical stamp must skip the reset")
 	}
-	if sameStamp(a, stamp{Template: "disgo_snapshot", OID: 101}) {
-		t.Fatal("a rebuilt template (new OID) must reset")
-	}
-	if sameStamp(a, stamp{Template: "disgo_vol_small", OID: 100}) {
-		t.Fatal("another template must reset")
-	}
-	if sameStamp(a, stamp{Template: "disgo_snapshot", OID: 100, Native: true}) {
-		t.Fatal("a mode change must reset")
+	for name, b := range map[string]stamp{
+		"a rebuilt template (new OID)":                   {Template: "disgo_snapshot", OID: 101, RefOID: 200, DisgoOID: 300},
+		"another template":                               {Template: "disgo_vol_small", OID: 100, RefOID: 200, DisgoOID: 300},
+		"a mode change":                                  {Template: "disgo_snapshot", OID: 100, RefOID: 200, DisgoOID: 300, Native: true},
+		"a reference database recreated since":           {Template: "disgo_snapshot", OID: 100, RefOID: 201, DisgoOID: 300},
+		"a Disgo database recreated since (oracle, e2e)": {Template: "disgo_snapshot", OID: 100, RefOID: 200, DisgoOID: 301},
+	} {
+		if sameStamp(a, b) {
+			t.Errorf("%s must reset", name)
+		}
 	}
 	if sameStamp(stamp{}, stamp{}) {
 		t.Fatal("an unresolved template never skips")
+	}
+	if sameStamp(stamp{Template: "x", OID: 1}, stamp{Template: "x", OID: 1}) {
+		t.Fatal("missing target databases never skip")
 	}
 }
 
@@ -46,23 +51,10 @@ func TestCheckRevision(t *testing.T) {
 // Both sides of an endpoint are loaded with the same user agent: an HTML
 // endpoint defaults to a desktop browser, a JSON one keeps Go's, and an
 // explicit user_agent wins (host-side load, the port-forward diagnostic).
+// Each case gets its own servers: the load cancels its last requests at the
+// deadline, but a server may still run their handlers afterwards, so a case
+// reads what it saw only after Close has waited for every handler.
 func TestEndpointUserAgentReachesBothSides(t *testing.T) {
-	var mu sync.Mutex
-	seen := map[string]map[string]bool{}
-	side := func(name string) *httptest.Server {
-		return httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
-			mu.Lock()
-			defer mu.Unlock()
-			if seen[name] == nil {
-				seen[name] = map[string]bool{}
-			}
-			seen[name][r.UserAgent()] = true
-		}))
-	}
-	ref, dis := side(sideRef), side(sideDisgo)
-	defer ref.Close()
-	defer dis.Close()
-	c := &config{ref: ref.URL, disgo: dis.URL, portForward: true, concurrency: 2, reqTimeout: time.Second}
 	for _, tc := range []struct {
 		e    endpoint
 		want string
@@ -71,19 +63,28 @@ func TestEndpointUserAgentReachesBothSides(t *testing.T) {
 		{endpoint{Path: "/latest.json?page=1"}, "Go-http-client/1.1"},
 		{endpoint{Path: "/latest", UserAgent: "Googlebot/2.1"}, "Googlebot/2.1"},
 	} {
-		mu.Lock()
-		seen = map[string]map[string]bool{}
-		mu.Unlock()
+		var mu sync.Mutex
+		seen := map[string]map[string]bool{}
+		side := func(name string) *httptest.Server {
+			seen[name] = map[string]bool{}
+			return httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+				mu.Lock()
+				defer mu.Unlock()
+				seen[name][r.UserAgent()] = true
+			}))
+		}
+		ref, dis := side(sideRef), side(sideDisgo)
+		c := &config{ref: ref.URL, disgo: dis.URL, portForward: true, concurrency: 2, reqTimeout: time.Second}
 		for _, s := range []string{sideRef, sideDisgo} {
 			_, _ = c.p95(t.Context(), tc.e, s, 50*time.Millisecond) // only the headers are under test
 		}
-		mu.Lock() // a request still in flight from the load may be writing
+		ref.Close()
+		dis.Close()
 		for _, name := range []string{sideRef, sideDisgo} {
 			if len(seen[name]) != 1 || !seen[name][tc.want] {
 				t.Errorf("%s %s: user agents %v, want only %q", tc.e.Path, name, seen[name], tc.want)
 			}
 		}
-		mu.Unlock()
 	}
 }
 

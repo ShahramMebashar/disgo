@@ -4,6 +4,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"net"
@@ -276,7 +277,11 @@ func measureInto(ctx context.Context, c *config, e endpoint, r *bench.EndpointRe
 	r.RefP95, r.DisgoP95 = bench.Median(refs), bench.Median(dgs)
 	r.RefP95Min, r.RefP95Max = bench.Spread(refs)
 	r.DisgoP95Min, r.DisgoP95Max = bench.Spread(dgs)
-	return saveStamp(c, stampFor(ctx, c, tpl))
+	s, err := currentStamp(ctx, c, tpl)
+	if err != nil {
+		return err
+	}
+	return saveStamp(c, s)
 }
 
 // maybeStartNative starts the native Disgo in -disgo-native mode; otherwise
@@ -318,35 +323,52 @@ func resetAndRestart(ctx context.Context, c *config, tpl string) error {
 	return nil
 }
 
-// stamp records the template the databases were last reset from.
+// stamp records the template the databases were last reset from, and the
+// databases that reset created. Anything else that recreates a database
+// (the oracle run and the e2e reset disgo_app from other templates) gives it
+// a new OID, so the stamp no longer matches and the next endpoint resets.
 type stamp struct {
 	Template string `json:"template"`
 	OID      uint32 `json:"oid"`
+	RefOID   uint32 `json:"ref_oid"`
+	DisgoOID uint32 `json:"disgo_oid"`
 	Native   bool   `json:"native"`
 }
 
 // sameStamp reports whether a recorded stamp still describes want: same
-// template name and the template database was not rebuilt (same pg_database OID).
+// template name, the template database was not rebuilt (same pg_database
+// OID), and neither target database was recreated since.
 func sameStamp(have, want stamp) bool {
-	return want.OID != 0 && have == want
+	return want.OID != 0 && want.RefOID != 0 && want.DisgoOID != 0 && have == want
 }
 
-func templateOID(ctx context.Context, adminPG, tpl string) (uint32, error) {
+// databaseOIDs returns the pg_database OID of each name; 0 for a missing one.
+func databaseOIDs(ctx context.Context, adminPG string, names ...string) ([]uint32, error) {
 	conn, err := pgx.Connect(ctx, adminPG)
 	if err != nil {
-		return 0, fmt.Errorf("admin pg: %w", err)
+		return nil, fmt.Errorf("admin pg: %w", err)
 	}
 	defer func() { _ = conn.Close(ctx) }()
-	var oid uint32
-	if err := conn.QueryRow(ctx, "SELECT oid FROM pg_database WHERE datname = $1", tpl).Scan(&oid); err != nil {
-		return 0, fmt.Errorf("template %s: %w", tpl, err)
+	oids := make([]uint32, len(names))
+	for i, n := range names {
+		err := conn.QueryRow(ctx, "SELECT oid FROM pg_database WHERE datname = $1", n).Scan(&oids[i])
+		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+			return nil, fmt.Errorf("database %s: %w", n, err)
+		}
 	}
-	return oid, nil
+	return oids, nil
 }
 
-func stampFor(ctx context.Context, c *config, tpl string) stamp {
-	oid, _ := templateOID(ctx, c.adminPG, tpl)
-	return stamp{Template: tpl, OID: oid, Native: c.native}
+// currentStamp describes the databases as they are now.
+func currentStamp(ctx context.Context, c *config, tpl string) (stamp, error) {
+	oids, err := databaseOIDs(ctx, c.adminPG, tpl, c.refDB, c.disgoDB)
+	if err != nil {
+		return stamp{}, err
+	}
+	if oids[0] == 0 {
+		return stamp{}, fmt.Errorf("template %s does not exist", tpl)
+	}
+	return stamp{Template: tpl, OID: oids[0], RefOID: oids[1], DisgoOID: oids[2], Native: c.native}, nil
 }
 
 func containerRunning(name string) bool {
@@ -355,12 +377,12 @@ func containerRunning(name string) bool {
 }
 
 // templateUnchanged reports whether the reset and restarts can be skipped:
-// the template (name and OID) is the one the databases were last reset from,
-// and the containers are still up. Benchmarked endpoints are read-only GETs.
+// the databases are the ones the last reset created from this template
+// (see stamp), and the containers are still up. Benchmarked endpoints are
+// read-only GETs.
 func templateUnchanged(ctx context.Context, c *config, tpl string) (bool, error) {
-	want := stamp{Template: tpl, Native: c.native}
-	var err error
-	if want.OID, err = templateOID(ctx, c.adminPG, tpl); err != nil {
+	want, err := currentStamp(ctx, c, tpl)
+	if err != nil {
 		return false, err
 	}
 	b, err := os.ReadFile(c.stampFile)

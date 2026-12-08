@@ -23,7 +23,7 @@ Spec §1 gives "faster than Ruby/Rails" as the first reason Disgo exists. The M0
 
 - Disgo runs as a container (`Dockerfile`, default build without the `disgotest` tag, CGO off, distroless runtime) in the same compose project as the reference (`disgo-bench`, bench profile, `127.0.0.1:8100:8000`). The reference is `discourse-bench` on `127.0.0.1:9393`.
 - The container uses `DATABASE_URL=postgres://postgres:disgo@postgres:5432/disgo_app`, `REDIS_URL=redis://redis:6379/3` (its own Redis DB; the reference uses 2), `APP_ENV=production` and `APP_URL=http://localhost:8100`, so TrustHosts accepts `Host: localhost:8100`.
-- `cmd/bench` resets both databases from the fixture template and restarts both containers per endpoint, unless the template is unchanged since the last run (same name and `pg_database` OID in `oracle/out/bench-stamp.json`, containers up). The benchmarked endpoints are read-only.
+- `cmd/bench` resets both databases from the fixture template and restarts both containers per endpoint, unless nothing changed since the last reset (same template name and `pg_database` OID, and both target databases still the ones that reset created, by OID, in `oracle/out/bench-stamp.json`; containers up). An oracle or e2e run that recreates `disgo_app` therefore forces the next reset. The benchmarked endpoints are read-only.
 - RSS is the whole container for both sides.
 - `-disgo-native` keeps the old native mode. Its report is labelled "native (biased)", and `BenchFresh` refuses it.
 
