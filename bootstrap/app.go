@@ -55,6 +55,7 @@ func Options() laravel.Options {
 			m.Proxies = trustedProxies(config.ReadEnv("."))
 			// Rack order: the nonce injectors wrap the anonymous cache, so a
 			// cached page still gets fresh per-response values.
+			m.Global.Append(testMiddleware...)
 			m.Global.Append(request.Memo, anoncache.Injector, anoncache.Middleware)
 			m.Web.Append(inertia.Middleware{
 				Share:     share,
@@ -63,10 +64,11 @@ func Options() laravel.Options {
 		},
 		Views: resources.Views,
 
-		Drivers:    []db.Driver{postgres.Driver},
-		Migrations: migrations.All,
-		Schema:     schema.Dumps,
-		Seeders:    seeders.All,
+		Drivers:       []db.Driver{postgres.Driver},
+		QueryListener: queryListener,
+		Migrations:    migrations.All,
+		Schema:        schema.Dumps,
+		Seeders:       seeders.All,
 
 		Commands:  commands.All,
 		Schedule:  commands.Schedule,

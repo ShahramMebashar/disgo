@@ -136,6 +136,15 @@ func TestBenchFreshRefusesQuick(t *testing.T) {
 	}
 }
 
+func TestBenchFreshRefusesDBTimeProfile(t *testing.T) {
+	d, run, res, eps := newRepo(t)
+	head := run("describe", "--always", "--dirty", "--abbrev=40")
+	write(t, res, `{"commit":"`+head+`","db_time":true,"endpoints":[{"unit":"u1"}]}`)
+	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "DB-time") {
+		t.Fatalf("a profiling run (test build) must be refused: %v", err)
+	}
+}
+
 func TestBenchFreshSeesUntrackedGoFiles(t *testing.T) { // N2
 	d, run, res, eps := newRepo(t)
 	write(t, filepath.Join(d, "x.go"), "package main\n")

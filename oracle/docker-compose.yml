@@ -96,6 +96,8 @@ services:
       dockerfile: Dockerfile
       args:
         DISGO_COMMIT: ${DISGO_COMMIT-}
+        # disgotest only for `cmd/bench -db-time` (profiling, never a gate).
+        TAGS: ${DISGO_TAGS-}
     image: disgo-bench:latest
     ports:
       - "127.0.0.1:8100:8000"

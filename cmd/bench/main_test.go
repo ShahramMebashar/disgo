@@ -4,10 +4,13 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"path/filepath"
 	"strings"
 	"sync"
 	"testing"
 	"time"
+
+	"app/oracle/bench"
 )
 
 func TestSameStamp(t *testing.T) {
@@ -76,7 +79,7 @@ func TestEndpointUserAgentReachesBothSides(t *testing.T) {
 		ref, dis := side(sideRef), side(sideDisgo)
 		c := &config{ref: ref.URL, disgo: dis.URL, portForward: true, concurrency: 2, reqTimeout: time.Second}
 		for _, s := range []string{sideRef, sideDisgo} {
-			_, _ = c.p95(t.Context(), tc.e, s, 50*time.Millisecond) // only the headers are under test
+			_, _ = c.load(t.Context(), tc.e, s, 50*time.Millisecond) // only the headers are under test
 		}
 		ref.Close()
 		dis.Close()
@@ -110,10 +113,64 @@ func TestInNetworkRunnerTargetsServicesWithSameHeaders(t *testing.T) {
 }
 
 func TestParseRun(t *testing.T) {
-	if d, err := parseRun([]byte("noise\n{\"p95_ns\":1500000,\"samples\":10}\n")); err != nil || d != 1500*time.Microsecond {
-		t.Fatalf("parseRun = %v, %v", d, err)
+	if r, err := parseRun([]byte("noise\n{\"p95_ns\":1500000,\"samples\":10}\n")); err != nil || r.P95 != 1500*time.Microsecond {
+		t.Fatalf("parseRun = %v, %v", r, err)
+	}
+	r, err := parseRun([]byte(`{"p95_ns":1,"samples":4,"profile":{"db_time_ns":300,"server_time_ns":1000,"queries":2,"samples":4}}`))
+	if err != nil || r.Profile == nil || r.Profile.DBShare() != 0.3 {
+		t.Fatalf("parseRun profile = %+v, %v", r.Profile, err)
 	}
 	if _, err := parseRun([]byte(`{"p95_ns":0,"samples":3,"error":"sample 1: status 500"}`)); err == nil {
 		t.Fatal("a run with an error must fail")
+	}
+}
+
+func TestCheckTags(t *testing.T) {
+	if err := checkTags("<no value>", ""); err != nil {
+		t.Fatalf("an unlabelled image is the default build: %v", err)
+	}
+	if err := checkTags("disgotest", ""); err == nil {
+		t.Fatal("a gate run must refuse the test build")
+	}
+	if err := checkTags("", "disgotest"); err == nil {
+		t.Fatal("a -db-time run must refuse the default build")
+	}
+}
+
+// A long gate run is split with -only and -merge: results keep the order of
+// bench/endpoints.yaml, a remeasured endpoint replaces its old result, and
+// results of another commit or mode never merge.
+func TestOnlyAndMerge(t *testing.T) {
+	eps := []endpoint{{Unit: "a"}, {Unit: "b"}, {Unit: "c"}}
+	got, err := selectEndpoints(eps, map[string]bool{"c": true, "a": true})
+	if err != nil || len(got) != 2 || got[0].Unit != "a" || got[1].Unit != "c" {
+		t.Fatalf("selectEndpoints = %v, %v", got, err)
+	}
+	if _, err := selectEndpoints(eps, map[string]bool{"zz": true}); err == nil {
+		t.Fatal("an unknown -only unit must fail")
+	}
+	prev := []bench.EndpointResult{{Unit: "c", Note: "old"}, {Unit: "gone"}, {Unit: "b", Note: "old"}}
+	merged := mergeResults(eps, prev, []bench.EndpointResult{{Unit: "a"}, {Unit: "c", Note: "new"}})
+	var units []string
+	for _, r := range merged {
+		units = append(units, r.Unit+":"+r.Note)
+	}
+	if strings.Join(units, ",") != "a:,b:old,c:new" {
+		t.Fatalf("mergeResults = %v", units)
+	}
+	path := filepath.Join(t.TempDir(), "r.json")
+	if got, err := mergeable(path, bench.Results{Commit: "x"}); err != nil || got != nil {
+		t.Fatalf("a missing file merges nothing: %v, %v", got, err)
+	}
+	if err := writeJSON(path, bench.Results{Commit: "x", Endpoints: prev}); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := mergeable(path, bench.Results{Commit: "x"}); err != nil || len(got) != 3 {
+		t.Fatalf("same commit and mode: %v, %v", got, err)
+	}
+	for _, now := range []bench.Results{{Commit: "y"}, {Commit: "x", Quick: true}, {Commit: "x", DBTime: true}} {
+		if _, err := mergeable(path, now); err == nil {
+			t.Fatalf("%+v must not merge into commit x results", now)
+		}
 	}
 }

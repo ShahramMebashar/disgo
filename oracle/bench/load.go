@@ -4,6 +4,7 @@ import (
 	"context"
 	"io"
 	"net/http"
+	"strconv"
 	"sync"
 	"time"
 )
@@ -13,6 +14,33 @@ type Sample struct {
 	Latency time.Duration
 	Status  int
 	Err     error
+	// Server is the test build's own account of the request (the
+	// X-Disgo-* profiling headers); nil when the response carries none.
+	Server *ServerTiming
+}
+
+// The profiling headers of Disgo's test build (compat/testapi.DBTime).
+const (
+	dbTimeHeader     = "X-Disgo-DB-Time"
+	dbQueriesHeader  = "X-Disgo-DB-Queries"
+	serverTimeHeader = "X-Disgo-Server-Time"
+)
+
+// ServerTiming is one response's profiling headers.
+type ServerTiming struct {
+	DBTime, ServerTime time.Duration
+	Queries            int64
+}
+
+// serverTiming reads the profiling headers; nil unless all three parse.
+func serverTiming(h http.Header) *ServerTiming {
+	db, err1 := strconv.ParseInt(h.Get(dbTimeHeader), 10, 64)
+	q, err2 := strconv.ParseInt(h.Get(dbQueriesHeader), 10, 64)
+	srv, err3 := strconv.ParseInt(h.Get(serverTimeHeader), 10, 64)
+	if err1 != nil || err2 != nil || err3 != nil {
+		return nil
+	}
+	return &ServerTiming{DBTime: time.Duration(db), ServerTime: time.Duration(srv), Queries: q}
 }
 
 // Load issues GETs to url, each carrying header, from concurrency workers
@@ -82,5 +110,5 @@ func one(ctx context.Context, c *http.Client, url string, header http.Header, de
 		}
 		return Sample{Err: err}, false
 	}
-	return Sample{Latency: time.Since(start), Status: resp.StatusCode}, false
+	return Sample{Latency: time.Since(start), Status: resp.StatusCode, Server: serverTiming(resp.Header)}, false
 }

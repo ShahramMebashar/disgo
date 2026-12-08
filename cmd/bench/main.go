@@ -44,7 +44,9 @@ type config struct {
 	ref, disgo, adminPG, refContainer, disgoContainer, refDB, disgoDB, tmp, stampFile string
 	runs, concurrency                                                                 int
 	duration, warmup, reqTimeout                                                      time.Duration
-	native, quick, portForward                                                        bool
+	native, quick, portForward, dbTime                                                bool
+	only                                                                              map[string]bool
+	merge                                                                             bool
 }
 
 const (
@@ -63,6 +65,9 @@ func main() {
 	flag.StringVar(&c.disgo, "disgo", "", "Disgo base URL (default "+defaultDisgo+", the containerized Disgo; with -disgo-native "+defaultDisgoNative+"; use localhost: TrustHosts under APP_ENV=production answers 400 to 127.0.0.1)")
 	flag.BoolVar(&c.native, "disgo-native", false, "run Disgo as a native process instead of the container (biased: reference goes through Docker's port-forward, Disgo does not)")
 	flag.BoolVar(&c.portForward, "via-port-forward", false, "diagnostic: generate the load from the host through Docker's port-forward instead of the in-network bench-runner (its ~270 MB/s ceiling caps large responses; never backs a gate)")
+	flag.BoolVar(&c.dbTime, "db-time", false, "profiling run: build the Disgo image with -tags disgotest and average its X-Disgo-DB-Time, X-Disgo-DB-Queries and X-Disgo-Server-Time headers per endpoint (the evidence behind each profile: line); writes bench-dbtime.json, which never backs a gate")
+	only := flag.String("only", "", "comma-separated units of bench/endpoints.yaml to run (default: every endpoint)")
+	flag.BoolVar(&c.merge, "merge", false, "merge into the existing results file (same commit and mode) instead of replacing it: a long gate run split into bounded steps with -only")
 	flag.BoolVar(&c.quick, "quick", false, "smoke run: 3 runs, 8s duration, 5s warm-up; writes bench-quick.json, which never backs a gate")
 	flag.IntVar(&c.runs, "runs", 5, "runs per endpoint (median taken)")
 	flag.IntVar(&c.concurrency, "concurrency", 16, "concurrent clients")
@@ -76,7 +81,7 @@ func main() {
 	flag.StringVar(&c.refDB, "ref-db", "disgo_bench", "reference database")
 	flag.StringVar(&c.disgoDB, "disgo-db", "disgo_app", "Disgo database")
 	out := flag.String("out", "bench-results.json", "results JSON")
-	report := flag.String("report", "docs/parity/bench-M0b.md", "markdown report")
+	report := flag.String("report", "docs/parity/bench-M1.md", "markdown report")
 	flag.Parse()
 	set := map[string]bool{}
 	flag.Visit(func(f *flag.Flag) { set[f.Name] = true })
@@ -90,6 +95,20 @@ func main() {
 		}
 		if !set["report"] {
 			*report = "bench-quick.md"
+		}
+	}
+	if c.dbTime {
+		if !set["out"] {
+			*out = "bench-dbtime.json"
+		}
+		if !set["report"] {
+			*report = "bench-dbtime.md"
+		}
+	}
+	if *only != "" {
+		c.only = map[string]bool{}
+		for _, u := range strings.Split(*only, ",") {
+			c.only[strings.TrimSpace(u)] = true
 		}
 	}
 	if c.disgo == "" {
@@ -127,11 +146,32 @@ func checkRevision(label, commit string) error {
 	return nil
 }
 
+// imageTags are the Go build tags of the Disgo image: the default build,
+// or the test build for a -db-time profiling run.
+func (c *config) imageTags() string {
+	if c.dbTime {
+		return "disgotest"
+	}
+	return ""
+}
+
+// checkTags refuses an image built with other tags than the run needs: a
+// gate run never measures the test build.
+func checkTags(label, want string) error {
+	if label == "<no value>" {
+		label = ""
+	}
+	if label != want {
+		return fmt.Errorf("disgo image build tags %q, want %q", label, want)
+	}
+	return nil
+}
+
 // buildAndVerifyImage builds the Disgo image for commit, recreates the
-// container, and verifies the running container's revision label.
+// container, and verifies the running container's revision and tags labels.
 func buildAndVerifyImage(c *config, commit string) error {
 	cmd := exec.Command("docker", "compose", "-p", "disgo-oracle", "-f", "oracle/docker-compose.yml", "--profile", "bench", "up", "-d", "--build", "disgo-bench")
-	cmd.Env = append(os.Environ(), "DISGO_COMMIT="+commit)
+	cmd.Env = append(os.Environ(), "DISGO_COMMIT="+commit, "DISGO_TAGS="+c.imageTags())
 	if o, err := cmd.CombinedOutput(); err != nil {
 		return fmt.Errorf("build disgo image: %v\n%s", err, o)
 	}
@@ -140,11 +180,15 @@ func buildAndVerifyImage(c *config, commit string) error {
 			return fmt.Errorf("build bench-runner image: %v\n%s", err, o)
 		}
 	}
-	o, err := exec.Command("docker", "inspect", "-f", `{{index .Config.Labels "org.opencontainers.image.revision"}}`, c.disgoContainer).Output()
+	o, err := exec.Command("docker", "inspect", "-f", `{{index .Config.Labels "org.opencontainers.image.revision"}}|{{index .Config.Labels "app.disgo.tags"}}`, c.disgoContainer).Output()
 	if err != nil {
 		return fmt.Errorf("inspect %s: %w", c.disgoContainer, err)
 	}
-	return checkRevision(strings.TrimSpace(string(o)), commit)
+	rev, tags, _ := strings.Cut(strings.TrimSpace(string(o)), "|")
+	if err := checkRevision(rev, commit); err != nil {
+		return err
+	}
+	return checkTags(tags, c.imageTags())
 }
 
 // prepareDisgo builds the native binary, or the verified container image.
@@ -152,7 +196,7 @@ func prepareDisgo(c *config, commit string) error {
 	if !c.native {
 		return buildAndVerifyImage(c, commit)
 	}
-	if o, err := exec.Command("go", "build", "-o", c.tmp, ".").CombinedOutput(); err != nil {
+	if o, err := exec.Command("go", "build", "-tags", c.imageTags(), "-o", c.tmp, ".").CombinedOutput(); err != nil {
 		return fmt.Errorf("build disgo: %v\n%s", err, o)
 	}
 	return nil
@@ -162,12 +206,8 @@ func run(c *config, epsFile, out, report string) error {
 	if c.reqTimeout <= 0 || 2*c.reqTimeout > c.duration {
 		return fmt.Errorf("-request-timeout %v must be positive and at most half of -duration %v", c.reqTimeout, c.duration)
 	}
-	b, err := os.ReadFile(epsFile)
+	all, err := loadEndpoints(epsFile)
 	if err != nil {
-		return err
-	}
-	var eps []endpoint
-	if err := yaml.Unmarshal(b, &eps); err != nil {
 		return err
 	}
 	dir, err := os.MkdirTemp("", "disgo-bench")
@@ -176,23 +216,42 @@ func run(c *config, epsFile, out, report string) error {
 	}
 	defer func() { _ = os.RemoveAll(dir) }()
 	c.tmp = filepath.Join(dir, "disgo")
+	eps, err := selectEndpoints(all, c.only)
+	if err != nil {
+		return err
+	}
 	res := bench.Results{GeneratedAt: time.Now().UTC().Format(time.RFC3339), Quick: c.quick, Native: c.native,
-		PortForward: c.portForward && !c.native}
+		PortForward: c.portForward && !c.native, DBTime: c.dbTime}
 	res.Commit = benchCommit()
+	var prev []bench.EndpointResult
+	if c.merge {
+		if prev, err = mergeable(out, res); err != nil {
+			return err
+		}
+	}
 	if err := prepareDisgo(c, res.Commit); err != nil {
 		return err
 	}
 	ctx := context.Background()
-	failed := 0
+	var measured []bench.EndpointResult
 	for _, e := range eps {
-		r := measure(ctx, c, e)
+		measured = append(measured, measure(ctx, c, e))
+	}
+	res.Endpoints = mergeResults(all, prev, measured)
+	return finish(c, res, out, report)
+}
+
+// finish writes the results and the report, then fails if an endpoint
+// misses the gate.
+func finish(c *config, res bench.Results, out, report string) error {
+	failed := 0
+	for _, r := range res.Endpoints {
 		if !r.Gate() {
 			failed++
 		}
 		if r.RefRSSBytes > 0 {
 			res.RefRSSBytes, res.DisgoRSSBytes = r.RefRSSBytes, r.DisgoRSSBytes
 		}
-		res.Endpoints = append(res.Endpoints, r)
 	}
 	if err := writeJSON(out, res); err != nil {
 		return err
@@ -207,6 +266,74 @@ func run(c *config, epsFile, out, report string) error {
 		return fmt.Errorf("gate failed for %d endpoint(s); see %s", failed, out)
 	}
 	return nil
+}
+
+func loadEndpoints(file string) ([]endpoint, error) {
+	b, err := os.ReadFile(file)
+	if err != nil {
+		return nil, err
+	}
+	var eps []endpoint
+	return eps, yaml.Unmarshal(b, &eps)
+}
+
+// selectEndpoints keeps the endpoints whose unit is in only (all when only
+// is empty); a unit in only that names no endpoint is an error.
+func selectEndpoints(eps []endpoint, only map[string]bool) ([]endpoint, error) {
+	if len(only) == 0 {
+		return eps, nil
+	}
+	var out []endpoint
+	seen := map[string]bool{}
+	for _, e := range eps {
+		if only[e.Unit] {
+			out = append(out, e)
+			seen[e.Unit] = true
+		}
+	}
+	for u := range only {
+		if !seen[u] {
+			return nil, fmt.Errorf("-only: no endpoint has unit %q", u)
+		}
+	}
+	return out, nil
+}
+
+// mergeable returns the endpoints of the results file at path, refusing to
+// merge results of another commit or mode. A missing file merges nothing.
+func mergeable(path string, now bench.Results) ([]bench.EndpointResult, error) {
+	old, err := bench.LoadResults(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if old.Commit != now.Commit || old.Quick != now.Quick || old.Native != now.Native || old.PortForward != now.PortForward || old.DBTime != now.DBTime {
+		return nil, fmt.Errorf("-merge: %s is from commit %s (quick %v, native %v, port-forward %v, db-time %v); this run is %s (quick %v, native %v, port-forward %v, db-time %v)",
+			path, old.Commit, old.Quick, old.Native, old.PortForward, old.DBTime, now.Commit, now.Quick, now.Native, now.PortForward, now.DBTime)
+	}
+	return old.Endpoints, nil
+}
+
+// mergeResults orders results as the endpoints file does: a newly measured
+// endpoint replaces its earlier result, and results of units no longer in
+// the file are dropped.
+func mergeResults(eps []endpoint, prev, measured []bench.EndpointResult) []bench.EndpointResult {
+	by := map[string]bench.EndpointResult{}
+	for _, r := range prev {
+		by[r.Unit] = r
+	}
+	for _, r := range measured {
+		by[r.Unit] = r
+	}
+	var out []bench.EndpointResult
+	for _, e := range eps {
+		if r, ok := by[e.Unit]; ok {
+			out = append(out, r)
+		}
+	}
+	return out
 }
 
 // measure resets both databases from the fixture template, restarts both
@@ -225,22 +352,27 @@ func measure(ctx context.Context, c *config, e endpoint) bench.EndpointResult {
 	return r
 }
 
-func measureInto(ctx context.Context, c *config, e endpoint, r *bench.EndpointResult) error {
+// prepareDatabases makes both databases fresh copies of e's fixture
+// template (a no-op while the stamp says they are) and returns the template.
+func prepareDatabases(ctx context.Context, c *config, e endpoint) (string, error) {
 	if e.Method != "" && e.Method != http.MethodGet {
-		return fmt.Errorf("only GET is benchmarked, got %s", e.Method)
+		return "", fmt.Errorf("only GET is benchmarked, got %s", e.Method)
 	}
 	tpl, err := harness.TemplateFor(e.Fixture)
 	if err != nil {
-		return err
+		return "", err
 	}
 	fresh, err := templateUnchanged(ctx, c, tpl)
+	if err != nil || fresh {
+		return tpl, err
+	}
+	return tpl, resetAndRestart(ctx, c, tpl)
+}
+
+func measureInto(ctx context.Context, c *config, e endpoint, r *bench.EndpointResult) error {
+	tpl, err := prepareDatabases(ctx, c, e)
 	if err != nil {
 		return err
-	}
-	if !fresh {
-		if err := resetAndRestart(ctx, c, tpl); err != nil {
-			return err
-		}
 	}
 	cmd, exited, stop, err := maybeStartNative(c)
 	if err != nil {
@@ -254,26 +386,29 @@ func measureInto(ctx context.Context, c *config, e endpoint, r *bench.EndpointRe
 	if err := waitOK(ctx, disgoURL, 5*time.Minute, exited); err != nil {
 		return err
 	}
-	_, _ = c.p95(ctx, e, sideRef, c.warmup)
-	_, _ = c.p95(ctx, e, sideDisgo, c.warmup)
+	_, _ = c.load(ctx, e, sideRef, c.warmup)
+	_, _ = c.load(ctx, e, sideDisgo, c.warmup)
 	var refs, dgs []time.Duration
+	var profiles []*bench.Profile
 	for i := range c.runs {
-		rp, err := c.p95(ctx, e, sideRef, c.duration)
+		rr, err := c.load(ctx, e, sideRef, c.duration)
 		if err != nil {
 			return fmt.Errorf("reference run %d: %w", i+1, err)
 		}
 		if r.RefRSSBytes, err = bench.ContainerRSS(c.refContainer); err != nil {
 			return err
 		}
-		dp, err := c.p95(ctx, e, sideDisgo, c.duration)
+		dr, err := c.load(ctx, e, sideDisgo, c.duration)
 		if err != nil {
 			return fmt.Errorf("disgo run %d: %w", i+1, err)
 		}
+		profiles = append(profiles, dr.Profile)
 		if r.DisgoRSSBytes, err = disgoRSS(c, cmd); err != nil {
 			return err
 		}
-		refs, dgs = append(refs, rp), append(dgs, dp)
+		refs, dgs = append(refs, rr.P95), append(dgs, dr.P95)
 	}
+	r.DisgoProfile = bench.MeanProfile(profiles...)
 	r.RefP95, r.DisgoP95 = bench.Median(refs), bench.Median(dgs)
 	r.RefP95Min, r.RefP95Max = bench.Spread(refs)
 	r.DisgoP95Min, r.DisgoP95Max = bench.Spread(dgs)

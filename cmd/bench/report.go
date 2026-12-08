@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"strings"
+	"time"
 
 	"app/oracle/bench"
 )
@@ -19,6 +20,9 @@ func render(c *config, res bench.Results) string {
 	if res.Quick {
 		title = "# M1 benchmark (QUICK: smoke run, never backs a gate)\n\n"
 	}
+	if res.DBTime {
+		title = "# M1 DB-time profile (test build, never backs a gate)\n\n"
+	}
 	sb.WriteString(title)
 	fmt.Fprintf(&sb, "Commit `%s`, generated %s.\n\n", res.Commit, res.GeneratedAt)
 	fmt.Fprintf(&sb, "Mode: %s.\n\n", mode)
@@ -31,6 +35,9 @@ func render(c *config, res bench.Results) string {
 			float64(r.RefRSSBytes)/(1<<20), float64(r.DisgoRSSBytes)/(1<<20), cell(r.Profile), cell(r.Note))
 	}
 	sb.WriteString("\nSpread: the lowest and highest per-run p95 around the median.\n")
+	if res.DBTime {
+		renderProfiles(&sb, res)
+	}
 	sb.WriteString("\nRSS: reference = whole container (pitchfork workers + sidekiq); Disgo = ")
 	if res.Native {
 		sb.WriteString("server process.\n\n")
@@ -52,3 +59,18 @@ func render(c *config, res bench.Results) string {
 }
 
 func cell(s string) string { return strings.ReplaceAll(strings.ReplaceAll(s, "|", "/"), "\n", " ") }
+
+// renderProfiles tabulates the test build's profiling headers: the evidence
+// behind the profile: lines of bench/endpoints.yaml.
+func renderProfiles(sb *strings.Builder, res bench.Results) {
+	sb.WriteString("\n## DB time (X-Disgo-DB-Time)\n\nMeans over every Disgo response of the runs. Server time runs from Disgo's first middleware to the built response (it excludes writing the body); the DB share is DB time over server time.\n\n")
+	sb.WriteString("| Unit | Disgo p95 | Server time | DB time | DB share | Queries | Responses |\n|---|---|---|---|---|---|---|\n")
+	for _, r := range res.Endpoints {
+		p := r.DisgoProfile
+		if p == nil {
+			fmt.Fprintf(sb, "| `%s` | %v | - | - | - | - | 0 |\n", r.Unit, r.DisgoP95)
+			continue
+		}
+		fmt.Fprintf(sb, "| `%s` | %v | %v | %v | %.0f%% | %.1f | %d |\n", r.Unit, r.DisgoP95, p.ServerTime.Round(time.Microsecond), p.DBTime.Round(time.Microsecond), 100*p.DBShare(), p.Queries, p.Samples)
+	}
+}

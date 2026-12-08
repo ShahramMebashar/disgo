@@ -71,18 +71,18 @@ func (c *config) target(e endpoint, side string) (string, http.Header) {
 // diagnostics), not from the bench-runner.
 func (c *config) hostLoad() bool { return c.portForward || c.native }
 
-// p95 runs one load of side for d and returns its p95.
-func (c *config) p95(ctx context.Context, e endpoint, side string, d time.Duration) (time.Duration, error) {
+// load runs one load of side for d: its p95 and the profiling headers' means.
+func (c *config) load(ctx context.Context, e endpoint, side string, d time.Duration) (bench.RunResult, error) {
 	u, h := c.target(e, side)
 	if c.hostLoad() {
-		return bench.P95(bench.Load(ctx, u, h, c.concurrency, d, c.reqTimeout))
+		return runResult(bench.Summarize(bench.Load(ctx, u, h, c.concurrency, d, c.reqTimeout)))
 	}
 	out, err := exec.CommandContext(ctx, "docker", c.runnerArgs(u, h, d)...).Output()
 	if err != nil {
 		if ee, ok := err.(*exec.ExitError); ok {
-			return 0, fmt.Errorf("bench-runner: %w: %s", err, ee.Stderr)
+			return bench.RunResult{}, fmt.Errorf("bench-runner: %w: %s", err, ee.Stderr)
 		}
-		return 0, fmt.Errorf("bench-runner: %w", err)
+		return bench.RunResult{}, fmt.Errorf("bench-runner: %w", err)
 	}
 	return parseRun(out)
 }
@@ -114,14 +114,19 @@ func sortedKeys(h http.Header) []string {
 }
 
 // parseRun reads the runner's last stdout line, a bench.RunResult.
-func parseRun(out []byte) (time.Duration, error) {
+func parseRun(out []byte) (bench.RunResult, error) {
 	lines := bytes.Split(bytes.TrimSpace(out), []byte("\n"))
 	var r bench.RunResult
 	if err := json.Unmarshal(lines[len(lines)-1], &r); err != nil {
-		return 0, fmt.Errorf("bench-runner output %q: %w", out, err)
+		return r, fmt.Errorf("bench-runner output %q: %w", out, err)
 	}
+	return runResult(r)
+}
+
+// runResult turns a run that has no p95 into an error.
+func runResult(r bench.RunResult) (bench.RunResult, error) {
 	if r.Error != "" {
-		return 0, fmt.Errorf("%s (%d samples)", r.Error, r.Samples)
+		return r, fmt.Errorf("%s (%d samples)", r.Error, r.Samples)
 	}
-	return r.P95, nil
+	return r, nil
 }

@@ -117,3 +117,31 @@ func TestLoadSendsHeader(t *testing.T) {
 		t.Fatalf("%d samples, %d without the user agent", len(s), bad.Load())
 	}
 }
+
+// The test build's profiling headers are averaged per run; a response
+// without them (the reference, the default build) adds nothing.
+func TestSummarizeAveragesProfilingHeaders(t *testing.T) {
+	var n atomic.Int64
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		if n.Add(1)%2 == 0 {
+			w.Header().Set(dbTimeHeader, "1000")
+			w.Header().Set(dbQueriesHeader, "2")
+			w.Header().Set(serverTimeHeader, "4000")
+		}
+	}))
+	defer srv.Close()
+	r := Summarize(Load(context.Background(), srv.URL, nil, 2, 100*time.Millisecond, time.Second))
+	if r.Profile == nil || r.Profile.Samples == 0 || r.Profile.Samples >= r.Samples {
+		t.Fatalf("profile %+v of %d samples: want only the half with headers", r.Profile, r.Samples)
+	}
+	if r.Profile.DBTime != 1000 || r.Profile.ServerTime != 4000 || r.Profile.Queries != 2 || r.Profile.DBShare() != 0.25 {
+		t.Fatalf("profile %+v", r.Profile)
+	}
+	if MeanProfile(nil, &Profile{}) != nil {
+		t.Fatal("no samples, no profile")
+	}
+	m := MeanProfile(&Profile{DBTime: 10, ServerTime: 20, Queries: 1, Samples: 1}, &Profile{DBTime: 40, ServerTime: 80, Queries: 4, Samples: 3})
+	if m.DBTime != 32 || m.ServerTime != 65 || m.Queries != 3.25 || m.Samples != 4 {
+		t.Fatalf("weighted mean %+v", m)
+	}
+}

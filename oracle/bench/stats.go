@@ -30,6 +30,9 @@ type EndpointResult struct {
 	RefP95Max   time.Duration `json:"ref_p95_max_ns,omitempty"`
 	DisgoP95Min time.Duration `json:"disgo_p95_min_ns,omitempty"`
 	DisgoP95Max time.Duration `json:"disgo_p95_max_ns,omitempty"`
+	// DisgoProfile averages the test build's profiling headers over the
+	// runs (cmd/bench -db-time only).
+	DisgoProfile *Profile `json:"disgo_profile,omitempty"`
 	// RSS in bytes at the end of the endpoint's runs (0 when the endpoint failed).
 	RefRSSBytes   uint64 `json:"ref_rss_bytes"`
 	DisgoRSSBytes uint64 `json:"disgo_rss_bytes"`
@@ -70,7 +73,10 @@ type Results struct {
 	Native      bool   `json:"native,omitempty"` // Disgo ran natively (biased)
 	// PortForward: the load came from the host through Docker's port-forward
 	// (diagnostic; its bandwidth ceiling caps large responses).
-	PortForward   bool             `json:"port_forward,omitempty"`
+	PortForward bool `json:"port_forward,omitempty"`
+	// DBTime: Disgo ran the test build to report DB time (cmd/bench
+	// -db-time); a profiling run, never gate evidence.
+	DBTime        bool             `json:"db_time,omitempty"`
 	Endpoints     []EndpointResult `json:"endpoints"`
 	RefRSSBytes   uint64           `json:"ref_rss_bytes"`   // last endpoint with a measurement
 	DisgoRSSBytes uint64           `json:"disgo_rss_bytes"` // last endpoint with a measurement
@@ -125,6 +131,45 @@ type RunResult struct {
 	P95     time.Duration `json:"p95_ns"`
 	Samples int           `json:"samples"`
 	Error   string        `json:"error,omitempty"`
+	// Profile averages the test build's profiling headers (nil without them).
+	Profile *Profile `json:"profile,omitempty"`
+}
+
+// Profile is the mean of the responses' profiling headers (Disgo's test
+// build, X-Disgo-DB-Time and friends): the evidence behind an endpoint's
+// `profile:` line in bench/endpoints.yaml.
+type Profile struct {
+	DBTime     time.Duration `json:"db_time_ns"`
+	ServerTime time.Duration `json:"server_time_ns"`
+	Queries    float64       `json:"queries"`
+	Samples    int           `json:"samples"`
+}
+
+// DBShare is the DB time as a share (0-1) of the server time.
+func (p Profile) DBShare() float64 {
+	if p.ServerTime <= 0 {
+		return 0
+	}
+	return float64(p.DBTime) / float64(p.ServerTime)
+}
+
+// MeanProfile averages the profiles, weighted by their samples; nil when
+// none has a sample.
+func MeanProfile(ps ...*Profile) *Profile {
+	var db, srv, q float64
+	n := 0
+	for _, p := range ps {
+		if p == nil || p.Samples == 0 {
+			continue
+		}
+		w := float64(p.Samples)
+		db, srv, q = db+w*float64(p.DBTime), srv+w*float64(p.ServerTime), q+w*p.Queries
+		n += p.Samples
+	}
+	if n == 0 {
+		return nil
+	}
+	return &Profile{DBTime: time.Duration(db / float64(n)), ServerTime: time.Duration(srv / float64(n)), Queries: q / float64(n), Samples: n}
 }
 
 // Summarize is a run's RunResult.
@@ -134,6 +179,13 @@ func Summarize(samples []Sample) RunResult {
 	if err != nil {
 		r.Error = err.Error()
 	}
+	var ps []*Profile
+	for _, s := range samples {
+		if s.Server != nil {
+			ps = append(ps, &Profile{DBTime: s.Server.DBTime, ServerTime: s.Server.ServerTime, Queries: float64(s.Server.Queries), Samples: 1})
+		}
+	}
+	r.Profile = MeanProfile(ps...)
 	return r
 }
 

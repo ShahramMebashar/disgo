@@ -121,14 +121,8 @@ func BenchFresh(root, resultsFile, endpoints string) error {
 	if err != nil {
 		return err
 	}
-	if res.Quick {
-		return fmt.Errorf("bench evidence %s is from quick mode (-quick), which never backs a gate: rerun `make bench`", resultsFile)
-	}
-	if res.Native {
-		return fmt.Errorf("bench evidence %s is from native mode (biased), which never backs a gate: rerun `make bench`", resultsFile)
-	}
-	if res.PortForward {
-		return fmt.Errorf("bench evidence %s is from the port-forward diagnostic (-via-port-forward), which never backs a gate: rerun `make bench`", resultsFile)
+	if err := refuseMode(res, resultsFile); err != nil {
+		return err
 	}
 	want, err := LoadBenchUnits(endpoints)
 	if err != nil {
@@ -160,6 +154,23 @@ func BenchFresh(root, resultsFile, endpoints string) error {
 	}
 	if ps := BenchStale(res.Commit, head, changed, got, want); len(ps) > 0 {
 		return fmt.Errorf("stale bench evidence %s:\n  %s", resultsFile, strings.Join(ps, "\n  "))
+	}
+	return nil
+}
+
+// refuseMode refuses results of a mode that never backs a gate.
+func refuseMode(res bench.Results, resultsFile string) error {
+	if res.Quick {
+		return fmt.Errorf("bench evidence %s is from quick mode (-quick), which never backs a gate: rerun `make bench`", resultsFile)
+	}
+	if res.Native {
+		return fmt.Errorf("bench evidence %s is from native mode (biased), which never backs a gate: rerun `make bench`", resultsFile)
+	}
+	if res.DBTime {
+		return fmt.Errorf("bench evidence %s is a DB-time profiling run (-db-time, the test build), which never backs a gate: rerun `make bench`", resultsFile)
+	}
+	if res.PortForward {
+		return fmt.Errorf("bench evidence %s is from the port-forward diagnostic (-via-port-forward), which never backs a gate: rerun `make bench`", resultsFile)
 	}
 	return nil
 }
