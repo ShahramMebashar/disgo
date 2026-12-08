@@ -1,0 +1,21 @@
+# Harness self-check at the value level: both sides answer 200 with the same
+# JSON shape, but the reference translates post_action_types for the
+# Accept-Language locale and Disgo, which always uses default_locale (M1
+# follow-ups, "Locale from Accept-Language or cookie"), does not. The body
+# must keep differing in values; ci-oracle expects the mismatch. Replace it
+# when the request locale is ported.
+id: site-json-accept-language-negative
+units: ["route:GET /site"]
+expect: mismatch
+fixture: basic
+settings:
+  allow_user_locale: true
+  set_locale_from_accept_language_header: true
+request:
+  method: GET
+  path: /site.json
+  headers:
+    Accept-Language: fr
+compare:
+  status: true
+  body: json
