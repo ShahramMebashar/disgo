@@ -15,19 +15,20 @@ const topicPath = '/t/topic-elit-incididunt-labore-sit-magna-2/8';
 const category = '/c/volume-3/7';
 const user = 'user125';
 
-// Research §1b, for this flow: the category list, the topic and the rest of
-// its stream with the suggested topics, the profile and its summary tab,
-// the activity stream, and the MessageBus poll. Numbers in paths and query
-// values are normalized to <n> (post ids differ between runs of the stream
-// request; the topic's and the category's are fixed but read the same).
+// Research §1b, for this flow: the category list, the topic, the jump to
+// its last post (the End key loads /t/<id>/<post_number>.json, the stream
+// around it with the suggested topics), the profile and its summary tab,
+// the activity stream, the MessageBus poll and the page-view beacon.
+// Numbers in paths and query values are normalized to <n>.
 const expected = [
   'GET /c/volume-<n>/<n>/l/latest.json?filter=default',
   `GET /t/<n>.json?forceLoad=true&track_visit=true`,
-  'GET /t/<n>/posts.json?include_suggested=true&post_ids[]=<n>',
+  'GET /t/<n>/<n>.json',
   `GET /u/user<n>.json`,
   `GET /u/user<n>/summary.json`,
   `GET /user_actions.json?filter=<n>,<n>&offset=<n>&username=user<n>`,
   'POST /message-bus/<id>/poll',
+  'POST /srv/pv',
 ].sort();
 
 // normalize is "METHOD path?sorted-query" with numbers and the MessageBus
@@ -46,15 +47,16 @@ async function step(page: Page, testInfo: TestInfo, name: string): Promise<void>
   // The MessageBus long poll keeps a request open, so networkidle never
   // comes; let the step's requests settle instead.
   await page.waitForTimeout(1500);
-  await testInfo.attach(`${testInfo.project.name}-${name}`, {
-    body: await page.screenshot({ fullPage: true }),
-    contentType: 'image/png',
-  });
+  // Kept under test-results/ and attached to the HTML report (CI artifact).
+  const path = testInfo.outputPath(`${name}.png`);
+  await page.screenshot({ path, fullPage: true });
+  await testInfo.attach(`${testInfo.project.name}-${name}`, { path, contentType: 'image/png' });
 }
 
 // routeTo is a click on an internal link inside the app: Discourse's click
 // interceptor turns it into a client-side transition, as for any link.
-async function routeTo(page: Page, path: string): Promise<void> {
+// lands is the path the transition ends on (a profile opens its summary).
+async function routeTo(page: Page, path: string, lands = path): Promise<void> {
   await page.evaluate((href) => {
     const a = document.createElement('a');
     a.href = href;
@@ -63,7 +65,7 @@ async function routeTo(page: Page, path: string): Promise<void> {
     a.click();
     a.remove();
   }, path);
-  await page.waitForURL((u) => u.pathname === path);
+  await page.waitForURL((u) => u.pathname === lands);
 }
 
 test('anonymous browse flow makes the reference XHR calls without console errors', async ({ page, request }, testInfo) => {
@@ -104,7 +106,7 @@ test('anonymous browse flow makes the reference XHR calls without console errors
   await expect(page.locator('.more-topics__container, .suggested-topics').first()).toBeVisible();
   await step(page, testInfo, '3-topic-end');
 
-  await routeTo(page, `/u/${user}`);
+  await routeTo(page, `/u/${user}`, `/u/${user}/summary`);
   await expect(page.locator('.user-main .username, .user-profile-names').first()).toBeVisible();
   await step(page, testInfo, '4-profile');
 
@@ -113,7 +115,7 @@ test('anonymous browse flow makes the reference XHR calls without console errors
   await step(page, testInfo, '5-activity');
 
   await page.goBack();
-  await page.waitForURL((u) => u.pathname === `/u/${user}/summary` || u.pathname === `/u/${user}`);
+  await page.waitForURL((u) => u.pathname === `/u/${user}/summary`);
   await step(page, testInfo, '6-back');
 
   expect(documents, 'one document load; every later step is a client-side transition').toBe(1);

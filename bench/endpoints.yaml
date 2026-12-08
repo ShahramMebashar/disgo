@@ -14,24 +14,24 @@
 #   oracle/bin/volume small --seed 1 --users 200 --topics 1000 --posts 10000
 - {unit: "route:GET /srv/status", method: GET, path: /srv/status, fixture: snapshot}
 # Topic lists (M1 Task 9).
-- {unit: "route:GET /latest.:format", method: GET, path: /latest.json, fixture: vol_small}
-- {unit: "route:GET /c/*category_slug_path_with_id/l/latest", method: GET, path: /c/general/4/l/latest.json, fixture: vol_small}
-- {unit: "route:GET /top.:format", method: GET, path: /top.json, fixture: vol_small}
-- {unit: "route:GET /latest", method: GET, path: /latest, fixture: vol_small}
-- {unit: "route:GET /", method: GET, path: /, fixture: vol_small}
+- {unit: "route:GET /latest.:format", method: GET, path: /latest.json, fixture: vol_small, profile: "db 48%: anonymous-cache hit: one query, the settings fingerprint (0.25 of 0.53 ms server time), then the Redis read of the 48 KB body; X-Disgo-DB-Time, make bench-dbtime"}
+- {unit: "route:GET /c/*category_slug_path_with_id/l/latest", method: GET, path: /c/general/4/l/latest.json, fixture: vol_small, profile: "db 48%: anonymous-cache hit: one query, the settings fingerprint (0.25 of 0.53 ms server time), then the Redis read of the 48 KB body; X-Disgo-DB-Time, make bench-dbtime"}
+- {unit: "route:GET /top.:format", method: GET, path: /top.json, fixture: vol_small, profile: "db 44%: anonymous-cache hit: one query, the settings fingerprint (0.26 of 0.59 ms server time), then the Redis read of the 82 KB body; X-Disgo-DB-Time, make bench-dbtime"}
+- {unit: "route:GET /latest", method: GET, path: /latest, fixture: vol_small, profile: "db 19%: anonymous-cache hit of the 248 KB browser page: one query, the settings fingerprint (0.37 of 1.99 ms server time); the rest is the Redis read and the CSP-nonce/track-view placeholder swap over the body; X-Disgo-DB-Time, make bench-dbtime"}
+- {unit: "route:GET /", method: GET, path: /, fixture: vol_small, profile: "db 18%: anonymous-cache hit of the homepage (the latest list page): one query, the settings fingerprint (0.36 of 1.96 ms server time); the rest is the Redis read and the placeholder swap over the 248 KB body; X-Disgo-DB-Time, make bench-dbtime"}
 # Site data and the categories page (M1 Tasks 5, 10).
-- {unit: "route:GET /site", method: GET, path: /site.json, fixture: vol_small}
-- {unit: "route:GET /categories.:format", method: GET, path: /categories.json, fixture: vol_small}
-- {unit: "action:categories#index", method: GET, path: /categories, fixture: vol_small}
+- {unit: "route:GET /site", method: GET, path: /site.json, fixture: vol_small, profile: "db 54%: two queries, the settings fingerprint and the store/site.DataVersion fingerprint (0.71 of 1.31 ms server time), then the Redis read of the 70 KB site_json; X-Disgo-DB-Time, make bench-dbtime"}
+- {unit: "route:GET /categories.:format", method: GET, path: /categories.json, fixture: vol_small, profile: "db 53%: anonymous-cache hit: one query, the settings fingerprint (0.25 of 0.47 ms server time), then the Redis read of the 12 KB body; X-Disgo-DB-Time, make bench-dbtime"}
+- {unit: "action:categories#index", method: GET, path: /categories, fixture: vol_small, profile: "db 21%: anonymous-cache hit of the browser page: one query, the settings fingerprint (0.32 of 1.53 ms server time); the rest is the Redis read and the placeholder swap over the body; X-Disgo-DB-Time, make bench-dbtime"}
 # Topic view (M1 Task 11): the JSON the Ember topic route fetches and the browser page.
-- {unit: "route:GET /t/:topic_id.:format", method: GET, path: /t/8.json, fixture: vol_small}
-- {unit: "route:GET /t/:slug/:topic_id", method: GET, path: /t/topic-elit-incididunt-labore-sit-magna-2/8, fixture: vol_small}
+- {unit: "route:GET /t/:topic_id.:format", method: GET, path: /t/8.json, fixture: vol_small, profile: "db 48%: anonymous-cache hit: one query, the settings fingerprint (0.28 of 0.57 ms server time), then the Redis read of the 62 KB topic view; X-Disgo-DB-Time, make bench-dbtime"}
+- {unit: "route:GET /t/:slug/:topic_id", method: GET, path: /t/topic-elit-incididunt-labore-sit-magna-2/8, fixture: vol_small, profile: "db 18%: anonymous-cache hit of the browser topic page: one query, the settings fingerprint (0.36 of 1.97 ms server time); the rest is the Redis read and the placeholder swap over the body; X-Disgo-DB-Time, make bench-dbtime"}
 # Public profiles (M1 Task 12): the profile, its summary tab and its activity stream.
 - {unit: "route:GET /u/:username.json", method: GET, path: /u/user1.json, fixture: vol_small}
 - {unit: "route:GET /u/:username/summary", method: GET, path: /u/user1/summary.json, fixture: vol_small}
 - {unit: "route:GET /user_actions", method: GET, path: '/user_actions.json?offset=0&username=user1&filter=4,5', fixture: vol_small}
 - {unit: "route:GET /about", method: GET, path: /about.json, fixture: vol_small}
 # Crawler-view HTML (M1 Task 13, ADR 0006): the crawler layout, benched with a crawler user agent.
-- {unit: "action:list#latest", method: GET, path: /latest, fixture: vol_small, user_agent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
-- {unit: "action:topics#show", method: GET, path: /t/topic-elit-incididunt-labore-sit-magna-2/8, fixture: vol_small, user_agent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
-- {unit: "route:GET /categories", method: GET, path: /categories, fixture: vol_small, user_agent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
+- {unit: "action:list#latest", method: GET, path: /latest, fixture: vol_small, user_agent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", profile: "db 37%: anonymous-cache hit of the crawler view: one query, the settings fingerprint (0.28 of 0.77 ms server time), then the Redis read; X-Disgo-DB-Time, make bench-dbtime"}
+- {unit: "action:topics#show", method: GET, path: /t/topic-elit-incididunt-labore-sit-magna-2/8, fixture: vol_small, user_agent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", profile: "db 39%: anonymous-cache hit of the crawler topic page: one query, the settings fingerprint (0.27 of 0.69 ms server time), then the Redis read; X-Disgo-DB-Time, make bench-dbtime"}
+- {unit: "route:GET /categories", method: GET, path: /categories, fixture: vol_small, user_agent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", profile: "db 47%: anonymous-cache hit of the crawler categories page: one query, the settings fingerprint (0.25 of 0.52 ms server time), then the Redis read; X-Disgo-DB-Time, make bench-dbtime"}
