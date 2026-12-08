@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/url"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -91,6 +92,23 @@ func (l *Lists) ByID(id int64) *ListCategory {
 		return &l.All[i]
 	}
 	return nil
+}
+
+// SubcategoryIDs is Category.subcategory_ids: the category and its
+// descendants down to maxNesting levels (max_category_nesting).
+func (l *Lists) SubcategoryIDs(id int64, maxNesting int) []int64 {
+	ids := []int64{id}
+	level := []int64{id}
+	for depth := 1; depth < maxNesting && len(level) > 0; depth++ {
+		var next []int64
+		for _, c := range l.All {
+			if c.ParentCategoryID != 0 && slices.Contains(level, c.ParentCategoryID) && !slices.Contains(ids, c.ID) {
+				next = append(next, c.ID)
+			}
+		}
+		ids, level = append(ids, next...), next
+	}
+	return ids
 }
 
 var digitsRe = regexp.MustCompile(`^\d+$`)

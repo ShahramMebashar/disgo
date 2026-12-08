@@ -18,6 +18,7 @@ import (
 	"app/compat/anoncache"
 	"app/compat/request"
 	"app/domain/i18n"
+	"app/domain/settings"
 )
 
 //go:embed templates/*.html
@@ -111,6 +112,16 @@ type HTML string
 
 // Escape is ERB::Util.html_escape.
 func Escape(s string) HTML { return HTML(esc(s)) }
+
+// FancyTitle is Topic#fancy_title: the stored fancy title, or the escaped
+// title when title_fancy_entities is off or none is stored (the
+// typographer and its write-back are not ported).
+func FancyTitle(s *settings.Settings, title string, fancy *string) string {
+	if !s.Bool("title_fancy_entities") || fancy == nil {
+		return esc(title)
+	}
+	return *fancy
+}
 
 // DefaultHeaders are Rails' default headers and the X-Discourse-Route of
 // an action. route "" is a routing error, which Rails answers without

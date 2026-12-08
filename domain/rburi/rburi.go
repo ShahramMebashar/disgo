@@ -7,7 +7,12 @@
 // them; no source is copied.
 package rburi
 
-import "strings"
+import (
+	"net/url"
+	"strings"
+
+	"golang.org/x/net/publicsuffix"
+)
 
 // Valid is whether URI.parse accepts the characters of s: unreserved and
 // reserved characters and well-formed percent escapes only. Anything else
@@ -49,3 +54,17 @@ func EncodeComponent(s string) string {
 }
 
 func isHex(c byte) bool { return c >= '0' && c <= '9' || c >= 'a' && c <= 'f' || c >= 'A' && c <= 'F' }
+
+// RootDomain is MiniSuffix.domain of a link's host (featured_link_root_domain):
+// the registrable domain, the host itself when it has none, false without a host.
+func RootDomain(link string) (string, bool) {
+	u, err := url.Parse(strings.TrimSpace(link))
+	if err != nil || u.Hostname() == "" {
+		return "", false
+	}
+	d, err := publicsuffix.EffectiveTLDPlusOne(u.Hostname())
+	if err != nil {
+		return u.Hostname(), true
+	}
+	return d, true
+}

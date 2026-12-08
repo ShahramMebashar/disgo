@@ -3,29 +3,16 @@
 package list
 
 import (
-	"net/url"
 	"strings"
 	"time"
-
-	"golang.org/x/net/publicsuffix"
 
 	"app/compat/layout"
 	"app/compat/request"
 	"app/domain/emoji"
 	"app/domain/rbjson"
+	"app/domain/rburi"
 	"app/store/topics"
 )
-
-// fancyTitle is Topic#fancy_title: the stored fancy title, or the escaped
-// title when title_fancy_entities is off. A topic whose fancy_title column
-// is null gets the escaped title (Topic.fancy_title's typographer and its
-// write-back are not ported; no fixture has one).
-func fancyTitle(x *listContext, t *topics.ListTopic) string {
-	if !x.s.Bool("title_fancy_entities") || t.FancyTitle == nil {
-		return string(layout.Escape(t.Title))
-	}
-	return *t.FancyTitle
-}
 
 func slug(t *topics.ListTopic) string {
 	if t.Slug == nil {
@@ -62,7 +49,7 @@ func itemJSON(x *listContext, t *topics.ListTopic, posters []poster) rbjson.Obje
 // visitor: no user_data, no thumbnail sizes, no published read state.
 func listableJSON(x *listContext, t *topics.ListTopic) rbjson.Object {
 	o := rbjson.Object{}
-	if ft := fancyTitle(x, t); ft != "" { // include_fancy_title?
+	if ft := layout.FancyTitle(x.s, t.Title, t.FancyTitle); ft != "" { // include_fancy_title?
 		o = append(o, rbjson.Member{Key: "fancy_title", Val: ft})
 	}
 	o = append(o,
@@ -134,18 +121,12 @@ func imageURL(x *listContext, t *topics.ListTopic) any {
 	return request.Absolute(x.baseURL, *t.ImageURL)
 }
 
-// rootDomain is featured_link_root_domain: the registrable domain of the
-// link's host (MiniSuffix.domain).
+// rootDomain is featured_link_root_domain, nil without a host.
 func rootDomain(link string) any {
-	u, err := url.Parse(strings.TrimSpace(link))
-	if err != nil || u.Hostname() == "" {
-		return nil
+	if d, ok := rburi.RootDomain(link); ok {
+		return d
 	}
-	d, err := publicsuffix.EffectiveTLDPlusOne(u.Hostname())
-	if err != nil {
-		return u.Hostname()
-	}
-	return d
+	return nil
 }
 
 func timeOrNil(t *time.Time) any {

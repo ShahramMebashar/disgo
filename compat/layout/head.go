@@ -20,6 +20,9 @@ import (
 // esc is ERB::Util.html_escape.
 func esc(s string) string { return htmlEscaper.Replace(s) }
 
+// EscapeString is ERB::Util.html_escape for markup built outside a template.
+func EscapeString(s string) string { return esc(s) }
+
 var htmlEscaper = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;", "'", "&#39;")
 
 // headPartial is layouts/_head.html.erb.

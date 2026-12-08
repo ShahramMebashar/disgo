@@ -151,7 +151,7 @@ func (v *topicView) listQuery(categoryID *int64, system bool) storetopics.ListQu
 	}
 	if categoryID != nil {
 		q.CategoryID = *categoryID
-		q.CategoryIDs = v.subcategoryIDs(*categoryID)
+		q.CategoryIDs = v.cats.SubcategoryIDs(*categoryID, int(v.px.S.Int("max_category_nesting")))
 		q.NoSubcategories = s.Bool("limit_suggested_to_category")
 	}
 	if s.Bool("mute_all_categories_by_default") {
@@ -174,20 +174,4 @@ func (v *topicView) listQuery(categoryID *int64, system bool) storetopics.ListQu
 		}
 	}
 	return q
-}
-
-// subcategoryIDs is Category.subcategory_ids.
-func (v *topicView) subcategoryIDs(id int64) []int64 {
-	ids := []int64{id}
-	level := []int64{id}
-	for depth := 1; depth < int(v.px.S.Int("max_category_nesting")) && len(level) > 0; depth++ {
-		var next []int64
-		for _, c := range v.cats.All {
-			if slices.Contains(level, c.ParentCategoryID) && c.ParentCategoryID != 0 && !slices.Contains(ids, c.ID) {
-				next = append(next, c.ID)
-			}
-		}
-		ids, level = append(ids, next...), next
-	}
-	return ids
 }

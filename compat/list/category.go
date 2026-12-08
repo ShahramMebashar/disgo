@@ -151,23 +151,6 @@ func (h *handler) categoryURL(c *categories.ListCategory) string {
 	return u
 }
 
-// subcategoryIDs is Category.subcategory_ids: the category and its
-// descendants down to max_category_nesting levels.
-func (h *handler) subcategoryIDs(id int64) []int64 {
-	ids := []int64{id}
-	level := []int64{id}
-	for depth := 1; depth < int(h.s.Int("max_category_nesting")) && len(level) > 0; depth++ {
-		var next []int64
-		for _, c := range h.cats.All {
-			if slices.Contains(level, c.ParentCategoryID) && c.ParentCategoryID != 0 && !slices.Contains(ids, c.ID) {
-				next = append(next, c.ID)
-			}
-		}
-		ids, level = append(ids, next...), next
-	}
-	return ids
-}
-
 // allowedCategoryIDs is guardian.allowed_category_ids.
 func (h *handler) allowedCategoryIDs() []int64 {
 	return h.g.AllowedCategoryIDs(h.cats.Categories())

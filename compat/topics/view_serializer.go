@@ -3,18 +3,15 @@
 package topics
 
 import (
-	"net/url"
 	"slices"
 	"strconv"
-	"strings"
 	"time"
-
-	"golang.org/x/net/publicsuffix"
 
 	"app/compat/layout"
 	"app/compat/request"
 	"app/domain/emoji"
 	"app/domain/rbjson"
+	"app/domain/rburi"
 	"app/domain/topicview"
 	storetopics "app/store/topics"
 )
@@ -95,10 +92,7 @@ func (v *topicView) tagsMembers() rbjson.Object {
 // fancyTitle is Topic#fancy_title: the stored fancy title, or the escaped
 // title when title_fancy_entities is off or none is stored.
 func (v *topicView) fancyTitle() string {
-	if !v.px.S.Bool("title_fancy_entities") || v.topic.FancyTitle == nil {
-		return string(layout.Escape(v.topic.Title))
-	}
-	return *v.topic.FancyTitle
+	return layout.FancyTitle(v.px.S, v.topic.Title, v.topic.FancyTitle)
 }
 
 // json is TopicViewSerializer for an anonymous visitor.
@@ -309,17 +303,12 @@ func thumbInfos(thumbs []storetopics.Thumbnail) []thumbInfo {
 	return out
 }
 
-// rootDomain is featured_link_root_domain (MiniSuffix.domain).
+// rootDomain is featured_link_root_domain, nil without a host.
 func rootDomain(link string) any {
-	u, err := url.Parse(strings.TrimSpace(link))
-	if err != nil || u.Hostname() == "" {
-		return nil
+	if d, ok := rburi.RootDomain(link); ok {
+		return d
 	}
-	d, err := publicsuffix.EffectiveTLDPlusOne(u.Hostname())
-	if err != nil {
-		return u.Hostname()
-	}
-	return d
+	return nil
 }
 
 func nullable[T any](p *T) any {

@@ -245,27 +245,27 @@ type topicLists struct {
 // a layout.
 func Body(sh *layout.Shell, o Options) (layout.HTML, error) {
 	t := func(key string) string { return i18n.T(sh.Locale, key, nil) }
-	title := esc(t("page_not_found.title"))
+	title := layout.EscapeString(t("page_not_found.title"))
 	switch {
 	case o.CustomMessage != "":
 		title = sanitizeText(o.CustomMessage)
 	case o.InvalidParameters != "": // custom_message
-		title = esc(i18n.T(sh.Locale, "invalid_params", map[string]any{"message": o.InvalidParameters}))
+		title = layout.EscapeString(i18n.T(sh.Locale, "invalid_params", map[string]any{"message": o.InvalidParameters}))
 	case o.Status == http.StatusForbidden:
-		title = esc(t("page_forbidden.title"))
+		title = layout.EscapeString(t("page_forbidden.title"))
 	}
 	data := notFound{
-		Title: title, BaseURL: esc(sh.BaseURL), HouseIcon: assets.RawSVG("house"), Home: esc(t("page_not_found.home")),
+		Title: title, BaseURL: layout.EscapeString(sh.BaseURL), HouseIcon: assets.RawSVG("house"), Home: layout.EscapeString(t("page_not_found.home")),
 		ShowSearch:  !sh.Settings.Bool("login_required") && sh.Guardian.CanSearch(),
-		SearchTitle: esc(t("page_not_found.search_title")), Placeholder: esc(t("page_not_found.placeholder")),
-		Slug: esc(o.Slug), SearchIcon: assets.RawSVG("magnifying-glass"), SearchButton: esc(t("page_not_found.search_button")),
+		SearchTitle: layout.EscapeString(t("page_not_found.search_title")), Placeholder: layout.EscapeString(t("page_not_found.placeholder")),
+		Slug: layout.EscapeString(o.Slug), SearchIcon: assets.RawSVG("magnifying-glass"), SearchButton: layout.EscapeString(t("page_not_found.search_button")),
 		OnPopState: sh.PreloadScript("js/onpopstate-handler", false),
 	}
 	if g := o.Group; g != nil && (g.AllowMembershipRequests || g.PublicAdmission) {
-		data.GroupPath, data.GroupIcon = esc("/groups/"+g.Name), assets.RawSVG("user-plus")
-		data.GroupButton = esc(t("not_in_group.join_group"))
+		data.GroupPath, data.GroupIcon = layout.EscapeString("/groups/"+g.Name), assets.RawSVG("user-plus")
+		data.GroupButton = layout.EscapeString(t("not_in_group.join_group"))
 		if g.AllowMembershipRequests {
-			data.GroupButton = esc(t("not_in_group.request_membership"))
+			data.GroupButton = layout.EscapeString(t("not_in_group.request_membership"))
 		}
 	}
 	if !sh.Settings.Bool("login_required") {
@@ -319,7 +319,7 @@ func renderTopics(ctx context.Context, sh *layout.Shell, version string, t func(
 	}
 	emojiSet := sh.Settings.String("emoji_set")
 	link := func(l topics.Link) string {
-		out := `<a href="` + esc(l.RelativeURL()) + `">` + assets.CodesToImg(emojiSet, l.FancyTitle) + "</a>"
+		out := `<a href="` + layout.EscapeString(l.RelativeURL()) + `">` + assets.CodesToImg(emojiSet, l.FancyTitle) + "</a>"
 		if l.CategoryID != nil {
 			if c, ok := byID[*l.CategoryID]; ok {
 				out += compatcategory.Badge(c, byID, sh.Settings.Int("uncategorized_category_id"), emojiSet)
@@ -327,8 +327,8 @@ func renderTopics(ctx context.Context, sh *layout.Shell, version string, t func(
 		}
 		return out
 	}
-	lists := topicLists{PopularTitle: esc(t("page_not_found.popular_topics")),
-		RecentTitle: esc(t("page_not_found.recent_topics")), SeeMore: esc(t("page_not_found.see_more"))}
+	lists := topicLists{PopularTitle: layout.EscapeString(t("page_not_found.popular_topics")),
+		RecentTitle: layout.EscapeString(t("page_not_found.recent_topics")), SeeMore: layout.EscapeString(t("page_not_found.see_more"))}
 	discoverable := func(l topics.Link) bool {
 		var c *category.Category
 		if l.CategoryID != nil {
@@ -352,11 +352,6 @@ func renderTopics(ctx context.Context, sh *layout.Shell, version string, t func(
 	err = topicsTemplate.Execute(&b, lists)
 	return b.String(), err
 }
-
-var escaper = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;", "'", "&#39;")
-
-// esc is ERB::Util.html_escape.
-func esc(s string) string { return escaper.Replace(s) }
 
 var textEscaper = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;")
 

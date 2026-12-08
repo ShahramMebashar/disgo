@@ -26,3 +26,13 @@ func TestEncodeComponent(t *testing.T) {
 		}
 	}
 }
+
+func TestRootDomain(t *testing.T) {
+	for link, want := range map[string]string{
+		"https://www.example.co.uk/a": "example.co.uk", " http://sub.example.com ": "example.com", "http://localhost:3000/x": "localhost", "": "",
+	} {
+		if got, _ := rburi.RootDomain(link); got != want {
+			t.Errorf("RootDomain(%q) = %q, want %q", link, got, want)
+		}
+	}
+}

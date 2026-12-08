@@ -88,7 +88,7 @@ func (h *handler) baseQuery(opts urlOptions, perPage int) topics.ListQuery {
 		MinPosts: h.opts.MinPosts, MaxPosts: h.opts.MaxPosts, TopicIDs: h.opts.TopicIDs, Now: nowFunc(),
 	}
 	if id := h.listCategoryID(opts); id != 0 {
-		q.CategoryID, q.CategoryIDs = id, h.subcategoryIDs(id)
+		q.CategoryID, q.CategoryIDs = id, h.cats.SubcategoryIDs(id, int(h.s.Int("max_category_nesting")))
 	}
 	if topicquery.ValidSearchTerm(h.opts.Search, int(h.s.Int("min_search_term_length"))) {
 		q.Search, q.TSConfig = h.opts.Search, topicquery.TSConfig(h.s.String("default_locale"))

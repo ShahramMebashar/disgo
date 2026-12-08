@@ -411,7 +411,7 @@ func castUserField(fieldType int, v any) any {
 // basicTopic is BasicTopicSerializer (with the localized fancy title).
 func (h *handler) basicTopic(t *users.SummaryTopic) rbjson.Object {
 	o := rbjson.Object{}
-	if ft := fancyTitle(h, t); ft != "" {
+	if ft := layout.FancyTitle(h.s, t.Title, t.FancyTitle); ft != "" {
 		o = append(o, rbjson.Member{Key: "fancy_title", Val: ft})
 	}
 	slug := ""
@@ -420,15 +420,6 @@ func (h *handler) basicTopic(t *users.SummaryTopic) rbjson.Object {
 	}
 	return append(o, rbjson.Member{Key: "id", Val: t.ID}, rbjson.Member{Key: "title", Val: t.Title},
 		rbjson.Member{Key: "slug", Val: slug}, rbjson.Member{Key: "posts_count", Val: t.PostsCount})
-}
-
-// fancyTitle is Topic#fancy_title: the stored fancy title, or the escaped
-// title when title_fancy_entities is off or none is stored.
-func fancyTitle(h *handler, t *users.SummaryTopic) string {
-	if !h.s.Bool("title_fancy_entities") || t.FancyTitle == nil {
-		return string(layout.Escape(t.Title))
-	}
-	return *t.FancyTitle
 }
 
 func nullable[T any](p *T) any {
