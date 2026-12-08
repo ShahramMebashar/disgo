@@ -1,0 +1,122 @@
+import type { Page, TestInfo } from '@playwright/test';
+import { test, expect } from '../fixtures';
+
+// M1 Task 15: an anonymous visitor browses vol_small in the Ember app on
+// each side: home → category → topic (scrolled to the end) → profile →
+// activity → back. Each side must make the same XHR/fetch calls, the ones
+// research §1b lists for this flow, and log no console error. A full-page
+// screenshot of every step is attached to the report (no visual diff in M1).
+
+test.use({ fixture: 'vol_small' });
+
+// The 78-post topic, so the end of the stream is loaded by a later posts
+// request, and its author's profile.
+const topicPath = '/t/topic-elit-incididunt-labore-sit-magna-2/8';
+const category = '/c/volume-3/7';
+const user = 'user125';
+
+// Research §1b, for this flow: the category list, the topic and the rest of
+// its stream with the suggested topics, the profile and its summary tab,
+// the activity stream, and the MessageBus poll. Numbers in paths and query
+// values are normalized to <n> (post ids differ between runs of the stream
+// request; the topic's and the category's are fixed but read the same).
+const expected = [
+  'GET /c/volume-<n>/<n>/l/latest.json?filter=default',
+  `GET /t/<n>.json?forceLoad=true&track_visit=true`,
+  'GET /t/<n>/posts.json?include_suggested=true&post_ids[]=<n>',
+  `GET /u/user<n>.json`,
+  `GET /u/user<n>/summary.json`,
+  `GET /user_actions.json?filter=<n>,<n>&offset=<n>&username=user<n>`,
+  'POST /message-bus/<id>/poll',
+].sort();
+
+// normalize is "METHOD path?sorted-query" with numbers and the MessageBus
+// client id normalized, and repeated keys (post_ids[]) collapsed.
+function normalize(method: string, raw: string): string {
+  const u = new URL(raw);
+  let path = u.pathname.replace(/\d+/g, '<n>');
+  path = path.replace(/^\/message-bus\/[^/]+\//, '/message-bus/<id>/');
+  const keys = new Map<string, string>();
+  u.searchParams.forEach((v, k) => keys.set(k, v.replace(/\d+/g, '<n>')));
+  const query = [...keys.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}=${v}`).join('&');
+  return `${method} ${path}${query ? `?${query}` : ''}`;
+}
+
+async function step(page: Page, testInfo: TestInfo, name: string): Promise<void> {
+  // The MessageBus long poll keeps a request open, so networkidle never
+  // comes; let the step's requests settle instead.
+  await page.waitForTimeout(1500);
+  await testInfo.attach(`${testInfo.project.name}-${name}`, {
+    body: await page.screenshot({ fullPage: true }),
+    contentType: 'image/png',
+  });
+}
+
+// routeTo is a click on an internal link inside the app: Discourse's click
+// interceptor turns it into a client-side transition, as for any link.
+async function routeTo(page: Page, path: string): Promise<void> {
+  await page.evaluate((href) => {
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = 'go';
+    document.querySelector('#main-outlet')!.appendChild(a);
+    a.click();
+    a.remove();
+  }, path);
+  await page.waitForURL((u) => u.pathname === path);
+}
+
+test('anonymous browse flow makes the reference XHR calls without console errors', async ({ page, request }, testInfo) => {
+  // The compiled CSS links fonts at the base URL (http://localhost, port 80):
+  // serve them from the page's server (see disgo-boots.spec.ts).
+  await page.route('http://localhost/fonts/**', async (route) => {
+    const url = new URL(route.request().url());
+    const res = await request.get(url.pathname + url.search);
+    await route.fulfill({ response: res, headers: { ...res.headers(), 'access-control-allow-origin': '*' } });
+  });
+  const errors: string[] = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text());
+  });
+  page.on('pageerror', (err) => errors.push(err.message));
+  const calls = new Set<string>();
+  let documents = 0;
+  page.on('request', (req) => {
+    if (req.resourceType() === 'document') documents++;
+    if (req.resourceType() === 'xhr' || req.resourceType() === 'fetch') calls.add(normalize(req.method(), req.url()));
+  });
+
+  await page.goto('/');
+  await expect(page.locator('.topic-list-item').first()).toBeVisible();
+  await step(page, testInfo, '1-home');
+
+  await routeTo(page, category);
+  await expect(page.locator('.topic-list-item').first()).toBeVisible();
+  await step(page, testInfo, '2-category');
+
+  await routeTo(page, topicPath);
+  await expect(page.locator('#post_1')).toBeVisible();
+  for (let i = 0; i < 30 && !(await page.locator('#post_78').isVisible()); i++) {
+    await page.keyboard.press('End');
+    await page.waitForTimeout(500);
+  }
+  await expect(page.locator('#post_78')).toBeVisible();
+  await expect(page.locator('.more-topics__container, .suggested-topics').first()).toBeVisible();
+  await step(page, testInfo, '3-topic-end');
+
+  await routeTo(page, `/u/${user}`);
+  await expect(page.locator('.user-main .username, .user-profile-names').first()).toBeVisible();
+  await step(page, testInfo, '4-profile');
+
+  await routeTo(page, `/u/${user}/activity`);
+  await expect(page.locator('.user-stream-item, .post-list-item').first()).toBeVisible();
+  await step(page, testInfo, '5-activity');
+
+  await page.goBack();
+  await page.waitForURL((u) => u.pathname === `/u/${user}/summary` || u.pathname === `/u/${user}`);
+  await step(page, testInfo, '6-back');
+
+  expect(documents, 'one document load; every later step is a client-side transition').toBe(1);
+  expect([...calls].sort()).toEqual(expected);
+  expect(errors).toEqual([]);
+});

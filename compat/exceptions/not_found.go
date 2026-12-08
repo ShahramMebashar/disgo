@@ -371,7 +371,7 @@ func NotFoundBody(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	res := web.HTML(string(body)).WithHeader("Content-Type", "text/html; charset=utf-8")
-	for _, h := range layout.DefaultHeaders("exceptions/not_found_body") {
+	for _, h := range append(layout.DefaultHeaders("exceptions/not_found_body"), sh.NonceHeaders()...) {
 		res = res.WithHeader(h[0], h[1])
 	}
 	return request.Finish(res, sh.Settings)
