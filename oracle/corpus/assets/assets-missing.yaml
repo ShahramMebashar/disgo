@@ -4,6 +4,7 @@ fixture: basic
 request:
   method: GET
   path: /assets/js/nope.js
+ref_status: 404
 compare:
   status: true
   body: none

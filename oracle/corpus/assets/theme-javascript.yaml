@@ -1,4 +1,8 @@
-# Theme -1 (Foundation) JS; Last-Modified is the fixture's JavascriptCache updated_at.
+# Theme -1 (Foundation) JS. Last-Modified is the reference's JavascriptCache
+# updated_at: when its database was migrated (the snapshot), not anything the
+# request or the fixture sets, and Disgo serves the value captured at
+# vendoring. A fresh oracle (CI) differs from the vendoring one, so the
+# header is compared as an HTTP date only.
 id: theme-javascript
 units: ["route:GET /theme-javascripts/:digest.:format", "action:theme_javascripts#show"]
 fixture: basic
@@ -9,3 +13,4 @@ compare:
   status: true
   headers: [Content-Type, Cache-Control, Last-Modified, Access-Control-Allow-Origin, Content-Disposition, Set-Cookie]
   body: text
+  volatile_headers: [Last-Modified]

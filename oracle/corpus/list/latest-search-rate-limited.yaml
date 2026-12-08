@@ -11,6 +11,7 @@ before:
   - path: "/latest.json?search=welcome"
 request:
   path: "/latest.json?search=topic"
+ref_status: 429
 compare:
   status: true
   headers: [Content-Type, Cache-Control, X-Discourse-Route, X-Frame-Options]

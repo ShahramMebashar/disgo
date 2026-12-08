@@ -4,6 +4,7 @@ fixture: basic
 request:
   method: GET
   path: /stylesheets/common_0000000000000000000000000000000000000000.css
+ref_status: 404
 compare:
   status: true
   body: none

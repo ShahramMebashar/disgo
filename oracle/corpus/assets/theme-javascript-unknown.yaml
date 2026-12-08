@@ -4,6 +4,7 @@ fixture: basic
 request:
   method: GET
   path: /theme-javascripts/0000000000000000000000000000000000000000.js
+ref_status: 404
 compare:
   status: true
   body: none

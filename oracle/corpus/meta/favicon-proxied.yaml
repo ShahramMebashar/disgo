@@ -1,3 +1,7 @@
+# No favicon, large_icon or logo_small upload: the reference serves the
+# sketch logo's 32x32 optimized image, cached for a year. The bytes are
+# Disgo's own mark by design (rebrand; M1 follow-ups, reference artwork),
+# so the body is not compared; the feature test checks it is a 32x32 PNG.
 id: favicon-proxied
 units: ["route:GET /favicon/proxied", "action:static#favicon"]
 fixture: basic
@@ -6,5 +10,5 @@ request:
   path: /favicon/proxied
 compare:
   status: true
-  headers: [Content-Type, Cache-Control, Vary, Access-Control-Allow-Origin, Set-Cookie]
-  body: text
+  headers: [Content-Type, Cache-Control, Last-Modified, Vary, Access-Control-Allow-Origin, Set-Cookie]
+  body: none

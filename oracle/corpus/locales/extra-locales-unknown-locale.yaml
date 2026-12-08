@@ -4,6 +4,7 @@ units: ["route:GET /extra-locales/:digest/:locale/:bundle", "action:extra_locale
 request:
   method: GET
   path: /extra-locales/0000000000000000000000000000000000000000/xx/main.js
+ref_status: 404
 compare:
   status: true
   body: none

@@ -3,6 +3,7 @@ units: ["route:GET /srv/status", "action:forums#status"]
 request:
   method: GET
   path: /srv/status.txt
+ref_status: 404
 compare:
   status: true
   body: none
