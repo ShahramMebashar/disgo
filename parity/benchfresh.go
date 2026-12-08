@@ -20,7 +20,10 @@ var (
 
 // evidenceOnly are paths a commit may touch after the bench run without
 // making the results stale: the bench report the run itself generated.
-var evidenceOnly = []string{"docs/parity/bench-*.md"}
+// The milestone plan and gate checklist are docs the maintainer ticks after
+// the run; ticking them does not change the code under test (ruling of
+// 2026-12-08). The gate still requires every box ticked and the signature.
+var evidenceOnly = []string{"docs/parity/bench-*.md", "docs/superpowers/plans/2026-12-06-m1-anonymous-read-only.md", "parity/gates/M1.md"}
 
 // BenchCommitSHA parses the bench commit, `git describe --always --dirty --abbrev=40`.
 func BenchCommitSHA(desc string) (sha string, dirty bool, err error) {
@@ -171,6 +174,11 @@ func refuseMode(res bench.Results, resultsFile string) error {
 	}
 	if res.PortForward {
 		return fmt.Errorf("bench evidence %s is from the port-forward diagnostic (-via-port-forward), which never backs a gate: rerun `make bench`", resultsFile)
+	}
+	for _, e := range res.Endpoints {
+		if e.Params != bench.GateParams {
+			return fmt.Errorf("bench evidence %s measured %s with %s; the gate needs %s: rerun `make bench`", resultsFile, e.Unit, e.Params, bench.GateParams)
+		}
 	}
 	return nil
 }

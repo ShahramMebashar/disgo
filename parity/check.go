@@ -53,10 +53,26 @@ func Check(us []Unit, ms []Milestone, ev Evidence, repoRoot string) []Problem {
 		}
 	}
 	ps = append(ps, deadRules(us, ms)...)
+	ps = append(ps, profileEvidence(ms, repoRoot)...)
 	for _, u := range us {
 		ps = append(ps, checkUnit(u, state)...)
 	}
 	return ps
+}
+
+// profileEvidence checks bench/endpoints.yaml's profiles against the open
+// milestone's committed DB-time report, docs/parity/bench-dbtime-<id>.md.
+func profileEvidence(ms []Milestone, repoRoot string) []Problem {
+	eps := filepath.Join(repoRoot, "bench", "endpoints.yaml")
+	if _, err := os.Stat(eps); err != nil {
+		return nil
+	}
+	for _, m := range ms {
+		if m.State == "open" {
+			return ProfileProblems(eps, filepath.Join(repoRoot, "docs", "parity", "bench-dbtime-"+m.ID+".md"))
+		}
+	}
+	return nil
 }
 
 // deadRules reports milestone rules that match no unit: a typo or a unit

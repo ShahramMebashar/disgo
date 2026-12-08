@@ -86,7 +86,7 @@ func TestBenchFreshAgainstGitRepo(t *testing.T) {
 	head := run("describe", "--always", "--dirty", "--abbrev=40")
 	res := filepath.Join(t.TempDir(), "r.json")
 	eps := filepath.Join(d, "bench/endpoints.yaml")
-	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1"}]}`)
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1","runs":5,"duration_ns":20000000000,"concurrency":16,"warmup_ns":10000000000}]}`)
 	if err := BenchFresh(d, res, eps); err != nil {
 		t.Fatal(err)
 	}
@@ -130,7 +130,7 @@ func newRepo(t *testing.T) (d string, run func(args ...string) string, res, eps 
 func TestBenchFreshRefusesQuick(t *testing.T) {
 	d, run, res, eps := newRepo(t)
 	head := run("describe", "--always", "--dirty", "--abbrev=40")
-	write(t, res, `{"commit":"`+head+`","quick":true,"endpoints":[{"unit":"u1"}]}`)
+	write(t, res, `{"commit":"`+head+`","quick":true,"endpoints":[{"unit":"u1","runs":5,"duration_ns":20000000000,"concurrency":16,"warmup_ns":10000000000}]}`)
 	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "quick") {
 		t.Fatalf("quick results must be refused: %v", err)
 	}
@@ -139,7 +139,7 @@ func TestBenchFreshRefusesQuick(t *testing.T) {
 func TestBenchFreshRefusesDBTimeProfile(t *testing.T) {
 	d, run, res, eps := newRepo(t)
 	head := run("describe", "--always", "--dirty", "--abbrev=40")
-	write(t, res, `{"commit":"`+head+`","db_time":true,"endpoints":[{"unit":"u1"}]}`)
+	write(t, res, `{"commit":"`+head+`","db_time":true,"endpoints":[{"unit":"u1","runs":5,"duration_ns":20000000000,"concurrency":16,"warmup_ns":10000000000}]}`)
 	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "DB-time") {
 		t.Fatalf("a profiling run (test build) must be refused: %v", err)
 	}
@@ -152,7 +152,7 @@ func TestBenchFreshSeesUntrackedGoFiles(t *testing.T) { // N2
 	if strings.HasSuffix(head, "-dirty") {
 		t.Fatal("precondition: describe misses untracked files")
 	}
-	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1"}]}`)
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1","runs":5,"duration_ns":20000000000,"concurrency":16,"warmup_ns":10000000000}]}`)
 	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "x.go") {
 		t.Fatalf("untracked .go file must make the tree dirty: %v", err)
 	}
@@ -161,12 +161,12 @@ func TestBenchFreshSeesUntrackedGoFiles(t *testing.T) { // N2
 func TestBenchFreshRenameIntoBenchDocIsStale(t *testing.T) { // N3
 	d, run, res, eps := newRepo(t)
 	head := run("describe", "--always", "--dirty", "--abbrev=40")
-	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1"}]}`)
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1","runs":5,"duration_ns":20000000000,"concurrency":16,"warmup_ns":10000000000}]}`)
 	write(t, filepath.Join(d, "docs/parity/keep"), "x\n")
 	run("add", ".")
 	run("commit", "-qm", "dir")
 	head = run("describe", "--always", "--dirty", "--abbrev=40")
-	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1"}]}`)
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1","runs":5,"duration_ns":20000000000,"concurrency":16,"warmup_ns":10000000000}]}`)
 	run("mv", "code.go", "docs/parity/bench-x.md")
 	run("commit", "-qm", "rename")
 	if err := BenchFresh(d, res, eps); err == nil {
@@ -177,7 +177,7 @@ func TestBenchFreshRenameIntoBenchDocIsStale(t *testing.T) { // N3
 func TestBenchFreshRefusesNative(t *testing.T) {
 	d, run, res, eps := newRepo(t)
 	head := run("describe", "--always", "--dirty", "--abbrev=40")
-	write(t, res, `{"commit":"`+head+`","native":true,"endpoints":[{"unit":"u1"}]}`)
+	write(t, res, `{"commit":"`+head+`","native":true,"endpoints":[{"unit":"u1","runs":5,"duration_ns":20000000000,"concurrency":16,"warmup_ns":10000000000}]}`)
 	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "native") {
 		t.Fatalf("native results must be refused: %v", err)
 	}
@@ -186,7 +186,7 @@ func TestBenchFreshRefusesNative(t *testing.T) {
 func TestBenchFreshRefusesPortForward(t *testing.T) {
 	d, run, res, eps := newRepo(t)
 	head := run("describe", "--always", "--dirty", "--abbrev=40")
-	write(t, res, `{"commit":"`+head+`","port_forward":true,"endpoints":[{"unit":"u1"}]}`)
+	write(t, res, `{"commit":"`+head+`","port_forward":true,"endpoints":[{"unit":"u1","runs":5,"duration_ns":20000000000,"concurrency":16,"warmup_ns":10000000000}]}`)
 	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "port-forward") {
 		t.Fatalf("port-forward results must be refused: %v", err)
 	}
@@ -196,7 +196,7 @@ func TestBenchFreshProfileMustMatchYAML(t *testing.T) {
 	d, run, res, eps := newRepo(t)
 	head := run("describe", "--always", "--dirty", "--abbrev=40")
 	// profile in results but not in the yaml
-	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1","profile":"db 70%: q"}]}`)
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1","runs":5,"duration_ns":20000000000,"concurrency":16,"warmup_ns":10000000000,"profile":"db 70%: q"}]}`)
 	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "profile") {
 		t.Fatalf("profile absent from yaml must be refused: %v", err)
 	}
@@ -205,12 +205,44 @@ func TestBenchFreshProfileMustMatchYAML(t *testing.T) {
 	run("add", ".")
 	run("commit", "-qm", "profile")
 	head = run("describe", "--always", "--dirty", "--abbrev=40")
-	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1","profile":"db 70%: q"}]}`)
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1","runs":5,"duration_ns":20000000000,"concurrency":16,"warmup_ns":10000000000,"profile":"db 70%: q"}]}`)
 	if err := BenchFresh(d, res, eps); err != nil {
 		t.Fatalf("matching profile: %v", err)
 	}
-	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1"}]}`)
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1","runs":5,"duration_ns":20000000000,"concurrency":16,"warmup_ns":10000000000}]}`)
 	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "profile") {
 		t.Fatalf("mismatch must be refused: %v", err)
 	}
 }
+
+func TestBenchFreshRequiresGateParameters(t *testing.T) {
+	d, run, res, eps := newRepo(t)
+	head := run("describe", "--always", "--dirty", "--abbrev=40")
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1","runs":3,"duration_ns":8000000000,"concurrency":16,"warmup_ns":5000000000}]}`)
+	if err := BenchFresh(d, res, eps); err == nil || !strings.Contains(err.Error(), "the gate needs") {
+		t.Fatalf("non-gate parameters must be refused: %v", err)
+	}
+}
+
+// Ticking the plan and the gate checklist after the run keeps the results
+// fresh; any other change does not.
+func TestBenchFreshTickingDocsKeepsResultsFresh(t *testing.T) {
+	d, run, res, eps := newRepo(t)
+	head := run("describe", "--always", "--dirty", "--abbrev=40")
+	write(t, res, `{"commit":"`+head+`","endpoints":[{"unit":"u1",`+gateParams+`}]}`)
+	write(t, filepath.Join(d, "docs/superpowers/plans/2026-12-06-m1-anonymous-read-only.md"), "- [x] done\n")
+	write(t, filepath.Join(d, "parity/gates/M1.md"), "- [x] done\n")
+	run("add", ".")
+	run("commit", "-qm", "tick")
+	if err := BenchFresh(d, res, eps); err != nil {
+		t.Fatalf("ticked docs must keep the results fresh: %v", err)
+	}
+	write(t, filepath.Join(d, "parity/gates/M2.md"), "x\n")
+	run("add", ".")
+	run("commit", "-qm", "other")
+	if err := BenchFresh(d, res, eps); err == nil {
+		t.Fatal("another file must stale the results")
+	}
+}
+
+const gateParams = `"runs":5,"duration_ns":20000000000,"concurrency":16,"warmup_ns":10000000000`
