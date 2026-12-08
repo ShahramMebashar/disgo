@@ -121,15 +121,19 @@ func main() {
 	}
 }
 
-// benchCommit is `git describe --always --dirty --abbrev=40`, marked dirty
-// also for untracked .go files, which describe misses (M0b follow-up N2).
+// benchCommit is `git describe --always --dirty --abbrev=40`, where only
+// changes outside the bench reports count as dirty (a split run's earlier
+// step rewrites docs/parity/bench-*.md, which parity.BenchFresh treats as
+// evidence), marked dirty also for untracked .go files, which describe
+// misses (M0b follow-up N2).
 func benchCommit() string {
-	o, err := exec.Command("git", "describe", "--always", "--dirty", "--abbrev=40").Output()
+	o, err := exec.Command("git", "describe", "--always", "--abbrev=40").Output()
 	if err != nil {
 		return ""
 	}
 	commit := strings.TrimSpace(string(o))
-	if us, err := parity.UntrackedGoFiles("."); err == nil && len(us) > 0 && !strings.HasSuffix(commit, "-dirty") {
+	changed := exec.Command("git", "diff", "--quiet", "HEAD", "--", ".", ":(exclude)docs/parity/bench-*.md").Run() != nil
+	if us, err := parity.UntrackedGoFiles("."); changed || err == nil && len(us) > 0 {
 		commit += "-dirty"
 	}
 	return commit

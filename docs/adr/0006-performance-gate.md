@@ -60,6 +60,12 @@ The in-network figure is the honest one. Disgo's p95 grows from 0.45 ms to 1.44 
 - The reference invalidates its in-process copies through MessageBus instead, with no per-request query.
 - Revisit, for example with MessageBus invalidation or a bounded recheck interval, if profiles show the fingerprint queries mattering on larger sites.
 
+**DB-time profiles and split runs (amended 2026-12-08, Task 15).**
+- **Profiles from measurement.** The test build (`-tags disgotest`) installs a `QueryListener` that sums each request's query durations, and a first global middleware that sends them as `X-Disgo-DB-Time` (ns), with `X-Disgo-DB-Queries` and `X-Disgo-Server-Time` (ns, the first middleware to the built response). `cmd/bench -db-time` (`make bench-dbtime`) builds the bench image with `TAGS=disgotest` and averages the headers per endpoint over every response; its results carry `"db_time": true` and its report a DB-time table. `BenchFresh` refuses those results, and a gate run refuses an image whose `app.disgo.tags` label is not empty. Every `profile:` in `bench/endpoints.yaml` is written from such a run: the DB share is DB time over server time.
+- **Split runs.** A full run (5 × 20 s per side, 18 endpoints) takes about 70 minutes. `-only <units>` runs some endpoints and `-merge` merges them into the results file, refusing results of another commit or mode; the merged file keeps the order of `bench/endpoints.yaml`. A step's own report (`docs/parity/bench-*.md`) does not make the next step's commit dirty.
+- **Reset stamp.** The stamp also records the OIDs of both target databases, so an oracle or e2e run that recreates `disgo_app` forces the next reset (before, the bench skipped it and Disgo answered 404 on `vol_small`).
+- **What the profiles show (M1).** Most cached endpoints spend 0.25–0.37 ms of their server time on one query, the settings fingerprint check (see "Fingerprint checks" above); the rest is the Redis read of the stored body and, for HTML, the placeholder swap. `/user_actions` spent 30 ms of server time outside the database: 14% of its CPU compiled `strings.Replacer`s per excerpt; building them once took its p95 from 41.5 ms to 13.5 ms (4.3x to 13.4x).
+
 ## Consequences
 
 - Endpoints that stay near the floor (for example DB-bound lists) need a profile entry; the profile is review evidence, not an excuse to skip optimizing.
