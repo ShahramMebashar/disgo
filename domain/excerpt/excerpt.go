@@ -59,6 +59,12 @@ func PlainText(s string) string {
 
 var tagRe = regexp.MustCompile(`<[^>]*>`)
 
+// The escapers are built once: a Replacer compiles its table on first use.
+var (
+	attrEscaper = strings.NewReplacer("&", "&amp;", `"`, "&#34;", "<", "&lt;", ">", "&gt;")
+	textEscaper = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;", "'", "&#39;")
+)
+
 // clean is PrettyText.excerpt's fragment pass: the fragment parsed as
 // HTML5 (Nokogiri::HTML5.fragment, so implied tags are as the reference's),
 // lightbox metadata (strip_image_wrapping), audio, video and video
@@ -328,7 +334,7 @@ func (p *parser) includeTag(t xhtml.Token) {
 		if i > 0 {
 			b.WriteString(" ")
 		}
-		v := strings.NewReplacer("&", "&amp;", `"`, "&#34;", "<", "&lt;", ">", "&gt;").Replace(a.Val)
+		v := attrEscaper.Replace(a.Val)
 		b.WriteString(a.Key + `="` + v + `"`)
 	}
 	b.WriteString(">")
@@ -380,7 +386,7 @@ func (p *parser) closeLink() {
 
 // escape is ERB::Util.html_escape.
 func escape(s string) string {
-	return strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;", "'", "&#39;").Replace(s)
+	return textEscaper.Replace(s)
 }
 
 // StripLinks is PrettyText.strip_links: every anchor replaced by its

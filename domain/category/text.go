@@ -64,9 +64,9 @@ func (c Category) DescriptionExcerpt() *string {
 }
 
 // escape is CGI.escapeHTML / ERB::Util.html_escape.
-func escape(s string) string {
-	return strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;", "'", "&#39;").Replace(s)
-}
+func escape(s string) string { return htmlEscaper.Replace(s) }
+
+var htmlEscaper = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;", "'", "&#39;")
 
 // plainText is Nokogiri::HTML5.fragment(s).text.strip.
 func plainText(s string) string {

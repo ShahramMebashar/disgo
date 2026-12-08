@@ -18,9 +18,9 @@ import (
 )
 
 // esc is ERB::Util.html_escape.
-func esc(s string) string {
-	return strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;", "'", "&#39;").Replace(s)
-}
+func esc(s string) string { return htmlEscaper.Replace(s) }
+
+var htmlEscaper = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;", "'", "&#39;")
 
 // headPartial is layouts/_head.html.erb.
 func (sh *Shell) headPartial(canonical, path string) (string, error) {
@@ -436,6 +436,6 @@ func (sh *Shell) absoluteImage(link string) string {
 // and "<!--" becomes "\u003c!--", both the same JSON value. The reference
 // writes MultiJson.dump raw and relies on its setting sanitizers; Disgo
 // escapes, so a title with "</" differs in bytes but not in value.
-func scriptSafeJSON(s string) string {
-	return strings.NewReplacer("</", `<\/`, "<!--", `\u003c!--`).Replace(s)
-}
+func scriptSafeJSON(s string) string { return scriptEscaper.Replace(s) }
+
+var scriptEscaper = strings.NewReplacer("</", `<\/`, "<!--", `\u003c!--`)
