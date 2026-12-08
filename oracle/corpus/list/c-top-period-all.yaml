@@ -1,0 +1,10 @@
+# A category's /l/top/all redirects as the reference's redirect route does
+# (to /l/top?period=all from the site root).
+id: c-top-period-all
+units: ["route:GET /c/*category_slug_path_with_id/l/top/all"]
+fixture: anon
+request:
+  path: /c/general/4/l/top/all
+compare:
+  status: true
+  headers: [Location]

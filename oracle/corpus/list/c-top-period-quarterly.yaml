@@ -1,0 +1,10 @@
+# A category's /l/top/quarterly redirects as the reference's redirect route does
+# (to /l/top?period=quarterly from the site root).
+id: c-top-period-quarterly
+units: ["route:GET /c/*category_slug_path_with_id/l/top/quarterly"]
+fixture: anon
+request:
+  path: /c/general/4/l/top/quarterly
+compare:
+  status: true
+  headers: [Location]

@@ -1,0 +1,9 @@
+# /top/monthly is a Rails redirect to /top?period=monthly.
+id: top-period-monthly-html
+units: ["route:GET /top/monthly"]
+fixture: anon
+request:
+  path: /top/monthly
+compare:
+  status: true
+  headers: [Location]

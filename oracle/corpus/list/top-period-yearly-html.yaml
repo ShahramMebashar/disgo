@@ -1,0 +1,9 @@
+# /top/yearly is a Rails redirect to /top?period=yearly.
+id: top-period-yearly-html
+units: ["route:GET /top/yearly"]
+fixture: anon
+request:
+  path: /top/yearly
+compare:
+  status: true
+  headers: [Location]

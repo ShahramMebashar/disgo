@@ -1,0 +1,10 @@
+# GET /404-body: the not-found page's body for the Ember app, status 200.
+id: html-404-body
+units: ["route:GET /404-body", "action:exceptions#not_found_body"]
+fixture: basic
+request:
+  path: /404-body
+compare:
+  status: true
+  headers: [X-Discourse-Route, Content-Type]
+  body: html

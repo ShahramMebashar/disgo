@@ -1,0 +1,9 @@
+# /top/daily.json redirects to /top.json?period=daily, keeping the format.
+id: top-period-daily-json
+units: ["route:GET /top/daily.json"]
+fixture: anon
+request:
+  path: /top/daily.json
+compare:
+  status: true
+  headers: [Location]

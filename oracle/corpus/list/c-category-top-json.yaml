@@ -1,0 +1,10 @@
+# list#category_top: a category's top list as JSON.
+id: c-category-top-json
+units: ["route:GET /c/*category_slug_path_with_id/l/top", "action:list#category_top"]
+fixture: anon
+request:
+  path: /c/general/4/l/top.json
+compare:
+  status: true
+  headers: [Content-Type, Cache-Control, X-Discourse-Route]
+  body: json

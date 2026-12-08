@@ -1,0 +1,9 @@
+# /top/yearly.json redirects to /top.json?period=yearly, keeping the format.
+id: top-period-yearly-json
+units: ["route:GET /top/yearly.json"]
+fixture: anon
+request:
+  path: /top/yearly.json
+compare:
+  status: true
+  headers: [Location]

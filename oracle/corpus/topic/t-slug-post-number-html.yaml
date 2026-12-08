@@ -1,0 +1,13 @@
+# A browser at /t/:slug/:topic_id/:post_number: the topic page near the post.
+id: t-slug-post-number-html
+units: ["route:GET /t/:slug/:topic_id/:post_number", "action:topics#show"]
+fixture: vol_small
+request:
+  path: /t/topic-elit-incididunt-labore-sit-magna-2/8/30
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Discourse-Route, Content-Type, Cache-Control]
+  body: html+preload

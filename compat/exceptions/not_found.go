@@ -350,3 +350,29 @@ var textEscaper = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;")
 // sanitizeText is sanitize(message, tags: %w[a]) for a message that is
 // text: Nokogiri escapes only &, < and > in text nodes.
 func sanitizeText(s string) string { return textEscaper.Replace(s) }
+
+// Routed is ExceptionsController#not_found routed at /404: it raises
+// Discourse::NotFound inside a controller, so the page carries the
+// controller's headers.
+func Routed(r *web.Request) *web.Response {
+	return Respond(r, Options{Route: "exceptions/not_found"})
+}
+
+// NotFoundBody is ExceptionsController#not_found_body (/404-body): the
+// not-found page's body without a layout, with status 200, for the Ember
+// app's 404 route.
+func NotFoundBody(r *web.Request) *web.Response {
+	sh, err := layout.Load(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+	body, err := Body(sh, Options{Status: http.StatusOK})
+	if err != nil {
+		return web.Fail(err)
+	}
+	res := web.HTML(string(body)).WithHeader("Content-Type", "text/html; charset=utf-8")
+	for _, h := range layout.DefaultHeaders("exceptions/not_found_body") {
+		res = res.WithHeader(h[0], h[1])
+	}
+	return request.Finish(res, sh.Settings)
+}

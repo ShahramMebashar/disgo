@@ -1,0 +1,9 @@
+# /top/quarterly is a Rails redirect to /top?period=quarterly.
+id: top-period-quarterly-html
+units: ["route:GET /top/quarterly"]
+fixture: anon
+request:
+  path: /top/quarterly
+compare:
+  status: true
+  headers: [Location]

@@ -1,0 +1,9 @@
+# /top/daily is a Rails redirect to /top?period=daily.
+id: top-period-daily-html
+units: ["route:GET /top/daily"]
+fixture: anon
+request:
+  path: /top/daily
+compare:
+  status: true
+  headers: [Location]

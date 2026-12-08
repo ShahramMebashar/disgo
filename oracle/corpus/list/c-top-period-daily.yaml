@@ -1,0 +1,10 @@
+# A category's /l/top/daily redirects as the reference's redirect route does
+# (to /l/top?period=daily from the site root).
+id: c-top-period-daily
+units: ["route:GET /c/*category_slug_path_with_id/l/top/daily"]
+fixture: anon
+request:
+  path: /c/general/4/l/top/daily
+compare:
+  status: true
+  headers: [Location]

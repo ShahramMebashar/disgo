@@ -1,0 +1,14 @@
+# GET /404 is routed to ExceptionsController#not_found, which raises
+# Discourse::NotFound inside a controller.
+id: html-404-routed
+units: ["route:GET /404", "action:exceptions#not_found"]
+fixture: basic
+request:
+  path: /404
+  headers:
+    User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    Accept: text/html
+compare:
+  status: true
+  headers: [X-Discourse-Route, Content-Type, Cache-Control, X-Frame-Options]
+  body: html

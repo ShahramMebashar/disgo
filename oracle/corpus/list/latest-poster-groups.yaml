@@ -1,0 +1,12 @@
+# Anonymous latest on the anon fixture, where zoe_hostile (a poster of the
+# profiles thread) wears a primary and a flair group: the root's
+# primary_groups and flair_groups and the users' group mixins.
+id: latest-poster-groups
+units: ["route:GET /latest.:format", "action:list#latest", "serializer:primary_group_serializer", "serializer:flair_group_serializer", "serializer:concerns/user_primary_group_mixin", "serializer:concerns/user_flair_mixin", "serializer:concerns/topic_tags_mixin", "serializer:concerns/localized_fancy_topic_title_mixin"]
+fixture: anon
+request:
+  path: "/latest.json"
+compare:
+  status: true
+  headers: [Content-Type, X-Discourse-Route]
+  body: json

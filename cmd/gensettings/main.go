@@ -1,8 +1,9 @@
 // Command gensettings generates domain/settings/zz_generated.go (every core and
 // bundled-plugin site setting, in Discourse's load order) and
 // domain/settings/zz_markers_test.go (one parity-marked test per client
-// setting) from the reference tree. With -check it exits 1 when either file is
-// stale.
+// setting) and the oracle case comparing every client setting's value in the
+// preload (oracle/corpus/layout/html-preload-site-settings.yaml) from the
+// reference tree. With -check it exits 1 when any of them is stale.
 package main
 
 import (
@@ -21,6 +22,7 @@ import (
 const (
 	genPath     = "domain/settings/zz_generated.go"
 	markersPath = "domain/settings/zz_markers_test.go"
+	casePath    = "oracle/corpus/layout/html-preload-site-settings.yaml"
 )
 
 // computed are the client settings app/models/site_setting.rb appends after
@@ -55,12 +57,12 @@ func main() {
 }
 
 func run(ref string, check bool) ([]string, error) {
-	gen, markers, err := generate(ref)
+	gen, markers, oracleCase, err := generate(ref)
 	if err != nil {
 		return nil, err
 	}
 	var stale []string
-	for path, want := range map[string][]byte{genPath: gen, markersPath: markers} {
+	for path, want := range map[string][]byte{genPath: gen, markersPath: markers, casePath: oracleCase} {
 		if !check {
 			if err := os.WriteFile(path, want, 0o644); err != nil {
 				return nil, err
@@ -75,33 +77,35 @@ func run(ref string, check bool) ([]string, error) {
 	return stale, nil
 }
 
-func generate(ref string) (gen, markers []byte, err error) {
+func generate(ref string) (gen, markers, oracleCase []byte, err error) {
 	defs, err := loadDefs(ref)
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	if err := checkSupported(defs); err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	if err := checkGlobals(ref, defs); err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	for _, name := range computed {
 		defs = append(defs, def{Def: Def{Name: name, Client: true, Computed: true}})
 	}
 	plugins, err := pluginEnabledSettings(ref)
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	locales, err := localeValues(ref)
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	if gen, err = emitDefs(defs, plugins, locales); err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
-	markers, err = emitMarkers(defs)
-	return gen, markers, err
+	if markers, err = emitMarkers(defs); err != nil {
+		return nil, nil, nil, err
+	}
+	return gen, markers, emitCase(defs), nil
 }
 
 // checkSupported refuses definitions domain/settings cannot serve exactly.

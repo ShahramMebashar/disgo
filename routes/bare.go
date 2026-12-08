@@ -55,6 +55,8 @@ func Bare(route *routing.Router, cfg *config.Config) {
 	route.Get("/user_avatar/{hostname}/{username}/{size}/{version}", avatars.User)
 	registerAssets(route)
 	registerTestAPI(route)
+	route.Get("/404", exceptions.Routed)
+	route.Get("/404-body", exceptions.NotFoundBody)
 	// Rails answers an unrouted path with ExceptionsController#not_found.
 	route.Fallback(exceptions.NotFound)
 }

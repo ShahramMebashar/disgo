@@ -1,0 +1,9 @@
+# /top/all is a Rails redirect to /top?period=all.
+id: top-period-all-html
+units: ["route:GET /top/all"]
+fixture: anon
+request:
+  path: /top/all
+compare:
+  status: true
+  headers: [Location]

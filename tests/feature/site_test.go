@@ -209,6 +209,7 @@ func TestSiteJSONLoginRequiredIsNotLoggedIn(t *testing.T) {
 // basicInfoBasic is the reference's /site/basic-info.json on the basic fixture.
 const basicInfoBasic = `{"logo_url":"http://localhost/images/discourse-logo-sketch.png","logo_small_url":"http://localhost/images/discourse-logo-sketch-small.png","apple_touch_icon_url":"http://localhost/uploads/default/optimized/1X/_b68166f4bb46bfd2d40d915426ff6a39607e4ea_2_180x180.png","favicon_url":"http://localhost/uploads/default/optimized/1X/_b68166f4bb46bfd2d40d915426ff6a39607e4ea_2_32x32.png","title":"Disgo Test Forum","description":"","header_primary_color":"333","header_background_color":"fff","login_required":false,"locale":"en","include_in_discourse_discover":false,"mobile_logo_url":"http://localhost/images/discourse-logo-sketch.png"}`
 
+// parity:route:GET /site/basic-info
 // parity:action:site#basic_info
 func TestSiteBasicInfo(t *testing.T) {
 	c := siteTest(t)

@@ -1,0 +1,10 @@
+# /t/:topic_id/:post_number.json: the topic view near the post.
+id: t-post-number-json
+units: ["route:GET /t/:topic_id/:post_number.:format", "action:topics#show"]
+fixture: vol_small
+request:
+  path: /t/8/30.json
+compare:
+  status: true
+  headers: [Content-Type, X-Discourse-Route]
+  body: json

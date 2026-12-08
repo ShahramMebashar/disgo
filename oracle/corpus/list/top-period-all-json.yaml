@@ -1,0 +1,9 @@
+# /top/all.json redirects to /top.json?period=all, keeping the format.
+id: top-period-all-json
+units: ["route:GET /top/all.json"]
+fixture: anon
+request:
+  path: /top/all.json
+compare:
+  status: true
+  headers: [Location]

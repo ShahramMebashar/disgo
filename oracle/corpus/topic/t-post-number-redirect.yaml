@@ -1,0 +1,11 @@
+# /t/:topic_id/:post_number redirects a browser to the slugged URL.
+id: t-post-number-redirect
+units: ["route:GET /t/:topic_id/:post_number", "action:topics#show"]
+fixture: vol_small
+request:
+  path: /t/8/30
+  headers:
+    Accept: text/html
+compare:
+  status: true
+  headers: [Location, X-Discourse-Route]

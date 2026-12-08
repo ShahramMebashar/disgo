@@ -28,6 +28,7 @@ const statusLatest = `[{"global_id":-1,"message_id":-1,"channel":"/__status","da
 // position for (-1) come back in a /__status message with the bus's last id
 // (0 without a backlog); /topic/8=0 is already up to date. With Dont-Chunk
 // the reply is that JSON array at once (message_bus Rack middleware).
+// parity:route:GET /message-bus/poll
 func TestMessageBusPollStatusFrame(t *testing.T) {
 	c := siteTest(t)
 	ctx := c.Context()

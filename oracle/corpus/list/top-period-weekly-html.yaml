@@ -1,0 +1,9 @@
+# /top/weekly is a Rails redirect to /top?period=weekly.
+id: top-period-weekly-html
+units: ["route:GET /top/weekly"]
+fixture: anon
+request:
+  path: /top/weekly
+compare:
+  status: true
+  headers: [Location]
