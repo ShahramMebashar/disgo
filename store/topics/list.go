@@ -314,9 +314,23 @@ func (q ListQuery) where() []string {
 	}
 	w = append(w, q.filters()...)
 	if q.TopPeriod != "" {
-		w = append(w, "(top_topics."+q.TopPeriod+"_score > 0)")
+		if score := q.topScore(); score != "" {
+			w = append(w, "("+score+" > 0)")
+		} else {
+			w = append(w, "(1=0)")
+		}
 	}
 	return append(w, q.mutedAndDrafts()...)
+}
+
+// topScore is TopPeriod's top_topics score column, "" for anything but one
+// of TopTopic.periods: every query of a ListQuery interpolates the period
+// through here, whichever entry point built it.
+func (q ListQuery) topScore() string {
+	if !slices.Contains(topicquery.Periods, q.TopPeriod) {
+		return ""
+	}
+	return "top_topics." + q.TopPeriod + "_score"
 }
 
 // filters are default_results' before, bumped_before, status, max_posts
@@ -392,7 +406,10 @@ func (q ListQuery) mutedAndDrafts() []string {
 // orderBy is apply_ordering's ORDER BY, or list_top_for's.
 func (q ListQuery) orderBy() string {
 	if q.TopPeriod != "" {
-		return " order by coalesce(top_topics." + q.TopPeriod + "_score, 0) desc, topics.bumped_at desc"
+		if score := q.topScore(); score != "" {
+			return " order by coalesce(" + score + ", 0) desc, topics.bumped_at desc"
+		}
+		return "" // where lists nothing
 	}
 	o := q.Order
 	if o.None {
