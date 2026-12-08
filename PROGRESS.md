@@ -10,7 +10,7 @@ Open milestone: **M1: Anonymous read-only forum** ([plan](docs/superpowers/plans
 |---|---|---|---|---|---|---|---|---|---|
 | M0a | gated | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | M0b | gated | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| M1 | open | 915 | 146 | 0 | 0 | 768 | 1 | 0 | 0 |
+| M1 | open | 915 | 0 | 0 | 0 | 0 | 914 | 1 | 0 |
 | M2 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M3 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | M4 | future | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -29,13 +29,13 @@ Open milestone: **M1: Anonymous read-only forum** ([plan](docs/superpowers/plans
 
 | Kind | Units | todo | in progress | ported | tested | proven | deferred/wontport | upstream changes |
 |---|---|---|---|---|---|---|---|---|
-| route | 2198 | 2197 | 0 | 0 | 0 | 1 | 0 | 0 |
-| action | 1521 | 1520 | 0 | 0 | 0 | 1 | 0 | 0 |
-| serializer | 246 | 246 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | 2198 | 2126 | 0 | 0 | 0 | 71 | 1 | 0 |
+| action | 1521 | 1486 | 0 | 0 | 0 | 35 | 0 | 0 |
+| serializer | 246 | 205 | 0 | 0 | 0 | 41 | 0 | 0 |
 | model | 398 | 398 | 0 | 0 | 0 | 0 | 0 | 0 |
 | job | 141 | 141 | 0 | 0 | 0 | 0 | 0 | 0 |
 | scheduled_job | 109 | 109 | 0 | 0 | 0 | 0 | 0 | 0 |
-| site_setting | 1958 | 1189 | 0 | 0 | 768 | 1 | 0 | 0 |
+| site_setting | 1958 | 1189 | 0 | 0 | 0 | 769 | 0 | 0 |
 | migration | 1841 | 1841 | 0 | 0 | 0 | 0 | 0 | 0 |
 | spec | 1615 | 1615 | 0 | 0 | 0 | 0 | 0 | 0 |
 | plugin | 47 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
