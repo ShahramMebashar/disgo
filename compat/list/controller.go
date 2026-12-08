@@ -103,7 +103,9 @@ func blank(r *web.Request, s *settings.Settings) *web.Response {
 	if _, err := r.Cookie("authentication_data"); err == nil || request.JSONFormat(r) || request.XHR(r) || r.Method != http.MethodGet {
 		return Latest(r)
 	}
-	res := layout.Respond(r, layout.Page{Route: "home_page/blank", Headers: [][2]string{{"Cache-Control", "no-cache, no-store"}}})
+	h := &handler{r: r, s: s}
+	res := layout.Respond(r, layout.Page{Route: "home_page/blank", Headers: [][2]string{{"Cache-Control", "no-cache, no-store"}},
+		MarkdownAlternate: h.markdownAlternate(strings.TrimSuffix(services.From(r.Context()).BaseURL, "/"))})
 	return request.Finish(res, s)
 }
 
