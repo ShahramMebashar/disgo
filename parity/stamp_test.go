@@ -36,6 +36,24 @@ func TestTreeCommitCountsUntrackedFilesButNotEvidence(t *testing.T) {
 	}
 }
 
+// A tagged HEAD still stamps a parsable commit (`--long` keeps the -g<sha>
+// suffix a bare tag name would drop), and that stamp stands for HEAD.
+func TestTreeCommitOnATaggedHead(t *testing.T) {
+	d, run, _, _ := newRepo(t)
+	head := run("rev-parse", "HEAD")
+	run("tag", "-a", "v9.9", "-m", "v9.9")
+	c, err := TreeCommit(d)
+	if err != nil || c != "v9.9-0-g"+head {
+		t.Fatalf("TreeCommit = %q %v, want v9.9-0-g%s", c, err, head)
+	}
+	if sha, dirty, err := BenchCommitSHA(c); err != nil || dirty || sha != head {
+		t.Fatalf("BenchCommitSHA(%q) = %q %v %v", c, sha, dirty, err)
+	}
+	if ps, err := StampStale(d, "oracle", c); err != nil || len(ps) != 0 {
+		t.Fatalf("StampStale = %v %v", ps, err)
+	}
+}
+
 func TestStampStale(t *testing.T) {
 	d, run, _, _ := newRepo(t)
 	first := run("rev-parse", "HEAD")

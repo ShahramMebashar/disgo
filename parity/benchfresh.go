@@ -25,7 +25,7 @@ var (
 // 2026-12-08). The gate still requires every box ticked and the signature.
 var evidenceOnly = []string{"docs/parity/bench-*.md", "docs/superpowers/plans/2026-12-06-m1-anonymous-read-only.md", "parity/gates/M1.md"}
 
-// BenchCommitSHA parses the bench commit, `git describe --always --dirty --abbrev=40`.
+// BenchCommitSHA parses a stamp commit: TreeCommit output (`git describe --long --always --abbrev=40`, optionally "-dirty").
 func BenchCommitSHA(desc string) (sha string, dirty bool, err error) {
 	s, dirty := strings.CutSuffix(desc, "-dirty")
 	if shaRe.MatchString(s) {
@@ -34,7 +34,7 @@ func BenchCommitSHA(desc string) (sha string, dirty bool, err error) {
 	if m := describeRe.FindStringSubmatch(s); m != nil {
 		return m[1], dirty, nil
 	}
-	return "", false, fmt.Errorf("bench commit %q is not `git describe --always --dirty --abbrev=40` output", desc)
+	return "", false, fmt.Errorf("bench commit %q is not `git describe --long --always --abbrev=40` output", desc)
 }
 
 // BenchStale lists why bench results cannot back a gate at head: dirty or

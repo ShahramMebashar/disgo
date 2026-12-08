@@ -122,7 +122,7 @@ func main() {
 	}
 }
 
-// benchCommit is parity.TreeCommit: `git describe --always --abbrev=40`,
+// benchCommit is parity.TreeCommit: `git describe --long --always --abbrev=40`,
 // "-dirty" for any change outside parity.EvidenceOnly (a split run's
 // earlier step rewrites docs/parity/bench-*.md; the maintainer ticks and
 // signs the plan and gate checklist), untracked files of any kind included.

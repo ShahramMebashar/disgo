@@ -34,10 +34,10 @@ func DirtyFiles(root string) ([]string, error) {
 }
 
 // TreeCommit is the commit evidence produced at root now stands for:
-// `git describe --always --abbrev=40`, with "-dirty" when DirtyFiles lists
+// `git describe --long --always --abbrev=40`, with "-dirty" when DirtyFiles lists
 // anything.
 func TreeCommit(root string) (string, error) {
-	desc, err := git(root, "describe", "--always", "--abbrev=40")
+	desc, err := git(root, "describe", "--long", "--always", "--abbrev=40")
 	if err != nil {
 		return "", err
 	}

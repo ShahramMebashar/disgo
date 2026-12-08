@@ -15,6 +15,7 @@ func TestBenchCommitSHAParsesDescribe(t *testing.T) {
 	for in, want := range map[string][2]string{
 		shaA:                          {shaA, ""},
 		"v0.1-24-g" + shaA:            {shaA, ""},
+		"v0.2-0-g" + shaA:             {shaA, ""},
 		"v0.1-24-g" + shaA + "-dirty": {shaA, "dirty"},
 		shaA + "-dirty":               {shaA, "dirty"},
 	} {
