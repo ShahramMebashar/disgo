@@ -28,6 +28,11 @@ type Compare struct {
 	Headers []string `yaml:"headers"`
 	Body    string   `yaml:"body"` // json | text | html | html+preload | js | none
 	DB      bool     `yaml:"db"`
+	// VolatileHeaders are compared headers whose value depends on the
+	// environment the reference was set up in, not on the request: an
+	// HTTP date there is compared as "<http-date>" (its format only). Each
+	// use needs a comment in the case saying why.
+	VolatileHeaders []string `yaml:"volatile_headers"`
 }
 
 // Case is one oracle corpus entry.

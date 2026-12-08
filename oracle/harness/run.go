@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -337,6 +338,9 @@ func responseDiffs(cfg Config, c Case, sides []*side) []Difference {
 	for _, h := range c.Compare.Headers {
 		a := normalizeVolatileHeader(h, cfg.Rebrand.ApplyString(strings.Join(ref.headers.Values(h), ", ")))
 		b := normalizeVolatileHeader(h, strings.Join(dis.headers.Values(h), ", "))
+		if slices.ContainsFunc(c.Compare.VolatileHeaders, func(v string) bool { return strings.EqualFold(v, h) }) {
+			a, b = httpDateFormat(a), httpDateFormat(b)
+		}
 		if a != b {
 			diffs = append(diffs, Difference{"header:" + h, a, b})
 		}

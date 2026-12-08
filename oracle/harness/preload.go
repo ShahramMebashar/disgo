@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"regexp"
 	"strings"
+	"time"
 
 	"golang.org/x/net/html"
 )
@@ -196,7 +197,14 @@ var (
 	// The track-view session id is SecureRandom.alphanumeric(32)
 	// (TrackViewSessionIdInjector, RequestTracker::MAX_SESSION_ID_LENGTH).
 	trackViewRe = regexp.MustCompile(`(<meta name="discourse-track-view-session-id" content=")[A-Za-z0-9]{32}"`)
-	csrfRe      = regexp.MustCompile(`("csrf":")([^"]*)"`)
+	// The reference's exceptions app (a routing error's 404 page) never
+	// reaches TrackViewSessionIdInjector, so its meta keeps the raw
+	// placeholder (application_helper.rb:77, SecureRandom.hex); Disgo
+	// sends a real id there by design (M1 follow-ups, routing errors).
+	// Only that exact form counts as a session id; a placeholder in
+	// Disgo's body still fails placeholderLeaks.
+	trackViewPlaceholderRe = regexp.MustCompile(`(<meta name="discourse-track-view-session-id" content=")\[\[track_view_session_id_placeholder_[0-9a-f]{32}\]\]"`)
+	csrfRe                 = regexp.MustCompile(`("csrf":")([^"]*)"`)
 	// The layout links the locale bundles by content digest. Disgo's main
 	// bundle is the reference's rebranded (ADR 0007), so its digest differs
 	// by design; the other bundles' digests match and stay compared.
@@ -209,12 +217,21 @@ func normalizeVolatileBody(b []byte) []byte {
 	b = nonceAttrRe.ReplaceAll(b, []byte(`${1}nonce="<nonce>"`))
 	b = nonceJSONRe.ReplaceAll(b, []byte(`${1}nonce=\"<nonce>\"`))
 	b = trackViewRe.ReplaceAll(b, []byte(`${1}<session>"`))
+	b = trackViewPlaceholderRe.ReplaceAll(b, []byte(`${1}<session>"`))
 	b = localeDigestRe.ReplaceAll(b, []byte(`${1}<digest>${2}`))
 	// The CSRF token is random; only its length is compared.
 	return csrfRe.ReplaceAllFunc(b, func(m []byte) []byte {
 		g := csrfRe.FindSubmatch(m)
 		return []byte(fmt.Sprintf(`%s<csrf %d>"`, g[1], len(g[2])))
 	})
+}
+
+// httpDateFormat is "<http-date>" for an HTTP date (http.TimeFormat), else v.
+func httpDateFormat(v string) string {
+	if _, err := time.Parse(http.TimeFormat, v); err == nil {
+		return "<http-date>"
+	}
+	return v
 }
 
 func normalizeVolatileHeader(name, v string) string {

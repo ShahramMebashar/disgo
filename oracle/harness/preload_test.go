@@ -139,6 +139,44 @@ func TestTrackViewSessionIDMaskedOnlyInItsFormat(t *testing.T) {
 	}
 }
 
+// The reference's routing-error page keeps the raw track-view placeholder;
+// it compares as a session id, but only in its exact form.
+func TestReferenceTrackViewPlaceholderIsASession(t *testing.T) {
+	meta := `<meta name="discourse-track-view-session-id" content="`
+	for in, want := range map[string]string{
+		`[[track_view_session_id_placeholder_a3380e737c0b52502f4a90525d78fffb]]">`: `<session>">`,
+		`[[track_view_session_id_placeholder_a338]]">`:                             `[[track_view_session_id_placeholder_a338]]">`,
+	} {
+		if got := string(normalizeVolatileBody([]byte(meta + in))); got != meta+want {
+			t.Errorf("%s: got %s", in, got)
+		}
+	}
+	// Disgo shipping one still fails.
+	if d := placeholderLeaks([]byte(meta+`[[track_view_session_id_placeholder_a3380e737c0b52502f4a90525d78fffb]]">`), http.Header{}); len(d) != 1 {
+		t.Fatalf("leak not reported: %v", d)
+	}
+}
+
+// A volatile header compares only as an HTTP date; any other value, or an
+// absent header, still differs.
+func TestVolatileHeaderComparesItsFormat(t *testing.T) {
+	c := Case{ID: "h", Compare: Compare{Status: true, Headers: []string{"Last-Modified"}, VolatileHeaders: []string{"last-modified"}, Body: "text"}}
+	s := sidesWith("x", "x")
+	s[0].resp.headers.Set("Last-Modified", "Tue, 08 Dec 2026 17:22:11 GMT")
+	s[1].resp.headers.Set("Last-Modified", "Sat, 05 Dec 2026 17:30:27 GMT")
+	if d := responseDiffs(Config{}, c, s); len(d) != 0 {
+		t.Fatalf("two HTTP dates: %+v", d)
+	}
+	s[1].resp.headers.Set("Last-Modified", "2026-12-05")
+	if d := responseDiffs(Config{}, c, s); len(d) != 1 {
+		t.Fatalf("a malformed date must differ: %+v", d)
+	}
+	s[1].resp.headers.Del("Last-Modified")
+	if d := responseDiffs(Config{}, c, s); len(d) != 1 {
+		t.Fatalf("an absent header must differ: %+v", d)
+	}
+}
+
 func TestNonceNormalizerIgnoresOtherAttributes(t *testing.T) {
 	got := string(normalizeVolatileBody([]byte(`<script nonce="k4NLyuNgfYtSWJ801JSyPtQlE" data-nonce="OxMuCO4yFzhkdaBLZNYiD8S9j">`)))
 	if got != `<script nonce="<nonce>" data-nonce="OxMuCO4yFzhkdaBLZNYiD8S9j">` {
