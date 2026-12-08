@@ -14,13 +14,15 @@ runs:
         cache-from: type=gha
         cache-to: type=gha,mode=max
     # The volume is a function of the pinned reference, the bulk importer,
-    # the baseline fixture, the oracle plugin, Disgo's migrations and the
-    # flags oracle/bin/ci-templates passes.
+    # the fixture loader (and the Go module it builds with), the reference
+    # image and compose file, the snapshot it starts from, the baseline
+    # fixture, the oracle plugin, Disgo's migrations and the flags
+    # oracle/bin/ci-templates passes (tests/arch checks the key).
     - name: Cache the vol_small template
       uses: actions/cache@v4
       with:
         path: oracle/out/vol_small.dump
-        key: vol-small-${{ hashFiles('oracle/bin/volume', 'oracle/bin/ci-templates', 'oracle/discourse/**', 'fixtures/_baseline.yaml', 'database/**', 'buildinfo/upstream.go') }}
+        key: vol-small-${{ hashFiles('oracle/bin/volume', 'oracle/bin/ci-templates', 'oracle/bin/snapshot', 'oracle/docker-compose.yml', 'oracle/discourse/**', 'fixtures/_baseline.yaml', 'database/**', 'buildinfo/upstream.go', 'cmd/fixture/**', 'go.mod', 'go.sum') }}
     - name: Start oracle, build the snapshot, the basic and anon fixtures and vol_small
       shell: bash
       env:
