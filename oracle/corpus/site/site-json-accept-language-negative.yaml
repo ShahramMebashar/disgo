@@ -9,7 +9,7 @@ units: ["route:GET /site"]
 expect: mismatch
 fixture: basic
 settings:
-  allow_user_locale: true
+  allowed_user_locales: "en|fr"
   set_locale_from_accept_language_header: true
 request:
   method: GET
