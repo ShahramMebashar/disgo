@@ -4,7 +4,6 @@ package main
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"flag"
 	"fmt"
 	"net"
@@ -21,7 +20,6 @@ import (
 	"app/oracle/harness"
 	"app/parity"
 
-	"github.com/jackc/pgx/v5"
 	"gopkg.in/yaml.v3"
 )
 
@@ -277,81 +275,6 @@ func loadEndpoints(file string) ([]endpoint, error) {
 	return eps, yaml.Unmarshal(b, &eps)
 }
 
-// selectEndpoints keeps the endpoints whose unit is in only (all when only
-// is empty); a unit in only that names no endpoint is an error.
-func selectEndpoints(eps []endpoint, only map[string]bool) ([]endpoint, error) {
-	if len(only) == 0 {
-		return eps, nil
-	}
-	var out []endpoint
-	seen := map[string]bool{}
-	for _, e := range eps {
-		if only[e.Unit] {
-			out = append(out, e)
-			seen[e.Unit] = true
-		}
-	}
-	for u := range only {
-		if !seen[u] {
-			return nil, fmt.Errorf("-only: no endpoint has unit %q", u)
-		}
-	}
-	return out, nil
-}
-
-// mergeable returns the endpoints of the results file at path, refusing to
-// merge results of another commit or mode. A missing file merges nothing.
-func mergeable(path string, now bench.Results) ([]bench.EndpointResult, error) {
-	old, err := bench.LoadResults(path)
-	if errors.Is(err, os.ErrNotExist) {
-		return nil, nil
-	}
-	if err != nil {
-		return nil, err
-	}
-	if old.Commit != now.Commit || old.Quick != now.Quick || old.Native != now.Native || old.PortForward != now.PortForward || old.DBTime != now.DBTime {
-		return nil, fmt.Errorf("-merge: %s is from commit %s (quick %v, native %v, port-forward %v, db-time %v); this run is %s (quick %v, native %v, port-forward %v, db-time %v)",
-			path, old.Commit, old.Quick, old.Native, old.PortForward, old.DBTime, now.Commit, now.Quick, now.Native, now.PortForward, now.DBTime)
-	}
-	return old.Endpoints, nil
-}
-
-// mergeResults orders results as the endpoints file does: a newly measured
-// endpoint replaces its earlier result, and results of units no longer in
-// the file are dropped.
-func mergeResults(eps []endpoint, prev, measured []bench.EndpointResult) []bench.EndpointResult {
-	by := map[string]bench.EndpointResult{}
-	for _, r := range prev {
-		by[r.Unit] = r
-	}
-	for _, r := range measured {
-		by[r.Unit] = r
-	}
-	var out []bench.EndpointResult
-	for _, e := range eps {
-		if r, ok := by[e.Unit]; ok {
-			out = append(out, r)
-		}
-	}
-	return out
-}
-
-// measure resets both databases from the fixture template, restarts both
-// servers, warms up, then takes the median p95 over c.runs interleaved runs.
-// A failure is recorded in the result (Pass=false, Note) rather than returned.
-func measure(ctx context.Context, c *config, e endpoint) bench.EndpointResult {
-	r := bench.EndpointResult{Unit: e.Unit, Profile: strings.TrimSpace(e.Profile)}
-	if err := measureInto(ctx, c, e, &r); err != nil {
-		r.RefP95, r.DisgoP95, r.Pass = 0, 0, false
-		r.Note = err.Error()
-		return r
-	}
-	r.Speedup = bench.Speedup(r.RefP95, r.DisgoP95)
-	r.Pass = r.Gate()
-	r.Note = fmt.Sprintf("median of %d runs, %d clients, %v each", c.runs, c.concurrency, c.duration)
-	return r
-}
-
 // prepareDatabases makes both databases fresh copies of e's fixture
 // template (a no-op while the stamp says they are) and returns the template.
 func prepareDatabases(ctx context.Context, c *config, e endpoint) (string, error) {
@@ -456,93 +379,6 @@ func resetAndRestart(ctx context.Context, c *config, tpl string) error {
 		return fmt.Errorf("restart %v: %v: %s", names, err, o)
 	}
 	return nil
-}
-
-// stamp records the template the databases were last reset from, and the
-// databases that reset created. Anything else that recreates a database
-// (the oracle run and the e2e reset disgo_app from other templates) gives it
-// a new OID, so the stamp no longer matches and the next endpoint resets.
-type stamp struct {
-	Template string `json:"template"`
-	OID      uint32 `json:"oid"`
-	RefOID   uint32 `json:"ref_oid"`
-	DisgoOID uint32 `json:"disgo_oid"`
-	Native   bool   `json:"native"`
-}
-
-// sameStamp reports whether a recorded stamp still describes want: same
-// template name, the template database was not rebuilt (same pg_database
-// OID), and neither target database was recreated since.
-func sameStamp(have, want stamp) bool {
-	return want.OID != 0 && want.RefOID != 0 && want.DisgoOID != 0 && have == want
-}
-
-// databaseOIDs returns the pg_database OID of each name; 0 for a missing one.
-func databaseOIDs(ctx context.Context, adminPG string, names ...string) ([]uint32, error) {
-	conn, err := pgx.Connect(ctx, adminPG)
-	if err != nil {
-		return nil, fmt.Errorf("admin pg: %w", err)
-	}
-	defer func() { _ = conn.Close(ctx) }()
-	oids := make([]uint32, len(names))
-	for i, n := range names {
-		err := conn.QueryRow(ctx, "SELECT oid FROM pg_database WHERE datname = $1", n).Scan(&oids[i])
-		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
-			return nil, fmt.Errorf("database %s: %w", n, err)
-		}
-	}
-	return oids, nil
-}
-
-// currentStamp describes the databases as they are now.
-func currentStamp(ctx context.Context, c *config, tpl string) (stamp, error) {
-	oids, err := databaseOIDs(ctx, c.adminPG, tpl, c.refDB, c.disgoDB)
-	if err != nil {
-		return stamp{}, err
-	}
-	if oids[0] == 0 {
-		return stamp{}, fmt.Errorf("template %s does not exist", tpl)
-	}
-	return stamp{Template: tpl, OID: oids[0], RefOID: oids[1], DisgoOID: oids[2], Native: c.native}, nil
-}
-
-func containerRunning(name string) bool {
-	o, err := exec.Command("docker", "inspect", "-f", "{{.State.Running}}", name).Output()
-	return err == nil && strings.TrimSpace(string(o)) == "true"
-}
-
-// templateUnchanged reports whether the reset and restarts can be skipped:
-// the databases are the ones the last reset created from this template
-// (see stamp), and the containers are still up. Benchmarked endpoints are
-// read-only GETs.
-func templateUnchanged(ctx context.Context, c *config, tpl string) (bool, error) {
-	want, err := currentStamp(ctx, c, tpl)
-	if err != nil {
-		return false, err
-	}
-	b, err := os.ReadFile(c.stampFile)
-	if err != nil {
-		return false, nil
-	}
-	var have stamp
-	if json.Unmarshal(b, &have) != nil || !sameStamp(have, want) {
-		return false, nil
-	}
-	if !containerRunning(c.refContainer) || (!c.native && !containerRunning(c.disgoContainer)) {
-		return false, nil
-	}
-	return true, nil
-}
-
-func saveStamp(c *config, s stamp) error {
-	if err := os.MkdirAll(filepath.Dir(c.stampFile), 0o755); err != nil {
-		return err
-	}
-	b, err := json.Marshal(s)
-	if err != nil {
-		return err
-	}
-	return os.WriteFile(c.stampFile, b, 0o644)
 }
 
 // startDisgo refuses to run when the port is already served, then starts the
