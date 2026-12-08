@@ -26,3 +26,17 @@ func TestWriteStringFastPathMatchesEncoder(t *testing.T) {
 		}
 	}
 }
+
+// Oj and the json gem write backspace and form feed as \b and \f, other
+// control characters as \u00XX (checked against the pinned reference image).
+func TestControlCharactersEncodeLikeOj(t *testing.T) {
+	for _, html := range []bool{true, false} {
+		b, err := Encode("a\bb\fc\x01d", html)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if want := `"a\bb\fc\u0001d"`; string(b) != want {
+			t.Errorf("html %v: got %s, want %s", html, b, want)
+		}
+	}
+}
